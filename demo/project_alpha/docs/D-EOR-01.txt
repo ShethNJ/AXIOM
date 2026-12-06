@@ -1,0 +1,32 @@
+doc_id: D-EOR-01
+kind: email
+sender: Dana Okafor, PE <d.okafor@fennwick-eng.example> (Engineer of Record, Fennwick Engineering)
+sent_day: -2 (2026-12-05)
+subject: Project Alpha - review turnaround for open Hall 2 submittals
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Dana Okafor, PE, Engineer of Record, Fennwick Engineering
+To: Jordan Hale, Oakridge Build Group
+Date: 5 December 2026
+Subject: Project Alpha - review turnaround for open Hall 2 submittals
+
+Jordan,
+
+Our review turnaround for the open Hall 2 submittals, counted in calendar days from receipt of a complete package:
+
+- 480 V switchgear shop drawings (Northbridge): 10 calendar days
+- Breaker coordination study (Northbridge): 7 calendar days
+- 2.5 MVA pad-mount transformer (Kestrel): 7 calendar days
+- Standby generator (Tarn): 7 calendar days
+- Busway, cable tray, lighting fixtures, fire alarm and BMS points list: 5 calendar days each
+
+Our reviewers are booked on another job until the weekend, so no review can start before Monday 7 December 2026.
+
+If it helps the Hall 2 date, we can expedite two of these reviews for an additional fee:
+- Shop drawings: expedited review in 6 calendar days instead of 10, fee $2,500.
+- Coordination study: expedited review in 4 calendar days instead of 7, fee $1,500.
+
+As before, Northbridge cannot release the switchgear for fabrication until both the shop drawings and the coordination study are approved.
+
+Dana

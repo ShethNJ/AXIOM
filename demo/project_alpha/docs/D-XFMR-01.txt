@@ -1,0 +1,22 @@
+doc_id: D-XFMR-01
+kind: email
+sender: Tom Achebe <t.achebe@kestrel-transformers.example> (Order Manager, Kestrel Transformers)
+sent_day: -3 (2026-12-04)
+subject: Project Alpha - 2.5 MVA pad-mount transformer delivery
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Tom Achebe, Order Manager, Kestrel Transformers
+To: Jordan Hale, Oakridge Build Group
+Date: 4 December 2026
+Subject: Project Alpha - 2.5 MVA pad-mount transformer delivery
+
+Hello Jordan,
+
+The 2.5 MVA pad-mount transformer for Hall 2 will be built in 60 calendar days from the date we receive the approved submittal.
+Transit to site takes 12 calendar days after the unit leaves the factory.
+
+Our winding shop is fully loaded, so we cannot offer any expedite on this unit.
+
+Regards,
+Tom

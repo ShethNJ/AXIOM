@@ -1,0 +1,29 @@
+doc_id: D-SWGR-01
+kind: email
+sender: Ingrid Solberg <i.solberg@northbridge-switchgear.example> (Project Manager, Northbridge Switchgear)
+sent_day: -1 (2026-12-06)
+subject: Project Alpha 480 V switchgear - schedule and expedite options
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Ingrid Solberg, Project Manager, Northbridge Switchgear
+To: Jordan Hale, Oakridge Build Group
+Date: 6 December 2026
+Subject: Project Alpha 480 V switchgear - schedule and expedite options
+
+Jordan,
+
+Following your call, here is our schedule for the Hall 2 480 V switchgear lineup.
+
+1. Fabrication takes 8 weeks (56 calendar days) and starts only after we hold both the approved shop drawings and the approved breaker coordination study.
+2. Factory acceptance test (FAT): 5 calendar days, immediately after fabrication.
+3. Road freight to site: 14 calendar days after a successful FAT.
+
+Expedite options, priced today:
+a) Factory overtime: 5 days off fabrication for $18,000.
+b) Air freight instead of road: saves 9 days in transit for $26,000. Air capacity is tight this winter, so booking must be confirmed by 17 December 2026 or we release the slot.
+
+We are finalising the revised shop drawings and the coordination study now.
+
+Best regards,
+Ingrid

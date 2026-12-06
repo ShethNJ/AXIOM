@@ -1,0 +1,27 @@
+doc_id: D-ELEC-01
+kind: email
+sender: Luis Ortega <l.ortega@marlow-electrical.example> (Project Manager, Marlow Electrical, electrical subcontractor)
+sent_day: -2 (2026-12-05)
+subject: Project Alpha Hall 2 - installation durations and energization
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Luis Ortega, Project Manager, Marlow Electrical (electrical subcontractor)
+To: Jordan Hale, Oakridge Build Group
+Date: 5 December 2026
+Subject: Project Alpha Hall 2 - installation durations and energization
+
+Jordan,
+
+Our durations for the Hall 2 electrical installation, in calendar days. Each installation starts when its equipment is delivered to site.
+
+- Install and terminate the 480 V switchgear: 10 calendar days
+- Set and terminate the 2.5 MVA transformer: 6 calendar days
+- Install the UPS: 8 calendar days
+
+If the switchgear arrives late, we can put a second switchgear install crew on it: that takes 3 days off the switchgear installation for $9,000.
+
+Hall 2 energization and commissioning takes 7 calendar days.
+It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete.
+
+Luis

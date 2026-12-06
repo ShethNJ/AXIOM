@@ -1,0 +1,23 @@
+doc_id: D-SUBLOG-01
+kind: submittal_log
+sender: Oakridge Build Group document control
+sent_day: 0 (2026-12-07)
+subject: Project Alpha - Hall 2 submittal log
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+PROJECT ALPHA - SUBMITTAL LOG, HALL 2 ELECTRICAL AND SYSTEMS (as of 7 December 2026)
+Maintained by Oakridge Build Group document control. "Due" is the date the vendor's submittal was due to the engineer of record.
+"Gates" is the schedule activity that cannot start until the submittal is received (or, for approved items, released).
+
+ID          | Title                          | Vendor                 | Contact                                   | Due        | Status              | Gates
+SUB-SWGR-SD | 480 V switchgear shop drawings | Northbridge Switchgear | submittals@northbridge-switchgear.example | 2026-11-25 | Open - not received | SUB-SWGR-SD-REV
+SUB-SWGR-CS | Breaker coordination study     | Northbridge Switchgear | submittals@northbridge-switchgear.example | 2026-11-28 | Open - not received | SUB-SWGR-CS-REV
+SUB-XFMR    | 2.5 MVA pad-mount transformer  | Kestrel Transformers   | orders@kestrel-transformers.example       | 2026-11-27 | Open - not received | SUB-XFMR-REV
+SUB-UPS     | UPS product data               | Halden Power Systems   | projects@halden-power.example             | 2026-11-07 | Approved            | UPS-FAB
+SUB-BUSWAY  | Busway                         | Corvane Busway         | submittals@corvane-busway.example         | 2026-11-22 | Open - not received | SUB-BUSWAY-REV
+SUB-TRAY    | Cable tray                     | Linfield Tray          | docs@linfield-tray.example                | 2026-11-29 | Open - not received | SUB-TRAY-REV
+SUB-LIGHT   | Lighting fixtures              | Brightmoor Lighting    | submittals@brightmoor-lighting.example    | 2026-11-26 | Open - not received | SUB-LIGHT-REV
+SUB-FA      | Fire alarm                     | Sentra Life Safety     | projects@sentra-safety.example            | 2026-11-17 | Open - not received | SUB-FA-REV
+SUB-BMS     | BMS points list                | Axiom Controls         | submittals@axiom-controls.example         | 2026-12-03 | Open - not received | SUB-BMS-REV
+SUB-GEN     | Standby generator              | Tarn Generators        | orders@tarn-generators.example            | 2026-12-04 | Open - not received | SUB-GEN-REV

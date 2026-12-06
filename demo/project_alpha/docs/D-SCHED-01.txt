@@ -1,0 +1,22 @@
+doc_id: D-SCHED-01
+kind: schedule
+sender: Oakridge Build Group project controls
+sent_day: -7 (2026-11-30)
+subject: Project Alpha - Hall 2 baseline schedule extract (rev 3)
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+PROJECT ALPHA - HALL 2 BASELINE SCHEDULE EXTRACT (rev 3, data date 30 November 2026)
+Prepared by Oakridge Build Group project controls.
+Durations in calendar days. All links are finish-to-start with zero lag.
+Switchgear, transformer, UPS and energization durations come from the vendor and subcontractor letters and are not repeated here.
+
+Activity id  | Activity                 | Duration | Predecessor
+BUSWAY-FAB   | Busway fabrication       | 25       | SUB-BUSWAY-REV
+BUSWAY-INST  | Install busway           | 6        | BUSWAY-FAB
+TRAY-INST    | Install cable tray       | 15       | SUB-TRAY-REV
+LIGHT-INST   | Install lighting         | 10       | SUB-LIGHT-REV
+FA-INST      | Install fire alarm       | 12       | SUB-FA-REV
+BMS-INT      | BMS integration          | 10       | SUB-BMS-REV
+GEN-FAB      | Generator manufacturing  | 40       | SUB-GEN-REV
+GEN-INST     | Set generator            | 5        | GEN-FAB

@@ -1,0 +1,20 @@
+doc_id: D-BUSWAY-02
+kind: email
+sender: Rick Dawson <r.dawson@corvane-busway.example> (Inside Sales, Corvane Busway, Ohio, USA)
+sent_day: -1 (2026-12-06)
+subject: RE: Project Alpha busway - attic stock
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Rick Dawson, Inside Sales, Corvane Busway (Ohio, USA)
+To: Jordan Hale, Oakridge Build Group
+Date: 6 December 2026
+Subject: RE: Project Alpha busway - attic stock
+
+Jordan,
+
+Quick update on the owner's attic stock (spare plug-in units and tap boxes for the Hall 3 fit-out): the attic stock will ship 03/04.
+This is separate from the Hall 2 busway run, which is still waiting on your submittal.
+
+Thanks,
+Rick

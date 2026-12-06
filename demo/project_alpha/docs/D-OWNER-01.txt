@@ -1,0 +1,22 @@
+doc_id: D-OWNER-01
+kind: email
+sender: Sarah Whitlock <s.whitlock@halcyon-dc.example> (Owner's Project Manager, Halcyon Digital Infrastructure)
+sent_day: -21 (2026-11-16)
+subject: Project Alpha - Hall 2 energization date
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Sarah Whitlock, Owner's Project Manager, Halcyon Digital Infrastructure
+To: Jordan Hale, Project Manager, Oakridge Build Group (general contractor)
+Date: 16 November 2026
+Subject: Project Alpha - Hall 2 energization date
+
+Jordan,
+
+To confirm what we agreed at Tuesday's progress meeting: Hall 2 must be energized and commissioned no later than 12 March 2027.
+Our first tenant starts IT load-in the week after, and that date is fixed in their lease.
+
+Halls 1 and 3 are not affected by this note. Please flag any risk to the Hall 2 date as soon as you see it.
+
+Regards,
+Sarah

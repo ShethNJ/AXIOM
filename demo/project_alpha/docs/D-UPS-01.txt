@@ -1,0 +1,23 @@
+doc_id: D-UPS-01
+kind: email
+sender: Mei Lin Zhou <m.zhou@halden-power.example> (Account Manager, Halden Power Systems)
+sent_day: -1 (2026-12-06)
+subject: Project Alpha - UPS manufacturing slot and freight options
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Mei Lin Zhou, Account Manager, Halden Power Systems
+To: Jordan Hale, Oakridge Build Group
+Date: 6 December 2026
+Subject: Project Alpha - UPS manufacturing slot and freight options
+
+Hi Jordan,
+
+Good news: your UPS submittal is approved and manufacturing of the Hall 2 UPS modules begins on 7 December 2026.
+Manufacturing takes 30 calendar days. After manufacturing, standard sea and road freight to site takes 20 calendar days.
+
+If you want the UPS on site sooner, we can air-freight it for $40,000, which saves 12 days in transit.
+To hold the air-freight slot, booking must be confirmed by 17 December 2026.
+
+Kind regards,
+Mei Lin
