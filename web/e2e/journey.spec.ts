@@ -1,0 +1,206 @@
+/**
+ * The full user journey through the control tower against the real backend serving the built UI.
+ * Selectors are accessible roles / labels / visible text only (the pages are built by wUI-shell and wUI-pages
+ * against the brief, not against these tests). Expected values come from the API, never from this file.
+ *
+ * Steps are separate tests so the report says which step passes; steps after the Workspace build their
+ * precondition (a chase job) through the API, so one missing page does not hide the others.
+ */
+import type { Page, Response } from "@playwright/test";
+import { CHASE, approveViaCliChannel, createChaseJob, expect, test } from "./fixtures";
+
+const nav = (page: Page) => page.getByRole("navigation", { name: "Primary" });
+
+async function go(page: Page, label: RegExp, url: RegExp) {
+  await nav(page).getByRole("link", { name: label }).click();
+  await expect(page).toHaveURL(url);
+}
+
+const isPost = (suffix: string | RegExp) => (r: Response) =>
+  r.request().method() === "POST" && (typeof suffix === "string" ? new URL(r.url()).pathname.endsWith(suffix) : suffix.test(new URL(r.url()).pathname));
+
+const uid = (p: string) => `${p}-${Date.now().toString(36)}`;
+
+/** Select a job on the Activity page (a row, link or button that names its id). */
+async function openJob(page: Page, jobId: string) {
+  await page.goto("/activity");
+  await expect(page.getByRole("heading", { name: /activity/i }).first()).toBeVisible();
+  await page.getByText(jobId, { exact: false }).first().click();
+}
+
+test.describe("journey (live)", () => {
+  test("1. Control Tower shows Δ* and the binding chain", async ({ page, api }) => {
+    const sched = await (await api.get("/api/schedule")).json();
+    const ms = sched.milestones[0];
+    const chainIds = [
+      ...new Set(
+        (ms.binding_chain as { frm: string; to: string }[])
+          .flatMap((e) => [e.frm, e.to])
+          .map((n) => n.split(".")[0])
+          .filter((n) => n && n !== "Z"),
+      ),
+    ];
+    expect(chainIds.length).toBeGreaterThan(0);
+
+    await page.goto("/");
+    await expect(page.getByTestId("mode-badge")).toHaveText(/^LIVE · backend/);
+    await expect(page.getByRole("heading", { name: /control tower/i }).first()).toBeVisible();
+    // Δ* with the API's slip next to it
+    const delta = page.locator("section, article, [role=region], div").filter({ hasText: /Δ\*/ }).filter({ hasText: new RegExp(`\\b${ms.slip_days}\\b`) });
+    await expect(delta.first(), "a block showing Δ* with the API's slip").toBeVisible();
+    // the binding chain, with every activity of it
+    await expect(page.getByRole("heading", { name: /binding chain|critical (path|dependenc)/i }).first()).toBeVisible();
+    for (const id of chainIds) await expect(page.getByText(id).first(), `binding-chain activity ${id}`).toBeVisible();
+  });
+
+  test("2. Workspace: type a chase job, compile, run it", async ({ page }) => {
+    await page.goto("/");
+    await go(page, /AI Workspace/, /\/workspace$/);
+    const box = page.getByRole("textbox", { name: /job/i });
+    await box.fill(CHASE);
+    const compile = page.getByRole("button", { name: /compile|preview/i });
+    if (await compile.count()) {
+      const c = page.waitForResponse(isPost("/api/compile"));
+      await compile.first().click();
+      expect((await c).ok()).toBeTruthy();
+      await expect(page.getByText(/chase/i).first()).toBeVisible();
+    }
+    const run = page.waitForResponse(isPost("/api/jobs"));
+    await page.getByRole("button", { name: /^run|run job/i }).first().click();
+    const r = await run;
+    expect(r.ok()).toBeTruthy();
+    const { job_id } = await r.json();
+    expect(job_id).toBeTruthy();
+    await expect(page.getByText(job_id).first(), "the new job is listed").toBeVisible();
+    await expect(page.getByText(/waiting.?(for.)?approval|awaiting approval/i).first()).toBeVisible();
+  });
+
+  test("3. Evidence Explorer: inspect a quoted span", async ({ page, api }) => {
+    const sched = await (await api.get("/api/schedule")).json();
+    const project = await (await api.get("/api/project")).json();
+    const src = sched.milestones[0].binding_chain.flatMap((e: { sources: unknown[] }) => e.sources)[0] as {
+      doc_id: string;
+      quote: string;
+    };
+    const doc = project.documents.find((d: { doc_id: string }) => d.doc_id === src.doc_id);
+    await page.goto("/");
+    await go(page, /Evidence Explorer/, /\/evidence$/);
+    // open the document (by id or subject) if the page lists documents
+    const opener = page.getByRole("button", { name: new RegExp(`${src.doc_id}|${escapeRe(doc.subject)}`) })
+      .or(page.getByRole("tab", { name: new RegExp(`${src.doc_id}|${escapeRe(doc.subject)}`) }))
+      .or(page.getByRole("link", { name: new RegExp(`${src.doc_id}|${escapeRe(doc.subject)}`) }));
+    if (await opener.count()) await opener.first().click();
+    const mark = page.locator("mark", { hasText: src.quote.slice(0, 40) });
+    await expect(mark.first(), "the quoted span is highlighted").toBeVisible();
+    await mark.first().click();
+    await expect(page.getByText(src.doc_id).first(), "inspecting the span shows its source document").toBeVisible();
+  });
+
+  test("4. Judge Mode: move the deadline, recompute, see the diff", async ({ page, api }) => {
+    const sched = await (await api.get("/api/schedule")).json();
+    const required = sched.milestones[0].required_day as number;
+    await page.goto("/");
+    await go(page, /Judge Mode/, /\/judge$/);
+    const slider = page.getByRole("slider", { name: /deadline/i });
+    await expect(slider).toBeVisible();
+    const rec = page.waitForResponse(isPost("/api/recompute"));
+    await slider.focus();
+    for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
+    const r = await rec;
+    expect(r.ok(), await r.text()).toBeTruthy();
+    const body = r.request().postDataJSON();
+    expect(body.deadline_day, "the slider sends a moved deadline").not.toBe(required);
+    const out = await r.json();
+    expect(Object.values(out.diff as Record<string, { n_changed: number }>).some((d) => d.n_changed > 0)).toBeTruthy();
+    await expect(page.getByText(/before/i).first()).toBeVisible();
+    await expect(page.getByText(/after/i).first()).toBeVisible();
+    await expect(page.getByText(/changed|diff/i).first()).toBeVisible();
+  });
+
+  test("5. Activity: log in with the token, wrong prefix rejected, correct prefix approves", async ({ page, api, backend }) => {
+    const { jobId, planHash } = await createChaseJob(api, uid("e2e-approve"));
+    await openJob(page, jobId);
+    await page.getByLabel(/login token|one-time token|token/i).fill(backend.loginToken);
+    const login = page.waitForResponse(isPost("/api/session"));
+    await page.getByRole("button", { name: /log ?in|sign ?in/i }).click();
+    expect((await login).status()).toBe(200);
+    // the token is not kept anywhere in the page
+    const persisted = await page.evaluate(() => [document.cookie, JSON.stringify(localStorage), JSON.stringify(sessionStorage)].join("|"));
+    expect(persisted.includes(backend.loginToken), "token persisted in browser storage").toBe(false);
+    expect((await page.content()).includes(backend.loginToken), "token still in the DOM").toBe(false);
+
+    const prefix = page.getByLabel(/plan hash|hash prefix|first 8/i);
+    const approve = page.getByRole("button", { name: /^approve/i });
+    const wrong = planHash.startsWith("00000000") ? "ffffffff" : "00000000";
+    await prefix.fill(wrong);
+    let resp = page.waitForResponse(isPost(/\/approve$/));
+    await approve.click();
+    expect((await resp).status()).toBe(409);
+    await expect(page.getByText(/reject|does not match|doesn.t match|mismatch|current plan hash|not the current/i).first()).toBeVisible();
+    expect((await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox).toHaveLength(0);
+
+    await prefix.fill(planHash.slice(0, 8));
+    resp = page.waitForResponse(isPost(/\/approve$/));
+    await approve.click();
+    const ok = await resp;
+    expect(ok.status(), await ok.text()).toBe(200);
+    expect((await ok.json()).channel).toBe("web");
+    await expect(page.getByText(/approved/i).first()).toBeVisible();
+    expect((await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox.length).toBeGreaterThan(0);
+  });
+
+  test("6. New evidence through the job events API replans and invalidates the old approval", async ({ page, api, backend }) => {
+    const { jobId, planHash } = await createChaseJob(api, uid("e2e-evidence"));
+    await approveViaCliChannel(api, backend, jobId, planHash); // set-up: an approved plan
+    const samples = (await (await api.get("/api/evidence/samples")).json()).samples;
+    const doc = samples.find((s: { applies_to_project: boolean; document: unknown }) => s.applies_to_project && s.document).document;
+    const r = await api.post(`/api/jobs/${jobId}/events`, { data: { kind: "email_received", payload: { document: doc } } });
+    expect(r.ok(), await r.text()).toBeTruthy();
+    const out = await r.json();
+    expect.soft(out.replanned, "the plan changes after the vendor email").toBe(true);
+    expect
+      .soft(out.invalidated_approvals.map((a: { plan_hash: string }) => a.plan_hash), "the old approval is invalidated")
+      .toContain(planHash);
+    await openJob(page, jobId);
+    await expect(page.getByText(/invalidated/i).first(), "Activity shows the invalidated approval").toBeVisible();
+  });
+
+  test("7. Restart the job: resumed, no duplicate delivery", async ({ page, api, backend }) => {
+    const { jobId, planHash } = await createChaseJob(api, uid("e2e-restart"));
+    await approveViaCliChannel(api, backend, jobId, planHash);
+    const sent = (await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox.length;
+    expect(sent).toBeGreaterThan(0);
+    await openJob(page, jobId);
+    const rs = page.waitForResponse(isPost(/\/restart$/), { timeout: 120_000 });
+    await page.getByRole("button", { name: /restart/i }).first().click();
+    const r = await rs;
+    expect(r.ok(), await r.text()).toBeTruthy();
+    const out = await r.json();
+    expect(out.duplicate_messages).toBe(0);
+    expect(out.faithful).toBe(true);
+    await expect(page.getByText(/no duplicate|0 duplicate|duplicates?:?\s*0/i).first()).toBeVisible({ timeout: 30_000 });
+    expect((await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox.length).toBe(sent);
+  });
+});
+
+test.describe("journey (replay)", () => {
+  test("?replay=1 shows the REPLAY badge, calls no live API and cannot approve", async ({ page }) => {
+    const live: string[] = [];
+    page.on("request", (req) => {
+      const u = new URL(req.url());
+      if (u.pathname.startsWith("/api/")) live.push(`${req.method()} ${u.pathname}`);
+    });
+    await page.goto("/?replay=1");
+    await expect(page.getByTestId("mode-badge")).toHaveText(/^REPLAY/);
+    await go(page, /Activity/, /\/activity/);
+    await expect(page.getByTestId("mode-badge"), "replay survives in-app navigation").toHaveText(/^REPLAY/);
+    const approve = page.getByRole("button", { name: /approve/i });
+    await expect(approve.first(), "an approve control is present").toBeVisible();
+    for (const b of await approve.all()) await expect(b).toBeDisabled();
+    expect(live, "replay mode must not call the live API").toEqual([]);
+  });
+});
+
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
