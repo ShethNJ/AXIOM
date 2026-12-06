@@ -41,7 +41,9 @@ if chk.exists():
     rule(not bad, "independence: certificate checker does not import the solver")
 
 # 3. tests
-r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider"], cwd=ROOT)
+basetemp = ROOT / "var" / "pytest"  # repo-local: some Windows machines deny the default temp dir
+r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider",
+                    f"--basetemp={basetemp}"], cwd=ROOT)
 rule(r.returncode in (0, 5), "pytest")  # 5 = no tests collected
 
 # 4. demo verification
