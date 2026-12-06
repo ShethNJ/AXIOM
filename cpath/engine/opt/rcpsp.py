@@ -20,8 +20,13 @@ Model (OR-Tools CP-SAT):
   sum_finish (sum weight * finish over tasks with weight > 0; 0 if none).
 
 Warm start: `serial_sgs` (below; latest-finish-time priority, earliest-finishing feasible mode) is run on the
-same problem and given to CP-SAT as a hint. If CP-SAT finds nothing within the budget and the SGS schedule
-passes the production check, that schedule is returned as "feasible" (labelled as such) with CP-SAT's bound.
+same problem and given to CP-SAT as a hint. When it passes the production check and the objective is makespan,
+the horizon is tightened to its makespan (some optimal schedule finishes every task by then). If CP-SAT finds
+nothing within the budget, that checked schedule is returned as "feasible" with fallback="sgs-lft" and the
+best proven bound (CP-SAT's, or the precedence / resource-energy bound for makespan).
+"cpsat-rcpsp-cold" (same signature) uses no heuristic at all: no hint, no tightening, no fallback.
+Every result records deterministic_time (CP-SAT) and first_solution_s (wall seconds from the call to the first
+incumbent, via a solution callback; the SGS finish time when its schedule is the fallback).
 
 Status mapping: OPTIMAL -> "optimal" (bound = objective); FEASIBLE -> "feasible" with bound = ceil(CP-SAT best
 bound); INFEASIBLE -> "infeasible"; UNKNOWN -> SGS incumbent ("feasible") or "unknown"; MODEL_INVALID -> "error".
@@ -31,6 +36,7 @@ Inputs this solver cannot interpret (duplicate ids, unknown task or resource ref
 from __future__ import annotations
 
 import math
+import time
 from typing import Optional
 
 from cpath.engine.opt import dispatch
@@ -46,6 +52,7 @@ except ImportError:  # pragma: no cover - the dispatcher reports the missing sol
     ORTOOLS_VERSION = ""
 
 NAME = "cpsat-rcpsp"
+NAME_COLD = "cpsat-rcpsp-cold"  # no heuristic at all: no hint, no horizon tightening, no fallback
 WARM_START = "sgs-lft"
 
 
@@ -216,6 +223,9 @@ def _sol(status: str, **kw) -> SchedSolution:
 
 def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int = 0,
           warm_start: bool = True) -> SchedSolution:
+    """warm_start=False is the cold variant ("cpsat-rcpsp-cold"): no SGS, so no hint, no horizon tightening and
+    no fallback incumbent - CP-SAT alone."""
+    t_start = time.perf_counter()
     why = unsupported_reasons(p)
     if why:
         return _sol("unsupported", unsupported=why)
@@ -236,6 +246,18 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
     allowed = {t.id: [k for k in range(len(t.modes)) if k not in bad.get(t.id, [])] for t in p.tasks}
     if not p.tasks:
         return _sol("optimal", starts={}, modes={}, objective=0, bound=0, horizon_used=horizon, notes=notes)
+
+    sgs, sgs_ok, sgs_why = (serial_sgs(p) if warm_start else None), False, ""
+    sgs_s = round(time.perf_counter() - t_start, 4)
+    if sgs is not None:
+        sgs_ok, sgs_why, _ = dispatch.check(p, SchedSolution(status="feasible", starts=sgs[0], modes=sgs[1]))
+        sgs_ms = max(sgs[0][t.id] + t.modes[sgs[1][t.id]].duration for t in p.tasks)
+        if sgs_ok and sgs_ms > horizon:
+            sgs_ok, sgs_why = False, f"finishes at {sgs_ms} > horizon {horizon}"
+        if sgs_ok and p.objective == "makespan" and sgs_ms < horizon:
+            horizon = sgs_ms  # some optimal schedule finishes every task by the incumbent's makespan
+            notes.append(f"horizon tightened to {horizon}, the makespan of the checked {WARM_START} schedule "
+                         "(valid for the makespan objective)")
 
     m = cp_model.CpModel()
     S, E, P = {}, {}, {}
@@ -305,24 +327,24 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
     if obj_var is not None:
         m.Minimize(obj_var)
 
-    sgs = None
     warm = None
-    if warm_start:
-        sgs = serial_sgs(p)
-        if sgs is not None:
-            st, md = sgs
-            for i, v in st.items():
-                m.AddHint(S[i], v)
-                if isinstance(P[i], dict):
-                    for k, lit in P[i].items():
-                        m.AddHint(lit, 1 if k == md[i] else 0)
-            warm = WARM_START
+    if sgs is not None:
+        st, md = sgs
+        for i, v in st.items():
+            m.AddHint(S[i], v)
+            if isinstance(P[i], dict):
+                for k, lit in P[i].items():
+                    m.AddHint(lit, 1 if k == md[i] else 0)
+        warm = WARM_START
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = float(budget_s)
     solver.parameters.num_workers = int(workers)
     solver.parameters.random_seed = int(seed)
-    code = solver.Solve(m)
+    cb = _FirstSolution(t_start)
+    code = solver.Solve(m, cb)
+    notes.append(f"CP-SAT {solver.StatusName(code)}: wall {solver.wall_time:.3f}s, "
+                 f"deterministic time {solver.deterministic_time:.3f}")
 
     simple = makespan_lower_bound(p) if p.objective == "makespan" else None
 
@@ -345,7 +367,8 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
                 md[t.id] = next(k for k, lit in P[t.id].items() if solver.Value(lit))
         return st, md
 
-    common = dict(horizon_used=horizon, warm_start=warm)
+    common = dict(horizon_used=horizon, warm_start=warm, deterministic_time=round(solver.deterministic_time, 4),
+                  first_solution_s=cb.first_s)
     if code == cp_model.OPTIMAL:
         st, md = extract()
         obj = int(round(solver.ObjectiveValue())) if obj_var is not None else 0
@@ -368,18 +391,38 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
     if sgs is not None:
         st, md = sgs
         ok, detail, obj = dispatch.check(p, SchedSolution(status="feasible", starts=st, modes=md))
-        if ok:
+        if ok and sgs_ok:
             return _sol("feasible", starts=st, modes=md, objective=obj, bound=bound(),
                         notes=notes + [f"CP-SAT found no schedule within {budget_s}s; returning the {WARM_START} "
-                                       "warm-start schedule (checked), optimality not proved"], **common)
-        notes.append(f"{WARM_START} schedule violates a constraint ({detail}); not returned")
+                                       "warm-start schedule (checked), optimality not proved"],
+                        **{**common, "first_solution_s": sgs_s, "fallback": WARM_START})
+        notes.append(f"{WARM_START} schedule violates a constraint ({detail if not ok else sgs_why}); not returned")
     return _sol("unknown", bound=bound(), notes=notes + [f"no schedule found and no proof within {budget_s}s"],
                 **common)
+
+
+class _FirstSolution(cp_model.CpSolverSolutionCallback if cp_model is not None else object):
+    """Records the wall time (from the start of solve) of CP-SAT's first incumbent."""
+
+    def __init__(self, t0: float):
+        super().__init__()
+        self.t0, self.first_s = t0, None
+
+    def on_solution_callback(self) -> None:
+        if self.first_s is None:
+            self.first_s = round(time.perf_counter() - self.t0, 4)
 
 
 def _registered(p, budget_s, workers, seed, warm_start):
     return solve(p, budget_s, workers, seed, warm_start)
 
 
+def _registered_cold(p, budget_s, workers, seed, warm_start):
+    sol = solve(p, budget_s, workers, seed, False)
+    sol.solver = f"{NAME_COLD}/{ORTOOLS_VERSION}"
+    return sol
+
+
 if cp_model is not None:
     dispatch.register(NAME, _registered)
+    dispatch.register(NAME_COLD, _registered_cold)

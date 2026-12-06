@@ -41,7 +41,10 @@ def test_hand_makespan_optimum():
     sol = _solve(p)
     assert (sol.status, sol.objective, sol.bound, sol.gap_proven) == ("optimal", 7, 7, 0.0)
     assert sol.warm_start == "sgs-lft"
-    assert sol.horizon_used == 11  # derived: 0 release + 3 + 2 + 2 + 4, no lags
+    assert sol.notes[0].startswith("horizon 11 (derived")  # 0 release + 3 + 2 + 2 + 4, no lags
+    # the checked warm start (LFT order: A, D, B, C -> 9) tightens the makespan horizon
+    assert sol.horizon_used == 9 and any("tightened to 9" in n for n in sol.notes)
+    assert _solve(p, warm_start=False).horizon_used == 11
     assert rcpsp.makespan_lower_bound(p) == 7
 
 
@@ -197,8 +200,28 @@ def test_timeout_returns_checked_incumbent_with_bound():
     assert sol.bound is not None and sol.bound <= sol.objective and sol.bound >= rcpsp.makespan_lower_bound(p)
     assert sol.gap_proven == round((sol.objective - sol.bound) / sol.objective, 6)
     assert any("optimality not proved" in n for n in sol.notes)
+    if sol.fallback is not None:  # CP-SAT had nothing yet: the SGS incumbent is labelled as such
+        assert sol.fallback == "sgs-lft" and any("warm-start schedule" in n for n in sol.notes)
+    assert sol.first_solution_s is not None and sol.deterministic_time is not None
     sol2 = _solve(p, budget=1.0)
     assert sol2.status in ("feasible", "optimal") and sol2.objective <= sol.objective
+
+
+def test_cold_variant_uses_no_heuristic():
+    p = _random_rcpsp(n=40, seed=2)
+    cold = D.solve(p, budget_s=5, engine="cpsat-rcpsp-cold", workers=W)
+    assert cold.solver.startswith("cpsat-rcpsp-cold/") and cold.warm_start is None and cold.fallback is None
+    assert cold.horizon_used == rcpsp.derive_horizon(p) and cold.checked
+    assert not any("tightened" in n for n in cold.notes)
+    assert cold.first_solution_s is not None and cold.deterministic_time is not None
+    warm = _solve(p, budget=5)
+    assert warm.warm_start == "sgs-lft" and warm.horizon_used <= cold.horizon_used
+    # no budget and no heuristic: nothing to return, and nothing is pretended
+    big = _random_rcpsp()
+    sol = D.solve(big, budget_s=0.0, engine="cpsat-rcpsp-cold", workers=W)
+    assert sol.status in ("unknown", "feasible") and sol.fallback is None
+    if sol.status == "unknown":
+        assert not sol.starts
 
 
 def test_sgs_is_feasible_on_its_own():
