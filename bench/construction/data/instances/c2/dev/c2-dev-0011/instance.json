@@ -1,0 +1,56 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "SWBD",
+    "aliases": [
+     "switchboard",
+     "main switchboard"
+    ],
+    "activities": {
+     "delivery": "SWBD-DEL"
+    }
+   },
+   {
+    "key": "CHLR",
+    "aliases": [
+     "chiller",
+     "chillers"
+    ],
+    "activities": {
+     "delivery": "CHLR-DEL"
+    }
+   },
+   {
+    "key": "GEN",
+    "aliases": [
+     "generator",
+     "generators"
+    ],
+    "activities": {
+     "delivery": "GEN-DEL"
+    }
+   },
+   {
+    "key": "AHU",
+    "aliases": [
+     "AHU",
+     "AHUs",
+     "air handling units"
+    ],
+    "activities": {
+     "delivery": "AHU-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "glenrock-swbd.example": "vendor",
+  "coldwater-chlr.example": "vendor",
+  "juniper-gen.example": "vendor",
+  "arcfield-ahu.example": "vendor"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0002",
+ "name": "CIB c2-dev-0002 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-pump.example> (Sales, Brightmoor Pump Skids)",
+   "sent_day": -13,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the pump skids arrive on site on 25 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@coldwater-gen.example> (Sales, Coldwater Generators)",
+   "sent_day": -10,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the generators on site on 15 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@coldwater-gen.example> (Sales, Coldwater Generators)",
+   "sent_day": -3,
+   "subject": "Generators delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the generators are now expected on site on 12 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-pump.example> (Sales, Brightmoor Pump Skids)",
+   "sent_day": -12,
+   "subject": "Correction: Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the pump skids will arrive on site on 18 April 2027, not 25 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-xfmr.example> (Sales, Eastvale Transformers)",
+   "sent_day": -3,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transformers are now expected on site on 8 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-xfmr.example> (Sales, Eastvale Transformers)",
+   "sent_day": -12,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the transformers on site on 17 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-ats.example> (Sales, Dunmore Transfer Switches)",
+   "sent_day": -4,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transfer switches are now expected on site on 8 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M08",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-ats.example> (Sales, Dunmore Transfer Switches)",
+   "sent_day": -8,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transfer switches arrive on site on 4 March 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

@@ -1,0 +1,7 @@
+From: Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)
+Subject: ETA fire alarm panels
+Sent: project day -16
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Our ETA for the fire alarm panels on site is 26 February 2027.

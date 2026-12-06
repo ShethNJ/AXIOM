@@ -1,0 +1,55 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "XFMR",
+    "aliases": [
+     "transformer",
+     "transformers"
+    ],
+    "activities": {
+     "delivery": "XFMR-DEL"
+    }
+   },
+   {
+    "key": "CT",
+    "aliases": [
+     "cooling tower",
+     "cooling towers"
+    ],
+    "activities": {
+     "delivery": "CT-DEL"
+    }
+   },
+   {
+    "key": "ATS",
+    "aliases": [
+     "transfer switch",
+     "transfer switches"
+    ],
+    "activities": {
+     "delivery": "ATS-DEL"
+    }
+   },
+   {
+    "key": "FAP",
+    "aliases": [
+     "fire alarm panel",
+     "fire alarm panels"
+    ],
+    "activities": {
+     "delivery": "FAP-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "ironbay-xfmr.example": "vendor",
+  "dunmore-ct.example": "vendor",
+  "juniper-ats.example": "vendor",
+  "arcfield-fap.example": "vendor"
+ }
+}

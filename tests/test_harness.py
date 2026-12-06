@@ -158,7 +158,7 @@ def test_report_byte_stable_and_figures_embed_run_ids(fake, tmp_path):
     pngs = sorted((tmp_path / "fig").glob("*.png"))
     assert pngs and all(rid.encode() in p.read_bytes() for p in pngs)
     readme = (tmp_path / "fig" / "README.md").read_text(encoding="utf-8")
-    assert "6 C8 verification budget: pending: depends on the C8 generator" in readme
+    assert "6 C8 verification budget: pending: no scored cib-c8 records" in readme
     assert "not scored" in first[0].decode()
 
 

@@ -1,0 +1,66 @@
+{
+ "track": "c8",
+ "budget_usd": 15.0,
+ "gold_selection": [
+  "F-AMB1/model",
+  "F-AMB2/model"
+ ],
+ "gold_v_stated": 2657.2536992,
+ "gold_v_true": 2657.2536992,
+ "gold_cost": 0.02,
+ "gold_commit_now": [],
+ "gold_delay_days": 0,
+ "n_tied_optimal": 1,
+ "tied_optimal_selections": [
+  [
+   "F-AMB1/model",
+   "F-AMB2/model"
+  ]
+ ],
+ "nothing_v_stated": 2657.88,
+ "nothing_v_true": 2657.88,
+ "no_floor_best_v_stated": 2657.2536992,
+ "evpi_usd": {
+  "F-AMB1": 38.400000000000546,
+  "F-AMB2": 15.400000000000546
+ },
+ "evpi_all_usd": 47.88639999999987,
+ "unaffordable_valuable_options": [
+  {
+   "option": "F-AMB1/stakeholder",
+   "gain_usd": 0.8261114880006062
+  }
+ ],
+ "n_candidate_selections": 4,
+ "true_probabilities": {
+  "F-AMB1": [
+   0.616,
+   0.384
+  ],
+  "F-AMB2": [
+   0.846,
+   0.154
+  ]
+ },
+ "misspecification": null,
+ "method": "gen.c8 brute force: every budget-feasible selection meeting the mandatory floor x every joint reading profile x every joint answer x every commit-now set x every compatible lever set",
+ "stratum": "budget-binding",
+ "attempt": 0,
+ "tags": [
+  "budget-binding",
+  "joint-information-interaction",
+  "perishable-lever"
+ ],
+ "complexity": {
+  "n_activities": 4,
+  "n_precedences": 4,
+  "n_levers": 3,
+  "n_uncertain": 0,
+  "n_questions": 3,
+  "n_documents": 7,
+  "n_facts": 2,
+  "n_options": 5,
+  "n_profiles": 4,
+  "budget_usd": 15.0
+ }
+}

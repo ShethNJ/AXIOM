@@ -1,0 +1,9 @@
+From: Sales Desk <sales@arcfield-ups.example> (Sales, Arcfield Ups Modules)
+Subject: Order acknowledgement.
+Sent: project day -9
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the UPS modules on site on 29 April 2027.

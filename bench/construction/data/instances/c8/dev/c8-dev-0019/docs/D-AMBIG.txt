@@ -1,0 +1,11 @@
+From: Document control <control@example.invalid>
+Subject: Items that can be read more than one way
+Sent: project day 0
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+The engineering review status gating A01 (Transformer delivery) is unclear: approved means 20 days; approved as noted (rework) means 28 days; revise and resubmit means 35 days.
+The engineering review status gating A06 (Energization) is unclear: approved means 19 days; approved as noted (rework) means 24 days.
+The engineering review status gating A02 (BMS points) is unclear: approved means 21 days; approved as noted (rework) means 28 days.
+The engineering review status gating A04 (UPS install) is unclear: approved means 27 days; approved as noted (rework) means 34 days.
+

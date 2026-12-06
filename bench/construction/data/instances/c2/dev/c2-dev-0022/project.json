@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0022",
+ "name": "CIB c2-dev-0022 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-ups.example> (Sales, Brightmoor Ups Modules)",
+   "sent_day": -7,
+   "subject": "Correction: Ups Modules delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the UPS modules will arrive on site on 6 March 2027, not 3 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@coldwater-ahu.example> (Sales, Coldwater Ahus)",
+   "sent_day": -17,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the AHUs arrive on site on 12 May 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@coldwater-ahu.example> (Sales, Coldwater Ahus)",
+   "sent_day": -15,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the AHUs are now expected on site on 26 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-ups.example> (Sales, Brightmoor Ups Modules)",
+   "sent_day": -12,
+   "subject": "Ups Modules delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the UPS modules arrive on site on 3 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-fap.example> (Sales, Glenrock Fire Alarm Panels)",
+   "sent_day": -16,
+   "subject": "Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the fire alarm panels arrive on site on 22 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-fap.example> (Sales, Glenrock Fire Alarm Panels)",
+   "sent_day": -5,
+   "subject": "Correction: Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the fire alarm panels will arrive on site on 2 March 2027, not 22 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Site Team <site@harbor-gc.example> (general contractor site team)",
+   "sent_day": -2,
+   "subject": "Re: Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nThanks, we are planning around this. Please keep us posted.\n\nOn 18 Dec 2026, Sales Desk <sales@coldwater-ahu.example> wrote:\n> Current estimate: the AHUs arrive on site on 12 May 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

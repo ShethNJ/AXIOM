@@ -1,0 +1,9 @@
+From: Sales Desk <sales@brightmoor-ats.example> (Sales, Brightmoor Transfer Switches)
+Subject: Order acknowledgement.
+Sent: project day -1
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the transfer switches on site on 20 March 2027.
