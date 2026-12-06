@@ -28,6 +28,7 @@
   --ring: #b45309;
   --chart-grid: #e7e5e4;
   --chart-neutral: #78716c;
+  --chart-accent: #d97706; /* validated: L in band, >= 3:1 on both surfaces (dataviz validator) */
   --radius: 0.5rem;
 }
 
@@ -51,6 +52,7 @@
   --ring: #fbbf24;
   --chart-grid: #2e2a27;
   --chart-neutral: #a8a29e;
+  --chart-accent: #d97706;
 }
 
 @theme inline {
@@ -71,6 +73,9 @@
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-ring: var(--ring);
+  --color-chart-accent: var(--chart-accent);
+  --color-chart-neutral: var(--chart-neutral);
+  --color-chart-grid: var(--chart-grid);
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
