@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "job-641ee4fbda",
+  "text": "Chase every submittal more than a week late",
+  "objective": "chase",
+  "status": "waiting_approval",
+  "updated_at": "2026-12-06T17:58:34+00:00"
+ },
+ {
+  "job_id": "job-aeca57b967",
+  "text": "Monitor the approved Hall 2 plan and alert me if P(on time) drops below 80%",
+  "objective": "monitor",
+  "status": "needs_human",
+  "updated_at": "2026-12-06T17:58:34+00:00"
+ },
+ {
+  "job_id": "job-69929cac46",
+  "text": "Why is Hall 2 late?",
+  "objective": "diagnose_only",
+  "status": "done",
+  "updated_at": "2026-12-06T17:58:31+00:00"
+ }
+]

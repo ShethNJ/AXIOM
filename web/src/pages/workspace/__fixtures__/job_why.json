@@ -1,0 +1,218 @@
+{
+ "job_id": "job-69929cac46",
+ "envelope": {
+  "run_id": "becf52e10a4d",
+  "analyzer": "diagnose",
+  "result": {
+   "milestones": [
+    {
+     "milestone_id": "ENERGIZE-H2",
+     "required_day": 95,
+     "earliest_day": 102,
+     "slip_days": 7,
+     "feasible": false,
+     "binding_chain": [
+      {
+       "kind": "release",
+       "frm": "SUB-SWGR-SD-REV.s",
+       "to": "Z",
+       "weight": 0,
+       "description": "SUB-SWGR-SD-REV cannot start before day 0",
+       "sources": [
+        {
+         "doc_id": "D-EOR-01",
+         "start": 402,
+         "end": 464,
+         "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+        },
+        {
+         "doc_id": "D-EOR-01",
+         "start": 785,
+         "end": 834,
+         "quote": "no review can start before Monday 7 December 2026"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SUB-SWGR-SD-REV.f",
+       "to": "SUB-SWGR-SD-REV.s",
+       "weight": -10,
+       "description": "SUB-SWGR-SD-REV takes 10 days",
+       "sources": [
+        {
+         "doc_id": "D-EOR-01",
+         "start": 402,
+         "end": 464,
+         "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+        },
+        {
+         "doc_id": "D-EOR-01",
+         "start": 785,
+         "end": 834,
+         "quote": "no review can start before Monday 7 December 2026"
+        }
+       ]
+      }
+     ],
+     "certificate": {
+      "kind": "infeasible",
+      "claim": "ENERGIZE-H2 cannot finish by day 95: the chain SUB-SWGR-SD-REV(10) -> SWGR-FAB(56) -> SWGR-FAT(5) -> SWGR-SHIP(14) -> SWGR-INST(10) -> ENERGIZE-H2(7) needs 102 days {milestone: ENERGIZE-H2}",
+      "constraints": [
+       {
+        "kind": "deadline",
+        "frm": "Z",
+        "to": "ENERGIZE-H2.f",
+        "weight": 95,
+        "description": "ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95",
+        "sources": [
+         {
+          "doc_id": "D-OWNER-01",
+          "start": 374,
+          "end": 443,
+          "quote": "Hall 2 must be energized and commissioned no later than 12 March 2027"
+         }
+        ]
+       },
+       {
+        "kind": "duration",
+        "frm": "ENERGIZE-H2.f",
+        "to": "ENERGIZE-H2.s",
+        "weight": -7,
+        "description": "ENERGIZE-H2 takes 7 days",
+        "sources": [
+         {
+          "doc_id": "D-ELEC-01",
+          "start": 748,
+          "end": 808,
+          "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+         }
+        ]
+       }
+      ],
+      "total": -7,
+      "schedule": null
+     },
+     "p_on_time": null,
+     "p_on_time_lcb": null
+    }
+   ],
+   "program": {
+    "job_id": "job-69929cac46",
+    "raw_text": "Why is Hall 2 late?",
+    "objective": "diagnose_only",
+    "constraints": [
+     {
+      "type": "scope",
+      "packages": [],
+      "halls": [
+       "Hall 2"
+      ]
+     }
+    ],
+    "confidence": 1.0,
+    "compiler": "rules",
+    "sub_jobs": []
+   }
+  },
+  "sources": [
+   {
+    "doc_id": "D-EOR-01",
+    "start": 402,
+    "end": 464,
+    "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+   },
+   {
+    "doc_id": "D-EOR-01",
+    "start": 785,
+    "end": 834,
+    "quote": "no review can start before Monday 7 December 2026"
+   },
+   {
+    "doc_id": "D-SWGR-01",
+    "start": 419,
+    "end": 520,
+    "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study"
+   },
+   {
+    "doc_id": "D-SWGR-01",
+    "start": 370,
+    "end": 414,
+    "quote": "Fabrication takes 8 weeks (56 calendar days)"
+   },
+   {
+    "doc_id": "D-SWGR-01",
+    "start": 525,
+    "end": 602,
+    "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+   },
+   {
+    "doc_id": "D-SWGR-01",
+    "start": 607,
+    "end": 668,
+    "quote": "Road freight to site: 14 calendar days after a successful FAT"
+   },
+   {
+    "doc_id": "D-ELEC-01",
+    "start": 375,
+    "end": 440,
+    "quote": "Each installation starts when its equipment is delivered to site."
+   },
+   {
+    "doc_id": "D-ELEC-01",
+    "start": 444,
+    "end": 504,
+    "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+   },
+   {
+    "doc_id": "D-ELEC-01",
+    "start": 809,
+    "end": 963,
+    "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete."
+   },
+   {
+    "doc_id": "D-ELEC-01",
+    "start": 748,
+    "end": 808,
+    "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+   }
+  ],
+  "confidence": 1.0,
+  "needs_human": false,
+  "reason": null,
+  "checks": [
+   {
+    "check": "certificate:infeasible:ENERGIZE-H2",
+    "passed": true,
+    "detail": "13-edge cycle, total -7 < 0, tight; chain and 102 days re-derived"
+   },
+   {
+    "check": "certificate:min_relaxation:ENERGIZE-H2",
+    "passed": true,
+    "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7"
+   },
+   {
+    "check": "certificate:min_relaxation:joint",
+    "passed": true,
+    "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7"
+   },
+   {
+    "check": "certificate:infeasible:conflict1",
+    "passed": true,
+    "detail": "13-edge cycle, total -7 < 0"
+   },
+   {
+    "check": "scope",
+    "passed": true,
+    "detail": "scope halls=['Hall 2'] packages=[] all in project"
+   }
+  ],
+  "usage": [],
+  "assumptions": [
+   "deterministic nominal durations",
+   "float is relative to milestone required days; activities with no path to a milestone are unconstrained"
+  ],
+  "optimality_scope": "",
+  "specialist_calls": []
+ }
+}

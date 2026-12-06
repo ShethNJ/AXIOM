@@ -1,0 +1,241 @@
+{
+ "job_store": "job-641ee4fbda",
+ "job_id": "job-641ee4fbda",
+ "actions": [
+  {
+   "n": 1,
+   "step": 0,
+   "kind": "job_created",
+   "detail": {
+    "events_available": 0,
+    "raw_text": "Chase every submittal more than a week late"
+   }
+  },
+  {
+   "n": 2,
+   "step": 1,
+   "kind": "init",
+   "detail": {
+    "submittals": 10,
+    "today": 0
+   }
+  },
+  {
+   "n": 3,
+   "step": 2,
+   "kind": "assess_risk",
+   "detail": {
+    "activities": 28,
+    "error": null
+   }
+  },
+  {
+   "n": 4,
+   "step": 3,
+   "kind": "plan",
+   "detail": {
+    "chases": [
+     "chase:SUB-SWGR-SD",
+     "chase:SUB-SWGR-CS",
+     "chase:SUB-XFMR",
+     "chase:SUB-BUSWAY",
+     "chase:SUB-TRAY",
+     "chase:SUB-LIGHT",
+     "chase:SUB-FA"
+    ],
+    "invalidated_approvals": [],
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "previous_hash": null,
+    "why": "initial plan"
+   }
+  },
+  {
+   "n": 5,
+   "step": 3,
+   "kind": "report",
+   "detail": {
+    "at_risk_count": 3,
+    "contacts_made": 0,
+    "status": "waiting_approval"
+   }
+  },
+  {
+   "n": 6,
+   "step": 3,
+   "kind": "restart",
+   "detail": {
+    "events_available": 1,
+    "resumed_at_step": 3,
+    "status": "waiting_approval"
+   }
+  },
+  {
+   "n": 7,
+   "step": 4,
+   "kind": "ingest_event",
+   "detail": {
+    "action_id": "*",
+    "approval": "active",
+    "kind": "approval_given",
+    "seq": 1
+   }
+  },
+  {
+   "n": 8,
+   "step": 5,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-SWGR-SD",
+    "approved_by": "human (web session)",
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "to": "submittals@northbridge-switchgear.example"
+   }
+  },
+  {
+   "n": 9,
+   "step": 6,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-SWGR-SD",
+    "outcome": "delivered",
+    "to": "submittals@northbridge-switchgear.example"
+   }
+  },
+  {
+   "n": 10,
+   "step": 7,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-SWGR-CS",
+    "approved_by": "human (web session)",
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "to": "submittals@northbridge-switchgear.example"
+   }
+  },
+  {
+   "n": 11,
+   "step": 8,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-SWGR-CS",
+    "outcome": "delivered",
+    "to": "submittals@northbridge-switchgear.example"
+   }
+  },
+  {
+   "n": 12,
+   "step": 9,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-XFMR",
+    "approved_by": "human (web session)",
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "to": "orders@kestrel-transformers.example"
+   }
+  },
+  {
+   "n": 13,
+   "step": 10,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-XFMR",
+    "outcome": "delivered",
+    "to": "orders@kestrel-transformers.example"
+   }
+  },
+  {
+   "n": 14,
+   "step": 11,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-BUSWAY",
+    "approved_by": "human (web session)",
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "to": "submittals@corvane-busway.example"
+   }
+  },
+  {
+   "n": 15,
+   "step": 12,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-BUSWAY",
+    "outcome": "delivered",
+    "to": "submittals@corvane-busway.example"
+   }
+  },
+  {
+   "n": 16,
+   "step": 13,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-TRAY",
+    "approved_by": "human (web session)",
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "to": "docs@linfield-tray.example"
+   }
+  },
+  {
+   "n": 17,
+   "step": 14,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-TRAY",
+    "outcome": "delivered",
+    "to": "docs@linfield-tray.example"
+   }
+  },
+  {
+   "n": 18,
+   "step": 15,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-LIGHT",
+    "approved_by": "human (web session)",
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "to": "submittals@brightmoor-lighting.example"
+   }
+  },
+  {
+   "n": 19,
+   "step": 16,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-LIGHT",
+    "outcome": "delivered",
+    "to": "submittals@brightmoor-lighting.example"
+   }
+  },
+  {
+   "n": 20,
+   "step": 17,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-FA",
+    "approved_by": "human (web session)",
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "to": "projects@sentra-safety.example"
+   }
+  },
+  {
+   "n": 21,
+   "step": 18,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-FA",
+    "outcome": "delivered",
+    "to": "projects@sentra-safety.example"
+   }
+  },
+  {
+   "n": 22,
+   "step": 18,
+   "kind": "report",
+   "detail": {
+    "at_risk_count": 3,
+    "contacts_made": 7,
+    "status": "done"
+   }
+  }
+ ]
+}

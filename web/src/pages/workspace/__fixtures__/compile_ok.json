@@ -1,0 +1,25 @@
+{
+ "ok": true,
+ "program": {
+  "job_id": "job-641ee4fbda",
+  "raw_text": "Chase every submittal more than a week late",
+  "objective": "chase",
+  "constraints": [
+   {
+    "type": "contact_policy",
+    "rule": "all_overdue",
+    "overdue_days": 7
+   },
+   {
+    "type": "approval_required",
+    "action_kind": "send_email"
+   }
+  ],
+  "confidence": 1.0,
+  "compiler": "rules",
+  "sub_jobs": []
+ },
+ "needs_human": false,
+ "reason": null,
+ "question": null
+}
