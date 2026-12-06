@@ -20,5 +20,15 @@
  "latency_s": 18.4,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**08:00 GMT on 2010-06-24**, assuming Sarah can pause the assessment for lunch. She can spend 00:00–03:00 on the assessment, take lunch from 03:00–04:00, and finish the assessment at 05:00. She can then complete the research from 05:00–07:00 and draft the outline from 07:00–08:00. This is the earliest finish because the tasks require seven hours of work and Michael’s shift starts at 13:00 GMT.\n\nIf each task must be completed in one uninterrupted block, the earliest finish is **14:00 GMT that day**. Sarah can do the research from 00:00–02:00 and the assessment from 04:00–08:00, then Michael can draft the outline from 13:00–14:00."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2010-06-24 14:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

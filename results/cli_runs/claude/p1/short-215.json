@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2020-03-18 10:00 GMT. Ben (01:00-09:00 GMT, lunch 05:00-07:00 GMT) does one 4-hour task 01:00-05:00 GMT, Dr. Sharma (05:00-13:00 GMT, lunch 10:00-12:00 GMT) does the other 4-hour task 05:00-09:00 GMT, then Dr. Sharma does the microscope setup and pilot test 09:00-10:00 GMT."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2020-03-18 10:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

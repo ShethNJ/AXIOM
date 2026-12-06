@@ -20,5 +20,15 @@
  "latency_s": 34.8,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest completion date is **Thursday, December 8, 2022**. Ben can compile the wage data and select the states on December 3–4. Dr. Sharma can gather the employment data on December 5–6 while Ben rests. With both stages complete, Ben can run the DiD regression and draft the preliminary report on December 7–8."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2022-12-08 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

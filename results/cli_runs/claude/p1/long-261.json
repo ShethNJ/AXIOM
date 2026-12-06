@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_02",
  "tool_uses_reported": 4,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2013-08-23. Priya designs the schematic Aug 19-21, David procures components/finalizes PCB on Aug 19, and David assembles and tests the prototype Aug 22-23."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2013-08-23 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

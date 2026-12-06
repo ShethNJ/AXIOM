@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2015-08-24. Ben recruits patients Fri Aug 21 - Sun Aug 23 (3 days), Dr. Vance finalizes materials on Fri Aug 21, and Dr. Vance delivers the initial modules on Mon Aug 24."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2015-08-24 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

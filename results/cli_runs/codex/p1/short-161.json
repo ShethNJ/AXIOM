@@ -20,5 +20,15 @@
  "latency_s": 14.2,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest completion is **12:00 GMT on 2017-12-10**.\n\n- **00:00–03:00 GMT** — Sarah identifies the headline and link HTML structures.\n- **03:00–06:00 GMT** — Sarah takes her required three-hour gap, including her meal break from 03:00 to 04:00 GMT.\n- **06:00–08:00 GMT** — Sarah builds and tests the scraper.\n- **10:00–12:00 GMT** — David implements the CSV export as soon as his workday begins.\n\nSarah’s shift ends at 08:00 GMT, and David needs two hours for the export, so noon is the earliest possible finish."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2017-12-10 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

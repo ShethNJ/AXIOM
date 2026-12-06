@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2023-02-25. Sarah finalizes load specs Thu Feb 23 - Fri Feb 24 while Ben selects the bearing type Thu Feb 23 - Fri Feb 24; Sarah then does the load rating calculation and shortlist on Sat Feb 25."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2023-02-25 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

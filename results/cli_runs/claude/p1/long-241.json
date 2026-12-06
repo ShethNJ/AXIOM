@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_02",
  "tool_uses_reported": 4,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2017-05-03. Prof. Sharma analyzes radio coverage Apr 29-30, Ben selects and preps podcast episodes on Mon May 1, and the synthesis is done on May 3 (either person, after their required breaks)."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2017-05-03 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

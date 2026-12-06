@@ -20,5 +20,15 @@
  "latency_s": 14.0,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**Wednesday, May 3, 2017.** Prof. Sharma can analyze the radio coverage on Saturday and Sunday, April 29–30. Ben can prepare the podcast episodes on Monday, May 1. Tuesday is too early for either person to start synthesis. By Wednesday, Prof. Sharma has had her required two days off and Ben has had his required one, so either can complete the one-day synthesis."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2017-05-03 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

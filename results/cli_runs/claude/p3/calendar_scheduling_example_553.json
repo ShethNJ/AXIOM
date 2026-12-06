@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "Here is the proposed time: Monday, 9:00 - 9:30"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "solved": 1.0
+  },
+  "detail": "official compute_solve_rate; gold=Here is the proposed time: Monday, 9:00 - 9:30"
+ }
 }

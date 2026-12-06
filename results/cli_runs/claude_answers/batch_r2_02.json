@@ -1,0 +1,9 @@
+[
+ {"suite": "cib-c3", "item_id": "c3-heldout-0009", "answer": "{\"plan\": [\"O6\"], \"zero_impact\": [\"O2\", \"O3\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0022", "answer": "{\"plan\": [\"O1\", \"O2\", \"O3\"], \"zero_impact\": [\"O1\", \"O4\", \"O5\", \"O6\", \"O7\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0011", "answer": "{\"plan\": null, \"zero_impact\": [\"O2\", \"O5\", \"O6\", \"O7\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0021", "answer": "{\"plan\": [\"O5\", \"O6\"], \"zero_impact\": [\"O1\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0000", "answer": "{\"plan\": null, \"zero_impact\": [\"O1\", \"O2\", \"O3\", \"O4\", \"O5\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0017", "answer": "{\"plan\": [\"O2\"], \"zero_impact\": [\"O3\", \"O4\", \"O6\", \"O7\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0024", "answer": "{\"plan\": [\"O6\"], \"zero_impact\": [\"O2\", \"O7\"]}"}
+]

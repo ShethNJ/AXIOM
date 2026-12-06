@@ -213,6 +213,52 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return (round(100 * (c - h), 1), round(100 * (c + h), 1))
 
 
+def normalise_p3(text: str) -> str:
+    """Post-hoc FORMAT normalisation for Natural Plan answers (diagnostic only; the primary score is official)."""
+    import re
+
+    t = re.sub(r"\s*[–—-]\s*", " - ", text or "")
+    m = re.findall(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+(\d{1,2}:\d{2}) - (\d{1,2}:\d{2})", t)
+    if not m:
+        return text
+    d, a, b = m[-1]
+    return f"Here is the proposed time: {d}, {a} - {b}"
+
+
+_MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct",
+                                             "nov", "dec"])}
+
+
+def normalise_p1(text: str) -> str:
+    """Post-hoc EXTRACTION diagnostic for TCP: our official-path extractor reads only ISO stamps and takes the last
+    one. Here: also read 'Month D, YYYY[ at H:MM AM/PM]', and prefer a date in the first sentence (where models put
+    the final answer), else the last. Returns an ISO stamp string for tcp.score_answer, or the text unchanged."""
+    import re
+
+    t = (text or "").replace("*", "")
+    pat = re.compile(r"(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?|"
+                     r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})"
+                     r"(?:,?\s*(?:at\s+)?(\d{1,2}):(\d{2})\s*([AaPp][Mm])?)?")
+
+    def iso(m):
+        if m.group(1):
+            y, mo, d, h, mi, ap = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), None
+        else:
+            mo, d, y = _MONTHS[m.group(6).lower()[:3]], m.group(7), m.group(8)
+            h, mi, ap = m.group(9), m.group(10), m.group(11)
+        s = f"{int(y):04d}-{int(mo):02d}-{int(d):02d}"
+        if h is not None:
+            hh = int(h) % 12 + (12 if (ap or "").lower() == "pm" else 0) if ap else int(h)
+            s += f" {hh:02d}:{int(mi):02d}"
+        return s
+
+    first = re.split(r"(?<=[.!?])\s|\n", t.strip(), maxsplit=1)[0]
+    ms = list(pat.finditer(first)) or list(pat.finditer(t))
+    if not ms:
+        return text
+    return iso(ms[0] if pat.search(first) else ms[-1])
+
+
 def cmd_score() -> dict:
     suites = _suites()
     smp = sample(suites)
@@ -236,6 +282,20 @@ def cmd_score() -> dict:
                 table[f"{vendor}/{name}"] = {"model": VENDORS[vendor]["label"], "suite": name, "n_planned": len(items),
                                              "n_attempted": att, "correct": k, "pct": round(100 * k / att, 1),
                                              "wilson95": wilson(k, att), "items_with_tool_use": tools}
+                norm = {"p3": (normalise_p3, "dashes -> ' - ', last 'Day, H:MM - H:MM' prefixed with "
+                                             "'Here is the proposed time: '"),
+                        "p1": (normalise_p1, "also read 'Month D, YYYY[ at H:MM AM/PM]'; prefer the first sentence's "
+                                             "date, else the last")}.get(name)
+                if norm:  # POST-HOC diagnostic (added after seeing results): answer format only, same for all rows
+                    k2 = 0
+                    for it in items:
+                        p = _rec_path(vendor, name, it["item_id"])
+                        if p.exists():
+                            rec = json.loads(p.read_text(encoding="utf-8"))
+                            out2 = parse_for(suites[name], norm[0](rec.get("raw_output") or ""))
+                            k2 += bool(suites[name].score(it, out2)["correct"])
+                    table[f"{vendor}/{name}"]["format_normalised_posthoc"] = {
+                        "correct": k2, "pct": round(100 * k2 / att, 1), "wilson95": wilson(k2, att), "rule": norm[1]}
     # same items through the engine and the reference (oracle) answers, same scorers
     for label, fn_name in (("criticalpath-v5", "run_engine"), ("oracle", "oracle_output")):
         for name, items in smp.items():
@@ -256,8 +316,10 @@ def cmd_score() -> dict:
                                         "wilson95": wilson(k, att), "items_with_tool_use": 0}
     (OUT / "summary.json").write_text(json.dumps(table, indent=1), encoding="utf-8")
     for key, r in table.items():
+        fn = r.get("format_normalised_posthoc")
         print(f"{key:18s} {r['correct']:3d}/{r['n_attempted']:<3d} of {r['n_planned']:<3d} {r['pct']:5.1f}% "
-              f"[{r['wilson95'][0]}, {r['wilson95'][1]}] tools={r['items_with_tool_use']}  {r['model']}")
+              f"[{r['wilson95'][0]}, {r['wilson95'][1]}] tools={r['items_with_tool_use']}  {r['model']}"
+              + (f"  | format-normalised (post hoc) {fn['correct']}/{r['n_attempted']}" if fn else ""))
     return table
 
 

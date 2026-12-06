@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2021-11-24. Anya compiles the data on Sun Nov 21; then Ben does the 3-day statistical analysis Mon Nov 22 - Wed Nov 24 while Anya does the 2-day correlational study Mon Nov 22 - Tue Nov 23."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2021-11-24 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

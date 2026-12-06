@@ -20,5 +20,15 @@
  "latency_s": 23.1,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**Sunday, June 23, 2019** is the earliest completion date.\n\n- **Wednesday, June 19:** Dr. Carter reviews the clinical guidelines and hospital protocols.\n- **Thursday–Friday, June 20–21:** Ben drafts the checklist items. Dr. Carter takes Thursday off.\n- **Friday–Sunday, June 21–23:** Dr. Carter designs the layout, formatting, and workflow integration plan. Thursday’s break lets her work these three consecutive days.\n\nFinishing by Saturday would require both people to work Thursday and Friday, plus Dr. Carter on Saturday. If Dr. Carter did Wednesday’s review, she would work four consecutive days. If Ben did the review, his required two-day break would keep him from working Thursday and Friday."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2019-06-24 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

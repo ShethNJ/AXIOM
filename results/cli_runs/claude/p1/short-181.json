@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2017-03-06 06:00 GMT. David (11:00-19:00 NZST = 23:00-07:00 GMT, meal 03:00-04:00 GMT) does 'Identify Potential Misinformation' 00:00-03:00 GMT, 'Develop Core Messaging' 04:00-05:00 GMT, and 'Drafting Response Snippets' 05:00-06:00 GMT."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2017-03-06 14:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

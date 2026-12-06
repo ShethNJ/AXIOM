@@ -50,3 +50,12 @@ The Read tool truncates files above ~25k tokens. Batches 00 and 02 re-read their
 calls, all on their own batch file; recorded as tool_uses_reported). Batches 01 and 03 answered only the items
 they saw (16 and 8). The 26 unanswered items were re-batched in 7s (results/cli_runs/claude_batches_r2/) and given
 to fresh subagents, which may Read their own file in parts. Answers already written are kept as they are.
+
+## Amendment 3 (22:50 IST, AFTER seeing results; diagnostics only, primary scores unchanged)
+Two post-hoc diagnostic columns, applied identically to every row and labelled "post hoc" wherever shown:
+- P3 Natural Plan: Codex answers state the right slot in another format ("Monday, 9:30–10:00." without
+  "Here is the proposed time:"), which the official parser rejects. Diagnostic: normalise dashes and prefix.
+- P1 TCP: our (non-official) extractor reads only ISO stamps and takes the last one; Codex writes
+  "Wednesday, December 21, 2011" first and the schedule after. Diagnostic: also read written dates, prefer the
+  first sentence's date. This is a limitation of OUR extractor, not of the model.
+The official/pre-registered score remains the headline number.

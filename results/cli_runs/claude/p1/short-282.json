@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2014-11-14 11:00 GMT. David (02:00-10:00 GMT, lunch 06:00-07:00 GMT) defines boundaries 02:00-04:00 GMT and does the data collection 07:00-08:00 GMT (after his 2-hour gap); Olivia (09:00-17:00 GMT) drafts the report 09:00-11:00 GMT."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2014-11-14 11:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

@@ -20,5 +20,15 @@
  "latency_s": 11.4,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**2023-01-20 at 13:00 GMT** is the earliest finish. David gathers the data from 07:00 to 10:00 GMT. Sarah calculates the yearly work hours from 10:00 to 12:00 GMT, then drafts the summary from 12:00 to 13:00 GMT, finishing as her meal break begins.\n\nThe three tasks require six hours in sequence, and 07:00 GMT is the earliest either person can start."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2023-01-20 13:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

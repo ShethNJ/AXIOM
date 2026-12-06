@@ -11,5 +11,25 @@
  "status": "ok",
  "batch": "batch_03",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "plan": [
+   "O6"
+  ],
+  "zero_impact": [
+   "O3",
+   "O4",
+   "O5"
+  ]
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "plan_verified": 1.0,
+   "cost_optimal": 1.0,
+   "zero_impact_f1": 1.0,
+   "cost_gap": 0.0
+  },
+  "detail": "plan finish=131 cost=4000.0 opt=4000.0"
+ }
 }

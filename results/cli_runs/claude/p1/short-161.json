@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_02",
  "tool_uses_reported": 4,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2017-12-10 12:00 GMT. Sarah pinpoints the HTML structures 00:00-03:00 GMT, Sarah develops the scraper 06:00-08:00 GMT, David implements the CSV export 10:00-12:00 GMT."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2017-12-10 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

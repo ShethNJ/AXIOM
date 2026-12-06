@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2011-10-27. Dr. Vance does the crisis selection on Oct 23 and the social media scrape on Oct 24 (2 consecutive days); Ben, fresh, does the 3-day comparative analysis Oct 25 - Oct 27."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2011-10-27 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

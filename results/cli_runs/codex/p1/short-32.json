@@ -20,5 +20,15 @@
  "latency_s": 27.6,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**2012-02-01 13:00 GMT** is the earliest finish if Sarah can pause the schematic for lunch. All times below are GMT.\n\n| Time | Work |\n|---|---|\n| 00:00–01:00 | Mike defines the battery thresholds and logic. This is 5:00–6:00 PM MST on January 31. |\n| 06:00–09:00 | Sarah selects the core components. |\n| 09:00–10:00 | Sarah drafts the schematic for one hour. |\n| 10:00–11:00 | Sarah takes lunch after four consecutive hours of work. |\n| 11:00–13:00 | Sarah completes the remaining two hours of schematic work. |\n\nIf each task requires an uninterrupted block, Sarah drafts the schematic from 11:00 to 14:00 GMT, making **14:00 GMT** the earliest finish under that assumption."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2012-02-01 14:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

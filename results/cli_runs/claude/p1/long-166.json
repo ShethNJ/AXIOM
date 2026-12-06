@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2012-02-16. Dr. Sharma finalizes the stimuli on Sun Feb 12, Ben recruits and runs trials Mon Feb 13 - Tue Feb 14, and Dr. Sharma analyzes data and drafts the report Wed Feb 15 - Thu Feb 16."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2012-02-16 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

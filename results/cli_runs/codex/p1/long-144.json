@@ -20,5 +20,15 @@
  "latency_s": 17.4,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**Monday, August 12, 2013** is the earliest completion date.\n\n- **Wed, Aug 7:** Mark finalizes the specifications.\n- **Thu–Fri, Aug 8–9:** Sarah calculates the components and selects the MOSFET and diode.\n- **Sat, Aug 10:** Sarah takes her required one-day break.\n- **Sun–Mon, Aug 11–12:** Sarah runs the SPICE simulation and analyzes the output ripple.\n\nA Sunday finish would require working all five days from Wednesday through Sunday. Only Sarah can handle the final Saturday–Sunday phase, so Mark would have to handle the preceding Thursday–Friday phase. His Thursday training rules that out."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2013-08-12 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

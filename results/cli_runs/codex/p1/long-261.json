@@ -20,5 +20,15 @@
  "latency_s": 31.1,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**Friday, August 23, 2013** is the earliest finish if design and procurement can overlap. Priya designs the schematic August 19–21. David completes procurement and the PCB layout on August 21, then assembles and tests the prototype August 22–23. Each works three consecutive days.\n\nIf “then” means procurement must wait until the schematic is complete, David starts procurement on August 22 and finishes testing on **Saturday, August 24**."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2013-08-23 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

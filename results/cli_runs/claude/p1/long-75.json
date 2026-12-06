@@ -1,0 +1,25 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-75",
+ "raw_output": "2019-06-23. Kickoff Wednesday 2019-06-19: Dr. Carter reviews guidelines on Jun 19; Ben drafts checklist items on Thu-Fri Jun 20-21; Dr. Carter rests Jun 20 and does the layout/workflow design on Jun 21-23 (3 consecutive days).",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_r2_00",
+ "tool_uses_reported": 3,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2019-06-23. Kickoff Wednesday 2019-06-19: Dr. Carter reviews guidelines on Jun 19; Ben drafts checklist items on Thu-Fri Jun 20-21; Dr. Carter rests Jun 20 and does the layout/workflow design on Jun 21-23 (3 consecutive days)."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2019-06-24 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_02",
  "tool_uses_reported": 4,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2012-02-01 14:00 GMT. Mike defines thresholds and logic 00:00-01:00 GMT, Sarah selects core components 06:00-09:00 GMT and drafts the detailed schematic 11:00-14:00 GMT."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2012-02-01 14:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

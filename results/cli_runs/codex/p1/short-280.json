@@ -20,5 +20,15 @@
  "latency_s": 37.6,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**2018-05-29 at 12:00 GMT.** The report depends on both earlier tasks, so Sarah can do the cost research first.\n\n| Time (GMT) | Work |\n|---|---|\n| 00:00–03:00 | Sarah compiles ownership and rental costs. |\n| 03:00–06:00 | Sarah takes her required three-hour break, including lunch. |\n| 06:00–08:00 | Sarah defines the user scenario and researches alternatives. |\n| 08:00–12:00 | Michael performs the analysis and completes the report. |\n\nThe earliest both prerequisites can be ready is 08:00 GMT. Until then, only Sarah is available, and she needs five hours of work plus her three-hour break."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2018-05-29 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

@@ -11,5 +11,15 @@
  "status": "ok",
  "batch": "batch_01",
  "tool_uses_reported": 2,
- "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2015-03-31. Michael does the consultation on Thu Mar 26, Sarah maps the workflow on Fri Mar 27, and Michael does the 2-day design/guide task on Mon Mar 30 - Tue Mar 31 (weekdays only, with at least 2 days between each person's tasks)."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2015-03-31 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

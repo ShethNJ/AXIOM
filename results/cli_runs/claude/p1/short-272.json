@@ -1,0 +1,25 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-272",
+ "raw_output": "2018-12-13 12:00 GMT. Sakura does 'Draft Basic Log Line Parser Structure' 02:00-03:00 GMT and 'Define Anomaly Signatures & Initial Reporting Format' 06:00-10:00 GMT; Liam then does 'Implement Core Anomaly Detection Logic & Console Output' 10:00-12:00 GMT.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_r2_00",
+ "tool_uses_reported": 3,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2018-12-13 12:00 GMT. Sakura does 'Draft Basic Log Line Parser Structure' 02:00-03:00 GMT and 'Define Anomaly Signatures & Initial Reporting Format' 06:00-10:00 GMT; Liam then does 'Implement Core Anomaly Detection Logic & Console Output' 10:00-12:00 GMT."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2018-12-13 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

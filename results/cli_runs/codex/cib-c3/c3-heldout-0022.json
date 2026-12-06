@@ -1,0 +1,48 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "cib-c3",
+ "split": "heldout",
+ "item_id": "c3-heldout-0022",
+ "prompt_sha256": "7c1729fc324df234",
+ "started": "2026-12-06T22:49:53+0530",
+ "raw_output": "{\"plan\":[\"O1\",\"O2\",\"O3\"],\"zero_impact\":[\"O1\",\"O4\",\"O5\",\"O6\",\"O7\"]}",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 21133,
+  "cached_input_tokens": 19712,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 158,
+  "reasoning_output_tokens": 119
+ },
+ "latency_s": 11.0,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "plan": [
+   "O1",
+   "O2",
+   "O3"
+  ],
+  "zero_impact": [
+   "O1",
+   "O4",
+   "O5",
+   "O6",
+   "O7"
+  ]
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "plan_verified": 1.0,
+   "cost_optimal": 1.0,
+   "zero_impact_f1": 1.0,
+   "cost_gap": 0.0
+  },
+  "detail": "plan finish=49 cost=116000.0 opt=116000.0"
+ }
+}
