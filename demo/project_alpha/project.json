@@ -76,6 +76,62 @@
       "sent_day": -1,
       "subject": "RE: Project Alpha busway - attic stock",
       "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Rick Dawson, Inside Sales, Corvane Busway (Ohio, USA)\nTo: Jordan Hale, Oakridge Build Group\nDate: 6 December 2026\nSubject: RE: Project Alpha busway - attic stock\n\nJordan,\n\nQuick update on the owner's attic stock (spare plug-in units and tap boxes for the Hall 3 fit-out): the attic stock will ship 03/04.\nThis is separate from the Hall 2 busway run, which is still waiting on your submittal.\n\nThanks,\nRick\n"
+    },
+    {
+      "doc_id": "D-CONTRACT-01",
+      "kind": "note",
+      "sender": "Oakridge Build Group contracts team",
+      "sent_day": -60,
+      "subject": "Project Alpha - prime contract extract (Article 8, Hall 2)",
+      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nPROJECT ALPHA - PRIME CONTRACT EXTRACT (Halcyon Digital Infrastructure / Oakridge Build Group)\nExtract prepared by the Oakridge contracts team for the project team. Only the Hall 2 clauses are reproduced.\n\nArticle 8.2  Hall 2 Required Date. The Contractor shall achieve energization and commissioning of Hall 2 by the Hall 2 Required Date.\nArticle 8.3  Liquidated damages. If Hall 2 energization is late, the Contractor shall pay the Owner liquidated damages of $20,000 per calendar day of delay beyond the Hall 2 Required Date.\nArticle 8.4  Liquidated damages under Article 8.3 are the Owner's sole remedy for delay to Hall 2.\n"
+    },
+    {
+      "doc_id": "D-OWNER-02",
+      "kind": "email",
+      "sender": "Sarah Whitlock <s.whitlock@halcyon-dc.example> (Owner's Project Manager, Halcyon Digital Infrastructure)",
+      "sent_day": -1,
+      "subject": "RE: Project Alpha - Hall 2 recovery plan",
+      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Sarah Whitlock, Owner's Project Manager, Halcyon Digital Infrastructure\nTo: Jordan Hale, Project Manager, Oakridge Build Group\nDate: 6 December 2026\nSubject: RE: Project Alpha - Hall 2 recovery plan\n\nJordan,\n\nThanks for the early warning on the switchgear. When you send the Hall 2 recovery plan, we do not want a plan that only works if every vendor hits its best date.\nOur board's rule for tenant commitments: the plan must have at least a 90% chance of energizing Hall 2 on time, and please show us how you got that number.\n\nSarah\n"
+    },
+    {
+      "doc_id": "D-SWGR-02",
+      "kind": "email",
+      "sender": "Ingrid Solberg <i.solberg@northbridge-switchgear.example> (Project Manager, Northbridge Switchgear)",
+      "sent_day": -1,
+      "subject": "RE: Project Alpha 480 V switchgear - how firm are these dates?",
+      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Ingrid Solberg, Project Manager, Northbridge Switchgear\nTo: Jordan Hale, Oakridge Build Group\nDate: 6 December 2026\nSubject: RE: Project Alpha 480 V switchgear - how firm are these dates?\n\nJordan,\n\nYou asked how firm our dates are. Honestly:\n\n- The 56 days of fabrication is our plan, but if the copper bus arrives late it can run to 60 calendar days.\n- Most lineups pass FAT first time. If yours fails, the retest takes the FAT to 8 calendar days instead of 5.\n- Our shop is congested this winter. If a priority order is pushed onto your line, fabrication takes about 4 days longer on top of everything above.\n\nIngrid\n"
+    },
+    {
+      "doc_id": "D-XFMR-02",
+      "kind": "email",
+      "sender": "Tom Achebe <t.achebe@kestrel-transformers.example> (Order Manager, Kestrel Transformers)",
+      "sent_day": -1,
+      "subject": "RE: Project Alpha - 2.5 MVA transformer, core and coil test",
+      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Tom Achebe, Order Manager, Kestrel Transformers\nTo: Jordan Hale, Oakridge Build Group\nDate: 6 December 2026\nSubject: RE: Project Alpha - 2.5 MVA transformer, core and coil test\n\nHello Jordan,\n\nThe 60 days assume the core and coil assembly passes its test first time. If it needs rework, add a week: 67 calendar days in total.\nWe will know which it is before the tank is closed. You are welcome to send an inspector to witness the core and coil test at our plant.\n\nRegards,\nTom\n"
+    },
+    {
+      "doc_id": "D-UPS-02",
+      "kind": "email",
+      "sender": "Mei Lin Zhou <m.zhou@halden-power.example> (Account Manager, Halden Power Systems)",
+      "sent_day": -1,
+      "subject": "RE: Project Alpha - UPS freight timing",
+      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Mei Lin Zhou, Account Manager, Halden Power Systems\nTo: Jordan Hale, Oakridge Build Group\nDate: 6 December 2026\nSubject: RE: Project Alpha - UPS freight timing\n\nHi Jordan,\n\nOn timing: manufacturing is 30 days, or 35 calendar days if our test bay is backed up.\nSea and road freight is quoted at 20 days, but this winter we have seen it take anywhere from 14 to 30 calendar days door to door.\nIf you need a firmer date, email our logistics desk and they will confirm the booked vessel and its ETA.\n\nKind regards,\nMei Lin\n"
+    },
+    {
+      "doc_id": "D-HAUL-01",
+      "kind": "email",
+      "sender": "Petra Vance <p.vance@ridgeline-haul.example> (Dispatch Manager, Ridgeline Heavy Haul, carrier for Kestrel Transformers)",
+      "sent_day": -1,
+      "subject": "Project Alpha - express heavy haul for the 2.5 MVA transformer",
+      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Petra Vance, Dispatch Manager, Ridgeline Heavy Haul (Kestrel Transformers' contracted carrier)\nTo: Jordan Hale, Oakridge Build Group\nDate: 6 December 2026\nSubject: Project Alpha - express heavy haul for the 2.5 MVA transformer\n\nJordan,\n\nKestrel has booked your transformer on our standard heavy-haul service (the 12 calendar days in their letter).\nWe can offer an express move with a dedicated escort crew that delivers in 6 calendar days instead of 12, from $22,000.\nExpress slots for this winter are going fast, so the price rises the longer you wait:\n- confirmed by 8 December 2026: $22,000\n- confirmed on 9 December 2026 or 10 December 2026: $25,000\n- confirmed from 11 December 2026 (held slots only): $30,000\nUnless you confirm it or hold it, we release the express slot after 10 December 2026.\nIf you are not ready to decide, a $2,000 non-refundable deposit holds the express slot for 14 days; you then pay the express rate in force on the day you confirm.\n\nOne more thing for your planning: winter storms on the mountain pass close the route a few times each season. When that happens, every road load to your site, including your switchgear and transformer, arrives about 3 days late.\n\nPetra\n"
+    },
+    {
+      "doc_id": "D-QA-01",
+      "kind": "note",
+      "sender": "Oakridge Build Group project controls",
+      "sent_day": 0,
+      "subject": "Project Alpha - Hall 2: options to firm up uncertain dates",
+      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nPROJECT ALPHA - HALL 2: OPTIONS TO FIRM UP UNCERTAIN DATES (project controls note, 7 December 2026)\nPrepared by Oakridge Build Group project controls. Costs are our internal estimates.\n\n1. UPS freight: e-mail Halden's logistics desk for the booked vessel and ETA. Cost about $150 of staff time; reply expected within 2 calendar days. Freight ETAs at this stage are often revised, so treat the reply as indicative.\n2. Transformer: send our QA inspector to witness Kestrel's core and coil test. Cost $3,000 for inspector time and travel; written report within 5 calendar days of the request. A witnessed test is close to conclusive.\n"
     }
   ],
   "facts": [
@@ -1036,6 +1092,358 @@
           "note": "day/month reading: 3 April 2027"
         }
       ]
+    },
+    {
+      "id": "F-CONTRACT-LD",
+      "value": {
+        "kind": "delay_cost",
+        "milestone": "ENERGIZE-H2",
+        "usd_per_day": 20000.0
+      },
+      "source": {
+        "doc_id": "D-CONTRACT-01",
+        "start": 485,
+        "end": 607,
+        "quote": "the Contractor shall pay the Owner liquidated damages of $20,000 per calendar day of delay beyond the Hall 2 Required Date"
+      },
+      "role": "required",
+      "authority": "owner",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-OWNER-RELIABILITY",
+      "value": {
+        "kind": "reliability_target",
+        "milestone": "ENERGIZE-H2",
+        "minimum": 0.9
+      },
+      "source": {
+        "doc_id": "D-OWNER-02",
+        "start": 498,
+        "end": 567,
+        "quote": "the plan must have at least a 90% chance of energizing Hall 2 on time"
+      },
+      "role": "required",
+      "authority": "owner",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-RANGE-SWGR-FAB",
+      "value": {
+        "kind": "duration_outcomes",
+        "activity": "SWGR-FAB",
+        "outcomes": [
+          56,
+          60
+        ]
+      },
+      "source": {
+        "doc_id": "D-SWGR-02",
+        "start": 375,
+        "end": 436,
+        "quote": "if the copper bus arrives late it can run to 60 calendar days"
+      },
+      "role": "forecast",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-RANGE-SWGR-FAT",
+      "value": {
+        "kind": "duration_outcomes",
+        "activity": "SWGR-FAT",
+        "outcomes": [
+          5,
+          8
+        ]
+      },
+      "source": {
+        "doc_id": "D-SWGR-02",
+        "start": 490,
+        "end": 546,
+        "quote": "the retest takes the FAT to 8 calendar days instead of 5"
+      },
+      "role": "forecast",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-RANGE-XFMR-FAB",
+      "value": {
+        "kind": "duration_outcomes",
+        "activity": "XFMR-FAB",
+        "outcomes": [
+          60,
+          67
+        ]
+      },
+      "source": {
+        "doc_id": "D-XFMR-02",
+        "start": 353,
+        "end": 411,
+        "quote": "If it needs rework, add a week: 67 calendar days in total."
+      },
+      "role": "forecast",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-RANGE-UPS-FAB",
+      "value": {
+        "kind": "duration_outcomes",
+        "activity": "UPS-FAB",
+        "outcomes": [
+          30,
+          35
+        ]
+      },
+      "source": {
+        "doc_id": "D-UPS-02",
+        "start": 270,
+        "end": 344,
+        "quote": "manufacturing is 30 days, or 35 calendar days if our test bay is backed up"
+      },
+      "role": "forecast",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-RANGE-UPS-SHIP",
+      "value": {
+        "kind": "duration_outcomes",
+        "activity": "UPS-SHIP",
+        "outcomes": [
+          14,
+          20,
+          30
+        ]
+      },
+      "source": {
+        "doc_id": "D-UPS-02",
+        "start": 426,
+        "end": 475,
+        "quote": "anywhere from 14 to 30 calendar days door to door"
+      },
+      "role": "forecast",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-FACTOR-NB-CONGESTION",
+      "value": {
+        "kind": "factor",
+        "name": "FX-NB-CONGESTION",
+        "p_active": 0.2,
+        "shift": {
+          "SWGR-FAB": 4
+        }
+      },
+      "source": {
+        "doc_id": "D-SWGR-02",
+        "start": 585,
+        "end": 668,
+        "quote": "If a priority order is pushed onto your line, fabrication takes about 4 days longer"
+      },
+      "role": "forecast",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-FACTOR-ROUTE-WINTER",
+      "value": {
+        "kind": "factor",
+        "name": "FX-ROUTE-WINTER",
+        "p_active": 0.15,
+        "shift": {
+          "SWGR-SHIP": 3,
+          "XFMR-SHIP": 3
+        }
+      },
+      "source": {
+        "doc_id": "D-HAUL-01",
+        "start": 1180,
+        "end": 1278,
+        "quote": "every road load to your site, including your switchgear and transformer, arrives about 3 days late"
+      },
+      "role": "forecast",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-Q-UPS-ETA",
+      "value": {
+        "kind": "question",
+        "question": "Q-UPS-ETA",
+        "latent": "UPS-SHIP",
+        "cost_usd": 150,
+        "delay_days": 2
+      },
+      "source": {
+        "doc_id": "D-QA-01",
+        "start": 344,
+        "end": 412,
+        "quote": "Cost about $150 of staff time; reply expected within 2 calendar days"
+      },
+      "role": "other",
+      "authority": "general contractor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-Q-XFMR-WITNESS",
+      "value": {
+        "kind": "question",
+        "question": "Q-XFMR-WITNESS",
+        "latent": "XFMR-FAB",
+        "cost_usd": 3000,
+        "delay_days": 5
+      },
+      "source": {
+        "doc_id": "D-QA-01",
+        "start": 573,
+        "end": 668,
+        "quote": "Cost $3,000 for inspector time and travel; written report within 5 calendar days of the request"
+      },
+      "role": "other",
+      "authority": "general contractor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-XFMR-WITNESS-OFFER",
+      "value": {
+        "kind": "question_offer",
+        "question": "Q-XFMR-WITNESS",
+        "latent": "XFMR-FAB"
+      },
+      "source": {
+        "doc_id": "D-XFMR-02",
+        "start": 464,
+        "end": 548,
+        "quote": "You are welcome to send an inspector to witness the core and coil test at our plant."
+      },
+      "role": "committed",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-L-XFMR-EXPRESS",
+      "value": {
+        "lever": "L-XFMR-EXPRESS",
+        "target": "XFMR-SHIP",
+        "effect_days": 6,
+        "cost_usd": 22000
+      },
+      "source": {
+        "doc_id": "D-HAUL-01",
+        "start": 447,
+        "end": 552,
+        "quote": "an express move with a dedicated escort crew that delivers in 6 calendar days instead of 12, from $22,000"
+      },
+      "role": "committed",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-L-XFMR-EXPRESS-PRICE-1",
+      "value": {
+        "lever": "L-XFMR-EXPRESS",
+        "from_day": 0,
+        "cost_usd": 22000
+      },
+      "source": {
+        "doc_id": "D-HAUL-01",
+        "start": 642,
+        "end": 679,
+        "quote": "confirmed by 8 December 2026: $22,000"
+      },
+      "role": "committed",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-L-XFMR-EXPRESS-PRICE-2",
+      "value": {
+        "lever": "L-XFMR-EXPRESS",
+        "from_day": 2,
+        "cost_usd": 25000
+      },
+      "source": {
+        "doc_id": "D-HAUL-01",
+        "start": 682,
+        "end": 739,
+        "quote": "confirmed on 9 December 2026 or 10 December 2026: $25,000"
+      },
+      "role": "committed",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-L-XFMR-EXPRESS-PRICE-3",
+      "value": {
+        "lever": "L-XFMR-EXPRESS",
+        "from_day": 4,
+        "cost_usd": 30000
+      },
+      "source": {
+        "doc_id": "D-HAUL-01",
+        "start": 742,
+        "end": 800,
+        "quote": "confirmed from 11 December 2026 (held slots only): $30,000"
+      },
+      "role": "committed",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-L-XFMR-EXPRESS-DEADLINE",
+      "value": {
+        "lever": "L-XFMR-EXPRESS",
+        "valid_until_day": 3,
+        "date": "2026-12-10"
+      },
+      "source": {
+        "doc_id": "D-HAUL-01",
+        "start": 801,
+        "end": 885,
+        "quote": "Unless you confirm it or hold it, we release the express slot after 10 December 2026"
+      },
+      "role": "committed",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
+    },
+    {
+      "id": "F-L-XFMR-EXPRESS-HOLD",
+      "value": {
+        "lever": "L-XFMR-EXPRESS",
+        "reservation_cost_usd": 2000,
+        "hold_days": 14
+      },
+      "source": {
+        "doc_id": "D-HAUL-01",
+        "start": 919,
+        "end": 1048,
+        "quote": "a $2,000 non-refundable deposit holds the express slot for 14 days; you then pay the express rate in force on the day you confirm"
+      },
+      "role": "committed",
+      "authority": "vendor",
+      "confidence": 1.0,
+      "alternatives": []
     }
   ],
   "activities": [
@@ -1077,9 +1485,17 @@
       "package": "480V switchgear",
       "duration": {
         "nominal_days": 56,
-        "outcomes": null,
-        "probs": null,
-        "factors": []
+        "outcomes": [
+          56,
+          60
+        ],
+        "probs": [
+          0.75,
+          0.25
+        ],
+        "factors": [
+          "FX-NB-CONGESTION"
+        ]
       },
       "release_day": null,
       "fact_ids": [
@@ -1092,8 +1508,14 @@
       "package": "480V switchgear",
       "duration": {
         "nominal_days": 5,
-        "outcomes": null,
-        "probs": null,
+        "outcomes": [
+          5,
+          8
+        ],
+        "probs": [
+          0.85,
+          0.15
+        ],
         "factors": []
       },
       "release_day": null,
@@ -1109,7 +1531,9 @@
         "nominal_days": 14,
         "outcomes": null,
         "probs": null,
-        "factors": []
+        "factors": [
+          "FX-ROUTE-WINTER"
+        ]
       },
       "release_day": null,
       "fact_ids": [
@@ -1153,8 +1577,14 @@
       "package": "transformer",
       "duration": {
         "nominal_days": 60,
-        "outcomes": null,
-        "probs": null,
+        "outcomes": [
+          60,
+          67
+        ],
+        "probs": [
+          0.75,
+          0.25
+        ],
         "factors": []
       },
       "release_day": null,
@@ -1170,7 +1600,9 @@
         "nominal_days": 12,
         "outcomes": null,
         "probs": null,
-        "factors": []
+        "factors": [
+          "FX-ROUTE-WINTER"
+        ]
       },
       "release_day": null,
       "fact_ids": [
@@ -1198,8 +1630,14 @@
       "package": "ups",
       "duration": {
         "nominal_days": 30,
-        "outcomes": null,
-        "probs": null,
+        "outcomes": [
+          30,
+          35
+        ],
+        "probs": [
+          0.7,
+          0.3
+        ],
         "factors": []
       },
       "release_day": 0,
@@ -1215,8 +1653,16 @@
       "package": "ups",
       "duration": {
         "nominal_days": 20,
-        "outcomes": null,
-        "probs": null,
+        "outcomes": [
+          14,
+          20,
+          30
+        ],
+        "probs": [
+          0.25,
+          0.45,
+          0.3
+        ],
         "factors": []
       },
       "release_day": null,
@@ -1798,6 +2244,43 @@
       "fact_ids": [
         "F-L-CS-FAST"
       ]
+    },
+    {
+      "id": "L-XFMR-EXPRESS",
+      "name": "Express heavy haul for the transformer",
+      "kind": "shorten",
+      "target": "XFMR-SHIP",
+      "effect_days": 6,
+      "cost_usd": 22000.0,
+      "owner_role": "transformer carrier (Ridgeline Heavy Haul)",
+      "valid_until_day": 3,
+      "cost_schedule": [
+        [
+          0,
+          22000.0
+        ],
+        [
+          2,
+          25000.0
+        ],
+        [
+          4,
+          30000.0
+        ]
+      ],
+      "reservation": {
+        "cost_usd": 2000.0,
+        "hold_days": 14
+      },
+      "excludes": [],
+      "fact_ids": [
+        "F-L-XFMR-EXPRESS",
+        "F-L-XFMR-EXPRESS-DEADLINE",
+        "F-L-XFMR-EXPRESS-PRICE-1",
+        "F-L-XFMR-EXPRESS-PRICE-2",
+        "F-L-XFMR-EXPRESS-PRICE-3",
+        "F-L-XFMR-EXPRESS-HOLD"
+      ]
     }
   ],
   "submittals": [
@@ -1932,5 +2415,47 @@
       ]
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "Q-UPS-ETA",
+      "latent": "UPS-SHIP",
+      "cost_usd": 150.0,
+      "delay_days": 2,
+      "owner_role": "UPS vendor logistics desk (Halden Power Systems)",
+      "reliability": [
+        [
+          0.85,
+          0.1,
+          0.05
+        ],
+        [
+          0.075,
+          0.85,
+          0.075
+        ],
+        [
+          0.05,
+          0.1,
+          0.85
+        ]
+      ]
+    },
+    {
+      "id": "Q-XFMR-WITNESS",
+      "latent": "XFMR-FAB",
+      "cost_usd": 3000.0,
+      "delay_days": 5,
+      "owner_role": "general contractor QA inspector (Oakridge Build Group)",
+      "reliability": [
+        [
+          0.99,
+          0.01
+        ],
+        [
+          0.01,
+          0.99
+        ]
+      ]
+    }
+  ]
 }

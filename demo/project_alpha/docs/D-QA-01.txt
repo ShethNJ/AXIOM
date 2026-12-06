@@ -1,0 +1,13 @@
+doc_id: D-QA-01
+kind: note
+sender: Oakridge Build Group project controls
+sent_day: 0 (2026-12-07)
+subject: Project Alpha - Hall 2: options to firm up uncertain dates
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+PROJECT ALPHA - HALL 2: OPTIONS TO FIRM UP UNCERTAIN DATES (project controls note, 7 December 2026)
+Prepared by Oakridge Build Group project controls. Costs are our internal estimates.
+
+1. UPS freight: e-mail Halden's logistics desk for the booked vessel and ETA. Cost about $150 of staff time; reply expected within 2 calendar days. Freight ETAs at this stage are often revised, so treat the reply as indicative.
+2. Transformer: send our QA inspector to witness Kestrel's core and coil test. Cost $3,000 for inspector time and travel; written report within 5 calendar days of the request. A witnessed test is close to conclusive.

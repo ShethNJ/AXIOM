@@ -1,0 +1,21 @@
+doc_id: D-UPS-02
+kind: email
+sender: Mei Lin Zhou <m.zhou@halden-power.example> (Account Manager, Halden Power Systems)
+sent_day: -1 (2026-12-06)
+subject: RE: Project Alpha - UPS freight timing
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Mei Lin Zhou, Account Manager, Halden Power Systems
+To: Jordan Hale, Oakridge Build Group
+Date: 6 December 2026
+Subject: RE: Project Alpha - UPS freight timing
+
+Hi Jordan,
+
+On timing: manufacturing is 30 days, or 35 calendar days if our test bay is backed up.
+Sea and road freight is quoted at 20 days, but this winter we have seen it take anywhere from 14 to 30 calendar days door to door.
+If you need a firmer date, email our logistics desk and they will confirm the booked vessel and its ETA.
+
+Kind regards,
+Mei Lin
