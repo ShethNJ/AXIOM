@@ -1,0 +1,27 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-138",
+ "prompt_chars": 13745,
+ "prompt_sha256": "152267768a581bd0",
+ "started": "2026-12-06T23:07:57+0530",
+ "raw_output": "Inspection Coordination: 11\nCrane Coordination: 29\nSite Survey: 0\nPunch List Review: 10\nFacade Layout: 30\nStructural Framing: 7\nPermit Review: 0\nStructural Steel Delivery: 13\nFinal Handover: 48\nCloseout Packaging: 13\nClient Inspection: 6\nExcavation Prep: 11\nEnvelope Installation: 10\nSafety Walkthrough: 10\nInterior Fit-Out: 3\nFoundation Layout: 7\nMaterial Staging: 15\nSystems Rough-In: 3\nCommissioning Prep: 18\nDoor Frame Prep: 45\nUtility Marking: 8\nRebar Assembly: 27\nGround Preparation: 3\nRoofing Prep: 21\nConcrete Pour Scheduling: 18\nSite Notice to Proceed: 0\nWindow Installation: 27\nFormwork Setup: 20\ncoordination: 0\nDeck Installation: 37\nDrywall Staging: 29\nMobilization Planning: 27\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 11637,
+  "output_tokens": 4998,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 16635
+ },
+ "latency_s": 65.5,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

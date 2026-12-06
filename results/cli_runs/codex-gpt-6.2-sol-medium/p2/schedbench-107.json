@@ -1,0 +1,25 @@
+{
+ "tag": "codex-gpt-6.2-sol-medium",
+ "vendor": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "label": "GPT-6.2-Sol (medium) via Codex CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-107",
+ "prompt_chars": 41470,
+ "prompt_sha256": "a0c4651b43fc4d3a",
+ "started": "2026-12-06T23:13:43+0530",
+ "raw_output": "",
+ "tool_events": [],
+ "usage": {},
+ "latency_s": 4.7,
+ "exit_code": 1,
+ "errors": [
+  "{'type': 'error', 'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 7th, 2026 3:45 AM.'}",
+  "{'type': 'turn.failed', 'error': {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 7th, 2026 3:45 AM.'}}",
+  ""
+ ],
+ "status": "quota_exhausted",
+ "note": "vendor usage limit hit before any answer; not a model failure; retry after reset (03:45 IST 7 Dec)"
+}

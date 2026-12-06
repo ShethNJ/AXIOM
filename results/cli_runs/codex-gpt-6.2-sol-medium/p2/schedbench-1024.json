@@ -1,0 +1,26 @@
+{
+ "tag": "codex-gpt-6.2-sol-medium",
+ "vendor": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "label": "GPT-6.2-Sol (medium) via Codex CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-1024",
+ "prompt_chars": 22923,
+ "prompt_sha256": "f815f9ac1333b933",
+ "started": "2026-12-06T23:10:38+0530",
+ "raw_output": "Footage Rendering: 26\nBlocking Review: 50\nVendor Coordination: 62\nNorth Blocking Review: 77\nSchedule Lock: 17\nPickup Planning: 80\nStage Setup: 52\nNorth Grip Rigging: 84\nHair Styling Prep: 25\nSound Capture: 45\nArchive Export: 36\nFinal Delivery: 101\nLocation Scouting: 27\nSet Dressing: 0\nNorth ADR Scheduling: 93\nMarketing Still Review: 7\nEditorial Assembly: 0\nStunt Coordination: 47\nEquipment Return: 43\nSound Mix Prep: 8\nArchiving and Logging: 6\nAsset Ingest: 10\nPrincipal Photography: 58\nNorth Stunt Coordination: 76\nPrint Mastering: 58\nNorth Set Dressing: 71\nNorth Foley Session: 93\nNorth Casting Review: 54\nProduction Briefing: 58\nQC Playback: 54\nStoryboard Revision: 38\nNorth Dialogue Cleanup: 85\nMetadata Review: 40\nNorth Dailies Transfer: 81\nNorth Prop Coordination: 55\nInitial Greenlight: 0\nNorth Continuity Logging: 78\nContinuity Logging: 17\nNorth Footage Review: 28\nMusic Spotting: 32\nNorth Hair Styling Prep: 84\nNorth Release Packaging: 57\nFootage Review: 17\nNorth Makeup Scheduling: 67\nNorth Color Grading: 56\nColor Grading: 27\nTrailer Assembly: 54\nNorth Visual Cleanup: 64\nNorth Location Scouting: 58\nDailies Transfer: 40\nNorth Editorial Assembly: 52\nDelivery Format Check: 8\nContract Finalization: 11\nBackup Validation: 52\nNorth Final Quality Review: 67\nFoley Session: 42\nNorth Wardrobe Prep: 65\nProp Coordination: 37\nScript Clearance: 76\nGrip Rigging: 27\nNorth Rehearsal Session: 67\nReshoot Coordination: 55\nTitle Sequence Prep: 51\nNorth Music Spotting: 84\nNorth Call Sheet Assembly: 69\nLens Package Check: 41\nFinal Quality Review: 7\nCall Sheet Assembly: 40\nShot Planning: 51\nNorth Archiving and Logging: 56\nNorth Camera Positioning: 77\nVisual Cleanup: 0\nNorth Storyboard Revision: 74\nRehearsal Session: 44\nEquipment Calibration: 17\nCrew Briefing: 43\nNorth Lighting Design: 61\nMakeup Scheduling: 44\nCasting Review: 7\nLighting Design: 32\nNorth Lens Package Check: 80\nDistribution Handoff: 71\nSubtitle Timing: 37\nWardrobe Prep: 8\nRelease Packaging: 6\nRights Verification: 25\nADR Scheduling: 17\nEffects Compositing: 44\nFestival Cut Review: 62\nNorth Footage Rendering: 80\nDialogue Cleanup: 26\nCamera Positioning: 17",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 24336,
+  "cached_input_tokens": 9856,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 8190,
+  "reasoning_output_tokens": 7543
+ },
+ "latency_s": 171.2,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

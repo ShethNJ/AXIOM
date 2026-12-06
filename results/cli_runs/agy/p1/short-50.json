@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-50",
+ "prompt_sha256": "4f7c9ea6754daa40",
+ "started": "2026-12-06T22:52:39+0530",
+ "raw_output": "The earliest time they can complete the project is **2021-10-07 07:00 GMT**.\n\n### 1. Tasks & Dependencies\n- **Task 1 — Finalize Experimental Protocol & Prepare Materials:** 3 hours (no prerequisites)\n- **Task 2 — Conduct Full Dry Run of Experiment with One Lab Member:** 1 hour (requires Task 1)\n- **Task 3 — Prepare Participant Sign-up Sheets and Finalize Recruitment Email:** 1 hour (requires Task 1)\n\n### 2. Availability in GMT (starting 2021-10-07 00:00 GMT)\n- **Dr. Anya Sharma (JST = GMT+9):**\n  - Work hours: 08:00–16:00 JST with a break/webinar from 12:00–14:00 JST.\n  - At 2021-10-07 00:00 GMT it is **09:00 JST**, so her remaining availability on 2021-10-07 is:\n    - **00:00–03:00 GMT** (09:00–12:00 JST) — 3 hours\n    - *Unavailable 03:00–05:00 GMT* (12:00–14:00 JST webinar/lunch)\n    - **05:00–07:00 GMT** (14:00–16:00 JST) — 2 hours\n  - Max consecutive work: 7 hours (never exceeded).\n- **Ben Carter (EET = GMT+2):**\n  - Work hours: 08:00–16:00 EET with lunch from 12:00–13:00 EET.\n  - On 2021-10-07, his availability in GMT is:\n    - **06:00–10:00 GMT** (08:00–12:00 EET) — 4 hours\n    - *Unavailable 10:00–11:00 GMT* (12:00–13:00 EET lunch)\n    - **11:00–14:00 GMT** (13:00–16:00 EET) — 3 hours\n  - Max consecutive work: 6 hours (never exceeded).\n\n### 3. Optimal Schedule (in GMT)\n1. **00:00–03:00 GMT:** Dr. Anya Sharma completes **Task 1** (3 hours).\n2. **03:00–05:00 GMT:** Neither person is available (Anya is on her webinar/lunch break; Ben has not started work).\n3. **05:00–06:00 GMT:** Dr. Anya Sharma completes **Task 2** (or **Task 3**) (1 hour). Ben is still unavailable until 06:00 GMT.\n4. **06:00–07:00 GMT:** Either Dr. Anya Sharma or Ben Carter completes the remaining 1-hour task (**Task 3** or **Task 2**).\n\nAll tasks finish at **2021-10-07 07:00 GMT**, which is the earliest possible completion time.\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2049,
+  "output_tokens": 26494,
+  "thinking_tokens": 25720,
+  "cache_read_tokens": 8831,
+  "total_tokens": 28543
+ },
+ "latency_s": 208.5,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

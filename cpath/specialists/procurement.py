@@ -125,7 +125,7 @@ class ProcurementSpecialist:
                         "lever_ids": [], "cost_usd": None}
         chosen = ok[0] if ok else None
         if probs and ok:
-            chosen = self._reliability(state, quotes, ok, probs, result)
+            chosen = self._reliability(state, quotes, ok, probs, result, job)
         if chosen is None:
             why = ("no quotation passes every requirement: " +
                    "; ".join(f"{r['quote_id']}: {', '.join(r['rejected_because']) or 'validated reliability too low'}"
@@ -147,7 +147,7 @@ class ProcurementSpecialist:
                                      "synthetic quotations from fictional vendors"],
                         optimality_scope=f"cheapest among the {len(quotes)} quotations for {pkg} in the project")
 
-    def _reliability(self, state, quotes, ok, probs, result):
+    def _reliability(self, state, quotes, ok, probs, result, job=None):
         """Rank by the search sample, validate the cheapest candidates on independent streams (Wilson, alpha/k)."""
         from cpath.engine import stochastic as sto
 
@@ -173,6 +173,8 @@ class ProcurementSpecialist:
         z = _z(ALPHA / k)
         result["search"] = {"seed": SEED, "stream": 0, "n": N_SEARCH}
         result["milestone_id"] = mid
+        if mid in result["deadlines"] and any(d.milestone == mid for d in prims(job, Deadline)):
+            result["job_deadline_day"] = required
         accepted = None
         for i, (r, qs) in enumerate(cands):
             stream = 1 + i
@@ -183,7 +185,8 @@ class ProcurementSpecialist:
             x = int(on.sum())
             lcb = sto.wilson_lower(x, N_VALID, z)
             r["validation"] = {"seed": SEED, "stream": stream, "n": N_VALID, "successes": x, "p_hat": x / N_VALID,
-                               "lcb": lcb, "z": z, "alpha": ALPHA / k, "k": k, "weighted": False}
+                               "lcb": lcb, "z": z, "alpha": ALPHA / k, "k": k, "weighted": False,
+                               "required_day": required}
             if lcb >= minimum and accepted is None:
                 accepted = r
             elif lcb < minimum:

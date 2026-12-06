@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-272",
+ "prompt_sha256": "1fc38bc544002e45",
+ "started": "2026-12-06T22:54:16+0530",
+ "raw_output": "The earliest time they can complete the project is **2018-12-13 10:00 GMT**.\n\n### Breakdown\n\n**1. Tasks & Dependencies (7 hours total)**\n- **Define Anomaly Signatures & Initial Reporting Format:** 4 hours\n- **Draft Basic Log Line Parser Structure:** 1 hour\n- **Implement Core Anomaly Detection Logic & Console Output:** 2 hours (can start only after both tasks above are completed)\n\n**2. Schedules Converted to GMT (on 2018-12-13)**\n- **Sakura (JST = GMT+9):**\n  - Work hours: 11:00–19:00 JST → **02:00–10:00 GMT**\n  - Lunch break: 14:00–15:00 JST → **05:00–06:00 GMT**\n  - Available blocks: **02:00–05:00 GMT** (3 hours) and **06:00–10:00 GMT** (4 hours) — 7 working hours total.\n  - Focus limit: up to 5 consecutive hours followed by at least a 1-hour break (satisfied, since her stretches are 3 hours and 4 hours separated by a 1-hour lunch break).\n- **Liam (CET = GMT+1):**\n  - Work hours: 11:00–19:00 CET → **10:00–18:00 GMT**\n  - Lunch break: 16:00–17:00 CET → **15:00–16:00 GMT**\n  - Focus limit: up to 4 consecutive hours followed by at least a 2-hour break.\n\n**3. Optimal Schedule**\nBetween `00:00 GMT` and `10:00 GMT`, Liam has not started work yet and Sakura has exactly 7 working hours—matching the 7 total hours required, so no earlier finish is possible. Sakura can complete all three tasks during her shift (pausing across her lunch break):\n\n- **02:00–05:00 GMT:** Define Anomaly Signatures & Initial Reporting Format (3 of 4 hours)\n- **05:00–06:00 GMT:** Lunch break (1 hour)\n- **06:00–07:00 GMT:** Define Anomaly Signatures & Initial Reporting Format (remaining 1 hour — completed)\n- **07:00–08:00 GMT:** Draft Basic Log Line Parser Structure (1 hour — completed)\n- **08:00–10:00 GMT:** Implement Core Anomaly Detection Logic & Console Output (2 hours — completed)\n\nThus, the project finishes at **2018-12-13 10:00 GMT**.\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2073,
+  "output_tokens": 33250,
+  "thinking_tokens": 32611,
+  "cache_read_tokens": 8721,
+  "total_tokens": 35323
+ },
+ "latency_s": 254.2,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

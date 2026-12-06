@@ -1,0 +1,26 @@
+{
+ "tag": "codex-gpt-6.2-sol-medium",
+ "vendor": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "label": "GPT-6.2-Sol (medium) via Codex CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-955",
+ "prompt_chars": 43147,
+ "prompt_sha256": "fe50d7e0922348f2",
+ "started": "2026-12-06T23:07:56+0530",
+ "raw_output": "I couldn’t determine and verify a minimum-makespan schedule for all 750 steps from the text alone.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 29601,
+  "cached_input_tokens": 15488,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 350,
+  "reasoning_output_tokens": 322
+ },
+ "latency_s": 38.9,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "cib-c1",
+ "split": "heldout",
+ "item_id": "c1-heldout-0017",
+ "prompt_sha256": "7ad332b45093559e",
+ "started": "2026-12-06T23:11:51+0530",
+ "raw_output": "{\"feasible\": false, \"slip_days\": 12, \"binding_chain\": [\"A01\", \"A02\", \"A05\", \"A07\", \"A10\"]}\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2757,
+  "output_tokens": 5470,
+  "thinking_tokens": 5425,
+  "cache_read_tokens": 8825,
+  "total_tokens": 8227
+ },
+ "latency_s": 44.1,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

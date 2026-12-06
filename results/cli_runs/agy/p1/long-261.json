@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-261",
+ "prompt_sha256": "f5682c0d1463869b",
+ "started": "2026-12-06T23:05:18+0530",
+ "raw_output": "The earliest date they can complete the project is **2013-08-23** (Friday, August 23, 2013).\n\n### Reasoning\n1. **Kickoff date:** `2013-08-18` is a Sunday, so the project kicks off the next Monday, **2013-08-19**.\n2. **Dependencies & minimum span:** `'Design Charger and Protection Schematic'` (3 days) and `'Procure Components and Finalize PCB Layout'` (1 day) have no dependency between them and can be done in parallel. `'Assemble and Test Prototype System'` (2 days) can only start once both are completed, giving a critical path of $3 + 2 = 5$ days (earliest possible completion: `2013-08-23`).\n3. **Feasible schedule meeting all availability constraints:**\n   - **Mon, 2013-08-19:** Priya works on *Design Charger and Protection Schematic* (Day 1/3); David works on *Procure Components and Finalize PCB Layout* (Day 1/1 — **completed**).\n   - **Tue, 2013-08-20:** Priya works on *Design Charger and Protection Schematic* (Day 2/3); David rests.\n   - **Wed, 2013-08-21:** Priya works on *Design Charger and Protection Schematic* (Day 3/3 — **completed**); David rests.\n   - **Thu, 2013-08-22:** Priya begins her required 2-day break after 3 consecutive workdays; David works on *Assemble and Test Prototype System* (Day 1/2).\n   - **Fri, 2013-08-23:** Priya remains on break; David works on *Assemble and Test Prototype System* (Day 2/2 — **completed**).\n\n*(Symmetrically, David could handle the 3-day schematic phase Mon–Wed while Priya completes the 1-day phase on Mon, rests Tue–Wed, and finishes the 2-day prototype phase Thu–Fri, also completing on **2013-08-23**.)*\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 10710,
+  "output_tokens": 32023,
+  "thinking_tokens": 31529,
+  "cache_read_tokens": 0,
+  "total_tokens": 42733
+ },
+ "latency_s": 284.6,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-252",
+ "prompt_sha256": "6f30f06f76b169a7",
+ "started": "2026-12-06T22:55:55+0530",
+ "raw_output": "The earliest time they can complete the project is **2010-06-24 14:00 GMT**.\n\n### 1. Tasks & Dependencies\n- **Task A** (*Assess Marketing's Current Hybrid Communication Flow & Identify Bottlenecks*): **4 hours**\n- **Task B** (*Research Best Practices for Defining Hybrid Communication Channels*): **2 hours**\n- **Task C** (*Draft Initial Outline of Marketing Hybrid Comm-Pact*): **1 hour** — must start only after **both** Task A and Task B are completed.\n\n### 2. Availability on 2010-06-24 (in GMT)\n- **Sarah Chen** — 09:00–17:00 JST (GMT+9), meal break 12:00–13:00 JST:\n  - Morning block: **00:00–03:00 GMT** (3 hours)\n  - Meal break: **03:00–04:00 GMT** (1 hour)\n  - Afternoon block: **04:00–08:00 GMT** (4 hours)\n  - *Constraint:* Up to 6 consecutive hours of work, then at least 2 hours of rest.\n- **Michael Brooks** — 09:00–17:00 EDT (GMT-4), meal break 12:00–14:00 EDT:\n  - Morning block: **13:00–16:00 GMT** (3 hours)\n  - Meal break: **16:00–18:00 GMT** (2 hours)\n  - Afternoon block: **18:00–21:00 GMT** (3 hours)\n  - *Constraint:* At least a 2-hour break between any two tasks he performs.\n\n### 3. Optimal Schedule\n1. **2010-06-24 00:00–02:00 GMT** *(Sarah, 09:00–11:00 JST)*: Completes **Task B** (2 hours).\n   - Task A (4 hours) cannot fit unbroken into Sarah's 3-hour morning block (00:00–03:00 GMT), and Task C cannot begin until Task A is complete.\n2. **2010-06-24 02:00–04:00 GMT** *(Sarah, 11:00–13:00 JST)*: Idle/rest (2 hours, covering her 12:00–13:00 JST meal break).\n3. **2010-06-24 04:00–08:00 GMT** *(Sarah, 13:00–17:00 JST)*: Completes **Task A** (4 hours). Both Task A and Task B are now finished at **08:00 GMT**, when Sarah's workday ends.\n   - *(Note: Even if tasks could be paused across her 1-hour meal break, working 6 hours without a 2-hour rest would still cap Sarah at 6 hours on June 24, leaving Task C for Michael.)*\n4. **2010-06-24 13:00–14:00 GMT** *(Michael, 09:00–10:00 EDT)*: As soon as Michael's workday starts at 13:00 GMT (earlier than Sarah's next shift on 2010-06-25 00:00 GMT), he completes **Task C** (1 hour).\n\nAll working-hour, meal-break, rest, and dependency constraints are satisfied, completing the project at **2010-06-24 14:00 GMT**.\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2138,
+  "output_tokens": 81080,
+  "thinking_tokens": 80209,
+  "cache_read_tokens": 8763,
+  "total_tokens": 83218
+ },
+ "latency_s": 661.1,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

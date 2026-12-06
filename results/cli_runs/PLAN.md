@@ -59,3 +59,24 @@ Two post-hoc diagnostic columns, applied identically to every row and labelled "
   "Wednesday, December 21, 2011" first and the schedule after. Diagnostic: also read written dates, prefer the
   first sentence's date. This is a limitation of OUR extractor, not of the model.
 The official/pre-registered score remains the headline number.
+
+## Amendment 4 (23:12 IST, before any SCHEDBench model call): SCHEDBench at medium effort (user request)
+User request: "SCHEDBench, run with opus medium, neon medium and gpt 6.2 sol medium."
+| Tag | Called through | Model id | Effort |
+| --- | --- | --- | --- |
+| codex-gpt-6.2-sol-medium | Codex CLI, read-only sandbox, empty temp dir | gpt-6.2-sol | medium |
+| agy-gemini-4-neon-medium | Antigravity CLI, --sandbox, prompt on stdin (stream-json), empty temp dir | gemini-4-neon-medium | medium |
+| agy-claude-opus-5-5-medium | Antigravity CLI (same as above) | claude-opus-5-5-medium | medium |
+Opus goes through the Antigravity CLI (not Claude Code subagents) so that every SCHEDBench row gets one fresh
+session per item and the same transport. Items: ALL 80 P2 held-out items (40 JSPLib + 40 RCPSP-SM), official prompt
+from suite.direct_prompt with the same guard line, official response format parsed by suite.parse_direct.
+Score: suite scorer unchanged ("correct" = feasible under our checker AND gap <= 5% vs best known solution), plus
+feasible count and mean gap. RCPSP-SM text can drop precedence arcs (BENCHMARKS.md finding): feasibility is
+"feasible for the text". Timeouts (900 s), errors and unparseable outputs are failures. Each item attempted once.
+These rows are medium effort by request and are labelled so; they are not the xhigh rows of the other suites.
+
+## Amendment 5 (23:15 IST): Codex usage limit
+The ChatGPT account hit its Codex usage limit during the GPT-6.2-Sol SCHEDBench run ("try again at Dec 7th, 2026
+3:45 AM"). Items whose call returned only that message are marked `quota_exhausted` (no model answer exists),
+are NOT counted as attempted, and will be retried after the reset; the count is reported next to the score.
+Earlier Codex rows (GPT-6.2-Astra, 100/100 items) completed before the limit.

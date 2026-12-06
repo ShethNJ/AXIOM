@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-248",
+ "prompt_sha256": "732dcc2671e0114f",
+ "started": "2026-12-06T22:49:30+0530",
+ "raw_output": "The absolute earliest date all initial project tasks can be completed is **Monday, August 24, 2015**.\n\n### Calendar & Kickoff\n- **Chat date:** Thursday, August 20, 2015\n- **Project kickoff (\"tomorrow\"):** Friday, August 21, 2015\n\n### Optimal Schedule\n1. **Friday, August 21, 2015:**\n   - **Dr. Eleanor Vance** completes *Finalize Education Materials (Video Script Review & Brochure Proofing)* (1 day).\n   - **Ben Carter** begins *Recruit & Consent Heart Failure Patients for Both Study Groups* (Day 1 of 3).\n2. **Saturday, August 22 – Sunday, August 23, 2015:**\n   - **Dr. Eleanor Vance** is off (weekend; also provides a full 2-day break).\n   - **Ben Carter** continues and finishes *Recruit & Consent Heart Failure Patients for Both Study Groups* (Days 2–3 of 3).\n3. **Monday, August 24, 2015:**\n   - Both prerequisite tasks are now complete.\n   - **Dr. Eleanor Vance** completes *Deliver Initial Education Modules & Schedule First Follow-up Calls* (1 day).\n\n### Why This Is the Absolute Earliest Date\n- **All constraints are satisfied:**\n  - **Dr. Vance** only works on weekdays (Friday and Monday), never exceeds 2 consecutive workdays, and has a 2-day break (Saturday–Sunday) between her workdays.\n  - **Ben** is free to work weekends and performs only a single 3-day task, so his 2-day inter-task break rule is never violated.\n  - The dependency is respected: *Deliver Initial Education Modules & Schedule First Follow-up Calls* starts only after both earlier tasks finish.\n- **No earlier completion is possible:** The longest dependency chain (*Recruit & Consent* [3 days] $\\rightarrow$ *Deliver Initial Education Modules* [1 day]) requires at least 4 calendar days starting August 21, making **August 24, 2015** the mathematical lower bound.\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2544,
+  "output_tokens": 21403,
+  "thinking_tokens": 20926,
+  "cache_read_tokens": 8227,
+  "total_tokens": 23947
+ },
+ "latency_s": 179.3,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-166",
+ "prompt_sha256": "c41d2bcf4f2f4347",
+ "started": "2026-12-06T22:52:29+0530",
+ "raw_output": "The earliest possible completion date for the study is **Thursday, February 16, 2012**.\n\n### Breakdown\n\n1. **Start Date:**  \n   February 7, 2012 is a Tuesday (consistent with February 17, 2012 being a Friday), so \"this Sunday\" is **Sunday, February 12, 2012**.\n\n2. **Minimum Sequential Duration:**  \n   Because the three tasks must be completed strictly in sequence, the study requires at least $1 + 2 + 2 = 5$ days, making **Thursday, February 16, 2012** (Feb 12–16) the theoretical earliest finish.\n\n3. **Feasible Schedule (Satisfying All Constraints):**  \n   By alternating assignments between Dr. Anya Sharma and Ben Carter, the 5-day minimum is achieved without any delays or conflicts with Friday, February 17:\n   - **Sun, Feb 12 (1 day):** *Finalize Stimuli Set and Response Protocol* — **Dr. Anya Sharma**\n   - **Mon, Feb 13 – Tue, Feb 14 (2 days):** *Recruit Participants and Conduct Recognition Trials* — **Ben Carter** *(2 consecutive days, then off)*\n   - **Wed, Feb 15 – Thu, Feb 16 (2 days):** *Analyze Data and Draft Summary Report* — **Dr. Anya Sharma** *(2-day break since Feb 12, finishes before Fri, Feb 17)*\n\n   *(Note: Reversing the assignments—Ben on Feb 12, Dr. Sharma on Feb 13–14, and Ben on Feb 15–16—also satisfies all constraints and finishes on **Thursday, February 16, 2012**.)*\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2054,
+  "output_tokens": 13250,
+  "thinking_tokens": 12850,
+  "cache_read_tokens": 8716,
+  "total_tokens": 15304
+ },
+ "latency_s": 107.1,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

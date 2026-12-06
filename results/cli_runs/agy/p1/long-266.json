@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-266",
+ "prompt_sha256": "71d6ffbcac2208c3",
+ "started": "2026-12-06T22:50:35+0530",
+ "raw_output": "The earliest date they can complete the project is **2023-02-25** (Saturday, February 25, 2023).\n\n### Schedule Breakdown\n\n- **Conversation date:** Tuesday, 2023-02-21\n- **Earliest start date (\"the day after tomorrow\"):** Thursday, 2023-02-23\n\nBecause the first two tasks have no dependency on each other, Sarah and Ben can work on them in parallel:\n\n1. **Thursday, 2023-02-23 (Day 1):**\n   - **Sarah** works on *Finalize Spindle Load Specs & Operating Conditions Document* (Day 1 of 2).\n   - **Ben** works on *Select Bearing Type, Configuration, and Protection for Spindle* (Day 1 of 2; weekday).\n2. **Friday, 2023-02-24 (Day 2):**\n   - **Sarah** finishes *Finalize Spindle Load Specs & Operating Conditions Document* (Day 2 of 2).\n   - **Ben** finishes *Select Bearing Type, Configuration, and Protection for Spindle* (Day 2 of 2; weekday, reaching his 2-consecutive-day limit before taking time off).\n3. **Saturday, 2023-02-25 (Day 3):**\n   - Both prerequisite tasks are now complete, so *Calculate Required Dynamic Load Rating (C) & Shortlist Bearing Series for Spindle* (1 day) can begin.\n   - Although Ben is unavailable on weekends (and needs a break), **Sarah** can work any day of the week and up to 3 consecutive days before needing 2 days off. She completes the final 1-day task on **Saturday, 2023-02-25**.\n\nSince the first two 2-day tasks require at least 2 full days (2023-02-23 and 2023-02-24) and the 1-day final task can only start after both are completed, **2023-02-25** is the earliest possible completion date.\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2546,
+  "output_tokens": 14213,
+  "thinking_tokens": 13739,
+  "cache_read_tokens": 8227,
+  "total_tokens": 16759
+ },
+ "latency_s": 124.2,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}
