@@ -125,7 +125,7 @@ test.describe("journey (live)", () => {
   test("5. Activity: log in with the token, wrong prefix rejected, correct prefix approves, dispatch sends", async ({ page, api, backend }) => {
     const { jobId, planHash } = await createChaseJob(api, uid("e2e-ap"));
     await openJob(page, jobId);
-    await page.getByLabel(/login token|one-time token|token/i).fill(backend.loginToken);
+    await page.getByRole("textbox", { name: /login token|one-time token|token/i }).fill(backend.loginToken);
     const login = page.waitForResponse(isPost("/api/session"));
     await page.getByRole("button", { name: /log ?in|sign ?in/i }).click();
     expect((await login).status()).toBe(200);
@@ -134,7 +134,7 @@ test.describe("journey (live)", () => {
     expect(persisted.includes(backend.loginToken), "token persisted in browser storage").toBe(false);
     expect((await page.content()).includes(backend.loginToken), "token still in the DOM").toBe(false);
 
-    const prefix = page.getByLabel(/plan hash|hash prefix|first 8/i);
+    const prefix = page.getByRole("textbox", { name: /plan hash|hash prefix|first 8/i });
     const approve = page.getByRole("button", { name: /^approve/i });
     const wrong = planHash.startsWith("00000000") ? "ffffffff" : "00000000";
     await prefix.fill(wrong);
@@ -219,7 +219,7 @@ test.describe("journey (live)", () => {
     await openJob(page, jobId);
     const panel = page.getByRole("main");
     await expect(panel.getByText(newHash.slice(0, 8)).first(), "the pending plan shown is the new one").toBeVisible();
-    await page.getByLabel(/plan hash|hash prefix|first 8/i).fill(planHash.slice(0, 8));
+    await page.getByRole("textbox", { name: /plan hash|hash prefix|first 8/i }).fill(planHash.slice(0, 8));
     await expect(page.getByRole("button", { name: /^approve/i }), "the old prefix cannot approve").toBeDisabled();
     // and the server agrees (no session needed to see that nothing was sent)
     expect((await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox).toHaveLength(0);
@@ -259,7 +259,7 @@ test.describe("journey (replay)", () => {
     const noEnabledHumanControl = async () => {
       for (const b of await page.getByRole("main").getByRole("button", { name: /^approve|log ?in|sign ?in/i }).all())
         await expect(b).toBeDisabled();
-      for (const t of await page.getByLabel(/token|plan hash|hash prefix/i).all()) await expect(t).toBeDisabled();
+      for (const t of await page.getByRole("textbox", { name: /token|plan hash|hash prefix|first 8/i }).all()) await expect(t).toBeDisabled();
     };
     await noEnabledHumanControl();
     // every recorded job, opened: still no way to approve

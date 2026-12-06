@@ -114,7 +114,8 @@ export const test = base.extend<{ api: APIRequestContext }, { backend: Backend }
   ],
   baseURL: async ({ backend }, provide) => provide(backend.url),
   api: async ({ playwright, backend }, provide) => {
-    const ctx = await playwright.request.newContext({ baseURL: backend.url });
+    // generous: the first analyzer computation after a cold start can take well over 15 s on this machine
+    const ctx = await playwright.request.newContext({ baseURL: backend.url, timeout: 120_000 });
     await provide(ctx);
     await ctx.dispose();
   },
