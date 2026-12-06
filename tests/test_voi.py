@@ -210,3 +210,21 @@ def test_analyzer_envelope_and_panels():
     st.facts = []
     env2 = registry.ANALYZERS["ask"].run(st, None)
     assert env2.needs_human and "delay cost" in env2.reason
+
+
+def test_information_never_hurts_randomised():
+    """Free instant answers never raise expected cost; a noisy answer is never worth more than a perfect one."""
+    import numpy as np
+    rng = np.random.default_rng(7)
+    for _ in range(40):
+        outs = sorted(rng.choice(np.arange(5, 30), size=3, replace=False).tolist())
+        pr = rng.dirichlet([1, 1, 1]).tolist()
+        st = tiny(valid_until=None, q_cost=0.0, delay=0, outcomes=outs, probs=pr, required=int(rng.integers(5, 30)))
+        st.activities[0].duration.nominal_days = outs[0]
+        st.levers[0].cost_usd = float(rng.integers(1000, 60000))
+        st.levers[0].effect_days = int(rng.integers(1, 15))
+        perfect = rank(st)["ask"][0]
+        assert perfect["net_value"] >= -1e-6
+        st.questions[0].reliability = [[0.8, 0.1, 0.1], [0.1, 0.8, 0.1], [0.1, 0.1, 0.8]]
+        noisy = rank(st)["ask"][0]
+        assert -1e-6 <= noisy["net_value"] <= perfect["net_value"] + 1e-6
