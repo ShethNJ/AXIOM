@@ -189,7 +189,469 @@ def load_manifest(verify: bool = True) -> dict:
     return body
 
 
+
+
+def split_ids(split: str) -> list[str]:
+    return list(load_manifest()["splits"][split])
+
+
+def rows_for(split: str) -> list[dict]:
+    by_id = {item_id(r): r for r in _rows()}
+    return [by_id[i] for i in split_ids(split)]
+
+
+# ----------------------------------------------------------------------------- information boundary
+# A system may read problem_text + prompt_text and nothing else: never bks, never source_instance /
+# source_family / difficulty / instance_id, never canonical source files the text does not contain.
+VISIBLE_KEYS = ("problem_text", "prompt_text")
+E2E_LABEL = "end-to-end engine (text -> parse -> SchedProblem -> dispatch.solve -> render)"
+LEGACY_LABEL = "legacy heuristic (text -> parse -> GT-MWKR / serial SGS-LFT -> render), unchanged code path"
+GOLD_LABEL = "structure-on-gold (diagnostic, not end-to-end)"
+
+
+def visible(row: dict) -> dict:
+    """The only view of an item a system receives."""
+    return {k: row[k] for k in VISIBLE_KEYS}
+
+
+def detect_family(prompt_text: str) -> str:
+    """Family from the official response-format text alone (checked against source_family on every item of
+    the release in tests/test_schedbench_v2.py)."""
+    if re.search(r"<ItemName> step 1: start=<integer>", prompt_text):
+        return "JSPLib"
+    if re.search(r"<ActivityName>: start=<integer>, mode=<integer>", prompt_text):
+        return "RCPSP-MM"
+    if re.search(r"^<ActivityName>: <integer>$", prompt_text, re.M):
+        return "RCPSP-SM"
+    return "unknown"
+
+
+def jsp_problem(inst: dict):
+    """Parsed JSP text -> (SchedProblem, task id -> (job name, step))."""
+    from cpath.engine.opt.model import Mode, Precedence, Resource, SchedProblem, Task
+    machines = sorted({mc for seq in inst["ops"].values() for mc, _ in seq})
+    mid = {m: f"m{i}" for i, m in enumerate(machines)}
+    tasks, precs, back = [], [], {}
+    for ji, j in enumerate(inst["jobs"]):
+        for k, (mc, d) in enumerate(inst["ops"][j], 1):
+            tid = f"j{ji}s{k}"
+            tasks.append(Task(id=tid, modes=[Mode(duration=d, demands={mid[mc]: 1})], label=f"{j} step {k}"))
+            back[tid] = (j, k)
+            if k > 1:
+                precs.append(Precedence(before=f"j{ji}s{k - 1}", after=tid))
+    res = [Resource(id=mid[m], capacity=1, label=m) for m in machines]
+    return SchedProblem(name="schedbench-text", kind="jobshop", tasks=tasks, precedences=precs, resources=res,
+                        source={"from": "problem_text"}), back
+
+
+def rcpsp_problem(inst):
+    """Parsed RCPSP-SM text -> (SchedProblem, task id -> activity name). The start milestone gets deadline 0
+    (the official rule 'start milestone at 0'); every activity precedes the finish milestone (parser's implicit
+    arcs), so the finish milestone starts at the makespan."""
+    from cpath.engine.opt.model import Mode, Precedence, Resource, SchedProblem, Task
+    tid = {n: f"a{i}" for i, n in enumerate(inst.names)}
+    rid = {r: f"r{i}" for i, r in enumerate(sorted(inst.cap))}
+    tasks = [Task(id=tid[n], modes=[Mode(duration=inst.dur[n],
+                                         demands={rid[r]: q for r, q in inst.demand[n].items() if q})],
+                  deadline=(0 if n == inst.start else None), label=n) for n in inst.names]
+    precs = [Precedence(before=tid[p], after=tid[s]) for s in inst.names for p in sorted(inst.preds[s])]
+    res = [Resource(id=rid[r], capacity=c, label=r) for r, c in sorted(inst.cap.items())]
+    return SchedProblem(name="schedbench-text", kind="rcpsp", tasks=tasks, precedences=precs, resources=res,
+                        source={"from": "problem_text"}), {v: k for k, v in tid.items()}
+
+
+def _sol_fields(sol) -> dict:
+    return {"status": sol.status, "proved_optimal": sol.status == "optimal", "objective": sol.objective,
+            "bound": sol.bound, "gap_proven": sol.gap_proven, "solver": sol.solver,
+            "engine_version": sol.engine_version, "time_s": sol.time_s, "budget_s": sol.budget_s,
+            "workers": sol.workers, "seed": sol.seed, "warm_start": sol.warm_start, "checked": sol.checked,
+            "check_detail": sol.check_detail, "unsupported": list(sol.unsupported), "notes": list(sol.notes)}
+
+
+def solve_e2e(view, budget_s: float = 5.0, workers: int = 8, seed: int = 0, engine: str = "auto") -> dict:
+    """End-to-end engine row. Reads view['problem_text'] and view['prompt_text'] ONLY (the test hands it a
+    mapping that raises on any other access). Returns {"schedule": str | None, ...solver fields}."""
+    from cpath.engine.opt import dispatch
+    from . import rcpsp
+    text, prompt = view["problem_text"], view["prompt_text"]
+    fam = detect_family(prompt)
+    out = {"family_detected": fam, "schedule": None}
+    try:
+        if fam == "JSPLib":
+            inst = schedbench.parse_jsp(text)
+            prob, back = jsp_problem(inst)
+        elif fam == "RCPSP-SM":
+            inst = rcpsp.parse(text)
+            prob, back = rcpsp_problem(inst)
+        else:
+            return out | {"status": "unsupported_family", "proved_optimal": False}
+    except schedbench.ParseError as exc:
+        return out | {"status": "parse_failure", "proved_optimal": False, "reason": str(exc)}
+    sol = dispatch.solve(prob, budget_s=budget_s, engine=engine, workers=workers, seed=seed)
+    out |= _sol_fields(sol)
+    if sol.status in ("optimal", "feasible") and sol.checked:
+        if fam == "JSPLib":
+            out["schedule"] = schedbench.render({back[t]: s for t, s in sol.starts.items()}, inst)
+        else:
+            out["schedule"] = rcpsp.render(inst, {back[t]: s for t, s in sol.starts.items()})
+    return out
+
+
+def solve_legacy(view) -> dict:
+    """Legacy row: schedbench.solve_text, the unchanged code path of harness suite p2 run_engine. The family
+    comes from the response-format text (identical to source_family on every item; see tests)."""
+    fam = detect_family(view["prompt_text"])
+    try:
+        return {"family_detected": fam, "status": "heuristic", "proved_optimal": False,
+                "schedule": schedbench.solve_text(fam, view["problem_text"])}
+    except schedbench.ParseError as exc:
+        return {"family_detected": fam, "status": "parse_failure", "proved_optimal": False, "schedule": None,
+                "reason": str(exc)}
+
+
+# ----------------------------------------------------------------------------- structure-on-gold diagnostic
+def parse_psplib_sm(text: str, name: str = ""):
+    """Canonical PSPLIB single-mode .sm file -> SchedProblem (job 1 = source, deadline 0)."""
+    from cpath.engine.opt.model import Mode, Precedence, Resource, SchedProblem, Task
+    lines = text.splitlines()
+
+    def block(head: str) -> list[list[int]]:
+        i = next(k for k, ln in enumerate(lines) if ln.strip().startswith(head))
+        rows = []
+        for ln in lines[i + 1:]:
+            s = ln.strip()
+            if s.startswith("*"):
+                break
+            if s and re.fullmatch(r"[\d\s]+", s):
+                rows.append([int(x) for x in s.split()])
+        return rows
+
+    prec = block("PRECEDENCE RELATIONS:")
+    req = block("REQUESTS/DURATIONS:")
+    avail = block("RESOURCEAVAILABILITIES:")[0]
+    if any(r[1] != 1 for r in prec):
+        raise ValueError("multi-mode file: not a single-mode .sm")
+    succ = {r[0]: r[3:3 + r[2]] for r in prec}
+    dur = {r[0]: r[2] for r in req}
+    dem = {r[0]: r[3:] for r in req}
+    if set(succ) != set(dur) or any(len(v) != len(avail) for v in dem.values()):
+        raise ValueError("inconsistent .sm blocks")
+    jobs = sorted(dur)
+    tasks = [Task(id=str(j), modes=[Mode(duration=dur[j], demands={f"R{k + 1}": q for k, q in enumerate(dem[j]) if q})],
+                  deadline=(0 if j == jobs[0] else None), label=f"job {j}") for j in jobs]
+    precs = [Precedence(before=str(j), after=str(s)) for j in jobs for s in succ[j]]
+    res = [Resource(id=f"R{k + 1}", capacity=c) for k, c in enumerate(avail)]
+    return SchedProblem(name=name, kind="rcpsp", tasks=tasks, precedences=precs, resources=res,
+                        source={"from": "canonical PSPLIB .sm (gold structure)"})
+
+
+def structure_on_gold(row: dict, budget_s: float = 5.0, workers: int = 8, seed: int = 0) -> dict:
+    """DIAGNOSTIC, NOT END-TO-END: solves the canonical source structure (reads source_instance and a canonical
+    file the text does not contain). Reported only as a separately named row; never merged with end-to-end."""
+    base = {"row": GOLD_LABEL}
+    if row["source_family"] != "RCPSP-SM":
+        return base | {"status": "not_applicable",
+                       "reason": "no loss of structure found in the JSPLib rendering (protocol section 1.3)"}
+    path = DATA / "psplib" / row["source_instance"]
+    if not path.exists():
+        return base | {"status": "not_available",
+                       "reason": f"canonical PSPLIB file absent ({path.relative_to(DATA).as_posix()}); not downloaded"}
+    from cpath.engine.opt import dispatch
+    prob = parse_psplib_sm(path.read_text(encoding="utf-8", errors="replace"), row["source_instance"])
+    sol = dispatch.solve(prob, budget_s=budget_s, workers=workers, seed=seed)
+    out = base | _sol_fields(sol)
+    if sol.status in ("optimal", "feasible") and sol.checked:
+        out["makespan"] = sol.objective
+        out["gap"] = schedbench.gap(sol.objective, row["bks"])
+    return out
+
+
+# ----------------------------------------------------------------------------- scoring (existing checkers, unchanged)
+def score(row: dict, schedule) -> dict:
+    """schedbench.score_text unchanged (our checkers + gap()); a missing schedule is a failure."""
+    if not isinstance(schedule, str):
+        return {"feasible": False, "makespan": None, "gap": None, "joint": False, "verified": False,
+                "reason": "no schedule"}
+    res = schedbench.score_text(row["source_family"], row["problem_text"], schedule, row["bks"])
+    res["below_bks"] = bool(res["feasible"] and res["makespan"] is not None and res["makespan"] < row["bks"])
+    return res
+
+
+# ----------------------------------------------------------------------------- runner
+def _git(*args: str) -> str:
+    import subprocess
+    try:
+        return subprocess.run(["git", *args], capture_output=True, text=True, cwd=Path(__file__).parent,
+                              timeout=30).stdout.strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def provenance() -> dict:
+    try:
+        import ortools
+        ov = ortools.__version__
+    except ImportError:
+        ov = None
+    from cpath.engine.opt import dispatch
+    return {"commit": _git("rev-parse", "HEAD"), "dirty": bool(_git("status", "--porcelain")),
+            "ortools": ov, "engine_version": dispatch.ENGINE_VERSION, "solvers_registered": dispatch.solvers(),
+            "release": SCHEDBENCH_SHA, "manifest_sha256": SEAL.read_text(encoding="ascii").split()[0]}
+
+
+def run_item(row: dict, system: str, budget_s: float | None = None, workers: int = 8, seed: int = 0) -> dict:
+    """One record. The system call receives visible(row) (end-to-end, legacy) or the full row (gold diagnostic,
+    labelled). Scoring reads bks afterwards."""
+    import time
+    t0 = time.perf_counter()
+    if system == "e2e":
+        out = solve_e2e(visible(row), budget_s=budget_s, workers=workers, seed=seed)
+        label = E2E_LABEL
+    elif system == "legacy":
+        out = solve_legacy(visible(row))
+        label = LEGACY_LABEL
+    elif system == "gold":
+        out = structure_on_gold(row, budget_s=budget_s, workers=workers, seed=seed)
+        label = GOLD_LABEL
+    else:
+        raise ValueError(system)
+    wall = round(time.perf_counter() - t0, 3)
+    rec = {"item_id": item_id(row), "system": system, "row_label": label, "budget_s": budget_s,
+           "workers": workers, "seed": seed, "wall_s": wall,
+           "family": instance_family(row["source_family"], row["source_instance"]),
+           "source_family": row["source_family"]}
+    if system == "gold":
+        return rec | out
+    if system == "legacy":
+        rec["budget_s"] = rec["workers"] = rec["seed"] = None  # deterministic one-pass heuristic: no budget
+    # the requested budget/workers/seed stay when the dispatcher did not stamp them (no solver ran)
+    rec |= {k: v for k, v in out.items() if k != "schedule" and not (k in rec and v is None)}
+    rec["pending"] = out.get("status") == "unsupported"  # no solver registered yet (wOPT-A/B not landed)
+    sc = score(row, out.get("schedule"))
+    rec |= {"parsed": out.get("status") not in ("parse_failure", "unsupported_family"),
+            "feasible": sc["feasible"], "makespan": sc["makespan"], "gap": sc["gap"], "joint": sc["joint"],
+            "verified": sc["verified"], "possibly_underspecified_lines": sc.get("possibly_underspecified_lines"),
+            "below_bks": sc.get("below_bks", False), "check_reason": sc["reason"]}
+    return rec
+
+
+PROTOCOL = Path(__file__).with_name("SCHEDBENCH_V2_PROTOCOL.md")
+RESULTS_V2 = Path(__file__).resolve().parents[2] / "results" / "schedbench_v2"
+
+
+def run(split: str, systems=("legacy", "e2e"), budgets=(1.0, 5.0, 30.0, 60.0), workers: int = 8, seeds=(0,),
+        out_dir: Path | None = None, authorised_by: str | None = None, limit: int | None = None) -> list[Path]:
+    """Append-only JSONL per (system, budget, workers, seed). Existing records are kept (resume), never rewritten.
+    The held-out split needs an explicit authorisation string (H1 only), a verified seal and a committed protocol."""
+    if split not in ("diagnostic", "dev", "heldout"):
+        raise ValueError(split)
+    if split == "heldout":
+        if not authorised_by:
+            raise PermissionError("held-out run needs authorised_by (only H1 authorises the held-out run)")
+        if not _git("ls-files", "--error-unmatch", str(PROTOCOL)) or _git("status", "--porcelain", str(PROTOCOL)):
+            raise PermissionError("protocol must be committed (and unmodified) before any held-out run")
+    load_manifest(verify=True)
+    rows = rows_for(split)[: limit or None]
+    prov = provenance() | {"split": split, "authorised_by": authorised_by}
+    out_dir = Path(out_dir or RESULTS_V2 / split)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for system in systems:
+        for b in (budgets if system != "legacy" else (None,)):
+            for sd in (seeds if system != "legacy" else (0,)):
+                p = out_dir / f"{system}_b{b}_w{workers}_s{sd}.jsonl"
+                done = set()
+                if p.exists():
+                    done = {json.loads(ln)["item_id"] for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()}
+                with open(p, "a", encoding="utf-8") as fh:
+                    for r in rows:
+                        if item_id(r) in done:
+                            continue
+                        rec = run_item(r, system, b, workers, sd) | {"provenance": prov}
+                        fh.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
+                        fh.flush()
+                paths.append(p)
+    return paths
+
+
+# ----------------------------------------------------------------------------- statistics
+def mcnemar_exact(b: int, c: int) -> float:
+    """Two-sided exact McNemar p (binomial on the discordant pairs, p = 1/2)."""
+    import math
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def cluster_bootstrap_mean(values: dict[str, list[float]], b: int = 2000, seed: int = 0) -> list[float] | None:
+    """Percentile 95 % CI of the item mean, resampling clusters with replacement."""
+    keys = [k for k, v in values.items() if v]
+    if not keys:
+        return None
+    rng = random.Random(seed)
+    means = []
+    for _ in range(b):
+        xs = [x for k in (rng.choice(keys) for _ in keys) for x in values[k]]
+        means.append(sum(xs) / len(xs))
+    means.sort()
+    return [means[int(0.025 * b)], means[int(0.975 * b) - 1]]
+
+
+def summarise(records: list[dict], legacy: list[dict] | None = None, manifest: dict | None = None) -> dict:
+    """Per benchmark family: Wilson intervals; paired vs legacy: exact McNemar on joint and feasible, paired gap
+    difference with cluster bootstrap by family (primary) and by generator group (sensitivity)."""
+    from .common import wilson
+    manifest = manifest or load_manifest()
+    groups = {i: it["generator_group"] for i, it in manifest["items"].items()}
+    leg = {r["item_id"]: r for r in (legacy or [])}
+    out = {}
+    for fam in FAMILIES:
+        rs = [r for r in records if r["source_family"] == fam]
+        if not rs:
+            continue
+        n = len(rs)
+        if any(r.get("pending") for r in rs):
+            out[fam] = {"n": n, "status": "pending",
+                        "pending_items": sum(bool(r.get("pending")) for r in rs),
+                        "note": "dispatch returned 'unsupported' (no solver registered); no score is reported"}
+            continue
+        blk = {"n": n, "status": "scored"}
+        for key in ("parsed", "feasible", "verified", "joint", "proved_optimal", "below_bks"):
+            k = sum(bool(r.get(key)) for r in rs)
+            blk[key] = {"k": k, "rate": k / n, "wilson95": list(wilson(k, n))}
+        gaps = sorted(r["gap"] for r in rs if r["gap"] is not None)
+        blk["gap_mean_on_feasible"] = sum(gaps) / len(gaps) if gaps else None
+        blk["gap_median_on_feasible"] = gaps[len(gaps) // 2] if gaps else None
+        if leg:
+            pairs = [(r, leg[r["item_id"]]) for r in rs if r["item_id"] in leg]
+            paired = {"n_pairs": len(pairs)}
+            for key in ("joint", "feasible"):
+                b_ = sum(1 for a, l in pairs if a[key] and not l[key])
+                c_ = sum(1 for a, l in pairs if l[key] and not a[key])
+                paired[key] = {"system_only": b_, "legacy_only": c_, "mcnemar_exact_p": mcnemar_exact(b_, c_)}
+            diffs = [(a, a["gap"] - l["gap"]) for a, l in pairs if a["gap"] is not None and l["gap"] is not None]
+            by_fam: dict[str, list[float]] = collections.defaultdict(list)
+            by_grp: dict[str, list[float]] = collections.defaultdict(list)
+            for a, d in diffs:
+                by_fam[a["family"]].append(d)
+                by_grp[groups.get(a["item_id"], a["item_id"])].append(d)
+            paired["gap_diff"] = {
+                "n_both_feasible": len(diffs),
+                "mean": (sum(d for _, d in diffs) / len(diffs)) if diffs else None,
+                "cluster_bootstrap95_by_family": cluster_bootstrap_mean(by_fam),
+                "cluster_bootstrap95_by_generator_group": cluster_bootstrap_mean(by_grp),
+                "n_clusters_family": len(by_fam), "n_clusters_group": len(by_grp)}
+            blk["paired_vs_legacy"] = paired
+        out[fam] = blk
+    return out
+
+
+# ----------------------------------------------------------------------------- audit (dev + diagnostic ONLY)
+def _cpsat_text_optimum(family: str, text: str, time_limit: float = 30.0, workers: int = 8) -> dict:
+    """Independent minimal CP-SAT model of the PARSED TEXT (not the engine), for the rendering audit."""
+    from ortools.sat.python import cp_model
+    from . import rcpsp
+    m = cp_model.CpModel()
+    if family == "JSPLib":
+        inst = schedbench.parse_jsp(text)
+        hor = sum(d for seq in inst["ops"].values() for _, d in seq)
+        mach = collections.defaultdict(list)
+        ends = []
+        for j, seq in inst["ops"].items():
+            prev = None
+            for mc, d in seq:
+                s = m.new_int_var(0, hor, "")
+                e = m.new_int_var(0, hor, "")
+                mach[mc].append(m.new_interval_var(s, d, e, ""))
+                if prev is not None:
+                    m.add(s >= prev)
+                prev = e
+            ends.append(prev)
+        for iv in mach.values():
+            m.add_no_overlap(iv)
+    else:
+        inst = rcpsp.parse(text)
+        hor = sum(inst.dur.values())
+        st = {n: m.new_int_var(0, hor, "") for n in inst.names}
+        ivs = {n: m.new_fixed_size_interval_var(st[n], inst.dur[n], "") for n in inst.names}
+        for s, ps in inst.preds.items():
+            for p in ps:
+                m.add(st[s] >= st[p] + inst.dur[p])
+        for r, c in inst.cap.items():
+            use = [(ivs[n], inst.demand[n].get(r, 0)) for n in inst.names if inst.demand[n].get(r, 0)]
+            if use:
+                m.add_cumulative([u[0] for u in use], [u[1] for u in use], c)
+        ends = [st[n] + inst.dur[n] for n in inst.names]
+    mk = m.new_int_var(0, hor, "mk")
+    m.add_max_equality(mk, ends)
+    m.minimize(mk)
+    sv = cp_model.CpSolver()
+    sv.parameters.max_time_in_seconds = time_limit
+    sv.parameters.num_workers = workers
+    sv.parameters.random_seed = 0
+    stt = sv.solve(m)
+    return {"status": sv.status_name(stt), "objective": (int(sv.objective_value) if stt in (cp_model.OPTIMAL, cp_model.FEASIBLE) else None),
+            "bound": int(sv.best_objective_bound), "lossy_lines": getattr(inst, "lossy_lines", 0)}
+
+
+def audit_text_relaxation(splits=("diagnostic", "dev"), sm_sizes=("j30",), jsp_max_ops: int = 225,
+                          time_limit: float = 30.0) -> list[dict]:
+    """Rendering audit: proven text optimum vs BKS. j30 BKS are proven optima (Datagen bks.py reads j30opt.sm),
+    so a proven text optimum < BKS means the text admits schedules the source forbids. Refuses held-out items."""
+    held = set(split_ids("heldout"))
+    out = []
+    for sp in splits:
+        if sp == "heldout":
+            raise PermissionError("the audit never touches held-out items")
+        for r in rows_for(sp):
+            assert item_id(r) not in held
+            fam = instance_family(r["source_family"], r["source_instance"])
+            if r["source_family"] == "RCPSP-SM" and fam not in sm_sizes:
+                continue
+            if r["source_family"] == "JSPLib":
+                inst = schedbench.parse_jsp(r["problem_text"])
+                if sum(len(s) for s in inst["ops"].values()) > jsp_max_ops:
+                    continue
+            res = _cpsat_text_optimum(r["source_family"], r["problem_text"], time_limit)
+            out.append({"item_id": item_id(r), "split": sp, "source_instance": r["source_instance"],
+                        "bks": r["bks"], **res})
+    return out
+
+
 if __name__ == "__main__":
-    import sys
-    if sys.argv[1:2] == ["seal"]:
-        print(write_manifest())
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("verify-seal")
+    a = sub.add_parser("audit")
+    a.add_argument("--time-limit", type=float, default=30.0)
+    r_ = sub.add_parser("run")
+    r_.add_argument("--split", required=True, choices=["diagnostic", "dev", "heldout"])
+    r_.add_argument("--systems", default="legacy,e2e")
+    r_.add_argument("--budgets", default="1,5,30,60")
+    r_.add_argument("--workers", type=int, default=8)
+    r_.add_argument("--seeds", default="0")
+    r_.add_argument("--authorised-by", default=None)
+    r_.add_argument("--limit", type=int, default=None)
+    s_ = sub.add_parser("summarise")
+    s_.add_argument("system_jsonl")
+    s_.add_argument("--legacy-jsonl", default=None)
+    args = ap.parse_args()
+    if args.cmd == "verify-seal":
+        m_ = load_manifest(verify=True)
+        print("seal OK", SEAL.read_text(encoding="ascii").split()[0], m_["totals"])
+    elif args.cmd == "audit":
+        res = audit_text_relaxation(time_limit=args.time_limit)
+        print(json.dumps(res, indent=1))
+    elif args.cmd == "run":
+        for p in run(args.split, tuple(args.systems.split(",")), tuple(float(x) for x in args.budgets.split(",")),
+                     args.workers, tuple(int(x) for x in args.seeds.split(",")), authorised_by=args.authorised_by,
+                     limit=args.limit):
+            print(p)
+    elif args.cmd == "summarise":
+        def _read(p):
+            return [json.loads(x) for x in Path(p).read_text(encoding="utf-8").splitlines() if x.strip()]
+        print(json.dumps(summarise(_read(args.system_jsonl), _read(args.legacy_jsonl) if args.legacy_jsonl else None),
+                         indent=1))
