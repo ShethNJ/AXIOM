@@ -1,0 +1,169 @@
+{
+  "_label": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)",
+  "day0": "2027-01-04",
+  "aliases": {
+    "entities": [
+      {
+        "key": "CHLR",
+        "aliases": [
+          "chiller",
+          "chillers"
+        ],
+        "activities": {
+          "fabrication": "CHLR-FAB",
+          "ship": "CHLR-SHIP"
+        }
+      },
+      {
+        "key": "AHU",
+        "aliases": [
+          "AHU",
+          "AHUs",
+          "air handling units"
+        ],
+        "activities": {
+          "ship": "AHU-SHIP"
+        }
+      },
+      {
+        "key": "SWBD",
+        "aliases": [
+          "switchboard",
+          "main switchboard"
+        ],
+        "activities": {
+          "ship": "SWBD-SHIP"
+        }
+      },
+      {
+        "key": "PUMP",
+        "aliases": [
+          "pumps",
+          "pump skid"
+        ],
+        "activities": {
+          "ship": "PUMP-SHIP"
+        }
+      },
+      {
+        "key": "SPARE",
+        "aliases": [
+          "spare pumps"
+        ],
+        "activities": {
+          "ship": "SPARE-SHIP"
+        }
+      },
+      {
+        "key": "PANEL",
+        "aliases": [
+          "panels",
+          "distribution panels"
+        ],
+        "activities": {
+          "ship": "PANEL-SHIP"
+        }
+      },
+      {
+        "key": "FAN",
+        "aliases": [
+          "cooling tower fans",
+          "fans"
+        ],
+        "activities": {
+          "ship": "FAN-SHIP"
+        }
+      },
+      {
+        "key": "DRUM",
+        "aliases": [
+          "cable drums"
+        ],
+        "activities": {
+          "ship": "DRUM-SHIP"
+        }
+      },
+      {
+        "key": "GEN",
+        "aliases": [
+          "generators",
+          "generator"
+        ],
+        "activities": {
+          "ship": "GEN-SHIP"
+        }
+      },
+      {
+        "key": "XFMR",
+        "aliases": [
+          "transformers",
+          "transformer"
+        ],
+        "activities": {
+          "ship": "XFMR-SHIP"
+        }
+      },
+      {
+        "key": "SD",
+        "aliases": [
+          "shop drawings",
+          "switchgear shop drawings"
+        ],
+        "kind": "submittal",
+        "activities": {
+          "review": "SD-REV"
+        },
+        "weight": 3
+      }
+    ]
+  },
+  "sender_roles": {
+    "arctic-chillers.example": "vendor",
+    "breeze-ahu.example": "vendor",
+    "volt-boards.example": "vendor",
+    "acme-pumps.us.example": "vendor",
+    "deccan-pumps.in.example": "vendor",
+    "panelworks.example": "vendor",
+    "stator-gen.example": "vendor",
+    "fastlane-freight.example": "carrier",
+    "coil-xfmr.example": "vendor",
+    "harbor-gc.example": "general contractor",
+    "pune-site.in.example": "general contractor",
+    "ridge-eor.example": "engineer of record",
+    "brightswitch.example": "vendor"
+  },
+  "documents": [
+    {
+      "doc_id": "AMBH-1",
+      "kind": "email",
+      "sender": "Jim Carter <j.carter@acme-pumps.us.example> (Sales, Acme Pumps)",
+      "sent_day": 1,
+      "subject": "Pump skid FAT",
+      "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nFactory test of the pump skid passed on 12/21.\n\nJim\n"
+    },
+    {
+      "doc_id": "AMBH-2",
+      "kind": "email",
+      "sender": "Jim Carter <j.carter@acme-pumps.us.example> (Sales, Acme Pumps)",
+      "sent_day": 2,
+      "subject": "Pump skid shipping",
+      "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nTo: Site Team <team@pune-site.in.example> (Pune, India)\n\nThe pump skid will ship 03/04.\n\nJim\n"
+    },
+    {
+      "doc_id": "AMBH-3",
+      "kind": "email",
+      "sender": "Priya Nair <p.nair@deccan-pumps.in.example> (Sales, Deccan Pumps)",
+      "sent_day": 1,
+      "subject": "Spare pumps FAT",
+      "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe spare pumps passed their test on 21/12.\n\nPriya\n"
+    },
+    {
+      "doc_id": "AMBH-4",
+      "kind": "email",
+      "sender": "Priya Nair <p.nair@deccan-pumps.in.example> (Sales, Deccan Pumps)",
+      "sent_day": 2,
+      "subject": "Spare pumps",
+      "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe spare pumps will ship 05/06.\n\nPriya\n"
+    }
+  ]
+}

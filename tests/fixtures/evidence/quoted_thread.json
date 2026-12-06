@@ -1,0 +1,153 @@
+{
+  "_label": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)",
+  "day0": "2027-01-04",
+  "aliases": {
+    "entities": [
+      {
+        "key": "CHLR",
+        "aliases": [
+          "chiller",
+          "chillers"
+        ],
+        "activities": {
+          "fabrication": "CHLR-FAB",
+          "ship": "CHLR-SHIP"
+        }
+      },
+      {
+        "key": "AHU",
+        "aliases": [
+          "AHU",
+          "AHUs",
+          "air handling units"
+        ],
+        "activities": {
+          "ship": "AHU-SHIP"
+        }
+      },
+      {
+        "key": "SWBD",
+        "aliases": [
+          "switchboard",
+          "main switchboard"
+        ],
+        "activities": {
+          "ship": "SWBD-SHIP"
+        }
+      },
+      {
+        "key": "PUMP",
+        "aliases": [
+          "pumps",
+          "pump skid"
+        ],
+        "activities": {
+          "ship": "PUMP-SHIP"
+        }
+      },
+      {
+        "key": "SPARE",
+        "aliases": [
+          "spare pumps"
+        ],
+        "activities": {
+          "ship": "SPARE-SHIP"
+        }
+      },
+      {
+        "key": "PANEL",
+        "aliases": [
+          "panels",
+          "distribution panels"
+        ],
+        "activities": {
+          "ship": "PANEL-SHIP"
+        }
+      },
+      {
+        "key": "FAN",
+        "aliases": [
+          "cooling tower fans",
+          "fans"
+        ],
+        "activities": {
+          "ship": "FAN-SHIP"
+        }
+      },
+      {
+        "key": "DRUM",
+        "aliases": [
+          "cable drums"
+        ],
+        "activities": {
+          "ship": "DRUM-SHIP"
+        }
+      },
+      {
+        "key": "GEN",
+        "aliases": [
+          "generators",
+          "generator"
+        ],
+        "activities": {
+          "ship": "GEN-SHIP"
+        }
+      },
+      {
+        "key": "XFMR",
+        "aliases": [
+          "transformers",
+          "transformer"
+        ],
+        "activities": {
+          "ship": "XFMR-SHIP"
+        }
+      },
+      {
+        "key": "SD",
+        "aliases": [
+          "shop drawings",
+          "switchgear shop drawings"
+        ],
+        "kind": "submittal",
+        "activities": {
+          "review": "SD-REV"
+        },
+        "weight": 3
+      }
+    ]
+  },
+  "sender_roles": {
+    "arctic-chillers.example": "vendor",
+    "breeze-ahu.example": "vendor",
+    "volt-boards.example": "vendor",
+    "acme-pumps.us.example": "vendor",
+    "deccan-pumps.in.example": "vendor",
+    "panelworks.example": "vendor",
+    "stator-gen.example": "vendor",
+    "fastlane-freight.example": "carrier",
+    "coil-xfmr.example": "vendor",
+    "harbor-gc.example": "general contractor",
+    "pune-site.in.example": "general contractor",
+    "ridge-eor.example": "engineer of record",
+    "brightswitch.example": "vendor"
+  },
+  "documents": [
+    {
+      "doc_id": "QT-1",
+      "kind": "email",
+      "sender": "Site Team <site@harbor-gc.example> (general contractor site team)",
+      "sent_day": 6,
+      "subject": "RE: Switchboard delivery",
+      "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nAna,\n\nThanks. We now need the switchboard on site by 1 March 2027 at the latest.\n\nOn 4 Jan 2027, Ana Lind <a.lind@volt-boards.example> wrote:\n> The main switchboard will ship 2 March 2027.\n> Delivery on site 5 March 2027.\n"
+    },
+    {
+      "doc_id": "QT-2",
+      "kind": "email",
+      "sender": "Ana Lind <a.lind@volt-boards.example> (Sales, Volt Boards)",
+      "sent_day": 7,
+      "subject": "RE: Switchboard delivery",
+      "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nUnderstood. The switchboard is expected on site on 3 March 2027.\n\n-----Original Message-----\nFrom: Site Team <site@harbor-gc.example>\nSent: 10 January 2027\nWe now need the switchboard on site by 1 March 2027 at the latest.\nThe old plan said delivery on site 5 March 2027.\n"
+    }
+  ]
+}
