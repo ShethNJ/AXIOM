@@ -485,6 +485,76 @@ def verify(run: DemoRun) -> list[tuple[bool, str]]:
             for ok, msg in scene_days_checks(st, None, None, run.chase, "this run"):
                 rule(ok, msg)
 
+    # --- Phase B: risk (props 9, 12) and ask/reserve (props 7, 8, 10); see DEMO_SPEC
+    rk = run.envelopes.get("risk")
+    ak = run.envelopes.get("ask")
+    if rk is None:
+        rule(False, "risk envelope present")
+    else:
+        from cpath.analyzers.risk import demo_properties
+
+        rr = rk.result
+        p9 = demo_properties(rr)["9"]
+        rule(p9["holds"], f"prop 9: deterministic plan {p9['deterministic_lever_ids']} has modeled P(on time) "
+                          f"{p9['deterministic_p_on_time']} < 0.70; reliable plan is a different set "
+                          f"{p9['reliable_lever_ids']}")
+        det, best = rr.get("deterministic_plan") or {}, rr.get("best_plan") or {}
+        rule(sorted(det.get("lever_ids") or []) == EXPECTED["plan"][0],
+             "risk: the deterministic plan is the certified cheapest plan from recover")
+        rule((best.get("p_on_time_lcb") or 0) >= (rr.get("minimum") or 1),
+             f"risk: reliable plan LCB {best.get('p_on_time_lcb')} >= target {rr.get('minimum')}")
+        try:  # independent cross-check: exact enumeration in gen/ (no cpath code) vs the Monte Carlo estimate
+            from gen import oracle as orc
+
+            pj = Path(DEMO_PROJECT)
+            raw = orc.load(pj / "project.json" if pj.is_dir() else pj)
+            for name, plan in (("deterministic", det), ("reliable", best)):
+                exact = orc.p_on_time_exact(raw, FOCUS, plan.get("lever_ids") or [])["p_on_time"]
+                n = int(plan.get("n") or 10000)
+                p = plan.get("p_on_time")
+                se = max((exact * (1 - exact) / n) ** 0.5, 1e-9)
+                rule(p is not None and abs(p - exact) <= 4 * se,
+                     f"risk: {name} plan P(on time) {p} within 4 SE of the oracle's exact {exact:.5f} (n={n})")
+        except Exception as e:  # noqa: BLE001
+            rule(False, f"independent exact P(on time) available ({_err(e)})")
+        try:  # prop 12 via judge mode: same cached tensor, target 0.91
+            from cpath.engine import chance
+
+            rc = chance.recompute(st, 0.91, [])
+            p12 = demo_properties({"minimum": 0.91, "chance": rc.get("chance")})["12"]
+            na = p12["not_accepted"]
+            rule(p12["holds"], "prop 12 (judge mode, target 0.91): a candidate with point estimate >= 0.91 but "
+                               "LCB < 0.91 is reported 'not accepted'"
+                               + (f": {na[0]['lever_ids']} p̂ {na[0]['p_hat_validation']}, LCB {na[0]['lcb']:.4f}"
+                                  if na else ""))
+        except Exception as e:  # noqa: BLE001
+            rule(False, f"judge-mode recompute available ({_err(e)})")
+    if ak is None:
+        rule(False, "ask envelope present")
+    else:
+        a = ak.result
+        qs = {q["question_id"]: q for q in a.get("ask") or []}
+        dc = {x["question_id"]: x for x in a.get("dont_chase") or []}
+        rule(dc.get("Q-UPS-ETA", {}).get("reason") == "no_flip",
+             f"prop 7: Q-UPS-ETA is not worth chasing (reason {dc.get('Q-UPS-ETA', {}).get('reason')!r} == 'no_flip')")
+        w = qs.get("Q-XFMR-WITNESS") or {}
+        rule((w.get("net_value") or 0) > 0, f"prop 8: Q-XFMR-WITNESS net value {w.get('net_value')} > 0")
+        dec = a.get("decision") or {}
+        until = {e["lever_id"]: e.get("valid_until_day") for e in a.get("expiring") or []}
+        held = dec.get("reserve") or []
+        rule(dec.get("choice") == "reserve+ask" and bool(held)
+             and all(until.get(x) is not None and until[x] < (w.get("answer_day") or 0) for x in held)
+             and (dec.get("saving_vs_act") or 0) > 0,
+             f"prop 10: decision {dec.get('choice')!r} holds {held} (offer ends day "
+             f"{[until.get(x) for x in held]} < answer day {w.get('answer_day')}), saves {dec.get('saving_vs_act')}")
+        vals = [o["value"] for o in a.get("comparison") or []]
+        rule(bool(vals) and dec.get("value") == min(vals),
+             f"ask: chosen option value {dec.get('value')} is the minimum of the compared options {vals}")
+        act = (a.get("act") or {}).get("value")
+        rule(act is not None and dec.get("value") is not None
+             and abs((act - dec["value"]) - (dec.get("saving_vs_act") or 0)) < 0.01,
+             "ask: saving = value(act now) - value(decision)")
+
     # --- scene 5 "days, not minutes": stale approval + kill after every step
     loaded = _load_chase(DemoRun(state=st))
     if loaded is None:
@@ -538,6 +608,24 @@ def verify(run: DemoRun) -> list[tuple[bool, str]]:
                      "act.at_risk": EXPECTED["at_risk"], "act.outbox_count": 7})
         for sid, a in (("SUB-SWGR-SD", -7), ("SUB-SWGR-CS", -4), ("SUB-XFMR", 3)):
             want[f"act.float.{sid}"] = a
+    if rk is not None:  # on-screen risk numbers equal the envelope (no re-typed literals)
+        det, best = rk.result.get("deterministic_plan") or {}, rk.result.get("best_plan") or {}
+        want["risk.deterministic.cost_usd"] = det.get("cost_usd")
+        want["risk.deterministic.p_on_time"] = det.get("p_on_time")
+        want["risk.best.cost_usd"] = best.get("cost_usd")
+    if ak is not None:
+        a = ak.result
+        dec = a.get("decision") or {}
+        w = next((q for q in a.get("ask") or [] if q["question_id"] == "Q-XFMR-WITNESS"), {})
+        want["ask.decision.value"] = dec.get("value")
+        want["ask.decision.reserve"] = dec.get("reserve")
+        want["ask.act.value"] = (a.get("act") or {}).get("value")
+        want["ask.Q-XFMR-WITNESS.net_value"] = w.get("net_value")
+        want["ask.Q-XFMR-WITNESS.answer_day"] = w.get("answer_day")
+        want["ask.dont_chase.Q-UPS-ETA.reason"] = "no_flip"
+        want["reserve.compare.reserve+ask"] = dec.get("value")
+        want["reserve.L-XFMR-EXPRESS.valid_until_day"] = next(
+            (e.get("valid_until_day") for e in a.get("expiring") or [] if e["lever_id"] == "L-XFMR-EXPRESS"), None)
     for k, v in want.items():
         rule(shown.get(k) == v, f"on screen {k} = {shown.get(k)!r} == {v!r}")
     if j is not None and run.scene == "days":
