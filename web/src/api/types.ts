@@ -556,6 +556,8 @@ export interface Meta {
   api_version?: string;
   /** true when `python -m cpath.cli serve` issued a one-time login token for this server */
   human_login_available?: boolean;
+  /** the one-time token has been used (GET /api/session says whether THIS browser holds the session) */
+  login_token_consumed?: boolean;
 }
 
 /** GET /api/schedule: the diagnose result (Gantt data). The envelope's checks come along when present. */
@@ -667,6 +669,38 @@ export interface JobDetail {
   invalidated_approvals: Record<string, unknown>[];
   rejected_approvals: Record<string, unknown>[];
   updated_at?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface ApproveResponse {
+  approved: boolean;
+  job_store: string;
+  plan_hash: string;
+  action_id: string;
+  approved_by: string;
+  channel: string;
+  simulated_human: boolean;
+  event_seq: number;
+  /** "pending": the approval is recorded; nothing is sent until POST /api/jobs/{id}/advance */
+  dispatch?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface AdvanceResponse {
+  job_id: string;
+  status: string;
+  step: number;
+  plan_hash_before?: string | null;
+  plan_hash_after?: string | null;
+  approvals_consumed: Record<string, unknown>[];
+  dispatched: number;
+  mailbox_messages: number;
+  duplicate_messages: number;
+  invalidated_approvals: Record<string, unknown>[];
+  awaiting_approval: boolean;
+  expected_plan_hash_prefix?: string | null;
+  plan_matches_expected?: boolean | null;
+  envelope: Envelope;
   [extra: string]: unknown;
 }
 

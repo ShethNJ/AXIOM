@@ -5,7 +5,9 @@
  */
 import type { components } from "./openapi.gen";
 import type {
+  AdvanceResponse,
   AnalyzerDiff,
+  ApproveResponse,
   DiffEntry,
   JobSummary,
   Meta,
@@ -25,9 +27,12 @@ export type VerifyOk = Assert<Extends<S["VerifyOut"], VerifyCertificateResponse>
 export type DiffEntryOk = Assert<Extends<S["DiffEntry"], DiffEntry>>;
 export type AnalyzerDiffOk = Assert<Extends<S["AnalyzerDiff"], AnalyzerDiff>>;
 export type JobSummaryOk = Assert<Extends<S["JobSummary"], JobSummary>>;
+export type ApproveOk = Assert<Extends<S["ApproveOut"], ApproveResponse>>;
+export type AdvanceOk = Assert<Extends<S["AdvanceOut"], AdvanceResponse>>;
 export type RecomputeKeysOk = Assert<Extends<"diff" | "note" | "applied" | "analyzers", keyof S["RecomputeOut"]>>;
 
 // Requests: what the UI sends must be accepted by the backend.
 export type RecomputeInOk = Assert<Extends<RecomputeRequest, Partial<S["JudgeOverrides"]>>>;
 export type ApproveInOk = Assert<Extends<{ plan_hash_prefix: string }, Partial<S["ApproveIn"]>>>;
+export type AdvanceInOk = Assert<Extends<{ plan_hash_prefix?: string }, Partial<S["AdvanceIn"]>>>;
 export type SessionInOk = Assert<Extends<{ token: string }, S["SessionIn"]>>;
