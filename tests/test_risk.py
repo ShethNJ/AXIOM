@@ -755,3 +755,22 @@ def test_checker_enforces_bonferroni_k():
                                                         "lcb": st.wilson_lower(acc["validation"]["successes"],
                                                                                acc["validation"]["n"])}}}
         assert not check_probability(Probability(milestone="M", minimum=0.95), s, lax).passed
+
+
+def test_validation_stream_ledger():
+    """R-MATH-12b: identical query -> identical streams (and numbers); re-tuned target -> fresh streams."""
+    chance.clear_ledger()
+    s = tiny(series=True, levers=LEVERS)
+    a = chance.min_cost_for_reliability(s, "M", 0.95, n_search=500, n_valid=2000)
+    a2 = chance.min_cost_for_reliability(s, "M", 0.95, n_search=500, n_valid=2000)
+    sa = [c["validation"]["stream"] for c in a["claims"]]
+    assert sa == list(range(1, len(sa) + 1))  # the first (pre-registered) query gets 1..k
+    assert sa == [c["validation"]["stream"] for c in a2["claims"]]
+    assert [c["validation"]["lcb"] for c in a["claims"]] == [c["validation"]["lcb"] for c in a2["claims"]]
+    b = chance.min_cost_for_reliability(s, "M", 0.9, n_search=500, n_valid=2000)
+    sb = [c["validation"]["stream"] for c in b["claims"]]
+    assert sb and not set(sb) & set(sa) and min(sb) > max(sa)
+    c = chance.min_cost_for_reliability(s, "M", 0.95, n_search=500, n_valid=2000, required_day=8)  # re-tuned deadline
+    sc = [x["validation"]["stream"] for x in c["claims"]]
+    assert not set(sc) & (set(sa) | set(sb))
+    assert all(x < 1000 for x in sa + sb + sc) and "pre-registered" in a["streams_note"]

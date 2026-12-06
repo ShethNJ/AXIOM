@@ -12,7 +12,8 @@ Method (KICKOFF_v5 section 4, PLAN section 4.D):
 3. Candidates meeting the target on the search point estimate are ordered by (cost, #levers, ids). A superset
    from which ONE lever can be removed, leaving a valid set that is on time in exactly the same search samples,
    is skipped (that lever buys no reliability; it is not a distinct plan). The first k = min(max_claims, #candidates) are fixed BEFORE any
-   validation and each is validated on its OWN fresh independent set of n_valid samples (streams 1..k) with a
+   validation and each is validated on its OWN fresh independent set of n_valid samples (streams from the
+   per-(state, seed) ledger `validation_streams`: 1..k for the first query, never-used ones after) with a
    one-sided Wilson lower bound at alpha/k (Bonferroni; k = 3 => z = 2.128). The cheapest one whose LCB >= target
    is accepted; a candidate with point estimate >= target but LCB < target is reported as NOT ACCEPTED. Never
    re-tuned on a used validation set.
@@ -63,9 +64,10 @@ SEARCH_STREAM = 0
 REPORT_STREAM = 1000
 LOSS_STREAM = 2000
 
-STREAMS_NOTE = ("Validation streams are fixed per rank (stream 1 + rank - 1 for this seed). A re-run with a re-tuned "
-                "target or deadline re-uses the same validation samples, so such interactive re-selection is "
-                "ADAPTIVE: only the first, pre-registered query's acceptance is a clean held-out test.")
+STREAMS_NOTE = ("Validation streams come from a per-(state, seed) ledger: the first query on this state and seed is "
+                "the pre-registered one (streams 1..k); every later query with a re-tuned target, deadline, budget "
+                "or candidate list is validated on FRESH streams never used before in this session; repeating an "
+                "identical query returns its own streams (same numbers). The streams used are in every record.")
 POLICY_NOTE = ("Reliability of the FIXED lever set chosen today, not of an adaptive policy that could react to "
                "later information. Probabilities are modeled under the stated synthetic distributions: "
                "statistical estimates, not forecasts or guarantees.")
@@ -305,6 +307,39 @@ def finish_tensor(state: ProjectState, n: int = 2000, seed: int = 0, stream: int
 def clear_cache() -> None:
     _CACHE.clear()
     CACHE_STATS.update(hits=0, misses=0)
+
+
+# --------------------------------------------------------------------------- validation-stream ledger (R-MATH-12b)
+
+_LEDGER: dict[str, dict] = {}
+_RESERVED_FROM = 1000  # streams >= 1000 are reserved (report 1000, loss 2000, belief 3000/4000)
+_OVERFLOW_START = 100_000
+
+
+def _next_free(n: int) -> int:
+    n += 1
+    return _OVERFLOW_START if _RESERVED_FROM <= n < _OVERFLOW_START else n
+
+
+def validation_streams(state: ProjectState, seed: int, query: tuple, k: int) -> list[int]:
+    """k validation streams for `query` on (state, seed). The first query gets 1..k; any different query gets
+    streams never handed out before for this (state, seed); an identical query gets its own streams back.
+    The state key covers everything the samples depend on (see tensor_key); required days are part of `query`."""
+    key = tensor_key(state, 0, seed, -1, None)
+    led = _LEDGER.setdefault(key, {"last": SEARCH_STREAM, "queries": {}})
+    sig = _canon(query)
+    got = led["queries"].get(sig)
+    if got is None or len(got) < k:
+        got = list(got or [])
+        while len(got) < k:
+            led["last"] = _next_free(led["last"])
+            got.append(led["last"])
+        led["queries"][sig] = got
+    return got[:k]
+
+
+def clear_ledger() -> None:
+    _LEDGER.clear()
 
 
 # --------------------------------------------------------------------------- search back-ends
@@ -571,7 +606,8 @@ def min_cost_for_reliability(state: ProjectState, milestone: str, minimum: float
         "streams_note": STREAMS_NOTE,
     }
     if not cands:
-        vstream = SEARCH_STREAM + 1  # unused by any claim in this call: fresh relative to the search set
+        vstream = validation_streams(state, seed, ("unreachable", m.id, minimum, required, max_usd, n_valid,
+                                                   sorted(best["lever_ids"])), 1)[0]
         x, _, _ = _validate(state, m, required, best["lever_ids"], n_valid, seed, vstream, net)
         best["validation"] = {"seed": seed, "stream": vstream, "n": n_valid, "successes": x, "p_hat": x / n_valid,
                               "lcb": wilson_lower(x, n_valid), "z": st.Z95_ONE, "alpha": 0.05, "k": 1,
@@ -586,8 +622,10 @@ def min_cost_for_reliability(state: ProjectState, milestone: str, minimum: float
     a_k = alpha / k
     z = _z(a_k)
     claims = []
+    streams = validation_streams(state, seed, ("claims", m.id, minimum, required, max_usd, n_valid, alpha,
+                                               [sorted(c["lever_ids"]) for c in cands]), k)
     for i, c in enumerate(cands):
-        stream = SEARCH_STREAM + 1 + i
+        stream = streams[i]
         x, f, _ = _validate(state, m, required, c["lever_ids"], n_valid, seed, stream, net)
         lcb = wilson_lower(x, n_valid, z)
         passed = lcb >= minimum

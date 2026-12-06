@@ -342,8 +342,6 @@ def test_r12_unreachable_bound_uses_selection_sample():
     assert "validation" in ba and ba["validation"]["stream"] != r["search"]["stream"]
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-12 minor: every call validates rank i on the same stream 1+i, so a "
-                                       "re-run with a re-tuned target re-uses validation samples already seen")
 def test_r12_validation_streams_reused_across_targets():
     s = proj([uact("X", [10, 12, 20], [.5, .3, .2])], [], [ms("M", "X", 10)],
              [lev("L1", "X", 2, 100), lev("L2", "X", 10, 400)])
