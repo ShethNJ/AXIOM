@@ -1,0 +1,9 @@
+[
+ {"suite": "p1", "item_id": "short-51", "answer": "2024-01-26 15:00 GMT"},
+ {"suite": "p1", "item_id": "short-170", "answer": "2019-09-29 09:00 GMT"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0038", "answer": "{\"plan\": [\"O2\"], \"zero_impact\": [\"O3\", \"O5\", \"O6\", \"O7\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0049", "answer": "{\"plan\": null, \"zero_impact\": [\"O1\", \"O3\", \"O4\", \"O5\", \"O6\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0002", "answer": "{\"plan\": [\"O2\"], \"zero_impact\": [\"O4\", \"O5\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0018", "answer": "{\"plan\": [\"O4\", \"O6\"], \"zero_impact\": [\"O1\", \"O2\", \"O3\", \"O4\", \"O5\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0001", "answer": "{\"plan\": [\"O4\"], \"zero_impact\": [\"O1\", \"O2\"]}"}
+]

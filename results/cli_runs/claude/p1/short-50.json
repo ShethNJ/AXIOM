@@ -1,0 +1,25 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-50",
+ "raw_output": "2021-10-07 07:00 GMT. Dr. Sharma (23:00-07:00 GMT, webinar 03:00-05:00 GMT) finalizes the protocol 00:00-03:00 GMT and does the dry run 05:00-06:00 GMT; Ben (06:00-14:00 GMT) prepares the sign-up sheets and recruitment email 06:00-07:00 GMT.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_01",
+ "tool_uses_reported": 2,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2021-10-07 07:00 GMT. Dr. Sharma (23:00-07:00 GMT, webinar 03:00-05:00 GMT) finalizes the protocol 00:00-03:00 GMT and does the dry run 05:00-06:00 GMT; Ben (06:00-14:00 GMT) prepares the sign-up sheets and recruitment email 06:00-07:00 GMT."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2021-10-07 13:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

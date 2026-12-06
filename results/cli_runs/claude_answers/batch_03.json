@@ -1,0 +1,10 @@
+[
+ {"suite": "cib-c1", "item_id": "c1-heldout-0033", "answer": "{\"feasible\": true, \"slip_days\": 0, \"binding_chain\": [\"A01\", \"A02\", \"A05\", \"A06\", \"A12\"]}"},
+ {"suite": "cib-c1", "item_id": "c1-heldout-0003", "answer": "{\"feasible\": false, \"slip_days\": 6, \"binding_chain\": [\"A01\", \"A02\", \"A03\", \"A08\", \"A11\"]}"},
+ {"suite": "cib-c1", "item_id": "c1-heldout-0026", "answer": "{\"feasible\": false, \"slip_days\": 6, \"binding_chain\": [\"A01\", \"A02\", \"A06\", \"A08\", \"A09\"]}"},
+ {"suite": "cib-c1", "item_id": "c1-heldout-0010", "answer": "{\"feasible\": true, \"slip_days\": 0, \"binding_chain\": [\"A01\", \"A02\", \"A04\", \"A07\", \"A09\"]}"},
+ {"suite": "cib-c1", "item_id": "c1-heldout-0038", "answer": "{\"feasible\": false, \"slip_days\": 2, \"binding_chain\": [\"A01\", \"A02\", \"A03\", \"A04\", \"A05\", \"A10\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0028", "answer": "{\"plan\": [\"O3\", \"O5\"], \"zero_impact\": [\"O1\", \"O4\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0045", "answer": "{\"plan\": [\"O6\"], \"zero_impact\": [\"O3\", \"O4\", \"O5\"]}"},
+ {"suite": "cib-c3", "item_id": "c3-heldout-0034", "answer": "{\"plan\": [\"O1\", \"O5\"], \"zero_impact\": [\"O2\", \"O3\", \"O7\"]}"}
+]

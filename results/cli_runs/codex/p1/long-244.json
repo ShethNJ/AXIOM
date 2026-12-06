@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-244",
+ "prompt_sha256": "da01351485ee6499",
+ "started": "2026-12-06T22:47:34+0530",
+ "raw_output": "**October 26, 2011** is the earliest completion date, assuming Dr. Vance and Ben can hand off the analysis.\n\n- **October 23:** Dr. Vance gathers the official statements while Ben compiles the social media responses for the same crises.\n- **October 24–25:** Ben works on the comparative analysis while Dr. Vance takes two days off.\n- **October 26:** Dr. Vance finishes the analysis and drafts the initial findings. Ben takes a day off after three consecutive workdays.\n\nOctober 24 is the earliest the three-day analysis can start, so October 26 is the earliest it can finish.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20484,
+  "cached_input_tokens": 7552,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 425,
+  "reasoning_output_tokens": 286
+ },
+ "latency_s": 21.4,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**October 26, 2011** is the earliest completion date, assuming Dr. Vance and Ben can hand off the analysis.\n\n- **October 23:** Dr. Vance gathers the official statements while Ben compiles the social media responses for the same crises.\n- **October 24–25:** Ben works on the comparative analysis while Dr. Vance takes two days off.\n- **October 26:** Dr. Vance finishes the analysis and drafts the initial findings. Ben takes a day off after three consecutive workdays.\n\nOctober 24 is the earliest the three-day analysis can start, so October 26 is the earliest it can finish."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2011-10-27 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

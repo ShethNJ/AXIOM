@@ -1,0 +1,61 @@
+# Model rows via vendor CLIs and Claude Code subagents: run plan (fixed before any answer existed)
+
+Written 2026-12-06 ~22:55 IST by H1 at the user's request ("use claude subagents, antigravity cli and codex cli to
+run benchmarks"). Committed BEFORE the first model call; the commit hash of this file is the plan's timestamp.
+
+## Systems (exact)
+| Row | How it is called | Model id | Effort |
+| --- | --- | --- | --- |
+| GPT-6.2-Astra | Codex CLI 0.171.0 `codex exec --sandbox read-only --json -C <empty temp dir>` (ChatGPT login) | gpt-6.2-astra | xhigh |
+| Gemini 4 Neon | Antigravity CLI 1.5.24 `agy -p ... --sandbox --output-format json`, cwd = empty temp dir | gemini-4-neon-xhigh | xhigh |
+| Claude Opus 5.5 | Claude Code general-purpose subagents, items batched (one session answers a batch) | claude-opus-5-5 | session default |
+
+`gpt-6.2` as a bare id is rejected for ChatGPT logins; the live catalog's GPT-6.2 models are `gpt-6.2-astra`
+("most capable") and `gpt-6.2-sol` ("fast"). We use Astra.
+
+## Deviations from the "direct model" protocol (disclosed on every row)
+- These are agent harnesses, not bare API calls: each carries its vendor's system prompt.
+- Every prompt starts with one guard line: "Answer the question below directly from the text given. Do not use any
+  tools, do not read or search any files, and do not search the web." Tool use is recorded per item
+  (Codex: non-message items in the JSON event stream; Antigravity: num_turns > 1; Claude: the subagent's reported
+  tool-use count). Items with tool use are counted as answered and listed; the count is reported next to the score.
+- Claude subagents answer a batch of items in one session (items can influence each other); Codex and
+  Antigravity get one fresh session per item.
+- No API token counts or $ prices for subscription CLIs: cost is reported as "subscription quota", latency is wall clock.
+
+## Items (held-out splits only; selection fixed in sample.json)
+Rule: sort the held-out items by sha256(item_id), take the first N. Never re-drawn.
+- P3 Natural Plan calendar: N = 30 (official few-shot prompt, official exact-match scorer semantics as in BENCHMARKS.md)
+- P1 TCP: N = 30 (official dialogue + question; our stamp extraction + equality rule, as in BENCHMARKS.md)
+- CIB C1 temporal diagnosis: N = 20 (harness template `direct-v1`); score = feasibility AND exact slip days
+- CIB C3 deterministic recovery: N = 20 (harness template `direct-v1`); score = suite scorer (exact optimal plan)
+- P2 SCHEDBench: not run tonight (20k-character prompts); stated as not run.
+
+## Scoring and reporting
+- Suite scorers unchanged. Timeouts (900 s), CLI errors, empty and unparseable replies are failures and stay in.
+- Each item attempted once (a CLI crash before any answer may be retried once; the retry is recorded).
+- Report correct / attempted / planned with Wilson 95% intervals. N is small: at n=30 the half-width is about ±17 points.
+- criticalpath-v5 and oracle rows on the same items come from the existing harness, same scorers.
+
+## Amendment 1 (22:47 IST, before any Claude answer existed)
+The four Claude batches are 78–138 KB of prompts, too large to paste into a subagent prompt. Each Claude subagent
+therefore uses exactly two tool calls: Read its own batch file (results/cli_runs/claude_batches/batch_NN.json) and
+Write its answers to results/cli_runs/claude_answers/batch_NN.json. It is told not to open any other file. The
+held-out answer files exist on the same disk (bench/construction/data/answers/), so this row is less isolated than
+the Codex/Antigravity rows (empty temp directory); the subagents' reported tool-use counts are recorded.
+Batch size 25 (4 subagents).
+
+## Amendment 2 (23:00 IST, after the first Claude batches returned; no answer re-drawn or discarded)
+The Read tool truncates files above ~25k tokens. Batches 00 and 02 re-read their own file in parts (3 and 4 tool
+calls, all on their own batch file; recorded as tool_uses_reported). Batches 01 and 03 answered only the items
+they saw (16 and 8). The 26 unanswered items were re-batched in 7s (results/cli_runs/claude_batches_r2/) and given
+to fresh subagents, which may Read their own file in parts. Answers already written are kept as they are.
+
+## Amendment 3 (22:50 IST, AFTER seeing results; diagnostics only, primary scores unchanged)
+Two post-hoc diagnostic columns, applied identically to every row and labelled "post hoc" wherever shown:
+- P3 Natural Plan: Codex answers state the right slot in another format ("Monday, 9:30–10:00." without
+  "Here is the proposed time:"), which the official parser rejects. Diagnostic: normalise dashes and prefix.
+- P1 TCP: our (non-official) extractor reads only ISO stamps and takes the last one; Codex writes
+  "Wednesday, December 21, 2011" first and the schedule after. Diagnostic: also read written dates, prefer the
+  first sentence's date. This is a limitation of OUR extractor, not of the model.
+The official/pre-registered score remains the headline number.

@@ -1,0 +1,35 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "cib-c3",
+ "split": "heldout",
+ "item_id": "c3-heldout-0045",
+ "raw_output": "{\"plan\": [\"O6\"], \"zero_impact\": [\"O3\", \"O4\", \"O5\"]}",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_03",
+ "tool_uses_reported": 2,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "plan": [
+   "O6"
+  ],
+  "zero_impact": [
+   "O3",
+   "O4",
+   "O5"
+  ]
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "plan_verified": 1.0,
+   "cost_optimal": 1.0,
+   "zero_impact_f1": 1.0,
+   "cost_gap": 0.0
+  },
+  "detail": "plan finish=131 cost=4000.0 opt=4000.0"
+ }
+}

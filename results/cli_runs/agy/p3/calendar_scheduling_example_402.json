@@ -1,0 +1,35 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p3",
+ "split": "heldout",
+ "item_id": "calendar_scheduling_example_402",
+ "prompt_sha256": "9928194322a2ce49",
+ "started": "2026-12-06T22:48:41+0530",
+ "raw_output": "Here is the proposed time: Monday, 14:30 - 15:00\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 12912,
+  "output_tokens": 2246,
+  "thinking_tokens": 2224,
+  "cache_read_tokens": 0,
+  "total_tokens": 15158
+ },
+ "latency_s": 24.8,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "Here is the proposed time: Monday, 14:30 - 15:00\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "solved": 1.0
+  },
+  "detail": "official compute_solve_rate; gold=Here is the proposed time: Monday, 14:30 - 15:00"
+ }
+}

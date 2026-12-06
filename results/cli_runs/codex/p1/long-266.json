@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-266",
+ "prompt_sha256": "71d6ffbcac2208c3",
+ "started": "2026-12-06T22:47:35+0530",
+ "raw_output": "The earliest completion date is **Saturday, February 25, 2023**. Starting Thursday, February 23, Sarah can finalize the spindle load specs while Ben selects the bearing type, configuration, and protection. Both two-day tasks finish Friday. Sarah can then calculate the required dynamic load rating and shortlist bearing series on Saturday, her third consecutive workday, while Ben takes his break.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20320,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 136,
+  "reasoning_output_tokens": 52
+ },
+ "latency_s": 9.8,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest completion date is **Saturday, February 25, 2023**. Starting Thursday, February 23, Sarah can finalize the spindle load specs while Ben selects the bearing type, configuration, and protection. Both two-day tasks finish Friday. Sarah can then calculate the required dynamic load rating and shortlist bearing series on Saturday, her third consecutive workday, while Ben takes his break."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2023-02-25 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

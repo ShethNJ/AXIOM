@@ -548,7 +548,8 @@ def verify(run: DemoRun) -> list[tuple[bool, str]]:
             na = p12["not_accepted"]
             rule(p12["holds"], "prop 12 (judge mode, target 0.91): a candidate with point estimate >= 0.91 but "
                                "LCB < 0.91 is reported 'not accepted'"
-                               + (f": {na[0]['lever_ids']} p̂ {na[0]['p_hat_validation']}, LCB {na[0]['lcb']:.4f}"
+                               + (f": {na[0]['lever_ids']} search estimate {na[0]['p_on_time_search']}, "
+                                  f"validation estimate {na[0]['p_hat_validation']}, LCB {na[0]['lcb']:.4f}"
                                   if na else ""))
         except Exception as e:  # noqa: BLE001
             rule(False, f"judge-mode recompute available ({_err(e)})")
@@ -590,6 +591,32 @@ def verify(run: DemoRun) -> list[tuple[bool, str]]:
              f"evidence: '03/04' in D-BUSWAY-02 keeps both readings {rd}")
         rule(not ev.result.get("conflicts"), f"evidence: {len(ev.result.get('conflicts') or [])} unresolved conflicts "
                                              "on Alpha == 0")
+
+    vf = run.envelopes.get("verify")  # prop 11: decision-critical verification (computed, not chosen for the demo)
+    if vf is None:
+        rule(False, "verify envelope present")
+    else:
+        p11 = (vf.result.get("demo_properties") or {}).get("11") or {}
+        ev_ = p11.get("evpi") or {}
+        rule(p11.get("attic_0304_evpi_usd") == 0.0 and "skipped" in str(p11.get("attic_0304_status")),
+             f"prop 11: the ambiguous '03/04' fact has EVPI ${p11.get('attic_0304_evpi_usd')} and is skipped "
+             f"({p11.get('attic_0304_status')!r})")
+        top = max(ev_, key=ev_.get) if ev_ else None
+        rule(top == "F-RANGE-XFMR-FAB" and p11.get("critical_count", 0) >= 1,
+             f"prop 11: {p11.get('critical_count')} facts can change today's decision; largest EVPI is {top} "
+             f"(${ev_.get(top) if top else None})")
+        items = {i.get("fact_id"): i for i in vf.result.get("items") or [] if isinstance(i, dict)}
+        xf = items.get("F-RANGE-XFMR-FAB") or {}
+        bm = xf.get("best_method") or {}
+        wq = next((q for q in (ak.result.get("ask") if ak is not None else []) or []
+                   if q["question_id"] == "Q-XFMR-WITNESS"), {})
+        rule(isinstance(bm, dict) and bm.get("net_usd") is not None and wq.get("net_value") is not None
+             and abs(bm["net_usd"] - wq["net_value"]) < 0.01,
+             f"prop 11: verifying the transformer test via Q-XFMR-WITNESS nets {bm.get('net_usd') if isinstance(bm, dict) else bm}"
+             f" == ask panel {wq.get('net_value')} (one loss model)")
+        tp = vf.result.get("todays_plan") or {}
+        rule(ak is not None and abs((tp.get("expected_loss_usd") or 0) - (ak.result.get("act") or {}).get("value", -1)) < 0.01,
+             f"verify: today's plan expected cost {tp.get('expected_loss_usd')} == ask 'act now' value")
 
     # --- scene 5 "days, not minutes": stale approval + kill after every step
     loaded = _load_chase(DemoRun(state=st))

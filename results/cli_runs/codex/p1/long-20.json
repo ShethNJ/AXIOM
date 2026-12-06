@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-20",
+ "prompt_sha256": "d7295313f8cac94e",
+ "started": "2026-12-06T22:48:05+0530",
+ "raw_output": "**Monday, November 27, 2023** is the earliest finish. They can compile the legislative text and official summaries on Saturday, November 25. Dr. Vance can then analyze Fulton County turnout on Sunday and Monday while Ben reviews the ACLU and Brennan Center reports on Sunday. Both finish within the three-day work limit, before Ben’s Tuesday commitment.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20466,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 325,
+  "reasoning_output_tokens": 245
+ },
+ "latency_s": 15.5,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**Monday, November 27, 2023** is the earliest finish. They can compile the legislative text and official summaries on Saturday, November 25. Dr. Vance can then analyze Fulton County turnout on Sunday and Monday while Ben reviews the ACLU and Brennan Center reports on Sunday. Both finish within the three-day work limit, before Ben’s Tuesday commitment."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2023-11-27 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

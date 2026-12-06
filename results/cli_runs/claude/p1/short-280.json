@@ -1,0 +1,25 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-280",
+ "raw_output": "2018-05-30 04:00 GMT. Sarah compiles cost data 00:00-03:00 GMT on May 29, Michael defines the user scenario 08:00-10:00 GMT on May 29, and Sarah performs the comparative analysis and report 00:00-04:00 GMT on May 30.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_02",
+ "tool_uses_reported": 4,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2018-05-30 04:00 GMT. Sarah compiles cost data 00:00-03:00 GMT on May 29, Michael defines the user scenario 08:00-10:00 GMT on May 29, and Sarah performs the comparative analysis and report 00:00-04:00 GMT on May 30."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2018-05-29 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

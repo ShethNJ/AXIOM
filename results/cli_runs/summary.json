@@ -1,0 +1,268 @@
+{
+ "codex/p3": {
+  "model": "GPT-6.2-Astra (xhigh) via Codex CLI",
+  "suite": "p3",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 6,
+  "pct": 20.0,
+  "wilson95": [
+   9.5,
+   37.3
+  ],
+  "items_with_tool_use": 0,
+  "format_normalised_posthoc": {
+   "correct": 28,
+   "pct": 93.3,
+   "wilson95": [
+    78.7,
+    98.2
+   ],
+   "rule": "dashes -> ' - ', last 'Day, H:MM - H:MM' prefixed with 'Here is the proposed time: '"
+  }
+ },
+ "codex/p1": {
+  "model": "GPT-6.2-Astra (xhigh) via Codex CLI",
+  "suite": "p1",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 1,
+  "pct": 3.3,
+  "wilson95": [
+   0.6,
+   16.7
+  ],
+  "items_with_tool_use": 0,
+  "format_normalised_posthoc": {
+   "correct": 12,
+   "pct": 40.0,
+   "wilson95": [
+    24.6,
+    57.7
+   ],
+   "rule": "also read 'Month D, YYYY[ at H:MM AM/PM]'; prefer the first sentence's date, else the last"
+  }
+ },
+ "codex/cib-c1": {
+  "model": "GPT-6.2-Astra (xhigh) via Codex CLI",
+  "suite": "cib-c1",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "codex/cib-c3": {
+  "model": "GPT-6.2-Astra (xhigh) via Codex CLI",
+  "suite": "cib-c3",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "agy/p3": {
+  "model": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+  "suite": "p3",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 27,
+  "pct": 90.0,
+  "wilson95": [
+   74.4,
+   96.5
+  ],
+  "items_with_tool_use": 0,
+  "format_normalised_posthoc": {
+   "correct": 27,
+   "pct": 90.0,
+   "wilson95": [
+    74.4,
+    96.5
+   ],
+   "rule": "dashes -> ' - ', last 'Day, H:MM - H:MM' prefixed with 'Here is the proposed time: '"
+  }
+ },
+ "claude/p3": {
+  "model": "Claude Opus 5.5 via Claude Code subagents",
+  "suite": "p3",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 28,
+  "pct": 93.3,
+  "wilson95": [
+   78.7,
+   98.2
+  ],
+  "items_with_tool_use": 0,
+  "format_normalised_posthoc": {
+   "correct": 28,
+   "pct": 93.3,
+   "wilson95": [
+    78.7,
+    98.2
+   ],
+   "rule": "dashes -> ' - ', last 'Day, H:MM - H:MM' prefixed with 'Here is the proposed time: '"
+  }
+ },
+ "claude/p1": {
+  "model": "Claude Opus 5.5 via Claude Code subagents",
+  "suite": "p1",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 23,
+  "pct": 76.7,
+  "wilson95": [
+   59.1,
+   88.2
+  ],
+  "items_with_tool_use": 0,
+  "format_normalised_posthoc": {
+   "correct": 25,
+   "pct": 83.3,
+   "wilson95": [
+    66.4,
+    92.7
+   ],
+   "rule": "also read 'Month D, YYYY[ at H:MM AM/PM]'; prefer the first sentence's date, else the last"
+  }
+ },
+ "claude/cib-c1": {
+  "model": "Claude Opus 5.5 via Claude Code subagents",
+  "suite": "cib-c1",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "claude/cib-c3": {
+  "model": "Claude Opus 5.5 via Claude Code subagents",
+  "suite": "cib-c3",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "criticalpath-v5/p3": {
+  "model": "criticalpath-v5",
+  "suite": "p3",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 28,
+  "pct": 93.3,
+  "wilson95": [
+   78.7,
+   98.2
+  ],
+  "items_with_tool_use": 0
+ },
+ "criticalpath-v5/p1": {
+  "model": "criticalpath-v5 (gold-structure diagnostic, not end-to-end)",
+  "suite": "p1",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 21,
+  "pct": 70.0,
+  "wilson95": [
+   52.1,
+   83.3
+  ],
+  "items_with_tool_use": 0
+ },
+ "criticalpath-v5/cib-c1": {
+  "model": "criticalpath-v5",
+  "suite": "cib-c1",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "criticalpath-v5/cib-c3": {
+  "model": "criticalpath-v5",
+  "suite": "cib-c3",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "oracle/p3": {
+  "model": "oracle",
+  "suite": "p3",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 30,
+  "pct": 100.0,
+  "wilson95": [
+   88.6,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "oracle/p1": {
+  "model": "oracle",
+  "suite": "p1",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 30,
+  "pct": 100.0,
+  "wilson95": [
+   88.6,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "oracle/cib-c1": {
+  "model": "oracle",
+  "suite": "cib-c1",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "oracle/cib-c3": {
+  "model": "oracle",
+  "suite": "cib-c3",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ }
+}

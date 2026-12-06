@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-133",
+ "prompt_sha256": "35b7862cc0e652bc",
+ "started": "2026-12-06T22:47:31+0530",
+ "raw_output": "**Tuesday, March 31, 2015.** Michael can consult the departments on Thursday, March 26. Sarah can map the workflow on Friday, March 27. Michael can then design the intake form and draft the guide on Monday and Tuesday, March 30–31.\n\nMichael has three full days between his project tasks, and Sarah handles only one task. This is the earliest finish because the three stages require four consecutive working days in sequence.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20414,
+  "cached_input_tokens": 15360,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 170,
+  "reasoning_output_tokens": 72
+ },
+ "latency_s": 12.8,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**Tuesday, March 31, 2015.** Michael can consult the departments on Thursday, March 26. Sarah can map the workflow on Friday, March 27. Michael can then design the intake form and draft the guide on Monday and Tuesday, March 30–31.\n\nMichael has three full days between his project tasks, and Sarah handles only one task. This is the earliest finish because the three stages require four consecutive working days in sequence."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2015-03-31 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

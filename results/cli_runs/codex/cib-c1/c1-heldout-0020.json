@@ -1,0 +1,47 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "cib-c1",
+ "split": "heldout",
+ "item_id": "c1-heldout-0020",
+ "prompt_sha256": "18fe875690dbc9a7",
+ "started": "2026-12-06T22:49:25+0530",
+ "raw_output": "{\"feasible\":false,\"slip_days\":1,\"binding_chain\":[\"A01\",\"A02\",\"A03\",\"A04\",\"A06\",\"A09\",\"A10\",\"A12\"]}",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 21276,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 128,
+  "reasoning_output_tokens": 82
+ },
+ "latency_s": 9.7,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "feasible": false,
+  "slip_days": 1,
+  "binding_chain": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A06",
+   "A09",
+   "A10",
+   "A12"
+  ]
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasibility_acc": 1.0,
+   "slip_exact": 1.0,
+   "chain_f1": 1.0
+  },
+  "detail": "gold feasible=False slip=1"
+ }
+}
