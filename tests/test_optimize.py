@@ -385,4 +385,10 @@ def test_pos_fails_closed():
     big.activities = [Activity(id=f"T{i}", name="t", duration=Duration(nominal_days=1), resources={"crane": 1})
                       for i in range(9)]
     big.milestones = []
-    assert scheduler.sequence(big, [ResourceCapacity(resource="crane", capacity=1)])["status"] == "unsupported_scale"
+    assert scheduler.sequence(big, [ResourceCapacity(resource="crane", capacity=1)], optimiser=None)["status"] \
+        == "unsupported_scale"
+    from cpath.engine.checker import verify_sequence
+
+    seq = scheduler.sequence(big, [ResourceCapacity(resource="crane", capacity=1)], budget_s=5, workers=2)
+    assert seq["status"] == "ok" and seq["solver"].startswith("cpsat-rcpsp") and seq["checked"]
+    assert verify_sequence(big, seq).passed
