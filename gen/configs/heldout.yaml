@@ -1,0 +1,19 @@
+{
+  "_format": "JSON-compatible YAML. HELD-OUT generator configuration: different structure from dev (bigger and deeper networks, more uncertain activities, factors, questions and levers, phrasing B, longer event streams with more faults). Seeds sealed in bench/PREREGISTRATION.md; instances are regenerated on demand into var/cib_heldout and checked against bench/construction/data/sealed_manifest_<track>_heldout.json.",
+  "split": "heldout",
+  "seed_base": 7700000,
+  "phrasing": "B",
+  "sizes": {"c1": 200, "c3": 200, "c4": 150, "c5": 150, "c6": 100},
+  "c1": {"n_acts": [9, 12], "p_two_preds": 0.4},
+  "c3": {"n_acts": [9, 12], "n_levers": [5, 7], "p_two_preds": 0.4},
+  "c4": {"n_acts": [7, 9], "p_two_preds": 0.4, "n_uncertain": [3, 4], "n_outcomes": [2, 3], "n_factors": [1, 2],
+         "n_levers": [4, 6], "targets": [0.8, 0.9, 0.95], "required_offset": [2, 18]},
+  "c5": {"n_uncertain": [2, 2], "n_outcomes": [2, 3], "n_questions": [2, 3], "n_levers": [2, 4], "n_epochs": [4, 6],
+         "structure": "chain", "p_factor": 0.5, "p_event": 0.4, "p_reservation": 0.5, "p_price_step": 0.4,
+         "p_exclusion": 0.35, "reliabilities": [null, 0.9, 0.75, 0.65], "p_misspecified": 0.4,
+         "misspecification": ["pessimistic", "optimistic", "random", "shifted-correlation"], "n_worlds": 200},
+  "c6": {"n_submittals": [4, 7], "n_batches": [6, 10], "overdue_days": [0, 3, 7], "p_crash": 0.4,
+         "p_crash_before_persist": 0.25, "p_transport_fail": 0.35,
+         "ops": {"approve_current": 3, "approve_stale": 2, "approve_then_revoke": 1, "reply": 2, "email": 2,
+                 "advance_day": 2, "duplicate_same_seq": 1, "duplicate_new_seq": 2}}
+}

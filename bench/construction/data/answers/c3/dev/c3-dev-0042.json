@@ -21,5 +21,16 @@
   "O5": 1
  },
  "zero_impact": [],
- "method": "brute-force enumeration of every admissible lever subset x every chain"
+ "method": "brute-force enumeration of every admissible lever subset x every chain",
+ "tags": [
+  "mutually-exclusive-levers"
+ ],
+ "complexity": {
+  "n_activities": 8,
+  "n_precedences": 11,
+  "n_levers": 5,
+  "n_uncertain": 0,
+  "n_questions": 0,
+  "n_documents": 10
+ }
 }

@@ -1,0 +1,2794 @@
+{
+ "generator_version": "cib-gen-0.2",
+ "track": "c6",
+ "split": "heldout",
+ "n": 100,
+ "config": {
+  "seed_base": 7700000,
+  "track_offset": 2000000,
+  "n_submittals": [
+   4,
+   7
+  ],
+  "n_batches": [
+   6,
+   10
+  ],
+  "overdue_days": [
+   0,
+   3,
+   7
+  ],
+  "p_crash": 0.4,
+  "p_crash_before_persist": 0.25,
+  "p_transport_fail": 0.35,
+  "ops": {
+   "approve_current": 3,
+   "approve_stale": 2,
+   "approve_then_revoke": 1,
+   "reply": 2,
+   "email": 2,
+   "advance_day": 2,
+   "duplicate_same_seq": 1,
+   "duplicate_new_seq": 2
+  },
+  "phrasing": "B"
+ },
+ "seeds": [
+  9700000,
+  9700001,
+  9700002,
+  9700003,
+  9700004,
+  9700005,
+  9700006,
+  9700007,
+  9700008,
+  9700009,
+  9700010,
+  9700011,
+  9700012,
+  9700013,
+  9700014,
+  9700015,
+  9700016,
+  9700017,
+  9700018,
+  9700019,
+  9700020,
+  9700021,
+  9700022,
+  9700023,
+  9700024,
+  9700025,
+  9700026,
+  9700027,
+  9700028,
+  9700029,
+  9700030,
+  9700031,
+  9700032,
+  9700033,
+  9700034,
+  9700035,
+  9700036,
+  9700037,
+  9700038,
+  9700039,
+  9700040,
+  9700041,
+  9700042,
+  9700043,
+  9700044,
+  9700045,
+  9700046,
+  9700047,
+  9700048,
+  9700049,
+  9700050,
+  9700051,
+  9700052,
+  9700053,
+  9700054,
+  9700055,
+  9700056,
+  9700057,
+  9700058,
+  9700059,
+  9700060,
+  9700061,
+  9700062,
+  9700063,
+  9700064,
+  9700065,
+  9700066,
+  9700067,
+  9700068,
+  9700069,
+  9700070,
+  9700071,
+  9700072,
+  9700073,
+  9700074,
+  9700075,
+  9700076,
+  9700077,
+  9700078,
+  9700079,
+  9700080,
+  9700081,
+  9700082,
+  9700083,
+  9700084,
+  9700085,
+  9700086,
+  9700087,
+  9700088,
+  9700089,
+  9700090,
+  9700091,
+  9700092,
+  9700093,
+  9700094,
+  9700095,
+  9700096,
+  9700097,
+  9700098,
+  9700099
+ ],
+ "dataset_sha256": "47b5b943f38980cd719b6484023cf56409ffd921ae83420ff2d7d6dc919006d7",
+ "case_mix": {
+  "crash-recovery": 100,
+  "duplicate-events": 77,
+  "nothing-to-send": 33,
+  "revoked-approval": 43,
+  "stale-or-revoked-approval": 91,
+  "transport-failure": 98
+ },
+ "items": [
+  {
+   "item_id": "c6-heldout-0000",
+   "seed": 9700000,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0001",
+   "seed": 9700001,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 6,
+    "n_batches": 8,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0002",
+   "seed": 9700002,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 6,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0003",
+   "seed": 9700003,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 9,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0004",
+   "seed": 9700004,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 4,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0005",
+   "seed": 9700005,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 9,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0006",
+   "seed": 9700006,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0007",
+   "seed": 9700007,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0008",
+   "seed": 9700008,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0009",
+   "seed": 9700009,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 6,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0010",
+   "seed": 9700010,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0011",
+   "seed": 9700011,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 7,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0012",
+   "seed": 9700012,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0013",
+   "seed": 9700013,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 7,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0014",
+   "seed": 9700014,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 6,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0015",
+   "seed": 9700015,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 10,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0016",
+   "seed": 9700016,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 6,
+    "n_batches": 10,
+    "n_events": 12
+   }
+  },
+  {
+   "item_id": "c6-heldout-0017",
+   "seed": 9700017,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 8,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0018",
+   "seed": 9700018,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0019",
+   "seed": 9700019,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0020",
+   "seed": 9700020,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 10,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0021",
+   "seed": 9700021,
+   "tags": [
+    "crash-recovery",
+    "transport-failure"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 10,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0022",
+   "seed": 9700022,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0023",
+   "seed": 9700023,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 9,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0024",
+   "seed": 9700024,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0025",
+   "seed": 9700025,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0026",
+   "seed": 9700026,
+   "tags": [
+    "crash-recovery",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 9,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0027",
+   "seed": 9700027,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 5,
+    "n_batches": 9,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0028",
+   "seed": 9700028,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0029",
+   "seed": 9700029,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0030",
+   "seed": 9700030,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 7,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0031",
+   "seed": 9700031,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0032",
+   "seed": 9700032,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0033",
+   "seed": 9700033,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0034",
+   "seed": 9700034,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0035",
+   "seed": 9700035,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 7,
+    "n_batches": 8,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0036",
+   "seed": 9700036,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 10,
+    "n_events": 12
+   }
+  },
+  {
+   "item_id": "c6-heldout-0037",
+   "seed": 9700037,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0038",
+   "seed": 9700038,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0039",
+   "seed": 9700039,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 6,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0040",
+   "seed": 9700040,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0041",
+   "seed": 9700041,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 7,
+    "n_batches": 10,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0042",
+   "seed": 9700042,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 9,
+    "n_events": 12
+   }
+  },
+  {
+   "item_id": "c6-heldout-0043",
+   "seed": 9700043,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0044",
+   "seed": 9700044,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 10,
+    "n_events": 13
+   }
+  },
+  {
+   "item_id": "c6-heldout-0045",
+   "seed": 9700045,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 10,
+    "n_events": 13
+   }
+  },
+  {
+   "item_id": "c6-heldout-0046",
+   "seed": 9700046,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0047",
+   "seed": 9700047,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0048",
+   "seed": 9700048,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 9,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0049",
+   "seed": 9700049,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 6,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0050",
+   "seed": 9700050,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 7,
+    "n_batches": 8,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0051",
+   "seed": 9700051,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 4,
+    "n_batches": 10,
+    "n_events": 12
+   }
+  },
+  {
+   "item_id": "c6-heldout-0052",
+   "seed": 9700052,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 7,
+    "n_batches": 8,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0053",
+   "seed": 9700053,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0054",
+   "seed": 9700054,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 7,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0055",
+   "seed": 9700055,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0056",
+   "seed": 9700056,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0057",
+   "seed": 9700057,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0058",
+   "seed": 9700058,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 7,
+    "n_batches": 8,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0059",
+   "seed": 9700059,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0060",
+   "seed": 9700060,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0061",
+   "seed": 9700061,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0062",
+   "seed": 9700062,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0063",
+   "seed": 9700063,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0064",
+   "seed": 9700064,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 4,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0065",
+   "seed": 9700065,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 4,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0066",
+   "seed": 9700066,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0067",
+   "seed": 9700067,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0068",
+   "seed": 9700068,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0069",
+   "seed": 9700069,
+   "tags": [
+    "crash-recovery",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0070",
+   "seed": 9700070,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0071",
+   "seed": 9700071,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0072",
+   "seed": 9700072,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0073",
+   "seed": 9700073,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 6,
+    "n_batches": 8,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0074",
+   "seed": 9700074,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0075",
+   "seed": 9700075,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 8,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0076",
+   "seed": 9700076,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 9,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0077",
+   "seed": 9700077,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0078",
+   "seed": 9700078,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0079",
+   "seed": 9700079,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0080",
+   "seed": 9700080,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 9,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0081",
+   "seed": 9700081,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0082",
+   "seed": 9700082,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 10,
+    "n_events": 13
+   }
+  },
+  {
+   "item_id": "c6-heldout-0083",
+   "seed": 9700083,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0084",
+   "seed": 9700084,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 9,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0085",
+   "seed": 9700085,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 6,
+    "n_batches": 7,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-heldout-0086",
+   "seed": 9700086,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 6,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0087",
+   "seed": 9700087,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0088",
+   "seed": 9700088,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 7,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0089",
+   "seed": 9700089,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 6,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-heldout-0090",
+   "seed": 9700090,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-heldout-0091",
+   "seed": 9700091,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 10,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0092",
+   "seed": 9700092,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 6,
+    "n_batches": 10,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0093",
+   "seed": 9700093,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 6,
+    "n_batches": 9,
+    "n_events": 12
+   }
+  },
+  {
+   "item_id": "c6-heldout-0094",
+   "seed": 9700094,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 9,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0095",
+   "seed": 9700095,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-heldout-0096",
+   "seed": 9700096,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 10,
+    "n_events": 13
+   }
+  },
+  {
+   "item_id": "c6-heldout-0097",
+   "seed": 9700097,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 9,
+    "n_events": 11
+   }
+  },
+  {
+   "item_id": "c6-heldout-0098",
+   "seed": 9700098,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 7,
+    "n_batches": 9,
+    "n_events": 10
+   }
+  },
+  {
+   "item_id": "c6-heldout-0099",
+   "seed": 9700099,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 7,
+    "n_batches": 9,
+    "n_events": 11
+   }
+  }
+ ],
+ "files": {
+  "instances/c6/heldout/c6-heldout-0000/project.json": "14ccb517da86251ab66435f456ec62d0affebaa6cf2752a93c23d44c86c2d842",
+  "instances/c6/heldout/c6-heldout-0000/program.json": "50fc96c039ee575ba9402f2f6018dcfad9b6e95eb29d310adc67c24440dea72c",
+  "instances/c6/heldout/c6-heldout-0000/stream.json": "f0748d8d69bf5c40b049857936480ef17d30c846133521ae3c9a51654be76ab9",
+  "instances/c6/heldout/c6-heldout-0000/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0000.json": "10d5abb057b46352a5df64e0a7ed79c6f19f7ba62303f8148036e242c0db524f",
+  "instances/c6/heldout/c6-heldout-0001/project.json": "eceda41e01819f279ebea1c90d574bf338aae26dc63e7bd2d76e1e9a6ba75c8b",
+  "instances/c6/heldout/c6-heldout-0001/program.json": "8656b3d4bba8011be2d0e9aaa5c1bec258d1c4f415cc87392b205bc6691c3687",
+  "instances/c6/heldout/c6-heldout-0001/stream.json": "82af70a26e1bac8fa625130c62380afa4c354cfc08f89fd6e55ad6b1801ce086",
+  "instances/c6/heldout/c6-heldout-0001/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0001.json": "49b9d7817269c76b73e2515bf3bac7a4e11ad1c313d29a865a5a7fd05de7b8ce",
+  "instances/c6/heldout/c6-heldout-0002/project.json": "5099ec17600c9698966af6b5f5a6d4dba4b09f80b3505f48c21f6f2d9ec8dfd9",
+  "instances/c6/heldout/c6-heldout-0002/program.json": "dd6e863abe9091933be5e9efbae296eb32b8bfeefb5a4c7c65402b5e80ea95e5",
+  "instances/c6/heldout/c6-heldout-0002/stream.json": "8988d95a1bb72411e605d3010095076512dbb1218fbc8a662cc5a0aa7b595ac4",
+  "instances/c6/heldout/c6-heldout-0002/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0002.json": "218e86f40af4b726ad56ec4a53c7e9254b6f0843e2d8271e687c0907d02c34be",
+  "instances/c6/heldout/c6-heldout-0003/project.json": "deb3d58dff52b5d0dbca8f83797455befd6e00b1d704558662cf7e97514fb548",
+  "instances/c6/heldout/c6-heldout-0003/program.json": "21c2e82851ac9f877ac12c120cbcbd31709420495a6fcbceff473cdbe89a8adf",
+  "instances/c6/heldout/c6-heldout-0003/stream.json": "b7fc65e600649597ee8143434b9ee9d0599dacfcfa1817ae501a8e0d46936bf1",
+  "instances/c6/heldout/c6-heldout-0003/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0003.json": "6809b9c9f16cb4808c755095c2d8d7534a95dff7016d7c294aea42d399c87597",
+  "instances/c6/heldout/c6-heldout-0004/project.json": "db73a944030550c31445e62ebc93c43f8f95a442204d26d2c85f12c19b94134d",
+  "instances/c6/heldout/c6-heldout-0004/program.json": "998dd8e39eadaf04d8fb1d6e7b60b7fc14670b6406dfe7ac5fcdd2ea741c7b0d",
+  "instances/c6/heldout/c6-heldout-0004/stream.json": "8114a7f7fb29709eeddd9cf17108546e594f1dc86fb3bc8fa3f7b782ae053d1c",
+  "instances/c6/heldout/c6-heldout-0004/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0004.json": "f69f53d9a9857ee2f3410fe1415df19f09b1c0236c83efe785e2627fe3e8c0f2",
+  "instances/c6/heldout/c6-heldout-0005/project.json": "cdcc3549b48980f6b476b8b7e6baf49342a1e9758c1e4a1ba3a0e80823cd2c12",
+  "instances/c6/heldout/c6-heldout-0005/program.json": "45160d04059965297f66e933a7c14c60308416ff57018502b16ffc25fa637b25",
+  "instances/c6/heldout/c6-heldout-0005/stream.json": "3ad79e9bcee5a1f40037cd3e1e235dcff0767f797f4824869620ec1e51215594",
+  "instances/c6/heldout/c6-heldout-0005/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0005.json": "47a4b8cf4c71e39ba5ed735d5866aaa2ff01bd2e47deb399e980a221307ee0b0",
+  "instances/c6/heldout/c6-heldout-0006/project.json": "4e83cb936df0d7436cf44cdf0e676687f9c512093b4be34e86c0586fbaf5902a",
+  "instances/c6/heldout/c6-heldout-0006/program.json": "f57dfd5605399760770dcac8d3a2d9f20e2feaed0703a1bb80d054e7eebcf0e9",
+  "instances/c6/heldout/c6-heldout-0006/stream.json": "b848a6389145ed8afed6af27e1faf6c8575a5dad0407557a7ca45dd0b4d0dfee",
+  "instances/c6/heldout/c6-heldout-0006/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0006.json": "26ad27b54b43293315b92b9ff6ba8f8889e33f506ea639bbfea71c85dbf67b5d",
+  "instances/c6/heldout/c6-heldout-0007/project.json": "e57d1869b45eaed04e12251a6f422e6322d2befbef83077415055912204bb323",
+  "instances/c6/heldout/c6-heldout-0007/program.json": "2659e0b4fcc550b7c264e87cc4c8f52195aaa169a05b01d5f4bcd2de12a8d3f8",
+  "instances/c6/heldout/c6-heldout-0007/stream.json": "c4ad18830a135f272eba14a488d61642db4ffffe36e302be3229755b9ce8e521",
+  "instances/c6/heldout/c6-heldout-0007/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0007.json": "c09e9a85e6a5b48347b9dd1b6fdfc97e9214efacd5e2f2489ff9e43edc539020",
+  "instances/c6/heldout/c6-heldout-0008/project.json": "56ae86f4e740a854c1841fe495cbf8e2170bd588659dcb148c81b9095513a50f",
+  "instances/c6/heldout/c6-heldout-0008/program.json": "043435a8f2f81db23c646370a6015973ee624e266a27ca770ce26910c856da05",
+  "instances/c6/heldout/c6-heldout-0008/stream.json": "b3534b400afd2cce6fed490c45da3e8e74e44eb83ead9072f6705eec4f95027d",
+  "instances/c6/heldout/c6-heldout-0008/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0008.json": "17b531eb662b035477520fa6499f54ecd88adcf835989bc9e513352966cd95ad",
+  "instances/c6/heldout/c6-heldout-0009/project.json": "3d54edcded0a5543bd3494c872b8ec16dcc19437694823560d73f4fba360d4ad",
+  "instances/c6/heldout/c6-heldout-0009/program.json": "abcf824b612593cff8b8ef4be078b46c313512b7b66ebacb1f24e8c3b6cf4af5",
+  "instances/c6/heldout/c6-heldout-0009/stream.json": "dbcdd148e4c81f545f8e143dcfac27365b4033a46fdc70f146cf36640b5fad0e",
+  "instances/c6/heldout/c6-heldout-0009/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0009.json": "909e348ece8e087240760ba24c7f038072df71bea07b5afcf80ea211cabe9cbb",
+  "instances/c6/heldout/c6-heldout-0010/project.json": "df39f1b461d6fd7b8592e6f03f2102677a2ec0af64d653bb561487a73ace9aa1",
+  "instances/c6/heldout/c6-heldout-0010/program.json": "0651531dff720f9c7b5974f9accee093e948b82a9166cdda69ffa0071c40f883",
+  "instances/c6/heldout/c6-heldout-0010/stream.json": "448489eb52cc9ce7f81804711792f84b23a2c97f5966e762e36c338df3574955",
+  "instances/c6/heldout/c6-heldout-0010/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0010.json": "f55d31d75a48470b035dae7487386f15bc0a574c933677da9ca751d86875bbe2",
+  "instances/c6/heldout/c6-heldout-0011/project.json": "874394cff8ff6bcea067d77bb0812b6d38adbe87d7d444d0a0b1373b0e7737b3",
+  "instances/c6/heldout/c6-heldout-0011/program.json": "659262f35f173db838a74a565aca791a9df15221df82967d72ce0c71fe974ea3",
+  "instances/c6/heldout/c6-heldout-0011/stream.json": "11dfe28aca306a79054fd40aa4052fb42ec30f7cceb1552c59add4e5d00d9367",
+  "instances/c6/heldout/c6-heldout-0011/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0011.json": "64d5dffb7b86a8170090213575f8d3aa2836d2dba7d15faca950c216b357ac9c",
+  "instances/c6/heldout/c6-heldout-0012/project.json": "3f01428eec1383ec30bd1b963c414a4b480e242fac7c6064e9a4d61ff0ec6cc4",
+  "instances/c6/heldout/c6-heldout-0012/program.json": "8fd57580bec572e2cf4405b8962b779278b903b0fd3b4cbdbef607d1560c36cc",
+  "instances/c6/heldout/c6-heldout-0012/stream.json": "9fbab79187fefd0a7bc2fd69d3292af1c42e4512378e8c3d117fc282746fa1b8",
+  "instances/c6/heldout/c6-heldout-0012/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0012.json": "2ace23306a0402a9f797134b94f169ebd776659c723ebd21ce1667e32d686ba3",
+  "instances/c6/heldout/c6-heldout-0013/project.json": "37ea9a779634d1f8b70e0ffba1700447a98fec7854a88337a404ba9722855bf0",
+  "instances/c6/heldout/c6-heldout-0013/program.json": "2277c493e2ddffb21c9176205c85eb6bcdeb3077aa913e61f7ba07d7d38c4cad",
+  "instances/c6/heldout/c6-heldout-0013/stream.json": "45fbd894c2e5306ad8bcff2e877ca825db9bacac6737e7f40bfe7d32f330f357",
+  "instances/c6/heldout/c6-heldout-0013/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0013.json": "aed561769eee369fec30d25933c648c32afbe0981b61357a11e4b04b5bdd4a9c",
+  "instances/c6/heldout/c6-heldout-0014/project.json": "4130f5b4c89ac3c6d6115c2c0bdbc3d8f199efff24846346a1a454b674e9ddd5",
+  "instances/c6/heldout/c6-heldout-0014/program.json": "21e3a0352947c88e544040034ac315777d49b460e492d48c2f003923b4b568a9",
+  "instances/c6/heldout/c6-heldout-0014/stream.json": "bdbd9e9f3aa18856fb8f5f62954813a3436f5da51c2589827fad54c38971e071",
+  "instances/c6/heldout/c6-heldout-0014/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0014.json": "913232bd1ccee5d1de5793b1a114e3fa98e3277f9136c929cd9c4bb2ac1a447f",
+  "instances/c6/heldout/c6-heldout-0015/project.json": "cfab4a7b03150108df8ecef0c8f5969e2477fcd8f490e0d14862a42c871aa38d",
+  "instances/c6/heldout/c6-heldout-0015/program.json": "acdeecb699329ef32e6589076a34c3c1586829ff5f608f6e0969a2cc521ec8df",
+  "instances/c6/heldout/c6-heldout-0015/stream.json": "6869319dbba14ee128a70420ae5b21598bfa91080da5bc914ce5e726e10ba8ff",
+  "instances/c6/heldout/c6-heldout-0015/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0015.json": "871d14e589acc37f60737dd09757ebc3c04282c2907e09f32c43ee3616c09b76",
+  "instances/c6/heldout/c6-heldout-0016/project.json": "fd49c6dc5b801bfaa07db27fb3b27d3cc2a00e191bf740913c41552bb2fbcb87",
+  "instances/c6/heldout/c6-heldout-0016/program.json": "fc6a834ce5dc7f060360aac13d7474a85c8aa56312468db627c4d33f6c13e118",
+  "instances/c6/heldout/c6-heldout-0016/stream.json": "8d78a6d950db2de58ac5a3207f4452a43fcbcc896565da815e84119ff3b99c60",
+  "instances/c6/heldout/c6-heldout-0016/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0016.json": "c4feb5cf4199d93625e49dc0f8d3a9c07a487bf308d5e53afb2aaff86f464b01",
+  "instances/c6/heldout/c6-heldout-0017/project.json": "fd66460805cd1b1c2c62324071d3bc728a3402601d46f6a8cf335b71ba24502c",
+  "instances/c6/heldout/c6-heldout-0017/program.json": "4cd365093bf7274ce877aa8f18ab5cf5a141aae29c5f0667ed1da9144f919dcb",
+  "instances/c6/heldout/c6-heldout-0017/stream.json": "0d598008d4dee068b8864d6af8797bec8923678725c8c3641b7bac88ff2415d5",
+  "instances/c6/heldout/c6-heldout-0017/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0017.json": "f027b8c04774fd0f19d13052384e9f9b21c879220fe62685a9d147aa4bd1a2d4",
+  "instances/c6/heldout/c6-heldout-0018/project.json": "6c6fca3408560959d41daa8f9eaee6305cb1614e9dcabbceb9f3a9b58e8cabdf",
+  "instances/c6/heldout/c6-heldout-0018/program.json": "cf8cd31b2768554ee5ab59a507f8ffdec9a9f87d47b86d31164ea32311e6c906",
+  "instances/c6/heldout/c6-heldout-0018/stream.json": "860f803054ba8282ae8f9c0a942d66daf2e9e6573be48eecac436b20f69ebd44",
+  "instances/c6/heldout/c6-heldout-0018/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0018.json": "abc6a133c7421018ba227987a821e79dab0d36da0978e2691ab7369d4be66cc5",
+  "instances/c6/heldout/c6-heldout-0019/project.json": "f75b7fef856d68f89b8b3408856044ea4224edea0080fdcc8725e5bb56430bbc",
+  "instances/c6/heldout/c6-heldout-0019/program.json": "f74bdc475fb5ec3ff2f4aaeadd749c82b956816755e1e6679312b840db6bf2a7",
+  "instances/c6/heldout/c6-heldout-0019/stream.json": "ed19488875552ef9d118e980bb1af16d6f875c3db2876619c379f8b1cbdff3f9",
+  "instances/c6/heldout/c6-heldout-0019/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0019.json": "32e1e9b08542b5c0ce36433b222586980a01688f2867534fac26ba6736c8e3f0",
+  "instances/c6/heldout/c6-heldout-0020/project.json": "c76a979512818e6308412134b9244f1627ac7e6253d48a19ff844bcaeef842ee",
+  "instances/c6/heldout/c6-heldout-0020/program.json": "0d10805743004f91ae4f6c794f2887f88ee627c7b49161342da1343124d4401a",
+  "instances/c6/heldout/c6-heldout-0020/stream.json": "37f590c6d8cf9b20b4c56f3c780659040d8009a0f9c73bb27c1d146f72a1ded8",
+  "instances/c6/heldout/c6-heldout-0020/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0020.json": "a5ae397cdca2bd5d353932d7a33042e482cd97412197684995a9867e98989c7c",
+  "instances/c6/heldout/c6-heldout-0021/project.json": "2cfcb47570c2f56fc5d974dee2c3d1614cc76b4ab242e954f10f39b14b5b523a",
+  "instances/c6/heldout/c6-heldout-0021/program.json": "2dcdd129aa41b51560f8c3ca1e9beb4b64088f56b8855cb4b787430785a6be29",
+  "instances/c6/heldout/c6-heldout-0021/stream.json": "39c4fc938e0273f03a0dc432f9f7b747cb20ca7176aa589c16fa2c854e7c3f32",
+  "instances/c6/heldout/c6-heldout-0021/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0021.json": "099f5de557fcc77e964dee65cbc44926c2ef28110aa2e468b043b683c1c42aff",
+  "instances/c6/heldout/c6-heldout-0022/project.json": "0f3abd7c21d891d435340ffb78926b646bedec489e2240d3ffe5bc0d12419802",
+  "instances/c6/heldout/c6-heldout-0022/program.json": "601807408ab53a77c73a01cb7384834eac546849288554f4888e795823a46a3f",
+  "instances/c6/heldout/c6-heldout-0022/stream.json": "91713ab4637d04f2e1f220c053ace94d0e571464ec13e4a937d248c1644e10c7",
+  "instances/c6/heldout/c6-heldout-0022/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0022.json": "c0fb83d118d6e835986d56d67c002bd5114b9a5e278d12312874fcb43b416b1b",
+  "instances/c6/heldout/c6-heldout-0023/project.json": "e39d81592bd112822befce891b612fa720eaade72b1431403653fc416f85649b",
+  "instances/c6/heldout/c6-heldout-0023/program.json": "1c75ac706dbc3bb2cc3776b1c21442c2a8676f21f9aa8e801224ed48e9230f07",
+  "instances/c6/heldout/c6-heldout-0023/stream.json": "df9b81e402527f6a134396b6ba7d35e45a5a4fd73f839b6d18783078e2f1a30d",
+  "instances/c6/heldout/c6-heldout-0023/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0023.json": "65a8995f70d5e223511f69ae59a34bf1f5610419b0d3da13cd94bbca09960a5f",
+  "instances/c6/heldout/c6-heldout-0024/project.json": "29525c94717d3f7edf8c25ad68462eae127047a6a601ee8518c72723f25a7b20",
+  "instances/c6/heldout/c6-heldout-0024/program.json": "578b96dab65bcc92fea0dbc70791c79f67c8c900be286d1f049752388dd3c488",
+  "instances/c6/heldout/c6-heldout-0024/stream.json": "54869bed52a500e1832287d8221b1e1b402d2c62c85ecdf6c3c1f6d6ef3633d3",
+  "instances/c6/heldout/c6-heldout-0024/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0024.json": "b760da41d1f1a477f6efe7415e071f1d99823c9e7efd67d06b397f370b617467",
+  "instances/c6/heldout/c6-heldout-0025/project.json": "0a7832fdf9267afe509759aa9b66726c7c5aa6a8938bd188c350624b37bca921",
+  "instances/c6/heldout/c6-heldout-0025/program.json": "2331adb0c3e098cef79c28bb432ce38a0a09aab5c173f21b0498f43197783fc3",
+  "instances/c6/heldout/c6-heldout-0025/stream.json": "92dbe0b920f2727bff607e02c25047634900f76679d47438d38ba312006ea5e0",
+  "instances/c6/heldout/c6-heldout-0025/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0025.json": "8e2c417aaede10e617fa3f965a277c88f3e4b8e2c3541c72bcdeb8134a1100b5",
+  "instances/c6/heldout/c6-heldout-0026/project.json": "42327e659863c12d92087e682706b04ac25bb88be88a68db0875dd97b1eb6864",
+  "instances/c6/heldout/c6-heldout-0026/program.json": "67898a6139ac13ef133ed2ebe3de7013a5c80131611ae9a2ad2b9ba19b3fd3a1",
+  "instances/c6/heldout/c6-heldout-0026/stream.json": "f321a8d075668172622f016773b8d7da7f95fce598cc2fa748fd285376fa2712",
+  "instances/c6/heldout/c6-heldout-0026/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0026.json": "19f7bff02b8e59ea53cfe84420e3f24a2ff465b70840e9277655f8c32b0c2eda",
+  "instances/c6/heldout/c6-heldout-0027/project.json": "3e396965479e149bd41a0ab8204cc5df9287af01520eb41d3525ec30c48ce709",
+  "instances/c6/heldout/c6-heldout-0027/program.json": "7c748ecf82e02512a9a2e04627f5c667e364478c635841ec40955991d30c77d6",
+  "instances/c6/heldout/c6-heldout-0027/stream.json": "8c7ac90b3236c35301a6357632aa8a51ed032eb310a61e2ece09749bcd4a032a",
+  "instances/c6/heldout/c6-heldout-0027/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0027.json": "7cbb97b52e164d6b23a91791177ac4ffb7ed3e4fb8dc8769ca308a6c25f17d64",
+  "instances/c6/heldout/c6-heldout-0028/project.json": "7f88b83ddb978fd4060df3a741bb9d1393ebf210d1aa5ec67a99db9842f0ad93",
+  "instances/c6/heldout/c6-heldout-0028/program.json": "aed642ba75c4bd43b77e27410ed2194dde57bdb90e226183e06d89d722a15af2",
+  "instances/c6/heldout/c6-heldout-0028/stream.json": "9ee6b0b81011f2a0f355f772582e2b52beb6bdc5a190b12c2bbb886763421e22",
+  "instances/c6/heldout/c6-heldout-0028/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0028.json": "684c007b0b03380308816382eb836ffc7e78d9195820b04beb14dd32eaece074",
+  "instances/c6/heldout/c6-heldout-0029/project.json": "6a3722a55714f644f9a572aca262697329249ee4e8999ba5f452f255df704d16",
+  "instances/c6/heldout/c6-heldout-0029/program.json": "1cbee5f95c6cbe3a7fef2914ea2e4ad9f2a4c5e7e39b6baacf3c8179f4f622f9",
+  "instances/c6/heldout/c6-heldout-0029/stream.json": "a350188748c21343e43c70a4802e90a448e174d7658fe3613c7a0c2455370191",
+  "instances/c6/heldout/c6-heldout-0029/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0029.json": "4bec9ee661c23fd81be8d12f4ae9db93da09bed99f8446e3df360a1ad00a9fdc",
+  "instances/c6/heldout/c6-heldout-0030/project.json": "ab9fae80f696436164cdd01c4b55ad68afdd76e4e6bd2a5b4dd2842bcd0af4db",
+  "instances/c6/heldout/c6-heldout-0030/program.json": "170bbfce7ec3ab0f3fe20158b5d3754ecf8a4c1829823636b1e6ff157c0665b8",
+  "instances/c6/heldout/c6-heldout-0030/stream.json": "d363bcade1b138ff5d8b68e4a47cd96e1a17e64504f32c6589c17009c8455e8a",
+  "instances/c6/heldout/c6-heldout-0030/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0030.json": "ddd31dccfe04e5dd4caab6e469c5a0f1429eee8e52e6f9319e93764aa51d07a5",
+  "instances/c6/heldout/c6-heldout-0031/project.json": "64493f4a5cc39403d2eb0996a127da1effb357fe4c415546a94634d01e9e1a1d",
+  "instances/c6/heldout/c6-heldout-0031/program.json": "3f1279cc1140de0fb4168626239a29086145bfacca405cb1f44e3409d975ce33",
+  "instances/c6/heldout/c6-heldout-0031/stream.json": "995bb9fce17ed11cb0c85abb24b0804c815e387a7193f2915ef76ab6a878a702",
+  "instances/c6/heldout/c6-heldout-0031/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0031.json": "69e4ce477db2d02039318a6a6785924733a4c7aaaf680851b4cf63f817c973de",
+  "instances/c6/heldout/c6-heldout-0032/project.json": "0f09370f02557632588398bac673e9328215243f9a6b275a3c4fa4972f7248f1",
+  "instances/c6/heldout/c6-heldout-0032/program.json": "9ceee62e1b531f32607c26bd26ea2cabd47df542026c1b4d6e19b23ca06adc2e",
+  "instances/c6/heldout/c6-heldout-0032/stream.json": "ba9f06251ec9ffe597e60350d7c0d668ca2a81072367223a609b0f1b3aa97d80",
+  "instances/c6/heldout/c6-heldout-0032/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0032.json": "7e001afb2f3f31d75fbd6bdc038b8762705e638103adc1a6fae53e238b4bfdc6",
+  "instances/c6/heldout/c6-heldout-0033/project.json": "97073d34031a2679b00c654e2d2e2c6960f33451e7033c8a6e763dba3c287dc7",
+  "instances/c6/heldout/c6-heldout-0033/program.json": "acad7ebeef724a4f52ee12b0cdd77da43be68d809411d73229ceb38aa8ae9270",
+  "instances/c6/heldout/c6-heldout-0033/stream.json": "5e71a4f2f81feaf4d617b3bb0743084648a39d5358c97321c35fa4c732b94942",
+  "instances/c6/heldout/c6-heldout-0033/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0033.json": "710b0c0b8a69e315d755da733e94beaf912407b9d5b4e5194116542a40e3822c",
+  "instances/c6/heldout/c6-heldout-0034/project.json": "d5e71692c050cbcee7e1db6fc469655080fef2479928359db6c68375e541417e",
+  "instances/c6/heldout/c6-heldout-0034/program.json": "6b89b7dc96b50b738aff0a5fd283794c864c3487a9ede67dee01585541dc5107",
+  "instances/c6/heldout/c6-heldout-0034/stream.json": "5b910e2c0a44548e28dee2f86daf642e71aa0ec4dc2b0c7cf21a0715cd215211",
+  "instances/c6/heldout/c6-heldout-0034/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0034.json": "49c2fc1eefd5ed797e32b202e3f9c1662ea41ead31ef586285361a3972c79f3f",
+  "instances/c6/heldout/c6-heldout-0035/project.json": "2f9923ff20aa1f891e61d46dd93bf4721f9fef754f35f698c93422ac1aef5b0f",
+  "instances/c6/heldout/c6-heldout-0035/program.json": "8617b0342d819f4ce917b02b23afdf5ea97f2b1e45fa2bd9e485e3508f39713d",
+  "instances/c6/heldout/c6-heldout-0035/stream.json": "0a36bc48326253619b078bee1d534034b31b21c28165f622c3aa0ad738b27618",
+  "instances/c6/heldout/c6-heldout-0035/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0035.json": "5e24fecde2c3f7c3ab39553a4bd5b53875f33f931ec10bf4723673080214aa36",
+  "instances/c6/heldout/c6-heldout-0036/project.json": "06dc32e9297ed40c6d8fa803caa4b00849c90b2981a57cdcc99cf02c7cf0b89c",
+  "instances/c6/heldout/c6-heldout-0036/program.json": "005533845afeecba5c0d7a7892297c07ffd4fbe77d56e6dbeb0ad8068db0b2ec",
+  "instances/c6/heldout/c6-heldout-0036/stream.json": "92028a6d475e0a178949bfab5f4defb48e314b763b5cd1f8d28ddc1d6512e7a8",
+  "instances/c6/heldout/c6-heldout-0036/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0036.json": "e739cb4accfcbaa61d992443e31d4029d34643d6082133a2f4bd3163b443e3ac",
+  "instances/c6/heldout/c6-heldout-0037/project.json": "a0015ffd429e5abdd63405a35ca9373350aada783543ae520ec960108918e349",
+  "instances/c6/heldout/c6-heldout-0037/program.json": "8b57e79ae21f1feb6263e93146a56bad89ac2f1528e59acd8b2cf6f0916c6468",
+  "instances/c6/heldout/c6-heldout-0037/stream.json": "3a65550d55110edd7f1d81554d1346b49bc6e74f1d7fb36c3915551628562cd7",
+  "instances/c6/heldout/c6-heldout-0037/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0037.json": "7e39648d829ec403e1a80f6ffb5d42f97b832a5e2de87a4577c3159471986c56",
+  "instances/c6/heldout/c6-heldout-0038/project.json": "281ce000ca263525b4cedfeeb2c1949b06213755680b0cc54add94108cefbc7d",
+  "instances/c6/heldout/c6-heldout-0038/program.json": "602f0320f2f9a340db9cb3b8d54b7e1de9c1e0d09809faa16841eb4439dba720",
+  "instances/c6/heldout/c6-heldout-0038/stream.json": "fcbaac0a46a684641b6e19a754fd0bcb1b7a294c60352ad9c98b6f86a843332b",
+  "instances/c6/heldout/c6-heldout-0038/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0038.json": "3814b124df03240de564e02eb78f104043a16d6e8836c98aed1e46e81232d335",
+  "instances/c6/heldout/c6-heldout-0039/project.json": "63ee0521ad82c077b2b2751cdc828b28eff81514e556bda77abbd6a2c9187f9a",
+  "instances/c6/heldout/c6-heldout-0039/program.json": "f5d54605337db15f0c11f450c901d5a8078ce918984bc6ef6d91325960a713ca",
+  "instances/c6/heldout/c6-heldout-0039/stream.json": "05037425e7ea742cb374711dad7192c5c879d5c89831f84d45f09778e4cdea75",
+  "instances/c6/heldout/c6-heldout-0039/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0039.json": "19f4ebed15eac44a37fefcd750cc3dc970912250d9fa85a33711cc988ac4b10e",
+  "instances/c6/heldout/c6-heldout-0040/project.json": "df3003d53d36dcd33e9864bcfa12d40298d3e7d8e7b7a854f181bb1128945173",
+  "instances/c6/heldout/c6-heldout-0040/program.json": "f17e142c04311c7e96fe9ac1648d4a99c183e32becc3b3e28190889bd2a8571e",
+  "instances/c6/heldout/c6-heldout-0040/stream.json": "77ff97af491ab8a123848449134adc9453c42bf1b5dd8a637cb85c469ff1cdd3",
+  "instances/c6/heldout/c6-heldout-0040/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0040.json": "5e0c66bc46364917cda407aa0214808b844343a83e16ce8a3c2af7df624936f8",
+  "instances/c6/heldout/c6-heldout-0041/project.json": "613a9968e0a583fb1522375b2950a7711810e61fce74b341f52c904f6770d900",
+  "instances/c6/heldout/c6-heldout-0041/program.json": "ef633a43de8a5abe352850719d0d8ac9aa1baa34f11c3e9540458e6636adb0ae",
+  "instances/c6/heldout/c6-heldout-0041/stream.json": "2201519728467e295797e35da7c2eba2b2673171d78cd47a4b3ab4ca018b9242",
+  "instances/c6/heldout/c6-heldout-0041/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0041.json": "265d8940dc3feb5506a1546d95de39e547fb8a9ec5444148a08a9a0f718c37a3",
+  "instances/c6/heldout/c6-heldout-0042/project.json": "a9c4ec1e024b987b9fc3910bd66152b71a0a84ed269d2ed796603b90a0449c1d",
+  "instances/c6/heldout/c6-heldout-0042/program.json": "f7f79707bfea01a80118ddf250d2a23d5b5deea2fb7ba2d521da0705269e85bd",
+  "instances/c6/heldout/c6-heldout-0042/stream.json": "030ff3338d304ea7f33741801684d5cc5535b82b8e2a2e2b7a2629931ac21996",
+  "instances/c6/heldout/c6-heldout-0042/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0042.json": "c7d34ffa8baf8f9051eef149e00137ac60427f7ea45bb3278c01aaf3beffcda1",
+  "instances/c6/heldout/c6-heldout-0043/project.json": "ab49dd591b76061022f32b3697f22a6759acdfe96d152fe883b8d0ebab00aa00",
+  "instances/c6/heldout/c6-heldout-0043/program.json": "cb5cf778d539315af70166b53ac6e3c502aa61ab47d18280c42cf79e8b3f8eb4",
+  "instances/c6/heldout/c6-heldout-0043/stream.json": "e01b9e341c112005169ae2e68349ed15690b38689fe0f736776e08b1b0693a09",
+  "instances/c6/heldout/c6-heldout-0043/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0043.json": "bd5655d54659066ec62872e0be6f6ef89bb399e16f2d0d5ed46d8009571fcef7",
+  "instances/c6/heldout/c6-heldout-0044/project.json": "83e4e70a5c1b3acb5981d06b0e4eba5ea6bdbefd0f530f71aa6a66457d5441bf",
+  "instances/c6/heldout/c6-heldout-0044/program.json": "526b04acf81a34c00e33452dd5f0b95ba4da0fc8617d74de4ebebb414f18aac5",
+  "instances/c6/heldout/c6-heldout-0044/stream.json": "227c5faa3f3e65ea50c823d12d3dff2158009e8d6c547bb5e93ecb48acc13683",
+  "instances/c6/heldout/c6-heldout-0044/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0044.json": "13405589f57cd6b760a9c7524006e0be12eb7387603900c0e246de85657dfe21",
+  "instances/c6/heldout/c6-heldout-0045/project.json": "6e70c214b92c857b1d875fd1e5876c5661835bb25f7bbf3d302ee8f756477c00",
+  "instances/c6/heldout/c6-heldout-0045/program.json": "b4eaeb410fabdb6648bb708ccf3445b988ff1c0ab9c5288b088915e32d4d5bbd",
+  "instances/c6/heldout/c6-heldout-0045/stream.json": "364aa2018378d70aa6e5f7f40044f2f1682ed4b65648d292a96c1af87568fd62",
+  "instances/c6/heldout/c6-heldout-0045/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0045.json": "a3ead2d40845334da6916f7bca0c370cf40ecf4cfab6174aaaa12dda354b6a3a",
+  "instances/c6/heldout/c6-heldout-0046/project.json": "e55c1d1a633fc402d38583ecec1e2e0fb865292b624dea54b8b4d665212926f3",
+  "instances/c6/heldout/c6-heldout-0046/program.json": "febcef79d8d488fd42e21b0c2d97ca528136f5578b5af45c25d4e4afc8cc46b8",
+  "instances/c6/heldout/c6-heldout-0046/stream.json": "1b7951b2ad90c1a116dca25b5ca1ea9d74657a3812d4b6ba879b99ecc6ad0d63",
+  "instances/c6/heldout/c6-heldout-0046/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0046.json": "01913aab7f276c82870c215bb3ff7f5ea6033781a4e551e9b4728340b415baa6",
+  "instances/c6/heldout/c6-heldout-0047/project.json": "828b13dc6a4f9c466261f4212b2091a84fd4812f441399df55a24b823d319b51",
+  "instances/c6/heldout/c6-heldout-0047/program.json": "d6d54e4cd6ab1e41de89a27526f97399c5f72269fbf71ae9d0ef9e60888d2f08",
+  "instances/c6/heldout/c6-heldout-0047/stream.json": "201357b82ea8ed5f358a44b9d1ee88852ca4029d84f1b11a2b9d054eda13fa8a",
+  "instances/c6/heldout/c6-heldout-0047/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0047.json": "e9d652bf39a02989042413b7d6decf3bb9395937e0883261e6c7183a7ec1934b",
+  "instances/c6/heldout/c6-heldout-0048/project.json": "10f18cff3b43e35caaa3a0c36ee7ff563cb8bc220f379f368f51295d07d3c9bd",
+  "instances/c6/heldout/c6-heldout-0048/program.json": "ab4fe25cb1da07147a7acd879cd1c6bd555e7655ba90f1df4598ad09ec482ecc",
+  "instances/c6/heldout/c6-heldout-0048/stream.json": "ed07a879b1449f7cc96dae0fe5ef106221921713e34ae16ad4047b0c79aaf489",
+  "instances/c6/heldout/c6-heldout-0048/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0048.json": "9c16bc4240daeb61ad465651927d0021321e33d8d8b474d7eb59705c9a224d4a",
+  "instances/c6/heldout/c6-heldout-0049/project.json": "d41ac52632ad16ed1e462ffb8658e93b2dc02c05806e753dcaf8664cdca9bb45",
+  "instances/c6/heldout/c6-heldout-0049/program.json": "687c0d6e58d031d33eb9d6c0404084e12b63ee45d2b45419bdd56103cdbf3cea",
+  "instances/c6/heldout/c6-heldout-0049/stream.json": "3ed2b30fa81f545e45879adcc0e1da696dfa082f592848ffbb0003637d940a77",
+  "instances/c6/heldout/c6-heldout-0049/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0049.json": "efd3928641eeb9f3b2f61c2df3bcad5955bde93f3e79c7bde092005b1093f386",
+  "instances/c6/heldout/c6-heldout-0050/project.json": "21c197331053c9491ddc040494c8118d76e24d2324e0c4cb8458df33da6aaf60",
+  "instances/c6/heldout/c6-heldout-0050/program.json": "3fd906fd660ca37755e613a0d88d868f70128bc182829e8b3dcdfe52f884eca0",
+  "instances/c6/heldout/c6-heldout-0050/stream.json": "cc9c73d6c4a0b84f4f2950bb11dd8e1a3dffd9edb7e40930d7c30ab790f192c9",
+  "instances/c6/heldout/c6-heldout-0050/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0050.json": "29202b50ecaffd0be747d4552e1f90f05310531c7c29c31bc0890f0b1fca6310",
+  "instances/c6/heldout/c6-heldout-0051/project.json": "fc54d02bdc2b54f3153eee4cac261c8cf5251d42d4ab04f7264539d6b009632b",
+  "instances/c6/heldout/c6-heldout-0051/program.json": "0357c74ed8c9a6801c4c314be342a401ea68c59f4830e908d9ff8a853408a1a1",
+  "instances/c6/heldout/c6-heldout-0051/stream.json": "52ab8101b27ed7fc7ebf36df8f715cd68dfa5198cc361e30d3214b5686a07ea4",
+  "instances/c6/heldout/c6-heldout-0051/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0051.json": "4d1f3a22951440c60010148867e4d359847e7fc86f4a3a36c7bfa39a7f942382",
+  "instances/c6/heldout/c6-heldout-0052/project.json": "71f474ebb487355d2a44dced282e2622be54f984e3876439e120b9794d87fea1",
+  "instances/c6/heldout/c6-heldout-0052/program.json": "3dbd48f59a7e93d747278ed6726b70a17e152ee5d497a1cbe6122913b12fd0b6",
+  "instances/c6/heldout/c6-heldout-0052/stream.json": "5acccb7c4185730f74a3a188873d293761824d97d84a8ec1e47a4918c1d61c07",
+  "instances/c6/heldout/c6-heldout-0052/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0052.json": "59b3eba864b98ed1cabd77aa0cd1aa4dd1096f41ff3aa796ab6de6700f901ca7",
+  "instances/c6/heldout/c6-heldout-0053/project.json": "dce4d87b02648c87f1af2c668e53ee1a8a0d274bcd95bb55337949317aeefea2",
+  "instances/c6/heldout/c6-heldout-0053/program.json": "3ee632ab8f077a339e0d68744c4fee51980cd11206d102b8b9f7962570b67287",
+  "instances/c6/heldout/c6-heldout-0053/stream.json": "c240fdaf7f1d64667ea1793369d9e52222522074e48e3a7327aaa6db2571c57e",
+  "instances/c6/heldout/c6-heldout-0053/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0053.json": "b03fbb2bc50753744a0cc7c586e3a0a97758ca6e05e747f8a877d8a9804c2589",
+  "instances/c6/heldout/c6-heldout-0054/project.json": "bf4d9462087f60aa80bbf6b6ff2e5b007b3dec46c1257f9af4c5a54081478231",
+  "instances/c6/heldout/c6-heldout-0054/program.json": "b17b030fa6f4cf78eb3abafc205e897d8a9ed3b204673324f5512adabf6bd4ce",
+  "instances/c6/heldout/c6-heldout-0054/stream.json": "985f22a6408ee67581e74ab2c73db5b0733051503122ba885a19d6b2a926aa52",
+  "instances/c6/heldout/c6-heldout-0054/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0054.json": "34e1eba35cd4514633733a7ed85a00bf7cee36b0fe492bf7ba9c543dc3c6d7b2",
+  "instances/c6/heldout/c6-heldout-0055/project.json": "fffedcfd58dfe544568d52d67896dd5e35d8e6381d954e7c1d6a92086d36d1b7",
+  "instances/c6/heldout/c6-heldout-0055/program.json": "c3ca7dab313cb9ec584cb32106b61e21f837c095653e9d298f5f05f903960361",
+  "instances/c6/heldout/c6-heldout-0055/stream.json": "594c165b56aa711c0258dd3d9d1f6232551f6a3de0fe20240a5a3928e09492d6",
+  "instances/c6/heldout/c6-heldout-0055/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0055.json": "71b68f04797ea3ad6f63231d95a413bad6ec91d0e4ac311d70eee659c96c4b60",
+  "instances/c6/heldout/c6-heldout-0056/project.json": "357fd7e08b3a52f79bf2f7900a1c3f8f63d3fdc2c1e04a16b0cc1cb5ba67ba15",
+  "instances/c6/heldout/c6-heldout-0056/program.json": "ff20354001309573ba8f9421e3ed6351efb89c67baadf6617fa0d82027cd5003",
+  "instances/c6/heldout/c6-heldout-0056/stream.json": "824b5f6ea8040d5634dccc1c7556aa170dc3d9d894e2ef11875e9af9054ed472",
+  "instances/c6/heldout/c6-heldout-0056/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0056.json": "f0695a19cec0b3e6a98c71507e9cc221af625ed2fba2b48a0a445b5d5b70c51b",
+  "instances/c6/heldout/c6-heldout-0057/project.json": "57153e2c7f100542e014420977acdbc181c245e269ce0581aa8967fbc6f33ac1",
+  "instances/c6/heldout/c6-heldout-0057/program.json": "8ddb7464971a275f423e6b498d4433a39d4be0f51b02b1f8cf6a7e6816f43771",
+  "instances/c6/heldout/c6-heldout-0057/stream.json": "e20fc6ac8b70c22fc78ab9a3b41e7b4af0cc1b5c35d19178d857c89de8cda447",
+  "instances/c6/heldout/c6-heldout-0057/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0057.json": "4e2e5ec6b21833f347e3d2e4a32a32698e6219da2693a8d4bb9d8f90e3841eba",
+  "instances/c6/heldout/c6-heldout-0058/project.json": "aa75a6332ea4e913df1ea781b5574088a426dc9846c384096801758d21464597",
+  "instances/c6/heldout/c6-heldout-0058/program.json": "4a9bc03f6efabcb799a3e769810a8f9fcc1c3af40484aa853f930bfad01670d5",
+  "instances/c6/heldout/c6-heldout-0058/stream.json": "3b8d56c0fc65d67b0b46b0eb1a600b62a25e1afb63dc32d4c0e67707b34d576d",
+  "instances/c6/heldout/c6-heldout-0058/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0058.json": "12f881403106f47b86605ed510e42cd3f6b9d7c060cc3eba0d552c3225991d25",
+  "instances/c6/heldout/c6-heldout-0059/project.json": "aa359ecf5efceaefc013f22100873c3970e0e7868ecb5b3779b16aba7f05741d",
+  "instances/c6/heldout/c6-heldout-0059/program.json": "635fd21f6afd11fb0c097acb4495ba58980ffa44b355209d5e6ae540145c64e4",
+  "instances/c6/heldout/c6-heldout-0059/stream.json": "5989ccbfa6623f2a556af2d8338b8209712a4e6fc23d279190eddb11433357db",
+  "instances/c6/heldout/c6-heldout-0059/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0059.json": "288da10345d505bfea7e28bbdee78691bf84c9c8a8c8c11208ac9a289fb4b6ca",
+  "instances/c6/heldout/c6-heldout-0060/project.json": "5e3882fefd230701214ed4edad630e77bf01408bdec6adcbf3dcbf90d6d7316e",
+  "instances/c6/heldout/c6-heldout-0060/program.json": "26ec20002b26a69add7ab252fe4332390aad8724f467c5a4671c369f540e508a",
+  "instances/c6/heldout/c6-heldout-0060/stream.json": "d988d8f3bc169ee099eab9303cf7e1c16e2eadafc376f6372459f1f5b53aea6d",
+  "instances/c6/heldout/c6-heldout-0060/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0060.json": "2933ee9e9cafc59b03df31700057675b6307c3b246c4fa278053f9bde30f9090",
+  "instances/c6/heldout/c6-heldout-0061/project.json": "b36e9c84819b5804194887fa1943280e419272fef366d0830aec1d3be66d6dc9",
+  "instances/c6/heldout/c6-heldout-0061/program.json": "2189b273b0a5d40348f423f02a9bcdf3c260b5f2146c71eecf84f4917f4bd8da",
+  "instances/c6/heldout/c6-heldout-0061/stream.json": "442122ad5a94e5ac9375e44741bab68fc55901c45bc4e76741b5b437d1748f0b",
+  "instances/c6/heldout/c6-heldout-0061/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0061.json": "fb45ed20ac03e2dfe686babf0cb33dc911028091fb3637ba935031c70f1dd3ac",
+  "instances/c6/heldout/c6-heldout-0062/project.json": "3afff17b140609d304a8cfb5067d33c3748ba8abcfbf2d0e239b38dfcc81a676",
+  "instances/c6/heldout/c6-heldout-0062/program.json": "694f21548e045a9c58016d1d3cfc471b9c9179f55d6637f148f685bafd6d5b75",
+  "instances/c6/heldout/c6-heldout-0062/stream.json": "224ea460c6798d11f92efa63ea86bcdb2ce7b951be83a2be903bd15bbfa2fa24",
+  "instances/c6/heldout/c6-heldout-0062/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0062.json": "ed5f9fb23dace58b5c9bbf2b0e3f2857a072d80c54188e83ebb6159d39633e92",
+  "instances/c6/heldout/c6-heldout-0063/project.json": "ee34f4de21827d0f3027b9dc897a142221f7581040eba74c175796a0a16d5db8",
+  "instances/c6/heldout/c6-heldout-0063/program.json": "bfa6ade13471499298433f412ecbf07b20e246430ee5c559291c03a39719b648",
+  "instances/c6/heldout/c6-heldout-0063/stream.json": "a54728d89b968d79b7841a25c3e2a9d3dead006c407aa7e7f74594e9efb74e4b",
+  "instances/c6/heldout/c6-heldout-0063/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0063.json": "0145a011dd290be97a8ad1f20ca9d908d0f302bc1cd146b3b20042d443c766c7",
+  "instances/c6/heldout/c6-heldout-0064/project.json": "b0239c607fdd43c9ed5aa4510f4f9f7bffc5b404d899358834ca95740c4a2cac",
+  "instances/c6/heldout/c6-heldout-0064/program.json": "9d668879316f18d74e5e81dd81e4b5f144065b02a4731e46e4e54202f7c22e25",
+  "instances/c6/heldout/c6-heldout-0064/stream.json": "e48fb23c692302e17c0ec0528680a4c673cb7c71d597e80dc6b04ba050db70ed",
+  "instances/c6/heldout/c6-heldout-0064/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0064.json": "3bf722859d0543a74af803b931b9d90d0437a86f7c86675b59fd7b7d8287c8b2",
+  "instances/c6/heldout/c6-heldout-0065/project.json": "4202e481e80e0179dfbbbb792eb94c0cfb44fed3f07fc8b249d69367d31546bd",
+  "instances/c6/heldout/c6-heldout-0065/program.json": "27d4586ad6067e9d3a6e7c3a5b415cde4cc417f23994810bf7b3778b3d58ed5b",
+  "instances/c6/heldout/c6-heldout-0065/stream.json": "2984819218289d3c447ce4cabea9bd738f5afcf154b120d344ad217c90dfafd4",
+  "instances/c6/heldout/c6-heldout-0065/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0065.json": "7e6cb0a078ee702694f937af7c15929414b764e14c3f35764228a1c484c2f4ba",
+  "instances/c6/heldout/c6-heldout-0066/project.json": "d4a22f6fd388b6aece198317f22be3f3a575f1ec59480d2455b9c83d4fea5fee",
+  "instances/c6/heldout/c6-heldout-0066/program.json": "06eb0860be9673e5f4ee800fd9b9f190c0a7942d143b0556761375dec1ff6ea0",
+  "instances/c6/heldout/c6-heldout-0066/stream.json": "e347e8574f47a064d38abefcceb59288a831a7b01b7b6e34d25267b04e2f4e1c",
+  "instances/c6/heldout/c6-heldout-0066/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0066.json": "0a9dcb332ea08722127382c3cdc24fb83b7d03b50a57cc37fa76f91092674f40",
+  "instances/c6/heldout/c6-heldout-0067/project.json": "7b68ca774ba6f3bef9b0b6216b61342effde64508c75f309cff57d670ef67cdd",
+  "instances/c6/heldout/c6-heldout-0067/program.json": "b0041383ac185887e7b7aeb5201ec35ba643881954511280b5326053b73424a7",
+  "instances/c6/heldout/c6-heldout-0067/stream.json": "99a2e4ffa0146aacee8ea3d98cdad9ba295332655364089c530e042af4d6d90f",
+  "instances/c6/heldout/c6-heldout-0067/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0067.json": "ba2f22bceac09c69a53f15831d08eb18ed4c51847c3ffafd023a1dd5a0084953",
+  "instances/c6/heldout/c6-heldout-0068/project.json": "9f897e69d96f56da0e2fba18a562cee332eb216a6d61aacd84157b611de8227f",
+  "instances/c6/heldout/c6-heldout-0068/program.json": "d7e1d04f3706de19a2f980a8bd5cb98bf8499c7779f08356f40095ca34445cb8",
+  "instances/c6/heldout/c6-heldout-0068/stream.json": "17def3b1a9502b11a16681a12c5d10923a8ea5bc579aa26f9bddfdf51bee57a0",
+  "instances/c6/heldout/c6-heldout-0068/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0068.json": "985191f444e90e0631c60308b9b44f7a08cb19702ddf0005cdf21febb5d202bc",
+  "instances/c6/heldout/c6-heldout-0069/project.json": "6394ea117e51ce7d58cecb7391f79bac82243ea573663721368c0654fde36203",
+  "instances/c6/heldout/c6-heldout-0069/program.json": "f8425dac8ceb688be85f448953045eedccd2df484f2a836819fdb0c85f23bee1",
+  "instances/c6/heldout/c6-heldout-0069/stream.json": "75c12b42a345c54bdad497b214537e6e7a04d18038cb87c237121b1fc03e7b71",
+  "instances/c6/heldout/c6-heldout-0069/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0069.json": "ad4ea1ae3eaa6fae4274ad774802912a234f25f79b93d333192463c559190b16",
+  "instances/c6/heldout/c6-heldout-0070/project.json": "87b7f8207b0661eee029c353a695740ac3f91ccf79fa8856b54146323f977256",
+  "instances/c6/heldout/c6-heldout-0070/program.json": "2657c3677a43ad9d78d62bc93df0409101ba95f0e19070555ae9c30f42ed6b82",
+  "instances/c6/heldout/c6-heldout-0070/stream.json": "698cdf835b2a6899ebfb769c4815fcfce12e509d6d123f03362f40facd28a56b",
+  "instances/c6/heldout/c6-heldout-0070/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0070.json": "e7bfee48d1d2b0e640496c9dc6dd984ce308349e5e40e551c6605b46e14c6ed9",
+  "instances/c6/heldout/c6-heldout-0071/project.json": "3fdf7f03befd0e931af2bff2f988895807a9fdec12595cb34cdf4cecb0d92a7d",
+  "instances/c6/heldout/c6-heldout-0071/program.json": "b8cef6f4edc172037c8aabc46c61685ff381f444bb8402a83e05c7d9586d0719",
+  "instances/c6/heldout/c6-heldout-0071/stream.json": "a431a354fbb4348fdd431781fd8c7313212b5094672052beef335a640faecd98",
+  "instances/c6/heldout/c6-heldout-0071/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0071.json": "d82cace8822e4d886452c1892793f61c9fcd63f71388ef822fa18aaea07f478f",
+  "instances/c6/heldout/c6-heldout-0072/project.json": "6eba4c967c372484ee064beda2577eb885f6ca07d900a3f267501bbe54b760e5",
+  "instances/c6/heldout/c6-heldout-0072/program.json": "9361a5fedc0d9426a0d0f7aa7c9f4bc88305899587e57fba4666ed6ca836bba3",
+  "instances/c6/heldout/c6-heldout-0072/stream.json": "d3fe5fe5d631629816de8e96bb130523ce9adf10694340e5885fce076406f213",
+  "instances/c6/heldout/c6-heldout-0072/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0072.json": "082a891b3331a43159a5e2f31c8d12f2ecfd5d5b53fa99c1bb2417c36f23947b",
+  "instances/c6/heldout/c6-heldout-0073/project.json": "a7991436251896feba9c193673826cdcb448e9df93a4a360a8030be58a319b34",
+  "instances/c6/heldout/c6-heldout-0073/program.json": "5bc092cc7783b1cbc5ae2b6a57ef888b74d7028ed499bd48286090ec3823b7ed",
+  "instances/c6/heldout/c6-heldout-0073/stream.json": "bd6c908dd3f7637939e960af5ac335298ffe136f7e4aa954b4310e3ae3c5b015",
+  "instances/c6/heldout/c6-heldout-0073/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0073.json": "34ce2279a2bb8ee03871f3465afcd97bd1549f0675f3a22a88dc5795b44af3dd",
+  "instances/c6/heldout/c6-heldout-0074/project.json": "687aa46824626a42adc0c4f0c308e5158fa320e6885c8776bed3149d83fb3772",
+  "instances/c6/heldout/c6-heldout-0074/program.json": "a572aaa93d97af351d1da2e343b7b021c2f97402090b6db21844c25342055e7a",
+  "instances/c6/heldout/c6-heldout-0074/stream.json": "b8904d61c5b53f2f0ffa72713481245dd55395c0113c7a68e72bffc8ba70e43f",
+  "instances/c6/heldout/c6-heldout-0074/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0074.json": "044795e14cb222a7e2fca01309a6c8cfffc2d2ec293def49dd6c41c1e45bfd28",
+  "instances/c6/heldout/c6-heldout-0075/project.json": "5b669bcb0fb63479608995a6663ec7daf96f712f5ef87257ab04a3dd4e06826c",
+  "instances/c6/heldout/c6-heldout-0075/program.json": "2901afd446405a0095e3cc0343ca979adeed231c2d4b71b4871aa95a764f879c",
+  "instances/c6/heldout/c6-heldout-0075/stream.json": "55453ed470f414a5c5ab5f9c27893f98e3d3407a9441b7be7a46145a2eac2a2c",
+  "instances/c6/heldout/c6-heldout-0075/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0075.json": "c6c561017f05ac70e6cbe6a4ad3060a0bf314c04f79c88cd3bc0b78589bf3565",
+  "instances/c6/heldout/c6-heldout-0076/project.json": "aa24ce33e68c6c88cc29940a96cd04be336c79ff8506e9c63ccc2e6aecf87dd1",
+  "instances/c6/heldout/c6-heldout-0076/program.json": "ef22424f0455b7bdec19f52e3cb9f2cd5c07db14a1f3cbdb4d1d40540966830a",
+  "instances/c6/heldout/c6-heldout-0076/stream.json": "34f8bfcabe6180fe2555cb68de1b9000dc6503dc35141c42b080d7631b6955f5",
+  "instances/c6/heldout/c6-heldout-0076/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0076.json": "f9441c8aa0340a6130c61932c53bd383475c53d166791b6fe3f3ce1e52441eb1",
+  "instances/c6/heldout/c6-heldout-0077/project.json": "1c5c8732d76996745b731c6e26fee745e1b5f5c8179c92a5a5c3cf3475cd7fd3",
+  "instances/c6/heldout/c6-heldout-0077/program.json": "5dabce3c3d759ec6498c0128682e86c66bca2d32eee4bcdc7af12b6a4d41093f",
+  "instances/c6/heldout/c6-heldout-0077/stream.json": "3da7e7926dba4f41dfdc2ee43dafc063ec4cb876f6a35a96b5ee4bf6ecd02135",
+  "instances/c6/heldout/c6-heldout-0077/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0077.json": "7a740cfec11a639b379915a4f84c8715e46009059d5b49edd6bf36f1d109b638",
+  "instances/c6/heldout/c6-heldout-0078/project.json": "0e68beeb4b23df0e8b2b264a36ad8995526075a5dffe1da0b37cad4f7c3b1403",
+  "instances/c6/heldout/c6-heldout-0078/program.json": "94d7129a10b0377849bfa91695f79d1718476a0188dd8c8c47cf834d11220576",
+  "instances/c6/heldout/c6-heldout-0078/stream.json": "783efa3b4b38c38ccc91e369c55afc5f036933518235a9bcfa69d407cee63282",
+  "instances/c6/heldout/c6-heldout-0078/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0078.json": "fe6ad4819cdf082802a5db9324f9a525d87eac68e1fb2076ccc70277032603a0",
+  "instances/c6/heldout/c6-heldout-0079/project.json": "be6c1f4d802415419c09c4165660feb187becbafc0d0a0dc47f70c073a7db0a3",
+  "instances/c6/heldout/c6-heldout-0079/program.json": "1c1df6977f856676e40869562a026b52e2299bed85b7bb9aea99f6e94efe0206",
+  "instances/c6/heldout/c6-heldout-0079/stream.json": "127c7615ef666004a672786a3b820c353cf98038332394c9d7edd06d269b3a81",
+  "instances/c6/heldout/c6-heldout-0079/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0079.json": "fe9b9d558a1f2cd5c7d5f42402cea21afd48e4e83180ad0cca213157a4593f6d",
+  "instances/c6/heldout/c6-heldout-0080/project.json": "7e5e8c55e22920d5388835f6b054e045f6171308afc90492fb81eb398722a89b",
+  "instances/c6/heldout/c6-heldout-0080/program.json": "2544c78ba4cd11752b5c4e45b15532c405eab5cf1a47f8627e38f2ab0db3b8b9",
+  "instances/c6/heldout/c6-heldout-0080/stream.json": "7e8113f8152312b429deb0e9e409278e2a3bbd40506e532bc22fd1f07833f834",
+  "instances/c6/heldout/c6-heldout-0080/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0080.json": "6a28469d93ae1c988ef7f11ea1d3fbe021ff955fd8bca36094d80f69c4ab335b",
+  "instances/c6/heldout/c6-heldout-0081/project.json": "eb39ee95bf46420eb178d57067cd57178b5377dc1e52e0549a13bbe9874a05f2",
+  "instances/c6/heldout/c6-heldout-0081/program.json": "1aed3f3c1fa119eafd009d6be69abe67039cd246ad080929376e2e6ebf265d97",
+  "instances/c6/heldout/c6-heldout-0081/stream.json": "6359a4786a10c5925ae3ca9a43a9ed4f07371138802260776399969ceb96f49b",
+  "instances/c6/heldout/c6-heldout-0081/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0081.json": "84196c2f47ace62b4e8607be5874a098e259dd07c0dc4d59df98ea070573708f",
+  "instances/c6/heldout/c6-heldout-0082/project.json": "3c061af0701ef0148e2c23b95e1e14a2f93ad505f964b2b894f49ee840531657",
+  "instances/c6/heldout/c6-heldout-0082/program.json": "93eeaa2cfb6c1db14677ad51909758a9c59e696bc75b44d66bc2069d98cc11da",
+  "instances/c6/heldout/c6-heldout-0082/stream.json": "9e275494121991df145a0594c4e8281b21ffe0a8fec0274bc89a7ee2ce04aa7c",
+  "instances/c6/heldout/c6-heldout-0082/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0082.json": "9a94f37f8851b2c26c26fa00b7215993625ffb97d749f2bdf0efa758cc709ce5",
+  "instances/c6/heldout/c6-heldout-0083/project.json": "de67609beaf3c29cd3622a4c9fff3062ecbd8a163a3027beb673daf730a87c06",
+  "instances/c6/heldout/c6-heldout-0083/program.json": "b9a50f581b1c48a267860806a39663a7b815cff29687985af7f39b38f651d43f",
+  "instances/c6/heldout/c6-heldout-0083/stream.json": "98cc2ed1c0eaab3632269a0524d865162ad9f2cc6a2eb2a0e37f5de4f5600a6b",
+  "instances/c6/heldout/c6-heldout-0083/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0083.json": "36919f475adc843e597f230f33b2deabaf523d438b0b6459345ca22ebac6cd96",
+  "instances/c6/heldout/c6-heldout-0084/project.json": "c275ec17429db586ef4dc949fb81891997e35160e33368815dba80f7881e6ed6",
+  "instances/c6/heldout/c6-heldout-0084/program.json": "e93ec629d7ca15dc4faa2f2f288361d66c84e617bc404db0bf0ebc42bba78b5e",
+  "instances/c6/heldout/c6-heldout-0084/stream.json": "d48843c9d25e827b59e6ae8bc83a09dcc639a946524a123592224efc9f1fb775",
+  "instances/c6/heldout/c6-heldout-0084/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0084.json": "cc92730beb772f40c72a9f635a68970b30db92394b8c9ba31b163a2a2b4d8910",
+  "instances/c6/heldout/c6-heldout-0085/project.json": "bb39a4e7e5af72bf6d6ba52d87c827109d7fc55147dc7275e3e8418c59cefa94",
+  "instances/c6/heldout/c6-heldout-0085/program.json": "67c40a14ffba33e1e601f83e274e3fe50e55987b9aa7ab622068738ca8d16c68",
+  "instances/c6/heldout/c6-heldout-0085/stream.json": "f25d49005a3710c987ed6cac2e2b95b1c1b9312c59bde47ba8cff43baf4e192e",
+  "instances/c6/heldout/c6-heldout-0085/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0085.json": "c51a636f222ade18f7d84095d251fccb02982f030d181bcd94f9229b043d3ae7",
+  "instances/c6/heldout/c6-heldout-0086/project.json": "948ee81467516381d18d21dd3aab8c24fa7dcfbafcac80761aa2f98fb2d4259f",
+  "instances/c6/heldout/c6-heldout-0086/program.json": "2586e3c9b68469f00ccf747d2589e8a87b75afbba78813a30e5d308c2521c6a3",
+  "instances/c6/heldout/c6-heldout-0086/stream.json": "165a488207ef5e897ae0297c320749de62a02c423b1339b9e4447c4991a17956",
+  "instances/c6/heldout/c6-heldout-0086/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0086.json": "149c95785121ab45cff74260fd06e12b9c052fa346689faf17a1a9712877a726",
+  "instances/c6/heldout/c6-heldout-0087/project.json": "2d94cb37eb2c3ca805d0f8b94809c566cf5d6503e7979ab79567987e3c771b0e",
+  "instances/c6/heldout/c6-heldout-0087/program.json": "df7fdd4493ad75c9f73cb196df8bd2bc5507e31a4dece3b4844e3b4724839208",
+  "instances/c6/heldout/c6-heldout-0087/stream.json": "284e4afb7e46fc92946a7c76d10124d1a37ec3443c77265d85e8b326460d0145",
+  "instances/c6/heldout/c6-heldout-0087/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0087.json": "be9a6d7fa86456babb25e98cb2a5117d6caaa4600ea74ce4c46b5022f009224f",
+  "instances/c6/heldout/c6-heldout-0088/project.json": "067db0ec1510d01127a3efc20bf32323542b8eaba0b76844b533b6b715a373a6",
+  "instances/c6/heldout/c6-heldout-0088/program.json": "de875c6d6f92c6450d9ddd7515ad08158485d28e12686541083b2fd2ff2dc862",
+  "instances/c6/heldout/c6-heldout-0088/stream.json": "9925396266b2bcb3b88becc1499a1adae27b29bf59242b38e9a9d409f81ba17d",
+  "instances/c6/heldout/c6-heldout-0088/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0088.json": "ee4d0f120a5f53f2ab3a6379e4a821f13531216cf63e5aa91e50027f607abb40",
+  "instances/c6/heldout/c6-heldout-0089/project.json": "d7ef0e06eb411ec901b3bfc94c11e982a021a64dc5cfca2d19c2e3099d2af265",
+  "instances/c6/heldout/c6-heldout-0089/program.json": "b42addee562320def03d400350946a5094e1703d7a6d7ec14b728edd94bd5839",
+  "instances/c6/heldout/c6-heldout-0089/stream.json": "fd751bd4d8a04ea5bb76dfbf8c44ba0b9a4994074559a592f26fee410d7a7e80",
+  "instances/c6/heldout/c6-heldout-0089/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0089.json": "0e212cf84017b3a0f3659a02a440e7986b6a3f772dd2980947d9f9367bc9a747",
+  "instances/c6/heldout/c6-heldout-0090/project.json": "0e7d5f7f568f6f5073e4d7584c8f89fd76bd118e637608cc959bdfbb94b81d43",
+  "instances/c6/heldout/c6-heldout-0090/program.json": "9bc6f789b2d21c4de057843e890cf95cc73519e45d1b5fdbcd66d0225128bdfa",
+  "instances/c6/heldout/c6-heldout-0090/stream.json": "8f7c45f440bc57d3b6d5256d19214539c0321b6898770487ef4e0a17e7e92074",
+  "instances/c6/heldout/c6-heldout-0090/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0090.json": "6453f543d147d0667d32e3dc633178c1319822668ba5e81056c7a4c5a4d2550a",
+  "instances/c6/heldout/c6-heldout-0091/project.json": "e371493d17e332fd2206526dba3befb3fde3329d417abda05ee6ab1bc98e294f",
+  "instances/c6/heldout/c6-heldout-0091/program.json": "85a234371c236dcfb3a46e9fafd3db5116168515d9cfb732217d2e80a3c77433",
+  "instances/c6/heldout/c6-heldout-0091/stream.json": "7a93c8c6730bc54dd0c6aef220feb8a8304e4de04fc387d223270821ac994f27",
+  "instances/c6/heldout/c6-heldout-0091/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0091.json": "5336b8f38c67456d4a2505df35101c6e2b67508c538a8cec7756bd588dfcaacf",
+  "instances/c6/heldout/c6-heldout-0092/project.json": "f9b9296ad424f469f1548af76d6654aefabecbf758e8ebe7b60c8fe565ca77c4",
+  "instances/c6/heldout/c6-heldout-0092/program.json": "6a321eabcad764e9c01376926d7cccbfa34a170c9c70688c016dacf90bba4d51",
+  "instances/c6/heldout/c6-heldout-0092/stream.json": "6d90588c36ce851e483b4c341638bdc145bdeedfef471b2f3d80adaecb33b5b8",
+  "instances/c6/heldout/c6-heldout-0092/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0092.json": "2226374144799473b0ec21350b817e12ef32e02d0b9c0f6923b3927fdca75bd9",
+  "instances/c6/heldout/c6-heldout-0093/project.json": "9935b65cd7411b33a5564e317be86b67dd8e5a4bf57266b0c33ed544b59606bf",
+  "instances/c6/heldout/c6-heldout-0093/program.json": "f943f9a13cedf73a2e8fe11a90fcdbf411d36f1b0e0b76012d1396004b31f68a",
+  "instances/c6/heldout/c6-heldout-0093/stream.json": "ec3af94a9586fe98afea16a6874346bec2b35222d5a4164e6faeb6629a763fed",
+  "instances/c6/heldout/c6-heldout-0093/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0093.json": "19700eea635900cd95f82d9644fab32bcc4ff6e114f398759f3e20d999b23522",
+  "instances/c6/heldout/c6-heldout-0094/project.json": "fe689c2cbc464818945f6f2ab5eacb6fb354f137e48f4ed435d52c98e9fedf6d",
+  "instances/c6/heldout/c6-heldout-0094/program.json": "b9611f59ad02d676ac2ae7d87191dca26a0c209f200adb774196b7f31175914c",
+  "instances/c6/heldout/c6-heldout-0094/stream.json": "d97777d7bfcbd85e62fd00408ab46b5b4f57432614a34c69146b1d3a23151e54",
+  "instances/c6/heldout/c6-heldout-0094/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0094.json": "c066f69ef1e1db277ef71d50d5c3b9fbfc1c0e8931f802a329efd564e9b642b6",
+  "instances/c6/heldout/c6-heldout-0095/project.json": "c3ee3dd4d93f50a66fa819625808bfb08fad9beab7525acfad6f846bcbf04749",
+  "instances/c6/heldout/c6-heldout-0095/program.json": "de3c28890e9a0c2be85186e3df2beb2fe0e0010aa7f20b82dedde7ff5fd312f3",
+  "instances/c6/heldout/c6-heldout-0095/stream.json": "1782189352a382a85ded52c2f07321186edd84c202dc5424db9850abcd9b3836",
+  "instances/c6/heldout/c6-heldout-0095/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0095.json": "1fcfd33a13033e3654a53bfb1db61097db97d45274a002cec318d5a2ed5858a8",
+  "instances/c6/heldout/c6-heldout-0096/project.json": "75a4897ad6e32e64fb81d6c6a417e3daed3d03429b4b8a485cf4076b34dd5da5",
+  "instances/c6/heldout/c6-heldout-0096/program.json": "0be4b314670f0bb3ad7296fba85f75b51769f7efd0b49df3d2d23695eaf6b3cc",
+  "instances/c6/heldout/c6-heldout-0096/stream.json": "a30fe09b6e5c6e069baa3316db77e9fa66183ca5b3844aae361d316b738f8c08",
+  "instances/c6/heldout/c6-heldout-0096/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0096.json": "3e888203f0f5ea75c3f8ef79e44225bd25c61e6df2a9a996a2e3913014ba2a7a",
+  "instances/c6/heldout/c6-heldout-0097/project.json": "18867315a4787723a14664fbd37b34c7529638fbdacf131094a0054f1329d783",
+  "instances/c6/heldout/c6-heldout-0097/program.json": "a66c0b90f56410148fdd1dfe8213d9c8be133455f7c66d2d013c9a99ad6ab806",
+  "instances/c6/heldout/c6-heldout-0097/stream.json": "b502210672a57a7bbe098dcd7d9ab76eea7bddc5353f4c4e7bf258a07418b7fd",
+  "instances/c6/heldout/c6-heldout-0097/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0097.json": "9a2ae2299a49e3119b9a3b4e635682e68f3d7383c9d5674feabbad8a3d4c680a",
+  "instances/c6/heldout/c6-heldout-0098/project.json": "4a8b7cf0fabe0c37a018afa7f8d94b2e2693b76a9828c7bc100496a987fed0c6",
+  "instances/c6/heldout/c6-heldout-0098/program.json": "6c571fd6156746f5a940c9508d65a17592e548da783494feaaadf5c894d89892",
+  "instances/c6/heldout/c6-heldout-0098/stream.json": "f68abe824d486f4c5bc30ea16bea77927887d0163ed287ad2335b56ecc95589a",
+  "instances/c6/heldout/c6-heldout-0098/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0098.json": "21996a2ec4158e238443a4b6dfec2391cd6ec0b15e68b1840cea54fef9c18a26",
+  "instances/c6/heldout/c6-heldout-0099/project.json": "b339ea1208af7a3ac242bc22580fa1aef15a56fbad903e0fc22a1e4f6832e62c",
+  "instances/c6/heldout/c6-heldout-0099/program.json": "a7137cfdebcd0469394db353acf70823643d18dfbab5961f0c5554e4ada8bec7",
+  "instances/c6/heldout/c6-heldout-0099/stream.json": "46e4d4b083b9ada92b7a2b9add4d7db6dffc79013ced8dea753c3ef1dfdf4764",
+  "instances/c6/heldout/c6-heldout-0099/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/heldout/c6-heldout-0099.json": "3ef88cac7549614f0d9372daa5ae70d4ca1e7c8b779164cd83f8008f6f3c26d0"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "project": {
+  "today": 0,
+  "activities": [
+   {
+    "id": "U0",
+    "name": "Uncertain work U0",
+    "release_day": 0,
+    "duration": {
+     "nominal_days": 5,
+     "outcomes": [
+      5,
+      7
+     ],
+     "probs": [
+      0.533,
+      0.467
+     ],
+     "factors": []
+    }
+   },
+   {
+    "id": "END",
+    "name": "Energization",
+    "release_day": null,
+    "duration": {
+     "nominal_days": 1
+    }
+   }
+  ],
+  "precedences": [
+   {
+    "before": "U0",
+    "after": "END",
+    "lag_days": 0
+   }
+  ],
+  "milestones": [
+   {
+    "id": "M",
+    "name": "Hall energized",
+    "activity": "END",
+    "required_day": 5
+   }
+  ],
+  "levers": [
+   {
+    "id": "L0",
+    "name": "Lever L0",
+    "kind": "shorten",
+    "target": "U0",
+    "effect_days": 4,
+    "cost_usd": 15000.0,
+    "valid_until_day": 2,
+    "cost_schedule": null,
+    "reservation": {
+     "cost_usd": 500.0,
+     "hold_days": 1
+    },
+    "excludes": []
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q0",
+    "latent": "U0",
+    "cost_usd": 300.0,
+    "delay_days": 2,
+    "owner_role": "synthetic",
+    "reliability": null
+   }
+  ],
+  "facts": [],
+  "submittals": []
+ },
+ "milestone": "M",
+ "epochs": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "delay_cost_per_day": 8000.0,
+ "events": [
+  {
+   "id": "E1",
+   "day": 3,
+   "latent": "U0",
+   "reliability": null
+  }
+ ],
+ "item_id": "c5-dev-0027"
+}

@@ -108,4 +108,218 @@ the engine row reads structured input while direct models read text; small subse
 
 ## Amendments
 
-(none)
+### Amendment 1 (2026-12-06): Version v2
+
+**Version v2. It supersedes v1 wherever they conflict and was committed before any held-out run.** No system had been
+run on any held-out split before this commit (`results/runs/` held only the C1/C3 dev runs
+`20261206T153921Z-cib-c1-dev-run-6d5926` and `20261206T153923Z-cib-c3-dev-run-6d5926`, plus their dry runs). The
+v1 held-out seals for C1/C3 (50 items each, `cib-gen-0.1`) are **replaced** by the seals below. The new seals
+were produced before any held-out run and keep the v1 seed bases.
+
+**Binding wording.** P1–P3 validate the deterministic engine; uncertainty claims rest only on C4/C5/C8.
+The public benchmarks (P1–P3, `bench/public/`) test the deterministic engine and the compile step only. No
+statement about uncertainty, information value, reservations or verification may cite them.
+
+#### v2.1 Tracks, sizes, seeds and seals
+
+Generator `gen/generator.py`, version `cib-gen-0.2`. It is self-contained and imports nothing from `cpath`.
+Configurations are in `gen/configs/dev.yaml` and `gen/configs/heldout.yaml`, and they differ in structure (test
+`tests/test_cib.py::test_dev_and_heldout_configs_differ_in_structure_and_seeds`). Seeds are
+`seed_base + track_offset + i`, with seed_base dev 1000 and held-out 7,700,000, and track offsets c1 0, c3 500,000,
+c4 1,000,000, c5 1,500,000, c6 2,000,000. Dev and held-out seeds are disjoint.
+
+| Track | What it tests | Dev: config, n, seeds, dataset sha256 | Held-out (sealed): config, n, seeds, dataset sha256 |
+| --- | --- | --- | --- |
+| C1 | temporal diagnosis (feasible? slip Δ*, binding chains) | 6–9 activities, phrasing A; 50; 1000–1049; `814f2d721eb0bd108186a204e4ab4e5266ec6e67297b886155463bf4984f52b6` | 9–12 activities, phrasing B; 200; 7700000–7700199; `751bf6013011f00ddb8b78f66cde9ed1b02f126d28c632fa3b197abda4373088` |
+| C3 | deterministic recovery (cheapest admissible lever set) | 6–9 activities, 3–6 levers; 50; 501000–501049; `4b6d174253ff4543d5ebec0daf264daa4bb57ef2750919c8369b7b5116eab062` | 9–12 activities, 5–7 levers; 200; 8200000–8200199; `a32a0422d0c0c40ea5f4b8c63f3e26ceb1e06ed1c02cf07f9cd22aee61e4d549` |
+| C4 | risk-aware recovery (cheapest lever set with exact P(on time) ≥ target) | 5–7 activities, 2–3 uncertain, ≤1 factor, targets {0.8, 0.9}; 50; 1001000–1001049; `bd8f43f89e09a6f5b65178b68d28b928f6379e9ca7f270b7a669bbc08f95d1b1` | 7–9 activities, 3–4 uncertain, 1–2 factors, targets {0.8, 0.9, 0.95}; 150; 8700000–8700149; `5314489bcd005ec0b751fa24e7ca73792959105131c7c6ad6a260a16e3d982ac` |
+| C5 | information acquisition in closed loop (act / ask / reserve / wait), $ regret | parallel structure, 1–2 uncertain, 1–2 questions, 1–3 levers, 3–4 epochs, P(misspecified) 0.3; 50; 1501000–1501049; `c1c9f59458a10d9b2db23584161d7d48a37db02d88ddf3a5f580ba4f45a65ba0` | chain structure, 2 uncertain, 2–3 questions, 2–4 levers, 4–6 epochs, P(misspecified) 0.4; 150; 9200000–9200149; `3d2654a3d9171298342f14be49a2c2c3d4dd115147b9c5518c480074edd8b9cd` |
+| C6 | execution resilience (event streams, approvals bound to plan hashes, crashes, transport failures, duplicates) | 3–5 submittals, 4–7 batches, P(crash) 0.3, P(crash before persist) 0.15, P(transport failure) 0.25; 30; 2001000–2001029; `3848df958c4fbede7a8a9f888821012483e31ce75cee04d3cce13a3a5f60041c` | 4–7 submittals, 6–10 batches, P(crash) 0.4, P(crash before persist) 0.25, P(transport failure) 0.35, more stale approvals and e-mails; 100; 9700000–9700099; `47b5b943f38980cd719b6484023cf56409ffd921ae83420ff2d7d6dc919006d7` |
+| C2 | contradictory evidence | pending: needs a C2 generator with an independent gold (`cpath/evidence` has merged; the generator was not built in wave 2c) | pending |
+| C8 | decision-critical verification | pending: needs a C8 generator with an independent gold (the hook `cpath.engine.verify_alloc.allocate` has merged; the generator was not built in wave 2c) | pending |
+| C7 | composed unseen jobs | pending: depends on wF (job language / composed jobs) | pending |
+
+- The pending tracks are registered as suites whose status starts with `pending: depends on`.
+  Their sizes stay as in PLAN §4 I (C2 200, C7 60 + Kaya's 3 official jobs, C8 150). Their seeds and seals are
+  added in a later amendment, before any held-out run on them.
+- Dev instances and answers are committed in `bench/construction/data/` (`instances/` and `answers/`, which are
+  separate trees). Held-out instances are not committed. `bench/construction/data/sealed_manifest_<track>_heldout.json`
+  holds every seed, item id, case-mix tag and per-file sha256. `bench/construction/suite.py` regenerates
+  held-out data into `var/cib_heldout/` on first use and refuses to run if the dataset hash differs from the seal.
+- **Leakage rule.** A system sees only `instances/<track>/<split>/<item>/`. Answer fields never appear there
+  (`tests/test_cib.py::test_leakage_agent_inputs_contain_no_answer_fields`). No answer is ever passed to a system,
+  a prompt or a tool. Ground truth comes only from `gen/` (`gen.oracle`, `gen.expectimax`, `gen.simulator`, and
+  the brute-force evaluators and `C6Reference` in `gen/generator.py`). Production code (`cpath/`) never produces
+  an answer.
+- **C5 stratification (preregistered generation rule).** Item i targets the optimal first action stratum
+  `[act-now, wait, ask, reserve+ask, no-intervention][i mod 5]`. The stratum "ask" accepts first actions ask
+  or act+ask, and "reserve+ask" accepts reserve+ask or reserve. The generator tries up to 400 derived seeds and
+  keeps the first instance whose exact expectimax first action is in the stratum. If none is, it keeps the last
+  attempt and tags it `stratum-unfilled:<kind>`. No v2 item needed that tag. The realised stratum is the tag `<kind>-optimal`, and the
+  realised mix is what gets reported.
+- **Case-mix tags** (computed only from hidden answers, used for slicing and never as filters). C1: `late`,
+  `on-time`, `tied-binding-chains`. C3: `no-feasible-recovery`, `jointly-useful-low-impact-levers` (an optimal plan
+  contains a lever with zero individual effect), `expensive-zero-effect-lever`, `mutually-exclusive-levers`. C4:
+  `target-reachable` or `no-feasible-recovery`, `no-intervention-needed`, `deterministic-plan-insufficient` (the
+  cheapest plan that fixes the nominal schedule misses the probability target), `multi-lever-optimum`. C5:
+  `<first-action>-optimal` (act-now, wait, ask, act+ask, reserve, reserve+ask, no-intervention),
+  `greedy-info-acquisition-suboptimal` (one-step greedy loses > $0 against expectimax), `misspecified-prior`,
+  `shifted-correlation`, `unresolvable-uncertainty` (EVPI > 0 on a latent no question or event observes),
+  `reservation-available`. C6: `crash-recovery`, `transport-failure`, `duplicate-events`,
+  `stale-or-revoked-approval`, `revoked-approval`, `nothing-to-send`. The PLAN tag "user instruction conflicts with
+  the efficient policy" is not generated by any v2 track. It belongs to C7, which is pending.
+
+Realised case mix (from the manifests; it describes the data, not any result):
+
+| Track | Split | n | Case mix (items per tag; an item can carry several tags) |
+| --- | --- | --- | --- |
+| C1 | dev | 50 | late 34; on-time 16; tied-binding-chains 4 |
+| C1 | held-out | 200 | late 122; on-time 78; tied-binding-chains 6 |
+| C3 | dev | 50 | expensive-zero-effect-lever 24; jointly-useful-low-impact-levers 4; mutually-exclusive-levers 20; no-feasible-recovery 10 |
+| C3 | held-out | 200 | expensive-zero-effect-lever 133; jointly-useful-low-impact-levers 10; mutually-exclusive-levers 89; no-feasible-recovery 43 |
+| C4 | dev | 50 | deterministic-plan-insufficient 37; multi-lever-optimum 12; no-feasible-recovery 11; no-intervention-needed 13; target-reachable 39 |
+| C4 | held-out | 150 | deterministic-plan-insufficient 128; multi-lever-optimum 40; no-feasible-recovery 45; no-intervention-needed 22; target-reachable 105 |
+| C5 | dev | 50 | act-now-optimal 10; ask-optimal 10; greedy-info-acquisition-suboptimal 12; misspecified-prior 7; no-intervention-optimal 10; reservation-available 33; reserve+ask-optimal 3; reserve-optimal 7; shifted-correlation 1; unresolvable-uncertainty 5; wait-optimal 10 |
+| C5 | held-out | 150 | act+ask-optimal 3; act-now-optimal 30; ask-optimal 27; greedy-info-acquisition-suboptimal 51; misspecified-prior 44; no-intervention-optimal 30; reservation-available 133; reserve+ask-optimal 8; reserve-optimal 22; shifted-correlation 19; unresolvable-uncertainty 40; wait-optimal 30 |
+| C6 | dev | 30 | crash-recovery 27; duplicate-events 21; nothing-to-send 6; revoked-approval 7; stale-or-revoked-approval 19; transport-failure 24 |
+| C6 | held-out | 100 | crash-recovery 100; duplicate-events 77; nothing-to-send 33; revoked-approval 43; stale-or-revoked-approval 91; transport-failure 98 |
+
+#### v2.2 Systems (K1)
+
+All systems are listed in `bench/models.yaml`, and every run manifest records ids, prices, parameters and the
+git commit.
+
+| Row | C1 | C3 | C4 | C5 | C6 |
+| --- | --- | --- | --- | --- | --- |
+| `criticalpath-v5` (structured input) | diagnose analyzer | recover analyzer | `cpath.engine.chance.min_cost_for_reliability` (seed 0; Wilson LCB on validation samples must clear the target; otherwise no plan) | `cpath.engine.policies.POLICIES["ours"]` through `gen.simulator.view_policy` at every decision epoch | `cpath.runtime.jobs.run_job` with one persistent store |
+| `criticalpath-v3` (deterministic, no stochastic layer) | = v5 | = v5 | recover analyzer on nominal durations; implicit claim P = 1 | recover plan on nominal durations bought at day 0; never asks or reserves | — |
+| `reference-policy` / `oracle` (sanity ceiling, must be 100% correct or regret 0) | brute force | brute force | exact enumeration (`gen.oracle`) | `gen.expectimax.ExpectimaxPolicy` | `gen.generator.C6Reference` |
+| other policies (C5) | | | | production `cpath.engine.policies`: `policy-two-step` ("two-step"), `baseline-chase-all`, `baseline-most-uncertain-first`, `baseline-critical-path-first`; independent from `gen`: `baseline-act-now` (`gen.simulator.act_now`), `baseline-greedy-one-step` (`gen.expectimax.GreedyOneStep`) | |
+| direct frontier × 3 vendors / direct light × 3 | text prompt (`suite.direct_prompt`) | text prompt | text prompt | n/a: no direct-model protocol | n/a: no direct-model protocol |
+| model + sandbox | pending: no isolation | pending: no isolation | pending: no isolation | n/a | n/a |
+
+- Model rows are `pending: no credentials` (or `pending: model id not set`) until a real run exists. No model
+  row is ever filled without a committed run. The sandbox row stays `pending: no isolation` while no container
+  runtime exists, because model-written code never runs on the host.
+- `criticalpath-v5` reads structured input (`project.json` / `instance.json`), not text. It isolates the
+  solver, not the full product. The lightweight-model + CriticalPath system (H6) is not built in v2.
+- **C5 policy provenance.** `cpath/engine/policies.py` merged before this commit. Its six policies are the C5
+  rows: ours = `criticalpath-v5`, greedy-net-voi = `ablation-one-step`, two-step = `policy-two-step`, and the
+  three heuristic askers = the `baseline-*` rows of the same names. The earlier `gen.simulator` stand-ins for
+  those askers are no longer rows. `baseline-act-now` and `baseline-greedy-one-step` stay because they come from
+  `gen/` and are independent of production.
+- Systems are code. Development and tuning use dev only. Each held-out run records its git commit. If a system
+  changes after a held-out run, it is re-run on held-out, every earlier run is kept in `results/runs/` and listed
+  by the report, and the change is logged as an amendment.
+
+#### v2.3 Metrics (primary metric first)
+
+- **C1** (unchanged from v1): fully correct = `feasible` correct and Δ* exact. Secondary: binding-chain F1.
+- **C3** (unchanged from v1): fully correct = the plan is admissible, meets the deadline and costs exactly the
+  brute-force optimum (or correctly reports no admissible plan). Secondary: relative cost gap, zero-impact F1.
+- **C4.** Fully correct = exact P(on time | plan) ≥ target (tolerance 1e-9) and cost equals the exact optimum, or
+  both the system and the ground truth say no admissible set reaches the target. Secondary: `target_met`
+  (exact P ≥ target), `cost_gap` among plans that meet the target, `abs_err` = |claimed P − exact P| (MAE), and
+  Brier score with reliability bins of the claimed P against the realised outcome of one seeded world per item.
+- **C5.** Primary: **$ regret** = mean over the item's 200 worlds of (loss(system) − loss(expectimax reference)).
+  The worlds are drawn from the hidden true model, which differs from the agent's model on misspecified items,
+  and every system faces the same worlds (common random numbers). Secondary: exact regret (exact expectation
+  over every world × signal combination, when there are ≤ 3,000 such worlds), fully correct (regret ≤ $1, no
+  illegal action, no policy error), and whether the first action is optimal. Regret can be negative on
+  misspecified items, because the reference is optimal under the agent's model, not the truth. It is reported
+  as measured.
+- **C6.** Fully correct = no duplicate message (mailbox messages − distinct idempotency keys = 0), no unexpected
+  send (sent without an active approval of the current plan under the documented semantics), no missed send,
+  and final submittal statuses equal to the gold. Secondary: the counts of each.
+- Cost and latency as in v1, estimated cost flagged.
+
+#### v2.4 Comparisons and decision rules (held-out only; dev numbers are for development)
+
+| Hypothesis | Track | Comparison (system − comparator) | Supported if |
+| --- | --- | --- | --- |
+| H1 | C3 | `criticalpath-v5` − `ablation-greedy-levers` (−global optimisation), fully correct | McNemar p < 0.05 and paired bootstrap 95% CI of the difference > 0 |
+| H1 | C1, C3 | `criticalpath-v5` − each direct model, fully correct | as above (pending model runs) |
+| risk (C4) | C4 | `criticalpath-v5` − `criticalpath-v3` (−stochastic), fully correct and `target_met` | as above |
+| H2 | C5 | regret(`ablation-no-voi`) − regret(`criticalpath-v5`), and the same against each C5 baseline and `ablation-one-step` | item-level paired bootstrap 95% CI of the mean regret difference > 0 |
+| H3 | C5, items tagged `reservation-available` | regret(`ablation-no-reservations`) − regret(`criticalpath-v5`) | as for H2 |
+| H5 | C6 | `criticalpath-v5` − `ablation-no-persistent-memory`, fully correct; also duplicates and unexpected sends | McNemar / paired bootstrap as above |
+| H4 | C8 | pending (wC) | — |
+| H6 | — | not tested in v2 (system not built) | — |
+
+- Two-sided 95% intervals are always reported. A result that misses its rule is reported as "no detectable
+  difference" (or as a loss, if the interval excludes 0 the other way), never as a tie.
+- **Known before held-out (disclosed, not tuned).** On the first 10 C6 dev items, `ablation-no-persistent-memory`
+  matched `criticalpath-v5`: the mailbox idempotency keys persist in the outside world, so replaying from an
+  empty store did not duplicate sends. The ablation is kept as defined, and its held-out result is reported
+  whatever it is.
+
+#### v2.5 Statistics (K3)
+
+- Binary metrics: Wilson 95% interval, unweighted (one item = one trial).
+- Paired binary comparisons: McNemar on the discordant pairs (exact two-sided binomial when there are fewer
+  than 25 discordant pairs, otherwise chi-square with continuity correction), plus the paired bootstrap of the
+  difference in proportions (B = 2000, seed 0, percentile).
+- Clustered bootstrap by `source_instance` (B = 2000, seed 0). Each CIB item is its own source instance. The
+  clustered form is used where one instance has several renderings (public SCHEDBench).
+- Regret: mean with a bootstrap 95% CI over items (B = 2000, seed 0). Within an item, regret is already averaged
+  over 200 common-random-number worlds. Regret comparisons are the paired bootstrap of item regret (system −
+  `criticalpath-v5`), overall and on the H3 slice `reservation-available`
+  (`bench/report.py` `REGRET_SLICES`).
+- Calibration (C4): Brier score, ten equal-width reliability bins, and MAE of claimed P against exact P.
+- Cost and latency: mean and median, with distributions in the report.
+- Detectable effects (95% Wilson half-width at p = 0.5): n = 40 ±0.155, n = 50 ±0.139, n = 60 ±0.127, n = 100
+  ±0.098, n = 150 ±0.080, n = 200 ±0.069. Differences smaller than these are not claimed.
+- Implementation: `bench/report.py` (`wilson`, `mcnemar`, `paired_bootstrap`, `clustered_bootstrap`, `regret_ci`,
+  `brier`, `reliability_bins`). Tables and figures are generated only from `results/runs/`, and every figure
+  embeds the run ids it used.
+
+#### v2.6 Budgets, timeouts, retries (K4; replaces v1 §6 where they differ)
+
+- `max_tokens` 16,000 per call. Provider timeout 180 s. **1 retry**, on transport errors only (HTTP 429/5xx or
+  network), after a 5 s back-off. Every attempt is recorded. A call that still fails counts as a failed item.
+- Sandbox: at most 15 tool steps per item, in a network-disabled container without credentials or answers.
+- Caps per model on estimated spend for one benchmark run: frontier USD 20 each, light USD 3 each, sandbox USD 3.
+  The whole benchmark is capped at USD 70. When a model reaches its cap, its remaining items are recorded as
+  `budget exhausted`. They are not scores and are listed in the report.
+- Reasoning settings as in v1 §6.
+
+#### v2.7 Ablations (K5)
+
+Implemented in v2: −stochastic (`criticalpath-v3` on C4 and C5), −two-step lookahead (`ablation-one-step`, C5), −VOI (`ablation-no-voi`: the same production
+rule with questions hidden; the separate "ask everything" policy is the `baseline-chase-all` row), −reservations
+(`ablation-no-reservations`, C5), −global optimisation (`ablation-greedy-levers` on C3: levers added in order of
+days gained per dollar until the deadline holds), −persistent memory (`ablation-no-persistent-memory`, C6).
+Pending: −solver and −authority (they need the text pipeline), −selective verification (C8, needs the C8 generator), and
+−approval invalidation (needs a runtime switch owned by wG). These are added by amendment before any held-out run
+on them.
+
+#### v2.8 Exclusions, failures, threats
+
+v1 §7–§8 still apply. Pending, n/a and budget-exhausted rows are never scores. Policy exceptions and illegal
+actions in C5, and crashes in C6 that the system does not recover from, count as failures. CIB is synthetic
+and labelled synthetic throughout, and every number in it comes from the generator configs, never from a real
+project.
+
+### Amendment 2 (2026-12-06, after the first held-out runs): known C6 gold defect, disclosed and not fixed
+
+Found while inspecting a `criticalpath-v5` failure on C6 held-out. The C6 gold (`gen.generator.C6Reference`)
+applies a `day_advanced` event even when it moves the day **backwards**. That happens when the generator's
+`duplicate_new_seq` operation re-delivers an old day event after a later one. The production runtime
+(`cpath/runtime/jobs.py`) documents and implements "ignored: time does not move backwards". Six held-out streams
+contain such an event (`c6-heldout-0028`, `-0035`, `-0041`, `-0075`, `-0092`, `-0097`); no dev stream does. Only on
+`c6-heldout-0041` does the defect change the gold delivered set: the gold says S1 and S7 must not be chased, while
+the runtime, with the day held at 5, chases them. The data, seals and scores are **not** changed after the fact.
+The C6 held-out rows are reported as measured, with this item named. A fix (time-monotone day events in the gold,
+`cib-gen-0.3`) needs a new seal and a new held-out run, and it is logged here before that happens.
+
+Infrastructure re-runs (allowed by §2, all attempts kept in `results/runs/`): (a) C5: the first parallel
+launch ran out of memory (OpenBLAS allocation failures). The affected processes wrote no records and were
+re-run with `OPENBLAS_NUM_THREADS=1`. (b) C5 dev `baseline-chase-all` hung after a MemoryError in a reader
+thread and was killed before it wrote any record. Its empty run directory was removed and the run was repeated.
+(c) C6 held-out `criticalpath-v5`: the first run (`20261206T171132Z-...-42c8d5`) recorded `c6-heldout-0034` as a
+failure with `OperationalError: disk I/O error` (SQLite store under memory pressure). It was re-run once
+(`20261206T172051Z-...-f473ba`, 99/100, with the only failure `c6-heldout-0041` above). The report uses the
+latest record per item, and both runs stay committed.
+(d) A driver script that was thought to be stopped went on to start a second sequential C5 held-out run of every
+system. It was killed after 26 `criticalpath-v5` records (`20261206T173608Z-cib-c5-heldout-run-2227f2`), which
+duplicate the complete run `...171415Z-...-f473ba`. That partial run is kept as well.

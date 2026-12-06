@@ -1,0 +1,471 @@
+{
+ "schema_version": 1,
+ "project_id": "c6-dev-0020",
+ "name": "CIB c6-dev-0020 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A06 finishes and must be reached by project day 75.\n\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 Roofing - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (Roofing) will take 8 days once it starts.\nA01 (Roofing) cannot start before project day 5.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Cable pulling - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Cable pulling) will take 17 days once it starts.\nA02 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 Site survey - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (Site survey) will take 9 days once it starts.\nA03 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 Battery racks - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (Battery racks) will take 30 days once it starts.\nA04 can only start after A03 is finished plus a 5-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A05",
+   "kind": "email",
+   "sender": "Package lead 5 <lead5@example.invalid>",
+   "sent_day": -5,
+   "subject": "A05 Steel erection - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA05 (Steel erection) will take 2 days once it starts.\nA05 (Steel erection) cannot start before project day 13.\nA05 can only start after A02 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A06",
+   "kind": "email",
+   "sender": "Package lead 6 <lead6@example.invalid>",
+   "sent_day": -6,
+   "subject": "A06 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA06 (Energization) will take 20 days once it starts.\nA06 can only start after A04 is finished.\nA06 can only start after A05 is finished.\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 8,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 128,
+    "quote": "A01 (Roofing) will take 8 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-rel",
+   "value": 5,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 129,
+    "end": 177,
+    "quote": "A01 (Roofing) cannot start before project day 5."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": 17,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 135,
+    "quote": "A02 (Cable pulling) will take 17 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 136,
+    "end": 177,
+    "quote": "A02 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": 9,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 132,
+    "quote": "A03 (Site survey) will take 9 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 133,
+    "end": 174,
+    "quote": "A03 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": 30,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 135,
+    "quote": "A04 (Battery racks) will take 30 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A04",
+   "value": {
+    "before": "A03",
+    "after": "A04",
+    "lag_days": 5
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 136,
+    "end": 205,
+    "quote": "A04 can only start after A03 is finished plus a 5-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-dur",
+   "value": 2,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 82,
+    "end": 135,
+    "quote": "A05 (Steel erection) will take 2 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-rel",
+   "value": 13,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 136,
+    "end": 192,
+    "quote": "A05 (Steel erection) cannot start before project day 13."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A05",
+   "value": {
+    "before": "A02",
+    "after": "A05",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 193,
+    "end": 234,
+    "quote": "A05 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A06-dur",
+   "value": 20,
+   "source": {
+    "doc_id": "D-A06",
+    "start": 82,
+    "end": 134,
+    "quote": "A06 (Energization) will take 20 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-A06",
+   "value": {
+    "before": "A04",
+    "after": "A06",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 135,
+    "end": 176,
+    "quote": "A06 can only start after A04 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-A06",
+   "value": {
+    "before": "A05",
+    "after": "A06",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 177,
+    "end": 218,
+    "quote": "A06 can only start after A05 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 75,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 179,
+    "quote": "Milestone M1 (Hall energized) is reached when A06 finishes and must be reached by project day 75."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "Roofing",
+   "package": "",
+   "duration": {
+    "nominal_days": 8
+   },
+   "release_day": 5,
+   "fact_ids": [
+    "F-A01-dur",
+    "F-A01-rel"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Cable pulling",
+   "package": "",
+   "duration": {
+    "nominal_days": 17
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A02-dur"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "Site survey",
+   "package": "",
+   "duration": {
+    "nominal_days": 9
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A03-dur"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "Battery racks",
+   "package": "",
+   "duration": {
+    "nominal_days": 30
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A04-dur"
+   ]
+  },
+  {
+   "id": "A05",
+   "name": "Steel erection",
+   "package": "",
+   "duration": {
+    "nominal_days": 2
+   },
+   "release_day": 13,
+   "fact_ids": [
+    "F-A05-dur",
+    "F-A05-rel"
+   ]
+  },
+  {
+   "id": "A06",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 20
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A06-dur"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A04",
+   "lag_days": 5,
+   "fact_ids": [
+    "F-A03-A04"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A05",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A05"
+   ]
+  },
+  {
+   "before": "A04",
+   "after": "A06",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A04-A06"
+   ]
+  },
+  {
+   "before": "A05",
+   "after": "A06",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A05-A06"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A06",
+   "required_day": 75,
+   "fact_ids": [
+    "F-M1"
+   ]
+  }
+ ],
+ "levers": [],
+ "submittals": [
+  {
+   "id": "S1",
+   "title": "Submittal package 1",
+   "package": "electrical",
+   "vendor": "Vendor 1",
+   "vendor_email": "s1@vendor1.example.invalid",
+   "due_day": -11,
+   "status": "open",
+   "gates_activity": "A06",
+   "fact_ids": []
+  },
+  {
+   "id": "S2",
+   "title": "Submittal package 2",
+   "package": "electrical",
+   "vendor": "Vendor 2",
+   "vendor_email": "s2@vendor2.example.invalid",
+   "due_day": -8,
+   "status": "open",
+   "gates_activity": "A05",
+   "fact_ids": []
+  },
+  {
+   "id": "S3",
+   "title": "Submittal package 3",
+   "package": "electrical",
+   "vendor": "Vendor 3",
+   "vendor_email": "s3@vendor3.example.invalid",
+   "due_day": -5,
+   "status": "open",
+   "gates_activity": "A05",
+   "fact_ids": []
+  },
+  {
+   "id": "S4",
+   "title": "Submittal package 4",
+   "package": "electrical",
+   "vendor": "Vendor 4",
+   "vendor_email": "s4@vendor4.example.invalid",
+   "due_day": -10,
+   "status": "open",
+   "gates_activity": "A02",
+   "fact_ids": []
+  }
+ ],
+ "questions": []
+}

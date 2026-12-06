@@ -129,7 +129,7 @@ The block below is generated from the code by `python tasks.py docs`. `tests/tes
 | Primitive checkers | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `resource_capacity`, `scope`, `spec_compliance`, `trigger`, `window` |
 | Card panels (in order) | Status, Why, Spend, Risk, Act, Ask, Reserve, Verify |
 | Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced`, `approval_requested`, `document_ingested` |
-| Bench suites | `cib-c1`, `cib-c3`, `p1`, `p2`, `p3` |
+| Bench suites | `cib-c1`, `cib-c2`, `cib-c3`, `cib-c4`, `cib-c5`, `cib-c6`, `cib-c7`, `cib-c8`, `p1`, `p2`, `p3` |
 
 <!-- generated:registry end -->
 

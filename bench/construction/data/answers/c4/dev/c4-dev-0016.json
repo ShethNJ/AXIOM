@@ -1,0 +1,106 @@
+{
+ "track": "c4",
+ "milestone": "M1",
+ "target": 0.8,
+ "required_day": 104,
+ "p_on_time_no_levers": 0.565718,
+ "reachable": true,
+ "opt_cost_usd": 49000.0,
+ "optimal_plans": [
+  [
+   "O1",
+   "O2"
+  ]
+ ],
+ "best_achievable_p": 0.9859816000000001,
+ "subsets": {
+  "": {
+   "p_on_time": 0.565718,
+   "cost_usd": 0
+  },
+  "O1": {
+   "p_on_time": 0.7309534000000001,
+   "cost_usd": 14500.0
+  },
+  "O2": {
+   "p_on_time": 0.61178,
+   "cost_usd": 34500.0
+  },
+  "O3": {
+   "p_on_time": 0.61178,
+   "cost_usd": 59000.0
+  },
+  "O4": {
+   "p_on_time": 0.565718,
+   "cost_usd": 5500.0
+  },
+  "O1+O2": {
+   "p_on_time": 0.8567008000000002,
+   "cost_usd": 49000.0
+  },
+  "O1+O3": {
+   "p_on_time": 0.9628300000000001,
+   "cost_usd": 73500.0
+  },
+  "O1+O4": {
+   "p_on_time": 0.7679464000000001,
+   "cost_usd": 20000.0
+  },
+  "O2+O3": {
+   "p_on_time": 0.61178,
+   "cost_usd": 93500.0
+  },
+  "O2+O4": {
+   "p_on_time": 0.61178,
+   "cost_usd": 40000.0
+  },
+  "O3+O4": {
+   "p_on_time": 0.61178,
+   "cost_usd": 64500.0
+  },
+  "O1+O2+O3": {
+   "p_on_time": 0.974512,
+   "cost_usd": 108000.0
+  },
+  "O1+O2+O4": {
+   "p_on_time": 0.8567008000000002,
+   "cost_usd": 54500.0
+  },
+  "O1+O3+O4": {
+   "p_on_time": 0.9628300000000001,
+   "cost_usd": 79000.0
+  },
+  "O2+O3+O4": {
+   "p_on_time": 0.61178,
+   "cost_usd": 99000.0
+  },
+  "O1+O2+O3+O4": {
+   "p_on_time": 0.9859816000000001,
+   "cost_usd": 113500.0
+  }
+ },
+ "nominal_cheapest_plan": [],
+ "nominal_plan_p_on_time": 0.565718,
+ "realised_world": {
+  "u": 0.3478554724723445,
+  "durations": {
+   "A01": 23,
+   "A02": 14,
+   "A04": 21
+  }
+ },
+ "method": "gen.oracle.p_on_time_exact (exact enumeration) over every admissible lever subset",
+ "tags": [
+  "target-reachable",
+  "deterministic-plan-insufficient",
+  "multi-lever-optimum"
+ ],
+ "complexity": {
+  "n_activities": 6,
+  "n_precedences": 7,
+  "n_levers": 4,
+  "n_uncertain": 3,
+  "n_questions": 0,
+  "n_documents": 9
+ }
+}

@@ -14,5 +14,16 @@
    "A06"
   ]
  ],
- "method": "brute-force enumeration of every chain into the milestone activity"
+ "method": "brute-force enumeration of every chain into the milestone activity",
+ "tags": [
+  "on-time"
+ ],
+ "complexity": {
+  "n_activities": 6,
+  "n_precedences": 7,
+  "n_levers": 0,
+  "n_uncertain": 0,
+  "n_questions": 0,
+  "n_documents": 7
+ }
 }

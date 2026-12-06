@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest time they can complete the project is **2018-05-29 12:00 GMT**.\n\n### Breakdown\n\n**Tasks & Dependencies**\n- **Task A** (*Defining the User Scenario & Researching Mobility Alternatives*): 2 hours\n- **Task B** (*Compiling Detailed Cost Data for both Ownership & Rental Models*): 3 hours\n- **Task C** (*Perform the Comparative Economic Analysis & Formulate Final Recommendation Report*): 4 hours — can only start after **both** Task A and Task B are completed.\n\n**Working Hours in GMT (2018-05-29)**\n- **Sarah (Sydney, AEST = GMT+10):**\n  - `10:00–14:00 AEST` → `00:00–04:00 GMT` (4 hours)\n  - Lunch: `14:00–16:00 AEST` → `04:00–06:00 GMT`\n  - `16:00–18:00 AEST` → `06:00–08:00 GMT` (2 hours)\n  - Constraint: at least a 3-hour break between any two tasks.\n- **Michael (Helsinki, EET = GMT+2):**\n  - `10:00–15:00 EET` → `08:00–13:00 GMT` (5 hours)\n  - Lunch: `15:00–16:00 EET` → `13:00–14:00 GMT`\n  - `16:00–18:00 EET` → `14:00–16:00 GMT` (2 hours)\n  - Constraint: at most 4 consecutive hours of work, followed by at least a 1-hour rest before working again.\n\n**Optimal Schedule (in GMT)**\n1. **`00:00–03:00 GMT`** (`10:00–13:00 AEST`): **Sarah** completes **Task B** (3 hours).\n2. **`03:00–06:00 GMT`** (`13:00–16:00 AEST`): **Sarah** takes her 3-hour break (which includes her `14:00–16:00 AEST` lunch break).\n3. **`06:00–08:00 GMT`** (`16:00–18:00 AEST`): **Sarah** completes **Task A** (2 hours). Both prerequisites for Task C are now done at `08:00 GMT`.\n4. **`08:00–12:00 GMT`** (`10:00–14:00 EET`): **Michael** completes **Task C** (4 consecutive hours, within his 4-hour maximum and before his lunch break).\n\n*(Note: Even if Helsinki's schedule on May 29 were interpreted using daylight saving time, EEST = GMT+3, Michael's morning block would be `07:00–12:00 GMT`. Having him do Task A starting at `07:00 GMT` would delay Task C past `09:00 GMT` and force a break/lunch split past `12:00 GMT`, so having Sarah finish B and A by `08:00 GMT` and Michael do C from `08:00–12:00 GMT` remains strictly optimal.)*\n\n**Earliest Completion Time:** **2018-05-29 12:00 GMT**\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2018-05-29 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

@@ -2,52 +2,279 @@
   "_format": "JSON-compatible YAML (no PyYAML in the venv; bench/run.py loads it with json). Edit model ids and prices here.",
   "_price_note": "USD per 1M tokens. Claude prices: Anthropic first-party rates from the claude-api model table (cached 2026-11-03), not re-checked live on run day. OpenAI and Google prices are NOT filled: copy them from the vendor pricing page on the day (null = unknown; cost is then reported as unknown, never guessed). Every cost in results is ESTIMATED = tokens x price.",
   "_id_note": "OpenAI and Google ids are placeholders (FILL-ME): copy the exact ids from the vendor docs on the day; do not guess. Claude ids come from the same cached model table: id_verified=false until a live call succeeds.",
+  "_budget_note": "budget_usd = per-model cap on ESTIMATED spend for one run (PLAN K4); when reached, remaining items are recorded as 'budget exhausted'. Frontier 3 x 20 + light 3 x 3 + sandbox 3 = USD 72 max; the preregistered total cap (PREREGISTRATION) governs if lower.",
   "models": {
     "claude-opus-5-5": {
-      "kind": "direct", "vendor": "anthropic", "api_model_id": "claude-opus-5-5", "tier": "frontier",
-      "reasoning": {"effort": "high"}, "max_tokens": 16000,
-      "price_in": 4.00, "price_out": 20.00, "price_estimated": true, "id_verified": false
+      "kind": "direct",
+      "vendor": "anthropic",
+      "api_model_id": "claude-opus-5-5",
+      "tier": "frontier",
+      "reasoning": {
+        "effort": "high"
+      },
+      "max_tokens": 16000,
+      "price_in": 4.0,
+      "price_out": 20.0,
+      "price_estimated": true,
+      "id_verified": false,
+      "budget_usd": 20.0
     },
     "gpt-frontier": {
-      "kind": "direct", "vendor": "openai", "api_model_id": "gpt-FILL-ME-frontier", "tier": "frontier",
-      "reasoning": {"effort": "high"}, "max_tokens": 16000,
-      "price_in": null, "price_out": null, "price_estimated": true, "id_verified": false
+      "kind": "direct",
+      "vendor": "openai",
+      "api_model_id": "gpt-FILL-ME-frontier",
+      "tier": "frontier",
+      "reasoning": {
+        "effort": "high"
+      },
+      "max_tokens": 16000,
+      "price_in": null,
+      "price_out": null,
+      "price_estimated": true,
+      "id_verified": false,
+      "budget_usd": 20.0
     },
     "gemini-frontier": {
-      "kind": "direct", "vendor": "google", "api_model_id": "gemini-FILL-ME-frontier", "tier": "frontier",
-      "reasoning": {"thinking_budget": 8192}, "max_tokens": 16000,
-      "price_in": null, "price_out": null, "price_estimated": true, "id_verified": false
+      "kind": "direct",
+      "vendor": "google",
+      "api_model_id": "gemini-FILL-ME-frontier",
+      "tier": "frontier",
+      "reasoning": {
+        "thinking_budget": 8192
+      },
+      "max_tokens": 16000,
+      "price_in": null,
+      "price_out": null,
+      "price_estimated": true,
+      "id_verified": false,
+      "budget_usd": 20.0
     },
     "claude-haiku-5-5": {
-      "kind": "direct", "vendor": "anthropic", "api_model_id": "claude-haiku-5-5", "tier": "lightweight",
-      "reasoning": {"effort": "medium"}, "max_tokens": 16000,
-      "price_in": 0.10, "price_out": 0.50, "price_estimated": true, "id_verified": false,
-      "_price_note": "rate for prompts up to 100K tokens ($0.50/$2.50 beyond); CIB prompts are far below 100K"
+      "kind": "direct",
+      "vendor": "anthropic",
+      "api_model_id": "claude-haiku-5-5",
+      "tier": "lightweight",
+      "reasoning": {
+        "effort": "medium"
+      },
+      "max_tokens": 16000,
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "price_estimated": true,
+      "id_verified": false,
+      "_price_note": "rate for prompts up to 100K tokens ($0.50/$2.50 beyond); CIB prompts are far below 100K",
+      "budget_usd": 3.0
     },
     "gpt-light": {
-      "kind": "direct", "vendor": "openai", "api_model_id": "gpt-FILL-ME-light", "tier": "lightweight",
-      "reasoning": {"effort": "low"}, "max_tokens": 16000,
-      "price_in": null, "price_out": null, "price_estimated": true, "id_verified": false
+      "kind": "direct",
+      "vendor": "openai",
+      "api_model_id": "gpt-FILL-ME-light",
+      "tier": "lightweight",
+      "reasoning": {
+        "effort": "low"
+      },
+      "max_tokens": 16000,
+      "price_in": null,
+      "price_out": null,
+      "price_estimated": true,
+      "id_verified": false,
+      "budget_usd": 3.0
     },
     "gemini-light": {
-      "kind": "direct", "vendor": "google", "api_model_id": "gemini-FILL-ME-light", "tier": "lightweight",
-      "reasoning": {"thinking_budget": 1024}, "max_tokens": 16000,
-      "price_in": null, "price_out": null, "price_estimated": true, "id_verified": false
+      "kind": "direct",
+      "vendor": "google",
+      "api_model_id": "gemini-FILL-ME-light",
+      "tier": "lightweight",
+      "reasoning": {
+        "thinking_budget": 1024
+      },
+      "max_tokens": 16000,
+      "price_in": null,
+      "price_out": null,
+      "price_estimated": true,
+      "id_verified": false,
+      "budget_usd": 3.0
     },
     "claude-haiku-5-5+sandbox": {
-      "kind": "sandbox", "vendor": "anthropic", "api_model_id": "claude-haiku-5-5", "tier": "lightweight",
-      "reasoning": {"effort": "medium"}, "max_tokens": 16000, "max_steps": 15,
-      "price_in": 0.10, "price_out": 0.50, "price_estimated": true, "id_verified": false
+      "kind": "sandbox",
+      "vendor": "anthropic",
+      "api_model_id": "claude-haiku-5-5",
+      "tier": "lightweight",
+      "reasoning": {
+        "effort": "medium"
+      },
+      "max_tokens": 16000,
+      "max_steps": 15,
+      "price_in": 0.1,
+      "price_out": 0.5,
+      "price_estimated": true,
+      "id_verified": false,
+      "budget_usd": 3.0
     },
     "criticalpath-v5": {
-      "kind": "engine", "vendor": null, "api_model_id": null, "tier": "deterministic",
-      "reasoning": null, "price_in": 0.0, "price_out": 0.0, "price_estimated": false,
+      "kind": "engine",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
       "_note": "deterministic engine, no model; reads the STRUCTURED instance (project.json), not the documents"
     },
+    "criticalpath-v3": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "deterministic CriticalPath (nominal durations; no stochastic, VOI or reservation layer); defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+    },
+    "reference-policy": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "reference",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "exact reference (expectimax / exact optimum by enumeration); a reference, not a competitor; defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+    },
+    "baseline-act-now": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "commit at the first epoch to the static best lever set under the prior; never ask; defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+    },
+    "baseline-chase-all": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C5: cpath.engine.policies 'chase-all' (ask every question on the first decision day, then the shared act rule)"
+    },
+    "baseline-most-uncertain-first": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C5: cpath.engine.policies 'most-uncertain-first'"
+    },
+    "baseline-critical-path-first": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C5: cpath.engine.policies 'critical-path-first'"
+    },
+    "baseline-greedy-one-step": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "one-step lookahead act/ask/wait rule (no multi-step planning); defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+    },
+    "ablation-no-reservations": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "CriticalPath with the reservation action removed; defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+    },
+    "ablation-no-voi": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "CriticalPath with value of information replaced by chase-all; defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+    },
+    "ablation-greedy-levers": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "CriticalPath with global lever optimisation replaced by greedy lever selection; defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+    },
+    "ablation-no-persistent-memory": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "CIB C6: the runtime restarted from an empty job store on every call (the outside mailbox persists); defined per suite in suite.systems"
+    },
     "oracle": {
-      "kind": "oracle", "vendor": null, "api_model_id": null, "tier": "reference",
-      "reasoning": null, "price_in": 0.0, "price_out": 0.0, "price_estimated": false,
+      "kind": "oracle",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "reference",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
       "_note": "returns the hidden brute-force answer; a sanity ceiling, must score 100%"
+    },
+    "ablation-one-step": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C5: cpath.engine.policies 'greedy-net-voi' (production one-step rule, -two-step lookahead)"
+    },
+    "policy-two-step": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C5: cpath.engine.policies 'two-step' (first action of the two-step lookahead)"
     }
   }
 }

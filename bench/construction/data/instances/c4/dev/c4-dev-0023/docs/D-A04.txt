@@ -1,0 +1,9 @@
+From: Package lead 4 <lead4@example.invalid>
+Subject: A04 Controls wiring - schedule input
+Sent: project day -4
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A04 (Controls wiring) will take 9 days (probability 0.51) or 23 days (probability 0.49) once it starts.
+A04 can only start after A03 is finished plus a 4-day waiting period.
+

@@ -1,0 +1,32 @@
+{
+ "track": "c5",
+ "first_action_kind": "wait",
+ "expectimax": 13386.76,
+ "hindsight": 13351.72,
+ "greedy_one_step": 13386.76,
+ "greedy_gap": 0.0,
+ "evpi": 35.04000000000087,
+ "do_nothing": 14240.76,
+ "expectimax_under_true_model": 13386.76,
+ "true_model": null,
+ "misspecification": null,
+ "n_worlds": 200,
+ "world_seed": 1501021,
+ "stratum_wanted": "wait",
+ "attempts": 1,
+ "reference": "gen.expectimax.ExpectimaxPolicy (optimal under the agent's model, observations only)",
+ "tags": [
+  "wait-optimal",
+  "reservation-available"
+ ],
+ "complexity": {
+  "n_activities": 2,
+  "n_precedences": 1,
+  "n_levers": 2,
+  "n_uncertain": 1,
+  "n_questions": 1,
+  "n_documents": 0,
+  "n_epochs": 3,
+  "n_events": 1
+ }
+}

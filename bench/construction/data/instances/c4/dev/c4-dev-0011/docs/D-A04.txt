@@ -1,0 +1,11 @@
+From: Package lead 4 <lead4@example.invalid>
+Subject: A04 Generator set - schedule input
+Sent: project day -4
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A04 (Generator set) will take 23 days (probability 0.48) or 28 days (probability 0.52) once it starts.
+A04 (Generator set) cannot start before project day 34.
+A04 can only start after A01 is finished.
+A04 can only start after A03 is finished plus a 1-day waiting period.
+

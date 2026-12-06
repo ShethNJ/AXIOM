@@ -1,0 +1,130 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 0
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 3,
+   "transport_fail_calls": [
+    4
+   ]
+  }
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 0
+    },
+    "duplicate_of": 1
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    1,
+    4
+   ]
+  }
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 2
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 4,
+    "day": 0,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 0
+    },
+    "duplicate_of": 1
+   }
+  ],
+  "faults": {
+   "crash_after_step": 1,
+   "transport_fail_calls": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "batch": 5,
+  "events": [
+   {
+    "seq": 5,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S3",
+     "new_status": "revise_resubmit",
+     "document": {
+      "doc_id": "R-5",
+      "subject": "Re: S3",
+      "sender": "vendor",
+      "text": "S3 status is now revise_resubmit."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    3
+   ]
+  }
+ },
+ {
+  "batch": 6,
+  "events": [
+   {
+    "seq": 6,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S3",
+     "new_status": "revise_resubmit",
+     "document": {
+      "doc_id": "R-5",
+      "subject": "Re: S3",
+      "sender": "vendor",
+      "text": "S3 status is now revise_resubmit."
+     }
+    },
+    "duplicate_of": 5
+   }
+  ],
+  "faults": {
+   "crash_after_step": 3
+  }
+ }
+]

@@ -24,5 +24,14 @@
   "O2",
   "O3"
  ],
- "method": "brute-force enumeration of every admissible lever subset x every chain"
+ "method": "brute-force enumeration of every admissible lever subset x every chain",
+ "tags": [],
+ "complexity": {
+  "n_activities": 8,
+  "n_precedences": 10,
+  "n_levers": 6,
+  "n_uncertain": 0,
+  "n_questions": 0,
+  "n_documents": 10
+ }
 }

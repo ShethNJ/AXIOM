@@ -1,0 +1,82 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 1,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 1
+    }
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 1
+  }
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 1,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 1
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 1,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 0
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 4
+  }
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 4,
+    "day": 1,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S5",
+     "new_status": "approved_as_noted",
+     "document": {
+      "doc_id": "R-4",
+      "subject": "Re: S5",
+      "sender": "vendor",
+      "text": "S5 status is now approved_as_noted."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ }
+]

@@ -1,0 +1,27 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-761",
+ "prompt_chars": 11176,
+ "prompt_sha256": "6f8b1909a86ac61b",
+ "started": "2026-12-06T23:17:16+0530",
+ "raw_output": "Principal Photography: 0\nFinal Quality Review: 21\nDialogue Cleanup: 41\nRehearsal Session: 37\nCamera Positioning: 37\nRelease Packaging: 25\nLighting Design: 33\nColor Grading: 17\nLens Package Check: 18\nInitial Greenlight: 0\nProp Coordination: 23\nWardrobe Prep: 21\nContinuity Logging: 66\nVisual Cleanup: 10\nStunt Coordination: 59\nFinal Delivery: 81\nStoryboard Revision: 29\nMakeup Scheduling: 43\nFootage Review: 0\nGrip Rigging: 21\nLocation Scouting: 18\nFootage Rendering: 17\nHair Styling Prep: 49\nCasting Review: 9\nDailies Transfer: 49\nADR Scheduling: 72\nCall Sheet Assembly: 36\nSet Dressing: 29\nSound Capture: 0\nArchiving and Logging: 9\nEditorial Assembly: 9\nBlocking Review: 21\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 10764,
+  "output_tokens": 4655,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 15419
+ },
+ "latency_s": 46.1,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

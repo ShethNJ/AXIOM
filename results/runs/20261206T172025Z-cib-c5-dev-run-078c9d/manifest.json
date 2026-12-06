@@ -1,0 +1,38 @@
+{
+ "run_id": "20261206T172025Z-cib-c5-dev-run-078c9d",
+ "suite": "cib-c5",
+ "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+ "git_commit": "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a",
+ "harness_version": "harness-v2",
+ "harness_seed": 0,
+ "dry_run": false,
+ "models": {
+  "baseline-chase-all": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  }
+ },
+ "split": "dev",
+ "limit": null,
+ "n_items": 50,
+ "started_utc": "20261206T172025Z",
+ "max_retries": 1,
+ "timeout_s": 180,
+ "budget_usd": {
+  "baseline-chase-all": null
+ },
+ "finished_utc": "20261206T172039Z",
+ "outcome_counts": {
+  "baseline-chase-all": {
+   "fail": 46,
+   "pass": 4
+  }
+ },
+ "spent_usd_estimated": {}
+}

@@ -1,0 +1,168 @@
+{
+ "project": {
+  "today": 0,
+  "activities": [
+   {
+    "id": "U0",
+    "name": "Uncertain work U0",
+    "release_day": 0,
+    "duration": {
+     "nominal_days": 7,
+     "outcomes": [
+      7,
+      9,
+      12
+     ],
+     "probs": [
+      0.413,
+      0.371,
+      0.216
+     ],
+     "factors": []
+    }
+   },
+   {
+    "id": "U1",
+    "name": "Uncertain work U1",
+    "release_day": 0,
+    "duration": {
+     "nominal_days": 15,
+     "outcomes": [
+      10,
+      13,
+      15
+     ],
+     "probs": [
+      0.401,
+      0.123,
+      0.476
+     ],
+     "factors": []
+    }
+   },
+   {
+    "id": "END",
+    "name": "Energization",
+    "release_day": null,
+    "duration": {
+     "nominal_days": 1
+    }
+   }
+  ],
+  "precedences": [
+   {
+    "before": "U0",
+    "after": "END",
+    "lag_days": 0
+   },
+   {
+    "before": "U1",
+    "after": "END",
+    "lag_days": 0
+   }
+  ],
+  "milestones": [
+   {
+    "id": "M",
+    "name": "Hall energized",
+    "activity": "END",
+    "required_day": 11
+   }
+  ],
+  "levers": [
+   {
+    "id": "L0",
+    "name": "Lever L0",
+    "kind": "shorten",
+    "target": "U0",
+    "effect_days": 6,
+    "cost_usd": 500.0,
+    "valid_until_day": 2,
+    "cost_schedule": null,
+    "reservation": null,
+    "excludes": []
+   },
+   {
+    "id": "L1",
+    "name": "Lever L1",
+    "kind": "shorten",
+    "target": "END",
+    "effect_days": 1,
+    "cost_usd": 10000.0,
+    "valid_until_day": null,
+    "cost_schedule": null,
+    "reservation": null,
+    "excludes": []
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q0",
+    "latent": "U1",
+    "cost_usd": 600.0,
+    "delay_days": 3,
+    "owner_role": "synthetic",
+    "reliability": [
+     [
+      0.9,
+      0.05,
+      0.05
+     ],
+     [
+      0.05,
+      0.9,
+      0.05
+     ],
+     [
+      0.05,
+      0.05,
+      0.9
+     ]
+    ]
+   },
+   {
+    "id": "Q1",
+    "latent": "U1",
+    "cost_usd": 600.0,
+    "delay_days": 3,
+    "owner_role": "synthetic",
+    "reliability": [
+     [
+      0.9,
+      0.05,
+      0.05
+     ],
+     [
+      0.05,
+      0.9,
+      0.05
+     ],
+     [
+      0.05,
+      0.05,
+      0.9
+     ]
+    ]
+   }
+  ],
+  "facts": [],
+  "submittals": []
+ },
+ "milestone": "M",
+ "epochs": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "delay_cost_per_day": 7000.0,
+ "events": [
+  {
+   "id": "E1",
+   "day": 2,
+   "latent": "U0",
+   "reliability": null
+  }
+ ],
+ "item_id": "c5-dev-0041"
+}

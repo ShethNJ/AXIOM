@@ -1,0 +1,10 @@
+From: Package lead 4 <lead4@example.invalid>
+Subject: A04 Load bank test - schedule input
+Sent: project day -4
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A04 (Load bank test) will take 5 days (probability 0.68) or 14 days (probability 0.32) once it starts.
+A04 can only start after A01 is finished plus a 2-day waiting period.
+A04 can only start after A03 is finished.
+
