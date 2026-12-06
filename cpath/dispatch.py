@@ -28,11 +28,24 @@ def _chase(state: ProjectState, program: JobProgram, events=None, store_dir=None
     return jobs.run_job(state, program, events or [], store_dir=store_dir)
 
 
-# objective -> engine. Phase B adds e.g. "min_expected_loss": risk analyzer, "rank_risks": ask analyzer.
+def _analyzer(name: str) -> Callable[..., Envelope]:
+    """Route to a plug-in analyzer; if it is not installed the job is handed to a human (never guessed)."""
+    def run(state: ProjectState, program: JobProgram, **_) -> Envelope:
+        an = registry.ANALYZERS.get(name)
+        if an is None:
+            raise LookupError(f"analyzer {name!r} is not installed")
+        return an.run(state, program)
+    return run
+
+
+# objective -> engine. New objectives plug in here.
 ROUTES: dict[str, Callable[..., Envelope]] = {
     "diagnose_only": _diagnose,
     "min_cost": _recover,
     "chase": _chase,
+    "max_p_on_time": _analyzer("risk"),       # V1: cheapest plan meeting a modeled reliability target
+    "min_expected_loss": _analyzer("risk"),   # V1: minimise spend + expected delay cost
+    "rank_risks": _analyzer("ask"),           # V2: act / ask / reserve / wait, ranked questions
 }
 
 
