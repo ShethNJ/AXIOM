@@ -2,7 +2,7 @@
 
 This script follows orchestration/PLAN.md §8. The short video uses acts 1, 2, 3+4, 5, 7 and 8. Act 6
 (decision-critical verification) is cut until property 11 exists. Every number below comes from
-`python -m cpath.demo --verify` (102/102 PASS at master 9b600b9) or from the Decision Card rendered by the same
+`python -m cpath.demo --verify` (105/105 PASS at master 06387bc) or from the Decision Card rendered by the same
 run.
 
 Rules for recording:
@@ -77,7 +77,7 @@ Notes for 5b:
 | --- | --- | --- | --- |
 | 7a | 3:20–3:32 | Act panel: chased 7; put energization at risk 3 | "Kaya's job, word for word: 'Chase every submittal more than a week late.' It chases all 7, as told, and flags the 3 that put energization at risk." |
 | 7b | 3:32–3:40 | Act panel: "4 of the 7 chases cannot change the plan … Recommendation only" | "The other 4 can't change the plan. It says so as a recommendation, and still does what it was told." |
-| 7c | 3:40–3:52 | `python -m cpath.demo --scene days --crash-at 9` (first "waiting for approval of plan …" line) | "Nothing is sent until a human approves this exact plan. `[TODO H1: align this line with the approval path after wG-runtime's F-1 change]`" |
+| 7c | 3:40–3:52 | `python -m cpath.demo --scene days --crash-at 9` (first "waiting for approval of plan …" line) | "Nothing is sent until a human approves this exact plan. `[H1: check the demo's scripted approval still reads this way after the F-1 runtime merge]`" |
 | 7d | 3:52–4:03 | same output: "STALE approval(s) invalidated" | "Before anything goes out, a vendor email (scripted, synthetic) changes the plan, so the old approval goes stale and is never used." |
 | 7e | 4:03–4:15 | same output: "KILLED at step 9", "resumed at step 10", "outbox: 7 messages, 0 duplicates" | "After the new approval we kill the process mid-send. It resumes from its saved state: 7 emails, no duplicates." |
 
@@ -85,7 +85,7 @@ Notes for 5b:
 
 | # | Time | On screen | Narration (one line) |
 | --- | --- | --- | --- |
-| 8a | 4:15–4:27 | `python -m cpath.demo --verify` (scroll to `DEMO-VERIFY PASS (102/102 passed)`) | "Every number you saw is recomputed from the source data, cross-checked against an independent oracle: 102 of 102 checks pass." |
+| 8a | 4:15–4:27 | `python -m cpath.demo --verify` (scroll to `DEMO-VERIFY PASS (105/105 passed)`) | "Every number you saw is recomputed from the source data, cross-checked against an independent oracle: 105 of 105 checks pass." |
 | 8b | 4:27–4:37 | `[SLOT: BENCHMARKS.md / results table. Committed runs only, with run id and interval; model rows pending API keys. If nothing is committed, cut]` | `[SLOT: one line, numbers from the committed table only]` |
 | 8c | 4:37–4:45 | README "Kaya's requirements" table; `examples\mcp_config.json` | "It's an MCP server Amber can call. The data is synthetic, the demo makes no model calls, and the limits are written down in LIMITATIONS.md." |
 

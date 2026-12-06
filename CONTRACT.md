@@ -2,7 +2,7 @@
 
 This file summarizes the code. If it disagrees with `cpath/schemas.py`, `cpath/registry.py`, `cpath/dispatch.py`
 or `cpath/mcp_server.py`, the code is right and this file is out of date. It was updated by reading those files
-at master 9b600b9, `SCHEMA_VERSION = 2`. v2 is additive: every new field has a default, so v1 project files load
+at master 9b600b9 (MCP section: 06387bc), `SCHEMA_VERSION = 2`. v2 is additive: every new field has a default, so v1 project files load
 unchanged. Fields marked (v2) below are new in v2.
 
 Contract rules (from the `schemas.py` docstring):
@@ -93,8 +93,7 @@ validated as `RelaxationCertificate` / `OptimalityCertificate` (defined in `cpat
 | `min_relaxation` (v2) | the deadlines must be relaxed by exactly `delta` days: relaxing by `delta − 1` leaves a negative `cycle`, and `schedule` meets every deadline + `delta` | re-checks both halves (on Alpha: "relaxing by 6 leaves a cycle of weight -1; the schedule meets every deadline + 7") |
 | `optimal_over_candidates` (v2) | the `chosen` lever set is the cheapest that meets the deadlines among all subsets of the stated `candidates` on `day` | re-checks every subset costing no more than the chosen one and confirms each fails (on Alpha: 128 subsets of 7 levers, 7 cheaper-or-equal ones fail) |
 
-Note: in this build the MCP tool `verify_certificate` calls `verify_certificate`, not `verify_any`, so it rejects
-the two v2 kinds ("unknown certificate kind"). Reported to H1; the Python API `checker.verify_any` handles them.
+The MCP tool `verify_certificate` calls `verify_any`, so it accepts all five kinds (fixed on master in 13cce99).
 
 The claim carries machine-readable tags `{levers: A, B}` and `{milestone: M}` that the checker reads.
 
@@ -191,13 +190,22 @@ Data needs understood by `has_need`: `durations.outcomes`, `questions`, `facts.a
 
 | Tool | Arguments | Returns |
 | --- | --- | --- |
-| one tool per registered analyzer (at 9b600b9: `ask`, `diagnose`, `recover`, `risk`) | `project_path=""` (a `.json` inside the repo; empty = the demo project) | Envelope |
+| one tool per registered analyzer (at 06387bc: `ask`, `diagnose`, `evidence`, `recover`, `risk`) | `project_path=""` (a `.json` inside the repo; empty = the demo project) | Envelope |
 | `do_job` | `job_text`, `project_path=""` | Envelope (section 8) |
 | `compile_job` | `text` | `JobProgram` dict, or a hand-off Envelope |
 | `verify_certificate` | `certificate_json`, `project_path=""` | `Verdict` |
 | `run_chase_job` | `job_text`, `events_json="[]"`, `job_store=""`, `project_path=""` | Envelope; job state persists in `var/<job_store>/` |
-| `approve_job` | `plan_hash`, `approved_by`, `job_text`, `action_id="*"`, `job_store=""`, `project_path=""` | Envelope. `[TODO H1: being removed from MCP by wG-runtime (critical F-1); update this row after the merge]` |
 | `job_log` | `job_text`, `job_store=""` | `{job_store, state, actions, events, mailbox}` |
+| `run_job` | `job_text`, `events_json="[]"`, `job_store=""`, `project_path=""` | Envelope; chase jobs on the resumable runtime, other jobs through `do_job` |
+| `ingest_document` | `document_json`, `job_store=""`, `job_text=""`, `project_path=""`, `effective_day=None` | Envelope |
+| `request_approval` | `job_text`, `job_store=""`, `project_path=""`, `note=""`, `requested_by="agent"` | Envelope with the plan hash and actions awaiting approval; it never approves |
+| `get_job_status`, `list_actions`, `replay` | `job_store` | job status / action log / replay diff |
+| `plan_recovery`, `rank_questions` | `project_path=""`, `job_text=""` | aliases of `recover` and `ask` |
+| `counterfactuals` | `project_path=""`, `lever_ids_json="[]"` | per-lever effects from `recover` |
+| `verify_constraints` | `job_text`, `result_json`, `project_path=""` | Envelope whose checks are one verdict per primitive |
+
+There is no MCP tool that approves. Agents cannot approve. Over MCP they can only `request_approval`, which records a request and returns the plan hash and the actions awaiting approval. A human approves with `python -m cpath.cli approve <job_store> <plan_hash>` (or the local web UI). The authoritative, generated tool list is in README.md
+(`python tasks.py docs`).
 
 `project_path` outside the repo is refused. `job_store` must be a simple name. Analyzers registered later appear as
 tools with no change to the server. `examples/mcp_client.py` calls these tools over stdio as an outside agent would.

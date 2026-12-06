@@ -1,7 +1,7 @@
 # Limitations
 
 This file lists what this build does not do, and what its numbers do and do not mean. Each item points to where the limit
-sits in the code, so it can be checked. Updated for master 9b600b9.
+sits in the code, so it can be checked. Updated for master 06387bc.
 
 ## Data
 
@@ -10,7 +10,7 @@ sits in the code, so it can be checked. Updated for master 9b600b9.
   prices, question costs and reliabilities. See [DATA.md](DATA.md) and [PRIORS.md](PRIORS.md). Results on Alpha
   show the system behaves as designed on a designed case. They are not evidence of performance on real projects.
 - **No document extraction on the demo path.** Facts and their quote spans are prepared in advance by
-  `demo/build_project_alpha.py`. The code checks that every quote is an exact substring of its document: 158
+  `demo/build_project_alpha.py`. The code checks that every quote is an exact substring of its document: all 254
   SourceRefs pass `quote_ok` in `--verify`. It does not check that a fact was read correctly from arbitrary
   emails or PDFs.
 - **The "days, not minutes" vendor email is scripted** (`cpath/demo.py: scene_email`) and labelled synthetic.
@@ -133,6 +133,5 @@ sits in the code, so it can be checked. Updated for master 9b600b9.
 - **No real email is sent.** The outbox writes to a file mailbox (`MailboxTransport`). The approval, idempotency
   and restart guarantees are tested against that mock transport and simulated kills. They have not been tested
   against a real mail server or a power loss.
-- **Approvals.** `[TODO H1: describe the approval channel after wG-runtime's F-1 change (approve_job removed from
-  MCP)]` In this build `approved_by` is a string; there is no sign-in or authorization layer.
+- **Approvals.** Agents cannot approve. Over MCP they can only `request_approval`, which records a request and returns the plan hash and the actions awaiting approval. A human approves with `python -m cpath.cli approve <job_store> <plan_hash>` (or the local web UI). The CLI and local UI do not authenticate the person; there is no sign-in or authorization layer.
 - **Single process, local files.** There is no concurrency control for two processes running the same job.

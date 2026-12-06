@@ -8,7 +8,7 @@ which fix is worth paying for, and proves each answer.**
 ## What it does for a procurement manager
 
 Every number below comes from the demo project: Project Alpha, Hall 2 energization, **synthetic data**.
-`python -m cpath.demo --verify` recomputes all of them (102/102 checks pass at master 9b600b9).
+`python -m cpath.demo --verify` recomputes all of them (105/105 checks pass at master 06387bc).
 
 - **Proves why the date slips.** Hall 2 is **7 days late**: the earliest date is 19 March 2027 and the required
   date is 12 March 2027. The proof is a 13-edge negative cycle with total −7. Every edge quotes the email it came
@@ -96,29 +96,38 @@ The block below is generated from the code by `python tasks.py docs`. `tests/tes
 
 | MCP tool | What it does |
 | --- | --- |
-| `approve_job` | Human approval of the CURRENT plan (plan_hash from run_chase_job). |
 | `ask` | Decide whether to act now, ask a question first (optionally reserving an expiring option), or wait for a scheduled update: values each question by how much it lowers expected cost (net value of information), and lists who is not worth chasing and why. |
 | `compile_job` | Compile a natural-language job into a typed JobProgram, or say why a human is needed. |
+| `counterfactuals` | What each recovery lever would gain on its own (zero-impact levers proven, with certificates), from the `recover` analyzer's lever effects. |
 | `diagnose` | Compute each milestone's earliest finish, days late, binding (critical) chain and per-activity float, with a machine-checkable certificate (negative cycle if late, schedule if on time) and a minimum-relaxation certificate. |
 | `do_job` | Run any construction job described in plain English, end to end: compile it to typed constraints, route it to the right engine, check every constraint independently, and return one JSON envelope. |
+| `evidence` | Compile the project's documents into cited claims (dates, durations, statuses, Incoterms, money, PO numbers) and maintain the truth per subject: current value per role, best estimate vs contractual commitment, conflicts, ambiguous dates with readings, stale and retracted claims, and agreement with the project's recorded facts. |
+| `get_job_status` | A job's saved status, plan hash, and what (if anything) awaits a human approval. |
+| `ingest_document` | Ingest one document (schemas.Document JSON: doc_id, kind, sender, sent_day, subject, text). |
 | `job_log` | Every step the job took, every event it saw, every message it sent, and its saved state. |
+| `list_actions` | Every step a job took (its durable action log). |
+| `plan_recovery` | Cheapest certified lever set that restores the required date (alias of the `recover` analyzer). |
+| `rank_questions` | Act / ask / reserve / wait: which questions are worth asking before acting (the `ask` analyzer). |
 | `recover` | For a late milestone, measure what each recovery lever gains (proving zero-impact ones) and find the cheapest lever set that restores the required date, with a checkable schedule certificate and a certificate that every cheaper lever combination fails. |
+| `replay` | Re-run a job's recorded event log into a fresh store and diff the action logs (faithful = no unexplained differences). |
+| `request_approval` | Ask a human to approve the job's current plan. |
 | `risk` | Modeled schedule risk under the stated duration distributions: P(on time) with a 95% lower bound, P50/P90 finish days and expected days late per milestone; the cheapest lever set whose modeled P(on time) meets a target (validated on independent samples); the cost-vs-reliability frontier; and the minimum expected-loss lever set when a delay cost is known. |
 | `run_chase_job` | Run or resume a 'chase overdue submittals' job. |
-| `verify_certificate` | Independently re-check a certificate returned by diagnose/recover against the project's raw data. |
+| `run_job` | Run any construction job described in plain English, durably. |
+| `verify_certificate` | Independently re-check any certificate returned by diagnose/recover (infeasible, feasible, zero_impact, min_relaxation, optimal_over_candidates) against the project's raw data. |
+| `verify_constraints` | Independently check a result against EVERY constraint of the compiled job (each primitive's registered checker; a primitive without a checker fails). |
 
 | Registry | Registered now |
 | --- | --- |
-| Analyzers (each is also an MCP tool) | `ask` (needs questions), `diagnose`, `recover` (needs levers), `risk` (needs durations.outcomes) |
+| Analyzers (each is also an MCP tool) | `ask` (needs questions), `diagnose`, `evidence`, `recover` (needs levers), `risk` (needs durations.outcomes) |
 | Primitive checkers | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `scope` |
 | Card panels (in order) | Status, Why, Spend, Risk, Act, Ask, Reserve |
-| Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced` |
+| Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced`, `approval_requested`, `document_ingested` |
 | Bench suites | `cib-c1`, `cib-c3`, `p1`, `p2`, `p3` |
 
 <!-- generated:registry end -->
 
-`[TODO H1: approvals over MCP. wG-runtime is removing agent-accessible approval (critical F-1); describe the
-approval channel here after that merge and regenerate the block above.]`
+**Approvals over MCP:** Agents cannot approve. Over MCP they can only `request_approval`, which records a request and returns the plan hash and the actions awaiting approval. A human approves with `python -m cpath.cli approve <job_store> <plan_hash>` (or the local web UI). (From the `request_approval` docstring; `[H1: review wording]`.)
 
 **Proof that another agent can call it:** [`examples/mcp_client.py`](examples/mcp_client.py) uses the official
 `mcp` client SDK. It spawns the server over stdio, lists the tools, and calls `diagnose`, `recover` and
@@ -131,8 +140,8 @@ Claude Desktop or Claude Code. Replace `REPO_PATH` with your checkout path.
 ## How to check us
 
 - **Quotes are checked by code.** Every source is a `doc_id`, a character span and a quote.
-  `cpath.project.quote_ok` requires the quote to equal the document text at that span. `--verify` checks all 158
-  SourceRefs.
+  `cpath.project.quote_ok` requires the quote to equal the document text at that span. `--verify` checks every
+  SourceRef (254 on Alpha at 06387bc).
 - **Independent certificate checker.** `cpath/engine/checker.py` re-verifies every certificate from the raw project
   data, and it does not import the solver (`check.py` enforces this). The certificates are:
   - negative cycle (late), feasible schedule (recovery), zero-impact lever;
@@ -142,7 +151,7 @@ Claude Desktop or Claude Code. Replace `REPO_PATH` with your checkout path.
   P(on time), and `--verify` compares them.
 - **Probabilities with lower bounds.** A plan is accepted only if its one-sided lower bound, on fresh validation
   samples, clears the target. Plans that miss it are shown as "not accepted".
-- **Approvals bound to the plan hash.** `[TODO H1: update after the F-1 approval change.]` Nothing is sent without
+- **Approvals bound to the plan hash.** Nothing is sent without
   an approval for the current plan hash. When an email changes the plan, older approvals become stale: they are
   reported and never used.
 - **Kill/restart test.** Job state is saved after every step, and emails go through a two-phase outbox with
@@ -163,7 +172,7 @@ Claude Desktop or Claude Code. Replace `REPO_PATH` with your checkout path.
 | Sources for every answer | `SourceRef` (doc id, span, exact quote) on every fact and constraint, checked by code |
 | Confidence + hand-off to a human | `confidence` on every envelope; `needs_human` with a `reason` |
 | Models used, cost and latency | No LLM calls on the demo path. Every model call goes through `cpath/llm.py`, which caches it and logs model, tokens, cost and latency in `Envelope.usage`. Model benchmark rows are pending keys (`bench/models.yaml`). |
-| Ask before anything that can't be undone | Emails need an approval bound to the current plan hash. `[TODO H1: F-1]` |
+| Ask before anything that can't be undone | Emails need a human approval bound to the current plan hash; agents can only request it (`request_approval`), a human approves via `python -m cpath.cli approve` |
 | Log every action | Append-only event log and action log per job (`--store DIR` to keep them) |
 | Keep its own state, resume after restart | Job state saved after every step; kill/restart test (`--crash-at`, and the sweep in `--verify`) |
 

@@ -76,10 +76,16 @@ Updated for master 9b600b9. Module APIs and result keys are in [INTERFACES.md](I
 The chase job (Kaya example 1.1, with the restart behaviour of example 1.3) is built so that a kill at any point is
 safe.
 
-- **Durable store** (`cpath/runtime/store.py`), one directory per job (default `var/<job_id>/`):
-  `events.jsonl` (append-only event log), `actions.jsonl` (append-only log of every step), `outbox.jsonl` (send
-  intents and deliveries) and `state.json` (a `JobState` snapshot written atomically with a temp file and
-  `os.replace`). Appends are flushed and fsync'ed.
+- **Durable store** (`cpath/runtime/store.py`): one directory per job (default `var/<job_id>/`), with two
+  interchangeable backends.
+  - **Default: SQLite** (`sqlite_store.py`). One `runtime.sqlite` file in WAL mode. Each step commits in **one**
+    transaction: the `JobState` snapshot, the action row, and the plan, approval and outbox rows. The outbox
+    intent therefore commits together with the step that created it. Optimistic concurrency refuses a commit if
+    another runner has moved the job on. Duplicate external events are recorded but ignored.
+  - **JSONL**, kept as the plain-text audit format: `events.jsonl`, `actions.jsonl`, `outbox.jsonl` and an
+    atomically written `state.json`.
+
+  The simulated mail provider (`mailbox.jsonl`) is outside the store.
 - **Step machine** (`run_job`). Each step is chosen from the persisted state alone. In order: `init` (copy the
   submittal log), `assess_risk` (total float per gated activity, taken from the `diagnose` analyzer), `plan` (draft
   one email per qualifying submittal), `ingest_event`, `deliver`, `send_intent`. State is saved after every step,
@@ -102,9 +108,9 @@ safe.
 
 | Registry | Members at master 9b600b9 (README's generated block lists the live set) |
 | --- | --- |
-| Analyzers (`cpath/analyzers/`) | `diagnose`, `recover` (needs levers), `risk` (needs duration outcomes), `ask` (needs questions) |
+| Analyzers (`cpath/analyzers/`) | `diagnose`, `evidence` (on master 06387bc), `recover` (needs levers), `risk` (needs duration outcomes), `ask` (needs questions) |
 | Primitive checkers (`cpath/checkers/`) | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `scope` |
-| Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced` |
+| Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced`, `approval_requested`, `document_ingested` |
 | Card panels (`cpath/ui/panels/`) | Status, Why, Spend, Risk, Act, Ask, Reserve |
 | Bench suites (`bench/suites/` shims) | `cib-c1`, `cib-c3` (custom benchmark), `p1`, `p2`, `p3` (public) |
 | Specialists (`cpath/specialists/`) | package listed in `PLUGIN_PACKAGES`, not on master yet |
@@ -123,9 +129,10 @@ is rule-based (`JobProgram.compiler = "rules"`).
 ## 5. MCP: callable by another agent
 
 `python -m cpath.mcp_server` serves the tools over stdio. They are generated from the analyzer registry, so a newly
-registered analyzer becomes a tool with no server change. At 9b600b9 the tools are `ask`, `diagnose`, `recover`,
-`risk`, `do_job`, `compile_job` and `verify_certificate`, plus the job tools `run_chase_job`, `approve_job` and
-`job_log`. `[TODO H1: approve_job is being removed from MCP (F-1)]`. README's generated block is the live list.
+registered analyzer becomes a tool with no server change. README's generated block is the live list (at 06387bc:
+analyzer tools, `do_job`, `compile_job`, `verify_certificate` and the runtime tools `run_job`, `run_chase_job`,
+`ingest_document`, `request_approval`, `get_job_status`, `list_actions`, `job_log`, `replay`, `plan_recovery`,
+`rank_questions`, `counterfactuals`, `verify_constraints`). Agents cannot approve. Over MCP they can only `request_approval`, which records a request and returns the plan hash and the actions awaiting approval. A human approves with `python -m cpath.cli approve <job_store> <plan_hash>` (or the local web UI).
 `project_path` is restricted to `.json` files inside the repo. Tool errors come back as `needs_human` envelopes,
 never as exceptions.
 

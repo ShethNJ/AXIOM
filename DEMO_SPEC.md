@@ -4,8 +4,8 @@
 synthetic everywhere.
 
 All numbers here are DESIGNED. `python -m cpath.demo --verify` must re-derive every one of them from
-`demo/project_alpha/project.json` (schema_version 2) with the engine. On master 9b600b9 it prints
-`DEMO-VERIFY PASS (102/102 passed)`. If the engine disagrees, either the engine or the data is wrong: report it in
+`demo/project_alpha/project.json` (schema_version 2) with the engine. On master 06387bc it prints
+`DEMO-VERIFY PASS (105/105 passed)`. If the engine disagrees, either the engine or the data is wrong: report it in
 STATUS.md. The numbers below were copied from `project.json`, `cpath/demo.py` (`EXPECTED`, `verify()`) and the
 `--verify` output. None were typed from memory.
 
@@ -172,7 +172,7 @@ Properties 7–12 come from KICKOFF_v5 §9. Quoted text is the PASS line printed
 | 8 | A low-variance item whose question has net value > 0 | met | "prop 8: Q-XFMR-WITNESS net value 7653.66 > 0" |
 | 9 | The deterministic plan has P(on time) < 0.70, and the cheapest plan with LCB ≥ 0.90 is a different plan | met | "prop 9: deterministic plan ['L-SWGR-CREW', 'L-SD-FAST', 'L-CS-FAST'] has modeled P(on time) 0.3202 < 0.70; reliable plan is a different set ['L-SWGR-AIR', 'L-SWGR-CREW', 'L-SD-FAST', 'L-XFMR-EXPRESS']", "risk: reliable plan LCB 0.9439031851628081 >= target 0.9" |
 | 10 | The answer arrives after the lever expires, and hold + ask beats acting now | met | "prop 10: decision 'reserve+ask' holds ['L-XFMR-EXPRESS'] (offer ends day [3] < answer day 5), saves 7653.66", "ask: chosen option value 48620.09 is the minimum of the compared options [56273.75, 194000.0, 57147.76, 48620.09]" |
-| 11 | One ambiguous fact that flips the decision, and ≥ 10 that don't | **PENDING (wF/wC)**. The data has one fact with alternative readings, F-BUSWAY-ATTIC-SHIP ("the attic stock will ship 03/04", D-BUSWAY-02, Hall 3 attic stock, so it cannot change the Hall 2 decision). No decision-flipping ambiguous fact yet; no verify line. | — |
+| 11 | One ambiguous fact that flips the decision, and ≥ 10 that don't | **PENDING (wF/wC)**. The data has one fact with alternative readings, F-BUSWAY-ATTIC-SHIP ("the attic stock will ship 03/04", D-BUSWAY-02, Hall 3 attic stock, so it cannot change the Hall 2 decision). No decision-flipping ambiguous fact yet. Related (not the property): the `evidence` analyzer keeps both readings. | "evidence: '03/04' in D-BUSWAY-02 keeps both readings [('2027-03-04', 0.8), ('2027-04-03', 0.2)]", "evidence: 0 unresolved conflicts on Alpha == 0" (master 06387bc) |
 | 12 | A candidate whose point estimate is ≥ target but whose LCB is below it, shown "not accepted" | met via judge mode at 0.91 (no data change) | "prop 12 (judge mode, target 0.91): a candidate with point estimate >= 0.91 but LCB < 0.91 is reported 'not accepted': ['L-SWGR-OT', 'L-SWGR-AIR', 'L-XFMR-EXPRESS'] p̂ 0.9082, LCB 0.9019" (point estimate ≥ 0.91 = the search-sample 0.9125; see above) |
 
 ## Submittals (10 records; 9 overdue, 7 more than a week late, 3 put the schedule at risk)
