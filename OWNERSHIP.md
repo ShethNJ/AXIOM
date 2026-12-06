@@ -7,3 +7,5 @@
 | W-B runtime | cpath/runtime/**, cpath/ir/**, cpath/checkers/policy_checks.py, tests/test_runtime.py, tests/test_ir.py |
 | W-C data | demo/**, DATA.md, PRIORS.md, deck/**, tests/test_demo_data.py |
 | W-F UI | cpath/ui/**, cpath/demo.py, README.md, tests/test_ui.py |
+| R-CODEX (Codex, GPT-6.2 xhigh) | REVIEW_CODEX.md only: adversarial review of cpath/engine/** and cpath/runtime/** ("find bugs, write reproducers, don't fix") |
+| R-GEMINI (Gemini, Neon) | REVIEW_GEMINI.md only: consistency review of DEMO_SPEC.md vs demo data, DATA.md, deck/deck.md, README.md |
