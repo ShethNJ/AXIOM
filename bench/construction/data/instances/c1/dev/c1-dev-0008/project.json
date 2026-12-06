@@ -1,0 +1,711 @@
+{
+ "schema_version": 1,
+ "project_id": "c1-dev-0008",
+ "name": "CIB c1-dev-0008 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A09 finishes and must be reached by project day 84.\n\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 Cooling plant - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (Cooling plant) will take 5 days once it starts.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Steel erection - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Steel erection) will take 19 days once it starts.\nA02 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 Roofing - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (Roofing) will take 19 days once it starts.\nA03 can only start after A01 is finished plus a 4-day waiting period.\nA03 can only start after A02 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 Foundation pour - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (Foundation pour) will take 6 days once it starts.\nA04 can only start after A02 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A05",
+   "kind": "email",
+   "sender": "Package lead 5 <lead5@example.invalid>",
+   "sent_day": -5,
+   "subject": "A05 Switchgear fabrication - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA05 (Switchgear fabrication) will take 28 days once it starts.\nA05 can only start after A04 is finished.\nA05 can only start after A02 is finished plus a 4-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A06",
+   "kind": "email",
+   "sender": "Package lead 6 <lead6@example.invalid>",
+   "sent_day": -6,
+   "subject": "A06 Controls wiring - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA06 (Controls wiring) will take 26 days once it starts.\nA06 can only start after A04 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A07",
+   "kind": "email",
+   "sender": "Package lead 7 <lead7@example.invalid>",
+   "sent_day": -7,
+   "subject": "A07 Cable tray - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA07 (Cable tray) will take 20 days once it starts.\nA07 (Cable tray) cannot start before project day 8.\nA07 can only start after A03 is finished.\nA07 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A08",
+   "kind": "email",
+   "sender": "Package lead 8 <lead8@example.invalid>",
+   "sent_day": -1,
+   "subject": "A08 UPS install - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA08 (UPS install) will take 9 days once it starts.\nA08 can only start after A03 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A09",
+   "kind": "email",
+   "sender": "Package lead 9 <lead9@example.invalid>",
+   "sent_day": -2,
+   "subject": "A09 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA09 (Energization) will take 17 days once it starts.\nA09 can only start after A05 is finished.\nA09 can only start after A06 is finished.\nA09 can only start after A07 is finished plus a 1-day waiting period.\nA09 can only start after A08 is finished.\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 5,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 134,
+    "quote": "A01 (Cooling plant) will take 5 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": 19,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 136,
+    "quote": "A02 (Steel erection) will take 19 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 137,
+    "end": 178,
+    "quote": "A02 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": 19,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 129,
+    "quote": "A03 (Roofing) will take 19 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 4
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 130,
+    "end": 199,
+    "quote": "A03 can only start after A01 is finished plus a 4-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A03",
+   "value": {
+    "before": "A02",
+    "after": "A03",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 200,
+    "end": 241,
+    "quote": "A03 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": 6,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 136,
+    "quote": "A04 (Foundation pour) will take 6 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A04",
+   "value": {
+    "before": "A02",
+    "after": "A04",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 137,
+    "end": 178,
+    "quote": "A04 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-dur",
+   "value": 28,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 82,
+    "end": 144,
+    "quote": "A05 (Switchgear fabrication) will take 28 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-A05",
+   "value": {
+    "before": "A04",
+    "after": "A05",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 145,
+    "end": 186,
+    "quote": "A05 can only start after A04 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A05",
+   "value": {
+    "before": "A02",
+    "after": "A05",
+    "lag_days": 4
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 187,
+    "end": 256,
+    "quote": "A05 can only start after A02 is finished plus a 4-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A06-dur",
+   "value": 26,
+   "source": {
+    "doc_id": "D-A06",
+    "start": 82,
+    "end": 137,
+    "quote": "A06 (Controls wiring) will take 26 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-A06",
+   "value": {
+    "before": "A04",
+    "after": "A06",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 138,
+    "end": 179,
+    "quote": "A06 can only start after A04 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A07-dur",
+   "value": 20,
+   "source": {
+    "doc_id": "D-A07",
+    "start": 82,
+    "end": 132,
+    "quote": "A07 (Cable tray) will take 20 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A07-rel",
+   "value": 8,
+   "source": {
+    "doc_id": "D-A07",
+    "start": 133,
+    "end": 184,
+    "quote": "A07 (Cable tray) cannot start before project day 8."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A07",
+   "value": {
+    "before": "A03",
+    "after": "A07",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A07",
+    "start": 185,
+    "end": 226,
+    "quote": "A07 can only start after A03 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A07",
+   "value": {
+    "before": "A01",
+    "after": "A07",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A07",
+    "start": 227,
+    "end": 268,
+    "quote": "A07 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A08-dur",
+   "value": 9,
+   "source": {
+    "doc_id": "D-A08",
+    "start": 82,
+    "end": 132,
+    "quote": "A08 (UPS install) will take 9 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A08",
+   "value": {
+    "before": "A03",
+    "after": "A08",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A08",
+    "start": 133,
+    "end": 174,
+    "quote": "A08 can only start after A03 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A09-dur",
+   "value": 17,
+   "source": {
+    "doc_id": "D-A09",
+    "start": 82,
+    "end": 134,
+    "quote": "A09 (Energization) will take 17 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-A09",
+   "value": {
+    "before": "A05",
+    "after": "A09",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A09",
+    "start": 135,
+    "end": 176,
+    "quote": "A09 can only start after A05 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A06-A09",
+   "value": {
+    "before": "A06",
+    "after": "A09",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A09",
+    "start": 177,
+    "end": 218,
+    "quote": "A09 can only start after A06 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A07-A09",
+   "value": {
+    "before": "A07",
+    "after": "A09",
+    "lag_days": 1
+   },
+   "source": {
+    "doc_id": "D-A09",
+    "start": 219,
+    "end": 288,
+    "quote": "A09 can only start after A07 is finished plus a 1-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A08-A09",
+   "value": {
+    "before": "A08",
+    "after": "A09",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A09",
+    "start": 289,
+    "end": 330,
+    "quote": "A09 can only start after A08 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 84,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 179,
+    "quote": "Milestone M1 (Hall energized) is reached when A09 finishes and must be reached by project day 84."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "Cooling plant",
+   "package": "",
+   "duration": {
+    "nominal_days": 5
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A01-dur"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Steel erection",
+   "package": "",
+   "duration": {
+    "nominal_days": 19
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A02-dur"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "Roofing",
+   "package": "",
+   "duration": {
+    "nominal_days": 19
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A03-dur"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "Foundation pour",
+   "package": "",
+   "duration": {
+    "nominal_days": 6
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A04-dur"
+   ]
+  },
+  {
+   "id": "A05",
+   "name": "Switchgear fabrication",
+   "package": "",
+   "duration": {
+    "nominal_days": 28
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A05-dur"
+   ]
+  },
+  {
+   "id": "A06",
+   "name": "Controls wiring",
+   "package": "",
+   "duration": {
+    "nominal_days": 26
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A06-dur"
+   ]
+  },
+  {
+   "id": "A07",
+   "name": "Cable tray",
+   "package": "",
+   "duration": {
+    "nominal_days": 20
+   },
+   "release_day": 8,
+   "fact_ids": [
+    "F-A07-dur",
+    "F-A07-rel"
+   ]
+  },
+  {
+   "id": "A08",
+   "name": "UPS install",
+   "package": "",
+   "duration": {
+    "nominal_days": 9
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A08-dur"
+   ]
+  },
+  {
+   "id": "A09",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 17
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A09-dur"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 4,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A03",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A03"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A04",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A04"
+   ]
+  },
+  {
+   "before": "A04",
+   "after": "A05",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A04-A05"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A05",
+   "lag_days": 4,
+   "fact_ids": [
+    "F-A02-A05"
+   ]
+  },
+  {
+   "before": "A04",
+   "after": "A06",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A04-A06"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A07",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A03-A07"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A07",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A07"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A08",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A03-A08"
+   ]
+  },
+  {
+   "before": "A05",
+   "after": "A09",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A05-A09"
+   ]
+  },
+  {
+   "before": "A06",
+   "after": "A09",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A06-A09"
+   ]
+  },
+  {
+   "before": "A07",
+   "after": "A09",
+   "lag_days": 1,
+   "fact_ids": [
+    "F-A07-A09"
+   ]
+  },
+  {
+   "before": "A08",
+   "after": "A09",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A08-A09"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A09",
+   "required_day": 84,
+   "fact_ids": [
+    "F-M1"
+   ]
+  }
+ ],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

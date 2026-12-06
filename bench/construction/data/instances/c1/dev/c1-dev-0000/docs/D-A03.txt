@@ -1,0 +1,10 @@
+From: Package lead 3 <lead3@example.invalid>
+Subject: A03 Fire alarm - schedule input
+Sent: project day -3
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A03 (Fire alarm) will take 16 days once it starts.
+A03 can only start after A02 is finished.
+A03 can only start after A01 is finished plus a 4-day waiting period.
+

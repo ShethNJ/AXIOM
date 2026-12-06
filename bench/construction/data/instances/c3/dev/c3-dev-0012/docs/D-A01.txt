@@ -1,0 +1,9 @@
+From: Package lead 1 <lead1@example.invalid>
+Subject: A01 Lighting fixtures - schedule input
+Sent: project day -1
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A01 (Lighting fixtures) will take 26 days once it starts.
+A01 (Lighting fixtures) cannot start before project day 7.
+

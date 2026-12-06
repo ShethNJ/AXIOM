@@ -1,0 +1,12 @@
+From: Package lead 8 <lead8@example.invalid>
+Subject: A08 Energization - schedule input
+Sent: project day -1
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A08 (Energization) will take 14 days once it starts.
+A08 can only start after A04 is finished plus a 1-day waiting period.
+A08 can only start after A05 is finished.
+A08 can only start after A06 is finished.
+A08 can only start after A07 is finished plus a 2-day waiting period.
+

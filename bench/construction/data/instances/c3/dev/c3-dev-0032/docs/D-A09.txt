@@ -1,0 +1,10 @@
+From: Package lead 9 <lead9@example.invalid>
+Subject: A09 Energization - schedule input
+Sent: project day -2
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A09 (Energization) will take 12 days once it starts.
+A09 can only start after A07 is finished.
+A09 can only start after A08 is finished.
+

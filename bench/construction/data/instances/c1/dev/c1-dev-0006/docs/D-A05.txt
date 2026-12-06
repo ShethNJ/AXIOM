@@ -1,0 +1,9 @@
+From: Package lead 5 <lead5@example.invalid>
+Subject: A05 Busway install - schedule input
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A05 (Busway install) will take 11 days once it starts.
+A05 can only start after A01 is finished.
+

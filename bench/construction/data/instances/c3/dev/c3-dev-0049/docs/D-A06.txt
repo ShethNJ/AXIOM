@@ -1,0 +1,9 @@
+From: Package lead 6 <lead6@example.invalid>
+Subject: A06 Roofing - schedule input
+Sent: project day -6
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A06 (Roofing) will take 26 days once it starts.
+A06 can only start after A02 is finished.
+

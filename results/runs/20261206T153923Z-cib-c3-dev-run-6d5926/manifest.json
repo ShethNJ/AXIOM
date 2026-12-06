@@ -1,0 +1,64 @@
+{
+ "run_id": "20261206T153923Z-cib-c3-dev-run-6d5926",
+ "suite": "cib-c3",
+ "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
+ "git_commit": "953d446a6bacecbd3bbdab4657abddddbf1d0e91",
+ "harness_version": "harness-v1",
+ "harness_seed": 0,
+ "dry_run": false,
+ "models": {
+  "criticalpath-v5": {
+   "kind": "engine",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "oracle": {
+   "kind": "oracle",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "reference",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "claude-haiku-5-5+sandbox": {
+   "kind": "sandbox",
+   "vendor": "anthropic",
+   "api_model_id": "claude-haiku-5-5",
+   "tier": "lightweight",
+   "reasoning": {
+    "effort": "medium"
+   },
+   "max_tokens": 16000,
+   "max_steps": 15,
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "price_estimated": true,
+   "id_verified": false
+  }
+ },
+ "split": "dev",
+ "limit": null,
+ "n_items": 50,
+ "started_utc": "20261206T153923Z",
+ "max_retries": 2,
+ "timeout_s": 180,
+ "finished_utc": "20261206T153925Z",
+ "outcome_counts": {
+  "criticalpath-v5": {
+   "pass": 50
+  },
+  "oracle": {
+   "pass": 50
+  },
+  "claude-haiku-5-5+sandbox": {
+   "refused: no isolation available": 50
+  }
+ }
+}

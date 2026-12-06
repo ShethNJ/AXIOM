@@ -1,0 +1,2 @@
+Using only the documents, decide whether milestone M1 can be reached by its required project day. All durations, lags and dates are in whole project days; an activity starts as soon as all its predecessors (plus any waiting period) are finished and not before its stated earliest start day (never before day 0). Report: feasible (true/false), slip_days (days late, 0 if on time), and binding_chain (the activity ids, in order, of the chain that determines M1's earliest finish).
+Answer with JSON only: {"feasible": bool, "slip_days": int, "binding_chain": ["A01", ...]}

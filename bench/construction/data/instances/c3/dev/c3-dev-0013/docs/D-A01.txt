@@ -1,0 +1,9 @@
+From: Package lead 1 <lead1@example.invalid>
+Subject: A01 BMS points - schedule input
+Sent: project day -1
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A01 (BMS points) will take 12 days once it starts.
+A01 (BMS points) cannot start before project day 3.
+
