@@ -851,6 +851,87 @@
     }
    }
   },
+  "/api/jobs/{job_id}/advance": {
+   "post": {
+    "summary": "Advance",
+    "description": "The dispatch step. Every recorded approval is revalidated against the CURRENT plan hash immediately\nbefore sending; an approval of a plan that has since changed is invalidated and nothing is sent for it.\nHuman session (+X-CSRF) or X-Human-Token; refused in replay mode.",
+    "operationId": "advance_api_jobs__job_id__advance_post",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     },
+     {
+      "name": "x-csrf",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Csrf"
+      }
+     },
+     {
+      "name": "x-human-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Human-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdvanceIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdvanceOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/benchmarks": {
    "get": {
     "summary": "Benchmarks",
@@ -1340,6 +1421,136 @@
     ],
     "title": "ActionsOut"
    },
+   "AdvanceIn": {
+    "properties": {
+     "plan_hash_prefix": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Hash Prefix",
+      "description": "optional, informational: the plan the caller believes it is dispatching (first 8+ chars). The runtime decides from the CURRENT plan hash either way; the response says whether they match"
+     }
+    },
+    "type": "object",
+    "title": "AdvanceIn"
+   },
+   "AdvanceOut": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "step": {
+      "type": "integer",
+      "title": "Step"
+     },
+     "plan_hash_before": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Hash Before"
+     },
+     "plan_hash_after": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Hash After"
+     },
+     "approvals_consumed": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Approvals Consumed"
+     },
+     "dispatched": {
+      "type": "integer",
+      "title": "Dispatched"
+     },
+     "mailbox_messages": {
+      "type": "integer",
+      "title": "Mailbox Messages"
+     },
+     "duplicate_messages": {
+      "type": "integer",
+      "title": "Duplicate Messages"
+     },
+     "invalidated_approvals": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Invalidated Approvals"
+     },
+     "awaiting_approval": {
+      "type": "boolean",
+      "title": "Awaiting Approval"
+     },
+     "expected_plan_hash_prefix": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Plan Hash Prefix"
+     },
+     "plan_matches_expected": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Matches Expected"
+     },
+     "envelope": {
+      "$ref": "#/components/schemas/Envelope"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "job_id",
+     "status",
+     "step",
+     "plan_hash_before",
+     "plan_hash_after",
+     "approvals_consumed",
+     "dispatched",
+     "mailbox_messages",
+     "duplicate_messages",
+     "invalidated_approvals",
+     "awaiting_approval",
+     "envelope"
+    ],
+    "title": "AdvanceOut"
+   },
    "AnalyzerDiff": {
     "properties": {
      "n_changed": {
@@ -1468,6 +1679,17 @@
      "event_seq": {
       "type": "integer",
       "title": "Event Seq"
+     },
+     "dispatch": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dispatch"
      }
     },
     "additionalProperties": true,
@@ -2064,6 +2286,26 @@
       "title": "Rejected Approvals",
       "default": []
      },
+     "approved_awaiting_dispatch": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Approved Awaiting Dispatch",
+      "default": []
+     },
+     "dispatch": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dispatch"
+     },
      "updated_at": {
       "anyOf": [
        {
@@ -2354,6 +2596,11 @@
      "human_login_available": {
       "type": "boolean",
       "title": "Human Login Available",
+      "default": false
+     },
+     "login_token_consumed": {
+      "type": "boolean",
+      "title": "Login Token Consumed",
       "default": false
      }
     },
