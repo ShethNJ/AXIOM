@@ -16,7 +16,7 @@ from cpath.engine import certs, counterfactual, optimize, stn
 from cpath.engine.checker import verify_certificate, verify_optimality
 from cpath.project import new_run_id
 from cpath.registry import register_analyzer
-from cpath.schemas import (Budget, Buffer, Certificate, Deadline, Envelope, JobProgram, Lever, LeverEffect,
+from cpath.schemas import (Budget, Buffer, Deadline, Envelope, JobProgram, Lever, LeverEffect,
                            ProjectState, RecoverResult, RecoveryPlan)
 
 MAX_ENUM_LEVERS = optimize.MAX_ENUM_LEVERS
@@ -46,7 +46,14 @@ def unsupported_fields(state: ProjectState) -> list[str]:
     return out
 
 
+def invalid_levers(state: ProjectState) -> list[str]:
+    acts = {a.id for a in state.activities}
+    return [f"{lv.id} targets unknown activity {t}" for lv in state.levers for t, _ in stn.lever_effects(lv)
+            if t not in acts]
+
+
 def lever_effect(state: ProjectState, sched: stn.Schedule, m, lv: Lever) -> LeverEffect:
+    """Raises stn.PrecedenceCycleError if the lever makes the network contradictory (max lags)."""
     old = sched.ef[m.activity]
     new_sched = stn.compute_schedule(stn.apply_levers(state, [lv]))
     new = new_sched.ef[m.activity]
@@ -108,7 +115,10 @@ def add_synergy(state: ProjectState, m, effects: list[LeverEffect], partners: li
         for q in partners:
             if q.id == lv.id or not _compatible((lv, q)):
                 continue
-            pair = old - stn.compute_schedule(stn.apply_levers(state, [lv, q])).ef[m.activity]
+            try:
+                pair = old - stn.compute_schedule(stn.apply_levers(state, [lv, q])).ef[m.activity]
+            except stn.PrecedenceCycleError:
+                continue
             extra = pair - (gains.get(q.id, 0) + e.days_gained)
             if extra > 0 and (best is None or extra > best[0]):
                 best = (extra, q, pair)
@@ -176,7 +186,7 @@ class RecoverAnalyzer:
     def run(self, state: ProjectState, job: Optional[JobProgram] = None) -> Envelope:
         if not state.milestones:
             return _needs_human(self.name, "the project has no milestone to recover", {})
-        unsupported = unsupported_fields(state)
+        unsupported = unsupported_fields(state) + invalid_levers(state)
         if unsupported:
             return _needs_human(self.name, "unsupported: " + "; ".join(unsupported), {"unsupported": unsupported})
         try:
@@ -197,7 +207,13 @@ class RecoverAnalyzer:
         required = deadlines[primary]
         old = sched.ef[m.activity]
 
-        effects = [lever_effect(state, sched, m, lv) for lv in state.levers]
+        effects = []
+        contradictory: dict[str, str] = {}
+        for lv in state.levers:
+            try:
+                effects.append(lever_effect(state, sched, m, lv))
+            except stn.PrecedenceCycleError as e:  # reported, never given a made-up gain
+                contradictory[lv.id] = f"applying {lv.id} alone makes the network contradictory: {e}"
         res = optimize.optimize(state, deadlines, max_usd)
         avail = [state.lever(i) for i in res["candidates"]]
         partners = [state.lever(i) for i in res["chosen"]] if res["status"] == "optimal" else avail
@@ -261,6 +277,7 @@ class RecoverAnalyzer:
             "best_reachable": pub["best_reachable"], "cheapest_ignoring_budget": pub["cheapest_ignoring_budget"],
             "optimality": opt_cert.model_dump() if opt_cert else None,
             "optimality_scope": pub.get("optimality_scope", ""), "counterfactuals": cf,
+            "contradictory_levers": contradictory,
         })
         checks = []
         for e in effects:

@@ -302,3 +302,24 @@ def test_vectorised_matches_stn_and_certificates_verify():
                     c = sum(optimize.lever_price(st.lever(i), st.today) for i in ids)
                     best = c if best is None else min(best, c)
             assert best == pytest.approx(r.best_plan.cost_usd)
+
+
+def test_lever_that_breaks_a_max_lag_coupling():
+    """Crashing A below 4 days breaks 'A starts within 6 d of P' + 'B starts when A finishes' + 'B >= P + 10'."""
+    st = ProjectState(
+        project_id="ml", name="max lag (synthetic)", day0_date="2026-12-07",
+        activities=[Activity(id="P", name="P", duration=Duration(nominal_days=4), release_day=0),
+                    Activity(id="A", name="A", duration=Duration(nominal_days=5)),
+                    Activity(id="B", name="B", duration=Duration(nominal_days=2))],
+        precedences=[Precedence(before="P", after="A", max_lag_days=6), Precedence(before="P", after="B", lag_days=10),
+                     Precedence(before="A", after="B", max_lag_days=0)],
+        milestones=[Milestone(id="M", name="M", activity="B", required_day=15)],
+        levers=[_lv("L", "A", 2, 100), _lv("L2", "P", 1, 500)])
+    sched = stn.compute_schedule(st)
+    assert (sched.es["A"], sched.ef["B"]) == (9, 16)
+    env, r = _run(st)
+    assert r.best_plan.lever_ids == ["L2"] and r.best_plan.new_earliest_day == 15
+    assert "L" in env.result["contradictory_levers"] and [e.lever_id for e in r.effects] == ["L2"]
+    cert = OptimalityCertificate.model_validate(env.result["optimality"])
+    assert {tuple(x.levers): x.reason for x in cert.preceding} == {(): "deadline", ("L",): "contradiction"}
+    assert verify_optimality(cert, st).passed and all(v.passed for v in env.checks)
