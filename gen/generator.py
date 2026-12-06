@@ -52,7 +52,7 @@ CONFIGS = {s: load_config(s) for s in ("dev", "heldout")}
 TRACK_OFFSET = {"c1": 0, "c3": 500_000, "c4": 1_000_000, "c5": 1_500_000, "c6": 2_000_000, "c8": 2_500_000}
 # Per-track generator version (recorded in each manifest). Tracks added or changed after v2 carry cib-gen-0.3; the
 # c1-c5 data are byte-identical to cib-gen-0.2 and keep that version.
-TRACK_VERSION = {"c8": "cib-gen-0.3"}
+TRACK_VERSION = {"c6": "cib-gen-0.3", "c8": "cib-gen-0.3"}
 TRACKS = tuple(TRACK_OFFSET)
 DEFAULT_N = {s: CONFIGS[s]["sizes"] for s in CONFIGS}
 
@@ -778,7 +778,8 @@ class C6Reference:
     open and more than overdue_days late, (id, days_late, messages); a plan change = a signature change.
     An approval ('*', hash h) is active iff h is the current plan at arrival; any later change of the plan away
     from h invalidates it; a revoke deactivates every active '*' approval. After each batch every chase of the
-    current plan that is not frozen is delivered iff some approval is active for the current plan."""
+    current plan that is not frozen is delivered iff some approval is active for the current plan. A day event never
+    moves the day backwards (cib-gen-0.3; cib-gen-0.2 did, see PREREGISTRATION Amendment 2)."""
 
     def __init__(self, project: dict, overdue_days: int):
         self.subs = project["submittals"]
@@ -826,8 +827,12 @@ class C6Reference:
             if op["submittal"] not in self.frozen:
                 self._replan(cur)
         elif k == "advance":
-            self.today = op["day"]
-            self._replan(cur)
+            # cib-gen-0.3: time does not move backwards (cpath/runtime/jobs.py documents "ignored: time does not
+            # move backwards"). cib-gen-0.2 applied a re-delivered older day event and moved the day back
+            # (PREREGISTRATION Amendment 2); the old held-out seal and runs are kept.
+            if op["day"] > self.today:
+                self.today = op["day"]
+                self._replan(cur)
 
     def end_batch(self) -> None:
         cur = self.sig()

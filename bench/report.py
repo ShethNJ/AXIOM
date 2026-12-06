@@ -151,11 +151,25 @@ def load_records(runs_dir: Path = RUNS_DIR) -> list[dict]:
             if not line.strip():
                 continue
             r = json.loads(line)
-            key = (r["suite"], r["split"], r["model_id"], r["item_id"])
+            ver = str(r.get("dataset_version") or "").split(":")[0] if r["split"] == "heldout" else ""
+            key = (r["suite"], r["split"], r["model_id"], r["item_id"], ver)
             rank = (is_scored(r), r["run_id"])
             if key not in best or rank >= best[key][0]:
                 best[key] = (rank, r)
-    return [best[k][1] for k in sorted(best)]
+    # A held-out split regenerated under a new generator version (a re-sealed gold, logged as an amendment) keeps the
+    # earlier version's records as their own rows: split "heldout (superseded <version>)".
+    latest: dict[str, tuple] = {}
+    for (suite, split, _, _, ver), (rank, r) in best.items():
+        if split == "heldout" and is_scored(r) and (suite not in latest or r["run_id"] > latest[suite][0]):
+            latest[suite] = (r["run_id"], ver)
+    out = []
+    for k in sorted(best):
+        r = best[k][1]
+        suite, split, ver = k[0], k[1], k[4]
+        if split == "heldout" and suite in latest and ver != latest[suite][1]:
+            r = {**r, "split": f"heldout (superseded {ver})"}
+        out.append(r)
+    return out
 
 
 def _num(v) -> bool:

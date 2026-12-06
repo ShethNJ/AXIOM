@@ -289,3 +289,12 @@ def test_c8_mandatory_critical_fact_is_required_even_when_todays_plan_is_empty()
     assert "F-AMB2" in res["critical"] and st.fact("F-AMB2").mandatory_verification
     req = {r["fact_id"] for r in va.required_verifications(st, res["todays_plan"]["lever_ids"])}
     assert "F-AMB2" in req
+
+
+def test_c6_reference_time_never_moves_backwards():
+    """cib-gen-0.3 fix (PREREGISTRATION Amendment 2 / 4): a re-delivered older day event is ignored."""
+    ref = G.C6Reference({"submittals": [{"id": "S1", "status": "open", "due_day": 0}], "today": 0}, 0)
+    ref.apply({"kind": "advance", "day": 5})
+    ref.apply({"kind": "advance", "day": 2})
+    assert ref.today == 5
+    assert G.TRACK_VERSION["c6"] == "cib-gen-0.3"
