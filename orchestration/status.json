@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-06T21:00+05:30",
+  "deadline": "2026-12-06T23:45+05:30 (Devpost Round 1; no extension found)",
+  "freeze": "22:05 handoffs, 22:30 feature freeze, 23:15 submit",
+  "orchestrator": {"model": "claude-opus-5-5", "effort": "high (.claude/settings.json)"},
+  "inference_keys": "none present -> model baselines pending",
+  "tasks": [
+    {"id": "T0", "owner": "H1", "title": "Tier 0 foundation (engine, certificates, recovery, runtime, MCP, UI, demo)", "deps": [], "acceptance": "check.py GREEN, demo-verify 75/75", "status": "done", "commit": "d1f379c"},
+    {"id": "V1", "owner": "wD-risk", "title": "stochastic sampler (CRN), P(on time) P50/P90, chance-constrained recovery, frontier, Risk panel", "deps": ["T0"], "acceptance": "tests/test_risk.py hand cases + exact-enumeration agreement", "status": "running", "commit": null},
+    {"id": "V2", "owner": "wE-voi", "title": "act/ask/reserve/wait one-step policy, rank_questions, dont-chase, Ask/Reserve panels", "deps": ["T0"], "acceptance": "v5 worked example reproduced exactly", "status": "running", "commit": null},
+    {"id": "DATA2", "owner": "wC-data", "title": "Project Alpha uncertainty, questions, freight option with reservation, LD fact", "deps": ["T0"], "acceptance": "DEMO_SPEC nominal numbers unchanged, check GREEN", "status": "running", "commit": null},
+    {"id": "ORACLE", "owner": "wH-oracle", "title": "independent STN/recovery oracle + expectimax reference + cross-check tests", "deps": ["T0"], "acceptance": "agrees with engine on Project Alpha + random networks", "status": "running", "commit": null},
+    {"id": "PUB", "owner": "wJ-public", "title": "public benchmark adapters (TCP, Natural Plan, SCHEDBench) + deterministic runs", "deps": [], "acceptance": "official eval semantics, results saved", "status": "running", "commit": null},
+    {"id": "HARN", "owner": "wK-harness", "title": "multi-model harness, models.yaml, preregistration, report, CIB C1/C3 generator", "deps": [], "acceptance": "dry run records every required field; model runs marked pending", "status": "running", "commit": null},
+    {"id": "DOCS", "owner": "wL-docs", "title": "ARCHITECTURE, CONTRACT, LIMITATIONS, RESEARCH (verified citations), VIDEO_SCRIPT, tasks.py, MCP client example", "deps": ["T0"], "acceptance": "MCP client example calls server over stdio", "status": "running", "commit": null},
+    {"id": "REVIEW", "owner": "next free worker", "title": "independent math/runtime review: failing tests + REVIEW.md", "deps": ["T0"], "acceptance": "findings classified critical/major/minor", "status": "queued", "commit": null},
+    {"id": "INTEG", "owner": "H1", "title": "merge, dispatch routes, demo panels, demo-verify, README, deck, fresh clone", "deps": ["V1", "V2", "DATA2"], "acceptance": "check GREEN on fresh clone", "status": "queued", "commit": null}
+  ]
+}

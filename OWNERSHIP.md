@@ -9,3 +9,12 @@
 | W-F UI | cpath/ui/**, cpath/demo.py, README.md, tests/test_ui.py |
 | R-CODEX (Codex, GPT-6.2 xhigh) | REVIEW_CODEX.md only: adversarial review of cpath/engine/** and cpath/runtime/** ("find bugs, write reproducers, don't fix") |
 | R-GEMINI (Gemini, Neon) | REVIEW_GEMINI.md only: consistency review of DEMO_SPEC.md vs demo data, DATA.md, deck/deck.md, README.md |
+
+## Phase B wave (21:00 IST, one git worktree each under C:/dev/wt/<name>, branch w/<name>)
+- wD-risk: cpath/engine/stochastic.py, cpath/engine/chance.py, cpath/analyzers/risk.py, cpath/ui/panels/risk.py, cpath/checkers/risk_checks.py, tests/test_risk.py
+- wE-voi: cpath/engine/voi.py, cpath/analyzers/ask.py, cpath/ui/panels/ask.py, tests/test_voi.py
+- wC-data: demo/** , DATA.md, PRIORS.md, tests/test_demo_data.py
+- wH-oracle: gen/** , tests/test_oracle.py
+- wJ-public: bench/public/** , BENCHMARKS.md, tests/test_public_bench.py, results/public/**
+- wK-harness: bench/run.py, bench/report.py, bench/baseline.py, bench/sandbox_agent.py, bench/models.yaml, bench/PREREGISTRATION.md, bench/providers.py, bench/construction/** , tests/test_harness.py, results/runs/**
+- wL-docs: ARCHITECTURE.md, CONTRACT.md, LIMITATIONS.md, RESEARCH.md, VIDEO_SCRIPT.md, tasks.py, Makefile, examples/** , tests/test_examples.py
