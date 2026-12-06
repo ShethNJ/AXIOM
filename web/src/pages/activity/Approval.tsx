@@ -40,12 +40,12 @@ function errorView(err: unknown): {
     if (err.status === 401)
       return {
         title: "HTTP 401: no human session",
-        body: `${reason}. Log in with the one-time token above, then approve.`,
+        body: `${reason}. Sign in with the one-time token, then approve.`,
       };
     if (err.status === 403)
       return {
         title: "HTTP 403: refused",
-        body: `${reason}. If the page was reloaded after logging in, its in-memory CSRF value is gone: log out and log in again with a new token.`,
+        body: `${reason}. If the page was reloaded after logging in, its in-memory CSRF value is gone: sign out and sign in again with a new token.`,
       };
     if (err.status === 409)
       return {
@@ -171,7 +171,7 @@ export function ApprovalPanel({
   const why = blockedReason
     ? blockedReason
     : !canApprove
-      ? "Log in with the one-time token first."
+      ? "Sign in with the one-time token first."
       : typed.length > 0 && !matches
         ? `The ${PREFIX_LEN} characters typed do not match the start of the current plan hash.`
         : null;

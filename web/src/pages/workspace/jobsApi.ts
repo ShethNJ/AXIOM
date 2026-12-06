@@ -64,7 +64,13 @@ export interface PlanDiff {
 export interface PendingApproval {
   plan_hash: string;
   plan_diff?: PlanDiff | null;
-  actions: { action_id: string; to?: string; subject?: string; body?: string; [k: string]: unknown }[];
+  actions: {
+    action_id: string;
+    to?: string;
+    subject?: string;
+    body?: string;
+    [k: string]: unknown;
+  }[];
   already_committed?: string[];
   how_to_approve?: string;
   [extra: string]: unknown;
@@ -215,38 +221,108 @@ export const jobsApi = {
   compile: (text: string) => apiPost<CompileOut>("/api/compile", { text }),
   run: (text: string) => apiPost<JobOut>("/api/jobs", { text }),
   list: (s?: AbortSignal) => apiGet<JobSummary[]>("/api/jobs", s),
-  detail: (id: string, s?: AbortSignal) => apiGet<JobDetail>(`/api/jobs/${enc(id)}`, s),
-  events: (id: string, s?: AbortSignal) => apiGet<EventsOut>(`/api/jobs/${enc(id)}/events`, s),
-  actions: (id: string, s?: AbortSignal) => apiGet<ActionsOut>(`/api/jobs/${enc(id)}/actions`, s),
-  outbox: (id: string, s?: AbortSignal) => apiGet<OutboxOut>(`/api/jobs/${enc(id)}/outbox`, s),
-  restart: (id: string, body: { crash_step?: number; mode?: "after" | "before" }) =>
-    apiPost<RestartOut>(`/api/jobs/${enc(id)}/restart`, body),
-  inject: (id: string, body: { kind: string; day?: number; payload: Record<string, unknown> }) =>
-    apiPost<EventOut>(`/api/jobs/${enc(id)}/events`, body),
+  detail: (id: string, s?: AbortSignal) =>
+    apiGet<JobDetail>(`/api/jobs/${enc(id)}`, s),
+  events: (id: string, s?: AbortSignal) =>
+    apiGet<EventsOut>(`/api/jobs/${enc(id)}/events`, s),
+  actions: (id: string, s?: AbortSignal) =>
+    apiGet<ActionsOut>(`/api/jobs/${enc(id)}/actions`, s),
+  outbox: (id: string, s?: AbortSignal) =>
+    apiGet<OutboxOut>(`/api/jobs/${enc(id)}/outbox`, s),
+  restart: (
+    id: string,
+    body: { crash_step?: number; mode?: "after" | "before" },
+  ) => apiPost<RestartOut>(`/api/jobs/${enc(id)}/restart`, body),
+  inject: (
+    id: string,
+    body: { kind: string; day?: number; payload: Record<string, unknown> },
+  ) => apiPost<EventOut>(`/api/jobs/${enc(id)}/events`, body),
   session: (s?: AbortSignal) => apiGet<SessionOut>("/api/session", s),
   samples: (s?: AbortSignal) => apiGet<SamplesOut>("/api/evidence/samples", s),
 };
 
-export const useJobs = () => useQuery({ queryKey: jobKeys.all(), queryFn: ({ signal }) => jobsApi.list(signal), staleTime: 5_000 });
+export const useJobs = () =>
+  useQuery({
+    queryKey: jobKeys.all(),
+    queryFn: ({ signal }) => jobsApi.list(signal),
+    staleTime: 5_000,
+  });
 export const useJob = (id: string | null) =>
-  useQuery({ queryKey: jobKeys.detail(id ?? ""), queryFn: ({ signal }) => jobsApi.detail(id!, signal), enabled: !!id, staleTime: 5_000 });
+  useQuery({
+    queryKey: jobKeys.detail(id ?? ""),
+    queryFn: ({ signal }) => jobsApi.detail(id!, signal),
+    enabled: !!id,
+    staleTime: 5_000,
+  });
 export const useJobEvents = (id: string | null) =>
-  useQuery({ queryKey: jobKeys.events(id ?? ""), queryFn: ({ signal }) => jobsApi.events(id!, signal), enabled: !!id, staleTime: 5_000 });
+  useQuery({
+    queryKey: jobKeys.events(id ?? ""),
+    queryFn: ({ signal }) => jobsApi.events(id!, signal),
+    enabled: !!id,
+    staleTime: 5_000,
+  });
 export const useJobActions = (id: string | null) =>
-  useQuery({ queryKey: jobKeys.actions(id ?? ""), queryFn: ({ signal }) => jobsApi.actions(id!, signal), enabled: !!id, staleTime: 5_000 });
+  useQuery({
+    queryKey: jobKeys.actions(id ?? ""),
+    queryFn: ({ signal }) => jobsApi.actions(id!, signal),
+    enabled: !!id,
+    staleTime: 5_000,
+  });
 export const useJobOutbox = (id: string | null) =>
-  useQuery({ queryKey: jobKeys.outbox(id ?? ""), queryFn: ({ signal }) => jobsApi.outbox(id!, signal), enabled: !!id, staleTime: 5_000 });
+  useQuery({
+    queryKey: jobKeys.outbox(id ?? ""),
+    queryFn: ({ signal }) => jobsApi.outbox(id!, signal),
+    enabled: !!id,
+    staleTime: 5_000,
+  });
 export const useSession = (enabled = true) =>
-  useQuery({ queryKey: jobKeys.session(), queryFn: ({ signal }) => jobsApi.session(signal), enabled, staleTime: 0, retry: false });
-export const useEvidenceSamples = () => useQuery({ queryKey: jobKeys.samples(), queryFn: ({ signal }) => jobsApi.samples(signal) });
+  useQuery({
+    queryKey: jobKeys.session(),
+    queryFn: ({ signal }) => jobsApi.session(signal),
+    enabled,
+    staleTime: 0,
+    retry: false,
+  });
+export const useEvidenceSamples = () =>
+  useQuery({
+    queryKey: jobKeys.samples(),
+    queryFn: ({ signal }) => jobsApi.samples(signal),
+  });
 
 /** The checks that verify each primitive of the program: cpath.dispatch.check_all names a verdict after the
  * primitive type (or "primitive:<type>" when no checker is registered). Everything else is an engine check. */
-export function verdictsByPrimitive(program: JobProgram | null | undefined, checks: Verdict[] | null | undefined) {
+export function verdictsByPrimitive(
+  program: JobProgram | null | undefined,
+  checks: Verdict[] | null | undefined,
+) {
   const all = checks ?? [];
   const types = new Set((program?.constraints ?? []).map((c) => c.type));
-  const matches = (v: Verdict, t: string) => v.check === t || v.check === `primitive:${t}`;
-  const perPrimitive = (program?.constraints ?? []).map((c) => ({ primitive: c, verdicts: all.filter((v) => matches(v, c.type)) }));
+  const matches = (v: Verdict, t: string) =>
+    v.check === t || v.check === `primitive:${t}`;
+  const perPrimitive = (program?.constraints ?? []).map((c) => ({
+    primitive: c,
+    verdicts: all.filter((v) => matches(v, c.type)),
+  }));
   const engine = all.filter((v) => ![...types].some((t) => matches(v, t)));
   return { perPrimitive, engine };
+}
+
+const PRIORITY: Record<string, number> = {
+  waiting_approval: 0,
+  needs_human: 1,
+};
+
+/** The job to open when none is chosen: one waiting for a person first, then the chase job (the one with an approval
+ * story), then the most recently updated. Never invents a job: undefined when the list is empty. */
+export function mostRelevantJob(
+  jobs: JobSummary[] | undefined,
+): string | undefined {
+  if (!jobs?.length) return undefined;
+  const rank = (j: JobSummary) =>
+    PRIORITY[j.status] ?? (j.objective === "chase" ? 2 : 3);
+  return [...jobs].sort(
+    (a, b) =>
+      rank(a) - rank(b) ||
+      String(b.updated_at ?? "").localeCompare(String(a.updated_at ?? "")),
+  )[0].job_id;
 }

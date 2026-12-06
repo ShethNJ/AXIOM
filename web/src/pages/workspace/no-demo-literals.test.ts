@@ -5,14 +5,33 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const ROOTS = ["src/pages/workspace", "src/pages/activity", "src/pages/evidence", "src/pages/research"];
-const FORBIDDEN = [/\b13000\b/, /\b13,000\b/, /\b59500\b/, /\b59,500\b/, /\b48620\b/, /\b48,620\b/, /\b0\.325\b/, /\b0\.944\b/, /\b0\.3202\b/];
+const ROOTS = [
+  "src/pages/workspace",
+  "src/pages/activity",
+  "src/pages/evidence",
+  "src/pages/research",
+];
+const FORBIDDEN = [
+  /\b13000\b/,
+  /\b13,000\b/,
+  /\b59500\b/,
+  /\b59,500\b/,
+  /\b48620\b/,
+  /\b48,620\b/,
+  /\b0\.325\b/,
+  /\b0\.944\b/,
+  /\b0\.3202\b/,
+];
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) return f === "__fixtures__" ? [] : files(p);
-    return /\.(ts|tsx)$/.test(f) && !/\.test\.tsx?$/.test(f) && f !== "test-utils.tsx" ? [p] : [];
+    return /\.(ts|tsx)$/.test(f) &&
+      !/\.test\.tsx?$/.test(f) &&
+      f !== "test-utils.tsx"
+      ? [p]
+      : [];
   });
 }
 
@@ -22,7 +41,11 @@ describe("no demo numbers in wUI-pages source", () => {
     expect(list.length).toBeGreaterThan(0);
     for (const f of list) {
       const text = readFileSync(f, "utf-8");
-      for (const re of FORBIDDEN) expect({ file: f, hit: re.test(text) }).toEqual({ file: f, hit: false });
+      for (const re of FORBIDDEN)
+        expect({ file: f, hit: re.test(text) }).toEqual({
+          file: f,
+          hit: false,
+        });
     }
   });
 });

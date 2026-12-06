@@ -18,21 +18,50 @@ export function RawValue({
   className?: string;
 }): ReactNode {
   if (value === null || value === undefined) {
-    return <span className={cn("font-mono text-xs text-fg-subtle", className)}>{value === null ? "null" : "undefined"}</span>;
+    return (
+      <span className={cn("font-mono text-xs text-fg-subtle", className)}>
+        {value === null ? "null" : "undefined"}
+      </span>
+    );
   }
-  if (typeof value === "number") return <Num value={value} unit="none" source={source} className={cn("font-mono text-xs", className)} />;
-  if (typeof value === "boolean") return <span className={cn("font-mono text-xs", className)}>{String(value)}</span>;
-  if (typeof value === "string") return <span className={cn("break-words text-xs", className)}>{value}</span>;
+  if (typeof value === "number")
+    return (
+      <Num
+        value={value}
+        unit="none"
+        source={source}
+        className={cn("font-mono text-xs", className)}
+      />
+    );
+  if (typeof value === "boolean")
+    return (
+      <span className={cn("font-mono text-xs", className)}>
+        {String(value)}
+      </span>
+    );
+  if (typeof value === "string")
+    return (
+      <span className={cn("break-words text-xs", className)}>{value}</span>
+    );
   if (Array.isArray(value)) {
-    if (value.length === 0) return <span className="font-mono text-xs text-fg-subtle">[]</span>;
-    if (value.every((v) => v === null || ["string", "number", "boolean"].includes(typeof v))) {
+    if (value.length === 0)
+      return <span className="font-mono text-xs text-fg-subtle">[]</span>;
+    if (
+      value.every(
+        (v) => v === null || ["string", "number", "boolean"].includes(typeof v),
+      )
+    ) {
       return (
         <span className={cn("text-xs", className)}>
           [
           {value.map((v, i) => (
             <span key={i}>
               {i > 0 && ", "}
-              <RawValue value={v} source={`${source}[${i}]`} depth={depth + 1} />
+              <RawValue
+                value={v}
+                source={`${source}[${i}]`}
+                depth={depth + 1}
+              />
             </span>
           ))}
           ]
@@ -40,11 +69,18 @@ export function RawValue({
       );
     }
     return (
-      <Collapsible label={`${value.length} item${value.length === 1 ? "" : "s"}`} open={depth < 1}>
+      <Collapsible
+        label={`${value.length} item${value.length === 1 ? "" : "s"}`}
+        open={depth < 1}
+      >
         <ol className="flex flex-col gap-1 border-l border-border pl-3">
           {value.map((v, i) => (
             <li key={i} className="text-xs">
-              <RawValue value={v} source={`${source}[${i}]`} depth={depth + 1} />
+              <RawValue
+                value={v}
+                source={`${source}[${i}]`}
+                depth={depth + 1}
+              />
             </li>
           ))}
         </ol>
@@ -53,7 +89,8 @@ export function RawValue({
   }
   if (typeof value === "object") {
     const entries = Object.entries(value as Record<string, unknown>);
-    if (entries.length === 0) return <span className="font-mono text-xs text-fg-subtle">{"{}"}</span>;
+    if (entries.length === 0)
+      return <span className="font-mono text-xs text-fg-subtle">{"{}"}</span>;
     const body = (
       <dl
         className={cn(
@@ -72,12 +109,28 @@ export function RawValue({
         ))}
       </dl>
     );
-    return depth < 2 ? body : <Collapsible label={`${entries.length} field${entries.length === 1 ? "" : "s"}`}>{body}</Collapsible>;
+    return depth < 2 ? (
+      body
+    ) : (
+      <Collapsible
+        label={`${entries.length} field${entries.length === 1 ? "" : "s"}`}
+      >
+        {body}
+      </Collapsible>
+    );
   }
   return <span className="font-mono text-xs">{String(value)}</span>;
 }
 
-function Collapsible({ label, open, children }: { label: string; open?: boolean; children: ReactNode }) {
+function Collapsible({
+  label,
+  open,
+  children,
+}: {
+  label: string;
+  open?: boolean;
+  children: ReactNode;
+}) {
   return (
     <details open={open} className="group">
       <summary className="cursor-pointer select-none font-mono text-2xs text-fg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-ring">
@@ -101,10 +154,17 @@ export function UnknownFields({
   title?: string;
 }) {
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
-  const rest = Object.fromEntries(Object.entries(obj as Record<string, unknown>).filter(([k]) => !known.includes(k)));
+  const rest = Object.fromEntries(
+    Object.entries(obj as Record<string, unknown>).filter(
+      ([k]) => !known.includes(k),
+    ),
+  );
   if (Object.keys(rest).length === 0) return null;
   return (
-    <details className="rounded-md border border-border bg-surface-2/40 px-3 py-2" data-testid="unknown-fields">
+    <details
+      className="rounded-md border border-border bg-surface-2/40 px-3 py-2"
+      data-testid="unknown-fields"
+    >
       <summary className="cursor-pointer text-xs font-medium text-fg-muted focus-visible:outline-2 focus-visible:outline-ring">
         {title}: {Object.keys(rest).join(", ")}
       </summary>

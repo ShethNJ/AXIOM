@@ -13,7 +13,7 @@ interface MetaLogin {
 export function useSessionBlock(replay: boolean): string | null | undefined {
   const meta = useMeta();
   if (replay)
-    return "Replay mode: this is a recording, not a live backend. Nobody can log in or approve from a replay.";
+    return "Replay mode: you are viewing a recording. Nobody can sign in, approve or send anything from a replay; the story above shows what happened when it was recorded.";
   if (meta.isLoading) return undefined;
   return null;
 }
@@ -23,8 +23,8 @@ export function useLoginHint(): string | null {
   const meta = useMeta();
   const m = (meta.data ?? {}) as MetaLogin;
   if (m.login_token_consumed === true)
-    return "This backend's one-time login token has already been used. If that was not you in this browser, restart python -m cpath.cli serve for a new token.";
+    return "This server's one-time sign-in token has already been used. If that was not you in this browser, restart the server for a new token.";
   if (m.human_login_available === false)
-    return "This backend reports no one-time login token (it may have been started with python -m cpath.api). Start it with python -m cpath.cli serve, which prints the token in its terminal.";
+    return "This server has no sign-in token. Start it with python -m cpath.cli serve, which prints one in its terminal.";
   return null;
 }

@@ -19,7 +19,8 @@ export interface Reply {
   status?: number;
   body: unknown;
 }
-export type Handler = Reply | ((init: RequestInit | undefined, url: string) => Reply);
+export type Handler =
+  Reply | ((init: RequestInit | undefined, url: string) => Reply);
 
 export interface FetchCall {
   method: string;
@@ -32,7 +33,12 @@ export interface FetchCall {
 export function mockFetch(routes: Record<string, Handler>) {
   const calls: FetchCall[] = [];
   const fn = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.pathname : input.url;
+    const url =
+      typeof input === "string"
+        ? input
+        : input instanceof URL
+          ? input.pathname
+          : input.url;
     const path = url.split("?")[0];
     const method = (init?.method ?? "GET").toUpperCase();
     let body: unknown = undefined;
@@ -43,17 +49,40 @@ export function mockFetch(routes: Record<string, Handler>) {
         body = init.body;
       }
     }
-    calls.push({ method, url, body, headers: (init?.headers as Record<string, string>) ?? {} });
-    const h = routes[`${method} ${path}`] ?? (method === "GET" ? routes[path] : undefined);
-    const reply: Reply = h === undefined ? { status: 404, body: { detail: "Not Found" } } : typeof h === "function" ? h(init, url) : h;
-    return new Response(JSON.stringify(reply.body), { status: reply.status ?? 200, headers: { "content-type": "application/json" } });
+    calls.push({
+      method,
+      url,
+      body,
+      headers: (init?.headers as Record<string, string>) ?? {},
+    });
+    const h =
+      routes[`${method} ${path}`] ??
+      (method === "GET" ? routes[path] : undefined);
+    const reply: Reply =
+      h === undefined
+        ? { status: 404, body: { detail: "Not Found" } }
+        : typeof h === "function"
+          ? h(init, url)
+          : h;
+    return new Response(JSON.stringify(reply.body), {
+      status: reply.status ?? 200,
+      headers: { "content-type": "application/json" },
+    });
   });
   vi.stubGlobal("fetch", fn);
   return { fn, calls };
 }
 
-export function renderPage(ui: ReactElement, { route = "/" }: { route?: string } = {}) {
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity }, mutations: { retry: false } } });
+export function renderPage(
+  ui: ReactElement,
+  { route = "/" }: { route?: string } = {},
+) {
+  const qc = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false, staleTime: Infinity },
+      mutations: { retry: false },
+    },
+  });
   return render(
     <QueryClientProvider client={qc}>
       <TooltipProvider>
@@ -68,15 +97,29 @@ export function renderPage(ui: ReactElement, { route = "/" }: { route?: string }
  * the real client resolves /replay/<file> through the manifest; this serves those files from disk.
  */
 export async function mockReplayFetch() {
-  const files = import.meta.glob("/public/replay/**/*.json", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+  const files = import.meta.glob("/public/replay/**/*.json", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }) as Record<string, string>;
   const calls: string[] = [];
   const fn = vi.fn(async (input: RequestInfo | URL) => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.pathname : input.url;
+    const url =
+      typeof input === "string"
+        ? input
+        : input instanceof URL
+          ? input.pathname
+          : input.url;
     calls.push(url);
     const rel = url.split("?")[0].replace(/^.*?\/replay\//, "");
-    const text = url.includes("/replay/") ? files[`/public/replay/${rel}`] : undefined;
+    const text = url.includes("/replay/")
+      ? files[`/public/replay/${rel}`]
+      : undefined;
     if (text === undefined) return new Response("not found", { status: 404 });
-    return new Response(text, { status: 200, headers: { "content-type": "application/json" } });
+    return new Response(text, {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
   });
   vi.stubGlobal("fetch", fn);
   window.sessionStorage.setItem("cp-replay", "1");

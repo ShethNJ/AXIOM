@@ -16,7 +16,12 @@ const FIELD_UNITS: Record<string, Record<string, Unit>> = {
   window: { earliest: "day", latest: "day" },
 };
 
-const TRIGGER_UNITS: Record<string, Unit> = { p_on_time: "prob", float_days: "days", expected_days_late: "days", cost_to_target: "usd" };
+const TRIGGER_UNITS: Record<string, Unit> = {
+  p_on_time: "prob",
+  float_days: "days",
+  expected_days_late: "days",
+  cost_to_target: "usd",
+};
 
 const PRIMITIVE_LABEL: Record<string, string> = {
   deadline: "Deadline",
@@ -34,12 +39,19 @@ const PRIMITIVE_LABEL: Record<string, string> = {
 };
 
 function unitFor(p: Primitive, field: string): Unit | null {
-  if (p.type === "trigger" && field === "threshold") return TRIGGER_UNITS[String(p.metric)] ?? "none";
+  if (p.type === "trigger" && field === "threshold")
+    return TRIGGER_UNITS[String(p.metric)] ?? "none";
   return FIELD_UNITS[p.type]?.[field] ?? null;
 }
 
 /** One typed constraint of a JobProgram, every field shown; numbers via <Num> with the field's unit. */
-export function PrimitiveFields({ p, source }: { p: Primitive; source: string }) {
+export function PrimitiveFields({
+  p,
+  source,
+}: {
+  p: Primitive;
+  source: string;
+}) {
   const fields = Object.entries(p).filter(([k]) => k !== "type");
   return (
     <div className="flex min-w-0 flex-col gap-1">
@@ -58,7 +70,11 @@ export function PrimitiveFields({ p, source }: { p: Primitive; source: string })
                 <dt className="font-mono text-2xs text-fg-muted">{k}</dt>
                 <dd className="min-w-0">
                   {unit && (typeof v === "number" || v === null) ? (
-                    <Num value={v as number | null} unit={unit} source={`${source}.${k}`} />
+                    <Num
+                      value={v as number | null}
+                      unit={unit}
+                      source={`${source}.${k}`}
+                    />
                   ) : (
                     <RawValue value={v} source={`${source}.${k}`} depth={1} />
                   )}

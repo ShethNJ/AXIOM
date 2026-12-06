@@ -44,23 +44,38 @@ describe("Activity & Approvals in replay mode (recorded fixtures)", () => {
     expect(screen.queryByRole("button", { name: /Approve plan/ })).toBeNull();
   });
 
-  it("renders the recorded story read-only: stale dispatch sends nothing, the approved dispatch sends once, no duplicates", async () => {
+  it("opens the chase job by itself and tells its story: approve, new email voids it, nothing sent, re-approve, sent once, restart", async () => {
     const { calls } = await mockReplayFetch();
-    renderPage(<ActivityPage />, { route: "/activity?job=replay-chase" });
-    const story = await screen.findByTestId(
-      "recorded-story",
-      {},
-      { timeout: 5000 },
-    );
+    renderPage(<ActivityPage />, { route: "/activity" });
+    const story = await screen.findByTestId("job-story", {}, { timeout: 8000 });
     const steps = within(story).getAllByTestId("story-step");
-    const labels = steps.map((s) => s.textContent ?? "");
-    const stale = steps[labels.findIndex((t) => t.includes("advance_stale"))];
-    const ok = steps[labels.findIndex((t) => t.includes("advance_approved"))];
-    expect(within(stale).getByTestId("dispatched")).toHaveTextContent("0");
-    expect(stale).toHaveTextContent(/plan changed since approval/);
-    expect(within(ok).getByTestId("dispatched")).not.toHaveTextContent(/^0$/);
-    expect(ok).toHaveTextContent(/0 duplicates/);
-    expect(labels.some((t) => t.includes("scene_email"))).toBe(true);
+    const text = steps.map((s) => s.textContent ?? "");
+    const order = [
+      "Plan approved",
+      "New email",
+      "no longer applies",
+      "nothing was sent",
+      "Plan approved",
+      "messages sent",
+      "Crash test",
+      "Job finished",
+    ];
+    let at = -1;
+    for (const want of order) {
+      const next = text.findIndex((t, i) => i > at && t.includes(want));
+      expect(next, `story step "${want}" after step ${at}`).toBeGreaterThan(at);
+      at = next;
+    }
+    const sent = steps.find((s) => s.textContent?.includes("messages sent"))!;
+    expect(sent).toHaveTextContent(/, 0 duplicates/);
+    expect(sent.dataset.tone).toBe("done");
+    expect(
+      steps.find((s) => s.textContent?.includes("nothing was sent"))!.dataset
+        .tone,
+    ).toBe("blocked");
+    expect(within(story).getByTestId("story-void-reason")).toHaveTextContent(
+      /the plan changed/,
+    );
     expect(screen.queryByTestId("awaiting-dispatch")).toBeNull();
     // the story only reads recorded files; nothing is posted and no session/approve is ever requested
     expect(calls.every((c) => c.includes("/replay/"))).toBe(true);

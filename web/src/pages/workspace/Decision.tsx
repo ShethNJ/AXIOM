@@ -9,9 +9,21 @@ import { PrimitiveFields } from "./Primitive";
 import { VerifyCertificate } from "./common/VerifyCertificate";
 import { verdictsByPrimitive, type JobProgram } from "./jobsApi";
 
-const SPECIALIST_KNOWN = ["specialist", "model", "latency_ms", "input_hash", "output_hash"] as const;
+const SPECIALIST_KNOWN = [
+  "specialist",
+  "model",
+  "latency_ms",
+  "input_hash",
+  "output_hash",
+] as const;
 
-export function SpecialistCalls({ calls, source }: { calls: Record<string, unknown>[] | null | undefined; source: string }) {
+export function SpecialistCalls({
+  calls,
+  source,
+}: {
+  calls: Record<string, unknown>[] | null | undefined;
+  source: string;
+}) {
   if (!calls || calls.length === 0) {
     return (
       <EmptyState
@@ -37,10 +49,18 @@ export function SpecialistCalls({ calls, source }: { calls: Record<string, unkno
           <tr key={i}>
             <td className="font-medium">{String(c.specialist ?? "unnamed")}</td>
             <td>
-              <code className="font-mono">{String(c.model ?? "not recorded")}</code>
+              <code className="font-mono">
+                {String(c.model ?? "not recorded")}
+              </code>
             </td>
             <td>
-              <Num value={typeof c.latency_ms === "number" ? c.latency_ms : undefined} unit="count" source={`${source}[${i}].latency_ms`} />{" "}
+              <Num
+                value={
+                  typeof c.latency_ms === "number" ? c.latency_ms : undefined
+                }
+                unit="count"
+                source={`${source}[${i}].latency_ms`}
+              />{" "}
               ms
             </td>
             <td>
@@ -51,7 +71,12 @@ export function SpecialistCalls({ calls, source }: { calls: Record<string, unkno
             </td>
             <td>
               <RawValue
-                value={Object.fromEntries(Object.entries(c).filter(([k]) => !(SPECIALIST_KNOWN as readonly string[]).includes(k)))}
+                value={Object.fromEntries(
+                  Object.entries(c).filter(
+                    ([k]) =>
+                      !(SPECIALIST_KNOWN as readonly string[]).includes(k),
+                  ),
+                )}
                 source={`${source}[${i}]`}
                 depth={2}
               />
@@ -70,7 +95,11 @@ function VerdictList({ verdicts }: { verdicts: Verdict[] }) {
         <li key={i} className="flex flex-wrap items-start gap-2 text-xs">
           <VerdictBadge passed={v.passed} />
           <code className="font-mono text-2xs text-fg-muted">{v.check}</code>
-          {v.detail && <span className="min-w-0 flex-1 text-fg break-words">{v.detail}</span>}
+          {v.detail && (
+            <span className="min-w-0 flex-1 text-fg break-words">
+              {v.detail}
+            </span>
+          )}
         </li>
       ))}
     </ul>
@@ -91,17 +120,30 @@ export function PrimitiveVerdicts({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">Constraints and their checks</h3>
+        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">
+          Constraints and their checks
+        </h3>
         {perPrimitive.length === 0 ? (
           <EmptyState
             title="No typed constraints"
-            reason={program ? "The compiled program has no constraints." : "No program was compiled for this job."}
+            reason={
+              program
+                ? "The compiled program has no constraints."
+                : "No program was compiled for this job."
+            }
           />
         ) : (
           <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
             {perPrimitive.map(({ primitive, verdicts }, i) => (
-              <li key={i} className="grid gap-2 px-3 py-2 sm:grid-cols-[minmax(12rem,1fr)_2fr]" data-testid="primitive-verdict">
-                <PrimitiveFields p={primitive} source={`${source}.program.constraints[${i}]`} />
+              <li
+                key={i}
+                className="grid gap-2 px-3 py-2 sm:grid-cols-[minmax(12rem,1fr)_2fr]"
+                data-testid="primitive-verdict"
+              >
+                <PrimitiveFields
+                  p={primitive}
+                  source={`${source}.program.constraints[${i}]`}
+                />
                 <div>
                   {verdicts.length ? (
                     <VerdictList verdicts={verdicts} />
@@ -118,7 +160,9 @@ export function PrimitiveVerdicts({
       </div>
       {engine.length > 0 && (
         <div>
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">Engine and certificate checks</h3>
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">
+            Engine and certificate checks
+          </h3>
           <VerdictList verdicts={engine} />
         </div>
       )}
@@ -127,7 +171,15 @@ export function PrimitiveVerdicts({
 }
 
 /** The job's optimality certificate (recover: result.optimality), with the independent verify action. */
-function JobCertificate({ result, checks, jobId }: { result: Record<string, unknown>; checks: Verdict[]; jobId?: string }) {
+function JobCertificate({
+  result,
+  checks,
+  jobId,
+}: {
+  result: Record<string, unknown>;
+  checks: Verdict[];
+  jobId?: string;
+}) {
   const cert = result.optimality;
   if (!cert || typeof cert !== "object" || !("kind" in cert)) return null;
   const c = cert as { kind: string; claim?: string };
@@ -137,7 +189,13 @@ function JobCertificate({ result, checks, jobId }: { result: Record<string, unkn
         Certificate: <code className="font-mono normal-case">{c.kind}</code>
       </h3>
       {c.claim && <p className="text-sm">{c.claim}</p>}
-      <VerifyCertificate certificate={cert} jobId={jobId} recorded={checks.filter((v) => v.check.startsWith(`certificate:${c.kind}`))} />
+      <VerifyCertificate
+        certificate={cert}
+        jobId={jobId}
+        recorded={checks.filter((v) =>
+          v.check.startsWith(`certificate:${c.kind}`),
+        )}
+      />
     </div>
   );
 }
@@ -158,20 +216,34 @@ export function DecisionView({
 }) {
   if (!envelope)
     return (
-      <EmptyState title="No envelope recorded" reason="The job store has no saved envelope for this job (last_envelope is missing)." />
+      <EmptyState
+        title="No envelope recorded"
+        reason="The job store has no saved envelope for this job (last_envelope is missing)."
+      />
     );
   const result = (envelope.result ?? {}) as Record<string, unknown>;
-  const compileError = typeof result.compile_error === "string" ? result.compile_error : null;
+  const compileError =
+    typeof result.compile_error === "string" ? result.compile_error : null;
   return (
     <div className="flex flex-col gap-4">
       {envelope.needs_human ? (
-        <NeedsHumanCallout reason={envelope.reason} question={typeof result.question === "string" ? result.question : undefined}>
-          {compileError && <p className="text-xs text-fg-muted">Compiler: {compileError}</p>}
+        <NeedsHumanCallout
+          reason={envelope.reason}
+          question={
+            typeof result.question === "string" ? result.question : undefined
+          }
+        >
+          {compileError && (
+            <p className="text-xs text-fg-muted">Compiler: {compileError}</p>
+          )}
         </NeedsHumanCallout>
       ) : (
         <div className="flex items-center gap-2 text-sm">
           <VerdictBadge passed>accepted</VerdictBadge>
-          <span className="text-fg-muted">Every constraint check passed; the result below is the engine's answer.</span>
+          <span className="text-fg-muted">
+            Every constraint check passed; the result below is the engine's
+            answer.
+          </span>
         </div>
       )}
       <dl className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
@@ -190,21 +262,35 @@ export function DecisionView({
         <div>
           <dt className="text-fg-muted">Confidence</dt>
           <dd>
-            <Num value={envelope.confidence} unit="ratio" source={`${source}.confidence`} />
+            <Num
+              value={envelope.confidence}
+              unit="ratio"
+              source={`${source}.confidence`}
+            />
           </dd>
         </div>
         <div>
           <dt className="text-fg-muted">Optimality scope</dt>
           <dd className="break-words">
-            {envelope.optimality_scope || <span className="text-fg-subtle">not stated by this analyzer</span>}
+            {envelope.optimality_scope || (
+              <span className="text-fg-subtle">
+                not stated by this analyzer
+              </span>
+            )}
           </dd>
         </div>
       </dl>
-      <PrimitiveVerdicts program={program} checks={envelope.checks} source={source} />
+      <PrimitiveVerdicts
+        program={program}
+        checks={envelope.checks}
+        source={source}
+      />
       <JobCertificate result={result} checks={envelope.checks} jobId={jobId} />
       {envelope.assumptions?.length > 0 && (
         <div>
-          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-fg-muted">Assumptions</h3>
+          <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-fg-muted">
+            Assumptions
+          </h3>
           <ul className="list-disc pl-5 text-xs">
             {envelope.assumptions.map((a, i) => (
               <li key={i}>{a}</li>
@@ -213,14 +299,24 @@ export function DecisionView({
         </div>
       )}
       <div>
-        <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-fg-muted">Model usage</h3>
+        <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-fg-muted">
+          Model usage
+        </h3>
         {envelope.usage?.length ? (
           <RawValue value={envelope.usage} source={`${source}.usage`} />
         ) : (
-          <p className="text-xs text-fg-muted">No model was called (Envelope.usage is empty): the answer is computed, not generated.</p>
+          <p className="text-xs text-fg-muted">
+            No model was called (Envelope.usage is empty): the answer is
+            computed, not generated.
+          </p>
         )}
       </div>
-      <UnknownFields obj={result} known={ENVELOPE_RESULT_SHOWN} source={`${source}.result`} title="Engine result (raw)" />
+      <UnknownFields
+        obj={result}
+        known={ENVELOPE_RESULT_SHOWN}
+        source={`${source}.result`}
+        title="Engine result (raw)"
+      />
     </div>
   );
 }

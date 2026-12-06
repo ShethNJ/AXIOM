@@ -16,7 +16,8 @@ export function JobList({
 }) {
   const q = useJobs();
   if (q.isLoading) return <LoadingState label="Loading jobs" />;
-  if (q.isError) return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
+  if (q.isError)
+    return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
   const jobs = (q.data ?? []).filter((j) => !filter || filter(j.objective));
   if (jobs.length === 0) {
     return (
@@ -42,14 +43,22 @@ export function JobList({
               )}
             >
               <span className="line-clamp-2 text-sm font-medium">
-                {j.text ?? <span className="text-fg-subtle">(job text not recorded)</span>}
+                {j.text ?? (
+                  <span className="text-fg-subtle">
+                    (job text not recorded)
+                  </span>
+                )}
               </span>
               <span className="flex flex-wrap items-center gap-1.5">
                 <StatusBadge status={j.status} />
-                <code className="font-mono text-2xs text-fg-subtle">{j.objective ?? "unknown objective"}</code>
+                <code className="font-mono text-2xs text-fg-subtle">
+                  {j.objective ?? "unknown objective"}
+                </code>
               </span>
               <span className="flex items-center justify-between gap-2">
-                <code className="font-mono text-2xs text-fg-subtle">{j.job_id}</code>
+                <code className="font-mono text-2xs text-fg-subtle">
+                  {j.job_id}
+                </code>
                 <Timestamp iso={j.updated_at} />
               </span>
             </button>

@@ -10,8 +10,20 @@ import { DecisionView, SpecialistCalls } from "./Decision";
 import { NeedsHumanCallout } from "./NeedsHuman";
 import { useJob, type ActionRow } from "./jobsApi";
 
-export function StepsTable({ steps, source }: { steps: ActionRow[]; source: string }) {
-  if (!steps.length) return <EmptyState title="No execution steps" reason="The job's action log has no steps beyond creation." />;
+export function StepsTable({
+  steps,
+  source,
+}: {
+  steps: ActionRow[];
+  source: string;
+}) {
+  if (!steps.length)
+    return (
+      <EmptyState
+        title="No execution steps"
+        reason="The job's action log has no steps beyond creation."
+      />
+    );
   return (
     <DataTable label="Execution steps">
       <thead>
@@ -29,13 +41,21 @@ export function StepsTable({ steps, source }: { steps: ActionRow[]; source: stri
               <Num value={s.n} unit="count" source={`${source}[${i}].n`} />
             </td>
             <td>
-              <Num value={s.step} unit="count" source={`${source}[${i}].step`} />
+              <Num
+                value={s.step}
+                unit="count"
+                source={`${source}[${i}].step`}
+              />
             </td>
             <td>
               <code className="font-mono font-medium">{s.kind}</code>
             </td>
             <td className="min-w-64">
-              <RawValue value={s.detail} source={`${source}[${i}].detail`} depth={1} />
+              <RawValue
+                value={s.detail}
+                source={`${source}[${i}].detail`}
+                depth={1}
+              />
             </td>
           </tr>
         ))}
@@ -48,9 +68,16 @@ export function StepsTable({ steps, source }: { steps: ActionRow[]; source: stri
 export function JobDetailView({ jobId }: { jobId: string }) {
   const q = useJob(jobId);
   if (q.isLoading) return <LoadingState label={`Loading ${jobId}`} rows={5} />;
-  if (q.isError) return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
+  if (q.isError)
+    return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
   const d = q.data;
-  if (!d) return <EmptyState title="No job" reason={`GET /api/jobs/${jobId} returned nothing.`} />;
+  if (!d)
+    return (
+      <EmptyState
+        title="No job"
+        reason={`GET /api/jobs/${jobId} returned nothing.`}
+      />
+    );
   const src = `jobs/${d.job_id}`;
   const program = d.program;
   return (
@@ -78,9 +105,12 @@ export function JobDetailView({ jobId }: { jobId: string }) {
       {d.pending_approval && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-accent/50 bg-accent-soft px-4 py-3">
           <div className="text-sm">
-            <span className="font-semibold text-accent">Awaiting human approval.</span>{" "}
+            <span className="font-semibold text-accent">
+              Awaiting human approval.
+            </span>{" "}
             <span className="text-fg">
-              {d.pending_approval.actions.length} action{d.pending_approval.actions.length === 1 ? "" : "s"} bound to plan{" "}
+              {d.pending_approval.actions.length} action
+              {d.pending_approval.actions.length === 1 ? "" : "s"} bound to plan{" "}
               <Hash value={d.pending_approval.plan_hash} />.
             </span>
           </div>
@@ -95,17 +125,27 @@ export function JobDetailView({ jobId }: { jobId: string }) {
         <TabsList aria-label="Job sections">
           <TabsTrigger value="decision">Decision</TabsTrigger>
           <TabsTrigger value="steps">Steps ({d.steps.length})</TabsTrigger>
-          <TabsTrigger value="specialists">Specialist calls ({d.specialist_calls.length})</TabsTrigger>
+          <TabsTrigger value="specialists">
+            Specialist calls ({d.specialist_calls.length})
+          </TabsTrigger>
           <TabsTrigger value="program">Program</TabsTrigger>
         </TabsList>
         <TabsContent value="decision">
-          <DecisionView envelope={d.envelope} program={program} source={`${src}.envelope`} jobId={d.job_id} />
+          <DecisionView
+            envelope={d.envelope}
+            program={program}
+            source={`${src}.envelope`}
+            jobId={d.job_id}
+          />
         </TabsContent>
         <TabsContent value="steps">
           <StepsTable steps={d.steps} source={`${src}.steps`} />
         </TabsContent>
         <TabsContent value="specialists">
-          <SpecialistCalls calls={d.specialist_calls} source={`${src}.specialist_calls`} />
+          <SpecialistCalls
+            calls={d.specialist_calls}
+            source={`${src}.specialist_calls`}
+          />
         </TabsContent>
         <TabsContent value="program">
           <RawValue value={d.program} source={`${src}.program`} />

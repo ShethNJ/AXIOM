@@ -25,21 +25,42 @@ export default function WorkspacePage() {
         title="AI Workspace"
         description="Type a job in plain English. CriticalPath compiles it to typed constraints, routes it to the right engine, checks every constraint independently, and hands it to a human when it cannot be sure."
       />
-      <Section title="New job" description="POST /api/compile previews the typed program; POST /api/jobs runs it.">
+      <Section
+        title="New job"
+        description="POST /api/compile previews the typed program; POST /api/jobs runs it."
+      >
         <Composer
           onRan={(out) => out.job_id && select(out.job_id)}
-          readOnlyReason={replay ? "Replay mode: only job runs recorded by python -m cpath.api record can be shown." : null}
+          readOnlyReason={
+            replay
+              ? "Replay mode: only job runs recorded by python -m cpath.api record can be shown."
+              : null
+          }
         />
       </Section>
       <div className="grid gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
-        <Section title={<JobListHeader />} description="Durable job stores (GET /api/jobs), newest first." className="self-start">
+        <Section
+          title={<JobListHeader />}
+          description="Durable job stores (GET /api/jobs), newest first."
+          className="self-start"
+        >
           <JobList selected={selected} onSelect={select} />
         </Section>
-        <Section title="Job" description={selected ? `GET /api/jobs/${selected}` : "Select a job to see its decision."}>
+        <Section
+          title="Job"
+          description={
+            selected
+              ? `GET /api/jobs/${selected}`
+              : "Select a job to see its decision."
+          }
+        >
           {selected ? (
             <JobDetailView jobId={selected} />
           ) : (
-            <EmptyState title="No job selected" reason="Pick a job from the list, or run a new one above." />
+            <EmptyState
+              title="No job selected"
+              reason="Pick a job from the list, or run a new one above."
+            />
           )}
         </Section>
       </div>

@@ -26,7 +26,8 @@ describe("AI Workspace", () => {
     mockFetch(base);
     renderPage(<WorkspacePage />, { route: "/workspace" });
     const list = await screen.findByRole("list", { name: "Jobs" });
-    for (const j of jobs) expect(within(list).getByText(j.text)).toBeInTheDocument();
+    for (const j of jobs)
+      expect(within(list).getByText(j.text)).toBeInTheDocument();
   });
 
   it("shows an honest empty state when there are no jobs", async () => {
@@ -36,47 +37,75 @@ describe("AI Workspace", () => {
   });
 
   it("example chips fill the job box; preview shows the compiled program and primitives", async () => {
-    const { calls } = mockFetch({ ...base, "POST /api/compile": { body: compileOk } });
+    const { calls } = mockFetch({
+      ...base,
+      "POST /api/compile": { body: compileOk },
+    });
     const user = userEvent.setup();
     renderPage(<WorkspacePage />, { route: "/workspace" });
     const examples = screen.getByRole("list", { name: "Example jobs" });
-    await user.click(within(examples).getByRole("button", { name: /Chase every submittal more than a week late/ }));
-    expect(screen.getByLabelText("Describe the job")).toHaveValue(compileOk.program.raw_text);
+    await user.click(
+      within(examples).getByRole("button", {
+        name: /Chase every submittal more than a week late/,
+      }),
+    );
+    expect(screen.getByLabelText("Describe the job")).toHaveValue(
+      compileOk.program.raw_text,
+    );
     await user.click(screen.getByRole("button", { name: /Preview program/ }));
     const preview = await screen.findByTestId("compile-preview");
-    expect(within(preview).getByText(compileOk.program.objective)).toBeInTheDocument();
-    for (const c of compileOk.program.constraints) expect(within(preview).getByText(c.type)).toBeInTheDocument();
-    expect(calls.find((c) => c.method === "POST")?.body).toEqual({ text: compileOk.program.raw_text });
+    expect(
+      within(preview).getByText(compileOk.program.objective),
+    ).toBeInTheDocument();
+    for (const c of compileOk.program.constraints)
+      expect(within(preview).getByText(c.type)).toBeInTheDocument();
+    expect(calls.find((c) => c.method === "POST")?.body).toEqual({
+      text: compileOk.program.raw_text,
+    });
   });
 
   it("renders needs_human from compile as a first-class outcome with its reason", async () => {
     mockFetch({ ...base, "POST /api/compile": { body: compileNh } });
     const user = userEvent.setup();
     renderPage(<WorkspacePage />, { route: "/workspace" });
-    await user.type(screen.getByLabelText("Describe the job"), "Paint the fence green");
+    await user.type(
+      screen.getByLabelText("Describe the job"),
+      "Paint the fence green",
+    );
     await user.click(screen.getByRole("button", { name: /Preview program/ }));
     const nh = await screen.findByTestId("needs-human");
     expect(within(nh).getByText(compileNh.reason!)).toBeInTheDocument();
   });
 
   it("shows the clarifying question prominently when the compiler asks one", async () => {
-    const question = "Did you mean the Hall 2 energization milestone or the switchgear order milestone?";
-    mockFetch({ ...base, "POST /api/compile": { body: { ...compileNh, question } } });
+    const question =
+      "Did you mean the Hall 2 energization milestone or the switchgear order milestone?";
+    mockFetch({
+      ...base,
+      "POST /api/compile": { body: { ...compileNh, question } },
+    });
     const user = userEvent.setup();
     renderPage(<WorkspacePage />, { route: "/workspace" });
     await user.type(screen.getByLabelText("Describe the job"), "Order it");
     await user.click(screen.getByRole("button", { name: /Preview program/ }));
-    expect(await screen.findByTestId("clarifying-question")).toHaveTextContent(question);
+    expect(await screen.findByTestId("clarifying-question")).toHaveTextContent(
+      question,
+    );
   });
 
   it("running an unsupported job shows the dispatcher's needs_human envelope (no job store)", async () => {
     mockFetch({ ...base, "POST /api/jobs": { body: jobNh } });
     const user = userEvent.setup();
     renderPage(<WorkspacePage />, { route: "/workspace" });
-    await user.type(screen.getByLabelText("Describe the job"), "Paint the fence green");
+    await user.type(
+      screen.getByLabelText("Describe the job"),
+      "Paint the fence green",
+    );
     await user.click(screen.getByRole("button", { name: /Run job/ }));
     const res = await screen.findByTestId("run-result");
-    expect(within(res).getByTestId("needs-human")).toHaveTextContent(jobNh.envelope.reason!);
+    expect(within(res).getByTestId("needs-human")).toHaveTextContent(
+      jobNh.envelope.reason!,
+    );
   });
 
   it("running a job selects it and shows per-primitive verdicts", async () => {
@@ -96,17 +125,32 @@ describe("AI Workspace", () => {
   it("a monitor job whose trigger fired is shown as needs_human with specialist calls", async () => {
     mockFetch(base);
     const user = userEvent.setup();
-    renderPage(<WorkspacePage />, { route: `/workspace?job=${detailMon.job_id}` });
+    renderPage(<WorkspacePage />, {
+      route: `/workspace?job=${detailMon.job_id}`,
+    });
     const detail = await screen.findByTestId("job-detail");
-    expect(within(detail).getByTestId("needs-human")).toHaveTextContent(detailMon.reason);
-    await user.click(within(detail).getByRole("tab", { name: /Specialist calls/ }));
-    const table = await within(detail).findByRole("table", { name: "Specialist calls" });
-    expect(within(table).getByText(String(detailMon.specialist_calls[0].specialist))).toBeInTheDocument();
-    expect(within(table).getByText(detailMon.specialist_calls[0].input_hash)).toBeInTheDocument();
+    expect(within(detail).getByTestId("needs-human")).toHaveTextContent(
+      detailMon.reason,
+    );
+    await user.click(
+      within(detail).getByRole("tab", { name: /Specialist calls/ }),
+    );
+    const table = await within(detail).findByRole("table", {
+      name: "Specialist calls",
+    });
+    expect(
+      within(table).getByText(String(detailMon.specialist_calls[0].specialist)),
+    ).toBeInTheDocument();
+    expect(
+      within(table).getByText(detailMon.specialist_calls[0].input_hash),
+    ).toBeInTheDocument();
   });
 
   it("keeps API failures visible", async () => {
-    mockFetch({ ...base, "/api/jobs": { status: 500, body: { detail: "boom" } } });
+    mockFetch({
+      ...base,
+      "/api/jobs": { status: 500, body: { detail: "boom" } },
+    });
     renderPage(<WorkspacePage />, { route: "/workspace" });
     expect(await screen.findByRole("alert")).toHaveTextContent("HTTP 500");
   });
@@ -114,7 +158,11 @@ describe("AI Workspace", () => {
   it("disables Run in replay mode and says why", async () => {
     mockFetch({ ...base, "/api/meta": { body: { ...meta, mode: "replay" } } });
     renderPage(<WorkspacePage />, { route: "/workspace" });
-    expect(await screen.findByText(/Replay mode: only job runs recorded/)).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByRole("button", { name: /Run job/ })).toBeDisabled());
+    expect(
+      await screen.findByText(/Replay mode: only job runs recorded/),
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Run job/ })).toBeDisabled(),
+    );
   });
 });

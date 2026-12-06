@@ -1,4 +1,3 @@
-import { useSearchParams } from "react-router-dom";
 import { PageHeader } from "@/components/PageHeader";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,17 +9,19 @@ import {
   Timestamp,
 } from "@/pages/workspace/common/bits";
 import { useReplayMode } from "@/pages/workspace/common/mode";
-import { JobList, JobListHeader } from "@/pages/workspace/JobList";
-import { useJob, useSession } from "@/pages/workspace/jobsApi";
+import { TechDetails } from "@/pages/workspace/common/Named";
+import { JobList } from "@/pages/workspace/JobList";
+import { useJob, useJobs, useSession } from "@/pages/workspace/jobsApi";
+import { useSelectedJob } from "@/pages/workspace/useSelectedJob";
 import { ApprovalPanel, ApprovalRecords } from "./Approval";
 import { InjectEvent } from "./Inject";
 import { ActionLog, EventLog, Outbox } from "./Logs";
 import { RestartDemo } from "./Restart";
 import { DispatchPanel } from "./Dispatch";
 import { awaitingDispatch } from "./dispatchApi";
-import { RecordedStory } from "./RecordedStory";
 import { SessionPanel } from "./Session";
 import { useSessionBlock } from "./sessionBlock";
+import { JobStory } from "./Story";
 
 function JobActivity({
   jobId,
@@ -42,35 +43,45 @@ function JobActivity({
     return (
       <EmptyState
         title="No job"
-        reason={`GET /api/jobs/${jobId} returned nothing.`}
+        reason={`The server returned nothing for job ${jobId}.`}
       />
     );
+  const invalidated = d.invalidated_approvals ?? [];
+  const rejected = d.rejected_approvals ?? [];
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5">
-        <p className="text-base font-medium">{d.text}</p>
+        <h2 className="text-xl font-semibold tracking-tight">“{d.text}”</h2>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-muted">
           <StatusBadge status={d.status} />
           <span>
-            objective <code className="font-mono text-fg">{d.objective}</code>
-          </span>
-          <span>
-            step{" "}
-            <Num value={d.step} unit="count" source={`jobs/${d.job_id}.step`} />
-          </span>
-          <span>
-            plan <Hash value={d.plan_hash} />
-          </span>
-          <span>
             updated <Timestamp iso={d.updated_at} />
           </span>
+          <span className="font-mono text-2xs text-fg-subtle">{d.job_id}</span>
         </div>
+        <TechDetails>
+          <span>
+            objective <code className="font-mono">{d.objective}</code> · step{" "}
+            <Num value={d.step} unit="count" source={`jobs/${d.job_id}.step`} />{" "}
+            · current plan <Hash value={d.plan_hash} />
+          </span>
+        </TechDetails>
       </div>
+
       <Section
-        title="Pending approval"
-        description="A plan executes only with a human approval bound to its exact hash."
+        title="What happened"
+        description="This job's story, from its own records: every approval, every change of plan, and what was actually sent."
       >
-        <div className="flex flex-col gap-3">
+        <JobStory jobId={d.job_id} replay={replay} />
+      </Section>
+
+      <Section
+        id="approve"
+        title="Your decision"
+        description="Agents draft and plan. Only a signed-in person who types the start of the plan's fingerprint can approve what is sent."
+      >
+        <div className="flex flex-col gap-5">
+          <SessionPanel replay={replay} />
           <DispatchPanel
             jobId={d.job_id}
             pending={awaitingDispatch(d)}
@@ -85,106 +96,95 @@ function JobActivity({
           />
         </div>
       </Section>
-      <Section
-        title="Invalidated and rejected approvals"
-        description="Approvals that no longer apply, with the reason the runtime recorded."
-      >
-        <div className="flex flex-col gap-3">
-          <ApprovalRecords
-            rows={d.invalidated_approvals ?? []}
-            kind="invalidated"
-            source={`jobs/${d.job_id}.invalidated_approvals`}
-          />
-          {(d.rejected_approvals ?? []).length > 0 && (
-            <ApprovalRecords
-              rows={d.rejected_approvals}
-              kind="rejected"
-              source={`jobs/${d.job_id}.rejected_approvals`}
-            />
-          )}
-        </div>
-      </Section>
-      {replay && (
+
+      {(invalidated.length > 0 || rejected.length > 0) && (
         <Section
-          title="Recorded story"
-          description="Replay mode: what was recorded against this job (evidence, the stale dispatch, the approved dispatch, restart), read-only."
+          title="Approvals that no longer apply"
+          description="Each one with the reason the runtime recorded, word for word."
         >
-          <RecordedStory jobId={d.job_id} />
+          <div className="flex flex-col gap-3">
+            {invalidated.length > 0 && (
+              <ApprovalRecords
+                rows={invalidated}
+                kind="invalidated"
+                source={`jobs/${d.job_id}.invalidated_approvals`}
+              />
+            )}
+            {rejected.length > 0 && (
+              <ApprovalRecords
+                rows={rejected}
+                kind="rejected"
+                source={`jobs/${d.job_id}.rejected_approvals`}
+              />
+            )}
+          </div>
         </Section>
       )}
+
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Section
+          id="new-evidence"
+          title="Send it new evidence"
+          description="Deliver a prepared, synthetic email to this job and watch it re-plan."
+        >
+          <InjectEvent jobId={d.job_id} objective={d.objective} />
+        </Section>
+        <Section
+          id="restart-recovery"
+          title="Crash-and-restart test"
+          description="Kill the job mid-run and restart it; it must resume without sending anything twice."
+        >
+          <RestartDemo jobId={d.job_id} objective={d.objective} />
+        </Section>
+      </div>
+
       <Section
-        title="Logs"
+        title="Full records"
         description="Everything the job saw and did, in order."
       >
-        <Tabs defaultValue="events">
-          <TabsList aria-label="Logs">
-            <TabsTrigger value="events">Event log</TabsTrigger>
-            <TabsTrigger value="actions">Action log</TabsTrigger>
-            <TabsTrigger value="outbox">Outbox</TabsTrigger>
+        <Tabs defaultValue="outbox">
+          <TabsList aria-label="Records">
+            <TabsTrigger value="outbox">Messages</TabsTrigger>
+            <TabsTrigger value="events">Events</TabsTrigger>
+            <TabsTrigger value="actions">Steps</TabsTrigger>
           </TabsList>
+          <TabsContent value="outbox">
+            <Outbox jobId={d.job_id} />
+          </TabsContent>
           <TabsContent value="events">
             <EventLog jobId={d.job_id} />
           </TabsContent>
           <TabsContent value="actions">
             <ActionLog jobId={d.job_id} />
           </TabsContent>
-          <TabsContent value="outbox">
-            <Outbox jobId={d.job_id} />
-          </TabsContent>
         </Tabs>
-      </Section>
-      <Section
-        id="new-evidence"
-        title="New evidence: re-plan"
-        description="Deliver a prepared SYNTHETIC document to this job (POST /api/jobs/{id}/events)."
-      >
-        <InjectEvent jobId={d.job_id} objective={d.objective} />
-      </Section>
-      <Section
-        id="restart-recovery"
-        title="Restart recovery"
-        description="Kill-and-restart simulation (POST /api/jobs/{id}/restart)."
-      >
-        <RestartDemo jobId={d.job_id} objective={d.objective} />
       </Section>
     </div>
   );
 }
 
-/** Activity & Approvals (/activity): jobs, logs, the human approval channel, invalidations, restart recovery. */
+/** Activity & Approvals (/activity): each job's trust story, the human approval channel, evidence and restart tests. */
 export default function ActivityPage() {
-  const [params, setParams] = useSearchParams();
-  const selected = params.get("job");
+  const [selected, select] = useSelectedJob();
   const { replay } = useReplayMode();
   const blocked = useSessionBlock(replay);
   const session = useSession(blocked === null);
-  const select = (id: string) =>
-    setParams((p) => {
-      const n = new URLSearchParams(p);
-      n.set("job", id);
-      return n;
-    });
+  const jobs = useJobs();
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-5">
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
       <PageHeader
         title="Activity & Approvals"
-        description="The human channel. Agents can draft and plan; only a logged-in human who types the plan hash can approve what is sent."
+        description="What each job did, why, and the one place a person approves what gets sent."
       />
-      <Section
-        title="Human session"
-        description="Approvals need a human session (HttpOnly cookie), a CSRF header and the typed plan-hash prefix."
-      >
-        <SessionPanel replay={replay} />
-      </Section>
-      <div className="grid gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
-        <Section
-          title={<JobListHeader />}
-          description="Durable job stores (GET /api/jobs)."
-          className="self-start"
+      <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <nav
+          aria-label="Jobs"
+          className="flex flex-col gap-2 self-start lg:sticky lg:top-4"
         >
+          <h2 className="text-sm font-semibold text-fg-muted">Jobs</h2>
           <JobList selected={selected} onSelect={select} />
-        </Section>
+        </nav>
         <div className="min-w-0">
           {selected ? (
             <JobActivity
@@ -193,11 +193,18 @@ export default function ActivityPage() {
               blocked={blocked ?? null}
               replay={replay}
             />
-          ) : (
+          ) : jobs.data && jobs.data.length === 0 ? (
             <EmptyState
-              title="No job selected"
-              reason="Pick a job to see its events, approvals, outbox and restart recovery."
+              title="No jobs yet"
+              reason="Run a job from the AI Workspace and its story, approvals and messages appear here."
             />
+          ) : jobs.isError ? (
+            <ErrorState
+              error={jobs.error}
+              onRetry={() => void jobs.refetch()}
+            />
+          ) : (
+            <LoadingState label="Opening the most relevant job" rows={4} />
           )}
         </div>
       </div>

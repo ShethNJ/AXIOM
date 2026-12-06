@@ -122,7 +122,7 @@ export function AdvanceResult({
 function advanceError(err: unknown): string | null {
   if (!(err instanceof ApiError)) return null;
   if (err.status === 401)
-    return "HTTP 401: no human session. Log in with the one-time token, then dispatch.";
+    return "HTTP 401: no human session. Sign in with the one-time token, then dispatch.";
   if (err.status === 403)
     return `HTTP 403: ${typeof err.detail === "string" ? err.detail : "refused"}. After a page reload the in-memory CSRF value is gone: log out and in again.`;
   return null;
@@ -163,7 +163,7 @@ export function DispatchPanel({
   const reason =
     blockedReason ??
     (!canDispatch
-      ? "Dispatching is a human action too: log in with the one-time token first."
+      ? "Sending is a human action too: sign in with the one-time token first."
       : null);
   const known = advanceError(m.error);
   // Stays mounted after a dispatch so its result remains visible once the job no longer awaits dispatch.

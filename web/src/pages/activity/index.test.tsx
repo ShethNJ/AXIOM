@@ -93,9 +93,9 @@ describe("Activity & Approvals", () => {
     const input = await screen.findByLabelText("One-time login token");
     expect(input).toHaveAttribute("type", "password");
     await user.type(input, "secret-one-time-token");
-    await user.click(screen.getByRole("button", { name: /Log in as a human/ }));
+    await user.click(screen.getByRole("button", { name: /^Sign in$/ }));
     expect(
-      await screen.findByText(/Login refused \(HTTP 401\)/),
+      await screen.findByText(/Sign-in refused \(HTTP 401\)/),
     ).toBeInTheDocument();
     expect(input).toHaveValue("");
     expect(calls.find((c) => c.method === "POST")?.body).toEqual({
@@ -129,7 +129,7 @@ describe("Activity & Approvals", () => {
       await screen.findByLabelText("One-time login token"),
       "tok",
     );
-    await user.click(screen.getByRole("button", { name: /Log in as a human/ }));
+    await user.click(screen.getByRole("button", { name: /^Sign in$/ }));
     expect(await screen.findByTestId("session-active")).toBeInTheDocument();
 
     const panel = screen.getByTestId("approval-panel");
@@ -206,20 +206,23 @@ describe("Activity & Approvals", () => {
     expect(
       await screen.findByText("Nothing awaits approval"),
     ).toBeInTheDocument();
-    expect(await screen.findByText("No events yet")).toBeInTheDocument();
+    // the story shows the voided approval with the same reason, word for word
+    expect(await screen.findByTestId("story-void-reason")).toHaveTextContent(
+      invalidated.invalidated_approvals[0].reason!,
+    );
   });
 
   it("renders the event log (signature redacted by the API) and the outbox states", async () => {
     mockFetch(routes());
     const user = userEvent.setup();
     open();
-    const rows = await screen.findAllByTestId("event-row");
-    expect(rows).toHaveLength(events.events.length);
-    expect(rows[0]).toHaveTextContent(events.events[0].kind);
-    await user.click(screen.getByRole("tab", { name: "Outbox" }));
     const ob = await screen.findAllByTestId("outbox-row");
     expect(ob).toHaveLength(outbox.rows.length);
     expect(ob[0]).toHaveTextContent(outbox.rows[0].state);
+    await user.click(screen.getByRole("tab", { name: "Events" }));
+    const rows = await screen.findAllByTestId("event-row");
+    expect(rows).toHaveLength(events.events.length);
+    expect(rows[0]).toHaveTextContent(events.events[0].kind);
   });
 
   it("restart recovery shows where it resumed and the duplicate check", async () => {
@@ -382,7 +385,7 @@ describe("Activity & Approvals", () => {
     const wait = await screen.findByTestId("awaiting-dispatch");
     await waitFor(() =>
       expect(within(wait).getByTestId("dispatch-why")).toHaveTextContent(
-        /log in with the one-time token/,
+        /sign in with the one-time token/,
       ),
     );
     expect(

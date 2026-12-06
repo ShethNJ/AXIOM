@@ -13,11 +13,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { jobKeys, useSession } from "@/pages/workspace/jobsApi";
+import { TechDetails } from "@/pages/workspace/common/Named";
 import { useLoginHint, useSessionBlock } from "./sessionBlock";
 
 function loginError(err: unknown): string {
   if (err instanceof ApiError && err.status === 401)
-    return "Login refused (HTTP 401): the token is wrong or was already used. Each token works once; restart python -m cpath.cli serve for a new one.";
+    return "Sign-in refused (HTTP 401): the token is wrong or was already used. Each token works once; restart the server for a new one.";
   return err instanceof Error ? err.message : String(err);
 }
 
@@ -84,8 +85,7 @@ export function SessionPanel({ replay }: { replay: boolean }) {
         <div className="flex items-center gap-2 text-sm">
           <ShieldCheck className="size-4 text-success" aria-hidden />
           <span>
-            Human session active (HttpOnly cookie). You can approve pending
-            plans below.
+            Signed in as a person. You can approve plans on this page.
           </span>
         </div>
         <Button
@@ -133,15 +133,23 @@ export function SessionPanel({ replay }: { replay: boolean }) {
           ) : (
             <KeyRound aria-hidden />
           )}
-          Log in as a human
+          Sign in
         </Button>
       </div>
       <p id={`${id}-help`} className="text-xs text-fg-muted">
-        Paste the token that{" "}
-        <code className="font-mono">python -m cpath.cli serve</code> printed in
-        its terminal. It works once, is sent only to POST /api/session, and is
-        not stored by this page.
+        Only a person can approve. Paste the one-time token the server printed
+        in its terminal when it started; it works once and this page does not
+        keep it.
       </p>
+      <TechDetails>
+        <p>
+          The token comes from{" "}
+          <code className="font-mono">python -m cpath.cli serve</code>. It is
+          sent once to POST /api/session and then dropped: never stored, logged
+          or put in a URL. The session is an HttpOnly cookie; approvals also
+          carry a CSRF header held in memory only.
+        </p>
+      </TechDetails>
       {hint && (
         <p className="text-xs text-fg-muted" data-testid="login-hint">
           {hint}

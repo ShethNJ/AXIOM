@@ -19,10 +19,14 @@ export interface VerifyOut {
 export const VERIFY_PATH = "/api/verify_certificate";
 
 /** Does this backend (or replay recording) serve the verify endpoint? Read from its OpenAPI document. */
-export function useVerifyAvailable(): { available: boolean | null; reason: string | null } {
+export function useVerifyAvailable(): {
+  available: boolean | null;
+  reason: string | null;
+} {
   const q = useQuery({
     queryKey: [isReplay() ? "replay" : "live", "openapi"],
-    queryFn: ({ signal }) => apiGet<{ paths?: Record<string, unknown> }>("/api/openapi.json", signal),
+    queryFn: ({ signal }) =>
+      apiGet<{ paths?: Record<string, unknown> }>("/api/openapi.json", signal),
     staleTime: Infinity,
     retry: false,
   });
