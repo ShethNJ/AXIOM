@@ -33,17 +33,23 @@ def new_login_token() -> str:
 @dataclass
 class HumanSessions:
     login_token_hash: Optional[str] = None  # sha256 of the one-time login token; None once used
+    issued: bool = False  # this server issued a human login token at start (stays true after it is used)
     ttl_s: int = SESSION_TTL_S
     _sessions: dict[str, dict] = field(default_factory=dict)  # sha256(session id) -> {csrf_hash, expires}
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
     @classmethod
     def with_token(cls, token: Optional[str]) -> "HumanSessions":
-        return cls(login_token_hash=_h(token) if token else None)
+        return cls(login_token_hash=_h(token) if token else None, issued=bool(token))
 
     @property
     def login_available(self) -> bool:
+        """The one-time token has not been used yet."""
         return self.login_token_hash is not None
+
+    @property
+    def login_token_consumed(self) -> bool:
+        return self.issued and self.login_token_hash is None
 
     def login(self, token: str) -> Optional[tuple[str, str, float]]:
         """One-time token -> (session id, csrf token, expires_at epoch s); None if wrong or already used."""
