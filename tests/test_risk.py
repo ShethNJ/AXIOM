@@ -293,7 +293,7 @@ def test_cheapest_fails_validation_then_next():
     c0 = r["claims"][0]
     assert not c0["passed"] and c0["validation"]["lcb"] < 0.85
     assert r["accepted"]["rank"] > 1 and r["accepted"]["lever_ids"] == ["L3"]
-    assert r["notes"] and "failed validation" in r["notes"][0]
+    assert any("failed validation" in n for n in r["notes"]) and any(n.startswith("Not accepted") for n in r["notes"])
     assert r["z"] == pytest.approx(chance._z(0.05 / r["k_claims"]))
     streams = {c["validation"]["stream"] for c in r["claims"]} | {r["search"]["stream"]}
     assert len(streams) == len(r["claims"]) + 1  # every validation set is fresh
@@ -314,3 +314,354 @@ def test_levers_monotone_per_sample():
     base = st.evaluate(s, d, ["L-SD-FAST"]).finish["ENERGIZE-H2"]
     more = st.evaluate(s, d, ["L-SD-FAST", "L-CS-FAST", "L-SWGR-AIR"]).finish["ENERGIZE-H2"]
     assert np.all(more <= base) and np.any(more < base)
+
+
+# =========================================================================== wave 2 (D1, D2, D5, D6, D8, coverage)
+
+import time as _time
+from typing import Optional as _Opt
+
+from cpath.analyzers.risk import demo_properties
+from cpath.schemas import Lever as _Lever
+
+
+class PrecedenceV2(Precedence):  # contract v2 field, until schemas.py adds it
+    max_lag_days: _Opt[int] = None
+
+
+class LeverV2(_Lever):  # contract v2 fields
+    prerequisites: list[str] = []
+    monotone: bool = True
+
+
+def test_multistate_factor_by_hand():
+    s = tiny(series=True)
+    s.activities[0].duration.factors = ["weather"]
+    d, f = _doc_fact("F-W", {"kind": "factor", "name": "weather", "states": [
+        {"p": 0.5, "shift": {}}, {"p": 0.3, "shift": {"A": 1}}, {"p": 0.2, "shift": {"A": 3}}]})
+    s.documents.append(d)
+    s.facts.append(f)
+    assert st.unsupported(s) == [] and st.scenario_count(s) == 12
+    ex = st.enumerate_exact(s)
+    p = st.milestone_stats(st.evaluate(s, ex).finish["M"], 7, ex.weights)["p_on_time"]
+    # A' = A + shift: P(A'+B <= 7). A=2: shift 0 -> B any (1); 1 -> B=3 (.7); 3 -> B=3 (.7) wait 2+3+3=8 > 7 -> 0
+    pa2 = 0.5 * 1 + 0.3 * 0.7 + 0.2 * 0.0
+    pa4 = 0.5 * 0.7 + 0.3 * 0.0 + 0.2 * 0.0  # 4+0+3=7 ok, 4+1+3=8 late
+    assert p == pytest.approx(0.5 * pa2 + 0.5 * pa4)
+    ss = st.sample(s, 40000, seed=1)
+    pm = float((ss.finish["M"] <= 7).mean())
+    assert abs(pm - p) < 4 * math.sqrt(p * (1 - p) / 40000)
+
+
+def test_bad_multistate_factor_needs_human():
+    s = tiny(series=True)
+    d, f = _doc_fact("F-W", {"kind": "factor", "name": "w", "states": [{"p": 0.5, "shift": {}}, {"p": 0.4, "shift": {}}]})
+    s.documents.append(d)
+    s.facts.append(f)
+    assert any("sum to" in p for p in st.unsupported(s))
+
+
+def test_tensor_cache_key_and_invalidation():
+    chance.clear_cache()
+    s = tiny(series=True, levers=LEVERS)
+    t1 = chance.finish_tensor(s, 500, seed=0)
+    t2 = chance.finish_tensor(s, 500, seed=0)
+    assert t1 is t2 and chance.CACHE_STATS == {"hits": 1, "misses": 1}
+    # changing a required day does not change F: same key
+    s_req = s.model_copy(deep=True)
+    s_req.milestones[0].required_day = 99
+    assert chance.tensor_key(s_req, 500, 0) == t1.key
+    # changing ONE lever's effect invalidates, and the new tensor reflects it
+    s2 = s.model_copy(deep=True)
+    s2.levers[0].effect_days = 1
+    assert chance.tensor_key(s2, 500, 0) != t1.key
+    t3 = chance.finish_tensor(s2, 500, seed=0)
+    assert t3 is not t1 and chance.CACHE_STATS["misses"] == 2
+    i1, i3 = t1.row(["L1"]), t3.row(["L1"])
+    assert not np.array_equal(t1.finish["M"][i1], t3.finish["M"][i3])
+    # price schedule, expiry/today, durations, precedences, seed: all in the key
+    for mutate in (lambda x: setattr(x.levers[1], "cost_schedule", [(0, 999.0)]),
+                   lambda x: setattr(x, "today", 1),
+                   lambda x: setattr(x.activities[1].duration, "probs", [0.6, 0.4]),
+                   lambda x: setattr(x.precedences[0], "lag_days", 1)):
+        sx = s.model_copy(deep=True)
+        mutate(sx)
+        assert chance.tensor_key(sx, 500, 0) != t1.key
+    assert chance.tensor_key(s, 500, 1) != t1.key
+
+
+def _random_instance(rng: np.random.Generator, n_levers: int) -> ProjectState:
+    """Random small DAG with 2-3 outcome durations and random monotone levers (synthetic test data)."""
+    n = 6
+    acts = []
+    for i in range(n):
+        base = int(rng.integers(2, 8))
+        k = int(rng.integers(1, 4))
+        outs = sorted({base + int(x) for x in rng.integers(0, 5, size=k)} | {base})
+        pr = rng.dirichlet(np.ones(len(outs))).round(6)
+        pr[-1] = round(1.0 - float(pr[:-1].sum()), 6)
+        acts.append(Activity(id=f"T{i}", name=f"T{i}", release_day=0,
+                             duration=Duration(nominal_days=base, outcomes=outs if len(outs) > 1 else None,
+                                               probs=list(map(float, pr)) if len(outs) > 1 else None)))
+    precs = [Precedence(before=f"T{i}", after=f"T{j}") for i in range(n) for j in range(i + 1, n) if rng.random() < 0.4]
+    levers = [_Lever(id=f"L{i}", name=f"L{i}", kind="shorten", target=f"T{int(rng.integers(0, n))}",
+                     effect_days=int(rng.integers(1, 4)), cost_usd=float(rng.integers(1, 20) * 100))
+              for i in range(n_levers)]
+    if n_levers >= 2:
+        levers[1].excludes = ["L0"]
+    s = ProjectState(project_id="r", name="r", day0_date="2026-12-07", activities=acts, precedences=precs,
+                     milestones=[Milestone(id="M", name="M", activity=f"T{n - 1}", required_day=0)], levers=levers)
+    nominal = stn.compute_schedule(s).ef[f"T{n - 1}"]
+    s.milestones[0].required_day = nominal  # roughly half-way: interesting reliability levels
+    return s
+
+
+def test_bnb_equals_exhaustive():
+    rng = np.random.default_rng(42)
+    checked = 0
+    for _ in range(25):
+        s = _random_instance(rng, 7)
+        for minimum in (0.5, 0.8, 0.95):
+            a = chance.min_cost_for_reliability(s, "M", minimum, n_search=400, n_valid=400, method="stream")
+            b = chance.min_cost_for_reliability(s, "M", minimum, n_search=400, n_valid=400, method="bnb")
+            c = chance.min_cost_for_reliability(s, "M", minimum, n_search=400, n_valid=400, method="tensor")
+            assert a["status"] == b["status"] == c["status"]
+            ca = [sorted(x["lever_ids"]) for x in a["claims"]]
+            assert ca == [sorted(x["lever_ids"]) for x in b["claims"]] == [sorted(x["lever_ids"]) for x in c["claims"]]
+            checked += bool(ca)
+        la = chance.min_expected_loss(s, "M", {"usd_per_day": 300, "steps": [[2, 500]]}, n_search=400, n_valid=400,
+                                      method="stream")
+        lb = chance.min_expected_loss(s, "M", {"usd_per_day": 300, "steps": [[2, 500]]}, n_search=400, n_valid=400,
+                                      method="bnb")
+        assert la["expected_loss_usd_search"] == pytest.approx(lb["expected_loss_usd_search"])
+    assert checked > 20
+
+
+def test_bnb_actually_prunes():
+    rng = np.random.default_rng(7)
+    s = _random_instance(rng, 10)
+    r = chance.min_cost_for_reliability(s, "M", 0.6, n_search=300, n_valid=300, method="bnb")
+    assert r["search"]["bnb"]["pruned_bound"] + r["search"]["bnb"]["pruned_cost"] > 0
+
+
+def _maxlag_state(levers=None) -> ProjectState:
+    """A {2,4} -> B (release 4, 3 days), max lag 1 between A finish and B start."""
+    s = tiny(series=True, required=10, levers=levers)
+    s.activities[1].release_day = 4
+    s.activities[1].duration = Duration(nominal_days=3)
+    s.precedences = [PrecedenceV2(before="A", after="B", max_lag_days=1)]
+    return s
+
+
+def test_max_lag_violation_counts_as_failure():
+    s = _maxlag_state(levers=[LEVERS[0]])
+    assert st.max_lags(s) == [("A", "B", 1)]
+    ex = st.enumerate_exact(s)
+    ss = st.evaluate(s, ex)
+    # A=2: B starts day 4, gap 2 > 1 -> violated; A=4: gap 0 -> fine. Finish is 7 either way (<= 10).
+    stats = st.milestone_stats(ss.finish["M"], 10, ex.weights, violated=ss.violated)
+    assert stats["p_on_time"] == pytest.approx(0.5) and stats["p_max_lag_violation"] == pytest.approx(0.5)
+    assert "conservative" in stats["max_lag_note"]
+    # shortening A makes it WORSE (non-monotone): branch-and-bound must be refused, exhaustive still exact
+    ss2 = st.evaluate(s, ex, ["L1"])
+    assert st.milestone_stats(ss2.finish["M"], 10, ex.weights, violated=ss2.violated)["p_on_time"] == 0.0
+    assert chance.min_cost_for_reliability(s, "M", 0.4, method="bnb")["needs_human"]
+    r = chance.min_cost_for_reliability(s, "M", 0.4)
+    assert r["accepted"]["lever_ids"] == [] and r["max_lag_note"]
+
+
+def test_prerequisites_and_nonmonotone_flag():
+    lv = [LeverV2(id="P", name="P", kind="shorten", target="A", effect_days=1, cost_usd=10),
+          LeverV2(id="Q", name="Q", kind="shorten", target="B", effect_days=2, cost_usd=10, prerequisites=["P"])]
+    s = tiny(series=True, levers=lv)
+    subsets = [set(ids) for ids, _ in chance.lever_subsets(s)]
+    assert {"Q"} not in subsets and {"P", "Q"} in subsets
+    lv[0].monotone = False
+    assert chance.min_cost_for_reliability(s, "M", 0.9, method="bnb")["needs_human"]
+
+
+def test_piecewise_delay_loss():
+    dl, probs = chance.make_delay_loss({"usd_per_day": 100, "cap_usd": 1000, "steps": [[3, 250], [10, 5000]]})
+    assert probs == []
+    late = np.array([0, 1, 2, 3, 5, 12])
+    assert dl(late).tolist() == [0, 100, 200, 550, 750, 1000]
+    assert chance.make_delay_loss({"usd_per_day": 100, "steps": [[0, 5]]})[1]  # step must be >= 1 day late
+    assert chance.make_delay_loss({"usd_per_day": -1})[1]
+    # backward compatible: a plain rate fact still works; a steps fact changes the loss
+    s = tiny(series=True, levers=LEVERS)
+    d, f = _doc_fact("F-LD", {"kind": "delay_cost", "milestone": "M", "usd_per_day": 100, "steps": [[2, 1000]]})
+    s.documents.append(d)
+    s.facts.append(f)
+    dl2, _ = chance.delay_loss_from(s, None, "M")
+    ex = st.enumerate_exact(s)
+    stats = st.milestone_stats(st.evaluate(s, ex).finish["M"], 7, ex.weights, loss=dl2)
+    # late 2 days with prob .15 -> 2*100 + 1000
+    assert stats["expected_loss_usd"] == pytest.approx(0.15 * 1200)
+    bad = tiny(series=True, levers=LEVERS)
+    d, f = _doc_fact("F-LD", {"kind": "delay_cost", "milestone": "M", "usd_per_day": 100, "steps": [["x"]]})
+    bad.documents.append(d)
+    bad.facts.append(f)
+    env = RiskAnalyzer().run(bad)
+    assert env.needs_human and "delay cost" in env.reason
+
+
+def test_recompute_fast_on_alpha_and_consistent():
+    from cpath.project import DEMO_PROJECT, load_project
+
+    if not DEMO_PROJECT.exists():
+        pytest.skip("demo project not present")
+    s = load_project()
+    if not st.uncertain_activities(s):
+        pytest.skip("demo project has no duration outcomes")
+    chance.clear_cache()
+    t0 = _time.perf_counter()
+    cold = chance.recompute(s, 0.9, [])
+    cold_s = _time.perf_counter() - t0
+    t0 = _time.perf_counter()
+    warm = chance.recompute(s, 0.9, ["L-SWGR-AIR", "L-SD-FAST"], delay_cost=20000.0)
+    warm_s = _time.perf_counter() - t0
+    assert warm["tensor_cache_hit"] and not cold["tensor_cache_hit"]
+    assert warm_s < 2.0 and cold_s < 10.0
+    # the selected row equals a direct evaluation on the same CRN draws
+    ss = st.sample(s, 2000, seed=0, lever_ids=["L-SWGR-AIR", "L-SD-FAST"])
+    assert warm["selected"]["p_on_time"] == pytest.approx(float(ss.on_time("ENERGIZE-H2", 95).mean()))
+    assert chance.recompute(s, 0.9, ["L-NOPE"])["needs_human"]
+    # the required-day override reuses the tensor
+    again = chance.recompute(s, None, [], required_day=100)
+    assert again["tensor_cache_hit"] and again["required_day"] == 100
+
+
+def test_demo_properties_on_alpha():
+    from cpath.project import DEMO_PROJECT, load_project
+
+    if not DEMO_PROJECT.exists():
+        pytest.skip("demo project not present")
+    s = load_project()
+    if not st.uncertain_activities(s):
+        pytest.skip("demo project has no duration outcomes")
+    env = RiskAnalyzer().run(s)
+    props = env.result["demo_properties"]
+    assert props["9"]["holds"], props["9"]
+    assert props["9"]["deterministic_p_on_time"] < 0.70
+    # (12) is reported either way; when it holds the panel marks the candidate NOT ACCEPTED
+    p12 = props["12"]
+    for c in p12["not_accepted"]:
+        assert c["verdict"] == "not accepted" and c["lcb"] < env.result["minimum"]
+
+
+def test_demo_property_12_fixture():
+    s = tiny(series=True, levers=LEVERS)
+    for seed in range(40):
+        r = chance.min_cost_for_reliability(s, "M", 0.85, seed=seed)
+        if r["claims"] and r["claims"][0]["lever_ids"] == []:
+            break
+    p = demo_properties({"minimum": 0.85, "chance": r})["12"]
+    assert p["holds"] and p["not_accepted"][0]["verdict"] == "not accepted"
+
+
+# --------------------------------------------------------------------------- statistical acceptance
+
+
+def test_lcb_coverage_simulation():
+    """1,000 independent replications on a small exact case: the one-sided Wilson LCB at the acceptance z
+    (Bonferroni k = 3, z = 2.128) must cover the exact modeled P in >= 95 % of replications."""
+    s = tiny(series=True, factor=True)
+    p_exact = 0.60
+    net = st._net(s)
+    hits_bonf = hits_95 = 0
+    reps, n = 1000, 1000
+    z3 = chance._z(0.05 / 3)
+    for r in range(reps):
+        d = st.draw(s, n, seed=10_000 + r, stream=1)
+        x = int((st.finish_days(s, d.base, [], net)[0]["M"] <= 7).sum())
+        hits_bonf += st.wilson_lower(x, n, z3) <= p_exact
+        hits_95 += st.wilson_lower(x, n) <= p_exact
+    assert hits_bonf / reps >= 0.95
+    assert hits_95 / reps >= 0.94  # nominal 95 % (observed 0.952); allows MC error of the 1,000-rep estimate
+
+
+def test_mc_within_3se_of_exact_on_50_cases():
+    rng = np.random.default_rng(2026)
+    worst = 0.0
+    for case in range(50):
+        s = _random_instance(rng, 0)
+        ex = st.enumerate_exact(s)
+        assert ex is not None
+        pe = st.milestone_stats(st.evaluate(s, ex).finish["M"], s.milestones[0].required_day, ex.weights)["p_on_time"]
+        ss = st.sample(s, 4000, seed=case)
+        pm = float((ss.finish["M"] <= s.milestones[0].required_day).mean())
+        se = math.sqrt(max(pe * (1 - pe), 1e-12) / 4000)
+        worst = max(worst, abs(pm - pe) / se if se > 1e-9 else 0.0)
+        assert abs(pm - pe) <= 3 * se + 1e-12, (case, pm, pe)
+    assert worst > 0  # the comparison is not vacuous
+
+
+def test_crn_variance_reduction_on_alpha_like():
+    s = alpha_stoch()
+    a, b = ["L-SWGR-AIR", "L-SD-FAST"], ["L-SWGR-AIR", "L-SD-FAST", "L-SWGR-CREW"]
+    crn, ind = [], []
+    for r in range(40):
+        d1 = st.draw(s, 1000, seed=r)
+        d2 = st.draw(s, 1000, seed=r + 500)
+        pa = float(st.evaluate(s, d1, a).on_time("ENERGIZE-H2", 95).mean())
+        pb_same = float(st.evaluate(s, d1, b).on_time("ENERGIZE-H2", 95).mean())
+        pb_ind = float(st.evaluate(s, d2, b).on_time("ENERGIZE-H2", 95).mean())
+        crn.append(pb_same - pa)
+        ind.append(pb_ind - pa)
+    assert np.var(crn) < 0.5 * np.var(ind)
+
+
+# --------------------------------------------------------------------------- stable helpers used by voi
+
+
+def test_factor_facts_keeps_wave1_shape():
+    s = tiny(series=True, factor=True)
+    ff = st.factor_facts(s)
+    assert ff == [{"name": "congestion", "p_active": 0.5, "shift": {"A": 2}, "fact_id": "F-FAC"}]
+    d = st.draw(s, 200, seed=0)
+    assert set(d.factors_active) == {"congestion"}
+    assert np.array_equal(d.factors_active["congestion"], d.factor_state["congestion"] == 0)
+    # k-state factors: listed with worst-case shift and k_state flag, never in factors_active
+    d2, f2 = _doc_fact("F-W", {"kind": "factor", "name": "weather", "states": [
+        {"p": 0.5, "shift": {}}, {"p": 0.5, "shift": {"B": 3}}]})
+    s.documents.append(d2)
+    s.facts.append(f2)
+    w = next(f for f in st.factor_facts(s) if f["name"] == "weather")
+    assert w["k_state"] and w["shift"] == {"B": 3} and w["p_active"] is None
+    assert "weather" not in st.draw(s, 50, seed=0).factors_active
+
+
+def test_own_outcome_index_matches_shift_removal():
+    s = tiny(series=True, factor=True)
+    for d in (st.draw(s, 500, seed=3), st.enumerate_exact(s)):
+        idx = st.own_outcome_index(s, d, "A")
+        own = d.base[:, 0] - d.factors_active["congestion"].astype(int) * 2
+        assert np.array_equal(np.asarray([2, 4])[idx], own)
+    par = tiny(series=False)
+    with pytest.raises(ValueError):  # C has no duration outcomes
+        st.own_outcome_index(par, st.draw(par, 5, seed=0), "C")
+
+
+def test_property_12_via_judge_mode_on_alpha():
+    """DEMO property 12 through judge mode: target 0.91, seed 0. {L-SWGR-OT, L-SWGR-AIR, L-XFMR-EXPRESS}
+    ($66,000) meets the target on the search estimate but its validated lower bound does not: NOT ACCEPTED.
+    Property 9 stays at the data target (0.90)."""
+    from cpath.project import DEMO_PROJECT, load_project
+
+    if not DEMO_PROJECT.exists():
+        pytest.skip("demo project not present")
+    s = load_project()
+    if not st.uncertain_activities(s):
+        pytest.skip("demo project has no duration outcomes")
+    rc = chance.recompute(s, 0.91, [], seed=0)
+    ch = rc["chance"]
+    props = demo_properties({"minimum": 0.91, "chance": ch})["12"]
+    assert props["holds"]
+    hit = next(c for c in props["not_accepted"]
+               if sorted(c["lever_ids"]) == sorted(["L-SWGR-OT", "L-SWGR-AIR", "L-XFMR-EXPRESS"]))
+    assert hit["cost_usd"] == 66000 and hit["verdict"] == "not accepted"
+    assert hit["p_on_time_search"] >= 0.91 > hit["lcb"]
+    assert hit["p_on_time_exact"] < 0.91  # the search estimate was optimistic; validation caught it
+    assert ch["accepted"]["cost_usd"] == 59500
+    env = RiskAnalyzer().run(s)
+    assert env.result["minimum"] == 0.9 and env.result["demo_properties"]["9"]["holds"]

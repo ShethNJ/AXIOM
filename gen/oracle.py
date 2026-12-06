@@ -16,7 +16,10 @@ Conventions (documented decisions; the tests pin them):
 - Duration = nominal_days. Lever `shorten`: duration -> max(0, duration - effect_days) (floored at 0).
   Lever `advance_release`: release_day -> release_day - effect_days; on an activity with no release_day it
   has no effect. Because of the day-0 floor, advancing a release below 0 gains nothing past day 0.
-  Several levers on one activity add up (then the floor applies).
+  Several levers on one activity add up (then the floor applies). On an activity with duration.outcomes,
+  apply_levers shortens every outcome too (floor 0, equal outcomes merged by summing probabilities), so
+  nominal stays one of the outcomes. (Factor shifts are added after this in gen.oracle.scenarios on the
+  modified project; FastNet instead floors outcome + shift - effect, which differs only when the floor binds.)
 - Milestone m is met iff earliest finish of m.activity <= m.required_day.
 - Delta*(m) = smallest integer d >= 0 such that the network plus the single deadline
   finish(m) <= required_day + d is feasible (other milestones' deadlines are not imposed).
@@ -98,7 +101,15 @@ def apply_levers(project: dict, lever_ids: Iterable[str]) -> dict:
         e = int(lv["effect_days"])
         if lv["kind"] == "shorten":
             if isinstance(act["duration"], dict):
-                act["duration"]["nominal_days"] = max(0, _duration(act) - e)
+                d = act["duration"]
+                d["nominal_days"] = max(0, _duration(act) - e)
+                if d.get("outcomes"):  # every outcome shortened (floor 0); equal outcomes merged
+                    merged: dict[int, float] = {}
+                    for o, p in zip(d["outcomes"], d.get("probs") or [1.0 / len(d["outcomes"])] * len(d["outcomes"])):
+                        k = max(0, int(o) - e)
+                        merged[k] = merged.get(k, 0.0) + float(p)
+                    d["outcomes"] = sorted(merged)
+                    d["probs"] = [merged[k] for k in d["outcomes"]]
             else:
                 act["duration"] = max(0, _duration(act) - e)
         elif lv["kind"] == "advance_release":
@@ -396,3 +407,171 @@ if __name__ == "__main__":  # python -m gen.oracle demo/project_alpha/project.js
 
     print(json.dumps(summarize(load(sys.argv[1] if len(sys.argv) > 1 else "demo/project_alpha/project.json")),
                      indent=2))
+
+
+# --------------------------------------------------------------------------- stochastic: exact enumeration (H3)
+#
+# Uncertainty model (INTERFACES / KICKOFF v5 §3): activity a with duration.outcomes takes outcome k with
+# probs[k]; activities are independent given the factors. A factor fact {"kind": "factor", "name", "p_active",
+# "shift": {activity: days}} is active independently with p_active and adds shift[a] days to a's duration
+# when active (activities without outcomes use nominal_days + shift). The `shift` dict is authoritative
+# (Activity.duration.factors is informational).
+#
+# `model` (optional) overrides the distribution WITHOUT changing the latent structure (used for "true" worlds
+# that differ from the agent's model):
+#   {"probs": {activity: [...]}, "factors": [{"name", "p_active", "shift"}] (replaces the fact factors),
+#    "comonotone": rho}  # with probability rho every uncertain activity takes the SAME quantile u ~ U(0,1)
+#                        # (marginals unchanged, dependence shifted); otherwise independent.
+
+
+class FastNet:
+    """Topological longest-path evaluator for many duration vectors (used for enumeration and simulation).
+
+    Cross-checked in tests against the brute-force path enumeration above."""
+
+    def __init__(self, project: dict):
+        self.project = project
+        acts = _activities(project)
+        self.ids = list(acts)
+        preds = _preds(project)
+        order, seen, temp = [], set(), set()
+
+        def visit(a: str) -> None:
+            if a in seen:
+                return
+            if a in temp:
+                raise ValueError(f"precedence cycle through {a}")
+            temp.add(a)
+            for b, _ in preds[a]:
+                visit(b)
+            temp.discard(a)
+            seen.add(a)
+            order.append(a)
+
+        for a in self.ids:
+            visit(a)
+        self.order = order
+        self.preds = preds
+        self.release = {a: acts[a].get("release_day") for a in self.ids}
+        self.nominal = {a: _duration(acts[a]) for a in self.ids}
+        self.levers = {lv["id"]: lv for lv in project.get("levers", [])}
+
+    def finishes(self, durations: Optional[dict] = None, lever_ids: Iterable[str] = ()) -> dict[str, int]:
+        dur = dict(self.nominal)
+        if durations:
+            dur.update(durations)
+        rel = dict(self.release)
+        for lid in lever_ids:
+            lv = self.levers[lid]
+            t, e = lv["target"], int(lv["effect_days"])
+            if lv["kind"] == "shorten":
+                dur[t] = max(0, dur[t] - e)
+            elif rel[t] is not None:
+                rel[t] = rel[t] - e
+        ef: dict[str, int] = {}
+        for a in self.order:
+            s = 0 if rel[a] is None else max(0, rel[a])
+            for b, lag in self.preds[a]:
+                s = max(s, ef[b] + lag)
+            ef[a] = s + dur[a]
+        return ef
+
+
+def factor_defs(project: dict) -> list[dict]:
+    return [f["value"] for f in project.get("facts", [])
+            if isinstance(f.get("value"), dict) and f["value"].get("kind") == "factor"]
+
+
+def uncertain_activities(project: dict) -> list[dict]:
+    return [a for a in project["activities"] if isinstance(a["duration"], dict) and a["duration"].get("outcomes")]
+
+
+def _quantile_index(probs: list[float], u: float) -> int:
+    c = 0.0
+    for k, p in enumerate(probs):
+        c += p
+        if u < c - 1e-15:
+            return k
+    return len(probs) - 1
+
+
+def scenarios(project: dict, model: Optional[dict] = None, cap: int = 60_000):
+    """Yield (probability, outcome_index {activity: k}, factor_state {name: bool}, durations {activity: days}).
+
+    Exact enumeration of factors x items (x comonotone mixture). Raises if more than `cap` scenarios."""
+    model = model or {}
+    unc = uncertain_activities(project)
+    probs = {a["id"]: list(model.get("probs", {}).get(a["id"], a["duration"]["probs"])) for a in unc}
+    outs = {a["id"]: list(a["duration"]["outcomes"]) for a in unc}
+    factors = model.get("factors", factor_defs(project))
+    rho = float(model.get("comonotone", 0.0))
+    nominal = {a["id"]: _duration(a) for a in project["activities"]}
+    n_items = 1
+    for a in unc:
+        n_items *= len(outs[a["id"]])
+    if n_items * 2 ** len(factors) > cap:
+        raise ValueError(f"{n_items * 2 ** len(factors)} scenarios exceed the enumeration cap {cap}")
+
+    # item joint: independent part (weight 1 - rho) + comonotone part (weight rho), merged by outcome tuple
+    joint: dict[tuple, float] = {}
+    ids = [a["id"] for a in unc]
+    if rho < 1:
+        for combo in itertools.product(*[range(len(outs[i])) for i in ids]):
+            p = 1 - rho
+            for i, k in zip(ids, combo):
+                p *= probs[i][k]
+            if p > 0:
+                joint[combo] = joint.get(combo, 0.0) + p
+    if rho > 0:
+        cuts = sorted({0.0, 1.0} | {sum(probs[i][:k + 1]) for i in ids for k in range(len(probs[i]))})
+        cuts = [c for c in cuts if 0 <= c <= 1]
+        for lo, hi in zip(cuts, cuts[1:]):
+            if hi - lo <= 1e-15:
+                continue
+            u = (lo + hi) / 2
+            combo = tuple(_quantile_index(probs[i], u) for i in ids)
+            joint[combo] = joint.get(combo, 0.0) + rho * (hi - lo)
+    for fstate in itertools.product([True, False], repeat=len(factors)):
+        pf = 1.0
+        for f, on in zip(factors, fstate):
+            pf *= f["p_active"] if on else 1 - f["p_active"]
+        if pf <= 0:
+            continue
+        for combo, pi in joint.items():
+            d = {i: outs[i][k] for i, k in zip(ids, combo)}
+            for f, on in zip(factors, fstate):
+                if on:
+                    for a, add in f.get("shift", {}).items():
+                        d[a] = d.get(a, nominal[a]) + int(add)
+            yield (pf * pi, dict(zip(ids, combo)), {f["name"]: on for f, on in zip(factors, fstate)}, d)
+
+
+def finish_distribution(project: dict, milestone_id: str, lever_ids: Iterable[str] = (),
+                        model: Optional[dict] = None) -> dict[int, float]:
+    """Exact pmf of the milestone finish day by enumeration (no sampling)."""
+    net = FastNet(project)
+    act = next(m for m in project["milestones"] if m["id"] == milestone_id)["activity"]
+    lever_ids = list(lever_ids)
+    pmf: dict[int, float] = {}
+    for p, _, _, d in scenarios(project, model):
+        f = net.finishes(d, lever_ids)[act]
+        pmf[f] = pmf.get(f, 0.0) + p
+    return dict(sorted(pmf.items()))
+
+
+def p_on_time_exact(project: dict, milestone_id: str, lever_ids: Iterable[str] = (),
+                    model: Optional[dict] = None, deadline: Optional[int] = None) -> dict:
+    """Exact P(finish <= deadline), expected days late, P50/P90 (smallest day with CDF >= q) by enumeration."""
+    m = next(m for m in project["milestones"] if m["id"] == milestone_id)
+    req = int(m["required_day"]) if deadline is None else deadline
+    pmf = finish_distribution(project, milestone_id, lever_ids, model)
+    total = sum(pmf.values())
+    cdf, q = 0.0, {}
+    for day, p in pmf.items():
+        cdf += p / total
+        for name, level in (("p50", 0.5), ("p90", 0.9)):
+            if name not in q and cdf >= level - 1e-12:
+                q[name] = day
+    return {"p_on_time": sum(p for d, p in pmf.items() if d <= req) / total,
+            "expected_days_late": sum(p * max(0, d - req) for d, p in pmf.items()) / total,
+            "p50": q["p50"], "p90": q["p90"], "pmf": pmf, "n_days": len(pmf), "deadline": req}

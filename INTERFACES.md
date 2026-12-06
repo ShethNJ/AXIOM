@@ -36,3 +36,15 @@ The contract is `cpath/schemas.py` + `cpath/registry.py` (frozen since b85ceca).
 - Panels register via `registry.register_panel`: `Risk` (STATUS P50/P90/P(on time) + frontier), `Ask`, `Reserve`.
 - Every analyzer returns the `Envelope`; every displayed number must be in `Envelope.result`.
 - `gen/` and `bench/oracle*` never import `cpath` (checked by check.py).
+
+## Contract v2 (2026-12-06 21:35 IST, additive; SCHEMA_VERSION = 2)
+New optional fields/classes (see cpath/schemas.py, PLAN.md §3): Document.version/effective_day/thread_id/
+supersedes/quoted_spans and new kinds; Fact.subject/attribute/effective_day/doc_version/mandatory_verification/
+verification[VerificationRecord]; Precedence.max_lag_days; Activity.resources/windows/modes[Mode];
+Lever.prerequisites/mode_of/monotone/effects; Quote; ProjectState.quotes/belief_version; primitives
+SpecCompliance, Window; objectives select_quote/coordinate_windows/monitor/composite; JobProgram.sub_jobs;
+Envelope.assumptions/optimality_scope/specialist_calls.
+- **Scheduled updates (V2)**: fact `value = {"kind": "scheduled_update", "day": int, "latent": activity_id,
+  "reliability": optional matrix, "name": optional}` (accepted from wE-voi).
+- **Delay loss (V1)**: delay_cost fact may add optional `"cap_usd"` and `"steps": [[days_late, extra_usd], ...]`.
+- A module that does not support a v2 field it encounters (e.g. modes, max lags) returns needs_human with the reason.
