@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-637",
+ "prompt_chars": 11796,
+ "prompt_sha256": "14d436ae104ff05a",
+ "started": "2026-12-06T23:35:55+0530",
+ "raw_output": "Grip Rigging: 46\nRelease Packaging: 24\nPrincipal Photography: 2\nFootage Rendering: 14\nStunt Coordination: 31\nEquipment Calibration: 6\nEditorial Assembly: 12\nProp Coordination: 3\nContract Finalization: 18\nWardrobe Prep: 15\nMakeup Scheduling: 41\nSound Capture: 3\nFootage Review: 7\nStoryboard Revision: 25\nInitial Greenlight: 0\nArchiving and Logging: 18\nStage Setup: 0\nLens Package Check: 39\nFinal Delivery: 50\nBlocking Review: 27\nLocation Scouting: 25\nSet Dressing: 36\nCamera Positioning: 38\nVisual Cleanup: 15\nHair Styling Prep: 48\nShot Planning: 0\nRehearsal Session: 29\nLighting Design: 9\nFinal Quality Review: 9\nCasting Review: 16\nCall Sheet Assembly: 23\nColor Grading: 9\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 12825,
+  "output_tokens": 100525,
+  "thinking_tokens": 100301,
+  "cache_read_tokens": 0,
+  "total_tokens": 113350
+ },
+ "latency_s": 794.6,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Grip Rigging: 46\nRelease Packaging: 24\nPrincipal Photography: 2\nFootage Rendering: 14\nStunt Coordination: 31\nEquipment Calibration: 6\nEditorial Assembly: 12\nProp Coordination: 3\nContract Finalization: 18\nWardrobe Prep: 15\nMakeup Scheduling: 41\nSound Capture: 3\nFootage Review: 7\nStoryboard Revision: 25\nInitial Greenlight: 0\nArchiving and Logging: 18\nStage Setup: 0\nLens Package Check: 39\nFinal Delivery: 50\nBlocking Review: 27\nLocation Scouting: 25\nSet Dressing: 36\nCamera Positioning: 38\nVisual Cleanup: 15\nHair Styling Prep: 48\nShot Planning: 0\nRehearsal Session: 29\nLighting Design: 9\nFinal Quality Review: 9\nCasting Review: 16\nCall Sheet Assembly: 23\nColor Grading: 9\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=50 makespan=50 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

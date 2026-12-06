@@ -80,3 +80,15 @@ The ChatGPT account hit its Codex usage limit during the GPT-6.2-Sol SCHEDBench 
 3:45 AM"). Items whose call returned only that message are marked `quota_exhausted` (no model answer exists),
 are NOT counted as attempted, and will be retried after the reset; the count is reported next to the score.
 Earlier Codex rows (GPT-6.2-Astra, 100/100 items) completed before the limit.
+
+## Amendment 6 (after the SCHEDBench Opus run returned; scoring rule of amendment 5 applied, no answer discarded)
+Antigravity's third-party model quota ran out during the Opus 5.5 SCHEDBench row (from about 00:30 IST). 32 of 80
+items returned no model output, only the CLI's own error "Third-party quota reached ... RESOURCE_EXHAUSTED (code
+429) ... Resets in 3h38m". Under amendment 5 these items are `quota_exhausted`: not attempted, not counted as
+failures, and retried once after the reset. The score is reported as correct / attempted with the count of quota
+stops next to it (Opus: 13 correct of 48 attempted, 32 quota-stopped, at the time of this amendment).
+Correction: the scorer counted the CLI step type "error_message" as a tool call (tools=32 on the Opus row). It is
+a CLI error step, not a tool call; it is now recorded under `error_events`, and the tool count is 0. Records keep
+every raw field; each relabelled record carries a `relabelled` note. Rule: `bench.cli_models.is_quota_stop` (no
+output AND a quota marker in the CLI error). No item with model output was relabelled. Gemini 4 Neon (same CLI)
+completed all 80 items before the quota stop.

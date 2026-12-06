@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-703",
+ "prompt_chars": 24418,
+ "prompt_sha256": "2487c747925ea47d",
+ "started": "2026-12-07T00:14:01+0530",
+ "raw_output": "Talk Outline Review: 45\nStudy Registration: 69\nGrant Reporting: 47\nAblation Review: 9\nBaseline Replication: 21\nCoding Round: 52\nOutcome Review: 70\nReproducibility Check: 31\nParticipant Follow-Up: 37\nProtocol Drafting: 0\nSupplement Preparation: 30\nPilot Run: 15\nLiterature Screening: 28\nFigure Preparation: 15\nError Analysis: 22\nVersion Freeze: 61\nSubmission Packaging: 1\nLabel Adjudication: 40\nManuscript Proofing: 58\nData Access Approval: 1\nDataset Card Review: 54\nStatistical Analysis: 20\nProgram Authorization: 0\nStudy Design Review: 5\nIRB Packet Assembly: 31\nRevision Planning: 18\nFinal Archive Prep: 67\nArtifact Review: 41\nBlind Review Prep: 34\nCompliance Review: 13\nData Collection: 1\nPreanalysis Review: 64\ncoordination: 0\nCode Packaging: 50\nRevision Execution: 53\nResponse Letter Drafting: 41\nStorage Audit: 51\nAnnotation Guideline Review: 8\nMethods Audit: 72\nModel Calibration: 0\nRecruitment Planning: 10\nData Transfer Review: 59\nSurvey Deployment: 11\nTable Assembly: 23\nParticipant Coordination: 10\nQuality Screening: 12\nConsent Form Review: 16\nReference Audit: 43\nSample Audit: 26\nInstrument Calibration: 12\nTranscription Review: 63\nResult Consolidation: 1\nManuscript Drafting: 2\nAnnotation Pass: 20\nAppendix Drafting: 36\nInterrater Check: 68\nFinal Submission: 77\nPoster Preparation: 27\nCitation Cleanup: 53\nResult Verification: 0\nMeasure Selection: 6\nData Cleaning: 24\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 6964,
+  "output_tokens": 85464,
+  "thinking_tokens": 85027,
+  "cache_read_tokens": 8095,
+  "total_tokens": 92428
+ },
+ "latency_s": 566.6,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Talk Outline Review: 45\nStudy Registration: 69\nGrant Reporting: 47\nAblation Review: 9\nBaseline Replication: 21\nCoding Round: 52\nOutcome Review: 70\nReproducibility Check: 31\nParticipant Follow-Up: 37\nProtocol Drafting: 0\nSupplement Preparation: 30\nPilot Run: 15\nLiterature Screening: 28\nFigure Preparation: 15\nError Analysis: 22\nVersion Freeze: 61\nSubmission Packaging: 1\nLabel Adjudication: 40\nManuscript Proofing: 58\nData Access Approval: 1\nDataset Card Review: 54\nStatistical Analysis: 20\nProgram Authorization: 0\nStudy Design Review: 5\nIRB Packet Assembly: 31\nRevision Planning: 18\nFinal Archive Prep: 67\nArtifact Review: 41\nBlind Review Prep: 34\nCompliance Review: 13\nData Collection: 1\nPreanalysis Review: 64\ncoordination: 0\nCode Packaging: 50\nRevision Execution: 53\nResponse Letter Drafting: 41\nStorage Audit: 51\nAnnotation Guideline Review: 8\nMethods Audit: 72\nModel Calibration: 0\nRecruitment Planning: 10\nData Transfer Review: 59\nSurvey Deployment: 11\nTable Assembly: 23\nParticipant Coordination: 10\nQuality Screening: 12\nConsent Form Review: 16\nReference Audit: 43\nSample Audit: 26\nInstrument Calibration: 12\nTranscription Review: 63\nResult Consolidation: 1\nManuscript Drafting: 2\nAnnotation Pass: 20\nAppendix Drafting: 36\nInterrater Check: 68\nFinal Submission: 77\nPoster Preparation: 27\nCitation Cleanup: 53\nResult Verification: 0\nMeasure Selection: 6\nData Cleaning: 24\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.06944444444444445
+  },
+  "detail": "RCPSP-SM bks=72 makespan=77 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

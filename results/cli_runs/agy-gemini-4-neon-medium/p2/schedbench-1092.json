@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-1092",
+ "prompt_chars": 38286,
+ "prompt_sha256": "9e03e88ddcd09971",
+ "started": "2026-12-07T00:12:48+0530",
+ "raw_output": "Launch Signoff: 95\nAccess Review: 48\nNorth Migration Dry Run: 76\nPermission Mapping: 25\nRollback Planning: 26\nNorth Schema Review: 85\nQueue Verification: 4\nNorth Incident Drill: 67\nRelease Branch Prep: 74\nFeature Flag Setup: 6\nNorth Data Backfill: 43\nNorth Data Validation: 86\nNorth Customer Rollout: 71\nNorth Release Notes Drafting: 31\nNorth API Documentation: 58\nNorth Runbook Drafting: 40\nNorth Readiness Signoff: 60\nNorth Cache Warmup Plan: 31\nNorth Alert Tuning: 56\nNorth Cutover Planning: 60\nNorth Release Coordination: 64\nIncident Drill: 32\nMonitoring Setup: 1\nNorth Localization Pass: 29\nServer Optimization: 16\nNorth Entitlement Review: 64\nSchema Review: 0\nDashboard Setup: 9\nCache Warmup Plan: 22\nNorth Deployment Preparation: 85\nNorth Server Optimization: 79\nNorth Search Index Refresh: 55\nNorth Feature Flag Setup: 0\nNorth QA Triage: 62\nAnalytics Instrumentation: 1\nRelease Coordination: 37\nNorth Config Cleanup: 45\nNorth Load Testing: 77\nMigration Dry Run: 15\nNorth On-Call Briefing: 61\nNorth Smoke Test Review: 53\nNorth Dependency Upgrade Review: 33\nSupport Training: 20\nSmoke Test Review: 71\nNorth Secrets Rotation: 42\nFrontend Polish: 16\nNorth Incident Review: 70\nDeployment Preparation: 38\nNorth Post-Launch Review: 77\nSearch Index Refresh: 33\nConfig Cleanup: 8\nLocalization Pass: 7\nCapacity Check: 15\nNorth Database Migration: 57\nRelease Notes Drafting: 6\nCustomer Messaging: 20\nEntitlement Review: 19\nQA Triage: 0\nNorth Bug Bash: 73\nNorth Latency Review: 70\nAccessibility Review: 12\nNorth Billing Check: 60\nNorth Queue Verification: 52\nRegression Sweep: 1\nNorth Integration Testing: 69\nBilling Check: 32\nData Backfill: 18\nNorth Accessibility Review: 38\nData Validation: 76\nNorth Monitoring Setup: 89\nAPI Documentation: 26\nNorth Customer Messaging: 46\nNorth Dashboard Setup: 75\nLoad Balancer Review: 32\nNorth Access Review: 79\nNorth Backend Stabilization: 48\nBug Bash: 38\nNorth Service Hardening: 54\nCustomer Rollout: 0\nAPI Contract Review: 5\nBackend Stabilization: 13\nService Hardening: 14\nNorth Rollback Planning: 12\nRunbook Drafting: 22\nSecurity Audit: 42\nIntegration Testing: 23\nProject Kickoff: 0\nUser Manual Drafting: 29\nObservability Review: 46\nNorth Capacity Check: 82\nLaunch Readiness Review: 42\nAlert Tuning: 4\nNorth Observability Review: 64\nNorth Frontend Polish: 38\nReadiness Signoff: 0\nLatency Review: 79\nNorth Experiment Review: 53\nOn-Call Briefing: 14\nInfra Provisioning: 19\nExperiment Review: 35\nNorth Webhook Validation: 56\nDependency Upgrade Review: 9\nPost-Launch Review: 68\nIncident Review: 53\nNorth Infra Provisioning: 13\nWebhook Validation: 9\nLoad Testing: 66\nNorth User Manual Drafting: 67\nCutover Planning: 7\nNorth Load Balancer Review: 50\nNorth Permission Mapping: 55\nStaging Refresh: 15\nNorth Launch Readiness Review: 87\nNorth Release Branch Prep: 13\nNorth API Contract Review: 39\nNorth Regression Sweep: 22\nNorth Staging Refresh: 64\nDatabase Migration: 0\nSecrets Rotation: 0\nNorth Support Training: 37\nNorth Security Audit: 70\nNorth Analytics Instrumentation: 26\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 9787,
+  "output_tokens": 110984,
+  "thinking_tokens": 110036,
+  "cache_read_tokens": 8086,
+  "total_tokens": 120771
+ },
+ "latency_s": 732.5,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Launch Signoff: 95\nAccess Review: 48\nNorth Migration Dry Run: 76\nPermission Mapping: 25\nRollback Planning: 26\nNorth Schema Review: 85\nQueue Verification: 4\nNorth Incident Drill: 67\nRelease Branch Prep: 74\nFeature Flag Setup: 6\nNorth Data Backfill: 43\nNorth Data Validation: 86\nNorth Customer Rollout: 71\nNorth Release Notes Drafting: 31\nNorth API Documentation: 58\nNorth Runbook Drafting: 40\nNorth Readiness Signoff: 60\nNorth Cache Warmup Plan: 31\nNorth Alert Tuning: 56\nNorth Cutover Planning: 60\nNorth Release Coordination: 64\nIncident Drill: 32\nMonitoring Setup: 1\nNorth Localization Pass: 29\nServer Optimization: 16\nNorth Entitlement Review: 64\nSchema Review: 0\nDashboard Setup: 9\nCache Warmup Plan: 22\nNorth Deployment Preparation: 85\nNorth Server Optimization: 79\nNorth Search Index Refresh: 55\nNorth Feature Flag Setup: 0\nNorth QA Triage: 62\nAnalytics Instrumentation: 1\nRelease Coordination: 37\nNorth Config Cleanup: 45\nNorth Load Testing: 77\nMigration Dry Run: 15\nNorth On-Call Briefing: 61\nNorth Smoke Test Review: 53\nNorth Dependency Upgrade Review: 33\nSupport Training: 20\nSmoke Test Review: 71\nNorth Secrets Rotation: 42\nFrontend Polish: 16\nNorth Incident Review: 70\nDeployment Preparation: 38\nNorth Post-Launch Review: 77\nSearch Index Refresh: 33\nConfig Cleanup: 8\nLocalization Pass: 7\nCapacity Check: 15\nNorth Database Migration: 57\nRelease Notes Drafting: 6\nCustomer Messaging: 20\nEntitlement Review: 19\nQA Triage: 0\nNorth Bug Bash: 73\nNorth Latency Review: 70\nAccessibility Review: 12\nNorth Billing Check: 60\nNorth Queue Verification: 52\nRegression Sweep: 1\nNorth Integration Testing: 69\nBilling Check: 32\nData Backfill: 18\nNorth Accessibility Review: 38\nData Validation: 76\nNorth Monitoring Setup: 89\nAPI Documentation: 26\nNorth Customer Messaging: 46\nNorth Dashboard Setup: 75\nLoad Balancer Review: 32\nNorth Access Review: 79\nNorth Backend Stabilization: 48\nBug Bash: 38\nNorth Service Hardening: 54\nCustomer Rollout: 0\nAPI Contract Review: 5\nBackend Stabilization: 13\nService Hardening: 14\nNorth Rollback Planning: 12\nRunbook Drafting: 22\nSecurity Audit: 42\nIntegration Testing: 23\nProject Kickoff: 0\nUser Manual Drafting: 29\nObservability Review: 46\nNorth Capacity Check: 82\nLaunch Readiness Review: 42\nAlert Tuning: 4\nNorth Observability Review: 64\nNorth Frontend Polish: 38\nReadiness Signoff: 0\nLatency Review: 79\nNorth Experiment Review: 53\nOn-Call Briefing: 14\nInfra Provisioning: 19\nExperiment Review: 35\nNorth Webhook Validation: 56\nDependency Upgrade Review: 9\nPost-Launch Review: 68\nIncident Review: 53\nNorth Infra Provisioning: 13\nWebhook Validation: 9\nLoad Testing: 66\nNorth User Manual Drafting: 67\nCutover Planning: 7\nNorth Load Balancer Review: 50\nNorth Permission Mapping: 55\nStaging Refresh: 15\nNorth Launch Readiness Review: 87\nNorth Release Branch Prep: 13\nNorth API Contract Review: 39\nNorth Regression Sweep: 22\nNorth Staging Refresh: 64\nDatabase Migration: 0\nSecrets Rotation: 0\nNorth Support Training: 37\nNorth Security Audit: 70\nNorth Analytics Instrumentation: 26\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.07954545454545454
+  },
+  "detail": "RCPSP-SM bks=88 makespan=95 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

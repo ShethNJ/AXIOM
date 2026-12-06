@@ -15,5 +15,13 @@
  "tool_events": [],
  "errors": [
   "timeout 900s"
- ]
+ ],
+ "parsed_output": null,
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "no schedule"
+ }
 }

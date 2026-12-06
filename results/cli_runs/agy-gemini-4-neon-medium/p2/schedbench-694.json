@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-694",
+ "prompt_chars": 23600,
+ "prompt_sha256": "20377d03ec8911c0",
+ "started": "2026-12-06T23:51:11+0530",
+ "raw_output": "Equipment Return: 5\nEffects Compositing: 19\nArchiving and Logging: 42\nNorth Archive Export: 60\nDailies Transfer: 41\nLens Package Check: 50\nVendor Coordination: 13\nStunt Coordination: 65\nFestival Cut Review: 11\nNorth Delivery Format Check: 75\nCall Sheet Assembly: 18\nNorth Dialogue Cleanup: 58\nLocation Scouting: 61\nGrip Rigging: 64\nNorth Script Clearance: 86\nRights Verification: 23\nNorth Distribution Handoff: 86\nNorth Subtitle Timing: 41\nNorth Festival Cut Review: 68\nNorth QC Playback: 69\nLighting Design: 4\nNorth Shot Planning: 92\nNorth Trailer Assembly: 77\nWardrobe Prep: 65\nNorth Schedule Lock: 75\nMarketing Still Review: 9\nFinal Quality Review: 49\nSet Dressing: 50\nStage Setup: 35\nDelivery Format Check: 22\nProduction Briefing: 31\nNorth Foley Session: 58\nContinuity Logging: 52\nProp Coordination: 59\nTrailer Assembly: 5\nContract Finalization: 40\nStoryboard Revision: 57\nSound Mix Prep: 9\nCasting Review: 3\nNorth Metadata Review: 71\nSchedule Lock: 42\nReshoot Coordination: 25\nNorth Backup Validation: 76\nNorth Vendor Coordination: 65\nNorth ADR Scheduling: 60\nNorth Crew Briefing: 75\nInitial Greenlight: 0\nRelease Packaging: 54\nShot Planning: 34\nPrint Mastering: 35\nFoley Session: 0\nADR Scheduling: 0\nNorth Asset Ingest: 75\nQC Playback: 25\nMusic Spotting: 8\nCrew Briefing: 31\nMakeup Scheduling: 59\nRehearsal Session: 58\nCamera Positioning: 37\nMetadata Review: 31\nSound Capture: 51\nNorth Rights Verification: 59\nNorth Effects Compositing: 65\nFootage Review: 39\nBackup Validation: 25\nVisual Cleanup: 51\nNorth Pickup Planning: 77\nEditorial Assembly: 52\nFootage Rendering: 31\nNorth Print Mastering: 76\nNorth Music Spotting: 70\nNorth Sound Mix Prep: 62\nScript Clearance: 40\nNorth Equipment Return: 86\nEquipment Calibration: 21\nArchive Export: 35\nNorth Contract Finalization: 96\nNorth Production Briefing: 70\nBlocking Review: 60\nPrincipal Photography: 42\nNorth Marketing Still Review: 70\nHair Styling Prep: 31\nSubtitle Timing: 22\nNorth Reshoot Coordination: 85\nTitle Sequence Prep: 3\nDialogue Cleanup: 0\nAsset Ingest: 8\nNorth Title Sequence Prep: 69\nDistribution Handoff: 35\nColor Grading: 35\nPickup Planning: 23\nFinal Delivery: 103\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 6987,
+  "output_tokens": 99543,
+  "thinking_tokens": 98843,
+  "cache_read_tokens": 8086,
+  "total_tokens": 106530
+ },
+ "latency_s": 698.3,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Equipment Return: 5\nEffects Compositing: 19\nArchiving and Logging: 42\nNorth Archive Export: 60\nDailies Transfer: 41\nLens Package Check: 50\nVendor Coordination: 13\nStunt Coordination: 65\nFestival Cut Review: 11\nNorth Delivery Format Check: 75\nCall Sheet Assembly: 18\nNorth Dialogue Cleanup: 58\nLocation Scouting: 61\nGrip Rigging: 64\nNorth Script Clearance: 86\nRights Verification: 23\nNorth Distribution Handoff: 86\nNorth Subtitle Timing: 41\nNorth Festival Cut Review: 68\nNorth QC Playback: 69\nLighting Design: 4\nNorth Shot Planning: 92\nNorth Trailer Assembly: 77\nWardrobe Prep: 65\nNorth Schedule Lock: 75\nMarketing Still Review: 9\nFinal Quality Review: 49\nSet Dressing: 50\nStage Setup: 35\nDelivery Format Check: 22\nProduction Briefing: 31\nNorth Foley Session: 58\nContinuity Logging: 52\nProp Coordination: 59\nTrailer Assembly: 5\nContract Finalization: 40\nStoryboard Revision: 57\nSound Mix Prep: 9\nCasting Review: 3\nNorth Metadata Review: 71\nSchedule Lock: 42\nReshoot Coordination: 25\nNorth Backup Validation: 76\nNorth Vendor Coordination: 65\nNorth ADR Scheduling: 60\nNorth Crew Briefing: 75\nInitial Greenlight: 0\nRelease Packaging: 54\nShot Planning: 34\nPrint Mastering: 35\nFoley Session: 0\nADR Scheduling: 0\nNorth Asset Ingest: 75\nQC Playback: 25\nMusic Spotting: 8\nCrew Briefing: 31\nMakeup Scheduling: 59\nRehearsal Session: 58\nCamera Positioning: 37\nMetadata Review: 31\nSound Capture: 51\nNorth Rights Verification: 59\nNorth Effects Compositing: 65\nFootage Review: 39\nBackup Validation: 25\nVisual Cleanup: 51\nNorth Pickup Planning: 77\nEditorial Assembly: 52\nFootage Rendering: 31\nNorth Print Mastering: 76\nNorth Music Spotting: 70\nNorth Sound Mix Prep: 62\nScript Clearance: 40\nNorth Equipment Return: 86\nEquipment Calibration: 21\nArchive Export: 35\nNorth Contract Finalization: 96\nNorth Production Briefing: 70\nBlocking Review: 60\nPrincipal Photography: 42\nNorth Marketing Still Review: 70\nHair Styling Prep: 31\nSubtitle Timing: 22\nNorth Reshoot Coordination: 85\nTitle Sequence Prep: 3\nDialogue Cleanup: 0\nAsset Ingest: 8\nNorth Title Sequence Prep: 69\nDistribution Handoff: 35\nColor Grading: 35\nPickup Planning: 23\nFinal Delivery: 103\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.03
+  },
+  "detail": "RCPSP-SM bks=100 makespan=103 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

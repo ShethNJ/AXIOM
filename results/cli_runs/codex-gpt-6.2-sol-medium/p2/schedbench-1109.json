@@ -22,5 +22,15 @@
  "latency_s": 71.5,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "The North Packing Bay alone requires 55,624 minutes, so every feasible schedule has a makespan of at least 55,624 minutes. I couldn’t verify a schedule that attains this bound or establish the exact optimum."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "JSPLib bks=55624 makespan=None bad line 'The North Packing Bay alone requires 55,624 minutes, so ever' (checker=ours; correct = feasible and gap<=5%)"
+ }
 }

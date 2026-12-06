@@ -230,7 +230,7 @@ def _agy_stdin(prompt: str, model: str) -> dict:
             res = ev.get("result") or {}
         elif ev.get("event") == "step_update":
             st = (ev.get("step_update") or {}).get("step_type")
-            if st and st not in ("agent_response", "thinking", "user_input") and st not in tools:
+            if st and st not in ("agent_response", "thinking", "user_input", "error_message") and st not in tools:
                 tools.append(st)
     return {"raw_output": res.get("response") or "", "tool_events": tools, "usage": res.get("usage") or {},
             "latency_s": round(lat, 1), "exit_code": p.returncode, "status_cli": res.get("status"),
@@ -256,7 +256,7 @@ def sched_one(tag: str, suite, item: dict) -> dict:
            "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     try:
         rec.update(_codex_any(prompt, model, effort) if kind == "codex" else _agy_stdin(prompt, model))
-        rec["status"] = "ok" if rec["raw_output"] else "error"
+        rec["status"] = "ok" if rec["raw_output"] else ("quota_exhausted" if is_quota_stop(rec) else "error")
     except subprocess.TimeoutExpired:
         rec.update({"status": "timeout", "raw_output": "", "tool_events": [], "errors": [f"timeout {TIMEOUT_S}s"]})
     except Exception as e:  # noqa: BLE001 - kept as a failure
@@ -265,6 +265,39 @@ def sched_one(tag: str, suite, item: dict) -> dict:
     path.write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
     return rec
 
+
+QUOTA_MARKERS = ("quota reached", "resource_exhausted", "usage limit", "try again at")
+
+
+def is_quota_stop(rec: dict) -> bool:
+    """A vendor quota / usage-limit stop with no model output: not an attempt (amendment 5), retried later."""
+    if rec.get("raw_output"):
+        return False
+    text = " ".join(map(str, rec.get("errors") or [])).lower()
+    return any(m in text for m in QUOTA_MARKERS)
+
+
+def relabel_quota_stops(tag: str) -> int:
+    """Amendment 6: records written as status "error" that are vendor quota stops (no output, quota message in the
+    CLI's own error) become "quota_exhausted"; a tool_events entry "error_message" (a CLI error step, not a tool
+    call) moves to error_events. Raw fields are kept and the change is noted in the record."""
+    n = 0
+    for p in (OUT / tag / SCHED_SUITE).glob("*.json"):
+        rec = json.loads(p.read_text(encoding="utf-8"))
+        changed = False
+        te = rec.get("tool_events") or []
+        if "error_message" in te:
+            rec["tool_events"] = [t for t in te if t != "error_message"]
+            rec["error_events"] = ["error_message"]
+            changed = True
+        if rec.get("status") == "error" and is_quota_stop(rec):
+            rec["status"] = "quota_exhausted"
+            rec["relabelled"] = "amendment 6: vendor quota stop (error -> quota_exhausted), not an attempt"
+            n += 1
+            changed = True
+        if changed:
+            p.write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
+    return n
 
 def cmd_sched(tag: str, jobs: int) -> None:
     suites = _suites()
