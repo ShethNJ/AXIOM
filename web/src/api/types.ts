@@ -25,7 +25,8 @@ export type DocumentKind =
   | "spec_sheet"
   | "inspection_report";
 
-export interface Document {
+/** A type alias (not an interface) so it is assignable to the backend's open `dict` schema. */
+export type Document = {
   doc_id: string;
   kind: DocumentKind;
   sender: string;
@@ -37,7 +38,7 @@ export interface Document {
   thread_id?: string | null;
   supersedes?: string | null;
   quoted_spans?: [number, number][];
-}
+};
 
 export interface Reading {
   value: unknown;
@@ -552,6 +553,9 @@ export interface Meta {
   today: number;
   day0_date: string;
   recorded_at?: string | null;
+  api_version?: string;
+  /** true when `python -m cpath.cli serve` issued a one-time login token for this server */
+  human_login_available?: boolean;
 }
 
 /** GET /api/schedule: the diagnose result (Gantt data). The envelope's checks come along when present. */
@@ -575,18 +579,103 @@ export interface RecomputeRequest {
   documents?: Document[];
 }
 
-/** One changed value between baseline and recomputed output. */
+/** One changed value between baseline and recomputed output (cpath/api.py DiffEntry). */
 export interface DiffEntry {
   path: string;
-  before: unknown;
-  after: unknown;
-  label?: string;
+  before?: unknown;
+  after?: unknown;
+  status: "added" | "removed" | "changed";
+}
+
+export interface AnalyzerDiff {
+  n_changed: number;
+  changed: DiffEntry[];
+  truncated: boolean;
 }
 
 export interface RecomputeResponse extends Partial<Card> {
-  diff?: DiffEntry[] | Record<string, unknown>;
+  overrides?: Record<string, unknown>;
+  applied?: string[];
+  analyzers?: string[];
+  /** analyzer name -> what changed against the unchanged project */
+  diff?: Record<string, AnalyzerDiff>;
   note?: string;
-  problems?: string[];
+}
+
+export interface EvidenceSample {
+  id: string;
+  label: string;
+  applies_to_project: boolean;
+  description: string;
+  document?: Document | null;
+}
+
+export interface SamplesResponse {
+  samples: EvidenceSample[];
+  label: string;
+}
+
+export interface PreviewResponse {
+  document: Document;
+  claims: EvidenceClaim[];
+  conflicts: unknown[];
+  ambiguous: unknown[];
+  changed_analyzers: string[];
+  diff: Record<string, AnalyzerDiff>;
+  evidence_needs_human?: boolean | null;
+  note: string;
+}
+
+export interface VerifyCertificateResponse {
+  check: string;
+  passed: boolean;
+  detail: string;
+  checked_by: string;
+  job_id?: string | null;
+  job_aware: boolean;
+  project: string;
+  state_sha256: string;
+  commit: string;
+}
+
+export interface PendingApproval {
+  plan_hash: string;
+  plan_diff?: Record<string, unknown> | null;
+  actions: Record<string, unknown>[];
+  how_to_approve?: string;
+}
+
+export interface JobSummary {
+  job_id: string;
+  text?: string | null;
+  objective?: string | null;
+  status: string;
+  updated_at?: string | null;
+}
+
+export interface JobDetail {
+  job_id: string;
+  text: string;
+  objective: string;
+  status: string;
+  step: number;
+  plan_hash?: string | null;
+  program: Record<string, unknown>;
+  steps: Record<string, unknown>[];
+  specialist_calls: Record<string, unknown>[];
+  pending_approval?: PendingApproval | null;
+  invalidated_approvals: Record<string, unknown>[];
+  rejected_approvals: Record<string, unknown>[];
+  updated_at?: string | null;
+  [extra: string]: unknown;
+}
+
+export interface SessionResponse {
+  authenticated: boolean;
+  csrf?: string | null;
+  csrf_token?: string | null;
+  expires_at?: number | null;
+  cookie?: string;
 }
 
 export interface BenchmarkRecord {

@@ -2,6 +2,7 @@ import { KeyRound, LogOut, ShieldAlert } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { humanSession } from "@/api/client";
 import { isReplay } from "@/api/config";
+import { useMeta } from "@/api/hooks";
 import { ErrorState } from "@/components/states";
 import { Term } from "@/components/Term";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ import { Label } from "@/components/ui/label";
  */
 export function ApprovalForm({ jobId, planHash, onApproved }: { jobId: string; planHash: string; onApproved?: (out: unknown) => void }) {
   const replay = isReplay();
+  const meta = useMeta();
   const [token, setToken] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
   const [prefix, setPrefix] = useState("");
@@ -67,6 +69,11 @@ export function ApprovalForm({ jobId, planHash, onApproved }: { jobId: string; p
 
   return (
     <div className="flex flex-col gap-3">
+      {meta.data && meta.data.human_login_available === false && !loggedIn && (
+        <div className="text-xs text-fg-muted">
+          This server did not issue a login token. Start it with python -m cpath.cli serve, which prints one in the terminal.
+        </div>
+      )}
       {!loggedIn ? (
         <form onSubmit={login} className="flex flex-col gap-1.5" autoComplete="off">
           <Label htmlFor={`token-${jobId}`}>Human login token (printed in the terminal by python -m cpath.cli serve)</Label>

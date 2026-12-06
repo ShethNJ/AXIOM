@@ -3,7 +3,7 @@ import { FilePlus2, RotateCcw, X } from "lucide-react";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { api } from "@/api/client";
 import { isReplay } from "@/api/config";
-import type { Document, ProjectState, RecomputeRequest } from "@/api/types";
+import type { Document, EvidenceSample, PreviewResponse, ProjectState, RecomputeRequest, SamplesResponse } from "@/api/types";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Term } from "@/components/Term";
 import { Button } from "@/components/ui/button";
@@ -258,9 +258,8 @@ function PriceInput({ value, base, disabled, label, onCommit }: { value: number;
   );
 }
 
-function sampleList(data: unknown): Document[] {
-  const arr = Array.isArray(data) ? data : data && typeof data === "object" ? (data as { samples?: unknown }).samples : undefined;
-  return Array.isArray(arr) ? (arr as Document[]).filter((d) => d && typeof d.text === "string") : [];
+function sampleList(data: SamplesResponse | undefined): (EvidenceSample & { document: Document })[] {
+  return (data?.samples ?? []).filter((x): x is EvidenceSample & { document: Document } => !!x.document && typeof x.document.text === "string");
 }
 
 function EvidenceInjector({ state, setState, project }: { state: JudgeState; setState: Dispatch<SetStateAction<JudgeState>>; project: ProjectState }) {
@@ -268,7 +267,7 @@ function EvidenceInjector({ state, setState, project }: { state: JudgeState; set
   const [subject, setSubject] = useState("");
   const [sender, setSender] = useState("");
   const [text, setText] = useState("");
-  const [preview, setPreview] = useState<{ doc: string; data?: unknown; error?: unknown } | null>(null);
+  const [preview, setPreview] = useState<{ doc: string; data?: PreviewResponse; error?: unknown } | null>(null);
   const list = sampleList(samples.data);
   const add = (d: Document) => setState((s) => ({ ...s, docs: [...s.docs.filter((x) => x.doc_id !== d.doc_id), d] }));
   const nextId = `JUDGE-${state.docs.length + 1}`;
@@ -296,22 +295,12 @@ function EvidenceInjector({ state, setState, project }: { state: JudgeState; set
           ) : list.length === 0 ? (
             <EmptyState title="No prepared samples" reason="The backend returned no sample documents." />
           ) : (
-            <ul className="flex flex-col gap-1.5">
-              {list.map((d) => (
-                <li key={d.doc_id} className="rounded-md border border-border px-2.5 py-2 text-xs">
-                  <div className="font-medium">{d.subject || d.doc_id}</div>
-                  <div className="line-clamp-2 text-fg-muted">{d.text}</div>
-                  <div className="mt-1 flex gap-2">
-                    <Button size="sm" variant="outline" onClick={() => void runPreview(d)}>
-                      Preview
-                    </Button>
-                    <Button size="sm" variant="outline" onClick={() => add(d)} disabled={state.docs.some((x) => x.doc_id === d.doc_id)}>
-                      <FilePlus2 /> Inject
-                    </Button>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <SamplePicker
+              samples={list}
+              injected={state.docs.map((d) => d.doc_id)}
+              onPreview={(d) => void runPreview(d)}
+              onInject={add}
+            />
           )}
         </div>
         <form
@@ -374,27 +363,80 @@ function EvidenceInjector({ state, setState, project }: { state: JudgeState; set
   );
 }
 
-function PreviewBody({ data }: { data: unknown }) {
-  if (!data || typeof data !== "object") return <div className="text-fg-muted">Empty preview.</div>;
-  const o = data as Record<string, unknown>;
-  const claims = Array.isArray(o.claims) ? (o.claims as { id?: string; subject?: string; attribute?: string; value?: unknown; source?: { quote?: string } }[]) : [];
-  const listKeys = Object.entries(o).filter(([k, v]) => k !== "claims" && Array.isArray(v)) as [string, unknown[]][];
+function SamplePicker({
+  samples,
+  injected,
+  onPreview,
+  onInject,
+}: {
+  samples: (EvidenceSample & { document: Document })[];
+  injected: string[];
+  onPreview: (d: Document) => void;
+  onInject: (d: Document) => void;
+}) {
+  const ordered = [...samples].sort((a, b) => Number(b.applies_to_project) - Number(a.applies_to_project));
+  const [sel, setSel] = useState(ordered[0]?.id ?? "");
+  const cur = ordered.find((x) => x.id === sel) ?? ordered[0];
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor="ev-sample">{ordered.length} samples; those that apply to this project are listed first</Label>
+      <select
+        id="ev-sample"
+        value={cur?.id}
+        onChange={(e) => setSel(e.target.value)}
+        className="h-9 w-full rounded-md border border-border-strong bg-surface px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        {ordered.map((x) => (
+          <option key={x.id} value={x.id}>
+            {x.applies_to_project ? "" : "(other project) "}
+            {x.document.subject || x.id}
+          </option>
+        ))}
+      </select>
+      {cur && (
+        <div className="rounded-md border border-border px-2.5 py-2 text-xs">
+          <div className="text-fg-subtle">{cur.label}</div>
+          <div className="mt-0.5 text-fg-muted">{cur.description}</div>
+          <div className="mt-1 line-clamp-4">“{cur.document.text}”</div>
+          <div className="mt-1.5 flex gap-2">
+            <Button size="sm" variant="outline" onClick={() => onPreview(cur.document)}>
+              Preview
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => onInject(cur.document)} disabled={injected.includes(cur.document.doc_id)}>
+              <FilePlus2 /> Inject
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PreviewBody({ data }: { data: PreviewResponse }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="text-fg-muted">{claims.length} claim(s) extracted</div>
-      {claims.slice(0, 6).map((c, i) => (
+      <div className="text-fg-muted">
+        {data.claims.length} claim(s), {data.conflicts.length} conflict(s), {data.ambiguous.length} ambiguity(ies).{" "}
+        {data.changed_analyzers.length ? `Changes: ${data.changed_analyzers.join(", ")}.` : "No analyzer output changes."}
+        {data.evidence_needs_human ? " Evidence needs a human." : ""}
+      </div>
+      {data.claims.slice(0, 6).map((c, i) => (
         <div key={c.id ?? i} className="border-l-2 border-accent pl-2">
           <span className="font-medium">
             {c.subject}.{c.attribute}
           </span>{" "}
-          {c.source?.quote && <span className="text-fg-muted">“{c.source.quote}”</span>}
+          <span className="text-fg-subtle">({c.role})</span> {c.source?.quote && <span className="text-fg-muted">“{c.source.quote}”</span>}
         </div>
       ))}
-      {listKeys.map(([k, v]) => (
-        <div key={k} className="text-fg-muted">
-          {k}: {v.length === 0 ? "none" : v.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join("; ")}
-        </div>
-      ))}
+      {Object.entries(data.diff)
+        .filter(([, v]) => v.n_changed > 0)
+        .map(([k, v]) => (
+          <div key={k} className="text-fg-muted">
+            <span className="font-mono">{k}</span>: {v.changed.slice(0, 4).map((r) => r.path).join(", ")}
+            {v.n_changed > 4 ? ` +${v.n_changed - 4} more` : ""}
+          </div>
+        ))}
+      <div className="text-fg-subtle">{data.note}</div>
     </div>
   );
 }

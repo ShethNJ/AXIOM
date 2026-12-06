@@ -301,35 +301,55 @@ function DiffTable({ before, after, project }: { before: CardData; after: Recomp
 function ServerDiff({ after }: { after: RecomputeResponse }) {
   const d = after.diff;
   if (!d) return null;
-  const rows = Array.isArray(d) ? d : Object.entries(d).map(([path, v]) => ({ path, ...(v && typeof v === "object" ? (v as object) : { after: v }) }));
-  if (!rows.length) return <EmptyState title="Server diff: no change" reason="The backend's own diff against the baseline is empty." />;
+  const entries = Object.entries(d);
+  const total = entries.reduce((n, [, v]) => n + (v?.n_changed ?? 0), 0);
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Server diff (from the backend)</CardTitle>
+        <CardTitle className="text-base">Every changed field (the backend's own diff)</CardTitle>
+        <CardDescription>
+          {total === 0
+            ? "The backend reports no change against the unchanged project."
+            : `${total} field(s) changed across ${entries.filter(([, v]) => v.n_changed > 0).length} analyzer(s). Expand one to see every path.`}
+          {after.applied?.length ? ` Applied: ${after.applied.join("; ")}.` : ""}
+        </CardDescription>
       </CardHeader>
-      <CardContent className="overflow-x-auto">
-        <table className="w-full text-xs">
-          <thead className="text-left text-fg-subtle">
-            <tr className="border-b border-border">
-              <th className="py-1.5 pr-3 font-medium">Path</th>
-              <th className="px-2 font-medium">Before</th>
-              <th className="px-2 font-medium">After</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, 200).map((r, i) => {
-              const row = r as { path?: string; label?: string; before?: unknown; after?: unknown };
-              return (
-                <tr key={i} className="border-b border-border align-top">
-                  <td className="py-1 pr-3 font-mono">{row.label ?? row.path}</td>
-                  <td className="px-2 font-mono text-fg-muted">{JSON.stringify(row.before)}</td>
-                  <td className="px-2 font-mono">{JSON.stringify(row.after)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+      <CardContent className="flex flex-col gap-1.5">
+        {entries.map(([name, v]) => (
+          <details key={name} className="rounded-md border border-border px-3 py-1.5 text-xs">
+            <summary className="cursor-pointer">
+              <span className="font-mono font-medium">{name}</span>{" "}
+              <span className={v.n_changed ? "text-fg" : "text-fg-subtle"}>
+                {v.n_changed} change{v.n_changed === 1 ? "" : "s"}
+                {v.truncated ? " (truncated by the backend)" : ""}
+              </span>
+            </summary>
+            {v.changed.length > 0 && (
+              <div className="mt-1.5 max-h-80 overflow-auto">
+                <table className="w-full">
+                  <thead className="text-left text-fg-subtle">
+                    <tr className="border-b border-border">
+                      <th className="py-1 pr-3 font-medium">Path</th>
+                      <th className="px-2 font-medium">Before</th>
+                      <th className="px-2 font-medium">After</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {v.changed.map((r, i) => (
+                      <tr key={i} className="border-b border-border align-top">
+                        <td className="py-1 pr-3 font-mono">
+                          {r.path} {r.status !== "changed" && <Badge variant="neutral">{r.status}</Badge>}
+                        </td>
+                        <td className="max-w-xs break-words px-2 font-mono text-fg-muted">{JSON.stringify(r.before)}</td>
+                        <td className="max-w-xs break-words px-2 font-mono">{JSON.stringify(r.after)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </details>
+        ))}
       </CardContent>
     </Card>
   );

@@ -1,22 +1,16 @@
-import { useMutation } from "@tanstack/react-query";
-import { RefreshCw } from "lucide-react";
-import { api } from "@/api/client";
-import type { Card as CardData, DiagnoseResult, ProjectState } from "@/api/types";
+import type { Card as CardData, ProjectState } from "@/api/types";
 import { Checks } from "@/components/Checks";
 import { DecisionPanel } from "@/components/DecisionPanel";
 import { Num } from "@/components/Num";
 import { Quote } from "@/components/Quote";
-import { ErrorState } from "@/components/states";
 import { Term } from "@/components/Term";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { VerifyCertificate } from "@/components/VerifyCertificate";
 import { WhyRight } from "@/components/WhyRight";
 import { chainActivities, dayToDate, focusMilestone, uniqueSources } from "@/lib/derive";
 
 export function WhyPanel({ card, project }: { card: CardData; project?: ProjectState }) {
   const d = card.diagnose.result;
   const m = focusMilestone(d);
-  const verify = useMutation({ mutationFn: () => api.envelope<DiagnoseResult>("diagnose") });
   if (!m) return null;
   const acts = chainActivities(m.binding_chain);
   const cert = m.certificate;
@@ -24,7 +18,6 @@ export function WhyPanel({ card, project }: { card: CardData; project?: ProjectS
   const durations = m.binding_chain.filter((c) => c.kind === "duration");
   const deadline = m.binding_chain.find((c) => c.kind === "deadline");
   const sources = uniqueSources(m.binding_chain.flatMap((c) => c.sources ?? []));
-  const fresh = verify.data ? focusMilestone(verify.data.result) : undefined;
   return (
     <DecisionPanel
       id="why"
@@ -89,28 +82,11 @@ export function WhyPanel({ card, project }: { card: CardData; project?: ProjectS
             <p className="mt-1 text-xs text-fg-muted">{cert.claim}</p>
           </div>
           <div>
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="text-2xs font-semibold uppercase tracking-wide text-fg-subtle">Independent checker</span>
-              <Button size="sm" variant="outline" onClick={() => verify.mutate()} disabled={verify.isPending}>
-                <RefreshCw /> {verify.isPending ? "Re-checking" : "Verify independently now"}
-              </Button>
-            </div>
+            <div className="mb-1 text-2xs font-semibold uppercase tracking-wide text-fg-subtle">Independent checker (in the envelope)</div>
             <Checks checks={card.diagnose.checks} />
-            {verify.isError && <ErrorState error={verify.error} className="mt-2" />}
-            {verify.data && (
-              <div className="mt-2 rounded-md border border-border px-3 py-2 text-xs">
-                <div className="mb-1 font-medium">
-                  Fresh run <span className="font-mono">{verify.data.run_id}</span>: diagnose re-ran and its checker re-derived the
-                  certificate from the raw project data.{" "}
-                  {fresh && fresh.certificate.total === cert.total ? (
-                    <Badge variant="success">same total</Badge>
-                  ) : (
-                    <Badge variant="danger">totals differ</Badge>
-                  )}
-                </div>
-                <Checks checks={verify.data.checks} compact />
-              </div>
-            )}
+            <div className="mt-3">
+              <VerifyCertificate certificate={cert} label="Verify this certificate independently now" />
+            </div>
           </div>
         </div>
       </div>

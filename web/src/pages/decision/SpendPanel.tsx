@@ -5,6 +5,7 @@ import { Num } from "@/components/Num";
 import { EmptyState } from "@/components/states";
 import { Term } from "@/components/Term";
 import { Badge } from "@/components/ui/badge";
+import { VerifyCertificate } from "@/components/VerifyCertificate";
 import { WhyRight } from "@/components/WhyRight";
 import { leverNames } from "@/lib/derive";
 import { cn } from "@/lib/utils";
@@ -117,6 +118,9 @@ export function SpendPanel({ card, project }: { card: CardData; project?: Projec
               </ul>
             </details>
           )}
+          <div className="mt-2">
+            <VerifyCertificate certificate={opt} label="Verify the optimality certificate independently" />
+          </div>
         </div>
       )}
       {el && el.status === "ok" && el.lever_ids && (

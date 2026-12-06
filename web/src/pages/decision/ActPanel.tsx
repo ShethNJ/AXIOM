@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { api } from "@/api/client";
 import { isReplay } from "@/api/config";
-import type { Card as CardData, ProjectState } from "@/api/types";
+import type { Card as CardData, JobSummary, ProjectState } from "@/api/types";
 import { ApprovalForm } from "@/components/approval/ApprovalForm";
 import { DecisionPanel } from "@/components/DecisionPanel";
 import { LeverChips } from "@/components/LeverChips";
@@ -14,32 +14,11 @@ import { Badge } from "@/components/ui/badge";
 import { WhyRight } from "@/components/WhyRight";
 import { chosenQuestion } from "./select";
 
-interface JobRow {
-  job_id: string;
-  text?: string;
-  objective?: string;
-  status?: string;
-  updated_at?: string;
-}
-
-function jobRows(data: unknown): JobRow[] {
-  if (Array.isArray(data)) return data as JobRow[];
-  if (data && typeof data === "object" && Array.isArray((data as { jobs?: unknown }).jobs)) return (data as { jobs: JobRow[] }).jobs;
-  return [];
-}
-
-function pendingHash(detail: Record<string, unknown> | undefined): string | undefined {
-  if (!detail) return undefined;
-  const p = (detail.pending_approval ?? detail.pending) as Record<string, unknown> | undefined;
-  const h = (p && typeof p === "object" ? p.plan_hash : undefined) ?? detail.plan_hash;
-  return typeof h === "string" && h ? h : undefined;
-}
-
-function PendingJob({ job }: { job: JobRow }) {
+function PendingJob({ job }: { job: JobSummary }) {
   const q = useQuery({ queryKey: [isReplay() ? "replay" : "live", "job", job.job_id], queryFn: ({ signal }) => api.job(job.job_id, signal) });
   if (q.isLoading) return <LoadingState label={`Loading ${job.job_id}`} rows={1} />;
   if (q.isError) return <ErrorState error={q.error} />;
-  const h = pendingHash(q.data);
+  const h = q.data?.pending_approval?.plan_hash;
   if (!h) return <div className="text-xs text-fg-subtle">No plan hash awaiting approval in GET /api/jobs/{job.job_id}.</div>;
   return <ApprovalForm jobId={job.job_id} planHash={h} onApproved={() => void q.refetch()} />;
 }
@@ -49,7 +28,7 @@ export function ActPanel({ card, project }: { card: CardData; project?: ProjectS
   const dec = a?.decision;
   const q = chosenQuestion(card);
   const jobs = useQuery({ queryKey: [isReplay() ? "replay" : "live", "jobs"], queryFn: ({ signal }) => api.jobs(signal) });
-  const rows = jobRows(jobs.data);
+  const rows = jobs.data ?? [];
   return (
     <DecisionPanel
       id="act"
