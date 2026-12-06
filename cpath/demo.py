@@ -364,6 +364,14 @@ def run_demo(store: Optional[str] = None, crash_at: Optional[int] = None,
     _load_plugins(run)
     _run_analyzer(run, "diagnose")
     _run_analyzer(run, "recover")
+    try:  # every other plug-in analyzer whose data the project has (risk, ask, ...) runs too
+        from cpath import registry
+
+        for an in sorted(registry.applicable_analyzers(run.state), key=lambda a: a.name):
+            if an.name not in run.envelopes:
+                _run_analyzer(run, an.name)
+    except Exception as e:  # noqa: BLE001
+        run.missing["plug-in analyzers"] = _err(e)
     _run_chase(run, store, crash_at, scene, echo)
     try:
         from cpath.ui.render import render_page
