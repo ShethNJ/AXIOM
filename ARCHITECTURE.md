@@ -4,7 +4,7 @@ CriticalPath is a **stable core with plug-in registries**. The core (`cpath/sche
 `cpath/project.py`, `cpath/llm.py`, `cpath/dispatch.py`, `cpath/mcp_server.py`) is frozen and owned by one person.
 Every capability is a separate file that registers itself at import time. Adding one means adding a file and one
 `register_*` call, without editing the core. Field-by-field definitions are in [CONTRACT.md](CONTRACT.md).
-Modules marked *in progress* are being built in parallel and are not on master yet.
+Updated for master 9b600b9. Module APIs and result keys are in [INTERFACES.md](INTERFACES.md).
 
 ## 1. Data flow: one job, end to end
 
@@ -39,16 +39,31 @@ Modules marked *in progress* are being built in parallel and are not on master y
 2. **Compile.** `cpath.ir.compile.compile(text, state)` recognises Kaya's example jobs and close paraphrases (chase
    overdue submittals; order a package by a date within a budget; recover a milestone, optionally within a budget;
    diagnose what is late). Anything else raises `NeedsHuman` with the reason.
-3. **Route.** `dispatch.ROUTES` maps the objective to an engine. Later objectives plug in by adding one entry
-   (for example a risk analyzer for `min_expected_loss`).
+3. **Route.** `dispatch.ROUTES` maps the objective to an engine:
+   - `diagnose_only` -> `diagnose`;
+   - `min_cost` -> `recover`;
+   - `chase` -> job runner;
+   - `max_p_on_time` and `min_expected_loss` -> `risk`;
+   - `rank_risks` -> `ask`.
+
+   A new objective plugs in by adding one entry.
 4. **Engines.**
    - `diagnose` builds the distance graph (`t[to] - t[from] <= w`, nodes `Z`, `<act>.s`, `<act>.f`). It computes
      earliest and latest times, total float and the binding chain. When a milestone is late, it extracts the
      negative cycle (Bellman-Ford) as an **infeasibility certificate**: on Project Alpha a 13-edge cycle with
-     total −7, which is "7 days late".
+     total −7, which is "7 days late". It also returns a **minimum-relaxation certificate**: the deadlines must
+     give exactly 7 days.
    - `recover` measures each lever alone. A lever that does not move the milestone gets a **zero-impact
-     certificate**. It then enumerates every compatible lever subset (up to 16 levers) to find the cheapest one
-     that meets the deadline (and the budget, if given), returned with a **feasible-schedule certificate**.
+     certificate**. It then enumerates every valid lever subset (up to 16 levers; more returns `needs_human`) to
+     find the cheapest set that meets every milestone's required day together, and the budget if one is given.
+     The result comes with a **feasible-schedule certificate** and an **optimality certificate** (on Alpha: all 128
+     subsets of the 7 levers checked).
+   - `risk` (`cpath/engine/stochastic.py`, `chance.py`, `belief.py`) applies to projects with duration
+     distributions. It runs Monte Carlo with common random numbers across lever sets and reports P(on time) with a
+     one-sided lower bound. It finds the cheapest set that is reliable at the target, accepted only on fresh
+     validation samples, and the frontier. `chance.recompute` serves judge mode from the cached tensor.
+   - `ask` (`cpath/engine/voi.py`) applies to projects with questions. It compares act, ask, reserve+ask and wait
+     over the joint belief (exact scenario enumeration), and lists questions not worth chasing with reason codes.
    - The **chase job** (`cpath/runtime/jobs.py`) is a step machine (see section 2).
 5. **Independent checks.** `cpath/engine/checker.py` does not import the solver; `check.py` fails the build if it
    does. The checker re-derives every edge weight from the raw project data, re-adds the cycle and re-checks the
@@ -61,10 +76,16 @@ Modules marked *in progress* are being built in parallel and are not on master y
 The chase job (Kaya example 1.1, with the restart behaviour of example 1.3) is built so that a kill at any point is
 safe.
 
-- **Durable store** (`cpath/runtime/store.py`), one directory per job (default `var/<job_id>/`):
-  `events.jsonl` (append-only event log), `actions.jsonl` (append-only log of every step), `outbox.jsonl` (send
-  intents and deliveries) and `state.json` (a `JobState` snapshot written atomically with a temp file and
-  `os.replace`). Appends are flushed and fsync'ed.
+- **Durable store** (`cpath/runtime/store.py`): one directory per job (default `var/<job_id>/`), with two
+  interchangeable backends.
+  - **Default: SQLite** (`sqlite_store.py`). One `runtime.sqlite` file in WAL mode. Each step commits in **one**
+    transaction: the `JobState` snapshot, the action row, and the plan, approval and outbox rows. The outbox
+    intent therefore commits together with the step that created it. Optimistic concurrency refuses a commit if
+    another runner has moved the job on. Duplicate external events are recorded but ignored.
+  - **JSONL**, kept as the plain-text audit format: `events.jsonl`, `actions.jsonl`, `outbox.jsonl` and an
+    atomically written `state.json`.
+
+  The simulated mail provider (`mailbox.jsonl`) is outside the store.
 - **Step machine** (`run_job`). Each step is chosen from the persisted state alone. In order: `init` (copy the
   submittal log), `assess_risk` (total float per gated activity, taken from the `diagnose` analyzer), `plan` (draft
   one email per qualifying submittal), `ingest_event`, `deliver`, `send_intent`. State is saved after every step,
@@ -85,13 +106,14 @@ safe.
 
 ## 3. Plug-in registries
 
-| Registry | Members today | Planned members (in progress, not merged) |
-| --- | --- | --- |
-| Analyzers (`cpath/analyzers/`) | `diagnose`, `recover` | `risk` (needs duration outcomes), `ask` (needs questions) |
-| Primitive checkers (`cpath/checkers/`) | `deadline`, `budget`, `contact_policy`, `approval_required`, `scope` | risk checks |
-| Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced` | |
-| Card panels (`cpath/ui/panels/`) | Status, Why, Spend, Act | Risk, Ask, Reserve |
-| Bench suites (`bench/suites/`) | none yet | public and custom suites |
+| Registry | Members at master 9b600b9 (README's generated block lists the live set) |
+| --- | --- |
+| Analyzers (`cpath/analyzers/`) | `diagnose`, `evidence` (on master 06387bc), `recover` (needs levers), `risk` (needs duration outcomes), `ask` (needs questions) |
+| Primitive checkers (`cpath/checkers/`) | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `scope` |
+| Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced`, `approval_requested`, `document_ingested` |
+| Card panels (`cpath/ui/panels/`) | Status, Why, Spend, Risk, Act, Ask, Reserve |
+| Bench suites (`bench/suites/` shims) | `cib-c1`, `cib-c3` (custom benchmark), `p1`, `p2`, `p3` (public) |
+| Specialists (`cpath/specialists/`) | package listed in `PLUGIN_PACKAGES`, not on master yet |
 
 An analyzer declares `needs`, for example `{"durations.outcomes"}`. It runs only on projects that have that data
 (`registry.applicable_analyzers`), so a deterministic project never sees a half-working risk panel. A panel renders
@@ -107,8 +129,10 @@ is rule-based (`JobProgram.compiler = "rules"`).
 ## 5. MCP: callable by another agent
 
 `python -m cpath.mcp_server` serves the tools over stdio. They are generated from the analyzer registry, so a newly
-registered analyzer becomes a tool with no server change. The tools are `diagnose`, `recover`, `do_job`,
-`compile_job` and `verify_certificate`, plus the job tools `run_chase_job`, `approve_job` and `job_log`.
+registered analyzer becomes a tool with no server change. README's generated block is the live list (at 06387bc:
+analyzer tools, `do_job`, `compile_job`, `verify_certificate` and the runtime tools `run_job`, `run_chase_job`,
+`ingest_document`, `request_approval`, `get_job_status`, `list_actions`, `job_log`, `replay`, `plan_recovery`,
+`rank_questions`, `counterfactuals`, `verify_constraints`). Agents cannot approve. Over MCP they can only `request_approval`, which records a request and returns the plan hash and the actions awaiting approval. A human approves with `python -m cpath.cli approve <job_store> <plan_hash>` (or the local web UI).
 `project_path` is restricted to `.json` files inside the repo. Tool errors come back as `needs_human` envelopes,
 never as exceptions.
 

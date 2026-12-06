@@ -2,7 +2,7 @@
 PYTHON ?= python
 ARGS ?=
 
-.PHONY: setup check demo demo-verify mcp mcp-client bench-smoke report list
+.PHONY: setup check demo demo-verify mcp mcp-client bench-smoke report docs list
 
 setup:
 	$(PYTHON) tasks.py setup $(ARGS)
@@ -27,6 +27,9 @@ bench-smoke:
 
 report:
 	$(PYTHON) tasks.py report $(ARGS)
+
+docs:
+	$(PYTHON) tasks.py docs $(ARGS)
 
 list:
 	$(PYTHON) tasks.py list

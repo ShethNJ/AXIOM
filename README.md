@@ -1,52 +1,85 @@
 # CriticalPath
 
-**Most tools tell you what's late. CriticalPath tells you which late items matter, which fix is worth paying for, and proves each answer.**
+**Most tools tell you what's late. CriticalPath tells you which late items matter, which question is worth asking,
+which fix is worth paying for, and proves each answer.**
 
-<!-- 30-second GIF and video link go here -->
+<!-- 30-second GIF and video link go here (VIDEO_SCRIPT.md) -->
 
 ## What it does for a procurement manager
 
-On the demo project (Project Alpha, Hall 2 energization, synthetic data; every number below is recomputed by `python -m cpath.demo --verify`):
+Every number below comes from the demo project: Project Alpha, Hall 2 energization, **synthetic data**.
+`python -m cpath.demo --verify` recomputes all of them (105/105 checks pass at master 06387bc).
 
-- **Catches the $40k mistake.** Air-freighting the UPS costs $40,000 and gains **0 days**: the UPS chain has +30 days of float. CriticalPath marks it ZERO-IMPACT and attaches a certificate that an independent checker re-verifies.
-- **Finds the cheapest fix that actually works.** Hall 2 is 7 days late (earliest 19 March 2027, required 12 March 2027). The cheapest certified recovery, expedited review of the shop drawings and the coordination study plus a second install crew, costs **$13,000** and restores **12 March 2027**.
-- **Does the job as told, and says what matters.** "Chase every submittal more than a week late" chases all **7** overdue submittals, each email sent only after approval, and flags the **3** whose float puts energization at risk (switchgear shop drawings −7 days, coordination study −4, transformer +3). The other 4 "cannot change the plan", with the float shown as the reason.
+- **Proves why the date slips.** Hall 2 is **7 days late**: the earliest date is 19 March 2027 and the required
+  date is 12 March 2027. The proof is a 13-edge negative cycle with total −7. Every edge quotes the email it came
+  from, and an independent checker re-verifies it.
+- **Finds the cheapest fix that works, and says which spend is wasted.**
+  - The cheapest certified recovery costs **$13,000**: expedited review of the shop drawings and of the
+    coordination study, plus a second install crew. It restores 12 March 2027. An optimality certificate checks
+    all 128 subsets of the 7 levers.
+  - Air-freighting the UPS costs $40,000 and gains **0 days** (ZERO-IMPACT, certified): the UPS chain has 30 days
+    of float.
+- **Gives the odds, not just a plan.** Under the stated (synthetic) uncertainty, the $13,000 plan lands on time
+  with modelled probability **0.32** (the exact value is 0.325). The cheapest plan that meets the owner's 90%
+  target costs **$59,500**, with a validated one-sided lower bound of 0.944.
+- **Asks before it spends.**
+  - Chasing the UPS ship date cannot change the plan (`no_flip`).
+  - The transformer witness test is worth asking for. The express offer ends before the answer arrives, so the
+    recommendation is to **hold the offer and ask**: $48,620.09 expected, against $56,273.75 for acting now.
+- **Does Kaya's job as told.** "Chase every submittal more than a week late" chases all **7**, and each email
+  goes out only after approval of that exact plan. It flags the **3** that put energization at risk. The other 4
+  cannot change the plan, and it says so as a recommendation only.
+- **Act 1, honestly.** We asked a general model (Claude Opus 5.5, 3 fresh samples) the same question. All three
+  picked the same $13,000 plan, so we do not claim it makes a mistake. What its answer lacks is the certificate,
+  the odds and the 90% plan. See `demo/act1_samples/METHOD.md`.
 
 ## Results
 
-Benchmarks in progress — protocol in [KICKOFF_v5 §8](KICKOFF_v5_Amber_CriticalPath.md). Demo numbers are re-derived by `python -m cpath.demo --verify`.
+Public benchmarks are in [BENCHMARKS.md](BENCHMARKS.md). These rows are held-out subsets from a **deterministic
+pipeline with no LLM ($0)**:
+
+| Benchmark (held-out, seed 0) | n | Result | 95% interval |
+| --- | --- | --- | --- |
+| P3 Natural Plan, calendar scheduling (official metric) | 100 | 96 solved (96.0%) | Wilson [90.2%, 98.4%] |
+| P2 SCHEDBench JSPLib: feasible | 40 | 40/40 (100%) | Wilson [91.2%, 100%] |
+| P2 SCHEDBench RCPSP-SM: conservative verified feasibility | 40 | 1/40 (2.5%) | [0.4%, 12.9%] |
+
+- RCPSP-SM is reported conservatively because the released text can omit precedence arcs (BENCHMARKS.md,
+  LIMITATIONS.md).
+- P1 (TCP) has diagnostic results only.
+- **Model baselines are pending API keys.** No model comparison is claimed.
+- The custom benchmark (CIB) runs through `bench/run.py`. Its protocol is in `bench/PREREGISTRATION.md`.
 
 ## Quick start
 
-Requires Python 3.11+.
-
-**Windows (PowerShell)**
+Requires Python 3.11+. These commands were run on Windows for this README.
 
 ```powershell
-python -m venv .venv
+python tasks.py setup           # creates .venv; pip install -e .[dev], else the declared dependencies (see below)
 .venv\Scripts\Activate.ps1
-pip install -e .[dev]
 python -m cpath.demo            # writes out\decision_card.html
 start out\decision_card.html
-python check.py                 # imports, independence rules, tests, demo verification
+python tasks.py check           # the gate: plugins, independence rules, pytest, demo verification -> CHECK GREEN
 ```
 
-**macOS / Linux**
+`pip install -e .[dev]` currently fails on a fresh clone: pyproject.toml has no package-discovery setting, so
+setuptools finds several top-level folders. `tasks.py setup` then installs the dependencies pyproject.toml declares.
+That is enough, because every command runs from the repo root. Measured: setup about 4 minutes, then
+`python tasks.py check` -> CHECK GREEN in the fresh venv.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e '.[dev]'
-python -m cpath.demo            # writes out/decision_card.html
-open out/decision_card.html     # Linux: xdg-open
-python check.py
-```
+On macOS/Linux, run the same `python tasks.py ...` commands, activate with `source .venv/bin/activate`, open the
+card with `open` (or `xdg-open`), and use `make <target>` if you prefer make.
 
-Useful flags: `python -m cpath.demo --verify` (asserts every DEMO_SPEC number, including the ones on screen, and runs the stale-approval scene with a kill after every step; exit code 0/1), `--crash-at K` (kills the chase job after step K and restarts it from its saved state: still exactly 7 emails), `--store DIR` (keep the job's event log and outbox), `--out PATH`.
+| Command | What it does |
+| --- | --- |
+| `python -m cpath.demo --verify` | asserts every DEMO_SPEC number, including the ones on screen; runs the stale-approval scene with a kill after every step; exit 0/1 |
+| `python -m cpath.demo --scene days --crash-at 9` | step by step: the plan is approved; a vendor email (scripted, synthetic) changes the plan before anything is sent, so the approval goes stale; the new plan is approved; the process is killed after step 9 and resumes; the outbox ends with 7 messages, 0 duplicates |
+| `python examples/mcp_client.py` | spawns the MCP server over stdio, as another agent would, and calls its tools (below) |
+| `python tasks.py bench-smoke` then `python tasks.py report` | 3 CIB-C1 items through the benchmark harness, CriticalPath + oracle, no model calls (output in `var/`) |
+| `python tasks.py list` | every target (`setup check demo demo-verify mcp mcp-client bench-smoke report docs`) |
 
-**Days, not minutes:** `python -m cpath.demo --scene days --crash-at 9` prints the job step by step: Kaya approves the plan; before anything is sent, a vendor email (scripted, synthetic) changes the plan, so the old approval is invalidated and never executed; Kaya approves the new plan; the process is killed after step 9, resumes from its saved state, and the outbox ends with 7 messages and 0 duplicates.
-
-The demo path makes no model calls, so it runs offline. `REPLAY=1` makes any model call serve from `cache/llm/` only (a cache miss is an error, never a live call).
+The demo path makes no model calls, so it runs offline. With `REPLAY=1`, any model call is served from
+`cache/llm/` only; a cache miss is an error, never a live call.
 
 ### MCP server (for Amber or any agent)
 
@@ -54,71 +87,128 @@ The demo path makes no model calls, so it runs offline. `REPLAY=1` makes any mod
 python -m cpath.mcp_server      # stdio transport
 ```
 
-Tools are generated from the analyzer registry (`diagnose`, `recover`, and any analyzer registered later), plus `compile_job`, `verify_certificate` and the job runner (`run_job`). Every tool returns the same JSON envelope: `result`, `sources`, `confidence`, `needs_human` + `reason`, `checks`, `usage`.
+Every analyzer in the registry becomes a tool automatically. Every tool returns the same JSON envelope: `result`,
+`sources`, `confidence`, `needs_human` + `reason`, `checks`, `usage` (see [CONTRACT.md](CONTRACT.md)).
 
-Client config (e.g. Claude Desktop `claude_desktop_config.json`; use the venv's Python and the repo path):
+The block below is generated from the code by `python tasks.py docs`. `tests/test_docs.py` fails if it is stale.
 
-```json
-{
-  "mcpServers": {
-    "criticalpath": {
-      "command": "C:/path/to/criticalpath/.venv/Scripts/python.exe",
-      "args": ["-m", "cpath.mcp_server"],
-      "cwd": "C:/path/to/criticalpath"
-    }
-  }
-}
-```
+<!-- generated:registry begin (python tasks.py docs) -->
 
-On macOS/Linux the command is `/path/to/criticalpath/.venv/bin/python`.
+| MCP tool | What it does |
+| --- | --- |
+| `ask` | Decide whether to act now, ask a question first (optionally reserving an expiring option), or wait for a scheduled update: values each question by how much it lowers expected cost (net value of information), and lists who is not worth chasing and why. |
+| `compile_job` | Compile a natural-language job into a typed JobProgram, or say why a human is needed. |
+| `counterfactuals` | What each recovery lever would gain on its own (zero-impact levers proven, with certificates), from the `recover` analyzer's lever effects. |
+| `diagnose` | Compute each milestone's earliest finish, days late, binding (critical) chain and per-activity float, with a machine-checkable certificate (negative cycle if late, schedule if on time) and a minimum-relaxation certificate. |
+| `do_job` | Run any construction job described in plain English, end to end: compile it to typed constraints, route it to the right engine, check every constraint independently, and return one JSON envelope. |
+| `evidence` | Compile the project's documents into cited claims (dates, durations, statuses, Incoterms, money, PO numbers) and maintain the truth per subject: current value per role, best estimate vs contractual commitment, conflicts, ambiguous dates with readings, stale and retracted claims, and agreement with the project's recorded facts. |
+| `get_job_status` | A job's saved status, plan hash, and what (if anything) awaits a human approval. |
+| `ingest_document` | Ingest one document (schemas.Document JSON: doc_id, kind, sender, sent_day, subject, text). |
+| `job_log` | Every step the job took, every event it saw, every message it sent, and its saved state. |
+| `list_actions` | Every step a job took (its durable action log). |
+| `plan_recovery` | Cheapest certified lever set that restores the required date (alias of the `recover` analyzer). |
+| `rank_questions` | Act / ask / reserve / wait: which questions are worth asking before acting (the `ask` analyzer). |
+| `recover` | For a late milestone, measure what each recovery lever gains (proving zero-impact ones) and find the cheapest lever set that restores the required date, with a checkable schedule certificate and a certificate that every cheaper lever combination fails. |
+| `replay` | Re-run a job's recorded event log into a fresh store and diff the action logs (faithful = no unexplained differences). |
+| `request_approval` | Ask a human to approve the job's current plan. |
+| `risk` | Modeled schedule risk under the stated duration distributions: P(on time) with a 95% lower bound, P50/P90 finish days and expected days late per milestone; the cheapest lever set whose modeled P(on time) meets a target (validated on independent samples); the cost-vs-reliability frontier; and the minimum expected-loss lever set when a delay cost is known. |
+| `run_chase_job` | Run or resume a 'chase overdue submittals' job. |
+| `run_job` | Run any construction job described in plain English, durably. |
+| `verify_certificate` | Independently re-check any certificate returned by diagnose/recover (infeasible, feasible, zero_impact, min_relaxation, optimal_over_candidates) against the project's raw data. |
+| `verify_constraints` | Independently check a result against EVERY constraint of the compiled job (each primitive's registered checker; a primitive without a checker fails). |
+
+| Registry | Registered now |
+| --- | --- |
+| Analyzers (each is also an MCP tool) | `ask` (needs questions), `diagnose`, `evidence`, `recover` (needs levers), `risk` (needs durations.outcomes) |
+| Primitive checkers | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `scope` |
+| Card panels (in order) | Status, Why, Spend, Risk, Act, Ask, Reserve |
+| Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced`, `approval_requested`, `document_ingested` |
+| Bench suites | `cib-c1`, `cib-c3`, `p1`, `p2`, `p3` |
+
+<!-- generated:registry end -->
+
+**Approvals over MCP:** Agents cannot approve. Over MCP they can only `request_approval`, which records a request and returns the plan hash and the actions awaiting approval. A human approves with `python -m cpath.cli approve <job_store> <plan_hash>` (or the local web UI). (From the `request_approval` docstring; `[H1: review wording]`.)
+
+**Proof that another agent can call it:** [`examples/mcp_client.py`](examples/mcp_client.py) uses the official
+`mcp` client SDK. It spawns the server over stdio, lists the tools, and calls `diagnose`, `recover` and
+`do_job("Why is Hall 2 late?")`. It then hands the returned certificate to `verify_certificate`, which passes, and a
+forged copy with one edge changed, which is rejected. `tests/test_examples.py` runs this inside the gate.
+
+**Host config:** [`examples/mcp_config.json`](examples/mcp_config.json) is a ready-made `mcpServers` entry for
+Claude Desktop or Claude Code. Replace `REPO_PATH` with your checkout path.
 
 ## How to check us
 
-- **Quotes are checked by code.** Every source is a `doc_id` + character span + quote; `cpath.project.quote_ok` requires the quote to equal the document text at that span. `--verify` checks every SourceRef in every envelope.
-- **Independent certificate checker.** "7 days late" comes with a negative-cycle certificate (95 − 102 = −7); recovery plans come with a schedule certificate; zero-impact levers with their own claim. `cpath/engine/checker.py` re-verifies each from the raw project data and does not import the solver (`check.py` enforces this).
-- **Approvals bound to the plan hash.** Each chase email is drafted, the plan is hashed, and nothing is sent without an `approval_given` for that exact hash. A new email or reply that changes the plan invalidates older approvals; they are reported, never used.
-- **Kill/restart test.** The job persists its state after every step and sends through a two-phase outbox with idempotency keys. `python -m cpath.demo --verify --crash-at K` kills it after step K, restarts it, and checks there is no duplicate email.
-- **Never overrides an explicit instruction.** Told to chase every submittal more than a week late, it chases all 7, including the 4 that cannot move the date; the better policy is offered as a recommendation only.
-- **needs_human.** An unknown job, a missing value, a failed certificate or a plan that cannot meet the date returns `needs_human: true` with the reason instead of a guess.
+- **Quotes are checked by code.** Every source is a `doc_id`, a character span and a quote.
+  `cpath.project.quote_ok` requires the quote to equal the document text at that span. `--verify` checks every
+  SourceRef (254 on Alpha at 06387bc).
+- **Independent certificate checker.** `cpath/engine/checker.py` re-verifies every certificate from the raw project
+  data, and it does not import the solver (`check.py` enforces this). The certificates are:
+  - negative cycle (late), feasible schedule (recovery), zero-impact lever;
+  - minimum relaxation (how many days must give);
+  - optimality over the candidate lever sets.
+- **An independent oracle.** `gen/` does not import `cpath`. It recomputes Δ*, the cheapest recovery and the exact
+  P(on time), and `--verify` compares them.
+- **Probabilities with lower bounds.** A plan is accepted only if its one-sided lower bound, on fresh validation
+  samples, clears the target. Plans that miss it are shown as "not accepted".
+- **Approvals bound to the plan hash.** Nothing is sent without
+  an approval for the current plan hash. When an email changes the plan, older approvals become stale: they are
+  reported and never used.
+- **Kill/restart test.** Job state is saved after every step, and emails go through a two-phase outbox with
+  idempotency keys. `--verify` kills the job after every step and checks that no email is duplicated.
+- **Never overrides an explicit instruction, and hands off when unsure.** `needs_human: true` comes with a reason
+  for any of these:
+  - an unknown job or a missing value;
+  - a failed check;
+  - an input outside the supported scale;
+  - a plan that cannot meet the date.
 
 ## Kaya's requirements
 
 | Requirement | How CriticalPath meets it |
 | --- | --- |
-| Callable by another agent (MCP) | `python -m cpath.mcp_server`; tools generated from the analyzer registry |
-| Structured output (JSON) | One pydantic `Envelope` for every analyzer, MCP tool and job (`cpath/schemas.py`) |
+| Callable by another agent (MCP) | `python -m cpath.mcp_server`; tools generated from the registry; `examples/mcp_client.py` |
+| Structured output (JSON) | One pydantic `Envelope` for every analyzer, MCP tool and job ([CONTRACT.md](CONTRACT.md)) |
 | Sources for every answer | `SourceRef` (doc id, span, exact quote) on every fact and constraint, checked by code |
 | Confidence + hand-off to a human | `confidence` on every envelope; `needs_human` with a `reason` |
-| Models used, cost and latency | No LLM calls in the demo path; job compilation is rule-based tonight; all model calls go through `cpath/llm.py` with cache + ledger (model, tokens, cost, latency in `Envelope.usage`, shown in the card footer) |
-| Ask before anything that can't be undone | Emails need an approval bound to the current plan hash |
+| Models used, cost and latency | No LLM calls on the demo path. Every model call goes through `cpath/llm.py`, which caches it and logs model, tokens, cost and latency in `Envelope.usage`. Model benchmark rows are pending keys (`bench/models.yaml`). |
+| Ask before anything that can't be undone | Emails need a human approval bound to the current plan hash; agents can only request it (`request_approval`), a human approves via `python -m cpath.cli approve` |
 | Log every action | Append-only event log and action log per job (`--store DIR` to keep them) |
-| Keep its own state, resume after restart | Job state saved after every step; kill/restart test (`--crash-at`) |
+| Keep its own state, resume after restart | Job state saved after every step; kill/restart test (`--crash-at`, and the sweep in `--verify`) |
 
 ## Data provenance
 
-All data is **synthetic**: Project Alpha, its companies, people, emails and submittal log are fictional and were prepared by the team. See [DATA.md](DATA.md) (how it was built and how to rebuild it) and [PRIORS.md](PRIORS.md).
+All data is **synthetic**. Project Alpha's companies, people, emails, submittal log, distributions and prices are
+fictional; the team prepared them. See [DATA.md](DATA.md) for how the data was built and how to rebuild it,
+[PRIORS.md](PRIORS.md) for the uncertainty assumptions, and [DEMO_SPEC.md](DEMO_SPEC.md) for the numbers and
+properties `--verify` checks.
 
-## Architecture
+## Documentation
 
-A stable core with plug-in registries (`cpath/registry.py`); a new capability is a new file plus one `register_*` call:
+| File | Contents |
+| --- | --- |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | stable core + plug-in registries; data flow; runtime; MCP |
+| [CONTRACT.md](CONTRACT.md) | the Envelope and the schemas, in plain words |
+| [INTERFACES.md](INTERFACES.md) | conventions and module APIs (engine, belief, chance, voi, certificates, suites) |
+| [DEMO_SPEC.md](DEMO_SPEC.md) | the demo project and every expected number and property |
+| [BENCHMARKS.md](BENCHMARKS.md) | public benchmarks: what ran, what is pending |
+| [LIMITATIONS.md](LIMITATIONS.md) | what this build does not do, and what its numbers do not mean |
+| [RESEARCH.md](RESEARCH.md) | related work (verified citations); what is established, ours, or unverified |
+| [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) | the ≤ 5-minute video, scene by scene |
+| [orchestration/PLAN.md](orchestration/PLAN.md), [STATUS.md](STATUS.md) | build plan and build log |
+| [examples/](examples/), [tasks.py](tasks.py), [Makefile](Makefile) | MCP client + config; task runner |
 
-- **Analyzers** (`cpath/analyzers/`): `diagnose` (temporal network, Bellman–Ford certificate, Δ*), `recover` (counterfactual levers, zero-impact, cheapest certified plan). Each analyzer automatically becomes an MCP tool.
-- **Primitive checkers** (`cpath/checkers/`): deadline, budget, contact policy, approval required. Checked without the solver.
-- **Event kinds** (`registry.EVENT_KINDS`): `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced`.
-- **Card panels** (`cpath/ui/panels/`): Status, Why, Spend, Act. A panel renders only when its analyzer produced a result.
-- **Bench suites** (`bench/suites/`).
+## Limits (summary)
 
-How the next modules snap in, without editing the core: **V1** risk-aware recovery = `analyzers/risk.py` (runs only when durations have outcome distributions) + probability primitives + Status fields; **V2** ask before you spend = `analyzers/ask.py` + `answer_received` event + an Ask panel; **V3** full job language = more primitives and checkers; **V4** decision-critical verification = `analyzers/verify.py` + a Verify panel.
+- Synthetic data. There is no document extraction on the demo path.
+- Probabilities are modelled under stated synthetic assumptions, not forecast.
+- Exact search only: more than 16 levers, or more than 8 activities competing for one resource, returns
+  `needs_human`.
+- Question choice uses a one-step lookahead, with two open findings (F4, F5).
+- The job compiler is rule-based.
+- No model has been run.
 
-## Limits
-
-- Deterministic only tonight: durations are single values; no probabilities yet.
-- The job compiler is rule-based and covers Kaya's example jobs and close paraphrases; anything else returns `needs_human`.
-- Synthetic data only; extraction from arbitrary documents is not in this build.
-
-## Roadmap
-
-V1 risk-aware recovery, V2 value-of-information questions and reservations, V3 typed job language, V4 decision-critical verification, and the public + custom benchmarks: see [KICKOFF_v5](KICKOFF_v5_Amber_CriticalPath.md).
+The full list is in [LIMITATIONS.md](LIMITATIONS.md).
 
 ## Team
 
