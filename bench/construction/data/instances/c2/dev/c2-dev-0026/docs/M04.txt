@@ -1,0 +1,7 @@
+From: Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)
+Subject: ETA AHUs
+Sent: project day -6
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Our ETA for the AHUs on site is 7 April 2027.

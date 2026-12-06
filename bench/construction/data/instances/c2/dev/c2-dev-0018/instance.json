@@ -1,0 +1,67 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "SWBD",
+    "aliases": [
+     "switchboard",
+     "main switchboard"
+    ],
+    "activities": {
+     "delivery": "SWBD-DEL"
+    }
+   },
+   {
+    "key": "ATS",
+    "aliases": [
+     "transfer switch",
+     "transfer switches"
+    ],
+    "activities": {
+     "delivery": "ATS-DEL"
+    }
+   },
+   {
+    "key": "AHU",
+    "aliases": [
+     "AHU",
+     "AHUs",
+     "air handling units"
+    ],
+    "activities": {
+     "delivery": "AHU-DEL"
+    }
+   },
+   {
+    "key": "CHLR",
+    "aliases": [
+     "chiller",
+     "chillers"
+    ],
+    "activities": {
+     "delivery": "CHLR-DEL"
+    }
+   },
+   {
+    "key": "FAP",
+    "aliases": [
+     "fire alarm panel",
+     "fire alarm panels"
+    ],
+    "activities": {
+     "delivery": "FAP-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "arcfield-swbd.example": "vendor",
+  "glenrock-ats.example": "vendor",
+  "ironbay-ahu.example": "vendor",
+  "brightmoor-chlr.example": "vendor",
+  "harlow-fap.example": "vendor"
+ }
+}

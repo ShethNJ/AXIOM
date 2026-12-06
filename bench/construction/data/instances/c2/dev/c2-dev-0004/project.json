@@ -1,0 +1,124 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0004",
+ "name": "CIB c2-dev-0004 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)",
+   "sent_day": -7,
+   "subject": "ETA fire alarm panels",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOur ETA for the fire alarm panels on site is 27 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@arcfield-chlr.example> (Sales, Arcfield Chillers)",
+   "sent_day": -14,
+   "subject": "Chillers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the chillers arrive on site on 21 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Site Team <site@harbor-gc.example> (general contractor site team)",
+   "sent_day": -2,
+   "subject": "Re: Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nThanks, we are planning around this. Please keep us posted.\n\nOn 17 Dec 2026, Sales Desk <sales@ironbay-xfmr.example> wrote:\n> Current estimate: the transformers arrive on site on 19 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-ats.example> (Sales, Eastvale Transfer Switches)",
+   "sent_day": -14,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transfer switches are now expected on site on 1 May 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Site Team <site@harbor-gc.example> (general contractor site team)",
+   "sent_day": -2,
+   "subject": "Re: Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nThanks, we are planning around this. Please keep us posted.\n\nOn 18 Dec 2026, Sales Desk <sales@eastvale-ats.example> wrote:\n> Current estimate: the transfer switches arrive on site on 28 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-xfmr.example> (Sales, Ironbay Transformers)",
+   "sent_day": -18,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transformers arrive on site on 19 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Sales Desk <sales@arcfield-chlr.example> (Sales, Arcfield Chillers)",
+   "sent_day": -5,
+   "subject": "Correction: Chillers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the chillers will arrive on site on 20 February 2027, not 21 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M08",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-pump.example> (Sales, Glenrock Pump Skids)",
+   "sent_day": -2,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the pump skids on site on 2 May 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M09",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-xfmr.example> (Sales, Ironbay Transformers)",
+   "sent_day": -7,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transformers are now expected on site on 5 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M10",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-ats.example> (Sales, Eastvale Transfer Switches)",
+   "sent_day": -17,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transfer switches arrive on site on 28 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M11",
+   "kind": "email",
+   "sender": "Sales Desk <sales@harlow-fap.example> (Sales, Harlow Fire Alarm Panels)",
+   "sent_day": -7,
+   "subject": "Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the fire alarm panels arrive on site on 11 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M12",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-pump.example> (Sales, Glenrock Pump Skids)",
+   "sent_day": -17,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the pump skids arrive on site on 22 May 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

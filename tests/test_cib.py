@@ -140,7 +140,7 @@ def test_c6_reference_agrees_with_runtime_on_dev_streams():
 
 
 def test_pending_tracks_report_pending():
-    for su in (S.SUITE_C2, S.SUITE_C7):
+    for su in (S.SUITE_C7,):
         assert su.status.startswith("pending: depends on")
         assert su.items("dev") == []
 
@@ -298,3 +298,28 @@ def test_c6_reference_time_never_moves_backwards():
     ref.apply({"kind": "advance", "day": 2})
     assert ref.today == 5
     assert G.TRACK_VERSION["c6"] == "cib-gen-0.3"
+
+
+# =========================================================================== C2 contradictory evidence
+
+
+def test_c2_reference_is_correct_and_scorer_rejects_wrong_answers():
+    su = S.SUITE_C2
+    for it in su.items("dev", 5):
+        assert su.score(it, su.oracle_output(it))["correct"]
+        bad = {k: {**v, "best_estimate": "1999-01-01"} for k, v in su.oracle_output(it).items()}
+        assert not su.score(it, bad)["correct"]
+    assert not su.score(su.items("dev", 1)[0], None)["correct"]
+
+
+def test_c2_systems_run_and_case_mix_covers_every_scenario():
+    from gen import c2 as GC2
+
+    su = S.SUITE_C2
+    it = su.items("dev", 1)[0]
+    for out in (su.run_engine(it), su.run_system("baseline-latest-mention", it),
+                su.run_system("baseline-latest-unquoted", it)):
+        assert set(su.score(it, out)["metrics"]) >= {"fact_accuracy", "conflict_exact"}
+    mix = su.case_mix("dev")
+    for sc in GC2.SCENARIOS:
+        assert mix.get(f"scenario:{sc}", 0) > 0, sc

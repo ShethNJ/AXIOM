@@ -1,0 +1,50 @@
+{
+ "track": "c2",
+ "facts": {
+  "FAP.delivery": {
+   "best_estimate": null,
+   "basis": "none",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "disregard"
+  },
+  "UPS.delivery": {
+   "best_estimate": "2027-03-22",
+   "basis": "committed",
+   "contractual": "2027-03-22",
+   "conflict": false,
+   "scenario": "forecast-then-commit"
+  },
+  "SWBD.delivery": {
+   "best_estimate": "2027-02-27",
+   "basis": "forecast",
+   "contractual": "2027-03-19",
+   "conflict": false,
+   "scenario": "commit-then-forecast"
+  },
+  "XFMR.delivery": {
+   "best_estimate": "2027-04-13",
+   "basis": "committed",
+   "contractual": "2027-04-13",
+   "conflict": false,
+   "scenario": "forecast-then-commit"
+  },
+  "AHU.delivery": {
+   "best_estimate": null,
+   "basis": "none",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "disregard"
+  }
+ },
+ "method": "gen.c2 hidden draws (the generator wrote the documents from these values)",
+ "tags": [
+  "scenario:commit-then-forecast",
+  "scenario:disregard",
+  "scenario:forecast-then-commit"
+ ],
+ "complexity": {
+  "n_documents": 10,
+  "n_packages": 5
+ }
+}

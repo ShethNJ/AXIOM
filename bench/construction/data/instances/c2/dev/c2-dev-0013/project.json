@@ -1,0 +1,115 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0013",
+ "name": "CIB c2-dev-0013 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-swbd.example> (Sales, Ironbay Main Switchboard)",
+   "sent_day": -9,
+   "subject": "Main Switchboard delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the main switchboard arrive on site on 14 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@coldwater-ahu.example> (Sales, Coldwater Ahus)",
+   "sent_day": -19,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the AHUs arrive on site on 15 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@fernhill-ct.example> (Sales, Fernhill Cooling Towers)",
+   "sent_day": -3,
+   "subject": "Cooling Towers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the cooling towers are now expected on site on 19 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@harlow-pump.example> (Sales, Harlow Pump Skids)",
+   "sent_day": -13,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the pump skids delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-swbd.example> (Sales, Ironbay Main Switchboard)",
+   "sent_day": -7,
+   "subject": "Correction: Main Switchboard delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the main switchboard will arrive on site on 5 April 2027, not 14 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-fap.example> (Sales, Dunmore Fire Alarm Panels)",
+   "sent_day": -15,
+   "subject": "Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the fire alarm panels arrive on site on 21 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Sales Desk <sales@harlow-pump.example> (Sales, Harlow Pump Skids)",
+   "sent_day": -15,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the pump skids arrive on site on 11 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M08",
+   "kind": "email",
+   "sender": "Sales Desk <sales@coldwater-ahu.example> (Sales, Coldwater Ahus)",
+   "sent_day": -16,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the AHUs are now expected on site on 22 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M09",
+   "kind": "email",
+   "sender": "Sales Desk <sales@fernhill-ct.example> (Sales, Fernhill Cooling Towers)",
+   "sent_day": -16,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the cooling towers on site on 8 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M10",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-fap.example> (Sales, Dunmore Fire Alarm Panels)",
+   "sent_day": -14,
+   "subject": "Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the fire alarm panels delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M11",
+   "kind": "email",
+   "sender": "Site Team <site@harbor-gc.example> (general contractor site team)",
+   "sent_day": -14,
+   "subject": "Re: Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nThanks, we are planning around this. Please keep us posted.\n\nOn 16 Dec 2026, Sales Desk <sales@coldwater-ahu.example> wrote:\n> Current estimate: the AHUs arrive on site on 15 April 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

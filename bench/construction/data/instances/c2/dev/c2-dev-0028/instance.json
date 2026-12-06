@@ -1,0 +1,55 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "GEN",
+    "aliases": [
+     "generator",
+     "generators"
+    ],
+    "activities": {
+     "delivery": "GEN-DEL"
+    }
+   },
+   {
+    "key": "ATS",
+    "aliases": [
+     "transfer switch",
+     "transfer switches"
+    ],
+    "activities": {
+     "delivery": "ATS-DEL"
+    }
+   },
+   {
+    "key": "PUMP",
+    "aliases": [
+     "pump skid",
+     "pump skids"
+    ],
+    "activities": {
+     "delivery": "PUMP-DEL"
+    }
+   },
+   {
+    "key": "SWBD",
+    "aliases": [
+     "switchboard",
+     "main switchboard"
+    ],
+    "activities": {
+     "delivery": "SWBD-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "arcfield-gen.example": "vendor",
+  "brightmoor-ats.example": "vendor",
+  "harlow-pump.example": "vendor",
+  "coldwater-swbd.example": "vendor"
+ }
+}

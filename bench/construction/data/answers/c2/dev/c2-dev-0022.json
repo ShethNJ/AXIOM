@@ -1,0 +1,35 @@
+{
+ "track": "c2",
+ "facts": {
+  "FAP.delivery": {
+   "best_estimate": "2027-03-02",
+   "basis": "forecast",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "correction"
+  },
+  "UPS.delivery": {
+   "best_estimate": "2027-03-06",
+   "basis": "forecast",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "correction"
+  },
+  "AHU.delivery": {
+   "best_estimate": "2027-04-26",
+   "basis": "forecast",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "quoted"
+  }
+ },
+ "method": "gen.c2 hidden draws (the generator wrote the documents from these values)",
+ "tags": [
+  "scenario:correction",
+  "scenario:quoted"
+ ],
+ "complexity": {
+  "n_documents": 7,
+  "n_packages": 3
+ }
+}

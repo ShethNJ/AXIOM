@@ -1,0 +1,9 @@
+From: Sales Desk <sales@dunmore-chlr.example> (Sales, Dunmore Chillers)
+Subject: Order acknowledgement.
+Sent: project day -12
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the chillers on site on 31 March 2027.

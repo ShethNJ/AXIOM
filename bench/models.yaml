@@ -341,6 +341,28 @@
       "price_out": 0.0,
       "price_estimated": false,
       "_note": "C8: the criticalpath-v5 composition (mandatory floor + verify_alloc.allocate) run on the cpath commit with the widened mandatory floor (PREREGISTRATION Amendment 3); the record carries that commit"
+    },
+    "baseline-latest-mention": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C2: per package, the first date in the latest-sent document that mentions it (quoted text included); no contractual date, never a conflict"
+    },
+    "baseline-latest-unquoted": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C2: as baseline-latest-mention with quoted lines removed"
     }
   }
 }

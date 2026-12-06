@@ -1,0 +1,44 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "CT",
+    "aliases": [
+     "cooling tower",
+     "cooling towers"
+    ],
+    "activities": {
+     "delivery": "CT-DEL"
+    }
+   },
+   {
+    "key": "ATS",
+    "aliases": [
+     "transfer switch",
+     "transfer switches"
+    ],
+    "activities": {
+     "delivery": "ATS-DEL"
+    }
+   },
+   {
+    "key": "GEN",
+    "aliases": [
+     "generator",
+     "generators"
+    ],
+    "activities": {
+     "delivery": "GEN-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "dunmore-ct.example": "vendor",
+  "harlow-ats.example": "vendor",
+  "eastvale-gen.example": "vendor"
+ }
+}
