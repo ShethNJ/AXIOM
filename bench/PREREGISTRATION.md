@@ -323,3 +323,129 @@ latest record per item, and both runs stay committed.
 (d) A driver script that was thought to be stopped went on to start a second sequential C5 held-out run of every
 system. It was killed after 26 `criticalpath-v5` records (`20261206T173608Z-cib-c5-heldout-run-2227f2`), which
 duplicate the complete run `...171415Z-...-f473ba`. That partial run is kept as well.
+
+### Amendment 3 (2026-12-06, before any C8 held-out run): C8 decision-critical verification (H4)
+
+Committed on its own, before any system was run on the C8 held-out split. Up to this commit, C8 had been run on dev only
+(`20261206T181815Z-cib-c8-dev-run-e202f7`, from a dirty tree, and `20261206T181844Z-cib-c8-dev-run-65a009`, at commit
+`f4dac19`). The earlier `...171330Z-cib-c8-dev-run-e1c5be` holds only `pending` records.
+
+#### A3.1 Data
+
+Generator `gen/c8.py`, called from `gen/generator.py` (track c8, version **`cib-gen-0.3`**). Other tracks keep their
+versions; their data is unchanged. The generator does not import `cpath`. Seeds are `seed_base + 2,500,000 + i`. Item
+i targets one of these strata, in turn:
+`[irrelevant-uncertainty, decisive-low-uncertainty, budget-binding, nothing-worth-verifying, mandatory-binds,
+misspecified-probabilities][i mod 6]`. For each item, the generator tries up to 60 derived seeds (`seed*1000 + attempt`).
+It keeps the first instance whose gold shows the stratum tag. If no attempt does, it keeps the last one and tags it
+`stratum-unfilled:<stratum>`. No item in either split needed that tag.
+
+| Split | Config | n | Seeds | dataset sha256 |
+| --- | --- | --- | --- | --- |
+| dev | 4–6 activities, 2–4 ambiguous facts, 2–3 levers, rate USD 150–2,500/day, human delay 0–1 d, stakeholder 1–2 d | 30 | 2501000–2501029 | `ae81c22a01e8e81a10f0340c5cd2b62448aa09e943702b9337d8a954b202506c` |
+| held-out (sealed: `sealed_manifest_c8_heldout.json`) | 5–7 activities, 3–5 facts, 2–4 levers, P(3 readings) 0.35, rate USD 200–4,000/day, human delay 0–2 d, stakeholder 1–3 d, more mandatory facts | 150 | 10200000–10200149 | `c61834d36d84d9f298ff9b387cf07377db60e2783d006f7dcd8849c7662df8e1` |
+
+Realised case mix (computed from the hidden answers, so it describes the data and is not a result). Dev: budget-binding 5;
+high-uncertainty-irrelevant-fact 19; low-uncertainty-decisive-fact 5; nothing-worth-verifying 12; mandatory-present 20;
+mandatory-binds 20; misspecified-probabilities 5; perishable-lever 20; joint-information-interaction 17. Held-out:
+budget-binding 28; high-uncertainty-irrelevant-fact 83; low-uncertainty-decisive-fact 40; nothing-worth-verifying 44;
+mandatory-present 122; mandatory-binds 113; misspecified-probabilities 25; perishable-lever 118;
+joint-information-interaction 102.
+
+The held-out generator configuration was checked only for runtime and case mix, on 24 items with indices 1000–1023,
+which lie outside the sealed range. No system was run on held-out data.
+
+Tag definitions. They use the stated model unless noted. EVPI_f is the value of knowing fact f for free today, with
+the other facts at their stated mixture.
+- `high-uncertainty-irrelevant-fact`: some fact has max P ≤ 0.65 and EVPI ≤ $0.01.
+- `low-uncertainty-decisive-fact`: some fact has max P ≥ 0.85 and EVPI above its cheapest human-level option.
+- `budget-binding`: an option missing from the gold does not fit the budget, and adding it would lower the expected
+  loss by more than $0.01.
+- `nothing-worth-verifying`: the joint EVPI of all facts is ≤ $0.01.
+- `mandatory-binds`: the floor raises the optimal expected loss by more than $0.01.
+- `misspecified-probabilities`: the hidden true reading probabilities differ from the stated ones (overconfident,
+  underconfident or random).
+- `perishable-lever`: a lever can only be ordered today, and some option has a delay.
+- `joint-information-interaction`: the joint EVPI differs from the sum of the per-fact EVPIs by more than $1.
+
+#### A3.2 Gold (independent) and semantics
+
+The semantics are those of the `gen/c8.py` docstring and `question.txt`:
+- Approval latency is 1 day. A lever valid until day 1 can only be ordered today. Every answer arrives on day D, the
+  maximum delay in the selection. If D > 0, the levers that would otherwise lapse may be committed now.
+- Loss = verification spend + lever spend + rate × days late.
+- Facts are independent, and each answer depends only on its own fact.
+- The decision is Bayes-optimal under the stated model. Expectations for scoring use the true model.
+
+The gold enumerates every budget-feasible selection that meets the floor, × every joint reading profile × every joint
+answer × every commit-now set × every lever set. Proportional answer likelihoods are merged because they give the same
+decision. Zero-cost, zero-delay options are always included, since they are weakly dominant. Ties are broken by lower
+cost, then fewer options, then id.
+
+The floor: every fact flagged `mandatory_verification` needs at least one human-level option (human or stakeholder) in
+the selection, whatever its value. The budget always covers the cheapest floor.
+
+Checks run on dev before this commit:
+- `tests/test_cib.py::test_c8_gold_matches_naive_enumeration` compares the gold with plain loops with no merging.
+- `test_c8_gold_agrees_with_production_single_fact_values` collapses the other facts to their recorded reading. On
+  the first 8 dev items, the gold value of each single method then equals `verify_alloc`'s `net_usd`. This was 253/253
+  over all 30 dev items before the test was written. The two codebases share no code, and they agree on timing, latency
+  and commit-now.
+
+#### A3.3 Systems (all deterministic)
+
+| Row | Definition |
+| --- | --- |
+| `criticalpath-v5` (row a) | The production composition, as in `cpath/analyzers/verify.py`. The harness takes `va.analyse` → today's plan → `va.required_verifications(state, plan)`, adds the cheapest human-level option for each listed fact, then runs `va.allocate(state, budget − floor cost)`. cpath is at the commit of this amendment; `verify_alloc.py` was last changed in `e358fb1`. The built-in model re-read (0.90, $0.01, 0 d) is made available through a stub provider that refuses every call. No model is called. |
+| `criticalpath-v5-floorfix` (row b) | The same composition, run after merging H1's cpath commit that widens `required_verifications` to every mandatory fact on the milestone network, including plans that buy nothing. Every record carries the `verify_alloc.py` commit in `raw_output`. The fix comes from a **dev** finding: `c8-dev-0010` (today's plan buys nothing, and the mandatory fact F-AMB2 is decision-critical but not required) and `c8-dev-0007` (the mandatory fact is on a non-target activity). On dev, the floor was missed on 19 of the 20 items with mandatory facts. The fix was requested and made **before any C8 held-out run**, so no held-out result was seen. Both rows run on the same sealed held-out, and both are reported. |
+| `ablation-allocate-only` | `va.allocate(state, budget)` with no floor. |
+| `ablation-exact-per-fact` | The floor, then `va.allocate_bruteforce`: an exact search under cpath's per-fact value model. It refuses more than 16 pairs, and such refusals count as failures with no regret. |
+| `baseline-verify-all` (= the "−selective verification" ablation of v2.7) | The floor, then each fact in order gets its most reliable option that fits. |
+| `baseline-most-uncertain-first` | The same, with facts ordered by stated entropy. |
+| `baseline-verify-nothing` | The floor only. |
+| `baseline-random-k` | The floor, then k ~ U{1..#facts} random affordable options, seeded by the item seed. |
+| `reference-policy` | The gold. It is a sanity row and must have regret 0. |
+
+The baselines meet the floor from the visible `options.json`. Direct models have no C8 protocol (n/a).
+
+#### A3.4 Metrics
+
+- **Primary: `regret_usd`** = E_true[loss(S′)] − E_true[loss(gold)]. S′ is the selection with the floor enforced at
+  execution: each mandatory fact the selection leaves uncovered gets its cheapest human-level option, at its cost and
+  delay. So skipping the floor never lowers regret. Regret can be negative on misspecified items (as in C5).
+- Secondary metrics:
+  - `stated_regret_usd`.
+  - `raw_regret_usd`: the selection as returned.
+  - `selection_match`: compliant, and stated regret ≤ $0.01 (a tied-optimal selection).
+  - `exact_set_match`.
+  - `mandatory_violation`, `budget_violation` and `repaired_over_budget`.
+  - `spent_usd`.
+- `correct` := within budget, floor met, and stated regret ≤ $1.
+- Statistics follow v2.5: mean regret with a bootstrap CI, and the paired bootstrap of item regret (B = 2000, seed 0).
+  Preregistered slices (`REGRET_SLICES`): `mandatory-present`, `budget-binding`, `misspecified-probabilities`,
+  `joint-information-interaction`. Selection match uses a Wilson interval.
+
+#### A3.5 Decision rules (held-out only)
+
+- **H4 supported for a row** (a or b) if, for **each** of the four baselines, the paired bootstrap 95% CI of
+  regret(baseline) − regret(row) lies above 0. It is "supported with compliance" only if that row's
+  `mandatory_violation` rate is 0 as well. If the row loses to a baseline, or the CI includes 0, this is reported as
+  such.
+- Diagnostics are reported without a decision rule:
+  - (a) vs (b);
+  - `ablation-allocate-only` vs (a): the floor's effect;
+  - `ablation-exact-per-fact` vs (a): greedy versus exact under cpath's own per-fact model;
+  - (a) and (b) vs `reference-policy`: what per-fact valuation costs against the joint gold.
+- Comparisons against (b) use `python -m bench.report --reference criticalpath-v5-floorfix --out results/runs/_report_floorfix`.
+
+#### A3.6 Known before held-out (dev, disclosed and not tuned)
+
+Run `...181844Z-...-65a009` (n = 30). Mean regret: criticalpath-v5 15.99; ablation-allocate-only 15.99;
+ablation-exact-per-fact 13.60; verify-all 156.72; most-uncertain-first 154.81; verify-nothing 140.26; random-k 140.19;
+reference 0. Mandatory violations: criticalpath-v5 19 of 30 items, every baseline 0. Selection match: criticalpath-v5 6/30
+and verify-nothing 16/30.
+
+The generator was adjusted on dev only before this seal:
+- facts and levers weighted towards the nominal critical chains;
+- the budget range of the budget-binding stratum;
+- `max_attempts` raised from 30 to 60.
