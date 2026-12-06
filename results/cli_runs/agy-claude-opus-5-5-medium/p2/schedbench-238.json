@@ -1,0 +1,27 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-238",
+ "prompt_chars": 20886,
+ "prompt_sha256": "2254943fcafc654f",
+ "started": "2026-12-06T23:10:16+0530",
+ "raw_output": "Equipment Return: 1\nTrailer Assembly: 92\nProp Coordination: 49\nTitle Sequence Prep: 80\nDialogue Cleanup: 42\nPrint Mastering: 24\nArchive Export: 92\nAsset Ingest: 0\nADR Scheduling: 48\nRehearsal Session: 38\nSound Mix Prep: 89\nFinal Delivery: 104\nBlocking Review: 89\nStage Setup: 21\nLighting Design: 73\nRelease Packaging: 62\nArchiving and Logging: 61\nContinuity Logging: 16\nFootage Review: 85\nEditorial Assembly: 35\nVendor Coordination: 15\nVisual Cleanup: 24\nSubtitle Timing: 71\nCamera Positioning: 11\nInitial Greenlight: 0\nGrip Rigging: 45\nStunt Coordination: 83\nLens Package Check: 61\nDailies Transfer: 68\nSchedule Lock: 54\nPickup Planning: 8\nQC Playback: 8\nShot Planning: 11\nScript Clearance: 52\nDelivery Format Check: 85\nCall Sheet Assembly: 39\nMusic Spotting: 62\nProduction Briefing: 8\nStoryboard Revision: 38\nSound Capture: 82\nBackup Validation: 0\nEquipment Calibration: 35\nEffects Compositing: 72\nFinal Quality Review: 28\nMakeup Scheduling: 42\nContract Finalization: 61\nLocation Scouting: 82\nDistribution Handoff: 36\nFootage Rendering: 31\nWardrobe Prep: 78\nMarketing Still Review: 81\nSet Dressing: 39\nCrew Briefing: 32\nCasting Review: 31\nReshoot Coordination: 3\nPrincipal Photography: 73\nHair Styling Prep: 57\nColor Grading: 37\nMetadata Review: 0\nRights Verification: 96\nFestival Cut Review: 15\nFoley Session: 54\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 14288,
+  "output_tokens": 30285,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 44573
+ },
+ "latency_s": 258.4,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}
