@@ -267,3 +267,49 @@ def test_replay_fixtures_carry_no_secret_and_match_the_manifest():
         for where, k, v in _walk(json.loads(text)):
             if str(k).lower() in SECRET_KEYS:
                 assert v in (None, "", "(signed)", False) or isinstance(v, (dict, list)) and not v, (f, where)
+
+
+# --------------------------------------------------------------------------- verify_certificate (v1.1)
+def test_verify_certificate_valid_passes_tampered_fails(env):
+    import copy
+
+    _, client = env
+    cert = client.get("/api/envelopes/diagnose").json()["result"]["milestones"][0]["certificate"]
+    pfile = service.resolve_project("")
+    before = hashlib.sha256(pfile.read_bytes()).hexdigest()
+    r = client.post("/api/verify_certificate", json={"certificate": cert})
+    assert r.status_code == 200, r.text
+    d = r.json()
+    assert d["passed"] is True and d["checked_by"] == "cpath.engine.checker.verify_any" and d["state_sha256"]
+    t = copy.deepcopy(cert)
+    t["total"] = cert["total"] - 1  # a changed bound
+    d = client.post("/api/verify_certificate", json={"certificate": t}).json()
+    assert d["passed"] is False and "total" in d["detail"]
+    t = copy.deepcopy(cert)
+    t["constraints"][-1]["weight"] -= 3
+    d = client.post("/api/verify_certificate", json={"certificate": t}).json()
+    assert d["passed"] is False and "not implied" in d["detail"]
+    assert client.post("/api/verify_certificate", json={"certificate": {"kind": "nope"}}).status_code == 422
+    assert client.post("/api/verify_certificate", json={"certificate": cert, "job_id": "no-such"}).status_code == 404
+    assert hashlib.sha256(pfile.read_bytes()).hexdigest() == before
+    assert client.get("/api/jobs").json() == []  # read-only: no job store created
+
+
+def test_verify_certificate_is_job_aware(env, monkeypatch):
+    from cpath import mcp_server
+    from cpath.engine import checker
+
+    _, client = env
+    client.post("/api/jobs", json={"text": "Recover ENERGIZE-H2 by day 95 at minimum cost", "job_id": "rj"})
+    opt = client.get("/api/jobs/rj").json()["envelope"]["result"]["optimality"]
+    with_job = client.post("/api/verify_certificate", json={"certificate": opt, "job_id": "rj"}).json()
+    assert with_job["passed"] is True and with_job["job_aware"] is True, with_job
+    assert mcp_server.verify_certificate(json.dumps(opt), job_id="rj")["passed"] is True
+    seen = []
+    real = checker.verify_any
+    monkeypatch.setattr(checker, "verify_any", lambda c, st, job=None: seen.append(job) or real(c, st, job=job))
+    client.post("/api/verify_certificate", json={"certificate": opt, "job_id": "rj"})
+    mcp_server.verify_certificate(json.dumps(opt), job_id="rj")
+    client.post("/api/verify_certificate", json={"certificate": opt})
+    assert [getattr(j, "objective", None) for j in seen] == ["min_cost", "min_cost", None]
+    assert seen[0].constraints and seen[0].constraints == seen[1].constraints

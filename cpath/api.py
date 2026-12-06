@@ -14,6 +14,7 @@ API contract v1 (orchestration/UI_BRIEF.md), prefix /api, OpenAPI schema at /api
   POST /api/jobs/{id}/approve    HUMAN approval: session cookie + X-CSRF + plan_hash_prefix (first 8 chars);
                                  or X-Human-Token (the CLI's channel). Refused in replay mode.
   GET  /api/benchmarks /api/limitations   recorded results and docs as committed (nothing recomputed)
+  POST /api/verify_certificate   read-only re-check of any certificate (verify_any; job-aware with job_id)
   GET  /                         web/dist (the built UI) when present
 Legacy routes (/project, /analyzers, /envelopes/{a}, /recompute, /jobs/{store}...) remain.
 
@@ -312,6 +313,24 @@ class DocText(BaseModel):
 class LimitationsOut(BaseModel):
     limitations: DocText
     benchmarks: DocText
+
+
+class VerifyIn(BaseModel):
+    certificate: dict[str, Any]
+    job_id: Optional[str] = None
+    project_path: str = ""
+
+
+class VerifyOut(BaseModel):
+    check: str
+    passed: bool
+    detail: str
+    checked_by: str
+    job_id: Optional[str] = None
+    job_aware: bool
+    project: str
+    state_sha256: str
+    commit: str
 
 
 # --------------------------------------------------------------------------- helpers
@@ -626,6 +645,20 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
     @app.get("/api/limitations", response_model=LimitationsOut)
     def limitations() -> dict:
         return records.limitations()
+
+    @app.post("/api/verify_certificate", response_model=VerifyOut)
+    def verify_certificate_v1(body: VerifyIn) -> dict:
+        """Read-only independent re-check (cpath.engine.checker.verify_any); job-aware when job_id is given."""
+        from pydantic import ValidationError
+
+        from cpath.schemas import Certificate
+
+        try:
+            Certificate.model_validate(body.certificate)
+        except ValidationError as e:
+            raise HTTPException(status_code=422, detail=f"not a certificate: {e.errors(include_url=False)}")
+        out = _call(service.verify_certificate, body.certificate, body.job_id, body.project_path)
+        return {**out, "commit": git_commit()}
 
     # ------------------------------------------------------------------ legacy routes (pre-v1)
     @app.get("/project")

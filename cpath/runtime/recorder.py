@@ -19,6 +19,8 @@ The fixed scenario set (SCENARIOS below):
   POST  /api/recompute  "target95_cs_off": {"target": 0.95, "levers_off": ["L-CS-FAST"]}
   POST  /api/evidence/preview  the scripted SYNTHETIC scene email (cpath.demo.scene_email)
   POST  /api/compile    a recover job (ok) and an ambiguous request (needs_human)
+  POST  /api/verify_certificate  the diagnose envelope's certificate (result.milestones[0].certificate), and
+                        the replay-recover job's optimality certificate with job_id (job-aware)
   job story "replay-chase" (the demo's chase job, mirroring the demo's "days" scene):
         POST /api/jobs {text, job_id}                 -> plan drafted, waiting for human approval, nothing sent
         (a SIMULATED human approves that plan in-process, channel "cli:simulated"; the approval endpoint is
@@ -203,6 +205,15 @@ def record(out: Path, restart: bool = True, now: Optional[str] = None) -> dict:
                      "kill-and-restart simulation of the finished chase job (subprocesses, scratch copy)")
         rec.post("/api/jobs", {"text": RECOVER_TEXT, "job_id": RECOVER_JOB}, "recover_created",
                  "a minimum-cost recovery job, run and recorded")
+        diag = client.get("/api/envelopes/diagnose").json()["result"]
+        rec.post("/api/verify_certificate", {"certificate": diag["milestones"][0]["certificate"]},
+                 "diagnose_certificate", "independent re-check of the diagnose envelope's certificate "
+                                         "(result.milestones[0].certificate)")
+        opt = ((client.get(f"/api/jobs/{RECOVER_JOB}").json().get("envelope") or {}).get("result") or {})             .get("optimality")
+        if opt:
+            rec.post("/api/verify_certificate", {"certificate": opt, "job_id": RECOVER_JOB},
+                     "recover_job_optimality", "job-aware re-check of the recover job's optimality certificate "
+                                               "(envelope.result.optimality, with job_id)")
 
         jl = rec.get("/api/jobs", "jobs", "every job (final state)")
         for j in jl:
