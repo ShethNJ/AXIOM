@@ -26,7 +26,7 @@ from typing import Optional
 from cpath.project import ROOT
 
 TOKEN_ENV = "CPATH_HUMAN_TOKEN_FILE"  # override the token location (tests); never an MCP parameter
-CHANNELS = {"cli", "cli:simulated", "api"}
+CHANNELS = {"cli", "cli:simulated", "api", "web"}  # web = the UI with a human session (cpath.api)
 
 
 def token_path() -> Path:
