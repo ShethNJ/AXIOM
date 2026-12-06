@@ -25,7 +25,8 @@ function TipContent({ active, payload, unit, ciLabel }: { active?: boolean; payl
         {r.lo !== undefined && r.hi !== undefined && (
           <span className="text-fg-muted">
             {" "}
-            {ciLabel} [<Num value={r.lo} unit={unit} source={`${r.source} (lo)`} />, <Num value={r.hi} unit={unit} source={`${r.source} (hi)`} />]
+            {ciLabel} [<Num value={r.lo} unit={unit} source={`${r.source} (lo)`} />,{" "}
+            <Num value={r.hi} unit={unit} source={`${r.source} (hi)`} />]
           </span>
         )}
       </div>
@@ -37,7 +38,19 @@ function TipContent({ active, payload, unit, ciLabel }: { active?: boolean; payl
  * One measure per row with its confidence interval as an error bar (single series: no legend; the title names
  * it). The table next to each chart is the accessible view of the same numbers.
  */
-export function CiChart({ points, unit, domain, title, ciLabel = "Wilson 95%" }: { points: CiPoint[]; unit: Unit; domain: [number, number]; title: string; ciLabel?: string }) {
+export function CiChart({
+  points,
+  unit,
+  domain,
+  title,
+  ciLabel = "Wilson 95%",
+}: {
+  points: CiPoint[];
+  unit: Unit;
+  domain: [number | "auto", number | "auto"];
+  title: string;
+  ciLabel?: string;
+}) {
   if (!points.length) return null;
   const data: Row[] = points.map((p) => ({
     ...p,
@@ -47,7 +60,12 @@ export function CiChart({ points, unit, domain, title, ciLabel = "Wilson 95%" }:
   return (
     <figure className="flex flex-col gap-1" aria-label={title}>
       <figcaption className="text-xs font-medium text-fg-muted">{title}</figcaption>
-      <div style={{ height: data.length * rowH + 48 }} className="w-full" role="img" aria-label={`${title}: chart; the table shows the same values`}>
+      <div
+        style={{ height: data.length * rowH + 48 }}
+        className="w-full"
+        role="img"
+        aria-label={`${title}: chart; the table shows the same values`}
+      >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ top: 4, right: 24, bottom: 4, left: 8 }} barCategoryGap={8}>
             <CartesianGrid horizontal={false} stroke="var(--chart-grid)" />
@@ -58,7 +76,14 @@ export function CiChart({ points, unit, domain, title, ciLabel = "Wilson 95%" }:
               tick={{ fill: "var(--fg-muted)", fontSize: 11 }}
               stroke="var(--border-strong)"
             />
-            <YAxis type="category" dataKey="label" width={200} tick={{ fill: "var(--fg)", fontSize: 11 }} stroke="var(--border-strong)" interval={0} />
+            <YAxis
+              type="category"
+              dataKey="label"
+              width={200}
+              tick={{ fill: "var(--fg)", fontSize: 11 }}
+              stroke="var(--border-strong)"
+              interval={0}
+            />
             <Tooltip cursor={{ fill: "var(--surface-2)" }} content={<TipContent unit={unit} ciLabel={ciLabel} />} />
             <Bar dataKey="value" fill="var(--accent)" radius={[0, 4, 4, 0]} isAnimationActive={false} maxBarSize={16}>
               <ErrorBar dataKey="err" direction="x" stroke="var(--fg)" strokeWidth={1.5} width={6} />

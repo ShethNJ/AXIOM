@@ -24,7 +24,14 @@ export interface FileRecord {
 export interface BenchmarksOut {
   public: FileRecord[];
   cli_runs: { summaries?: FileRecord[]; plan?: FileRecord | null; [k: string]: unknown };
-  runs: { run_id: string; dir: string; manifest?: FileRecord | null; records_file?: string | null; records_bytes?: number | null; [k: string]: unknown }[];
+  runs: {
+    run_id: string;
+    dir: string;
+    manifest?: FileRecord | null;
+    records_file?: string | null;
+    records_bytes?: number | null;
+    [k: string]: unknown;
+  }[];
   runs_report?: { summary?: FileRecord | null; leaderboard?: FileRecord | null; figures?: string[]; [k: string]: unknown } | null;
   note: string;
   [k: string]: unknown;
@@ -59,7 +66,8 @@ export function findScores(content: Json, path = ""): ScoreRow[] {
     if (!isObj(v)) return;
     const acc = num(v.accuracy);
     const ci = pair(v.wilson95);
-    if (acc !== undefined && ci) out.push({ path: p || "(top level)", n: num(v.n), k: num(v.k), accuracy: acc, lo: ci[0], hi: ci[1], raw: v });
+    if (acc !== undefined && ci)
+      out.push({ path: p || "(top level)", n: num(v.n), k: num(v.k), accuracy: acc, lo: ci[0], hi: ci[1], raw: v });
     for (const [k, x] of Object.entries(v)) {
       if (k.startsWith("records")) continue;
       if (isObj(x)) walk(x, p ? `${p}.${k}` : k);
@@ -76,7 +84,11 @@ export function stringFields(content: Json): [string, string][] {
 
 /** Arrays of per-item records in a file: their names and lengths (not rendered item by item). */
 export function recordArrays(content: Json): [string, number][] {
-  return isObj(content) ? Object.entries(content).filter(([k, v]) => k.startsWith("records") && Array.isArray(v)).map(([k, v]) => [k, (v as unknown[]).length]) : [];
+  return isObj(content)
+    ? Object.entries(content)
+        .filter(([k, v]) => k.startsWith("records") && Array.isArray(v))
+        .map(([k, v]) => [k, (v as unknown[]).length])
+    : [];
 }
 
 // ------------------------------------------------------------------ results/cli_runs/summary*.json
@@ -173,7 +185,10 @@ export function mdSections(text: string, level = 2): { title: string; body: stri
 }
 
 /** Tracks planned in PLAN.md amendment tables ("| Tag | ..." rows) that have no row in any summary file. */
-export function plannedWithoutRows(planText: string | null | undefined, rows: CliRow[]): { tag: string; section: string; row: string[]; header: string[] }[] {
+export function plannedWithoutRows(
+  planText: string | null | undefined,
+  rows: CliRow[],
+): { tag: string; section: string; row: string[]; header: string[] }[] {
   if (!planText) return [];
   const out: { tag: string; section: string; row: string[]; header: string[] }[] = [];
   for (const sec of mdSections(planText)) {
@@ -181,7 +196,8 @@ export function plannedWithoutRows(planText: string | null | undefined, rows: Cl
       if ((t.header[0] ?? "").toLowerCase() !== "tag") continue;
       for (const r of t.rows) {
         const tag = r[0];
-        if (tag && !rows.some((x) => x.key === tag || x.key.startsWith(`${tag}/`))) out.push({ tag, section: sec.title, row: r, header: t.header });
+        if (tag && !rows.some((x) => x.key === tag || x.key.startsWith(`${tag}/`)))
+          out.push({ tag, section: sec.title, row: r, header: t.header });
       }
     }
   }
@@ -215,8 +231,24 @@ export interface ReportRow {
 }
 
 export const REPORT_KNOWN = [
-  "suite", "split", "model_id", "kind", "status", "n_items", "n_scored", "accuracy", "wilson_lo", "wilson_hi", "cluster_lo", "cluster_hi",
-  "cost_usd_total", "cost_estimated", "latency_ms_mean", "latency_ms_p50", "latency_ms_p90", "runs",
+  "suite",
+  "split",
+  "model_id",
+  "kind",
+  "status",
+  "n_items",
+  "n_scored",
+  "accuracy",
+  "wilson_lo",
+  "wilson_hi",
+  "cluster_lo",
+  "cluster_hi",
+  "cost_usd_total",
+  "cost_estimated",
+  "latency_ms_mean",
+  "latency_ms_p50",
+  "latency_ms_p90",
+  "runs",
 ] as const;
 
 export function reportRows(content: Json): ReportRow[] {

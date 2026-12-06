@@ -6,7 +6,9 @@ function inline(text: string): ReactNode {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
   return parts.map((p, i) =>
     p.startsWith("`") && p.endsWith("`") && p.length > 1 ? (
-      <code key={i} className="rounded-sm bg-surface-2 px-1 font-mono text-[0.92em]">{p.slice(1, -1)}</code>
+      <code key={i} className="rounded-sm bg-surface-2 px-1 font-mono text-[0.92em]">
+        {p.slice(1, -1)}
+      </code>
     ) : p.startsWith("**") && p.endsWith("**") && p.length > 3 ? (
       <strong key={i}>{p.slice(2, -2)}</strong>
     ) : (
@@ -35,19 +37,38 @@ export function Markdown({ text, label }: { text: string; label: string }) {
       i++;
       while (i < lines.length && !lines[i].startsWith("```")) body.push(lines[i++]);
       i++;
-      blocks.push(<pre key={key++} className="overflow-x-auto rounded-md bg-surface-2 px-3 py-2 font-mono text-2xs">{body.join("\n")}</pre>);
+      blocks.push(
+        <pre key={key++} className="overflow-x-auto rounded-md bg-surface-2 px-3 py-2 font-mono text-2xs">
+          {body.join("\n")}
+        </pre>,
+      );
       continue;
     }
     const h = /^(#{1,6})\s+(.*)$/.exec(line);
     if (h) {
       const lvl = h[1].length;
-      const cls = lvl <= 1 ? "text-base font-semibold" : lvl === 2 ? "mt-2 text-sm font-semibold" : "text-xs font-semibold uppercase tracking-wide text-fg-muted";
-      blocks.push(<div key={key++} role="heading" aria-level={Math.min(6, lvl + 2)} className={cls}>{inline(h[2])}</div>);
+      const cls =
+        lvl <= 1
+          ? "text-base font-semibold"
+          : lvl === 2
+            ? "mt-2 text-sm font-semibold"
+            : "text-xs font-semibold uppercase tracking-wide text-fg-muted";
+      blocks.push(
+        <div key={key++} role="heading" aria-level={Math.min(6, lvl + 2)} className={cls}>
+          {inline(h[2])}
+        </div>,
+      );
       i++;
       continue;
     }
     if (line.trim().startsWith("|") && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
-      const split = (l: string) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+      const split = (l: string) =>
+        l
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((c) => c.trim());
       const header = split(line);
       const rows: string[][] = [];
       i += 2;
@@ -55,11 +76,21 @@ export function Markdown({ text, label }: { text: string; label: string }) {
       blocks.push(
         <DataTable key={key++} label={`${label} table`}>
           <thead>
-            <tr>{header.map((c, j) => <th key={j} scope="col">{inline(c)}</th>)}</tr>
+            <tr>
+              {header.map((c, j) => (
+                <th key={j} scope="col">
+                  {inline(c)}
+                </th>
+              ))}
+            </tr>
           </thead>
           <tbody>
             {rows.map((r, ri) => (
-              <tr key={ri}>{r.map((c, j) => <td key={j}>{inline(c)}</td>)}</tr>
+              <tr key={ri}>
+                {r.map((c, j) => (
+                  <td key={j}>{inline(c)}</td>
+                ))}
+              </tr>
             ))}
           </tbody>
         </DataTable>,
@@ -75,7 +106,9 @@ export function Markdown({ text, label }: { text: string; label: string }) {
       }
       blocks.push(
         <ul key={key++} className="list-disc pl-5">
-          {items.map((it, j) => <li key={j}>{inline(it)}</li>)}
+          {items.map((it, j) => (
+            <li key={j}>{inline(it)}</li>
+          ))}
         </ul>,
       );
       continue;
@@ -85,5 +118,9 @@ export function Markdown({ text, label }: { text: string; label: string }) {
     if (!para.length) para.push(lines[i++]);
     blocks.push(<p key={key++}>{inline(para.join(" "))}</p>);
   }
-  return <div className="flex flex-col gap-2 text-xs leading-relaxed" aria-label={label}>{blocks}</div>;
+  return (
+    <div className="flex flex-col gap-2 text-xs leading-relaxed" aria-label={label}>
+      {blocks}
+    </div>
+  );
 }

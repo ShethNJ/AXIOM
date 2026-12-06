@@ -5,7 +5,8 @@ import { DataTable } from "@/pages/workspace/common/bits";
 import { RawValue } from "@/pages/workspace/common/RawValue";
 import { CiChart } from "./CiChart";
 import { findScores, isObj, recordArrays, stringFields, type FileRecord } from "./parse";
-import { EXPLAIN, Term } from "./Term";
+import { EXPLAIN } from "./explain";
+import { Term } from "./Term";
 
 function PublicFile({ f }: { f: FileRecord }) {
   if (f.error || !isObj(f.content)) {
@@ -37,7 +38,10 @@ function PublicFile({ f }: { f: FileRecord }) {
           ))}
       </dl>
       {scores.length === 0 ? (
-        <EmptyState title="No scored proportion in this file" reason="It has no {accuracy, wilson95} object; its fields are shown raw below." />
+        <EmptyState
+          title="No scored proportion in this file"
+          reason="It has no {accuracy, wilson95} object; its fields are shown raw below."
+        />
       ) : (
         <>
           <DataTable label={`${title} scores`}>
@@ -54,13 +58,19 @@ function PublicFile({ f }: { f: FileRecord }) {
             <tbody>
               {scores.map((s) => (
                 <tr key={s.path} data-testid="score-row">
-                  <td><code className="font-mono">{s.path}</code></td>
                   <td>
-                    <Num value={s.k} unit="count" source={`${f.file}:${s.path}.k`} /> / <Num value={s.n} unit="count" source={`${f.file}:${s.path}.n`} />
+                    <code className="font-mono">{s.path}</code>
                   </td>
-                  <td className="font-medium"><Num value={s.accuracy} unit="prob" source={`${f.file}:${s.path}.accuracy`} /></td>
                   <td>
-                    [<Num value={s.lo} unit="prob" source={`${f.file}:${s.path}.wilson95[0]`} />, <Num value={s.hi} unit="prob" source={`${f.file}:${s.path}.wilson95[1]`} />]
+                    <Num value={s.k} unit="count" source={`${f.file}:${s.path}.k`} /> /{" "}
+                    <Num value={s.n} unit="count" source={`${f.file}:${s.path}.n`} />
+                  </td>
+                  <td className="font-medium">
+                    <Num value={s.accuracy} unit="prob" source={`${f.file}:${s.path}.accuracy`} />
+                  </td>
+                  <td>
+                    [<Num value={s.lo} unit="prob" source={`${f.file}:${s.path}.wilson95[0]`} />,{" "}
+                    <Num value={s.hi} unit="prob" source={`${f.file}:${s.path}.wilson95[1]`} />]
                   </td>
                 </tr>
               ))}
@@ -85,7 +95,9 @@ function PublicFile({ f }: { f: FileRecord }) {
         </p>
       )}
       <details className="rounded-md border border-border bg-surface-2/40 px-3 py-2">
-        <summary className="cursor-pointer text-xs font-medium text-fg-muted focus-visible:outline-2 focus-visible:outline-ring">All other fields of the record (raw)</summary>
+        <summary className="cursor-pointer text-xs font-medium text-fg-muted focus-visible:outline-2 focus-visible:outline-ring">
+          All other fields of the record (raw)
+        </summary>
         <div className="mt-2">
           <RawValue value={other} source={f.file} />
         </div>
@@ -96,7 +108,13 @@ function PublicFile({ f }: { f: FileRecord }) {
 
 /** Public benchmark result files (results/public/*.json), as committed. */
 export function PublicTab({ files }: { files: FileRecord[] }) {
-  if (!files.length) return <EmptyState title="No public benchmark results" reason="results/public/ has no JSON result file: no public benchmark has been run and committed yet." />;
+  if (!files.length)
+    return (
+      <EmptyState
+        title="No public benchmark results"
+        reason="results/public/ has no JSON result file: no public benchmark has been run and committed yet."
+      />
+    );
   return (
     <div className="flex flex-col gap-4">
       {files.map((f) => (
