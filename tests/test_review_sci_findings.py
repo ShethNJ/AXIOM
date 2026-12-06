@@ -27,8 +27,6 @@ def _read(rel: str) -> str:
 # --------------------------------------------------------------------------- SCI-1 (critical)
 
 
-@pytest.mark.xfail(strict=True, reason="SCI-1: committed model runs (results/cli_runs) contradict 'no model has "
-                                       "been run' in README / LIMITATIONS / BENCHMARKS, and are unreported")
 def test_sci1_docs_do_not_deny_committed_model_runs():
     summary = json.loads((CLI / "summary.json").read_text(encoding="utf-8"))
     vendor_rows = [k for k in summary if k.split("/")[0] in ("codex", "agy", "claude")]
@@ -114,8 +112,6 @@ def test_sci5_dev_instances_still_contain_no_answer_fields():
 # --------------------------------------------------------------------------- SCI-8 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="SCI-8: the deck titles a slide 'The $40k mistake' although the project's "
-                                       "own Act-1 samples (3/3) show the model did not make it")
 def test_sci8_deck_does_not_imply_the_model_made_the_40k_mistake():
     assert "We do not claim that models make" in _read("LIMITATIONS.md")  # the project's own finding
     heads = [l for l in _read("deck/deck.md").splitlines() if l.startswith("#")]
@@ -125,8 +121,6 @@ def test_sci8_deck_does_not_imply_the_model_made_the_40k_mistake():
 # --------------------------------------------------------------------------- SCI-9 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="SCI-9: README's SCHEDBench JSPLib row reports only feasibility (trivial "
-                                       "for parse->dispatch) and omits the gap / joint metric (7/40)")
 def test_sci9_readme_schedbench_row_reports_quality_not_only_feasibility():
     rows = [l for l in _read("README.md").splitlines() if "JSPLib" in l and l.startswith("|")]
     assert rows

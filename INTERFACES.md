@@ -191,7 +191,9 @@ STABLE API. The exact posterior changes only the asked activities' outcome distr
     factor. Exact enumeration up to `EXACT_CAP = 20000` scenarios, else CRN Monte Carlo.
   - Lever subsets are enumerated exactly up to `MAX_LEVERS = 8` relevant levers; more are truncated, and this is
     stated in `assumptions`.
-  - The recommended decision is one-step. Two-step lookahead is reported for ≤ 3 questions.
+  - The recommended decision is one-step, overridden by the two-step lookahead (for ≤ 3 information sources) when
+    that is cheaper by more than `TWO_STEP_MARGIN` ($0.01). With the reserve+wait option this fixed findings F4 and F5
+    (`tests/test_simulator.py`).
   - The `ask` analyzer passes `approval_latency_days = APPROVAL_LATENCY_DAYS = 1`; the engine default is 0.
 - `rank_questions_one_latent(...)` is the wave-1 reference path (one latent at a time through `stn`), kept for
   cross-checks.

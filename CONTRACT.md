@@ -2,7 +2,7 @@
 
 This file summarizes the code. If it disagrees with `cpath/schemas.py`, `cpath/registry.py`, `cpath/dispatch.py`
 or `cpath/mcp_server.py`, the code is right and this file is out of date. It was updated by reading those files
-at master 9b600b9 (MCP section: 06387bc), `SCHEMA_VERSION = 2`. v2 is additive: every new field has a default, so v1 project files load
+at master 9b600b9 (MCP and approval sections: 9b5f6a7), `SCHEMA_VERSION = 2`. v2 is additive: every new field has a default, so v1 project files load
 unchanged. Fields marked (v2) below are new in v2.
 
 Contract rules (from the `schemas.py` docstring):
@@ -151,7 +151,7 @@ allowlisted evaluator; nothing is passed to `eval`.
 | `JobState` | `job_id, program, status, step, plan_hash, data` | `status`: `pending`, `running`, `waiting_approval`, `waiting_event`, `done`, `needs_human` |
 
 Registered event kinds: `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`,
-`restart`, `day_advanced`.
+`restart`, `day_advanced`, `approval_requested`, `document_ingested`. Job stores live in `var/jobs/<job_id>/`.
 
 ## 7. Plug-in registries (`cpath/registry.py`)
 
@@ -165,7 +165,7 @@ and `bench.suites`.
 | `CHECKERS` | `register_checker(primitive_type, fn)` | `fn(primitive, state, result_dict) -> Verdict`, written without importing the solver |
 | `EVENT_KINDS` | `register_event_kind(kind, description)` | |
 | `PANELS` | `register_panel(name, analyzer, render, order)` | `render(envelope, state) -> HTML fragment`; renders only if `analyzer` produced a result |
-| `SUITES` | `register_suite(obj)` | the registry's Protocol is `name` and `run() -> list[Verdict]`. The registered suites (`cib-c1`, `cib-c3`, `p1`, `p2`, `p3`) follow the benchmark-harness contract (`items`, `run_engine`, `score`, ...) described in INTERFACES.md |
+| `SUITES` | `register_suite(obj)` | the registry's Protocol is `name` and `run() -> list[Verdict]`. The registered suites (`cib-c1` … `cib-c8`, `p1`, `p2`, `p3`) follow the benchmark-harness contract (`items`, `run_engine`, `score`, ...) described in INTERFACES.md |
 
 Data needs understood by `has_need`: `durations.outcomes`, `questions`, `facts.alternatives`, `levers`,
 `submittals`. An analyzer runs only if the project has all its needs (`applicable_analyzers`).
@@ -190,11 +190,11 @@ Data needs understood by `has_need`: `durations.outcomes`, `questions`, `facts.a
 
 | Tool | Arguments | Returns |
 | --- | --- | --- |
-| one tool per registered analyzer (at 06387bc: `ask`, `diagnose`, `evidence`, `recover`, `risk`) | `project_path=""` (a `.json` inside the repo; empty = the demo project) | Envelope |
+| one tool per registered analyzer (at 9b5f6a7: `ask`, `compliance`, `conductor`, `diagnose`, `evidence`, `logistics`, `monitor`, `procurement`, `recover`, `risk`, `verify`) | `project_path=""` (a `.json` inside the repo; empty = the demo project) | Envelope |
 | `do_job` | `job_text`, `project_path=""` | Envelope (section 8) |
 | `compile_job` | `text` | `JobProgram` dict, or a hand-off Envelope |
 | `verify_certificate` | `certificate_json`, `project_path=""` | `Verdict` |
-| `run_chase_job` | `job_text`, `events_json="[]"`, `job_store=""`, `project_path=""` | Envelope; job state persists in `var/<job_store>/` |
+| `run_chase_job` | `job_text`, `events_json="[]"`, `job_store=""`, `project_path=""` | Envelope; job state persists in `var/jobs/<job_store>/` |
 | `job_log` | `job_text`, `job_store=""` | `{job_store, state, actions, events, mailbox}` |
 | `run_job` | `job_text`, `events_json="[]"`, `job_store=""`, `project_path=""` | Envelope; chase jobs on the resumable runtime, other jobs through `do_job` |
 | `ingest_document` | `document_json`, `job_store=""`, `job_text=""`, `project_path=""`, `effective_day=None` | Envelope |
@@ -204,7 +204,12 @@ Data needs understood by `has_need`: `durations.outcomes`, `questions`, `facts.a
 | `counterfactuals` | `project_path=""`, `lever_ids_json="[]"` | per-lever effects from `recover` |
 | `verify_constraints` | `job_text`, `result_json`, `project_path=""` | Envelope whose checks are one verdict per primitive |
 
-There is no MCP tool that approves. Agents cannot approve. Over MCP they can only `request_approval`, which records a request and returns the plan hash and the actions awaiting approval. A human approves with `python -m cpath.cli approve <job_store> <plan_hash>` (or the local web UI). The authoritative, generated tool list is in README.md
+There is no MCP tool that approves. Agents can only call `request_approval`, which records a request and returns the
+plan hash and the actions awaiting approval. A human approves through the CLI
+(`python -m cpath.cli approve <job_store> <plan_hash>`, typing the hash prefix), through the local API's human
+session (one-time login token from `python -m cpath.cli serve` → HttpOnly cookie + CSRF token + typed plan-hash
+prefix), or through the local API with `X-Human-Token`. An API approval only records; `POST /api/jobs/{id}/advance`
+(same human auth) dispatches after re-validating against the current plan hash. The authoritative, generated tool list is in README.md
 (`python tasks.py docs`).
 
 `project_path` outside the repo is refused. `job_store` must be a simple name. Analyzers registered later appear as

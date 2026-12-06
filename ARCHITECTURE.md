@@ -76,7 +76,8 @@ Updated for master 9b600b9. Module APIs and result keys are in [INTERFACES.md](I
 The chase job (Kaya example 1.1, with the restart behaviour of example 1.3) is built so that a kill at any point is
 safe.
 
-- **Durable store** (`cpath/runtime/store.py`): one directory per job (default `var/<job_id>/`), with two
+- **Durable store** (`cpath/runtime/store.py`): one directory per job (default `var/jobs/<job_id>/`, or
+  `$CPATH_JOBS_DIR/<job_id>/`), with two
   interchangeable backends.
   - **Default: SQLite** (`sqlite_store.py`). One `runtime.sqlite` file in WAL mode. Each step commits in **one**
     transaction: the `JobState` snapshot, the action row, and the plan, approval and outbox rows. The outbox
@@ -106,14 +107,13 @@ safe.
 
 ## 3. Plug-in registries
 
-| Registry | Members at master 9b600b9 (README's generated block lists the live set) |
+| Registry | Members at master 9b5f6a7 (README's generated block is the authoritative live list) |
 | --- | --- |
-| Analyzers (`cpath/analyzers/`) | `diagnose`, `evidence` (on master 06387bc), `recover` (needs levers), `risk` (needs duration outcomes), `ask` (needs questions) |
-| Primitive checkers (`cpath/checkers/`) | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `scope` |
+| Analyzers (`cpath/analyzers/`) | `ask` (needs questions), `compliance`, `conductor`, `diagnose`, `evidence`, `logistics`, `monitor`, `procurement`, `recover` (needs levers), `risk` (needs duration outcomes), `verify` |
+| Primitive checkers (`cpath/checkers/`) | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `resource_capacity`, `scope`, `spec_compliance`, `trigger`, `window` |
 | Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced`, `approval_requested`, `document_ingested` |
-| Card panels (`cpath/ui/panels/`) | Status, Why, Spend, Risk, Act, Ask, Reserve |
-| Bench suites (`bench/suites/` shims) | `cib-c1`, `cib-c3` (custom benchmark), `p1`, `p2`, `p3` (public) |
-| Specialists (`cpath/specialists/`) | package listed in `PLUGIN_PACKAGES`, not on master yet |
+| Card panels (`cpath/ui/panels/`) | Status, Why, Spend, Risk, Act, Ask, Reserve, Verify |
+| Bench suites | `cib-c1` … `cib-c8` (custom benchmark), `p1`, `p2`, `p3` (public) |
 
 An analyzer declares `needs`, for example `{"durations.outcomes"}`. It runs only on projects that have that data
 (`registry.applicable_analyzers`), so a deterministic project never sees a half-working risk panel. A panel renders
@@ -124,15 +124,28 @@ only when its analyzer produced a result.
 `cpath/llm.py` is the only path to a language model. It caches every reply under `cache/llm/` and records model,
 tokens, cost and latency in `Envelope.usage`. `REPLAY=1` serves from the cache only; a cache miss is an error,
 never a live call. **No provider is wired in this build, and the demo path makes no model calls.** The job compiler
-is rule-based (`JobProgram.compiler = "rules"`).
+is rule-based (`JobProgram.compiler = "rules"`). The benchmark model rows (`results/cli_runs/`) were run through
+vendor CLIs by `bench/cli_models.py`, outside `cpath/llm.py`.
 
 ## 5. MCP: callable by another agent
 
 `python -m cpath.mcp_server` serves the tools over stdio. They are generated from the analyzer registry, so a newly
-registered analyzer becomes a tool with no server change. README's generated block is the live list (at 06387bc:
+registered analyzer becomes a tool with no server change. README's generated block is the live list (at 9b5f6a7:
 analyzer tools, `do_job`, `compile_job`, `verify_certificate` and the runtime tools `run_job`, `run_chase_job`,
 `ingest_document`, `request_approval`, `get_job_status`, `list_actions`, `job_log`, `replay`, `plan_recovery`,
-`rank_questions`, `counterfactuals`, `verify_constraints`). Agents cannot approve. Over MCP they can only `request_approval`, which records a request and returns the plan hash and the actions awaiting approval. A human approves with `python -m cpath.cli approve <job_store> <plan_hash>` (or the local web UI).
+`rank_questions`, `counterfactuals`, `verify_constraints`). **The MCP server has no approval tool.** Agents can only
+`request_approval`, which records a request and returns the plan hash and the actions awaiting approval. A human
+approves through one of three channels (`cpath/runtime/human.py`, `cpath/api.py`):
+- the CLI, `python -m cpath.cli approve <job_store> <plan_hash>`, which shows the plan and asks for the first 8
+  characters of the hash;
+- the local API's human session: the one-time login token printed by `python -m cpath.cli serve` → HttpOnly cookie
+  + CSRF token, plus the typed plan-hash prefix;
+- the local API with the `X-Human-Token` header (the secret in `var/human_token`).
+
+Human approvals are signed with the local secret, and MCP-driven runs ignore unsigned approvals.
+Through the API (web session or `X-Human-Token`), approving only *records* the approval; nothing is sent until a
+human calls `POST /api/jobs/{id}/advance`, which re-validates every approval against the current plan hash just
+before sending (evidence that arrived after the approval re-plans and invalidates it).
 `project_path` is restricted to `.json` files inside the repo. Tool errors come back as `needs_human` envelopes,
 never as exceptions.
 
