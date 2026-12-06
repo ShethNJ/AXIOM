@@ -31,6 +31,12 @@ def _row(state: ProjectState, key: str, label: str, p: dict | None, lcb_note: st
     ]
 
 
+def _verdict(c: dict) -> str:
+    v = c.get("verdict") or ("accepted" if c.get("passed") else "not accepted")
+    color = {"accepted": "green", "not accepted": "red"}.get(v, "grey")
+    return badge(v.upper(), color) + num(f"risk.claim.{c['rank']}.verdict", v, "")
+
+
 def _frontier(front: list[dict], minimum) -> str:
     if not front:
         return ""
@@ -75,6 +81,8 @@ def render(env: Envelope, state: ProjectState) -> str:
         status = (f"<p>{badge('RELIABLE AT TARGET (modeled)', 'green')} cheapest set: "
                   f"{num('risk.best.cost_usd', best['cost_usd'], money(best['cost_usd']), cls='strong')} "
                   f"({esc(', '.join(best['lever_ids']) or 'no levers')}).</p>")
+    if r.get("max_lag_note"):
+        status += f"<p class=\"mute\">{esc(r['max_lag_note'])}</p>"
     for note in r.get("notes") or []:
         status += f"<p class=\"mute\">{esc(note)}</p>"
     claims = ch.get("claims") or []
@@ -84,16 +92,22 @@ def render(env: Envelope, state: ProjectState) -> str:
                  num(f"risk.claim.{c['rank']}.cost_usd", c["cost_usd"], money(c["cost_usd"])),
                  num(f"risk.claim.{c['rank']}.p_search", c["p_on_time_search"], _pct(c["p_on_time_search"])),
                  num(f"risk.claim.{c['rank']}.lcb", c["validation"]["lcb"], _pct(c["validation"]["lcb"])),
-                 badge("PASS", "green") if c["passed"] else badge("FAIL", "red")] for c in claims]
+                 _verdict(c)] for c in claims]
         ctab = ("<h3>Validation of the cheapest candidates (fresh independent samples, n="
                 f"{esc(claims[0]['validation']['n'])} each)</h3>"
-                + table(["Lever set", "Cost", "Search estimate", "Validated lower bound", "Result"], crow,
+                + table(["Lever set", "Cost", "Search estimate", "Validated lower bound", "Verdict"], crow,
                         cls="compact"))
     loss = r.get("expected_loss")
     ltxt = ""
     if loss and not loss.get("needs_human"):
         v = loss["validation"]
-        ltxt = (f"<p>Minimum expected loss at {num('risk.delay_cost_usd_per_day', loss['usd_per_day'], money(loss['usd_per_day']))}/day: "
+        dl = loss.get("delay_loss") or {}
+        extra = ""
+        if dl.get("cap_usd") is not None:
+            extra += f", capped at {num('risk.delay_cap_usd', dl['cap_usd'], money(dl['cap_usd']))}"
+        for i, (d, u) in enumerate(dl.get("steps") or []):
+            extra += f", + {num(f'risk.delay_step.{i}.usd', u, money(u))} once {num(f'risk.delay_step.{i}.days', d)} days late"
+        ltxt = (f"<p>Minimum expected loss at {num('risk.delay_cost_usd_per_day', loss['usd_per_day'], money(loss['usd_per_day']))}/day{extra}: "
                 f"{esc(', '.join(loss['lever_ids']) or 'no levers')} "
                 f"({num('risk.loss.cost_usd', loss['cost_usd'], money(loss['cost_usd']))}), expected loss "
                 f"{num('risk.loss.expected_loss_usd', round(v['expected_loss_usd'], 2), money(v['expected_loss_usd']))}"
