@@ -1,11 +1,23 @@
-"""Durable job store: one directory per job (default <repo>/var/<job_id>/).
+"""Durable job store: one directory per job (default <repo>/var/<job_id>/), two interchangeable backends.
 
-Files:
-- events.jsonl   append-only event log (schemas.Event, unique seq)
-- actions.jsonl  append-only action log: every step the agent takes
-- outbox.jsonl   append-only audit of outbox intents / deliveries
-- state.json     JobState snapshot, written atomically (temp file + os.replace)
-Every append is flushed and fsync'ed, so a kill never loses an acknowledged write.
+`Store(directory, backend=None)` opens a job store. Backend: the one already in the directory, else the
+CPATH_STORE_BACKEND environment variable, else DEFAULT_BACKEND ("sqlite").
+
+* "sqlite" (cpath.runtime.sqlite_store.SqliteStore): one runtime.sqlite file, WAL journal, every step is ONE
+  `BEGIN IMMEDIATE` transaction (snapshot + action row + plans/approvals/outbox/... rows).
+* "jsonl" (JsonlStore, below; kept as the plain-text export / audit format):
+  - events.jsonl   append-only event log (schemas.Event, unique seq)
+  - actions.jsonl  append-only action log: every step the agent takes
+  - outbox.jsonl   append-only audit of outbox intents / deliveries
+  - state.json     JobState snapshot, written atomically (temp file + os.replace)
+  Every append is flushed and fsync'ed, so a kill never loses an acknowledged write.
+
+Both backends keep the simulated mail provider in mailbox.jsonl: the provider is outside the store.
+
+Store interface (both backends): dir, backend, mailbox_path; events(), max_seq(), append_event(ev) -> bool,
+new_event(day, kind, payload); log_action(step, kind, detail), actions(); log_outbox(record);
+load_state(), save_state(js), commit_step(js, kind, detail) (snapshot + action, atomically where the backend
+can), persist(js) (snapshot only, no action row); get_meta(key), set_meta(key, value).
 """
 from __future__ import annotations
 
@@ -19,6 +31,41 @@ from cpath.schemas import Event, JobState
 
 VAR_DIR = ROOT / "var"
 FSYNC = True  # tests that simulate kills by exception (not power loss) may switch this off for speed
+BACKENDS = ("sqlite", "jsonl")
+DEFAULT_BACKEND = "sqlite"
+BACKEND_ENV = "CPATH_STORE_BACKEND"
+SQLITE_FILE = "runtime.sqlite"
+
+
+class ConcurrentRunError(RuntimeError):
+    """Another runner advanced this job's saved state while we were stepping it: stop, do not overwrite."""
+
+
+def event_external_id(ev: Event) -> Optional[str]:
+    """The provider-side id of an input event (e.g. an email Message-ID), used to detect duplicates."""
+    x = getattr(ev, "external_id", None) or (ev.payload or {}).get("external_id")
+    return str(x) if x else None
+
+
+def detect_backend(directory: str | Path) -> Optional[str]:
+    d = Path(directory)
+    if (d / SQLITE_FILE).exists():
+        return "sqlite"
+    if any((d / f).exists() for f in ("state.json", "events.jsonl", "actions.jsonl", "meta.json")):
+        return "jsonl"
+    return None
+
+
+def Store(directory: str | Path, backend: Optional[str] = None):  # noqa: N802 - kept as the public name
+    """Open the job store in `directory` (see module docstring for backend selection)."""
+    b = backend or detect_backend(directory) or os.environ.get(BACKEND_ENV) or DEFAULT_BACKEND
+    if b == "sqlite":
+        from cpath.runtime.sqlite_store import SqliteStore
+
+        return SqliteStore(directory)
+    if b == "jsonl":
+        return JsonlStore(directory)
+    raise ValueError(f"unknown store backend {b!r} (known: {', '.join(BACKENDS)})")
 
 
 def default_store_dir(job_id: str) -> Path:
@@ -61,7 +108,9 @@ def atomic_write_text(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
-class Store:
+class JsonlStore:
+    backend = "jsonl"
+
     def __init__(self, directory: str | Path):
         self.dir = Path(directory)
         self.dir.mkdir(parents=True, exist_ok=True)
@@ -91,7 +140,7 @@ class Store:
         return True
 
     def new_event(self, day: int, kind: str, payload: dict) -> Event:
-        """Record an event the runtime itself observed (e.g. tool_failed)."""
+        """Record a new input event with the next free seq."""
         ev = Event(seq=self.max_seq() + 1, day=day, kind=kind, payload=payload)
         self.append_event(ev)
         return ev
@@ -118,3 +167,35 @@ class Store:
 
     def save_state(self, state: JobState) -> None:
         atomic_write_text(self.state_path, state.model_dump_json(indent=1))
+
+    def _check_step(self, js: JobState, expect_step: Optional[int]) -> None:
+        if expect_step is None or not self.state_path.exists():
+            return
+        on_disk = json.loads(self.state_path.read_text(encoding="utf-8")).get("step", 0)
+        if on_disk != expect_step:  # best effort (not atomic with the write below); SQLite checks atomically
+            raise ConcurrentRunError(f"saved step is {on_disk}, expected {expect_step}: another runner advanced it")
+
+    def commit_step(self, js: JobState, kind: str, detail: dict | None = None,
+                    expect_step: Optional[int] = None) -> None:
+        """Snapshot, then action log line (a kill between the two loses only the log line, never state)."""
+        self._check_step(js, expect_step)
+        self.save_state(js)
+        self.log_action(js.step, kind, detail)
+
+    def persist(self, js: JobState, expect_step: Optional[int] = None) -> None:
+        self._check_step(js, expect_step)
+        self.save_state(js)
+
+    # ---------------------------------------------------------------- metadata (project path, job text)
+    def get_meta(self, key: str, default=None):
+        p = self.dir / "meta.json"
+        if not p.exists():
+            return default
+        return json.loads(p.read_text(encoding="utf-8")).get(key, default)
+
+    def set_meta(self, key: str, value) -> None:
+        p = self.dir / "meta.json"
+        meta = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        if meta.get(key) != value:
+            meta[key] = value
+            atomic_write_text(p, json.dumps(meta, sort_keys=True, indent=1))
