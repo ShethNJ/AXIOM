@@ -463,6 +463,27 @@ def verify(run: DemoRun) -> list[tuple[bool, str]]:
         rule(sorted(bp.get("lever_ids") or []) == ids, f"cheapest plan {sorted(bp.get('lever_ids') or [])} == {ids}")
         rule(bp.get("cost_usd") == cost, f"cheapest plan cost {bp.get('cost_usd')} == 13000")
         rule(bp.get("new_earliest_day") == fin, f"cheapest plan finish {bp.get('new_earliest_day')} == 95")
+        try:  # optimality and relaxation certificates, re-checked; then the independent oracle in gen/
+            from cpath.engine.checker import verify_any
+            from gen import oracle as orc
+
+            opt = r.result.get("optimality") or {}
+            pre = opt.get("preceding") or []
+            v = verify_any(opt, st)
+            rule(v.passed and opt.get("n_subsets") == 128 and len(pre) == 7 and all(p.get("reason") for p in pre),
+                 f"optimality certificate: {opt.get('n_subsets')} subsets, {len(pre)} no costlier than $13,000 "
+                 f"each fail with a reason; re-verified ({v.detail})")
+            jr = (d.result.get("joint_relaxation") if d is not None else None) or {}
+            vj = verify_any(jr, st)
+            rule(vj.passed and jr.get("delta") == 7, f"joint relaxation {jr.get('delta')} == 7, re-verified ({vj.detail})")
+            pj = Path(DEMO_PROJECT)
+            raw = orc.load(pj / "project.json" if pj.is_dir() else pj)
+            oc = orc.cheapest_recovery(raw)
+            rule(oc.get("cost_usd") == 13000 and orc.delta_star(raw, FOCUS) == 7,
+                 f"independent oracle (gen/): Δ* {orc.delta_star(raw, FOCUS)} == 7, cheapest recovery "
+                 f"${oc.get('cost_usd')} == $13,000")
+        except Exception as e:  # noqa: BLE001
+            rule(False, f"optimality / oracle cross-check available ({_err(e)})")
 
     # --- chase job
     if j is None:
