@@ -35,5 +35,7 @@ def test_kaya_literal_budget_x_needs_human():
 
 
 def test_unknown_milestone_needs_human_not_crash():
+    """Kaya 1.2 on Alpha: the SWGR-ORDER pseudo-milestone is typechecked and routed to procurement since wF; Alpha
+    has no quotations, so the job is handed to a human with that reason (never a crash, never a guessed order)."""
     env = do_job("Get the 480 V switchgear package for Project Alpha ordered by 2027-03-15 within budget $50k", _state())
-    assert env.needs_human is True and "milestone" in env.reason
+    assert env.needs_human is True and ("milestone" in env.reason or "no quotations" in env.reason)

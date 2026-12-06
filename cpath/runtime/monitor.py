@@ -68,7 +68,9 @@ def _cost_to_target(state: ProjectState, milestone: str, cache: dict) -> float:
                      constraints=[Deadline(milestone=milestone, day=m.required_day)])
     res = _analyzer_result("recover", state, job, cache)
     best = res.get("best_plan")
-    return float(best["cost_usd"]) if best else math.inf
+    if not best:  # fail closed: an unreachable target is "unknown", never a number
+        raise LookupError(f"no admissible lever set brings {milestone} back to day {m.required_day}")
+    return float(best["cost_usd"])
 
 
 METRICS: dict[str, tuple[str, Callable[[ProjectState, str, dict], float]]] = {

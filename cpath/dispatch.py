@@ -24,8 +24,10 @@ def _recover(state: ProjectState, program: JobProgram, **_) -> Envelope:
 
 def _chase(state: ProjectState, program: JobProgram, events=None, store_dir=None, **_) -> Envelope:
     from cpath.runtime import jobs
+    from cpath.specialists.conductor import scoped_state
 
-    return jobs.run_job(state, program, events or [], store_dir=store_dir)
+    # a chase with Scope.packages only chases those packages
+    return jobs.run_job(scoped_state(state, program), program, events or [], store_dir=store_dir)
 
 
 def _analyzer(name: str) -> Callable[..., Envelope]:
@@ -46,6 +48,10 @@ ROUTES: dict[str, Callable[..., Envelope]] = {
     "max_p_on_time": _analyzer("risk"),       # V1: cheapest plan meeting a modeled reliability target
     "min_expected_loss": _analyzer("risk"),   # V1: minimise spend + expected delay cost
     "rank_risks": _analyzer("ask"),           # V2: act / ask / reserve / wait, ranked questions
+    "select_quote": _analyzer("procurement"),        # cheapest compliant quote that keeps the date
+    "coordinate_windows": _analyzer("logistics"),    # delivery / install windows, shared crane
+    "monitor": _analyzer("monitor"),                 # typed triggers over an approved plan
+    "composite": _analyzer("conductor"),             # several jobs in one sentence -> sub-jobs
 }
 
 
@@ -80,7 +86,7 @@ def do_job(text: str, state: ProjectState, events: Optional[list] = None,
     known = {m.id for m in state.milestones}
     for prim in program.constraints:
         ms = getattr(prim, "milestone", None)
-        if ms is not None and ms not in known:
+        if ms is not None and ms not in known and not str(ms).endswith("-ORDER"):  # <PKG>-ORDER: typechecked
             errors.append(f"this project has no milestone {ms!r} (known: {', '.join(sorted(known))})")
     if errors:
         return _needs_human("job does not fit this project: " + "; ".join(errors), program)
@@ -91,7 +97,7 @@ def do_job(text: str, state: ProjectState, events: Optional[list] = None,
         env = route(state, program, events=events, store_dir=store_dir)
     except Exception as e:  # an engine failure is handed to a human, never shown as an answer
         return _needs_human(f"engine error while running {program.objective!r}: {type(e).__name__}: {e}", program)
-    verdicts = check_all(program, state, env.result)
+    verdicts = check_all(program, state, {**env.result, "program": program.model_dump()})
     env.checks = list(env.checks) + verdicts
     env.result = {**env.result, "program": program.model_dump()}
     failed = [v for v in verdicts if not v.passed]
