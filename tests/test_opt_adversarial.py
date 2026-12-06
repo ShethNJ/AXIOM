@@ -95,30 +95,13 @@ def assert_sound(engine: str, p: dict, s: dict, optimum, tag: str = "") -> None:
 # ------------------------------------------------------------------------------------ known defects
 # Real defects found by this suite stay as STRICT xfails until fixed. Each entry names the case, the budget and
 # the engine (for "auto": the engine it routed to); the prediction never looks at the outcome. Engines that are
-# not registered skip before this is consulted, so these are inert until the solver branch merges. Fixed and removed: OPT-1, OPT-2 (dispatcher, 162331c), OPT-3 (wOPT-B, 7c81fe6).
-DEFECTS = {
-    "OPT-4": "OPT-4 (wOPT-A b0b78c1): heuristic engines 'prove' infeasible when a zero-duration mode demands more "
-             "than capacity, but a zero-duration task holds nothing",
-    "OPT-5": "OPT-5 (wOPT-A b0b78c1): cpsat-jobshop crashes (TypeError: cannot unpack non-iterable NoneType) on a "
-             "zero-duration predecessor",
-    "OPT-6": "OPT-6 (wOPT-A b0b78c1): heuristic-ts crashes (TypeError: cannot unpack non-iterable NoneType) on "
-             "multi-mode instances",
-    "OPT-7": "OPT-7 (wOPT-B 3f96dee; contract formula): the derived horizon omits negative max lags, which force "
-             "idle time, so CP-SAT proves a feasible instance infeasible",
-}
-_B = ("cpsat-rcpsp", "cpsat-rcpsp-cold")
-_HEUR = ("heuristic", "heuristic-gt", "heuristic-ts")
-KNOWN: dict[tuple[str, float], dict[str, str]] = {
-    **{(f"trap:{n}", b): {e: "OPT-4" for e in _HEUR} for n in ("zero_dur_over_cap", "opt4_zero_dur_alone")
-       for b in (BUDGET, 0.0)},
-    ("trap:zero_dur_jobshop", BUDGET): {"cpsat-jobshop": "OPT-5"},
-    ("trap:opt5_zero_dur_pred", BUDGET): {"cpsat-jobshop": "OPT-5"},
-    ("seed:209", BUDGET): {"cpsat-jobshop": "OPT-5"},
-    ("trap:opt6_ts_multimode", BUDGET): {"heuristic-ts": "OPT-6"},
-    ("seed:52", BUDGET): {"heuristic-ts": "OPT-6"},
-    **{("trap:opt7_neg_maxlag_horizon", b): {e: "OPT-7" for e in _B} for b in (BUDGET, 0.0)},
-    ("makespan:10201", BUDGET): {e: "OPT-7" for e in _B},
-}
+# not registered skip before this is consulted, so these are inert until the solver branch merges.
+# Fixed and removed (their cases stay as plain regression tests): OPT-1, OPT-2 (dispatcher 162331c: the replay
+# tests); OPT-3 (wOPT-B 7c81fe6: max_lateness_negative*); OPT-7 (wOPT-B 7b12085: opt7_neg_maxlag_horizon,
+# makespan seed 10201); OPT-4, OPT-5, OPT-6 (wOPT-A 5045c49: opt4_zero_dur_alone, zero_dur_over_cap,
+# opt5_zero_dur_pred, zero_dur_jobshop, seed 209, opt6_ts_multimode, seed 52).
+DEFECTS: dict[str, str] = {}  # id -> reason, e.g. "OPT-8": "OPT-8 (engine, commit): what is wrong"
+KNOWN: dict[tuple[str, float], dict[str, str]] = {}  # (case, budget) -> {engine: defect id}
 
 
 def known_defects(request, engine: str, case: str, budget: float, s: dict) -> None:
