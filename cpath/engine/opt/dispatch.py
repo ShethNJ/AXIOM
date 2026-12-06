@@ -144,6 +144,13 @@ def solve(problem: SchedProblem, budget_s: float = 10.0, engine: str = "auto", w
             sol.objective = obj
         else:
             sol.objective = obj
+        if sol.bound is not None and sol.objective is not None and sol.bound > sol.objective:  # OPT-3 net
+            sol.notes.append(f"reported bound {sol.bound} exceeds the checked objective {sol.objective}: "
+                             "not a valid lower bound, dropped")
+            sol.bound, sol.gap_proven = None, None
+            if sol.status == "optimal":
+                sol.status = "feasible"
+                sol.notes.append("optimality claim withdrawn: no valid proof bound")
         if sol.bound is not None and sol.objective:
             sol.gap_proven = round((sol.objective - sol.bound) / sol.objective, 6) if sol.objective else 0.0
     return sol
