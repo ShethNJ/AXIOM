@@ -203,3 +203,164 @@ def test_tiny_feasible_network():
     assert not verify_certificate(bad, st).passed
     rows = {r.activity_id: r.total_float for r in DiagnoseResult.model_validate(env.result).schedule}
     assert rows == {"A": 2, "B": 2}
+
+
+# --------------------------------------------------------------------------- A1-A6: hand-computed cases
+
+from cpath.engine import certs  # noqa: E402
+from cpath.engine.checker import (RelaxationCertificate, unconstrained_activities,  # noqa: E402
+                                  verify_any, verify_relaxation)
+
+
+def _net(acts, precs, milestones, levers=()):
+    """acts: (id, dur, release); precs: (before, after, lag[, max_lag]); milestones: (id, activity, day)."""
+    return ProjectState(
+        project_id="h", name="hand (synthetic)", day0_date="2026-12-07",
+        activities=[Activity(id=i, name=i, duration=Duration(nominal_days=d), release_day=r) for i, d, r in acts],
+        precedences=[Precedence(before=p[0], after=p[1], lag_days=p[2],
+                                max_lag_days=(p[3] if len(p) > 3 else None)) for p in precs],
+        milestones=[Milestone(id=m, name=m, activity=a, required_day=d) for m, a, d in milestones],
+        levers=list(levers))
+
+
+def test_three_node_chain_delta_star_is_tight():
+    st = _net([("A", 3, 0), ("B", 4, None), ("C", 2, None)], [("A", "B", 0), ("B", "C", 0)], [("M", "C", 7)])
+    r = stn.minimum_relaxation(st, "M")
+    assert r["delta"] == 2 and r["per_milestone"]["M"]["cycle_total"] == -2
+    assert not stn.is_consistent(st, {"M": 8}) and stn.is_consistent(st, {"M": 9})
+    rc = certs.relaxation(st, "M")
+    assert rc.delta == 2 and verify_relaxation(rc, st).passed
+    # tampering: claimed delta one too small / too large, loose (non-tight) cycle, schedule that misses R + delta
+    for bad in (rc.model_copy(update={"delta": 1}), rc.model_copy(update={"delta": 3})):
+        assert not verify_relaxation(bad, st).passed
+    loose = rc.model_copy(deep=True)
+    loose.cycle[0].weight = 8  # deadline edge no longer at the stated required day
+    assert not verify_relaxation(loose, st).passed
+    late = rc.model_copy(deep=True)
+    late.schedule = {k: v + 1 for k, v in late.schedule.items() if k != "Z"} | {"Z": 0}
+    assert not verify_relaxation(late, st).passed
+
+
+def test_release_and_lag():
+    st = _net([("A", 3, 5), ("B", 4, None)], [("A", "B", 2)], [("M", "B", 14)])
+    sched = stn.compute_schedule(st)
+    assert (sched.es["A"], sched.ef["A"], sched.es["B"], sched.ef["B"]) == (5, 8, 10, 14)
+    assert sched.total_float == {"A": 0, "B": 0}
+    assert [c.kind for c in stn.binding_chain(st, sched, "B")] == ["release", "duration", "precedence", "duration"]
+    assert stn.compute_schedule(st, "bf").es == sched.es
+
+
+def test_max_lag_pushes_a_predecessor_later():
+    # C (10 d) gates B; A -> B with a max lag of 2: A must finish >= day 8, so A starts on day 3, not 0
+    st = _net([("A", 5, 0), ("B", 3, None), ("C", 10, 0)], [("A", "B", 0, 2), ("C", "B", 0)], [("M", "B", 13)])
+    sched = stn.compute_schedule(st)
+    assert sched.method == "bf" and sched.es == {"A": 3, "B": 10, "C": 0}
+    chain = stn.binding_chain(st, sched, "A")
+    assert any(stn.is_max_lag_edge(c) for c in chain) and -sum(c.weight for c in chain) == sched.ef["A"] == 8
+    assert sched.total_float == {"A": 2, "B": 0, "C": 0}
+    assert checker_float(st) == sched.total_float
+    env = DiagnoseAnalyzer().run(st)
+    assert not env.needs_human and all(v.passed for v in env.checks)
+
+
+def test_max_lag_contradiction_has_no_delta_star():
+    st = _net([("A", 5, 0), ("B", 3, None)], [("A", "B", 5, 3)], [("M", "B", 100)])
+    r = stn.minimum_relaxation(st)
+    assert r["inherent_contradiction"] and r["delta"] is None
+    assert certs.relaxation(st) is None
+    env = DiagnoseAnalyzer().run(st)
+    assert env.needs_human and "inherent contradiction" in env.reason
+    cert = env.result["inherent_contradiction"]
+    assert cert["total"] == -2 and "{inherent}" in cert["claim"]
+    assert all(c["kind"] != "deadline" for c in cert["constraints"])
+    assert all(v.passed for v in env.checks)
+    assert RecoverAnalyzer().run(st).needs_human
+
+
+def test_two_disconnected_contradictions_are_both_reported():
+    st = _net([("A", 5, 0), ("B", 3, None), ("C", 4, 0), ("D", 2, None)],
+              [("A", "B", 5, 3), ("C", "D", 4, 1)], [("M", "B", 100)])
+    found = stn.find_conflicts(stn.network_constraints(st, include_deadlines=False))
+    assert sorted(t for _, t in found) == [-3, -2]
+    keys = [{stn.edge_key(c) for c in cyc} for cyc, _ in found]
+    assert not (keys[0] & keys[1])  # edge-disjoint
+    env = DiagnoseAnalyzer().run(st)
+    assert len(env.result["conflicts"]) == 2 and all(v.passed for v in env.checks)
+
+
+def test_two_milestones_per_milestone_and_joint_relaxation():
+    st = _net([("A", 10, 0), ("B", 10, 0), ("C", 1, None)], [("A", "C", 0)],
+              [("M1", "A", 7), ("M2", "B", 5), ("M3", "C", 20)])
+    r = stn.minimum_relaxation(st)
+    assert {k: v["delta"] for k, v in r["per_milestone"].items()} == {"M1": 3, "M2": 5, "M3": 0}
+    assert r["delta"] == r["search_delta"] == 5 and r["binding"] == ["M2"]
+    env = DiagnoseAnalyzer().run(st)
+    res = DiagnoseResult.model_validate(env.result)
+    assert [m.slip_days for m in res.milestones] == [3, 5, 0]
+    assert env.result["joint_relaxation"]["delta"] == 5
+    assert {k: v["delta"] for k, v in env.result["relaxation"].items()} == {"M1": 3, "M2": 5, "M3": 0}
+    assert len(env.result["conflicts"]) == 2  # A-chain vs M1 and B vs M2 share no edge
+    assert all(v.passed for v in env.checks)
+    # a certificate for the joint claim that cites a non-tight cycle (M1's, weight -3) is rejected
+    joint = RelaxationCertificate.model_validate(env.result["joint_relaxation"])
+    other = RelaxationCertificate.model_validate(env.result["relaxation"]["M1"]).cycle
+    assert not verify_any(joint.model_copy(update={"cycle": other}), st).passed
+
+
+def test_float_is_relative_to_milestones_only():
+    """Oracle finding F2: a branch that feeds no milestone must not limit the float of its predecessors."""
+    st = _net([("A", 10, 0), ("B", 10, None)], [("A", "B", 0)], [("M", "A", 12)])
+    sched = stn.compute_schedule(st)
+    assert sched.total_float["A"] == 2 and sched.unconstrained == {"B"}
+    assert unconstrained_activities(st) == {"B"} and checker_float(st) == sched.total_float
+    env = DiagnoseAnalyzer().run(st)
+    rows = {r["activity_id"]: r for r in env.result["schedule"]}
+    assert rows["A"]["total_float"] == 2 and not rows["A"]["unconstrained"] and rows["B"]["unconstrained"]
+    assert env.result["unconstrained"] == ["B"]
+    assert stn.compute_schedule(st, "bf").total_float == sched.total_float
+
+
+def test_bellman_ford_witness_is_not_used_as_delta_star():
+    """Two late chains into one milestone: a BF cycle may close through either; the certificate is the tight one."""
+    st = _net([("A", 10, 0), ("B", 4, 0), ("E", 1, None)], [("A", "E", 0), ("B", "E", 0)], [("M", "E", 6)])
+    env = DiagnoseAnalyzer().run(st)
+    ms = DiagnoseResult.model_validate(env.result).milestones[0]
+    assert ms.slip_days == 5 and ms.certificate.total == -5
+    assert stn.find_negative_cycle(stn.network_constraints(st))[1] < 0
+
+
+def test_alpha_relaxation_and_certificate_sources():
+    st = alpha()
+    rc = certs.relaxation(st, "ENERGIZE-H2")
+    assert rc.delta == 7 and sum(c.weight for c in rc.cycle) == -7 and verify_any(rc, st).passed
+
+
+def test_zero_impact_chain_proof_and_tamper():
+    st = alpha()
+    res = RecoverResult.model_validate(RecoverAnalyzer().run(st).result)
+    cert = next(e for e in res.effects if e.lever_id == "L-UPS-AIR").certificate
+    assert cert.constraints and -sum(c.weight for c in cert.constraints) == 102
+    assert verify_certificate(cert, st).passed
+    bad = cert.model_copy(deep=True)
+    bad.constraints = bad.constraints[1:]  # chain no longer starts at Z
+    assert not verify_certificate(bad, st).passed
+    bad2 = cert.model_copy(deep=True)
+    bad2.claim = bad2.claim.replace("{levers: L-UPS-AIR}", "{levers: L-SD-FAST}")
+    assert not verify_certificate(bad2, st).passed  # SD-FAST moves the date
+
+
+def test_source_provenance_is_checked():
+    from cpath.project import load_project
+
+    st = load_project()
+    env = DiagnoseAnalyzer().run(st)
+    cert = DiagnoseResult.model_validate(env.result).milestones[0].certificate
+    assert verify_certificate(cert, st).passed
+    srcs = [c for c in cert.constraints if c.sources]
+    assert srcs
+    bad = cert.model_copy(deep=True)
+    other = next(c for c in bad.constraints if c.sources and c.kind == "duration")
+    donor = next(f.source for f in st.facts if f.source not in other.sources)
+    other.sources = [donor]  # a real quote, but not a fact of this activity
+    v = verify_certificate(bad, st)
+    assert not v.passed and "is not a fact of" in v.detail

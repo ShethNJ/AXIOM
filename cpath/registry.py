@@ -119,7 +119,7 @@ def register_suite(suite: Suite) -> Suite:
 
 # --------------------------------------------------------------------------- discovery
 
-PLUGIN_PACKAGES = ["cpath.analyzers", "cpath.checkers", "cpath.ui.panels", "bench.suites"]
+PLUGIN_PACKAGES = ["cpath.analyzers", "cpath.checkers", "cpath.specialists", "cpath.ui.panels", "bench.suites"]
 
 
 def load_plugins() -> None:

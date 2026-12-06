@@ -28,3 +28,9 @@
 - H1 keeps: schemas.py, registry.py, llm.py, dispatch.py, ir/compile.py (until wF starts), demo.py, check.py, DEMO_SPEC, INTERFACES, README, pyproject
 - wC-evidence (C1–C7): cpath/evidence/** , tests/test_evidence.py, tests/fixtures/evidence/**
 - R-math (review, read-only on production): tests/review/** , review/REVIEW_MATH.md
+
+## Wave 2c (H1, after r2-wave2b) — see orchestration/PLAN.md §4 E, F, I, K, docs
+- wF (the wA-engine worker continues; it still owns its wave-2 engine files for fixes): cpath/ir/{compile,llm_compile,evaluate}.py (transferred from H1), cpath/specialists/** (new; already in PLUGIN_PACKAGES), cpath/engine/verify_alloc.py, cpath/checkers/{spec_checks,window_checks,composite_checks}.py, tests/test_ir*.py, tests/test_compose.py, tests/test_specialists.py, tests/test_verify_alloc.py. dispatch.py ROUTES stay H1: ask for routes in the handoff.
+- wE-voi (E4, F4/F5 findings, ask checks, E5 prep): its wave-2 files + cpath/engine/policies.py, cpath/checkers/ask_checks.py, tests/test_voi_policies.py. Removing the F4/F5 xfail marks in tests/test_simulator.py is done by H1 at merge.
+- wK-harness (I + K1–K6): bench/{run,report,baseline,sandbox_agent,providers}.py, bench/models.yaml, bench/PREREGISTRATION.md, bench/construction/**, gen/generator.py, gen/configs/**, data/cib/**, results/runs/**, results/figures/**, tests/test_harness.py, tests/test_cib*.py, the CIB sections of DATA.md / PRIORS.md.
+- wL-docs: README.md, DEMO_SPEC.md, INTERFACES.md (all three transferred from H1 for this wave), VIDEO_SCRIPT.md, ARCHITECTURE.md, CONTRACT.md, LIMITATIONS.md, RESEARCH.md, examples/**, tasks.py, Makefile, tests/test_examples.py, tests/test_docs*.py.

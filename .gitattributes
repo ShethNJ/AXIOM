@@ -1,0 +1,4 @@
+# CIB generated data and public benchmark files: byte-exact, never line-ending converted
+bench/construction/data/** -text
+bench/public/data/** -text
+results/** -text
