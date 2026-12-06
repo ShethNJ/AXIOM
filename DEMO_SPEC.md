@@ -4,7 +4,7 @@
 synthetic everywhere.
 
 All numbers here are DESIGNED. `python -m cpath.demo --verify` must re-derive every one of them from
-`demo/project_alpha/project.json` (schema_version 2) with the engine. On master 5b57b5c it prints
+`demo/project_alpha/project.json` (schema_version 2) with the engine. On master 9b5f6a7 it prints
 `DEMO-VERIFY PASS (115/115 passed)`. If the engine disagrees, either the engine or the data is wrong: report it in
 STATUS.md. The numbers below were copied from `project.json`, `cpath/demo.py` (`EXPECTED`, `verify()`) and the
 `--verify` output. None were typed from memory.
@@ -136,7 +136,7 @@ Risk (`risk` analyzer, Monte Carlo n = 10,000 validation samples; exact values f
 - Judge mode, target 0.91 (`chance.recompute(state, 0.91, [])`, same cached tensor, no data change): the $59,500
   plan is still accepted (LCB 0.9439 ≥ 0.91). The **$66,000** set {L-SWGR-OT, L-SWGR-AIR, L-XFMR-EXPRESS} is
   reported **"not accepted"**. Its *search-sample* estimate is 0.9125 ≥ 0.91. Its fresh *validation* estimate is
-  0.9056, with LCB 0.8992 < 0.91 (at master 5b57b5c; earlier builds printed 0.9082 / 0.9019; oracle exact 0.90847).
+  0.9056, with LCB 0.8992 < 0.91 (at master 9b5f6a7; earlier builds printed 0.9082 / 0.9019; oracle exact 0.90847).
   The verify line prints the search estimate (0.9125), the validation estimate (0.9056) and the LCB.
   `cpath.analyzers.risk.demo_properties` counts a candidate when max(search, validation) ≥ target and the
   validated LCB < target. Note: at 0.91 this not-accepted set is a costlier alternative to the accepted $59,500
@@ -168,13 +168,13 @@ Properties 7–12 come from KICKOFF_v5 §9. Quoted text is the PASS line printed
 | 3 | The real blow: infeasible, Δ* > 0, binding chain through the review | met | "earliest finish 102 == 102", "Δ* 7 == 7", "certificate total -7 == -7", "certificate re-verified by independent checker (13-edge cycle, total -7 < 0)" |
 | 4 | A zero-impact trap: UPS air freight gains 0 days | met | "lever L-UPS-AIR gains (0, True) == (0, True) ZERO-IMPACT" |
 | 5 | A unique cheapest plan, and a dearer alternative exists | met | "cheapest plan ['L-CS-FAST', 'L-SD-FAST', 'L-SWGR-CREW'] == …", "cheapest plan cost 13000.0 == 13000", "optimality certificate: 128 subsets, …" |
-| 6 | A late surprise: after approval, a new email changes the plan hash; the approval is invalidated | met | "scene days: approval for 9d39a9f83c invalidated (1) after the plan changed", "scene days: stale approval never executed (7 sends, all under a1efb92a8b)" (hashes at master 5b57b5c), "scene days: killed after every step 1..21, each restart: …, 7 messages, 0 duplicates" |
+| 6 | A late surprise: after approval, a new email changes the plan hash; the approval is invalidated | met | "scene days: approval for 9d39a9f83c invalidated (1) after the plan changed", "scene days: stale approval never executed (7 sends, all under a1efb92a8b)" (hashes at master 9b5f6a7), "scene days: killed after every step 1..21, each restart: …, 7 messages, 0 duplicates" |
 | 7 | A high-variance item whose question has net value 0 because slack absorbs it | met | "prop 7: Q-UPS-ETA is not worth chasing (reason 'no_flip' == 'no_flip')" |
 | 8 | A low-variance item whose question has net value > 0 | met | "prop 8: Q-XFMR-WITNESS net value 7653.66 > 0" |
 | 9 | The deterministic plan has P(on time) < 0.70, and the cheapest plan with LCB ≥ 0.90 is a different plan | met | "prop 9: deterministic plan ['L-SWGR-CREW', 'L-SD-FAST', 'L-CS-FAST'] has modeled P(on time) 0.3202 < 0.70; reliable plan is a different set ['L-SWGR-AIR', 'L-SWGR-CREW', 'L-SD-FAST', 'L-XFMR-EXPRESS']", "risk: reliable plan LCB 0.9439031851628081 >= target 0.9" |
 | 10 | The answer arrives after the lever expires, and hold + ask beats acting now | met | "prop 10: decision 'reserve+ask' holds ['L-XFMR-EXPRESS'] (offer ends day [3] < answer day 5), saves 7653.66", "ask: chosen option value 48620.09 is the minimum of the compared options [56273.75, 194000.0, 57147.76, 48620.09]" |
-| 11 | One ambiguous fact that flips the decision, and ≥ 10 that don't | **Partly met.** The `verify` analyzer now values facts by decision impact: 5 facts can change today's decision (largest EVPI F-RANGE-XFMR-FAB, $15,008.75), and the ambiguous "03/04" (D-BUSWAY-02, Hall 3 attic stock) has EVPI $0 and is skipped. The property as written (an *ambiguous-reading* fact that flips the decision) is still not in the data: the decision-critical facts are uncertain durations, not ambiguous readings. | "prop 11: the ambiguous '03/04' fact has EVPI $0.0 and is skipped", "prop 11: 5 facts can change today's decision; largest EVPI is F-RANGE-XFMR-FAB ($15008.75)", "prop 11: verifying the transformer test via Q-XFMR-WITNESS nets 7653.66 == ask panel 7653.66 (one loss model)" (master 5b57b5c) |
-| 12 | A candidate whose point estimate is ≥ target but whose LCB is below it, shown "not accepted" | met via judge mode at 0.91 (no data change) | "prop 12 (judge mode, target 0.91): a candidate with point estimate >= 0.91 but LCB < 0.91 is reported 'not accepted': ['L-SWGR-OT', 'L-SWGR-AIR', 'L-XFMR-EXPRESS'] search estimate 0.9125, validation estimate 0.9056, LCB 0.8992" (master 5b57b5c) |
+| 11 | One ambiguous fact that flips the decision, and ≥ 10 that don't | **Partly met.** The `verify` analyzer now values facts by decision impact: 5 facts can change today's decision (largest EVPI F-RANGE-XFMR-FAB, $15,008.75), and the ambiguous "03/04" (D-BUSWAY-02, Hall 3 attic stock) has EVPI $0 and is skipped. The property as written (an *ambiguous-reading* fact that flips the decision) is still not in the data: the decision-critical facts are uncertain durations, not ambiguous readings. | "prop 11: the ambiguous '03/04' fact has EVPI $0.0 and is skipped", "prop 11: 5 facts can change today's decision; largest EVPI is F-RANGE-XFMR-FAB ($15008.75)", "prop 11: verifying the transformer test via Q-XFMR-WITNESS nets 7653.66 == ask panel 7653.66 (one loss model)" (master 9b5f6a7) |
+| 12 | A candidate whose point estimate is ≥ target but whose LCB is below it, shown "not accepted" | met via judge mode at 0.91 (no data change) | "prop 12 (judge mode, target 0.91): a candidate with point estimate >= 0.91 but LCB < 0.91 is reported 'not accepted': ['L-SWGR-OT', 'L-SWGR-AIR', 'L-XFMR-EXPRESS'] search estimate 0.9125, validation estimate 0.9056, LCB 0.8992" (master 9b5f6a7) |
 
 ## Submittals (10 records; 9 overdue, 7 more than a week late, 3 put the schedule at risk)
 

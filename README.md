@@ -8,7 +8,7 @@ which fix is worth paying for, and proves each answer.**
 ## What it does for a procurement manager
 
 Every number below comes from the demo project: Project Alpha, Hall 2 energization, **synthetic data**.
-`python -m cpath.demo --verify` recomputes all of them (115/115 checks pass at master 5b57b5c).
+`python -m cpath.demo --verify` recomputes all of them (115/115 checks pass at master 9b5f6a7).
 
 - **Proves why the date slips.** Hall 2 is **7 days late**: the earliest date is 19 March 2027 and the required
   date is 12 March 2027. The proof is a 13-edge negative cycle with total −7. Every edge quotes the email it came
@@ -186,7 +186,7 @@ python -m cpath.cli serve                   # API + built UI on http://127.0.0.1
 - **Replay mode:** open the UI with `?replay=1` to read the recorded fixtures in `web/public/replay/` instead of a
   live server (recording date and commit are shown in the badge). Replay mode cannot approve anything.
 - The API contract is in the `cpath/api.py` docstring; the OpenAPI schema is served at `/api/openapi.json`.
-- Status at master 5b57b5c: the API, `serve` and the replay fixtures (`web/public/replay/`) are on master; the UI
+- Status at master 9b5f6a7: the API, `serve` and the replay fixtures (`web/public/replay/`) are on master; the UI
   source (`web/package.json`, `web/src/`) is still on the UI branches (`w/ui-shell`, `w/ui-pages`, `w/ui-test`), so
   the `npm` step works only once those are merged. Without `web/dist`, `serve` runs the API alone.
 
@@ -252,6 +252,9 @@ channels:
 - the local API with the `X-Human-Token` header (the secret in `var/human_token`, which no endpoint or tool returns).
 
 Each human approval is signed with that local secret, and MCP-driven runs ignore unsigned approvals.
+Through the API (web session or `X-Human-Token`), approving only *records* the approval; nothing is sent until a
+human calls `POST /api/jobs/{id}/advance`, which re-validates every approval against the current plan hash just
+before sending (evidence that arrived after the approval re-plans and invalidates it).
 
 **Proof that another agent can call it:** [`examples/mcp_client.py`](examples/mcp_client.py) uses the official
 `mcp` client SDK. It spawns the server over stdio, lists the tools, and calls `diagnose`, `recover` and
@@ -265,7 +268,7 @@ Claude Desktop or Claude Code. Replace `REPO_PATH` with your checkout path.
 
 - **Quotes are checked by code.** Every source is a `doc_id`, a character span and a quote.
   `cpath.project.quote_ok` requires the quote to equal the document text at that span. `--verify` checks every
-  SourceRef (271 on Alpha at 5b57b5c).
+  SourceRef (271 on Alpha at 9b5f6a7).
 - **Independent certificate checker.** `cpath/engine/checker.py` re-verifies every certificate from the raw project
   data, and it does not import the solver (`check.py` enforces this). The certificates are:
   - negative cycle (late), feasible schedule (recovery), zero-impact lever;

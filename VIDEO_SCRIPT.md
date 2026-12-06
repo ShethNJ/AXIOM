@@ -2,7 +2,7 @@
 
 This script follows orchestration/PLAN.md §8. The short video uses acts 1, 2, 3+4, 5, 7 and 8. Act 6
 (decision-critical verification) is cut until property 11 exists. Every number below comes from
-`python -m cpath.demo --verify` (115/115 PASS at master 5b57b5c) or from the Decision Card rendered by the same
+`python -m cpath.demo --verify` (115/115 PASS at master 9b5f6a7) or from the Decision Card rendered by the same
 run.
 
 Rules for recording:
@@ -65,7 +65,7 @@ Notes for 5b:
 - **Do not say "$66,000" unless it is on screen.** The verify line prints the set's lever ids (L-SWGR-OT,
   L-SWGR-AIR, L-XFMR-EXPRESS) but not its cost, which is $18,000 + $26,000 + $22,000 = $66,000 (DEMO_SPEC lever
   table). Show that table next to the line if you want to say the cost.
-- The line prints "search estimate 0.9125, validation estimate 0.9056, LCB 0.8992" (master 5b57b5c). The estimate
+- The line prints "search estimate 0.9125, validation estimate 0.9056, LCB 0.8992" (master 9b5f6a7). The estimate
   that reached 0.91 is the search-sample one; re-read the line on the build you record before saying a number.
 - At 0.91 the $59,500 plan is still accepted (lower bound 0.9439). So the "not accepted" set is a costlier
   alternative, not the cheapest plan failing.

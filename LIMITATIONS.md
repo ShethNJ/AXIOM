@@ -1,7 +1,7 @@
 # Limitations
 
 This file lists what this build does not do, and what its numbers do and do not mean. Each item points to where the limit
-sits in the code, so it can be checked. Updated for master 5b57b5c, after the independent scientific review
+sits in the code, so it can be checked. Updated for master 9b5f6a7, after the independent scientific review
 (`research/reviews/SCIENTIFIC_REVIEW.md`); the findings still open are listed at the end.
 
 ## Data
@@ -169,7 +169,8 @@ sits in the code, so it can be checked. Updated for master 5b57b5c, after the in
   (one-time login token printed by `python -m cpath.cli serve` → HttpOnly session cookie + CSRF token + typed
   plan-hash prefix), or through the local API with `X-Human-Token`. These channels prove possession of a local
   secret, not *who* the person is: there are no user accounts and no role-based authorization. `--yes` on the CLI
-  exists for tests and the scripted demo and is recorded as a simulated human.
+  exists for tests and the scripted demo and is recorded as a simulated human. An API approval only records; sending
+  happens on `POST /api/jobs/{id}/advance`, after re-validation against the current plan hash.
 - **Local files.** Job stores live in `var/jobs/<id>/`. The SQLite store refuses a commit when another runner has
   moved the job on (optimistic concurrency); it has not been tested under real concurrent load.
 

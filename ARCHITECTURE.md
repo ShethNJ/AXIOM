@@ -107,7 +107,7 @@ safe.
 
 ## 3. Plug-in registries
 
-| Registry | Members at master 5b57b5c (README's generated block is the authoritative live list) |
+| Registry | Members at master 9b5f6a7 (README's generated block is the authoritative live list) |
 | --- | --- |
 | Analyzers (`cpath/analyzers/`) | `ask` (needs questions), `compliance`, `conductor`, `diagnose`, `evidence`, `logistics`, `monitor`, `procurement`, `recover` (needs levers), `risk` (needs duration outcomes), `verify` |
 | Primitive checkers (`cpath/checkers/`) | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `resource_capacity`, `scope`, `spec_compliance`, `trigger`, `window` |
@@ -130,7 +130,7 @@ vendor CLIs by `bench/cli_models.py`, outside `cpath/llm.py`.
 ## 5. MCP: callable by another agent
 
 `python -m cpath.mcp_server` serves the tools over stdio. They are generated from the analyzer registry, so a newly
-registered analyzer becomes a tool with no server change. README's generated block is the live list (at 5b57b5c:
+registered analyzer becomes a tool with no server change. README's generated block is the live list (at 9b5f6a7:
 analyzer tools, `do_job`, `compile_job`, `verify_certificate` and the runtime tools `run_job`, `run_chase_job`,
 `ingest_document`, `request_approval`, `get_job_status`, `list_actions`, `job_log`, `replay`, `plan_recovery`,
 `rank_questions`, `counterfactuals`, `verify_constraints`). **The MCP server has no approval tool.** Agents can only
@@ -143,6 +143,9 @@ approves through one of three channels (`cpath/runtime/human.py`, `cpath/api.py`
 - the local API with the `X-Human-Token` header (the secret in `var/human_token`).
 
 Human approvals are signed with the local secret, and MCP-driven runs ignore unsigned approvals.
+Through the API (web session or `X-Human-Token`), approving only *records* the approval; nothing is sent until a
+human calls `POST /api/jobs/{id}/advance`, which re-validates every approval against the current plan hash just
+before sending (evidence that arrived after the approval re-plans and invalidates it).
 `project_path` is restricted to `.json` files inside the repo. Tool errors come back as `needs_human` envelopes,
 never as exceptions.
 

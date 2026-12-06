@@ -2,7 +2,7 @@
 
 This file summarizes the code. If it disagrees with `cpath/schemas.py`, `cpath/registry.py`, `cpath/dispatch.py`
 or `cpath/mcp_server.py`, the code is right and this file is out of date. It was updated by reading those files
-at master 9b600b9 (MCP and approval sections: 5b57b5c), `SCHEMA_VERSION = 2`. v2 is additive: every new field has a default, so v1 project files load
+at master 9b600b9 (MCP and approval sections: 9b5f6a7), `SCHEMA_VERSION = 2`. v2 is additive: every new field has a default, so v1 project files load
 unchanged. Fields marked (v2) below are new in v2.
 
 Contract rules (from the `schemas.py` docstring):
@@ -190,7 +190,7 @@ Data needs understood by `has_need`: `durations.outcomes`, `questions`, `facts.a
 
 | Tool | Arguments | Returns |
 | --- | --- | --- |
-| one tool per registered analyzer (at 5b57b5c: `ask`, `compliance`, `conductor`, `diagnose`, `evidence`, `logistics`, `monitor`, `procurement`, `recover`, `risk`, `verify`) | `project_path=""` (a `.json` inside the repo; empty = the demo project) | Envelope |
+| one tool per registered analyzer (at 9b5f6a7: `ask`, `compliance`, `conductor`, `diagnose`, `evidence`, `logistics`, `monitor`, `procurement`, `recover`, `risk`, `verify`) | `project_path=""` (a `.json` inside the repo; empty = the demo project) | Envelope |
 | `do_job` | `job_text`, `project_path=""` | Envelope (section 8) |
 | `compile_job` | `text` | `JobProgram` dict, or a hand-off Envelope |
 | `verify_certificate` | `certificate_json`, `project_path=""` | `Verdict` |
@@ -208,7 +208,8 @@ There is no MCP tool that approves. Agents can only call `request_approval`, whi
 plan hash and the actions awaiting approval. A human approves through the CLI
 (`python -m cpath.cli approve <job_store> <plan_hash>`, typing the hash prefix), through the local API's human
 session (one-time login token from `python -m cpath.cli serve` → HttpOnly cookie + CSRF token + typed plan-hash
-prefix), or through the local API with `X-Human-Token`. The authoritative, generated tool list is in README.md
+prefix), or through the local API with `X-Human-Token`. An API approval only records; `POST /api/jobs/{id}/advance`
+(same human auth) dispatches after re-validating against the current plan hash. The authoritative, generated tool list is in README.md
 (`python tasks.py docs`).
 
 `project_path` outside the repo is refused. `job_store` must be a simple name. Analyzers registered later appear as
