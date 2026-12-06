@@ -164,3 +164,27 @@ def grant_approval(job_store: str, plan_hash: str, approved_by: str, channel: st
     if run:
         out["job"] = service.resume(job_store, project_path, signed_only=True)
     return out
+
+
+def stage_approval(job_store: str, plan_hash: str, approved_by: str, channel: str, action_id: str = "*") -> dict:
+    """Record a human approval of the job's CURRENT plan WITHOUT dispatching (the web/API path). The signed
+    approval is held, bound to the plan hash, until the explicit dispatch step (service.advance) delivers it to
+    the job; evidence that changes the plan before then invalidates it (service.inject_event)."""
+    from cpath.runtime import service
+
+    st, js = service.open_job(job_store)
+    data = js.data or {}
+    current = (data.get("plan") or {}).get("hash", "")
+    full = resolve_hash(plan_hash, current)
+    if full is None:
+        return {"approved": False, "job_store": st.dir.name, "current_plan_hash": current,
+                "reason": "plan_hash is not the job's current plan: nothing approved (review the current plan)"}
+    day = int(data.get("today", 0))
+    payload = approval_payload(js.job_id, full, approved_by, day, channel, action_id)
+    staged = list(st.get_meta(service.STAGED_KEY) or [])
+    rec = {"id": len(staged) + 1, "day": day, "payload": payload, "status": "staged", "reason": None}
+    st.set_meta(service.STAGED_KEY, staged + [rec])
+    return {"approved": True, "job_store": st.dir.name, "plan_hash": full, "action_id": action_id,
+            "approved_by": approved_by, "channel": channel, "simulated_human": channel == "cli:simulated",
+            "event_seq": 0, "staged_id": rec["id"], "dispatch": "pending"}
+

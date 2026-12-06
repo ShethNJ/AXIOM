@@ -8,9 +8,9 @@
  "mailbox_messages": 7,
  "duplicate_messages": 0,
  "faithful": true,
- "steps_in_original": 21,
+ "steps_in_original": 20,
  "kill_exit_code": 86,
- "final_step": 21,
+ "final_step": 20,
  "identical": true,
  "differences": [],
  "note": "simulation on a scratch copy of the job's event log in separate processes; the job itself is not modified"

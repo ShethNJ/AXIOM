@@ -52,6 +52,10 @@ function explain(error: unknown): { title: string; body: string } {
 /** Failures stay visible (UI_BRIEF rule 4). */
 export function ErrorState({ error, onRetry, className }: { error: unknown; onRetry?: () => void; className?: string }) {
   const e = explain(error);
+  if (error instanceof ReplayMissError) {
+    // Not a failure of the system: the recording simply does not contain this response.
+    return <EmptyState title={e.title} reason={e.body} className={className} />;
+  }
   return (
     <div role="alert" className={cn("flex flex-col items-start gap-1.5 rounded-md border border-danger/40 bg-danger-soft px-4 py-3", className)}>
       <div className="flex items-center gap-2 text-sm font-medium text-danger">

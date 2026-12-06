@@ -159,3 +159,23 @@ def test_scope_checker():
     assert check_scope(Scope(halls=["Hall 2"]), s, {"milestones": [{"milestone_id": "ENERGIZE-H2"}]}).passed
     assert not check_scope(Scope(halls=["Hall 3"]), s, {"milestone_id": "ENERGIZE-H2"}).passed
     assert check_scope(Scope(packages=["480 v switchgear"]), s, {}).passed
+
+
+def test_stated_deadline_overrides_contract_day():
+    """'by day 100' is the job's deadline, not the milestone's contract day (wG finding); two deadlines -> ask."""
+    from cpath.ir.compile import compile_or_needs_human
+    from cpath.project import load_project
+
+    s = load_project()
+
+    def deadline(text):
+        env = compile_or_needs_human(text, s)
+        assert not env.needs_human, env.reason
+        return [c for c in env.result["constraints"] if c.get("type") == "deadline"][0]["day"]
+
+    contract = deadline("Recover Hall 2 energization at minimum cost")
+    assert deadline("Recover Hall 2 energization by day 100 at minimum cost") == 100
+    assert deadline("Recover Hall 2 energization by day 90 at minimum cost") == 90
+    assert contract != 100
+    env = compile_or_needs_human("Recover Hall 2 energization by day 100 and before day 98", s)
+    assert env.needs_human and "more than one deadline" in env.reason

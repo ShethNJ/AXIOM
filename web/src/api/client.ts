@@ -16,12 +16,20 @@
 import { API_BASE, REPLAY_BASE, isReplay } from "./config";
 import type {
   Card,
+  Certificate,
+  Document,
   Envelope,
+  JobDetail,
+  JobSummary,
   Meta,
+  PreviewResponse,
   ProjectState,
   RecomputeRequest,
   RecomputeResponse,
+  SamplesResponse,
   ScheduleResponse,
+  SessionResponse,
+  VerifyCertificateResponse,
 } from "./types";
 
 export class ApiError extends Error {
@@ -119,6 +127,12 @@ async function replayPost<T>(path: string, body: unknown): Promise<T> {
   return (await res.json()) as T;
 }
 
+/** Bodies recorded for a POST endpoint in the replay manifest (replay mode only offers these). */
+export async function recordedPosts(path: string): Promise<unknown[]> {
+  const m = await loadManifest();
+  return (m.posts ?? []).filter((p) => p.path === path).map((p) => p.body);
+}
+
 export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
   if (isReplay()) return replayGet<T>(path);
   const res = await fetch(`${API_BASE}${path.replace(/^\/api/, "")}`, {
@@ -160,12 +174,16 @@ export const api = {
   card: (s?: AbortSignal) => apiGet<Card>("/api/card", s),
   envelope: <R>(analyzer: string, s?: AbortSignal) => apiGet<Envelope<R>>(`/api/envelopes/${analyzer}`, s),
   recompute: (body: RecomputeRequest, s?: AbortSignal) => apiPost<RecomputeResponse>("/api/recompute", body, s),
-  evidencePreview: (document: unknown, s?: AbortSignal) =>
-    apiPost<Record<string, unknown>>("/api/evidence/preview", { document }, s),
+  evidencePreview: (document: Document, s?: AbortSignal) => apiPost<PreviewResponse>("/api/evidence/preview", { document }, s),
+  verifyCertificate: (certificate: Certificate | Record<string, unknown>, jobId?: string, s?: AbortSignal) =>
+    apiPost<VerifyCertificateResponse>("/api/verify_certificate", jobId ? { certificate, job_id: jobId } : { certificate }, s),
   compile: (text: string, s?: AbortSignal) => apiPost<Record<string, unknown>>("/api/compile", { text }, s),
+  evidenceSamples: (s?: AbortSignal) => apiGet<SamplesResponse>("/api/evidence/samples", s),
   benchmarks: (s?: AbortSignal) => apiGet<Record<string, unknown>>("/api/benchmarks", s),
-  jobs: (s?: AbortSignal) => apiGet<Record<string, unknown>>("/api/jobs", s),
-  job: (id: string, s?: AbortSignal) => apiGet<Record<string, unknown>>(`/api/jobs/${encodeURIComponent(id)}`, s),
+  limitations: (s?: AbortSignal) => apiGet<Record<string, unknown>>("/api/limitations", s),
+  jobs: (s?: AbortSignal) => apiGet<JobSummary[]>("/api/jobs", s),
+  job: (id: string, s?: AbortSignal) => apiGet<JobDetail>(`/api/jobs/${encodeURIComponent(id)}`, s),
+  session: (s?: AbortSignal) => apiGet<SessionResponse>("/api/session", s),
 };
 
 /**
@@ -175,8 +193,8 @@ export const api = {
 export const humanSession = {
   async login(token: string): Promise<void> {
     if (isReplay()) throw new Error("replay mode cannot open a human session or approve");
-    const out = await apiPost<{ csrf?: string } | undefined>("/api/session", { token });
-    csrfToken = (out && out.csrf) || csrfFromCookie();
+    const out = await apiPost<SessionResponse | undefined>("/api/session", { token });
+    csrfToken = out?.csrf ?? out?.csrf_token ?? csrfFromCookie();
   },
   async logout(): Promise<void> {
     csrfToken = null;

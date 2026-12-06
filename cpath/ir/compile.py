@@ -217,6 +217,18 @@ def _day_of(tok: str, day0: _dt.date) -> int:
     return (d - day0).days
 
 
+_BY_DATE = re.compile(r"\b(?:by|before|on or before|no later than|not later than|until)\s+(" + _DATE_PAT + r")")
+
+
+def _stated_deadline(t: str, day0: _dt.date, default: int) -> int:
+    """A deadline the job states explicitly ('by day 100', 'by 2027-04-10') overrides the milestone's contract day;
+    otherwise the contract day. Two different stated deadlines -> NeedsHuman."""
+    days = {_day_of(m.group(1), day0) for m in _BY_DATE.finditer(t)}
+    if len(days) > 1:
+        raise NeedsHuman(f"job states more than one deadline ({', '.join(f'day {d}' for d in sorted(days))}); which one?")
+    return days.pop() if days else default
+
+
 def split_clauses(t: str) -> list[str]:
     """Split a normalised job text into job clauses ("pick a quote ... and chase the vendor ..."). A piece that
     does not start with a job verb ("delays cost $20k per day") stays with the clause before it."""
@@ -436,7 +448,7 @@ def _compile_one(t: str, text: str, jid: str, state: Optional[ProjectState], day
         cons = list(wins) + parse_capacities(t)
         if re.search(r"\bhall\s*\d+\b|\benergi[sz]", t):
             milestone, day = _resolve_milestone(t, state, "window job")
-            cons.append(Deadline(milestone=milestone, day=day))
+            cons.append(Deadline(milestone=milestone, day=_stated_deadline(t, day0, day)))
         return JobProgram(job_id=jid, raw_text=text, objective="coordinate_windows", compiler="rules", constraints=cons)
 
     # (b) select a quotation / order a package (by a date, within a budget, technically compliant)
@@ -489,6 +501,7 @@ def _compile_one(t: str, text: str, jid: str, state: Optional[ProjectState], day
     elif _is_recovery(t) or (parse_probability(t) is not None and re.search(r"\benergi[sz]\w*|\bhall\s*\d", t)):
         per_day, rest = parse_delay_cost(t)
         milestone, day = _resolve_milestone(rest, state)
+        day = _stated_deadline(rest, day0, day)
         buf = parse_buffer(rest)
         cons = [Deadline(milestone=milestone, day=day - (buf or 0))]
         if buf:
