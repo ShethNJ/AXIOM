@@ -22,3 +22,8 @@ Rules (these override the "no commits" line in CLAUDE.md):
 
 Handoff (your final message): files changed; interfaces implemented; tests run with actual results;
 known limitations; what H1 must integrate (exact changes to H1 files, if any); blockers; commit id.
+
+## UPDATE 21:10 IST — time constraint lifted
+The 22:05 hard stop no longer applies. Correctness and completeness over speed. Finish your CURRENT task to its
+acceptance criteria (do not cut corners to hit a time), commit, and hand off. Your next task will come from
+orchestration/PLAN.md (full-scope plan, on master). Keep commits small so H1 can merge incrementally.
