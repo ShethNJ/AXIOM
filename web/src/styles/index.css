@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* Dark mode is class-driven (<html class="dark">), toggled by ThemeToggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens (see web/DESIGN.md). Neutral = warm grey (stone); one accent = amber.
+ * Semantic colours (danger, success) are used sparingly: verdicts, slips, failed checks.
+ * Every text/background pairing below meets WCAG AA (4.5:1 body text, 3:1 large text and UI).
+ */
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f5f5f4;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --fg: #1c1917;
+  --fg-muted: #57534e;
+  --fg-subtle: #6b6560;
+  --accent: #b45309; /* text, lines, focus on light surfaces (5.0:1 on white) */
+  --accent-fill: #f59e0b; /* fills behind --accent-fill-fg */
+  --accent-fill-fg: #1c1917;
+  --accent-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --ring: #b45309;
+  --chart-grid: #e7e5e4;
+  --chart-neutral: #78716c;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --bg: #0c0a09;
+  --surface: #161412;
+  --surface-2: #1f1c1a;
+  --border: #2e2a27;
+  --border-strong: #44403c;
+  --fg: #fafaf9;
+  --fg-muted: #a8a29e;
+  --fg-subtle: #9a938d;
+  --accent: #fbbf24;
+  --accent-fill: #f59e0b;
+  --accent-fill-fg: #1c1917;
+  --accent-soft: #3a2a0a;
+  --danger: #f87171;
+  --danger-soft: #3b1414;
+  --success: #4ade80;
+  --success-soft: #0f2e1a;
+  --ring: #fbbf24;
+  --chart-grid: #2e2a27;
+  --chart-neutral: #a8a29e;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fill-fg: var(--accent-fill-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  /* Type scale (1.2 minor third, 14px base) */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,193 @@
+/**
+ * Typed API client. Live mode calls the local backend under /api (Vite proxies it to 127.0.0.1:8765 in dev;
+ * the backend serves web/dist itself in production). Replay mode reads fixtures recorded by
+ * `python -m cpath.api record --out web/public/replay`.
+ *
+ * Replay layout (what the recorder writes, what this client reads):
+ *   replay/manifest.json   optional: { gets: { "/api/meta": "meta.json", ... },
+ *                                      posts: [{ path: "/api/recompute", body: {...}, file: "recompute/0.json" }] }
+ *   replay/<path>.json     fallback for a GET without a manifest entry: "/api/envelopes/risk" -> "envelopes/risk.json"
+ * A POST in replay mode is answered only if that exact body was recorded; otherwise ReplayMissError lists the
+ * recorded bodies so the UI can offer them. Replay mode never approves anything.
+ *
+ * Human session: the one-time login token is sent once to POST /api/session and is never stored by the UI;
+ * the session itself is an HttpOnly cookie. The CSRF value is held in memory only.
+ */
+import { API_BASE, REPLAY_BASE, isReplay } from "./config";
+import type {
+  Card,
+  Envelope,
+  Meta,
+  ProjectState,
+  RecomputeRequest,
+  RecomputeResponse,
+  ScheduleResponse,
+} from "./types";
+
+export class ApiError extends Error {
+  readonly status: number;
+  readonly detail: unknown;
+  readonly path: string;
+  constructor(path: string, status: number, detail: unknown) {
+    super(`${path}: HTTP ${status}${detail ? ` (${typeof detail === "string" ? detail : JSON.stringify(detail)})` : ""}`);
+    this.name = "ApiError";
+    this.status = status;
+    this.detail = detail;
+    this.path = path;
+  }
+}
+
+export class ReplayMissError extends Error {
+  readonly path: string;
+  readonly recorded: unknown[];
+  constructor(path: string, recorded: unknown[]) {
+    super(`replay: no recorded response for ${path}${recorded.length ? "" : " (nothing recorded for this endpoint)"}`);
+    this.name = "ReplayMissError";
+    this.path = path;
+    this.recorded = recorded;
+  }
+}
+
+interface ReplayManifest {
+  gets?: Record<string, string>;
+  posts?: { path: string; body: unknown; file: string }[];
+}
+
+let manifestPromise: Promise<ReplayManifest> | null = null;
+
+function loadManifest(): Promise<ReplayManifest> {
+  if (!manifestPromise) {
+    manifestPromise = fetch(`${REPLAY_BASE}manifest.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<ReplayManifest>) : {}))
+      .catch(() => ({}));
+  }
+  return manifestPromise;
+}
+
+/** Stable JSON: object keys sorted, so equal bodies compare equal regardless of key order. */
+export function canonicalJson(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(canonicalJson).join(",")}]`;
+  if (v && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    return `{${Object.keys(o)
+      .filter((k) => o[k] !== undefined)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${canonicalJson(o[k])}`)
+      .join(",")}}`;
+  }
+  return JSON.stringify(v);
+}
+
+export function replayFileFor(path: string): string {
+  const clean = path.split("?")[0].replace(/^\/api\/?/, "").replace(/\/+$/, "");
+  return `${clean || "index"}.json`;
+}
+
+async function readJson(res: Response, path: string): Promise<unknown> {
+  const text = await res.text();
+  let body: unknown;
+  try {
+    body = text ? JSON.parse(text) : undefined;
+  } catch {
+    body = text;
+  }
+  if (!res.ok) {
+    const detail = body && typeof body === "object" && "detail" in body ? (body as { detail: unknown }).detail : body;
+    throw new ApiError(path, res.status, detail);
+  }
+  return body;
+}
+
+async function replayGet<T>(path: string): Promise<T> {
+  const m = await loadManifest();
+  const file = m.gets?.[path] ?? replayFileFor(path);
+  const res = await fetch(`${REPLAY_BASE}${file}`);
+  if (!res.ok) throw new ReplayMissError(path, []);
+  const ct = res.headers.get("content-type") ?? "";
+  if (ct.includes("text/html")) throw new ReplayMissError(path, []); // SPA fallback page, not a fixture
+  return (await res.json()) as T;
+}
+
+async function replayPost<T>(path: string, body: unknown): Promise<T> {
+  const m = await loadManifest();
+  const recorded = (m.posts ?? []).filter((p) => p.path === path);
+  const key = canonicalJson(body);
+  const hit = recorded.find((p) => canonicalJson(p.body) === key);
+  if (!hit) throw new ReplayMissError(path, recorded.map((p) => p.body));
+  const res = await fetch(`${REPLAY_BASE}${hit.file}`);
+  if (!res.ok) throw new ReplayMissError(path, recorded.map((p) => p.body));
+  return (await res.json()) as T;
+}
+
+export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+  if (isReplay()) return replayGet<T>(path);
+  const res = await fetch(`${API_BASE}${path.replace(/^\/api/, "")}`, {
+    credentials: "same-origin",
+    headers: { Accept: "application/json" },
+    signal,
+  });
+  return (await readJson(res, path)) as T;
+}
+
+let csrfToken: string | null = null; // memory only
+
+function csrfFromCookie(): string | null {
+  if (typeof document === "undefined") return null;
+  const m = document.cookie.match(/(?:^|;\s*)cp_csrf=([^;]+)/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+export async function apiPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  if (isReplay()) return replayPost<T>(path, body);
+  const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
+  const csrf = csrfToken ?? csrfFromCookie();
+  if (csrf) headers["X-CSRF"] = csrf;
+  const res = await fetch(`${API_BASE}${path.replace(/^\/api/, "")}`, {
+    method: "POST",
+    credentials: "same-origin",
+    headers,
+    body: JSON.stringify(body ?? {}),
+    signal,
+  });
+  return (await readJson(res, path)) as T;
+}
+
+// ------------------------------------------------------------------ endpoint helpers (contract v1)
+export const api = {
+  meta: (s?: AbortSignal) => apiGet<Meta>("/api/meta", s),
+  project: (s?: AbortSignal) => apiGet<ProjectState>("/api/project", s),
+  schedule: (s?: AbortSignal) => apiGet<ScheduleResponse>("/api/schedule", s),
+  card: (s?: AbortSignal) => apiGet<Card>("/api/card", s),
+  envelope: <R>(analyzer: string, s?: AbortSignal) => apiGet<Envelope<R>>(`/api/envelopes/${analyzer}`, s),
+  recompute: (body: RecomputeRequest, s?: AbortSignal) => apiPost<RecomputeResponse>("/api/recompute", body, s),
+  evidencePreview: (document: unknown, s?: AbortSignal) =>
+    apiPost<Record<string, unknown>>("/api/evidence/preview", { document }, s),
+  compile: (text: string, s?: AbortSignal) => apiPost<Record<string, unknown>>("/api/compile", { text }, s),
+  benchmarks: (s?: AbortSignal) => apiGet<Record<string, unknown>>("/api/benchmarks", s),
+  jobs: (s?: AbortSignal) => apiGet<Record<string, unknown>>("/api/jobs", s),
+  job: (id: string, s?: AbortSignal) => apiGet<Record<string, unknown>>(`/api/jobs/${encodeURIComponent(id)}`, s),
+};
+
+/**
+ * Human-session flow (rule 3). `login` sends the token the human typed (printed by `python -m cpath.cli serve`)
+ * once; the server answers with an HttpOnly cookie. The token is not kept anywhere by the UI.
+ */
+export const humanSession = {
+  async login(token: string): Promise<void> {
+    if (isReplay()) throw new Error("replay mode cannot open a human session or approve");
+    const out = await apiPost<{ csrf?: string } | undefined>("/api/session", { token });
+    csrfToken = (out && out.csrf) || csrfFromCookie();
+  },
+  async logout(): Promise<void> {
+    csrfToken = null;
+    if (isReplay()) return;
+    const res = await fetch(`${API_BASE}/session`, { method: "DELETE", credentials: "same-origin" });
+    await readJson(res, "/api/session");
+  },
+  async approve(jobId: string, planHashPrefix: string): Promise<unknown> {
+    if (isReplay()) throw new Error("replay mode cannot approve");
+    return apiPost(`/api/jobs/${encodeURIComponent(jobId)}/approve`, { plan_hash_prefix: planHashPrefix });
+  },
+};
+
+export type { Card, Meta };
