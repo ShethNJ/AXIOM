@@ -20,7 +20,7 @@ function PendingJob({ job }: { job: JobSummary }) {
   if (q.isError) return <ErrorState error={q.error} />;
   const h = q.data?.pending_approval?.plan_hash;
   if (!h) return <div className="text-xs text-fg-subtle">No plan hash awaiting approval in GET /api/jobs/{job.job_id}.</div>;
-  return <ApprovalForm jobId={job.job_id} planHash={h} onApproved={() => void q.refetch()} />;
+  return <ApprovalForm jobId={job.job_id} planHash={h} onChanged={() => void q.refetch()} />;
 }
 
 export function ActPanel({ card, project }: { card: CardData; project?: ProjectState }) {
@@ -108,11 +108,12 @@ export function ActPanel({ card, project }: { card: CardData; project?: ProjectS
         <p>
           An agent can draft and request, but cannot approve: there is no MCP tool that approves. A human approves through this UI. They
           type a one-time login token, which creates an HttpOnly session, and then the first 8 characters of the{" "}
-          <Term id="plan_hash">plan hash</Term>. The approval covers exactly those drafted actions.
+          <Term id="plan_hash">plan hash</Term>. Approving records the approval of exactly those drafted actions. Sending is a separate
+          dispatch step, and the runtime re-checks the plan hash immediately before it sends.
         </p>
         <p>
-          If an email arrives that changes the plan, the hash changes. The runtime then reports the earlier approval as invalidated and
-          never executes it. Sends go through an idempotent outbox, so a crash and restart cannot send the same message twice.
+          If an email arrives between approval and dispatch and changes the plan, the hash changes. The runtime then reports the earlier
+          approval as invalidated and sends nothing for it. Sends go through an idempotent outbox, so a crash and restart cannot send the same message twice.
         </p>
       </WhyRight>
     </DecisionPanel>

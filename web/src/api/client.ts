@@ -15,6 +15,8 @@
  */
 import { API_BASE, REPLAY_BASE, isReplay } from "./config";
 import type {
+  AdvanceResponse,
+  ApproveResponse,
   Card,
   Certificate,
   Document,
@@ -202,9 +204,15 @@ export const humanSession = {
     const res = await fetch(`${API_BASE}/session`, { method: "DELETE", credentials: "same-origin" });
     await readJson(res, "/api/session");
   },
-  async approve(jobId: string, planHashPrefix: string): Promise<unknown> {
+  /** Records the approval of exactly this plan hash. Nothing is sent until `advance`. */
+  async approve(jobId: string, planHashPrefix: string): Promise<ApproveResponse> {
     if (isReplay()) throw new Error("replay mode cannot approve");
-    return apiPost(`/api/jobs/${encodeURIComponent(jobId)}/approve`, { plan_hash_prefix: planHashPrefix });
+    return apiPost<ApproveResponse>(`/api/jobs/${encodeURIComponent(jobId)}/approve`, { plan_hash_prefix: planHashPrefix });
+  },
+  /** The dispatch step: the runtime revalidates every approval against the CURRENT plan hash, then sends. */
+  async advance(jobId: string, planHashPrefix?: string): Promise<AdvanceResponse> {
+    if (isReplay()) throw new Error("replay mode cannot dispatch");
+    return apiPost<AdvanceResponse>(`/api/jobs/${encodeURIComponent(jobId)}/advance`, planHashPrefix ? { plan_hash_prefix: planHashPrefix } : {});
   },
 };
 

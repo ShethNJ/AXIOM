@@ -314,6 +314,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/jobs/{job_id}/advance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Advance
+         * @description The dispatch step. Every recorded approval is revalidated against the CURRENT plan hash immediately
+         *     before sending; an approval of a plan that has since changed is invalidated and nothing is sent for it.
+         *     Human session (+X-CSRF) or X-Human-Token; refused in replay mode.
+         */
+        post: operations["advance_api_jobs__job_id__advance_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/benchmarks": {
         parameters: {
             query?: never;
@@ -536,6 +558,50 @@ export interface components {
                 [key: string]: unknown;
             }[];
         };
+        /** AdvanceIn */
+        AdvanceIn: {
+            /**
+             * Plan Hash Prefix
+             * @description optional, informational: the plan the caller believes it is dispatching (first 8+ chars). The runtime decides from the CURRENT plan hash either way; the response says whether they match
+             */
+            plan_hash_prefix?: string | null;
+        };
+        /** AdvanceOut */
+        AdvanceOut: {
+            /** Job Id */
+            job_id: string;
+            /** Status */
+            status: string;
+            /** Step */
+            step: number;
+            /** Plan Hash Before */
+            plan_hash_before: string | null;
+            /** Plan Hash After */
+            plan_hash_after: string | null;
+            /** Approvals Consumed */
+            approvals_consumed: {
+                [key: string]: unknown;
+            }[];
+            /** Dispatched */
+            dispatched: number;
+            /** Mailbox Messages */
+            mailbox_messages: number;
+            /** Duplicate Messages */
+            duplicate_messages: number;
+            /** Invalidated Approvals */
+            invalidated_approvals: {
+                [key: string]: unknown;
+            }[];
+            /** Awaiting Approval */
+            awaiting_approval: boolean;
+            /** Expected Plan Hash Prefix */
+            expected_plan_hash_prefix?: string | null;
+            /** Plan Matches Expected */
+            plan_matches_expected?: boolean | null;
+            envelope: components["schemas"]["Envelope"];
+        } & {
+            [key: string]: unknown;
+        };
         /** AnalyzerDiff */
         AnalyzerDiff: {
             /** N Changed */
@@ -595,6 +661,8 @@ export interface components {
             simulated_human: boolean;
             /** Event Seq */
             event_seq: number;
+            /** Dispatch */
+            dispatch?: string | null;
         } & {
             [key: string]: unknown;
         };
@@ -849,6 +917,15 @@ export interface components {
             rejected_approvals: {
                 [key: string]: unknown;
             }[];
+            /**
+             * Approved Awaiting Dispatch
+             * @default []
+             */
+            approved_awaiting_dispatch: {
+                [key: string]: unknown;
+            }[];
+            /** Dispatch */
+            dispatch?: string | null;
             /** Updated At */
             updated_at?: string | null;
         } & {
@@ -960,6 +1037,11 @@ export interface components {
              * @default false
              */
             human_login_available: boolean;
+            /**
+             * Login Token Consumed
+             * @default false
+             */
+            login_token_consumed: boolean;
         };
         /** ModelUsage */
         ModelUsage: {
@@ -2012,6 +2094,44 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApproveOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    advance_api_jobs__job_id__advance_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-csrf"?: string | null;
+                "x-human-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AdvanceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdvanceOut"];
                 };
             };
             /** @description Validation Error */
