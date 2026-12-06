@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-75",
+ "prompt_sha256": "e1fa937315ca6de2",
+ "started": "2026-12-06T22:58:31+0530",
+ "raw_output": "The earliest date they can complete all the defined tasks is **2019-06-23** (Sunday).\n\n### Key Dates & Constraints\n- **Conversation date:** Sunday, **2019-06-16**\n- **Project kickoff (\"next Wednesday\"):** Wednesday, **2019-06-19**\n- **Tasks & dependencies:**\n  1. **Review Clinical Guidelines & Hospital Protocols for Appendectomy Discharge Criteria** — 1 day (no prerequisites)\n  2. **Draft Initial Checklist Items & Wording for Clarity** — 2 days (requires Task 1)\n  3. **Design Checklist Layout, Formatting, & Workflow Integration Plan** — 3 days (requires Task 1)\n- **Worker constraints:**\n  - **Dr. Emily Carter:** Available every day; maximum 3 consecutive working days, after which she must take at least a 2-day break.\n  - **Ben Miller:** Available weekdays only; must take at least a 2-day break between any tasks he undertakes.\n\n### Optimal Schedule\n- **2019-06-19 (Wed):** Dr. Emily Carter completes **Review Clinical Guidelines...** (1 day).\n- **2019-06-20 (Thu):** Ben Miller works Day 1 of **Draft Initial Checklist Items...**; Dr. Emily Carter takes the day off (resetting her consecutive-day count after 1 day of work).\n- **2019-06-21 (Fri):** Ben Miller completes Day 2 of **Draft Initial Checklist Items...** (only 1 task undertaken, both days are weekdays); Dr. Emily Carter starts Day 1 of **Design Checklist Layout...**\n- **2019-06-22 (Sat):** Dr. Emily Carter works Day 2 of **Design Checklist Layout...**\n- **2019-06-23 (Sun):** Dr. Emily Carter completes Day 3 of **Design Checklist Layout...** (3 consecutive working days: Fri–Sun, followed by her mandatory 2-day break).\n\n### Why an Earlier Completion Date (2019-06-22) Is Impossible\n- Task 1 cannot finish before **2019-06-19 (Wed)**, so Tasks 2 and 3 cannot begin before **2019-06-20 (Thu)**.\n- To finish the 3-day Task 3 by **2019-06-22 (Sat)**, Dr. Emily Carter would have to work **Thu–Sat** (since Ben cannot work on Saturday).\n- That prevents Emily from doing Task 1 on **Wed** (which would make 4 consecutive days), forcing Ben to do Task 1 on **Wed**.\n- Since Emily is fully occupied Thu–Sat, Ben would also have to do Task 2—but his 2-day break between tasks blocks **Thu–Fri**, and he cannot work **Sat–Sun**, delaying Task 2 until **2019-06-24 (Mon)**–**2019-06-25 (Tue)**.\n\nThus, **2019-06-23** is the earliest possible completion date.\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2680,
+  "output_tokens": 31744,
+  "thinking_tokens": 31037,
+  "cache_read_tokens": 8096,
+  "total_tokens": 34424
+ },
+ "latency_s": 259.9,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

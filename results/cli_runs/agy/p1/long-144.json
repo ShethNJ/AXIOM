@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-144",
+ "prompt_sha256": "9ac34c06672ae97b",
+ "started": "2026-12-06T23:07:21+0530",
+ "raw_output": "The earliest date they can complete the project is **2013-08-12** (Monday, August 12, 2013).\n\n### Step-by-Step Breakdown\n\n1. **Key Calendar Dates**\n   - **2013-08-04** is a **Sunday**.\n   - **Next Wednesday (project kickoff):** **2013-08-07**\n   - **Next Thursday (Mark out of office):** **2013-08-08**\n\n2. **Optimal Schedule**\n   - **2013-08-07 (Wednesday) — Mark:** *Finalize Buck Converter Specs for Med-Device* (1 day).  \n     Mark is available on weekdays and is only out of office on Thursday.\n   - **2013-08-08 to 2013-08-09 (Thursday–Friday) — Sarah:** *Calculate Components & Select MOSFET/Diode* (2 days).  \n     Starts immediately after specs are finalized; Sarah is available any day while Mark is out of office on Thursday.\n   - **2013-08-10 (Saturday) — Break day:**  \n     Sarah must take at least a 1-day break before her next task, and Mark is unavailable on weekends.\n   - **2013-08-11 to 2013-08-12 (Sunday–Monday) — Sarah:** *SPICE Simulation & Vout Ripple Analysis* (2 days).  \n     Sarah can work on weekends and has taken her required 1-day break.\n\n3. **Why No Earlier Completion Is Possible**\n   - The three sequential phases total 5 workdays, making **2013-08-11 (Sunday)** the theoretical minimum without any gap.\n   - Finishing on **2013-08-11** would require Phase 2 to finish on Friday (**2013-08-09**) and Phase 3 to run on Saturday–Sunday (**2013-08-10 to 2013-08-11**). However, Mark is out of office on Thursday (so Sarah must handle Phase 2 on Thursday–Friday), and Mark cannot work weekends (so Sarah must handle Phase 3 after a 1-day break on Saturday). Thus, at least one gap day is unavoidable, making **2013-08-12** the earliest possible completion date.\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2641,
+  "output_tokens": 26463,
+  "thinking_tokens": 25908,
+  "cache_read_tokens": 8100,
+  "total_tokens": 29104
+ },
+ "latency_s": 209.7,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

@@ -246,7 +246,9 @@ def sched_one(tag: str, suite, item: dict) -> dict:
     kind, model, effort, label = SCHED_RUNS[tag]
     path = OUT / tag / SCHED_SUITE / f"{item['item_id']}.json"
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+        old = json.loads(path.read_text(encoding="utf-8"))
+        if old.get("status") != "quota_exhausted":  # a vendor quota stop is not an attempt: retried later
+            return old
     prompt = prompt_for(suite, item)
     rec = {"tag": tag, "vendor": kind, "model": model, "effort": effort, "label": label, "suite": SCHED_SUITE,
            "split": SPLIT, "item_id": item["item_id"], "prompt_chars": len(prompt),
@@ -284,7 +286,7 @@ def cmd_sched_score() -> dict:
     items = sched_items(suites)
     table = {}
     for tag, (_, _, _, label) in list(SCHED_RUNS.items()) + [("criticalpath-v5", (None, None, None, "criticalpath-v5"))]:
-        rows, tools = [], 0
+        rows, tools, quota = [], 0, 0
         for it in items:
             if tag == "criticalpath-v5":
                 try:
@@ -296,6 +298,9 @@ def cmd_sched_score() -> dict:
                 if not p.exists():
                     continue
                 rec = json.loads(p.read_text(encoding="utf-8"))
+                if rec.get("status") == "quota_exhausted":
+                    quota += 1
+                    continue
                 tools += bool(rec.get("tool_events"))
                 out = parse_for(s, rec.get("raw_output") or "") if rec.get("status") == "ok" else None
             sc = s.score(it, out)
@@ -311,7 +316,7 @@ def cmd_sched_score() -> dict:
         table[tag] = {"model": label, "n_planned": len(items), "n_attempted": len(rows), "correct": k,
                       "pct": round(100 * k / len(rows), 1), "wilson95": wilson(k, len(rows)),
                       "feasible": sum(bool(x) for x in feas), "mean_gap": (round(sum(gaps) / len(gaps), 4) if gaps else None),
-                      "items_with_tool_use": tools, "correct_means": "suite scorer 'correct' (see BENCHMARKS.md P2)"}
+                      "items_with_tool_use": tools, "not_attempted_quota": quota, "correct_means": "suite scorer 'correct' (see BENCHMARKS.md P2)"}
     (OUT / "summary_schedbench.json").write_text(json.dumps(table, indent=1), encoding="utf-8")
     for tag, r in table.items():
         print(f"{tag:28s} correct {r['correct']:3d}/{r['n_attempted']:<3d} of {r['n_planned']} "

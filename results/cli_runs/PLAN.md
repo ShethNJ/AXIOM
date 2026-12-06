@@ -74,3 +74,9 @@ Score: suite scorer unchanged ("correct" = feasible under our checker AND gap <=
 feasible count and mean gap. RCPSP-SM text can drop precedence arcs (BENCHMARKS.md finding): feasibility is
 "feasible for the text". Timeouts (900 s), errors and unparseable outputs are failures. Each item attempted once.
 These rows are medium effort by request and are labelled so; they are not the xhigh rows of the other suites.
+
+## Amendment 5 (23:15 IST): Codex usage limit
+The ChatGPT account hit its Codex usage limit during the GPT-6.2-Sol SCHEDBench run ("try again at Dec 7th, 2026
+3:45 AM"). Items whose call returned only that message are marked `quota_exhausted` (no model answer exists),
+are NOT counted as attempted, and will be retried after the reset; the count is reported next to the score.
+Earlier Codex rows (GPT-6.2-Astra, 100/100 items) completed before the limit.

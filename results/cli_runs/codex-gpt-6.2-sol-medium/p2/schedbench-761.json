@@ -1,0 +1,26 @@
+{
+ "tag": "codex-gpt-6.2-sol-medium",
+ "vendor": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "label": "GPT-6.2-Sol (medium) via Codex CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-761",
+ "prompt_chars": 11176,
+ "prompt_sha256": "6f8b1909a86ac61b",
+ "started": "2026-12-06T23:10:02+0530",
+ "raw_output": "Principal Photography: 0\nFinal Quality Review: 21\nDialogue Cleanup: 44\nRehearsal Session: 44\nCamera Positioning: 21\nRelease Packaging: 25\nLighting Design: 33\nColor Grading: 17\nLens Package Check: 12\nInitial Greenlight: 0\nProp Coordination: 32\nWardrobe Prep: 30\nContinuity Logging: 66\nVisual Cleanup: 10\nStunt Coordination: 59\nFinal Delivery: 81\nStoryboard Revision: 21\nMakeup Scheduling: 43\nFootage Review: 0\nGrip Rigging: 36\nLocation Scouting: 9\nFootage Rendering: 10\nHair Styling Prep: 49\nCasting Review: 19\nDailies Transfer: 49\nADR Scheduling: 72\nCall Sheet Assembly: 36\nSet Dressing: 36\nSound Capture: 0\nArchiving and Logging: 9\nEditorial Assembly: 9\nBlocking Review: 12",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 22225,
+  "cached_input_tokens": 15488,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1500,
+  "reasoning_output_tokens": 1281
+ },
+ "latency_s": 36.7,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

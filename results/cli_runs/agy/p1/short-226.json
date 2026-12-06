@@ -1,0 +1,25 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-226",
+ "prompt_sha256": "6d54aecc1491d0fd",
+ "started": "2026-12-06T23:03:37+0530",
+ "raw_output": "To find the earliest completion time, we convert both team members' schedules to GMT and schedule the tasks respecting dependencies and breaks.\n\n### 1. Tasks & Dependencies\n- **Task 1 — Compile Target Client List & Event Goals:** 1 hour (no dependencies)\n- **Task 2 — Source Venue & Catering Options for Breakfast Meeting:** 3 hours (no dependencies)\n- **Task 3 — Develop Event Agenda & Draft Invitation Email:** 3 hours (can only start after **both** Task 1 and Task 2 are complete)\n\n### 2. Availability in GMT (on 2011-10-04)\n- **Sarah (CST-Asia = GMT+8):**\n  - Local hours: 08:00–12:00 (4h) and 14:00–16:00 (2h), with lunch 12:00–14:00.\n  - **GMT windows:** `00:00–04:00 GMT` (4h) and `06:00–08:00 GMT` (2h).\n  - Consecutive limit: up to 5 hours, then a 2-hour break (satisfied automatically by her 4h / 2h blocks separated by a 2h lunch).\n- **Ben (EET = GMT+2):**\n  - Local hours: 08:00–12:00 (4h) and 14:00–16:00 (2h), with lunch 12:00–14:00.\n  - **GMT windows:** `06:00–10:00 GMT` (4h) and `12:00–14:00 GMT` (2h).\n  - Consecutive limit: up to 7 hours, then a 2-hour break (satisfied automatically by his 4h / 2h blocks separated by a 2h lunch).\n\n### 3. Optimal Schedule\n1. **`00:00–01:00 GMT` (Sarah):** Completes *Compile Target Client List & Event Goals* (1 hour).\n2. **`01:00–04:00 GMT` (Sarah):** Completes *Source Venue & Catering Options for Breakfast Meeting* (3 hours).\n   - Sarah works 4 consecutive hours (within her 5-hour limit). Both prerequisites for Task 3 are finished at `04:00 GMT`.\n3. **`04:00–06:00 GMT`:** Neither Sarah (on lunch) nor Ben (starts at `06:00 GMT`) is available.\n4. **`06:00–09:00 GMT` (Ben):** Completes *Develop Event Agenda & Draft Invitation Email* (3 hours, within his `06:00–10:00 GMT` shift and 7-hour consecutive limit).\n\n### Earliest Completion Time\n**2011-10-04 09:00 GMT**\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 10801,
+  "output_tokens": 20127,
+  "thinking_tokens": 19449,
+  "cache_read_tokens": 0,
+  "total_tokens": 30928
+ },
+ "latency_s": 169.1,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}
