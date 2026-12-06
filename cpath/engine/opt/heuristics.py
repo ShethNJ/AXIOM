@@ -403,14 +403,17 @@ def tabu_search(ins: Inst, starts: list[int], time_limit: float, seed: int = 0,
                 max_iter: Optional[int] = None, stop: Optional[Callable[[], bool]] = None,
                 on_improve: Optional[Callable[[list[int], int], None]] = None,
                 tenure: Optional[tuple[int, int]] = None, stall_limit: Optional[int] = None,
-                kick: tuple[int, int] = (4, 12), kick_from_best: bool = True) -> tuple[list[int], int, int]:
+                kick: tuple[int, int] = (4, 12), kick_from_best: bool = False) -> tuple[list[int], int, int]:
     """Tabu search on machine sequences with the N5 neighbourhood (swap the first / last two operations of a
     critical block; Nowicki & Smutnicki 1996) and the standard O(1) makespan estimate of a swap (Taillard
     1994). Every visited sequence is acyclic (swaps of adjacent critical operations), and the returned starts
     are the semi-active schedule of the best sequence found, so it is feasible whenever `starts` is.
     Returns (starts, makespan, iterations). Deterministic for a given max_iter if the time limit and `stop`
     do not cut it short. `stop()` is polled every 16 iterations; `on_improve(starts, makespan)` is called on
-    every new best.
+    every new best. Tenure ~U[10 + jobs/machines, 1.5x]; after `stall_limit` (default max(1000, 2n)) moves
+    without a new best, 4-12 random critical swaps from the current sequence (kick_from_best=False). These
+    restart defaults were picked on SCHEDBench v2 DEV-split JSPLib items only
+    (research/dev_notes/opt_jobshop_tuning.md).
     """
     if not tabu_applicable(ins):
         raise ValueError("tabu_search needs a job-shop chain problem with makespan objective")
@@ -559,7 +562,7 @@ def tabu_search(ins: Inst, starts: list[int], time_limit: float, seed: int = 0,
                 on_improve(list(best_r), best_c)
         else:
             stall += 1
-            if stall >= stall_limit:  # restart from the best sequence with a few random critical swaps
+            if stall >= stall_limit:  # perturb: random critical swaps (from the current sequence by default; dev-split choice)
                 if kick_from_best:
                     mp, mn = list(best_mp), list(best_mn)
                     r, q, cmax = evaluate()
