@@ -5,6 +5,10 @@ Understood tonight (Kaya's three example jobs and close paraphrases):
   (b) "Get the 480 V switchgear package ordered by <date> within budget $50k" -> objective "min_cost"
   (b2) "Find the cheapest way to get Hall 2 energized on time [within $15k]" -> "min_cost" on the milestone
   (c) "What is late?" / "Why is Hall 2 late?"                 -> objective "diagnose_only"
+  (d) "What should I ask before spending on Hall 2?"          -> objective "rank_risks"
+Composable modifiers on recovery jobs (any combination): "with 90% confidence" -> Probability (objective
+max_p_on_time), "delays cost $20k per day" -> DelayCost (objective min_expected_loss unless a probability is
+given), "with a 3-day buffer" -> Buffer (deadline tightened by the buffer), "within $15k" -> Budget, "Hall 2" -> Scope.
 Anything else, or a recognised job with a missing / unparseable required value, raises NeedsHuman(reason).
 """
 from __future__ import annotations
@@ -16,7 +20,8 @@ from typing import Optional
 
 from cpath.project import new_run_id
 from cpath.schemas import (
-    ApprovalRequired, Budget, ContactPolicy, Deadline, Envelope, JobProgram, ProjectState, Scope,
+    ApprovalRequired, Budget, Buffer, ContactPolicy, Deadline, DelayCost, Envelope, JobProgram, Probability,
+    ProjectState, Scope,
 )
 
 DEFAULT_DAY0 = "2026-12-07"
@@ -110,6 +115,51 @@ _RECOVERY = [
 ]
 
 
+def parse_probability(t: str) -> Optional[float]:
+    """'90% confidence', '95 % likely', 'probability 0.9' -> 0.9. Requires a probability word."""
+    if not re.search(r"\b(confiden\w*|likel\w*|probab\w*|reliab\w*|chance|certain\w*|sure)\b", t):
+        return None
+    m = re.search(r"\b(\d{1,3}(?:\.\d+)?)\s*(?:%|percent)", t)
+    if m:
+        v = float(m.group(1)) / 100
+        return v if 0 < v < 1 else None
+    m = re.search(r"\b(0\.\d+)\b", t)
+    return float(m.group(1)) if m else None
+
+
+_PER_DAY = r"(?:\$|usd\s*)\s*(\d[\d,]*(?:\.\d+)?)\s*(k|m|thousand|million)?\s*(?:per|a|/|each)\s*(?:calendar\s+)?day"
+
+
+def parse_delay_cost(t: str) -> tuple[Optional[float], str]:
+    """'delays cost $20k per day' -> (20000, text without that phrase), so it is not read again as a budget."""
+    m = re.search(_PER_DAY, t)
+    if not m:
+        return None, t
+    mult = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6}.get((m.group(2) or "").lower(), 1)
+    return float(m.group(1).replace(",", "")) * mult, (t[: m.start()] + " " + t[m.end():]).strip()
+
+
+def parse_buffer(t: str) -> Optional[int]:
+    """'with a 3-day buffer', '5 days of float', 'buffer of two days' -> days."""
+    m = re.search(r"\b(\w+)[- ]days?\s+(?:of\s+)?(?:buffer|float|margin|contingency|cushion)\b", t) or \
+        re.search(r"\b(?:buffer|margin|contingency|cushion)\s+of\s+(\w+)\s+days?\b", t)
+    return _num(m.group(1)) if m and _num(m.group(1)) is not None else None
+
+
+_ASK = [
+    r"\bwhat should (i|we) (ask|check|verify|confirm)\b",
+    r"\b(which|what) questions?\b",
+    r"\bworth (asking|checking|verifying|confirming|chasing)\b",
+    r"\bwho should (i|we) (call|chase|contact|ask|email)( first)?\b",
+    r"\b(ask|verify|check|confirm) before (spending|buying|paying|committing|expediting)\b",
+    r"\b(act|buy) now or (ask|wait)\b",
+]
+
+
+def _is_ask(t: str) -> bool:
+    return any(re.search(p, t) for p in _ASK)
+
+
 def _is_recovery(t: str) -> bool:
     return any(re.search(p, t) for p in _RECOVERY)
 
@@ -185,19 +235,48 @@ def compile(text: str, state: Optional[ProjectState] = None) -> JobProgram:  # n
         cons += [Scope(packages=[m.group(0).strip() if m else pkg[0]]), ApprovalRequired(action_kind="place_order")]
         prog = JobProgram(job_id=jid, raw_text=text, objective="min_cost", compiler="rules", constraints=cons)
 
-    # (b2) recover a milestone (cheapest certified recovery), optionally within a budget
-    elif _is_recovery(t):
-        milestone, day = _resolve_milestone(t, state)
-        cons = [Deadline(milestone=milestone, day=day)]
-        if _mentions_budget(t):
-            usd = parse_usd(t)
+    # (d) which questions are worth asking before spending (V2 act / ask / reserve / wait)
+    elif _is_ask(t):
+        per_day, rest = parse_delay_cost(t)
+        milestone, _day = _resolve_milestone(rest, state)
+        cons = []
+        if per_day is not None:
+            cons.append(DelayCost(milestone=milestone, usd_per_day=per_day))
+        if _mentions_budget(rest):
+            usd = parse_usd(rest)
+            if usd is None:
+                raise NeedsHuman("ask job: a budget is mentioned but no amount I can read (e.g. '$15,000')")
+            cons.append(Budget(max_usd=usd))
+        halls = sorted({f"Hall {h}" for h in re.findall(r"\bhall\s*(\d+)\b", t)})
+        if halls:
+            cons.append(Scope(halls=halls))
+        prog = JobProgram(job_id=jid, raw_text=text, objective="rank_risks", compiler="rules", constraints=cons)
+
+    # (b2) recover a milestone (cheapest certified recovery). Composable modifiers in any combination:
+    # budget, probability target, delay cost, buffer, scope. The objective follows from which are present.
+    elif _is_recovery(t) or (parse_probability(t) is not None and re.search(r"\benergi[sz]\w*|\bhall\s*\d", t)):
+        per_day, rest = parse_delay_cost(t)
+        milestone, day = _resolve_milestone(rest, state)
+        buf = parse_buffer(rest)
+        cons = [Deadline(milestone=milestone, day=day - (buf or 0))]
+        if buf:
+            cons.append(Buffer(milestone=milestone, days=buf))
+        p = parse_probability(rest)
+        if p is not None:
+            cons.append(Probability(milestone=milestone, minimum=p))
+        if per_day is not None:
+            cons.append(DelayCost(milestone=milestone, usd_per_day=per_day))
+        rest_wo_pct = re.sub(r"\b\d{1,3}(?:\.\d+)?\s*(?:%|percent)", " ", rest)
+        if _mentions_budget(rest_wo_pct):
+            usd = parse_usd(rest_wo_pct)
             if usd is None:
                 raise NeedsHuman("recovery job: a budget is mentioned but no amount I can read (e.g. '$15,000')")
             cons.append(Budget(max_usd=usd))
         halls = sorted({f"Hall {h}" for h in re.findall(r"\bhall\s*(\d+)\b", t)})
         if halls:
             cons.append(Scope(halls=halls))
-        prog = JobProgram(job_id=jid, raw_text=text, objective="min_cost", compiler="rules", constraints=cons)
+        objective = "max_p_on_time" if p is not None else ("min_expected_loss" if per_day is not None else "min_cost")
+        prog = JobProgram(job_id=jid, raw_text=text, objective=objective, compiler="rules", constraints=cons)
 
     # (c) diagnose
     elif re.search(r"\b(why|what('s| is)?|which|diagnose|status|late|behind|slip(ping)?|critical path|on track)\b", t) and \
@@ -208,7 +287,7 @@ def compile(text: str, state: Optional[ProjectState] = None) -> JobProgram:  # n
     else:
         raise NeedsHuman("job not understood by the rule compiler: supported jobs are chasing overdue submittals, "
                          "ordering a package by a date within a budget, recovering a milestone (cheapest way to finish on time), "
-                         "and diagnosing what is late")
+                         "diagnosing what is late, and asking which questions are worth asking before spending")
 
     if state is not None:
         problems = typecheck(prog, state)
