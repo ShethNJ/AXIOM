@@ -122,3 +122,97 @@ def pending_approval(job_store: str) -> dict:
             "actions": actions, "already_committed": sorted(outbox),
             "how_to_approve": (f"a human runs: python -m cpath.cli approve {st.dir.name} {plan.get('hash', '')}"
                                if actions else "nothing awaits approval")}
+
+
+def list_actions(job_store: str) -> dict:
+    st, js = open_job(job_store)
+    return {"job_store": st.dir.name, "job_id": js.job_id, "actions": st.actions()}
+
+
+def outbox(job_store: str) -> dict:
+    """Outbox rows (live + obsolete) and what the simulated provider holds."""
+    st, js = open_job(job_store)
+    data = js.data or {}
+    rows = []
+    for r in list((data.get("outbox") or {}).values()) + list(data.get("obsolete") or []):
+        m = r.get("msg") or {}
+        rows.append({"action_id": m.get("action_id"), "key": m.get("key"), "to": m.get("to"),
+                     "subject": m.get("subject"), "state": "acknowledged" if r.get("state") == "delivered"
+                     else r.get("state"), "plan_hash": r.get("plan_hash"), "attempts": r.get("attempts"),
+                     "result": r.get("result"), "reason": r.get("reason")})
+    return {"job_store": st.dir.name, "job_id": js.job_id, "rows": rows, "mailbox": jobs.mailbox(st.dir),
+            "note": "simulated mailbox: exactly-once effect via idempotency keys; real email providers differ"}
+
+
+def run_any(job_text: str, new_events: list[dict], job_store: str, project_path: str) -> dict:
+    """Any job, durably: compile -> cpath.dispatch.do_job. A chase job runs on the durable step machine in
+    var/<job_store> (signed approvals only); any other objective runs its analyzer and the run is recorded
+    (job state + action log) in the same kind of store."""
+    from cpath.dispatch import do_job
+    from cpath.ir.compile import NeedsHuman, compile as compile_job
+    from cpath.schemas import JobState
+
+    state = load_state(project_path)
+    try:
+        program = compile_job(job_text, state)
+    except NeedsHuman as e:
+        env = do_job(job_text, state)  # the dispatcher's own needs_human envelope (with the reason)
+        out = env.model_dump()
+        out["result"].setdefault("compile_error", e.reason)
+        return out
+    d = store_dir(job_store or program.job_id)
+    st = Store(d)
+    st.set_meta("project_path", project_ref(project_path))
+    st.set_meta("job_text", program.raw_text)
+    if program.objective == "chase":
+        append_events(st, new_events, state.today)  # refuses approval_given (human-only)
+        with jobs.signed_approvals_only():
+            env = do_job(job_text, state, events=external_events(st), store_dir=d)
+    else:
+        if new_events:
+            raise ServiceError(f"objective {program.objective!r} takes no events")
+        env = do_job(job_text, state)
+        js = st.load_state() or JobState(job_id=program.job_id, program=program, status="pending")
+        js.step += 1
+        js.status = "needs_human" if env.needs_human else "done"
+        js.data = {"last_run": {"run_id": env.run_id, "analyzer": env.analyzer, "needs_human": env.needs_human,
+                                "reason": env.reason}}
+        st.commit_step(js, "analyzed", {"analyzer": env.analyzer, "needs_human": env.needs_human,
+                                        "reason": env.reason, "run_id": env.run_id,
+                                        "checks": [v.model_dump() for v in env.checks]},
+                       expect_step=js.step - 1)
+    out = env.model_dump()
+    out["result"]["job_store"] = d.name
+    return out
+
+
+def replay(job_store: str, project_path: Optional[str] = None) -> dict:
+    from cpath.runtime.replay import replay_store
+
+    st, js = open_job(job_store)
+    if js.program.objective != "chase":
+        raise ServiceError("replay applies to event-driven (chase) jobs; analyzer runs are recomputed by run_job")
+    ref = project_path if project_path is not None else (st.get_meta("project_path") or "")
+    return {"job_store": st.dir.name, **replay_store(st.dir, load_state(ref))}
+
+
+def ingest_document(document: dict, job_store: str = "", job_text: str = "", project_path: str = "",
+                    effective_day: Optional[int] = None) -> dict:
+    """Validate a document, find the submittals it is about, and (if a job is named) append it to that chase
+    job's event log as an input event (external_id = doc_id@v<version>, so re-ingesting it is a logged
+    duplicate) and resume the job."""
+    from cpath.schemas import Document
+
+    doc = Document.model_validate(document)
+    state = load_state(project_path)
+    payload = {"document": doc.model_dump(), "external_id": f"{doc.doc_id}@v{getattr(doc, 'version', 1)}"}
+    if effective_day is not None:
+        payload["effective_day"] = int(effective_day)
+    sids = jobs._affected_submittals(state, payload)
+    out = {"doc_id": doc.doc_id, "kind": doc.kind, "submittals": sids, "external_id": payload["external_id"]}
+    if not (job_store or job_text):
+        return {**out, "attached_to_job": None}
+    kind = "email_received" if doc.kind == "email" else "document_ingested"
+    env = run_any(job_text or "Chase every submittal more than a week late",
+                  [{"kind": kind, "day": doc.sent_day, "payload": payload}], job_store, project_path)
+    return {**out, "attached_to_job": env["result"].get("job_store"), "job": env}

@@ -154,3 +154,72 @@ def test_cli_interactive_confirmation(job_store, monkeypatch):
     assert cli.main(["approve", job_store, h, "--approver", "pm"]) == 0
     log = mcp_tools.job_log(job_store=job_store)
     assert len(log["mailbox"]) == 7 and log["state"]["data"]["approvals"][0]["channel"] == "cli"
+
+
+# --------------------------------------------------------------------------- G7: the directive's tool list
+G7_TOOLS = {"run_job", "ingest_document", "diagnose", "plan_recovery", "rank_questions", "verify_constraints",
+            "verify_certificate", "counterfactuals", "list_actions", "get_job_status", "replay", "request_approval"}
+
+
+def test_directive_tools_are_exposed():
+    assert G7_TOOLS <= set(_tools())
+
+
+def test_every_job_tool_hands_off_instead_of_raising():
+    bad = "not json {"
+    for name, fn in mcp_tools.TOOLS.items():
+        params = inspect.signature(fn).parameters
+        kw = {p: bad for p in params if params[p].default is inspect.Parameter.empty}
+        if "project_path" in params:
+            kw["project_path"] = "../../outside.json"
+        if "job_store" in params:
+            kw["job_store"] = "no-such-store-" + uuid.uuid4().hex[:6]
+        out = fn(**kw)
+        assert isinstance(out, dict), name
+        assert out.get("needs_human") is True or out.get("passed") is False, (name, out)
+
+
+def test_run_job_records_analyzer_jobs_durably(job_store):
+    out = mcp_tools.run_job("Recover ENERGIZE-H2 by day 95 at minimum cost", job_store=job_store)
+    assert out["analyzer"] == "recover" and out["result"]["job_store"] == job_store
+    st = mcp_tools.get_job_status(job_store)
+    assert st["objective"] == "min_cost" and st["status"] in ("done", "needs_human")
+    acts = mcp_tools.list_actions(job_store)["actions"]
+    assert [a["kind"] for a in acts] == ["analyzed"]
+
+
+def test_run_job_chase_human_approval_and_faithful_replay(job_store):
+    from cpath.runtime import human
+
+    first = mcp_tools.run_job("Chase every submittal more than a week late", job_store=job_store)
+    h = first["result"]["plan_hash"]
+    assert first["needs_human"] and first["result"]["contacts_made"] == 0
+    status = mcp_tools.get_job_status(job_store)
+    assert status["pending_approval"]["plan_hash"] == h and status["signed_approvals_only"] is True
+    doc = {"doc_id": "E-BUSWAY-9", "kind": "email", "sender": "submittals@corvane-busway.example", "sent_day": 0,
+           "subject": "SUB-BUSWAY", "text": "SUB-BUSWAY: drawings follow next week."}
+    ing = mcp_tools.ingest_document(json.dumps(doc), job_store=job_store)
+    assert ing["submittals"] == ["SUB-BUSWAY"] and ing["job"]["result"]["plan_hash"] != h
+    again = mcp_tools.ingest_document(json.dumps(doc), job_store=job_store)  # same document twice
+    assert again["job"]["result"]["duplicates_ignored"][0]["external_id"] == "E-BUSWAY-9@v1"
+    h2 = again["job"]["result"]["plan_hash"]
+    human.ensure_token()
+    out = human.grant_approval(job_store, h2, "pm (test, simulated)", "cli:simulated")
+    assert out["approved"] and out["job"]["result"]["contacts_made"] == 7
+    rep = mcp_tools.replay(job_store)
+    assert rep["faithful"] and rep["identical"] and rep["mailbox_identical"], rep
+    assert rep["batches"] == [0, 1, 2, 3] and rep["events_replayed"] == 3
+    assert any(a["kind"] == "send_delivered" for a in mcp_tools.list_actions(job_store)["actions"])
+
+
+def test_verify_constraints_and_counterfactuals():
+    rec = mcp_tools.plan_recovery()
+    assert rec["analyzer"] == "recover" and rec["result"]["best_plan"]["cost_usd"] == 13000
+    v = mcp_tools.verify_constraints("Recover ENERGIZE-H2 by day 95 at minimum cost", json.dumps(rec["result"]))
+    assert v["analyzer"] == "verify_constraints" and v["result"]["all_passed"] is True and v["checks"]
+    cf = mcp_tools.counterfactuals(lever_ids_json=json.dumps(["L-UPS-AIR"]))
+    assert [e["lever_id"] for e in cf["result"]["effects"]] == ["L-UPS-AIR"]
+    assert cf["result"]["effects"][0]["zero_impact"] is True
+    assert mcp_tools.counterfactuals(lever_ids_json='["NOPE"]')["needs_human"] is True
+    rq = mcp_tools.rank_questions()
+    assert rq["analyzer"] == "ask"

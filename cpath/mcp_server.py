@@ -21,7 +21,9 @@ from cpath.schemas import Certificate, Envelope
 INSTRUCTIONS = (
     "CriticalPath diagnoses why a construction milestone is late, proves it with a checkable certificate, "
     "finds the cheapest certified recovery, and runs procurement jobs (e.g. chasing late submittals) with "
-    "human approval. All outputs are JSON envelopes with sources (exact quotes), confidence and needs_human."
+    "human approval. All outputs are JSON envelopes with sources (exact quotes), confidence and needs_human. "
+    "No tool here can approve a consequential action: request_approval asks a human, who approves with "
+    "`python -m cpath.cli approve <job_store> <plan_hash>` or the local web UI."
 )
 
 
