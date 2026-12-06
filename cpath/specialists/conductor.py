@@ -101,14 +101,12 @@ def _armed(state: ProjectState, sub: JobProgram) -> Optional[dict]:
     trigs = [p for p in sub.constraints if isinstance(p, Trigger)]
     if not trigs or sub.objective == "monitor":
         return None
-    from cpath.ir.evaluate import evaluate
-    from cpath.specialists.monitor import metrics
+    from cpath.ir.evaluate import evaluate_on_state
 
-    rows = []
+    rows, cache = [], {}
     for t in trigs:
-        vals, notes = metrics(state, t.milestone, {t.metric})
-        r = evaluate(t, vals).as_dict()
-        r["note"] = notes.get(t.metric, "")
+        r = evaluate_on_state(t, state, cache).as_dict()
+        r["note"] = ""
         rows.append(r)
     if all(r["status"] == "fired" for r in rows):
         return {"triggers": rows, "run": True}

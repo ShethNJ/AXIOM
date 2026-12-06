@@ -77,39 +77,51 @@ register_checker("delay_cost", check_delay_cost)
 
 
 def check_trigger(primitive, state: ProjectState, plan: dict) -> Verdict:
-    """The result reports this trigger's evaluation, the comparison is right (own allowlisted operator table),
-    and float_days (deterministic) is recomputed independently from the raw network. The trigger is a
-    condition, not a goal: the verdict is "evaluated correctly", fired or not; "unknown" fails (cannot confirm)."""
-    import operator
-
+    """The result reports this trigger's evaluation and it is right. One semantics: the comparison table is
+    cpath.runtime.monitor.OPS. float_days is recomputed independently from the raw network (checker._Net);
+    the modelled metrics (p_on_time, expected_days_late, cost_to_target) are re-evaluated through the runtime's
+    metric functions and must match the reported value exactly (seeded, so reproducible). The trigger is a
+    condition, not a goal: the verdict is "evaluated correctly", fired or not. "unknown" fails (fail closed)."""
     from cpath.engine.checker import _Net
+    from cpath.runtime.monitor import OPS
 
-    ops = {"<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
     metric, ms, op, thr = (_get(primitive, k) for k in ("metric", "milestone", "op", "threshold"))
     rows = plan.get("triggers") if isinstance(plan, dict) else None
     row = next((r for r in rows or [] if r.get("metric") == metric and r.get("milestone") == ms
                 and r.get("op") == op and abs(float(r.get("threshold", float("nan"))) - float(thr)) < 1e-12), None)
     if row is None:
         return Verdict(check="trigger", passed=False, detail=f"trigger {metric} {op} {thr} on {ms} was not evaluated")
-    if op not in ops:
+    if op not in OPS:
         return Verdict(check="trigger", passed=False, detail=f"op {op!r} not allowed")
     v = row.get("value")
     if row.get("status") == "unknown" or v is None:
-        return Verdict(check="trigger", passed=False, detail=f"{metric} of {ms} unknown: cannot confirm the trigger")
+        return Verdict(check="trigger", passed=False,
+                       detail=f"{metric} of {ms} unknown: cannot confirm the trigger ({row.get('detail', '')})")
+    m = next((x for x in state.milestones if x.id == ms), None)
+    if m is None:
+        return Verdict(check="trigger", passed=False, detail=f"unknown milestone {ms}")
     if metric == "float_days":
-        m = next((x for x in state.milestones if x.id == ms), None)
-        if m is None:
-            return Verdict(check="trigger", passed=False, detail=f"unknown milestone {ms}")
-        own = m.required_day - _Net(state, []).earliest_finish()[m.activity]
-        if own != v:
-            return Verdict(check="trigger", passed=False, detail=f"float_days stated {v} != recomputed {own}")
-    fired = ops[op](float(v), float(thr))
+        try:
+            own = m.required_day - _Net(state, []).earliest_finish()[m.activity]
+        except ValueError as e:
+            return Verdict(check="trigger", passed=False, detail=str(e))
+        how = "recomputed independently"
+    else:
+        from cpath.ir.evaluate import evaluate_on_state
+
+        again = evaluate_on_state(primitive, state)
+        if again.status == "unknown":
+            return Verdict(check="trigger", passed=False, detail=again.detail)
+        own, how = again.value, "re-evaluated by the runtime metric function"
+    if abs(float(own) - float(v)) > 1e-9:
+        return Verdict(check="trigger", passed=False, detail=f"{metric} stated {v} != {how} {own}")
+    fired = OPS[op](float(v), float(thr))
     if fired != (row.get("status") == "fired"):
-        return Verdict(check="trigger", passed=False, detail=f"{metric} {v} {op} {thr} is {fired} but reported "
-                                                              f"{row.get('status')}")
+        return Verdict(check="trigger", passed=False,
+                       detail=f"{metric} {v} {op} {thr} is {fired} but reported {row.get('status')}")
     return Verdict(check="trigger", passed=True,
-                   detail=f"{metric} of {ms} = {v:g} {op} {thr:g}: {'fired' if fired else 'not fired'}"
-                          + ("" if metric == "float_days" else " (value as computed by the engine)"))
+                   detail=f"{metric} of {ms} = {float(v):g} {op} {float(thr):g}: {'fired' if fired else 'not fired'} "
+                          f"({how})")
 
 
 register_checker("trigger", check_trigger)
