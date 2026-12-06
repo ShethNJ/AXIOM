@@ -295,7 +295,7 @@ def test_random_single_milestone_diagnose_and_recover():
     assert not f1 and not f2, f"{len(f1)} diagnose / {len(f2)} recover disagreements; smallest:\n{msg}"
 
 
-FLOAT_FINDING = ("FINDING (minor): production total float of an activity that feeds a "
+FLOAT_FINDING = ("FIXED in w/engine wave 2, kept as regression tests. FINDING (minor): production total float of an activity that feeds a "
                  "milestone is also limited by a downstream branch that feeds NO milestone (that branch's sink is "
                  "anchored at T = max(max EF, max required_day)), so it is not 'relative to milestone required "
                  "days' as ScheduleRow documents. Minimal case: A(10d, release 0) -> B(10d), milestone M = finish A "
@@ -303,7 +303,6 @@ FLOAT_FINDING = ("FINDING (minor): production total float of an activity that fe
                  "feeds ENERGIZE-H2).")
 
 
-@pytest.mark.xfail(strict=True, reason=FLOAT_FINDING)
 def test_float_minimal_counterexample():
     from cpath.schemas import Activity, DiagnoseResult, Duration, Milestone, Precedence, ProjectState
 
@@ -317,18 +316,15 @@ def test_float_minimal_counterexample():
     assert {r.activity_id: r.total_float for r in d.schedule}["A"] == 2
 
 
-@pytest.mark.xfail(strict=True, reason=FLOAT_FINDING)
 def test_random_multi_milestone_diagnose():
     """200 seeded random DAGs with 3 milestones on arbitrary activities, oracle's milestone-relative float."""
     f = _sweep("diagnose", 200, seed=7, n_milestones=3)
     assert not f, _report(f)
 
 
-def test_random_multi_milestone_diagnose_engine_float_convention():
-    """Same 200 networks (and 200 more with 2 milestones): finish days, Delta*, feasibility agree exactly, and the
-    production float is reproduced exactly once non-milestone sinks are anchored at max(max EF, max required)."""
-    f = _sweep("diagnose", 200, seed=7, sink_anchor="nonmilestone", n_milestones=3)
-    f += _sweep("diagnose", 200, seed=5, sink_anchor="nonmilestone", n_milestones=2)
+def test_random_multi_milestone_diagnose_two_milestones():
+    """200 more networks with 2 milestones (replaces the old engine-convention test, retired when F2 was fixed)."""
+    f = _sweep("diagnose", 200, seed=5, n_milestones=2)
     assert not f, _report(f)
 
 
@@ -355,14 +351,13 @@ def test_random_timed_levers_recover():
     assert not bad, _report(sorted(bad))
 
 
-PRICE_FINDING = ("FINDING (major once price schedules are in the data): production recover prices levers at "
+PRICE_FINDING = ("FIXED in w/engine wave 2, kept as regression tests. FINDING (major once price schedules are in the data): production recover prices levers at "
                  "cost_usd and ignores Lever.cost_schedule (INTERFACES: price on day t = last entry with "
                  "from_day <= t). Minimal case: A(10d, release 0), milestone finish A required day 8, lever L "
                  "shorten A by 2, cost_usd 5000, cost_schedule [(0, 3000)], today 0: oracle plan {L} $3,000, "
                  "production {L} $5,000. In 200 random timed cases with schedules some plans pick a different subset.")
 
 
-@pytest.mark.xfail(strict=True, reason=PRICE_FINDING)
 def test_price_schedule_minimal_counterexample():
     from cpath.schemas import Activity, Duration, Lever, Milestone, ProjectState, RecoverResult
 
@@ -376,7 +371,6 @@ def test_price_schedule_minimal_counterexample():
     assert r.best_plan.cost_usd == 3000
 
 
-@pytest.mark.xfail(strict=True, reason=PRICE_FINDING)
 def test_random_priced_levers_recover():
     """V2 lever timing with one-step price schedules (price on `today`)."""
     f = _sweep("recover", 200, seed=314, timed=True)
