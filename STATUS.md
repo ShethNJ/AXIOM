@@ -36,3 +36,11 @@ NOTE (H1, real clock 22:05 IST): log times above from 22:40 onward were written 
 23:34 H1 merged w/harness (c535cfb -> 8e76e12): CIB C4/C5/C6 held-out (C4 v5 141/150 vs v3 22/150; C5 v5 regret $133.7, -VOI +$354 [168,596], -reservations +$408 [170,695] on n=133 slice; C6 99/100, single miss = disclosed gold defect), PREREGISTRATION v2 42732ca + Amendment 2. CHECK GREEN 544 passed, demo-verify 115/115. b88d58a pyproject packaging fix (wheel builds; scipy core dep).
 23:34 H1 UI wave live: wUI-shell scaffold 7f91669; wG API v1 ae9a3fc (session cookie+CSRF+hash prefix, recompute, jobs, restart, benchmarks); wUI-pages + wUI-test launched; contract v1.1 POST /api/verify_certificate assigned to wG. wK2 (C8, C2, C6 gold fix cib-gen-0.3) and wR-sci (independent scientific review) launched. SCHEDBench medium: neon ~9/80, opus ~10/80, codex paused (quota) until 03:45 IST.
 00:38 H1 OPT wave (user directive after interim SCHEDBench: 80/80 feasible, 26/80 joint, JSPLib 7/40, ~28% gap): ortools 9.15 installed; contract cpath/engine/opt (model + dispatcher + production check) 6e5e8d3; spawned wOPT-A jobshop CP-SAT, wOPT-B RCPSP/MRCPSP CP-SAT + construction scheduler integration, wOPT-C SCHEDBench integrity + v2 family-grouped held-out + protocol, wOPT-D independent verifier (gen/sched_ref.py), wOPT-E budgets 1/5/30/60 s + SDDL. Old 80 items = diagnostic set; all original results kept. Merged w/docs (0a34196) GREEN 571 passed; floor fix 6aa9cb2; Opus SCHEDBench medium 80/80 records committed 0033409.
+
+### H1 01:30 IST 7 Dec
+- Merged w/sched-integrity (fd56ba0, gate GREEN, demo-verify 115/115): SCHEDBench v2 sealed split + protocol.
+- a16fffd amendment 6: Opus 5.5 SCHEDBench = 13/48 attempted, 32 quota_exhausted (Antigravity third-party quota,
+  resets ~04:09 IST); "error_message" no longer counted as a tool call. aadf23b Codex scores written.
+- Below-BKS "correct" answers on the old 80 (RCPSP-SM dropped-arc artifact): Codex 1, Gemini 3, Opus 2 (item 1024
+  in all three). To be flagged under wOPT-C's protocol amendment; not yet re-scored.
+- Retries of quota-stopped Opus/Codex items await user approval. Frontend paused.

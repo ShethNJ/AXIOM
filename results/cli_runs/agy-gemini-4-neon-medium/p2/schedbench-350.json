@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-350",
+ "prompt_chars": 6359,
+ "prompt_sha256": "178421dea69fd52e",
+ "started": "2026-12-07T00:49:37+0530",
+ "raw_output": "Flight Cedar step 1: start=109\nFlight Cedar step 2: start=263\nFlight Cedar step 3: start=336\nFlight Cedar step 4: start=343\nFlight Cedar step 5: start=768\nFlight Woodland step 1: start=0\nFlight Woodland step 2: start=102\nFlight Woodland step 3: start=299\nFlight Woodland step 4: start=700\nFlight Woodland step 5: start=770\nFlight Hillcrest step 1: start=0\nFlight Hillcrest step 2: start=40\nFlight Hillcrest step 3: start=313\nFlight Hillcrest step 4: start=484\nFlight Hillcrest step 5: start=662\nFlight Monroe step 1: start=21\nFlight Monroe step 2: start=174\nFlight Monroe step 3: start=347\nFlight Monroe step 4: start=420\nFlight Monroe step 5: start=513\nFlight Grant step 1: start=14\nFlight Grant step 2: start=422\nFlight Grant step 3: start=536\nFlight Grant step 4: start=556\nFlight Grant step 5: start=609\nFlight Falcon step 1: start=0\nFlight Falcon step 2: start=21\nFlight Falcon step 3: start=343\nFlight Falcon step 4: start=577\nFlight Falcon step 5: start=611\nFlight Southgate step 1: start=9\nFlight Southgate step 2: start=55\nFlight Southgate step 3: start=641\nFlight Southgate step 4: start=700\nFlight Southgate step 5: start=841\nFlight Springfield step 1: start=0\nFlight Springfield step 2: start=57\nFlight Springfield step 3: start=176\nFlight Springfield step 4: start=468\nFlight Springfield step 5: start=642\nFlight Meadow step 1: start=38\nFlight Meadow step 2: start=160\nFlight Meadow step 3: start=416\nFlight Meadow step 4: start=617\nFlight Meadow step 5: start=712\nFlight Lincoln step 1: start=83\nFlight Lincoln step 2: start=124\nFlight Lincoln step 3: start=329\nFlight Lincoln step 4: start=588\nFlight Lincoln step 5: start=679\nFlight Georgetown step 1: start=255\nFlight Georgetown step 2: start=390\nFlight Georgetown step 3: start=501\nFlight Georgetown step 4: start=520\nFlight Georgetown step 5: start=705\nFlight Glenwood step 1: start=70\nFlight Glenwood step 2: start=251\nFlight Glenwood step 3: start=407\nFlight Glenwood step 4: start=556\nFlight Glenwood step 5: start=718\nFlight Quarry step 1: start=204\nFlight Quarry step 2: start=430\nFlight Quarry step 3: start=501\nFlight Quarry step 4: start=609\nFlight Quarry step 5: start=677\nFlight Clifford step 1: start=353\nFlight Clifford step 2: start=484\nFlight Clifford step 3: start=536\nFlight Clifford step 4: start=617\nFlight Clifford step 5: start=765\nFlight Newport step 1: start=0\nFlight Newport step 2: start=30\nFlight Newport step 3: start=124\nFlight Newport step 4: start=176\nFlight Newport step 5: start=702\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 3738,
+  "output_tokens": 21740,
+  "thinking_tokens": 20847,
+  "cache_read_tokens": 8226,
+  "total_tokens": 25478
+ },
+ "latency_s": 166.1,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Flight Cedar step 1: start=109\nFlight Cedar step 2: start=263\nFlight Cedar step 3: start=336\nFlight Cedar step 4: start=343\nFlight Cedar step 5: start=768\nFlight Woodland step 1: start=0\nFlight Woodland step 2: start=102\nFlight Woodland step 3: start=299\nFlight Woodland step 4: start=700\nFlight Woodland step 5: start=770\nFlight Hillcrest step 1: start=0\nFlight Hillcrest step 2: start=40\nFlight Hillcrest step 3: start=313\nFlight Hillcrest step 4: start=484\nFlight Hillcrest step 5: start=662\nFlight Monroe step 1: start=21\nFlight Monroe step 2: start=174\nFlight Monroe step 3: start=347\nFlight Monroe step 4: start=420\nFlight Monroe step 5: start=513\nFlight Grant step 1: start=14\nFlight Grant step 2: start=422\nFlight Grant step 3: start=536\nFlight Grant step 4: start=556\nFlight Grant step 5: start=609\nFlight Falcon step 1: start=0\nFlight Falcon step 2: start=21\nFlight Falcon step 3: start=343\nFlight Falcon step 4: start=577\nFlight Falcon step 5: start=611\nFlight Southgate step 1: start=9\nFlight Southgate step 2: start=55\nFlight Southgate step 3: start=641\nFlight Southgate step 4: start=700\nFlight Southgate step 5: start=841\nFlight Springfield step 1: start=0\nFlight Springfield step 2: start=57\nFlight Springfield step 3: start=176\nFlight Springfield step 4: start=468\nFlight Springfield step 5: start=642\nFlight Meadow step 1: start=38\nFlight Meadow step 2: start=160\nFlight Meadow step 3: start=416\nFlight Meadow step 4: start=617\nFlight Meadow step 5: start=712\nFlight Lincoln step 1: start=83\nFlight Lincoln step 2: start=124\nFlight Lincoln step 3: start=329\nFlight Lincoln step 4: start=588\nFlight Lincoln step 5: start=679\nFlight Georgetown step 1: start=255\nFlight Georgetown step 2: start=390\nFlight Georgetown step 3: start=501\nFlight Georgetown step 4: start=520\nFlight Georgetown step 5: start=705\nFlight Glenwood step 1: start=70\nFlight Glenwood step 2: start=251\nFlight Glenwood step 3: start=407\nFlight Glenwood step 4: start=556\nFlight Glenwood step 5: start=718\nFlight Quarry step 1: start=204\nFlight Quarry step 2: start=430\nFlight Quarry step 3: start=501\nFlight Quarry step 4: start=609\nFlight Quarry step 5: start=677\nFlight Clifford step 1: start=353\nFlight Clifford step 2: start=484\nFlight Clifford step 3: start=536\nFlight Clifford step 4: start=617\nFlight Clifford step 5: start=765\nFlight Newport step 1: start=0\nFlight Newport step 2: start=30\nFlight Newport step 3: start=124\nFlight Newport step 4: start=176\nFlight Newport step 5: start=702\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "JSPLib bks=863 makespan=863 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

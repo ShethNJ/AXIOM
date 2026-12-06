@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-761",
+ "prompt_chars": 11176,
+ "prompt_sha256": "6f8b1909a86ac61b",
+ "started": "2026-12-06T23:20:21+0530",
+ "raw_output": "Principal Photography: 0\nFinal Quality Review: 21\nDialogue Cleanup: 40\nRehearsal Session: 36\nCamera Positioning: 27\nRelease Packaging: 25\nLighting Design: 33\nColor Grading: 17\nLens Package Check: 18\nInitial Greenlight: 0\nProp Coordination: 21\nWardrobe Prep: 13\nContinuity Logging: 66\nVisual Cleanup: 10\nStunt Coordination: 59\nFinal Delivery: 81\nStoryboard Revision: 27\nMakeup Scheduling: 43\nFootage Review: 0\nGrip Rigging: 18\nLocation Scouting: 9\nFootage Rendering: 12\nHair Styling Prep: 49\nCasting Review: 9\nDailies Transfer: 59\nADR Scheduling: 72\nCall Sheet Assembly: 36\nSet Dressing: 36\nSound Capture: 0\nArchiving and Logging: 54\nEditorial Assembly: 44\nBlocking Review: 15\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 4450,
+  "output_tokens": 17668,
+  "thinking_tokens": 17437,
+  "cache_read_tokens": 8226,
+  "total_tokens": 22118
+ },
+ "latency_s": 125.3,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Principal Photography: 0\nFinal Quality Review: 21\nDialogue Cleanup: 40\nRehearsal Session: 36\nCamera Positioning: 27\nRelease Packaging: 25\nLighting Design: 33\nColor Grading: 17\nLens Package Check: 18\nInitial Greenlight: 0\nProp Coordination: 21\nWardrobe Prep: 13\nContinuity Logging: 66\nVisual Cleanup: 10\nStunt Coordination: 59\nFinal Delivery: 81\nStoryboard Revision: 27\nMakeup Scheduling: 43\nFootage Review: 0\nGrip Rigging: 18\nLocation Scouting: 9\nFootage Rendering: 12\nHair Styling Prep: 49\nCasting Review: 9\nDailies Transfer: 59\nADR Scheduling: 72\nCall Sheet Assembly: 36\nSet Dressing: 36\nSound Capture: 0\nArchiving and Logging: 54\nEditorial Assembly: 44\nBlocking Review: 15\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=81 makespan=81 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

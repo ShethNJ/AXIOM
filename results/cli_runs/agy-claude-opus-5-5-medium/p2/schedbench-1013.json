@@ -11,9 +11,7 @@
  "prompt_sha256": "8493d67acc4bf987",
  "started": "2026-12-07T00:30:04+0530",
  "raw_output": "",
- "tool_events": [
-  "error_message"
- ],
+ "tool_events": [],
  "usage": {
   "input_tokens": 0,
   "output_tokens": 0,
@@ -28,5 +26,17 @@
   "Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 3h38m49s.",
   "RESOURCE_EXHAUSTED (code 429): Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 3h38m49s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"abb42809-f947-4973-beb5-367f9029ceec-1\"}\n"
  ],
- "status": "error"
+ "status": "quota_exhausted",
+ "parsed_output": null,
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "no schedule"
+ },
+ "error_events": [
+  "error_message"
+ ],
+ "relabelled": "amendment 6: vendor quota stop (error -> quota_exhausted), not an attempt"
 }

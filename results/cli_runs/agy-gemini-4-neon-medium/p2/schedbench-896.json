@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-896",
+ "prompt_chars": 21996,
+ "prompt_sha256": "f9208ac060f1b9cd",
+ "started": "2026-12-07T00:26:02+0530",
+ "raw_output": "Customer Rollout: 34\nService Hardening: 11\nExperiment Review: 13\nOn-Call Briefing: 2\nPermission Mapping: 44\nProject Kickoff: 0\nMigration Dry Run: 36\nAPI Contract Review: 50\nIntegration Testing: 20\nSecrets Rotation: 34\nMonitoring Setup: 9\nLatency Review: 21\nWebhook Validation: 53\nRegression Sweep: 51\nRunbook Drafting: 5\nRollback Planning: 0\nFeature Flag Setup: 18\nPost-Launch Review: 35\nRelease Branch Prep: 14\nQA Triage: 30\nLoad Testing: 46\nDatabase Migration: 20\nIncident Drill: 18\nInfra Provisioning: 28\nServer Optimization: 30\nDependency Upgrade Review: 35\nEntitlement Review: 7\nDeployment Preparation: 18\nBug Bash: 14\nLocalization Pass: 46\nAnalytics Instrumentation: 37\nCapacity Check: 30\nBackend Stabilization: 54\nData Validation: 45\nAccess Review: 39\nRelease Coordination: 42\nQueue Verification: 35\nAPI Documentation: 31\nData Backfill: 0\nSecurity Audit: 37\nAlert Tuning: 29\nAccessibility Review: 53\nFrontend Polish: 53\nSmoke Test Review: 2\nObservability Review: 20\nConfig Cleanup: 44\nSchema Review: 28\nIncident Review: 47\nReadiness Signoff: 11\nStaging Refresh: 7\nSearch Index Refresh: 37\nDashboard Setup: 47\nSupport Training: 10\nLaunch Signoff: 61\nCustomer Messaging: 5\nCutover Planning: 0\nCache Warmup Plan: 37\nLoad Balancer Review: 25\nLaunch Readiness Review: 23\nBilling Check: 11\nRelease Notes Drafting: 2\nUser Manual Drafting: 18\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 6434,
+  "output_tokens": 29074,
+  "thinking_tokens": 28623,
+  "cache_read_tokens": 8226,
+  "total_tokens": 35508
+ },
+ "latency_s": 192.0,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Customer Rollout: 34\nService Hardening: 11\nExperiment Review: 13\nOn-Call Briefing: 2\nPermission Mapping: 44\nProject Kickoff: 0\nMigration Dry Run: 36\nAPI Contract Review: 50\nIntegration Testing: 20\nSecrets Rotation: 34\nMonitoring Setup: 9\nLatency Review: 21\nWebhook Validation: 53\nRegression Sweep: 51\nRunbook Drafting: 5\nRollback Planning: 0\nFeature Flag Setup: 18\nPost-Launch Review: 35\nRelease Branch Prep: 14\nQA Triage: 30\nLoad Testing: 46\nDatabase Migration: 20\nIncident Drill: 18\nInfra Provisioning: 28\nServer Optimization: 30\nDependency Upgrade Review: 35\nEntitlement Review: 7\nDeployment Preparation: 18\nBug Bash: 14\nLocalization Pass: 46\nAnalytics Instrumentation: 37\nCapacity Check: 30\nBackend Stabilization: 54\nData Validation: 45\nAccess Review: 39\nRelease Coordination: 42\nQueue Verification: 35\nAPI Documentation: 31\nData Backfill: 0\nSecurity Audit: 37\nAlert Tuning: 29\nAccessibility Review: 53\nFrontend Polish: 53\nSmoke Test Review: 2\nObservability Review: 20\nConfig Cleanup: 44\nSchema Review: 28\nIncident Review: 47\nReadiness Signoff: 11\nStaging Refresh: 7\nSearch Index Refresh: 37\nDashboard Setup: 47\nSupport Training: 10\nLaunch Signoff: 61\nCustomer Messaging: 5\nCutover Planning: 0\nCache Warmup Plan: 37\nLoad Balancer Review: 25\nLaunch Readiness Review: 23\nBilling Check: 11\nRelease Notes Drafting: 2\nUser Manual Drafting: 18\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=61 makespan=61 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

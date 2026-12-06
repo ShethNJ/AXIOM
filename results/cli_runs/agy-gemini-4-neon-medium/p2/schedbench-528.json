@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-528",
+ "prompt_chars": 12426,
+ "prompt_sha256": "bab44560c2a6fc0b",
+ "started": "2026-12-07T00:37:19+0530",
+ "raw_output": "Preanalysis Review: 20\nCompliance Review: 41\nRevision Planning: 44\ncoordination: 21\nResult Verification: 14\nManuscript Drafting: 47\nStorage Audit: 6\nFigure Preparation: 41\nStudy Registration: 7\nResult Consolidation: 30\nVersion Freeze: 7\nMethods Audit: 20\nManuscript Proofing: 11\nFinal Archive Prep: 5\nProtocol Drafting: 13\nQuality Screening: 33\nOutcome Review: 14\nInstrument Calibration: 28\nStatistical Analysis: 37\nAnnotation Pass: 43\nBlind Review Prep: 0\nStudy Design Review: 37\nData Access Approval: 28\nParticipant Coordination: 11\nLiterature Screening: 54\nData Transfer Review: 0\nProgram Authorization: 0\nFinal Submission: 57\nSubmission Packaging: 47\nAnnotation Guideline Review: 50\nData Collection: 31\nGrant Reporting: 0\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 4445,
+  "output_tokens": 117360,
+  "thinking_tokens": 117137,
+  "cache_read_tokens": 8226,
+  "total_tokens": 121805
+ },
+ "latency_s": 834.7,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Preanalysis Review: 20\nCompliance Review: 41\nRevision Planning: 44\ncoordination: 21\nResult Verification: 14\nManuscript Drafting: 47\nStorage Audit: 6\nFigure Preparation: 41\nStudy Registration: 7\nResult Consolidation: 30\nVersion Freeze: 7\nMethods Audit: 20\nManuscript Proofing: 11\nFinal Archive Prep: 5\nProtocol Drafting: 13\nQuality Screening: 33\nOutcome Review: 14\nInstrument Calibration: 28\nStatistical Analysis: 37\nAnnotation Pass: 43\nBlind Review Prep: 0\nStudy Design Review: 37\nData Access Approval: 28\nParticipant Coordination: 11\nLiterature Screening: 54\nData Transfer Review: 0\nProgram Authorization: 0\nFinal Submission: 57\nSubmission Packaging: 47\nAnnotation Guideline Review: 50\nData Collection: 31\nGrant Reporting: 0\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.017857142857142856
+  },
+  "detail": "RCPSP-SM bks=56 makespan=57 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

@@ -22,5 +22,16 @@
  "latency_s": 54.4,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Inspection Coordination: 16\nCrane Coordination: 25\nSite Survey: 0\nPunch List Review: 10\nFacade Layout: 29\nStructural Framing: 7\nPermit Review: 0\nStructural Steel Delivery: 13\nFinal Handover: 48\nCloseout Packaging: 8\nClient Inspection: 6\nExcavation Prep: 11\nEnvelope Installation: 10\nSafety Walkthrough: 10\nInterior Fit-Out: 3\nFoundation Layout: 7\nMaterial Staging: 11\nSystems Rough-In: 3\nCommissioning Prep: 18\nDoor Frame Prep: 45\nUtility Marking: 16\nRebar Assembly: 27\nGround Preparation: 3\nRoofing Prep: 21\nConcrete Pour Scheduling: 18\nSite Notice to Proceed: 0\nWindow Installation: 27\nFormwork Setup: 16\ncoordination: 0\nDeck Installation: 37\nDrywall Staging: 25\nMobilization Planning: 27"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=48 makespan=48 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
 }

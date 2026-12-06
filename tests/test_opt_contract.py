@@ -41,3 +41,15 @@ def test_horizon_enforced_and_zero_demand_ignored():
 def test_solution_carries_solver_effort_fields():
     sol = SchedSolution(status="unknown", deterministic_time=1.5, first_solution_s=0.2, fallback="heuristic-gt")
     assert sol.deterministic_time == 1.5 and sol.fallback == "heuristic-gt"
+
+
+def test_dispatcher_drops_a_bound_above_the_objective():
+    """OPT-3 safety net (wOPT-D): a 'lower bound' above the checked objective is not a bound; it is dropped and any
+    optimality claim withdrawn."""
+    p = SchedProblem(tasks=[Task(id="a", modes=[Mode(duration=1)], due=5)], objective="max_lateness")
+    D.register("_test_bad_bound", lambda prob, b, w, s, ws: SchedSolution(status="optimal", starts={"a": 0},
+                                                                          objective=-4, bound=0))
+    sol = D.solve(p, engine="_test_bad_bound")
+    assert sol.objective == -4 and sol.bound is None and sol.status == "feasible"
+    assert any("not a valid lower bound" in n for n in sol.notes)
+    D._SOLVERS.pop("_test_bad_bound")

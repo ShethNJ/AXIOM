@@ -1,0 +1,27 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-857",
+ "prompt_chars": 11514,
+ "prompt_sha256": "e47e3f8960275427",
+ "started": "2026-12-06T23:27:51+0530",
+ "status": "timeout",
+ "raw_output": "",
+ "tool_events": [],
+ "errors": [
+  "timeout 900s"
+ ],
+ "parsed_output": null,
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "no schedule"
+ }
+}

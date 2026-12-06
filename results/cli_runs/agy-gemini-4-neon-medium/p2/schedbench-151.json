@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-151",
+ "prompt_chars": 10303,
+ "prompt_sha256": "266e465377be979f",
+ "started": "2026-12-07T01:04:52+0530",
+ "raw_output": "Participant Follow-Up: 25\nAppendix Drafting: 0\nMethods Audit: 39\nPoster Preparation: 16\nPreanalysis Review: 40\nOutcome Review: 48\nAblation Review: 0\nGrant Reporting: 15\nReproducibility Check: 5\nBlind Review Prep: 34\nCitation Cleanup: 20\nSupplement Preparation: 5\nArtifact Review: 11\nReference Audit: 12\nResponse Letter Drafting: 16\nTable Assembly: 0\nTranscription Review: 34\nRevision Execution: 16\nStorage Audit: 22\nSurvey Deployment: 6\nProgram Authorization: 0\nFinal Submission: 58\nInterrater Check: 24\nStudy Registration: 35\nManuscript Proofing: 30\nFinal Archive Prep: 32\nDataset Card Review: 5\nCode Packaging: 6\nTalk Outline Review: 12\nData Transfer Review: 34\nVersion Freeze: 24\nCoding Round: 15\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 4074,
+  "output_tokens": 14794,
+  "thinking_tokens": 14566,
+  "cache_read_tokens": 8226,
+  "total_tokens": 18868
+ },
+ "latency_s": 107.8,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Participant Follow-Up: 25\nAppendix Drafting: 0\nMethods Audit: 39\nPoster Preparation: 16\nPreanalysis Review: 40\nOutcome Review: 48\nAblation Review: 0\nGrant Reporting: 15\nReproducibility Check: 5\nBlind Review Prep: 34\nCitation Cleanup: 20\nSupplement Preparation: 5\nArtifact Review: 11\nReference Audit: 12\nResponse Letter Drafting: 16\nTable Assembly: 0\nTranscription Review: 34\nRevision Execution: 16\nStorage Audit: 22\nSurvey Deployment: 6\nProgram Authorization: 0\nFinal Submission: 58\nInterrater Check: 24\nStudy Registration: 35\nManuscript Proofing: 30\nFinal Archive Prep: 32\nDataset Card Review: 5\nCode Packaging: 6\nTalk Outline Review: 12\nData Transfer Review: 34\nVersion Freeze: 24\nCoding Round: 15\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=58 makespan=58 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

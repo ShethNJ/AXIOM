@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-364",
+ "prompt_chars": 7726,
+ "prompt_sha256": "3e240be1ae4f6dba",
+ "started": "2026-12-06T23:30:36+0530",
+ "raw_output": "Scene Parkside step 1: start=14\nScene Parkside step 2: start=163\nScene Parkside step 3: start=214\nScene Parkside step 4: start=281\nScene Parkside step 5: start=473\nScene Walden step 1: start=350\nScene Walden step 2: start=425\nScene Walden step 3: start=488\nScene Walden step 4: start=556\nScene Walden step 5: start=639\nScene Garden step 1: start=257\nScene Garden step 2: start=304\nScene Garden step 3: start=317\nScene Garden step 4: start=346\nScene Garden step 5: start=539\nScene Ironwood step 1: start=0\nScene Ironwood step 2: start=80\nScene Ironwood step 3: start=177\nScene Ironwood step 4: start=260\nScene Ironwood step 5: start=401\nScene Hillside step 1: start=434\nScene Hillside step 2: start=537\nScene Hillside step 3: start=588\nScene Hillside step 4: start=618\nScene Hillside step 5: start=707\nScene Timberline step 1: start=294\nScene Timberline step 2: start=307\nScene Timberline step 3: start=412\nScene Timberline step 4: start=504\nScene Timberline step 5: start=594\nScene Brookfield step 1: start=379\nScene Brookfield step 2: start=588\nScene Brookfield step 3: start=858\nScene Brookfield step 4: start=937\nScene Brookfield step 5: start=1042\nScene Harrison step 1: start=0\nScene Harrison step 2: start=82\nScene Harrison step 3: start=188\nScene Harrison step 4: start=288\nScene Harrison step 5: start=1078\nScene Oakmont step 1: start=307\nScene Oakmont step 2: start=350\nScene Oakmont step 3: start=435\nScene Oakmont step 4: start=723\nScene Oakmont step 5: start=781\nScene Lexington step 1: start=76\nScene Lexington step 2: start=102\nScene Lexington step 3: start=163\nScene Lexington step 4: start=801\nScene Lexington step 5: start=884\nScene Concord step 1: start=660\nScene Concord step 2: start=868\nScene Concord step 3: start=942\nScene Concord step 4: start=1030\nScene Concord step 5: start=1099\nScene Riverbend step 1: start=777\nScene Riverbend step 2: start=858\nScene Riverbend step 3: start=929\nScene Riverbend step 4: start=940\nScene Riverbend step 5: start=1032\nScene Rosewood step 1: start=2\nScene Rosewood step 2: start=152\nScene Rosewood step 3: start=203\nScene Rosewood step 4: start=232\nScene Rosewood step 5: start=1103\nScene Greenfield step 1: start=317\nScene Greenfield step 2: start=464\nScene Greenfield step 3: start=634\nScene Greenfield step 4: start=707\nScene Greenfield step 5: start=853\nScene Dalton step 1: start=45\nScene Dalton step 2: start=209\nScene Dalton step 3: start=353\nScene Dalton step 4: start=929\nScene Dalton step 5: start=1026\nScene Hudson step 1: start=686\nScene Hudson step 2: start=810\nScene Hudson step 3: start=850\nScene Hudson step 4: start=1030\nScene Hudson step 5: start=1054\nScene Glenwood step 1: start=129\nScene Glenwood step 2: start=246\nScene Glenwood step 3: start=261\nScene Glenwood step 4: start=300\nScene Glenwood step 5: start=509\nScene Trenton step 1: start=503\nScene Trenton step 2: start=599\nScene Trenton step 3: start=769\nScene Trenton step 4: start=805\nScene Trenton step 5: start=896\nScene Briarwood step 1: start=0\nScene Briarwood step 2: start=76\nScene Briarwood step 3: start=219\nScene Briarwood step 4: start=942\nScene Briarwood step 5: start=1075\nScene Hamilton step 1: start=549\nScene Hamilton step 2: start=662\nScene Hamilton step 3: start=746\nScene Hamilton step 4: start=837\nScene Hamilton step 5: start=1101\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 4278,
+  "output_tokens": 45594,
+  "thinking_tokens": 44362,
+  "cache_read_tokens": 8086,
+  "total_tokens": 49872
+ },
+ "latency_s": 306.8,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Scene Parkside step 1: start=14\nScene Parkside step 2: start=163\nScene Parkside step 3: start=214\nScene Parkside step 4: start=281\nScene Parkside step 5: start=473\nScene Walden step 1: start=350\nScene Walden step 2: start=425\nScene Walden step 3: start=488\nScene Walden step 4: start=556\nScene Walden step 5: start=639\nScene Garden step 1: start=257\nScene Garden step 2: start=304\nScene Garden step 3: start=317\nScene Garden step 4: start=346\nScene Garden step 5: start=539\nScene Ironwood step 1: start=0\nScene Ironwood step 2: start=80\nScene Ironwood step 3: start=177\nScene Ironwood step 4: start=260\nScene Ironwood step 5: start=401\nScene Hillside step 1: start=434\nScene Hillside step 2: start=537\nScene Hillside step 3: start=588\nScene Hillside step 4: start=618\nScene Hillside step 5: start=707\nScene Timberline step 1: start=294\nScene Timberline step 2: start=307\nScene Timberline step 3: start=412\nScene Timberline step 4: start=504\nScene Timberline step 5: start=594\nScene Brookfield step 1: start=379\nScene Brookfield step 2: start=588\nScene Brookfield step 3: start=858\nScene Brookfield step 4: start=937\nScene Brookfield step 5: start=1042\nScene Harrison step 1: start=0\nScene Harrison step 2: start=82\nScene Harrison step 3: start=188\nScene Harrison step 4: start=288\nScene Harrison step 5: start=1078\nScene Oakmont step 1: start=307\nScene Oakmont step 2: start=350\nScene Oakmont step 3: start=435\nScene Oakmont step 4: start=723\nScene Oakmont step 5: start=781\nScene Lexington step 1: start=76\nScene Lexington step 2: start=102\nScene Lexington step 3: start=163\nScene Lexington step 4: start=801\nScene Lexington step 5: start=884\nScene Concord step 1: start=660\nScene Concord step 2: start=868\nScene Concord step 3: start=942\nScene Concord step 4: start=1030\nScene Concord step 5: start=1099\nScene Riverbend step 1: start=777\nScene Riverbend step 2: start=858\nScene Riverbend step 3: start=929\nScene Riverbend step 4: start=940\nScene Riverbend step 5: start=1032\nScene Rosewood step 1: start=2\nScene Rosewood step 2: start=152\nScene Rosewood step 3: start=203\nScene Rosewood step 4: start=232\nScene Rosewood step 5: start=1103\nScene Greenfield step 1: start=317\nScene Greenfield step 2: start=464\nScene Greenfield step 3: start=634\nScene Greenfield step 4: start=707\nScene Greenfield step 5: start=853\nScene Dalton step 1: start=45\nScene Dalton step 2: start=209\nScene Dalton step 3: start=353\nScene Dalton step 4: start=929\nScene Dalton step 5: start=1026\nScene Hudson step 1: start=686\nScene Hudson step 2: start=810\nScene Hudson step 3: start=850\nScene Hudson step 4: start=1030\nScene Hudson step 5: start=1054\nScene Glenwood step 1: start=129\nScene Glenwood step 2: start=246\nScene Glenwood step 3: start=261\nScene Glenwood step 4: start=300\nScene Glenwood step 5: start=509\nScene Trenton step 1: start=503\nScene Trenton step 2: start=599\nScene Trenton step 3: start=769\nScene Trenton step 4: start=805\nScene Trenton step 5: start=896\nScene Briarwood step 1: start=0\nScene Briarwood step 2: start=76\nScene Briarwood step 3: start=219\nScene Briarwood step 4: start=942\nScene Briarwood step 5: start=1075\nScene Hamilton step 1: start=549\nScene Hamilton step 2: start=662\nScene Hamilton step 3: start=746\nScene Hamilton step 4: start=837\nScene Hamilton step 5: start=1101\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.022317596566523604
+  },
+  "detail": "JSPLib bks=1165 makespan=1191 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

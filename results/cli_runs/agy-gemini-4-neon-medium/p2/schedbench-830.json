@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-830",
+ "prompt_chars": 11021,
+ "prompt_sha256": "b6b5bf325e289bfa",
+ "started": "2026-12-07T00:29:06+0530",
+ "raw_output": "Effects Compositing: 9\nSound Mix Prep: 0\nSchedule Lock: 8\nVendor Coordination: 16\nEquipment Calibration: 37\nShot Planning: 35\nArchive Export: 0\nTrailer Assembly: 10\nQC Playback: 0\nPrint Mastering: 33\nStage Setup: 35\nMarketing Still Review: 1\nFinal Delivery: 41\nDistribution Handoff: 23\nInitial Greenlight: 0\nCrew Briefing: 27\nReshoot Coordination: 20\nRights Verification: 27\nFoley Session: 0\nAsset Ingest: 6\nDelivery Format Check: 1\nSubtitle Timing: 15\nProduction Briefing: 14\nContract Finalization: 33\nMetadata Review: 11\nPickup Planning: 9\nTitle Sequence Prep: 16\nBackup Validation: 11\nScript Clearance: 25\nFestival Cut Review: 16\nMusic Spotting: 2\nEquipment Return: 27\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 4553,
+  "output_tokens": 26474,
+  "thinking_tokens": 26248,
+  "cache_read_tokens": 8092,
+  "total_tokens": 31027
+ },
+ "latency_s": 183.2,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Effects Compositing: 9\nSound Mix Prep: 0\nSchedule Lock: 8\nVendor Coordination: 16\nEquipment Calibration: 37\nShot Planning: 35\nArchive Export: 0\nTrailer Assembly: 10\nQC Playback: 0\nPrint Mastering: 33\nStage Setup: 35\nMarketing Still Review: 1\nFinal Delivery: 41\nDistribution Handoff: 23\nInitial Greenlight: 0\nCrew Briefing: 27\nReshoot Coordination: 20\nRights Verification: 27\nFoley Session: 0\nAsset Ingest: 6\nDelivery Format Check: 1\nSubtitle Timing: 15\nProduction Briefing: 14\nContract Finalization: 33\nMetadata Review: 11\nPickup Planning: 9\nTitle Sequence Prep: 16\nBackup Validation: 11\nScript Clearance: 25\nFestival Cut Review: 16\nMusic Spotting: 2\nEquipment Return: 27\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=41 makespan=41 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

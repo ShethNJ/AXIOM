@@ -23,5 +23,16 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Scene Franklin step 1: start=0\nScene Franklin step 2: start=61\nScene Franklin step 3: start=294\nScene Franklin step 4: start=503\nScene Franklin step 5: start=594\nScene Carlton step 1: start=0\nScene Carlton step 2: start=19\nScene Carlton step 3: start=30\nScene Carlton step 4: start=398\nScene Carlton step 5: start=510\nScene Grant step 1: start=19\nScene Grant step 2: start=33\nScene Grant step 3: start=113\nScene Grant step 4: start=202\nScene Grant step 5: start=419\nScene Pleasant step 1: start=303\nScene Pleasant step 2: start=437\nScene Pleasant step 3: start=503\nScene Pleasant step 4: start=510\nScene Pleasant step 5: start=517\nScene Millbrook step 1: start=33\nScene Millbrook step 2: start=107\nScene Millbrook step 3: start=113\nScene Millbrook step 4: start=251\nScene Millbrook step 5: start=491\nScene Lakeview step 1: start=30\nScene Lakeview step 2: start=155\nScene Lakeview step 3: start=175\nScene Lakeview step 4: start=251\nScene Lakeview step 5: start=397\nScene Springfield step 1: start=229\nScene Springfield step 2: start=309\nScene Springfield step 3: start=416\nScene Springfield step 4: start=476\nScene Springfield step 5: start=594\nScene Oakwood step 1: start=78\nScene Oakwood step 2: start=166\nScene Oakwood step 3: start=266\nScene Oakwood step 4: start=339\nScene Oakwood step 5: start=439\nScene Kingston step 1: start=0\nScene Kingston step 2: start=96\nScene Kingston step 3: start=108\nScene Kingston step 4: start=170\nScene Kingston step 5: start=386\nScene Westport step 1: start=175\nScene Westport step 2: start=229\nScene Westport step 3: start=235\nScene Westport step 4: start=294\nScene Westport step 5: start=328\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.022033898305084745
+  },
+  "detail": "JSPLib bks=590 makespan=603 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
 }

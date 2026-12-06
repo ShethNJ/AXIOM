@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-801",
+ "prompt_chars": 10182,
+ "prompt_sha256": "bc66b38226ce8ee7",
+ "started": "2026-12-07T00:53:57+0530",
+ "raw_output": "Rebar Assembly: 20\nExcavation Prep: 11\nSafety Walkthrough: 26\nSystems Rough-In: 3\nEnvelope Installation: 0\nInterior Fit-Out: 19\nStructural Steel Delivery: 20\nFixture Installation: 42\nClient Inspection: 20\nCommissioning Prep: 12\nMaterial Staging: 20\nFormwork Setup: 26\nPunch List Review: 3\nConcrete Pour Scheduling: 28\nRoofing Prep: 36\nDoor Frame Prep: 40\nSite Notice to Proceed: 0\nDrywall Staging: 49\nMobilization Planning: 7\nCloseout Packaging: 27\nFlooring Prep: 32\nDeck Installation: 27\nElectrical Panel Setup: 61\nUtility Marking: 27\nCrane Coordination: 19\nFinal Handover: 70\nStructural Framing: 0\nInspection Coordination: 11\nFacade Layout: 36\nCeiling Grid Layout: 52\nWindow Installation: 26\nSprinkler Layout: 52\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 4113,
+  "output_tokens": 14226,
+  "thinking_tokens": 13984,
+  "cache_read_tokens": 8226,
+  "total_tokens": 18339
+ },
+ "latency_s": 107.8,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Rebar Assembly: 20\nExcavation Prep: 11\nSafety Walkthrough: 26\nSystems Rough-In: 3\nEnvelope Installation: 0\nInterior Fit-Out: 19\nStructural Steel Delivery: 20\nFixture Installation: 42\nClient Inspection: 20\nCommissioning Prep: 12\nMaterial Staging: 20\nFormwork Setup: 26\nPunch List Review: 3\nConcrete Pour Scheduling: 28\nRoofing Prep: 36\nDoor Frame Prep: 40\nSite Notice to Proceed: 0\nDrywall Staging: 49\nMobilization Planning: 7\nCloseout Packaging: 27\nFlooring Prep: 32\nDeck Installation: 27\nElectrical Panel Setup: 61\nUtility Marking: 27\nCrane Coordination: 19\nFinal Handover: 70\nStructural Framing: 0\nInspection Coordination: 11\nFacade Layout: 36\nCeiling Grid Layout: 52\nWindow Installation: 26\nSprinkler Layout: 52\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=70 makespan=70 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

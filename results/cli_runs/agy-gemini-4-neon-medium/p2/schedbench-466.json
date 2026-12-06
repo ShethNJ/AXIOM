@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-466",
+ "prompt_chars": 11873,
+ "prompt_sha256": "ce6187d22ac637bf",
+ "started": "2026-12-06T23:32:17+0530",
+ "raw_output": "Sound Mix Prep: 0\nTrailer Assembly: 13\nFinal Delivery: 58\nPrincipal Photography: 48\nAsset Ingest: 25\nVendor Coordination: 18\nMusic Spotting: 0\nSubtitle Timing: 15\nDistribution Handoff: 42\nScript Clearance: 30\nPrint Mastering: 29\nInitial Greenlight: 0\nCrew Briefing: 27\nMarketing Still Review: 36\nArchive Export: 28\nContract Finalization: 49\nBackup Validation: 10\nEffects Compositing: 10\nSchedule Lock: 45\nFestival Cut Review: 27\nShot Planning: 41\nEquipment Return: 30\nRights Verification: 9\nEquipment Calibration: 51\nQC Playback: 34\nPickup Planning: 17\nMetadata Review: 0\nProduction Briefing: 13\nReshoot Coordination: 40\nDelivery Format Check: 25\nStage Setup: 50\nTitle Sequence Prep: 10\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 4617,
+  "output_tokens": 32255,
+  "thinking_tokens": 32023,
+  "cache_read_tokens": 8226,
+  "total_tokens": 36872
+ },
+ "latency_s": 218.4,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Sound Mix Prep: 0\nTrailer Assembly: 13\nFinal Delivery: 58\nPrincipal Photography: 48\nAsset Ingest: 25\nVendor Coordination: 18\nMusic Spotting: 0\nSubtitle Timing: 15\nDistribution Handoff: 42\nScript Clearance: 30\nPrint Mastering: 29\nInitial Greenlight: 0\nCrew Briefing: 27\nMarketing Still Review: 36\nArchive Export: 28\nContract Finalization: 49\nBackup Validation: 10\nEffects Compositing: 10\nSchedule Lock: 45\nFestival Cut Review: 27\nShot Planning: 41\nEquipment Return: 30\nRights Verification: 9\nEquipment Calibration: 51\nQC Playback: 34\nPickup Planning: 17\nMetadata Review: 0\nProduction Briefing: 13\nReshoot Coordination: 40\nDelivery Format Check: 25\nStage Setup: 50\nTitle Sequence Prep: 10\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=58 makespan=58 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}
