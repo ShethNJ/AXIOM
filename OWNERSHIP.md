@@ -41,3 +41,19 @@
 - wUI-shell (design system + shell + priority pages): web/package.json, web/package-lock.json, web/*.config.*, web/tsconfig*.json, web/index.html, web/DESIGN.md, web/src/{main.tsx,App.tsx,router.tsx}, web/src/components/**, web/src/lib/**, web/src/api/**, web/src/styles/**, web/src/pages/{control-tower,decision,judge}/**, web/public/** (except replay fixtures, written only by `cpath.api record`).
 - wUI-pages: web/src/pages/{workspace,evidence,research,activity}/** (uses shell components; requests new shared components from wUI-shell via H1).
 - wUI-test: web/tests/**, web/e2e/**, web/playwright.config.ts, web/vitest.config.ts, tests/test_web*.py.
+
+## OPT wave (H1, 2026-12-07): genuine scheduling optimisation (user directive after interim SCHEDBench)
+Shared contract (H1 only): cpath/engine/opt/model.py, cpath/engine/opt/dispatch.py, cpath/engine/opt/__init__.py,
+tests/test_opt_contract.py, pyproject.toml (ortools>=9.15 added).
+- wOPT-A jobshop (C:/dev/wt/opt-jobshop, w/opt-jobshop): cpath/engine/opt/jobshop.py, cpath/engine/opt/heuristics.py,
+  tests/test_opt_jobshop.py
+- wOPT-B rcpsp (C:/dev/wt/opt-rcpsp, w/opt-rcpsp): cpath/engine/opt/rcpsp.py, cpath/engine/opt/construction.py
+  (ProjectState -> SchedProblem), cpath/engine/scheduler.py (CP-SAT path for unsupported_scale; existing behaviour
+  kept), tests/test_opt_rcpsp.py, tests/test_scheduler*.py additions
+- wOPT-C integrity (C:/dev/wt/sched-integrity, w/sched-integrity): bench/public/schedbench.py, bench/public/rcpsp.py,
+  bench/public/schedbench_v2.py (new), bench/public/SCHEDBENCH_V2_PROTOCOL.md (new), bench/public/data/schedbench_v2/**,
+  tests/test_schedbench_v2.py. The official/our checker semantics stay unchanged.
+- wOPT-D verify (C:/dev/wt/sched-verify, w/sched-verify): gen/sched_ref.py (independent; must not import cpath.engine.opt
+  or bench.public parsers' solvers), tests/test_sched_ref.py, tests/test_opt_adversarial.py
+- wOPT-E perf (C:/dev/wt/sched-perf, w/sched-perf): bench/sched_perf/**, results/sched_perf/**,
+  research/sched_perf.md, research/sddl.md

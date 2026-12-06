@@ -1,0 +1,37 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-821",
+ "prompt_chars": 22036,
+ "prompt_sha256": "7c8ccf90bc440993",
+ "started": "2026-12-06T23:28:20+0530",
+ "raw_output": "Cache Warmup Plan: 47\nSchema Review: 33\nSearch Index Refresh: 57\nCustomer Rollout: 54\nServer Optimization: 24\nPermission Mapping: 38\nData Backfill: 61\nReadiness Signoff: 16\nRelease Branch Prep: 15\nCutover Planning: 55\nRelease Notes Drafting: 36\nProject Kickoff: 0\nOn-Call Briefing: 0\nObservability Review: 15\nAlert Tuning: 41\nAPI Documentation: 23\nIntegration Testing: 37\nBilling Check: 5\nPost-Launch Review: 22\nFrontend Polish: 54\nSecrets Rotation: 12\nMigration Dry Run: 41\nDependency Upgrade Review: 51\nRunbook Drafting: 0\nRegression Sweep: 41\nAccessibility Review: 53\nEntitlement Review: 5\nLoad Testing: 27\nAPI Contract Review: 39\nWebhook Validation: 49\nSecurity Audit: 51\nLaunch Signoff: 65\nDeployment Preparation: 6\nBackend Stabilization: 64\nFeature Flag Setup: 50\nConfig Cleanup: 17\nAccess Review: 61\nLocalization Pass: 57\nBug Bash: 31\nQA Triage: 11\nDatabase Migration: 12\nData Validation: 34\nRelease Coordination: 28\nCustomer Messaging: 5\nAnalytics Instrumentation: 24\nStaging Refresh: 6\nLatency Review: 22\nLaunch Readiness Review: 37\nIncident Review: 7\nMonitoring Setup: 41\nLoad Balancer Review: 6\nSmoke Test Review: 22\nQueue Verification: 46\nSupport Training: 9\nExperiment Review: 21\nCapacity Check: 7\nIncident Drill: 12\nInfra Provisioning: 49\nService Hardening: 6\nDashboard Setup: 42\nUser Manual Drafting: 43\nRollback Planning: 0\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 14397,
+  "output_tokens": 26892,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 41289
+ },
+ "latency_s": 219.6,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Cache Warmup Plan: 47\nSchema Review: 33\nSearch Index Refresh: 57\nCustomer Rollout: 54\nServer Optimization: 24\nPermission Mapping: 38\nData Backfill: 61\nReadiness Signoff: 16\nRelease Branch Prep: 15\nCutover Planning: 55\nRelease Notes Drafting: 36\nProject Kickoff: 0\nOn-Call Briefing: 0\nObservability Review: 15\nAlert Tuning: 41\nAPI Documentation: 23\nIntegration Testing: 37\nBilling Check: 5\nPost-Launch Review: 22\nFrontend Polish: 54\nSecrets Rotation: 12\nMigration Dry Run: 41\nDependency Upgrade Review: 51\nRunbook Drafting: 0\nRegression Sweep: 41\nAccessibility Review: 53\nEntitlement Review: 5\nLoad Testing: 27\nAPI Contract Review: 39\nWebhook Validation: 49\nSecurity Audit: 51\nLaunch Signoff: 65\nDeployment Preparation: 6\nBackend Stabilization: 64\nFeature Flag Setup: 50\nConfig Cleanup: 17\nAccess Review: 61\nLocalization Pass: 57\nBug Bash: 31\nQA Triage: 11\nDatabase Migration: 12\nData Validation: 34\nRelease Coordination: 28\nCustomer Messaging: 5\nAnalytics Instrumentation: 24\nStaging Refresh: 6\nLatency Review: 22\nLaunch Readiness Review: 37\nIncident Review: 7\nMonitoring Setup: 41\nLoad Balancer Review: 6\nSmoke Test Review: 22\nQueue Verification: 46\nSupport Training: 9\nExperiment Review: 21\nCapacity Check: 7\nIncident Drill: 12\nInfra Provisioning: 49\nService Hardening: 6\nDashboard Setup: 42\nUser Manual Drafting: 43\nRollback Planning: 0\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "RCPSP-SM bks=65 makespan=None precedence 'Secrets Rotation' -> 'Capacity Check' (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

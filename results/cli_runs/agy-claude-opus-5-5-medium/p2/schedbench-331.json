@@ -1,0 +1,27 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-331",
+ "prompt_chars": 24593,
+ "prompt_sha256": "818467d3d3c4162e",
+ "started": "2026-12-07T00:04:36+0530",
+ "raw_output": "Interior Fit-Out: 0\nNorth Electrical Panel Setup: 80\nNorth Deck Installation: 67\nDelivery Coordination: 37\nCommissioning Prep: 9\nNorth Sprinkler Layout: 76\nSafety Walkthrough: 2\nUtility Marking: 28\nNorth Excavation Prep: 71\nNorth Utility Marking: 50\nConcrete Pour Scheduling: 2\nNorth Client Inspection: 62\nPunch Walk Prep: 28\nSealant Review: 25\nElectrical Panel Setup: 2\nNorth Mobilization Planning: 44\nCeiling Grid Layout: 20\nNorth Closeout Packaging: 62\nNorth Formwork Setup: 70\nConduit Routing: 28\nFoundation Layout: 41\nGround Preparation: 57\nSprinkler Layout: 25\nCrane Coordination: 36\nNorth Rebar Assembly: 70\nDeficiency Review: 42\nStructural Steel Delivery: 28\nMaterial Staging: 6\nNorth Ceiling Grid Layout: 75\nClient Inspection: 17\nNorth Fixture Installation: 69\nInsulation Review: 21\nEnvelope Installation: 0\nExcavation Prep: 12\nCloseout Packaging: 19\nWarranty Package Review: 32\nFixture Installation: 23\nNorth Mechanical Duct Prep: 86\nNorth Flooring Prep: 84\nPunch List Review: 9\nSubcontractor Briefing: 17\nStructural Framing: 60\nFormwork Setup: 12\nNorth Interior Fit-Out: 67\nNorth Envelope Installation: 41\nEquipment Placement: 35\nDoor Frame Prep: 39\nRebar Assembly: 8\nWindow Installation: 34\nTemporary Power Review: 46\nFlooring Prep: 8\nSystems Rough-In: 56\nNorth Window Installation: 70\nTraffic Control Setup: 55\nAs-Built Compilation: 12\nNorth Safety Walkthrough: 50\nFinal Cleaning Review: 41\nCloseout Audit: 48\nSite Notice to Proceed: 0\nMaterial Receiving: 25\nMobilization Planning: 10\nMechanical Duct Prep: 19\nNorth Structural Steel Delivery: 70\nNorth Crane Coordination: 75\nNorth Facade Layout: 77\nSite Survey: 9\nNorth Drywall Staging: 76\nNorth Material Staging: 55\nWaste Removal Planning: 25\nNorth Inspection Coordination: 56\nNorth Commissioning Prep: 60\nDeck Installation: 32\nNorth Door Frame Prep: 75\nRoofing Prep: 17\nPermit Review: 6\ncoordination: 43\nTurnover Meeting: 51\nWeather Protection Setup: 43\nNorth Concrete Pour Scheduling: 45\nPainting Prep: 25\nFinal Handover: 95\nDrywall Staging: 2\nOwner Orientation: 32\nFinish Carpentry: 0\nInspection Coordination: 0\nNorth Roofing Prep: 66\nControl System Check: 50\nFacade Layout: 0\nNorth Conduit Routing: 84\nTesting Coordination: 21\nNorth Punch List Review: 60\nPipe Installation: 44\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 14935,
+  "output_tokens": 69603,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 84538
+ },
+ "latency_s": 602.0,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok"
+}

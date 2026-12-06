@@ -1,0 +1,38 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-923",
+ "prompt_chars": 7335,
+ "prompt_sha256": "de5e8f8ccd4a981f",
+ "started": "2026-12-06T23:22:25+0530",
+ "raw_output": "Crew Ridgefield step 1: start=413\nCrew Ridgefield step 2: start=468\nCrew Ridgefield step 3: start=542\nCrew Ridgefield step 4: start=587\nCrew Ridgefield step 5: start=610\nCrew Ridgefield step 6: start=686\nCrew Ridgefield step 7: start=718\nCrew Ridgefield step 8: start=753\nCrew Ridgefield step 9: start=836\nCrew Ridgefield step 10: start=901\nCrew Meadow step 1: start=350\nCrew Meadow step 2: start=413\nCrew Meadow step 3: start=456\nCrew Meadow step 4: start=527\nCrew Meadow step 5: start=545\nCrew Meadow step 6: start=587\nCrew Meadow step 7: start=683\nCrew Meadow step 8: start=759\nCrew Meadow step 9: start=816\nCrew Meadow step 10: start=880\nCrew Fairview step 1: start=50\nCrew Fairview step 2: start=138\nCrew Fairview step 3: start=173\nCrew Fairview step 4: start=222\nCrew Fairview step 5: start=280\nCrew Fairview step 6: start=342\nCrew Fairview step 7: start=448\nCrew Fairview step 8: start=506\nCrew Fairview step 9: start=535\nCrew Fairview step 10: start=670\nCrew Holbrook step 1: start=12\nCrew Holbrook step 2: start=54\nCrew Holbrook step 3: start=220\nCrew Holbrook step 4: start=275\nCrew Holbrook step 5: start=518\nCrew Holbrook step 6: start=535\nCrew Holbrook step 7: start=600\nCrew Holbrook step 8: start=705\nCrew Holbrook step 9: start=762\nCrew Holbrook step 10: start=779\nCrew Greenwood step 1: start=125\nCrew Greenwood step 2: start=275\nCrew Greenwood step 3: start=330\nCrew Greenwood step 4: start=610\nCrew Greenwood step 5: start=704\nCrew Greenwood step 6: start=750\nCrew Greenwood step 7: start=829\nCrew Greenwood step 8: start=863\nCrew Greenwood step 9: start=968\nCrew Greenwood step 10: start=976\nCrew Dover step 1: start=29\nCrew Dover step 2: start=77\nCrew Dover step 3: start=133\nCrew Dover step 4: start=342\nCrew Dover step 5: start=436\nCrew Dover step 6: start=506\nCrew Dover step 7: start=627\nCrew Dover step 8: start=647\nCrew Dover step 9: start=670\nCrew Dover step 10: start=714\nCrew Madison step 1: start=5\nCrew Madison step 2: start=29\nCrew Madison step 3: start=86\nCrew Madison step 4: start=133\nCrew Madison step 5: start=186\nCrew Madison step 6: start=280\nCrew Madison step 7: start=351\nCrew Madison step 8: start=440\nCrew Madison step 9: start=515\nCrew Madison step 10: start=612\nCrew Arbor step 1: start=0\nCrew Arbor step 2: start=5\nCrew Arbor step 3: start=12\nCrew Arbor step 4: start=86\nCrew Arbor step 5: start=114\nCrew Arbor step 6: start=186\nCrew Arbor step 7: start=247\nCrew Arbor step 8: start=256\nCrew Arbor step 9: start=309\nCrew Arbor step 10: start=351\nCrew Belmont step 1: start=316\nCrew Belmont step 2: start=350\nCrew Belmont step 3: start=545\nCrew Belmont step 4: start=587\nCrew Belmont step 5: start=593\nCrew Belmont step 6: start=712\nCrew Belmont step 7: start=814\nCrew Belmont step 8: start=912\nCrew Belmont step 9: start=953\nCrew Belmont step 10: start=976\nCrew Woodland step 1: start=0\nCrew Woodland step 2: start=138\nCrew Woodland step 3: start=436\nCrew Woodland step 4: start=518\nCrew Woodland step 5: start=542\nCrew Woodland step 6: start=612\nCrew Woodland step 7: start=627\nCrew Woodland step 8: start=714\nCrew Woodland step 9: start=779\nCrew Woodland step 10: start=829\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 10116,
+  "output_tokens": 33976,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 44092
+ },
+ "latency_s": 320.6,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Crew Ridgefield step 1: start=413\nCrew Ridgefield step 2: start=468\nCrew Ridgefield step 3: start=542\nCrew Ridgefield step 4: start=587\nCrew Ridgefield step 5: start=610\nCrew Ridgefield step 6: start=686\nCrew Ridgefield step 7: start=718\nCrew Ridgefield step 8: start=753\nCrew Ridgefield step 9: start=836\nCrew Ridgefield step 10: start=901\nCrew Meadow step 1: start=350\nCrew Meadow step 2: start=413\nCrew Meadow step 3: start=456\nCrew Meadow step 4: start=527\nCrew Meadow step 5: start=545\nCrew Meadow step 6: start=587\nCrew Meadow step 7: start=683\nCrew Meadow step 8: start=759\nCrew Meadow step 9: start=816\nCrew Meadow step 10: start=880\nCrew Fairview step 1: start=50\nCrew Fairview step 2: start=138\nCrew Fairview step 3: start=173\nCrew Fairview step 4: start=222\nCrew Fairview step 5: start=280\nCrew Fairview step 6: start=342\nCrew Fairview step 7: start=448\nCrew Fairview step 8: start=506\nCrew Fairview step 9: start=535\nCrew Fairview step 10: start=670\nCrew Holbrook step 1: start=12\nCrew Holbrook step 2: start=54\nCrew Holbrook step 3: start=220\nCrew Holbrook step 4: start=275\nCrew Holbrook step 5: start=518\nCrew Holbrook step 6: start=535\nCrew Holbrook step 7: start=600\nCrew Holbrook step 8: start=705\nCrew Holbrook step 9: start=762\nCrew Holbrook step 10: start=779\nCrew Greenwood step 1: start=125\nCrew Greenwood step 2: start=275\nCrew Greenwood step 3: start=330\nCrew Greenwood step 4: start=610\nCrew Greenwood step 5: start=704\nCrew Greenwood step 6: start=750\nCrew Greenwood step 7: start=829\nCrew Greenwood step 8: start=863\nCrew Greenwood step 9: start=968\nCrew Greenwood step 10: start=976\nCrew Dover step 1: start=29\nCrew Dover step 2: start=77\nCrew Dover step 3: start=133\nCrew Dover step 4: start=342\nCrew Dover step 5: start=436\nCrew Dover step 6: start=506\nCrew Dover step 7: start=627\nCrew Dover step 8: start=647\nCrew Dover step 9: start=670\nCrew Dover step 10: start=714\nCrew Madison step 1: start=5\nCrew Madison step 2: start=29\nCrew Madison step 3: start=86\nCrew Madison step 4: start=133\nCrew Madison step 5: start=186\nCrew Madison step 6: start=280\nCrew Madison step 7: start=351\nCrew Madison step 8: start=440\nCrew Madison step 9: start=515\nCrew Madison step 10: start=612\nCrew Arbor step 1: start=0\nCrew Arbor step 2: start=5\nCrew Arbor step 3: start=12\nCrew Arbor step 4: start=86\nCrew Arbor step 5: start=114\nCrew Arbor step 6: start=186\nCrew Arbor step 7: start=247\nCrew Arbor step 8: start=256\nCrew Arbor step 9: start=309\nCrew Arbor step 10: start=351\nCrew Belmont step 1: start=316\nCrew Belmont step 2: start=350\nCrew Belmont step 3: start=545\nCrew Belmont step 4: start=587\nCrew Belmont step 5: start=593\nCrew Belmont step 6: start=712\nCrew Belmont step 7: start=814\nCrew Belmont step 8: start=912\nCrew Belmont step 9: start=953\nCrew Belmont step 10: start=976\nCrew Woodland step 1: start=0\nCrew Woodland step 2: start=138\nCrew Woodland step 3: start=436\nCrew Woodland step 4: start=518\nCrew Woodland step 5: start=542\nCrew Woodland step 6: start=612\nCrew Woodland step 7: start=627\nCrew Woodland step 8: start=714\nCrew Woodland step 9: start=779\nCrew Woodland step 10: start=829\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.10567296996662959
+  },
+  "detail": "JSPLib bks=899 makespan=994 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-857",
+ "prompt_chars": 11514,
+ "prompt_sha256": "e47e3f8960275427",
+ "started": "2026-12-06T23:27:46+0530",
+ "raw_output": "Final Delivery: 52\nEffects Compositing: 45\nSubtitle Timing: 46\nDialogue Cleanup: 21\nLens Package Check: 15\nCall Sheet Assembly: 22\nFinal Quality Review: 0\nArchiving and Logging: 0\nWardrobe Prep: 13\nGrip Rigging: 21\nCasting Review: 4\nFoley Session: 34\nInitial Greenlight: 0\nMusic Spotting: 47\nLocation Scouting: 5\nContinuity Logging: 34\nHair Styling Prep: 39\nCamera Positioning: 44\nStoryboard Revision: 9\nBlocking Review: 28\nSound Mix Prep: 40\nStunt Coordination: 24\nRehearsal Session: 21\nDailies Transfer: 39\nMakeup Scheduling: 23\nTitle Sequence Prep: 50\nSet Dressing: 12\nLighting Design: 10\nRelease Packaging: 2\nColor Grading: 0\nProp Coordination: 5\nADR Scheduling: 30\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 11003,
+  "output_tokens": 78758,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 89761
+ },
+ "latency_s": 727.1,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Final Delivery: 52\nEffects Compositing: 45\nSubtitle Timing: 46\nDialogue Cleanup: 21\nLens Package Check: 15\nCall Sheet Assembly: 22\nFinal Quality Review: 0\nArchiving and Logging: 0\nWardrobe Prep: 13\nGrip Rigging: 21\nCasting Review: 4\nFoley Session: 34\nInitial Greenlight: 0\nMusic Spotting: 47\nLocation Scouting: 5\nContinuity Logging: 34\nHair Styling Prep: 39\nCamera Positioning: 44\nStoryboard Revision: 9\nBlocking Review: 28\nSound Mix Prep: 40\nStunt Coordination: 24\nRehearsal Session: 21\nDailies Transfer: 39\nMakeup Scheduling: 23\nTitle Sequence Prep: 50\nSet Dressing: 12\nLighting Design: 10\nRelease Packaging: 2\nColor Grading: 0\nProp Coordination: 5\nADR Scheduling: 30\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "RCPSP-SM bks=50 makespan=None precedence 'Rehearsal Session' -> 'Dialogue Cleanup' (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

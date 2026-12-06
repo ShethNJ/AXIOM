@@ -23,5 +23,16 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Principal Photography: 0\nFinal Quality Review: 21\nDialogue Cleanup: 41\nRehearsal Session: 37\nCamera Positioning: 37\nRelease Packaging: 25\nLighting Design: 33\nColor Grading: 17\nLens Package Check: 18\nInitial Greenlight: 0\nProp Coordination: 23\nWardrobe Prep: 21\nContinuity Logging: 66\nVisual Cleanup: 10\nStunt Coordination: 59\nFinal Delivery: 81\nStoryboard Revision: 29\nMakeup Scheduling: 43\nFootage Review: 0\nGrip Rigging: 21\nLocation Scouting: 18\nFootage Rendering: 17\nHair Styling Prep: 49\nCasting Review: 9\nDailies Transfer: 49\nADR Scheduling: 72\nCall Sheet Assembly: 36\nSet Dressing: 29\nSound Capture: 0\nArchiving and Logging: 9\nEditorial Assembly: 9\nBlocking Review: 21\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=81 makespan=81 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
 }
