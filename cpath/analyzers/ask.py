@@ -43,6 +43,9 @@ def resolve(state: ProjectState, job: Optional[JobProgram]):
     return m, req, usd, fid, budget, policy
 
 
+APPROVAL_LATENCY_DAYS = 1  # every purchase / hold waits for a human approval (configurable here)
+
+
 class AskAnalyzer:
     name = "ask"
     description = ("Decide whether to act now, ask a question first (optionally reserving an expiring option), or "
@@ -60,7 +63,8 @@ class AskAnalyzer:
                                     f"delay_cost fact; the value of asking cannot be computed without it."))
         try:
             res = voi.rank_questions(state, m.id, usd, required_day=req,
-                                     max_usd=budget.max_usd if budget else None)
+                                     max_usd=budget.max_usd if budget else None,
+                                     approval_latency_days=APPROVAL_LATENCY_DAYS)
         except Exception as e:  # noqa: BLE001 - surfaced to a human, never swallowed silently
             return Envelope(run_id=new_run_id(), analyzer=self.name,
                             result={"milestone_id": m.id, "delay_cost_usd_per_day": usd},
@@ -82,6 +86,10 @@ class AskAnalyzer:
         srcs = [known[f].source for f in dict.fromkeys(fact_ids) if f in known]
         confs = [known[f].confidence for f in dict.fromkeys(fact_ids) if f in known]
         unsupported = [d for d in res["dont_chase"] if d["reason"] == "unsupported"]
+        unsupported += [{"question_id": x["question_id"],
+                         "detail": f"Monte Carlo posterior too thin (effective sample size {x['ess']:.0f} < "
+                                   f"{voi.MIN_ESS}); the weighted estimate is not reliable"}
+                        for x in res.get("belief", {}).get("low_ess", [])]
         return Envelope(
             run_id=new_run_id(), analyzer=self.name, result=res,
             sources=list({(s.doc_id, s.start, s.end): s for s in srcs}.values()),

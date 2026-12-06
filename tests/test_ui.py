@@ -120,11 +120,11 @@ def test_act1_shown_only_when_real(monkeypatch):
     f = Path(tempfile.mkdtemp(prefix="cpath-ui-")) / "act1.json"  # (pytest tmp_path is not writable on some Windows setups)
     monkeypatch.setattr(spend, "ACT1_PATH", f)
     f.write_text(json.dumps({"status": "PENDING: paste a real answer", "answer": None}), encoding="utf-8")
-    assert "A general model recommended" not in render_page(_envelopes(), _state())
+    assert "Recorded general-model answer" not in render_page(_envelopes(), _state())
     f.write_text(json.dumps({"status": "captured", "answer": "Air-freight the UPS <now>", "model": "m-1",
                              "date": "2026-12-06"}), encoding="utf-8")
     page = render_page(_envelopes(), _state())
-    assert "A general model recommended" in page and "Air-freight the UPS &lt;now&gt;" in page and "m-1" in page
+    assert "Recorded general-model answer" in page and "Air-freight the UPS &lt;now&gt;" in page and "m-1" in page
 
 
 def test_zero_impact_lever_in_best_plan_is_amber_not_red():
@@ -136,3 +136,27 @@ def test_zero_impact_lever_in_best_plan_is_amber_not_red():
     assert "UPS chain has +30 days float" in page  # reason text kept
     page = render_page(_envelopes(), _state())
     assert "ZERO-IMPACT" in page and "pays off in combination" not in page
+
+
+def test_act1_agreement_is_computed_not_asserted():
+    from cpath.ui.panels.spend import act1_agreement
+
+    d = {"recommended_options": [4, 5, 6],
+         "option_levers": {"1": "L-UPS-AIR", "4": "L-SWGR-CREW", "5": "L-SD-FAST", "6": "L-CS-FAST"}}
+    assert act1_agreement(d, {"L-SWGR-CREW", "L-SD-FAST", "L-CS-FAST"}) is True
+    assert act1_agreement({**d, "recommended_options": [1]}, {"L-SWGR-CREW", "L-SD-FAST", "L-CS-FAST"}) is False
+    assert act1_agreement({}, {"L-SD-FAST"}) is None
+
+
+def test_recorded_act1_matches_engine_plan():
+    """The committed recording (demo/act1_cached.json) vs the engine's certified plan, recomputed now."""
+    from cpath import registry
+    from cpath.ui.panels.spend import act1_agreement, load_act1
+
+    d = load_act1()
+    assert d is not None and d["status"] == "RECORDED"
+    from cpath.project import load_project
+
+    registry.load_plugins()
+    best = registry.ANALYZERS["recover"].run(load_project()).result["best_plan"]
+    assert act1_agreement(d, set(best["lever_ids"])) is True

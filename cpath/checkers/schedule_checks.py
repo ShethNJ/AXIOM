@@ -11,6 +11,15 @@ from cpath.registry import register_checker
 from cpath.schemas import ProjectState, Verdict
 
 
+def _price_on(lever, day: int) -> float:
+    """INTERFACES: price on day t = cost of the last cost_schedule entry with from_day <= t, else cost_usd."""
+    price = float(lever.cost_usd)
+    for from_day, cost in sorted(lever.cost_schedule or [], key=lambda e: e[0]):
+        if from_day <= day:
+            price = float(cost)
+    return price
+
+
 def _get(d, key):
     return d.get(key) if isinstance(d, dict) else getattr(d, key, None)
 
@@ -52,10 +61,12 @@ def check_budget(primitive, state: ProjectState, plan: dict) -> Verdict:
     unknown = [i for i in ids if i not in levers]
     if unknown:
         return Verdict(check="budget", passed=False, detail=f"unknown levers {unknown}")
-    own = sum(levers[i].cost_usd for i in ids)
+    day = state.today
+    own = sum(_price_on(levers[i], day) for i in ids)
     stated = p.get("cost_usd")
     if stated is not None and abs(float(stated) - own) > 0.005:
-        return Verdict(check="budget", passed=False, detail=f"stated cost ${float(stated):,.0f} != lever sum ${own:,.0f}")
+        return Verdict(check="budget", passed=False,
+                       detail=f"stated cost ${float(stated):,.0f} != lever prices on day {day} ${own:,.0f}")
     ok = own <= max_usd + 1e-9
     return Verdict(check="budget", passed=ok, detail=f"cost ${own:,.0f} {'<=' if ok else '>'} budget ${max_usd:,.0f}")
 

@@ -65,6 +65,16 @@ def render_ask(env: Envelope, state: ProjectState) -> str:
             f'{num("ask.act.nothing", act.get("nothing"), money(act.get("nothing")))} expected; delay cost '
             f'{num("ask.delay_cost_usd_per_day", r.get("delay_cost_usd_per_day"), money(r.get("delay_cost_usd_per_day")))}'
             f'/day at {num("ask.milestone_id", r.get("milestone_id"))}.</div>')
+    b = r.get("belief") or {}
+    if b:
+        head += (f'<div class="small">Belief: {esc(b.get("method"))} over '
+                 f'{num("ask.belief.scenarios", b.get("scenarios"))} scenarios; purchases execute '
+                 f'{num("ask.approval_latency_days", r.get("approval_latency_days"))} day(s) after approval; '
+                 f'decisions until day {num("ask.horizon_day", r.get("horizon_day"))}.</div>')
+    ts = r.get("two_step") or None
+    if ts:
+        head += (f'<div class="small">Two-step lookahead (for reference): '
+                 f'{num("ask.two_step.value", ts.get("value"), money(ts.get("value")))} expected.</div>')
     tbl = table(["#", "Question", "Cost", "Answer", "Expected cost if asked", "Net value"], rows, cls="levers")
     dc_rows = []
     for d in r.get("dont_chase") or []:
@@ -85,7 +95,7 @@ def render_ask(env: Envelope, state: ProjectState) -> str:
                  f'avoidable under {esc(c.get("recommended_policy"))}. {esc(c.get("note"))}</div>')
     return panel("Ask", "what to find out before spending", _decision_line(r, state) + head + tbl + dc + chase,
                  subtitle="Net value = expected cost of acting now − expected cost of asking first (incl. the "
-                          "question's cost). Exact enumeration over one uncertain activity at a time.")
+                          "question's cost), over the joint belief of every uncertain duration and factor.")
 
 
 def render_reserve(env: Envelope, state: ProjectState) -> str:
