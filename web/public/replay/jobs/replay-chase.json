@@ -1,0 +1,654 @@
+{
+ "job_id": "replay-chase",
+ "text": "Chase every submittal more than a week late",
+ "objective": "chase",
+ "status": "done",
+ "step": 21,
+ "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+ "program": {
+  "job_id": "job-641ee4fbda",
+  "raw_text": "Chase every submittal more than a week late",
+  "objective": "chase",
+  "constraints": [
+   {
+    "type": "contact_policy",
+    "rule": "all_overdue",
+    "overdue_days": 7
+   },
+   {
+    "type": "approval_required",
+    "action_kind": "send_email"
+   }
+  ],
+  "confidence": 1.0,
+  "compiler": "rules",
+  "sub_jobs": []
+ },
+ "steps": [
+  {
+   "n": 2,
+   "step": 1,
+   "kind": "init",
+   "detail": {
+    "submittals": 10,
+    "today": 0
+   }
+  },
+  {
+   "n": 3,
+   "step": 2,
+   "kind": "assess_risk",
+   "detail": {
+    "activities": 28,
+    "error": null
+   }
+  },
+  {
+   "n": 4,
+   "step": 3,
+   "kind": "plan",
+   "detail": {
+    "chases": [
+     "chase:SUB-SWGR-SD",
+     "chase:SUB-SWGR-CS",
+     "chase:SUB-XFMR",
+     "chase:SUB-BUSWAY",
+     "chase:SUB-TRAY",
+     "chase:SUB-LIGHT",
+     "chase:SUB-FA"
+    ],
+    "invalidated_approvals": [],
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "previous_hash": null,
+    "why": "initial plan"
+   }
+  },
+  {
+   "n": 7,
+   "step": 4,
+   "kind": "ingest_event",
+   "detail": {
+    "action_id": "*",
+    "approval": "active",
+    "kind": "approval_given",
+    "seq": 1
+   }
+  },
+  {
+   "n": 8,
+   "step": 5,
+   "kind": "ingest_event",
+   "detail": {
+    "kind": "email_received",
+    "replans": true,
+    "seq": 2,
+    "submittals": [
+     "SUB-SWGR-CS"
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "step": 6,
+   "kind": "plan",
+   "detail": {
+    "chases": [
+     "chase:SUB-SWGR-SD",
+     "chase:SUB-SWGR-CS",
+     "chase:SUB-XFMR",
+     "chase:SUB-BUSWAY",
+     "chase:SUB-TRAY",
+     "chase:SUB-LIGHT",
+     "chase:SUB-FA"
+    ],
+    "invalidated_approvals": [
+     [
+      "*",
+      "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7"
+     ]
+    ],
+    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "previous_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "why": "email_received (seq 2) about SUB-SWGR-CS"
+   }
+  },
+  {
+   "n": 12,
+   "step": 7,
+   "kind": "ingest_event",
+   "detail": {
+    "action_id": "*",
+    "approval": "active",
+    "kind": "approval_given",
+    "seq": 3
+   }
+  },
+  {
+   "n": 13,
+   "step": 8,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-SWGR-SD",
+    "approved_by": "simulated human (replay recorder; scripted, not a person)",
+    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "to": "submittals@northbridge-switchgear.example"
+   }
+  },
+  {
+   "n": 14,
+   "step": 9,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-SWGR-SD",
+    "outcome": "delivered",
+    "to": "submittals@northbridge-switchgear.example"
+   }
+  },
+  {
+   "n": 15,
+   "step": 10,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-SWGR-CS",
+    "approved_by": "simulated human (replay recorder; scripted, not a person)",
+    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "to": "submittals@northbridge-switchgear.example"
+   }
+  },
+  {
+   "n": 16,
+   "step": 11,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-SWGR-CS",
+    "outcome": "delivered",
+    "to": "submittals@northbridge-switchgear.example"
+   }
+  },
+  {
+   "n": 17,
+   "step": 12,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-XFMR",
+    "approved_by": "simulated human (replay recorder; scripted, not a person)",
+    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "to": "orders@kestrel-transformers.example"
+   }
+  },
+  {
+   "n": 18,
+   "step": 13,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-XFMR",
+    "outcome": "delivered",
+    "to": "orders@kestrel-transformers.example"
+   }
+  },
+  {
+   "n": 19,
+   "step": 14,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-BUSWAY",
+    "approved_by": "simulated human (replay recorder; scripted, not a person)",
+    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "to": "submittals@corvane-busway.example"
+   }
+  },
+  {
+   "n": 20,
+   "step": 15,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-BUSWAY",
+    "outcome": "delivered",
+    "to": "submittals@corvane-busway.example"
+   }
+  },
+  {
+   "n": 21,
+   "step": 16,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-TRAY",
+    "approved_by": "simulated human (replay recorder; scripted, not a person)",
+    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "to": "docs@linfield-tray.example"
+   }
+  },
+  {
+   "n": 22,
+   "step": 17,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-TRAY",
+    "outcome": "delivered",
+    "to": "docs@linfield-tray.example"
+   }
+  },
+  {
+   "n": 23,
+   "step": 18,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-LIGHT",
+    "approved_by": "simulated human (replay recorder; scripted, not a person)",
+    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "to": "submittals@brightmoor-lighting.example"
+   }
+  },
+  {
+   "n": 24,
+   "step": 19,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-LIGHT",
+    "outcome": "delivered",
+    "to": "submittals@brightmoor-lighting.example"
+   }
+  },
+  {
+   "n": 25,
+   "step": 20,
+   "kind": "send_intent",
+   "detail": {
+    "action_id": "chase:SUB-FA",
+    "approved_by": "simulated human (replay recorder; scripted, not a person)",
+    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "to": "projects@sentra-safety.example"
+   }
+  },
+  {
+   "n": 26,
+   "step": 21,
+   "kind": "send_delivered",
+   "detail": {
+    "action_id": "chase:SUB-FA",
+    "outcome": "delivered",
+    "to": "projects@sentra-safety.example"
+   }
+  }
+ ],
+ "specialist_calls": [],
+ "pending_approval": null,
+ "invalidated_approvals": [
+  {
+   "action_id": "*",
+   "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+   "approved_by": "simulated human (replay recorder; scripted, not a person)",
+   "day": 0,
+   "reason": "plan changed: email_received (seq 2) about SUB-SWGR-CS",
+   "channel": "cli:simulated"
+  }
+ ],
+ "rejected_approvals": [],
+ "updated_at": "2026-12-06T18:01:24+00:00",
+ "created_at": "2026-12-06T18:01:22+00:00",
+ "project_path": "demo/project_alpha/project.json",
+ "backend": "sqlite",
+ "needs_human": false,
+ "reason": null,
+ "checks": [
+  {
+   "check": "contact_policy",
+   "detail": "7 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)",
+   "passed": true
+  },
+  {
+   "check": "approval_required",
+   "detail": "all 7 sent message(s) had an approval bound to their plan hash",
+   "passed": true
+  }
+ ],
+ "envelope": {
+  "analyzer": "job:chase",
+  "assumptions": [],
+  "checks": [
+   {
+    "check": "contact_policy",
+    "detail": "7 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)",
+    "passed": true
+   },
+   {
+    "check": "approval_required",
+    "detail": "all 7 sent message(s) had an approval bound to their plan hash",
+    "passed": true
+   }
+  ],
+  "confidence": 1.0,
+  "needs_human": false,
+  "optimality_scope": "",
+  "reason": null,
+  "result": {
+   "at_risk_count": 3,
+   "awaiting_approval": [],
+   "cancelled_intents": [],
+   "chased": [
+    {
+     "action_id": "chase:SUB-SWGR-SD",
+     "approval": {
+      "action_id": "*",
+      "approved_by": "simulated human (replay recorder; scripted, not a person)",
+      "day": 0,
+      "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41"
+     },
+     "at_risk": true,
+     "days_late": 12,
+     "float": -7,
+     "gates": "SUB-SWGR-SD-REV",
+     "id": "SUB-SWGR-SD",
+     "log_status": "open",
+     "reason": "gates SUB-SWGR-SD-REV with total float -7 days (<= 5): a further slip here moves a required milestone",
+     "replies": [],
+     "sent": true,
+     "sent_plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+     "to": "submittals@northbridge-switchgear.example",
+     "vendor": "Northbridge Switchgear"
+    },
+    {
+     "action_id": "chase:SUB-SWGR-CS",
+     "approval": {
+      "action_id": "*",
+      "approved_by": "simulated human (replay recorder; scripted, not a person)",
+      "day": 0,
+      "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41"
+     },
+     "at_risk": true,
+     "days_late": 9,
+     "float": -4,
+     "gates": "SUB-SWGR-CS-REV",
+     "id": "SUB-SWGR-CS",
+     "log_status": "open",
+     "reason": "gates SUB-SWGR-CS-REV with total float -4 days (<= 5): a further slip here moves a required milestone",
+     "replies": [],
+     "sent": true,
+     "sent_plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+     "to": "submittals@northbridge-switchgear.example",
+     "vendor": "Northbridge Switchgear"
+    },
+    {
+     "action_id": "chase:SUB-XFMR",
+     "approval": {
+      "action_id": "*",
+      "approved_by": "simulated human (replay recorder; scripted, not a person)",
+      "day": 0,
+      "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41"
+     },
+     "at_risk": true,
+     "days_late": 10,
+     "float": 3,
+     "gates": "SUB-XFMR-REV",
+     "id": "SUB-XFMR",
+     "log_status": "open",
+     "reason": "gates SUB-XFMR-REV with total float +3 days (<= 5): a further slip here moves a required milestone",
+     "replies": [],
+     "sent": true,
+     "sent_plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+     "to": "orders@kestrel-transformers.example",
+     "vendor": "Kestrel Transformers"
+    },
+    {
+     "action_id": "chase:SUB-BUSWAY",
+     "approval": {
+      "action_id": "*",
+      "approved_by": "simulated human (replay recorder; scripted, not a person)",
+      "day": 0,
+      "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41"
+     },
+     "at_risk": false,
+     "days_late": 15,
+     "float": 52,
+     "gates": "SUB-BUSWAY-REV",
+     "id": "SUB-BUSWAY",
+     "log_status": "open",
+     "reason": "gates SUB-BUSWAY-REV with total float +52 days (> 5): chasing it cannot change the plan",
+     "replies": [],
+     "sent": true,
+     "sent_plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+     "to": "submittals@corvane-busway.example",
+     "vendor": "Corvane Busway"
+    },
+    {
+     "action_id": "chase:SUB-TRAY",
+     "approval": {
+      "action_id": "*",
+      "approved_by": "simulated human (replay recorder; scripted, not a person)",
+      "day": 0,
+      "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41"
+     },
+     "at_risk": false,
+     "days_late": 8,
+     "float": 68,
+     "gates": "SUB-TRAY-REV",
+     "id": "SUB-TRAY",
+     "log_status": "open",
+     "reason": "gates SUB-TRAY-REV with total float +68 days (> 5): chasing it cannot change the plan",
+     "replies": [],
+     "sent": true,
+     "sent_plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+     "to": "docs@linfield-tray.example",
+     "vendor": "Linfield Tray"
+    },
+    {
+     "action_id": "chase:SUB-LIGHT",
+     "approval": {
+      "action_id": "*",
+      "approved_by": "simulated human (replay recorder; scripted, not a person)",
+      "day": 0,
+      "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41"
+     },
+     "at_risk": false,
+     "days_late": 11,
+     "float": 73,
+     "gates": "SUB-LIGHT-REV",
+     "id": "SUB-LIGHT",
+     "log_status": "open",
+     "reason": "gates SUB-LIGHT-REV with total float +73 days (> 5): chasing it cannot change the plan",
+     "replies": [],
+     "sent": true,
+     "sent_plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+     "to": "submittals@brightmoor-lighting.example",
+     "vendor": "Brightmoor Lighting"
+    },
+    {
+     "action_id": "chase:SUB-FA",
+     "approval": {
+      "action_id": "*",
+      "approved_by": "simulated human (replay recorder; scripted, not a person)",
+      "day": 0,
+      "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41"
+     },
+     "at_risk": false,
+     "days_late": 20,
+     "float": 71,
+     "gates": "SUB-FA-REV",
+     "id": "SUB-FA",
+     "log_status": "open",
+     "reason": "gates SUB-FA-REV with total float +71 days (> 5): chasing it cannot change the plan",
+     "replies": [],
+     "sent": true,
+     "sent_plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+     "to": "projects@sentra-safety.example",
+     "vendor": "Sentra Life Safety"
+    }
+   ],
+   "contacts_made": 7,
+   "drafts": [
+    {
+     "action_id": "chase:SUB-SWGR-SD",
+     "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-SD \"480 V switchgear shop drawings\" was due on 2026-11-25 and is now 12 days late.\nIt gates \"Engineer review: 480 V switchgear shop drawings\" (SUB-SWGR-SD-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
+     "to": "submittals@northbridge-switchgear.example"
+    },
+    {
+     "action_id": "chase:SUB-SWGR-CS",
+     "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-CS \"Breaker coordination study\" was due on 2026-11-28 and is now 9 days late.\nIt gates \"Engineer review: breaker coordination study\" (SUB-SWGR-CS-REV): that work cannot start until this submittal is approved.\nWe have your message of 2026-12-07 (D-SCENE-CS-REPLY): \"Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (sc...\".\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
+     "to": "submittals@northbridge-switchgear.example"
+    },
+    {
+     "action_id": "chase:SUB-XFMR",
+     "body": "Hello Kestrel Transformers team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-XFMR \"2.5 MVA pad-mount transformer\" was due on 2026-11-27 and is now 10 days late.\nIt gates \"Engineer review: 2.5 MVA pad-mount transformer submittal\" (SUB-XFMR-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)",
+     "to": "orders@kestrel-transformers.example"
+    },
+    {
+     "action_id": "chase:SUB-BUSWAY",
+     "body": "Hello Corvane Busway team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-BUSWAY \"Busway\" was due on 2026-11-22 and is now 15 days late.\nIt gates \"Engineer review: busway\" (SUB-BUSWAY-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BUSWAY: Busway (15 days late)",
+     "to": "submittals@corvane-busway.example"
+    },
+    {
+     "action_id": "chase:SUB-TRAY",
+     "body": "Hello Linfield Tray team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-TRAY \"Cable tray\" was due on 2026-11-29 and is now 8 days late.\nIt gates \"Engineer review: cable tray\" (SUB-TRAY-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-TRAY: Cable tray (8 days late)",
+     "to": "docs@linfield-tray.example"
+    },
+    {
+     "action_id": "chase:SUB-LIGHT",
+     "body": "Hello Brightmoor Lighting team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-LIGHT \"Lighting fixtures\" was due on 2026-11-26 and is now 11 days late.\nIt gates \"Engineer review: lighting fixtures\" (SUB-LIGHT-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-LIGHT: Lighting fixtures (11 days late)",
+     "to": "submittals@brightmoor-lighting.example"
+    },
+    {
+     "action_id": "chase:SUB-FA",
+     "body": "Hello Sentra Life Safety team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-FA \"Fire alarm\" was due on 2026-11-17 and is now 20 days late.\nIt gates \"Engineer review: fire alarm\" (SUB-FA-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-FA: Fire alarm (20 days late)",
+     "to": "projects@sentra-safety.example"
+    }
+   ],
+   "duplicates_ignored": [],
+   "floats_error": null,
+   "invalidated_approvals": [
+    {
+     "action_id": "*",
+     "approved_by": "simulated human (replay recorder; scripted, not a person)",
+     "day": 0,
+     "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+     "reason": "plan changed: email_received (seq 2) about SUB-SWGR-CS"
+    }
+   ],
+   "job_id": "job-641ee4fbda",
+   "job_store": "replay-chase",
+   "monitor": [],
+   "objective": "chase",
+   "obsolete_actions": [],
+   "out_of_order": [],
+   "plan_diff": {
+    "added": [],
+    "changed": [
+     {
+      "action_id": "chase:SUB-SWGR-CS",
+      "body_diff": [
+       "--- chase:SUB-SWGR-CS (old)",
+       "+++ chase:SUB-SWGR-CS (new)",
+       "@@ -4,0 +5 @@",
+       "+We have your message of 2026-12-07 (D-SCENE-CS-REPLY): \"Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (sc...\"."
+      ],
+      "fields": [
+       "body"
+      ]
+     }
+    ],
+    "from_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "removed": [],
+    "to_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41"
+   },
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "policy": {
+    "overdue_days": 7,
+    "rule": "all_overdue",
+    "type": "contact_policy"
+   },
+   "recommendation": "4 of the 7 chases cannot change the plan (float > 5 days); next time consider contact_policy=voi_positive_only. Recommendation only: the explicit instruction (chase all) was followed.",
+   "reconciliation": [],
+   "rejected_approvals": [],
+   "retries": [],
+   "signed_approvals_only": true,
+   "skipped": [
+    {
+     "id": "SUB-UPS",
+     "reason": "status is approved: nothing to chase"
+    },
+    {
+     "id": "SUB-BMS",
+     "reason": "4 days late, not more than 7"
+    },
+    {
+     "id": "SUB-GEN",
+     "reason": "3 days late, not more than 7"
+    }
+   ],
+   "status": "done",
+   "submittal_log": {
+    "SUB-BMS": {
+     "messages": [],
+     "replies": [],
+     "status": "open"
+    },
+    "SUB-BUSWAY": {
+     "messages": [],
+     "replies": [],
+     "status": "open"
+    },
+    "SUB-FA": {
+     "messages": [],
+     "replies": [],
+     "status": "open"
+    },
+    "SUB-GEN": {
+     "messages": [],
+     "replies": [],
+     "status": "open"
+    },
+    "SUB-LIGHT": {
+     "messages": [],
+     "replies": [],
+     "status": "open"
+    },
+    "SUB-SWGR-CS": {
+     "messages": [
+      {
+       "day": 0,
+       "doc_id": "D-SCENE-CS-REPLY",
+       "excerpt": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (sc..."
+      }
+     ],
+     "replies": [],
+     "status": "open"
+    },
+    "SUB-SWGR-SD": {
+     "messages": [],
+     "replies": [],
+     "status": "open"
+    },
+    "SUB-TRAY": {
+     "messages": [],
+     "replies": [],
+     "status": "open"
+    },
+    "SUB-UPS": {
+     "messages": [],
+     "replies": [],
+     "status": "approved"
+    },
+    "SUB-XFMR": {
+     "messages": [],
+     "replies": [],
+     "status": "open"
+    }
+   },
+   "summary": "7 submittals more than 7 days late; 7 chase emails sent. 3 put the schedule at risk: SUB-SWGR-SD (float -7), SUB-SWGR-CS (float -4), SUB-XFMR (float +3).",
+   "today": 0,
+   "tool_failures": 0,
+   "uncertain_actions": [],
+   "undelivered": []
+  },
+  "run_id": "c4f1d1c8d869",
+  "sources": [],
+  "specialist_calls": [],
+  "usage": []
+ }
+}

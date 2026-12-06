@@ -1,0 +1,1656 @@
+{
+ "run_id": "7735bf49a70b",
+ "analyzer": "verify",
+ "result": {
+  "status": "ok",
+  "label": "modeled",
+  "needs_human": false,
+  "reason": null,
+  "milestone_id": "ENERGIZE-H2",
+  "required_day": 95,
+  "today": 0,
+  "approval_latency_days": 1,
+  "delay_loss": {
+   "usd_per_day": 20000.0,
+   "cap_usd": null,
+   "steps": [],
+   "source": "fact:F-CONTRACT-LD"
+  },
+  "belief": {
+   "method": "exact enumeration",
+   "scenarios": 192,
+   "exact": true
+  },
+  "levers_considered": [
+   "L-UPS-AIR",
+   "L-SWGR-OT",
+   "L-SWGR-AIR",
+   "L-SWGR-CREW",
+   "L-SD-FAST",
+   "L-CS-FAST",
+   "L-XFMR-EXPRESS"
+  ],
+  "todays_plan": {
+   "lever_ids": [
+    "L-SWGR-AIR",
+    "L-SD-FAST",
+    "L-CS-FAST"
+   ],
+   "expected_loss_usd": 56273.75,
+   "note": "the lever set the ask analyzer would buy now ('act now')",
+   "required_verifications": []
+  },
+  "threshold_usd": 0.005,
+  "items": [
+   {
+    "fact_id": "F-RANGE-XFMR-FAB",
+    "kind": "outcomes",
+    "subject": "XFMR-FAB",
+    "source": {
+     "doc_id": "D-XFMR-02",
+     "start": 353,
+     "end": 411,
+     "quote": "If it needs rework, add a week: 67 calendar days in total."
+    },
+    "quote": null,
+    "evidence_claim": null,
+    "readings": [
+     {
+      "label": "60 d",
+      "value": 60,
+      "probability": 0.75,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 35315.0,
+      "loss_of_todays_plan_usd": 35315.0,
+      "regret_usd": 0.0
+     },
+     {
+      "label": "67 d",
+      "value": 67,
+      "probability": 0.25,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST",
+       "L-XFMR-EXPRESS"
+      ],
+      "loss_if_true_usd": 59115.0,
+      "loss_of_todays_plan_usd": 119150.0,
+      "regret_usd": 60035.0
+     }
+    ],
+    "evpi_usd": 15008.75,
+    "evpi_bayes_usd": 15008.75,
+    "mixture_gain_usd": 0.0,
+    "plan_under_mixture": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "can_change_decision": true,
+    "needs_human": false,
+    "linked": true,
+    "changed_by_readings": null,
+    "reason": null,
+    "methods": [
+     {
+      "method": "code check",
+      "level": "code",
+      "by": "quote_ok",
+      "accuracy": null,
+      "cost_usd": 0.0,
+      "delay_days": 0,
+      "synthetic": false,
+      "note": "exact-quote check re-run now; cannot tell the readings apart (parse and locale evidence are already in the reading probabilities)",
+      "available": true,
+      "status": "done: quote matches the source",
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": 0.0,
+      "net_per_usd": null,
+      "answer_matrix": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     },
+     {
+      "method": "ask Q-XFMR-WITNESS",
+      "level": "stakeholder",
+      "by": "general contractor QA inspector (Oakridge Build Group)",
+      "accuracy": null,
+      "question_id": "Q-XFMR-WITNESS",
+      "cost_usd": 3000.0,
+      "delay_days": 5,
+      "synthetic": false,
+      "available": true,
+      "status": "available",
+      "note": "the project's own V2 question (cost, delay and reliability from the data)",
+      "commit_now": [],
+      "reserve": [
+       "L-XFMR-EXPRESS"
+      ],
+      "evsi_usd": 14693.66,
+      "delay_cost_usd": 4040.0,
+      "net_usd": 7653.66,
+      "net_per_usd": 2.55,
+      "answer_matrix": [
+       [
+        0.99,
+        0.01
+       ],
+       [
+        0.01,
+        0.99
+       ]
+      ]
+     }
+    ],
+    "best_method": {
+     "method": "ask Q-XFMR-WITNESS",
+     "level": "stakeholder",
+     "by": "general contractor QA inspector (Oakridge Build Group)",
+     "accuracy": null,
+     "question_id": "Q-XFMR-WITNESS",
+     "cost_usd": 3000.0,
+     "delay_days": 5,
+     "synthetic": false,
+     "available": true,
+     "status": "available",
+     "note": "the project's own V2 question (cost, delay and reliability from the data)",
+     "commit_now": [],
+     "reserve": [
+      "L-XFMR-EXPRESS"
+     ],
+     "evsi_usd": 14693.66,
+     "delay_cost_usd": 4040.0,
+     "net_usd": 7653.66,
+     "net_per_usd": 2.55,
+     "answer_matrix": [
+      [
+       0.99,
+       0.01
+      ],
+      [
+       0.01,
+       0.99
+      ]
+     ]
+    },
+    "verified_by": [],
+    "mandatory": false,
+    "status": "verify: ask Q-XFMR-WITNESS (net +7,653.66 USD)"
+   },
+   {
+    "fact_id": "F-FACTOR-ROUTE-WINTER",
+    "kind": "factor",
+    "subject": "FX-ROUTE-WINTER",
+    "source": {
+     "doc_id": "D-HAUL-01",
+     "start": 1180,
+     "end": 1278,
+     "quote": "every road load to your site, including your switchgear and transformer, arrives about 3 days late"
+    },
+    "quote": null,
+    "evidence_claim": null,
+    "readings": [
+     {
+      "label": "active",
+      "value": "active",
+      "probability": 0.15,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SWGR-CREW",
+       "L-SD-FAST",
+       "L-CS-FAST",
+       "L-XFMR-EXPRESS"
+      ],
+      "loss_if_true_usd": 68987.5,
+      "loss_of_todays_plan_usd": 76737.5,
+      "regret_usd": 7750.0
+     },
+     {
+      "label": "inactive",
+      "value": "inactive",
+      "probability": 0.85,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 52662.5,
+      "loss_of_todays_plan_usd": 52662.5,
+      "regret_usd": 0.0
+     }
+    ],
+    "evpi_usd": 1162.5,
+    "evpi_bayes_usd": 1162.5,
+    "mixture_gain_usd": 0.0,
+    "plan_under_mixture": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "can_change_decision": true,
+    "needs_human": false,
+    "linked": true,
+    "changed_by_readings": null,
+    "reason": null,
+    "methods": [
+     {
+      "method": "code check",
+      "level": "code",
+      "by": "quote_ok",
+      "accuracy": null,
+      "cost_usd": 0.0,
+      "delay_days": 0,
+      "synthetic": false,
+      "note": "exact-quote check re-run now; cannot tell the readings apart (parse and locale evidence are already in the reading probabilities)",
+      "available": true,
+      "status": "done: quote matches the source",
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": 0.0,
+      "net_per_usd": null,
+      "answer_matrix": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     }
+    ],
+    "best_method": null,
+    "verified_by": [],
+    "mandatory": false,
+    "status": "can change the decision; no verification method on record (an outcome not yet knowable)"
+   },
+   {
+    "fact_id": "F-FACTOR-NB-CONGESTION",
+    "kind": "factor",
+    "subject": "FX-NB-CONGESTION",
+    "source": {
+     "doc_id": "D-SWGR-02",
+     "start": 585,
+     "end": 668,
+     "quote": "If a priority order is pushed onto your line, fabrication takes about 4 days longer"
+    },
+    "quote": null,
+    "evidence_claim": null,
+    "readings": [
+     {
+      "label": "active",
+      "value": "active",
+      "probability": 0.2,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SWGR-CREW",
+       "L-SD-FAST"
+      ],
+      "loss_if_true_usd": 63631.25,
+      "loss_of_todays_plan_usd": 67193.75,
+      "regret_usd": 3562.5
+     },
+     {
+      "label": "inactive",
+      "value": "inactive",
+      "probability": 0.8,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST"
+      ],
+      "loss_if_true_usd": 53337.5,
+      "loss_of_todays_plan_usd": 53543.75,
+      "regret_usd": 206.25
+     }
+    ],
+    "evpi_usd": 877.5,
+    "evpi_bayes_usd": 877.5,
+    "mixture_gain_usd": 0.0,
+    "plan_under_mixture": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "can_change_decision": true,
+    "needs_human": false,
+    "linked": true,
+    "changed_by_readings": null,
+    "reason": null,
+    "methods": [
+     {
+      "method": "code check",
+      "level": "code",
+      "by": "quote_ok",
+      "accuracy": null,
+      "cost_usd": 0.0,
+      "delay_days": 0,
+      "synthetic": false,
+      "note": "exact-quote check re-run now; cannot tell the readings apart (parse and locale evidence are already in the reading probabilities)",
+      "available": true,
+      "status": "done: quote matches the source",
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": 0.0,
+      "net_per_usd": null,
+      "answer_matrix": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     }
+    ],
+    "best_method": null,
+    "verified_by": [],
+    "mandatory": false,
+    "status": "can change the decision; no verification method on record (an outcome not yet knowable)"
+   },
+   {
+    "fact_id": "F-RANGE-SWGR-FAB",
+    "kind": "outcomes",
+    "subject": "SWGR-FAB",
+    "source": {
+     "doc_id": "D-SWGR-02",
+     "start": 375,
+     "end": 436,
+     "quote": "if the copper bus arrives late it can run to 60 calendar days"
+    },
+    "quote": null,
+    "evidence_claim": null,
+    "readings": [
+     {
+      "label": "56 d",
+      "value": 56,
+      "probability": 0.75,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST"
+      ],
+      "loss_if_true_usd": 52887.5,
+      "loss_of_todays_plan_usd": 53285.0,
+      "regret_usd": 397.5
+     },
+     {
+      "label": "60 d",
+      "value": 60,
+      "probability": 0.25,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SWGR-CREW",
+       "L-SD-FAST"
+      ],
+      "loss_if_true_usd": 62990.0,
+      "loss_of_todays_plan_usd": 65240.0,
+      "regret_usd": 2250.0
+     }
+    ],
+    "evpi_usd": 860.62,
+    "evpi_bayes_usd": 860.62,
+    "mixture_gain_usd": 0.0,
+    "plan_under_mixture": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "can_change_decision": true,
+    "needs_human": false,
+    "linked": true,
+    "changed_by_readings": null,
+    "reason": null,
+    "methods": [
+     {
+      "method": "code check",
+      "level": "code",
+      "by": "quote_ok",
+      "accuracy": null,
+      "cost_usd": 0.0,
+      "delay_days": 0,
+      "synthetic": false,
+      "note": "exact-quote check re-run now; cannot tell the readings apart (parse and locale evidence are already in the reading probabilities)",
+      "available": true,
+      "status": "done: quote matches the source",
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": 0.0,
+      "net_per_usd": null,
+      "answer_matrix": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     }
+    ],
+    "best_method": null,
+    "verified_by": [],
+    "mandatory": false,
+    "status": "can change the decision; no verification method on record (an outcome not yet knowable)"
+   },
+   {
+    "fact_id": "F-RANGE-SWGR-FAT",
+    "kind": "outcomes",
+    "subject": "SWGR-FAT",
+    "source": {
+     "doc_id": "D-SWGR-02",
+     "start": 490,
+     "end": 546,
+     "quote": "the retest takes the FAT to 8 calendar days instead of 5"
+    },
+    "quote": null,
+    "evidence_claim": null,
+    "readings": [
+     {
+      "label": "5 d",
+      "value": 5,
+      "probability": 0.85,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 54875.0,
+      "loss_of_todays_plan_usd": 54875.0,
+      "regret_usd": 0.0
+     },
+     {
+      "label": "8 d",
+      "value": 8,
+      "probability": 0.15,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SWGR-CREW",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 63875.0,
+      "loss_of_todays_plan_usd": 64200.0,
+      "regret_usd": 325.0
+     }
+    ],
+    "evpi_usd": 48.75,
+    "evpi_bayes_usd": 48.75,
+    "mixture_gain_usd": 0.0,
+    "plan_under_mixture": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "can_change_decision": true,
+    "needs_human": false,
+    "linked": true,
+    "changed_by_readings": null,
+    "reason": null,
+    "methods": [
+     {
+      "method": "code check",
+      "level": "code",
+      "by": "quote_ok",
+      "accuracy": null,
+      "cost_usd": 0.0,
+      "delay_days": 0,
+      "synthetic": false,
+      "note": "exact-quote check re-run now; cannot tell the readings apart (parse and locale evidence are already in the reading probabilities)",
+      "available": true,
+      "status": "done: quote matches the source",
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": 0.0,
+      "net_per_usd": null,
+      "answer_matrix": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     }
+    ],
+    "best_method": null,
+    "verified_by": [],
+    "mandatory": false,
+    "status": "can change the decision; no verification method on record (an outcome not yet knowable)"
+   },
+   {
+    "fact_id": "F-BUSWAY-ATTIC-SHIP",
+    "kind": "alternatives",
+    "subject": "2027-03-04",
+    "source": {
+     "doc_id": "D-BUSWAY-02",
+     "start": 358,
+     "end": 389,
+     "quote": "the attic stock will ship 03/04"
+    },
+    "quote": null,
+    "evidence_claim": "EV:D-BUSWAY-02:v1:384-389:date:UNTRACKED:attic-stock.ship",
+    "readings": [
+     {
+      "label": "2027-03-04",
+      "value": "2027-03-04",
+      "probability": 0.8,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 56273.75,
+      "loss_of_todays_plan_usd": 56273.75,
+      "regret_usd": 0.0,
+      "note": "US month/day reading: 4 March 2027 (vendor is in Ohio, USA)"
+     },
+     {
+      "label": "2027-04-03",
+      "value": "2027-04-03",
+      "probability": 0.2,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 56273.75,
+      "loss_of_todays_plan_usd": 56273.75,
+      "regret_usd": 0.0,
+      "note": "day/month reading: 3 April 2027"
+     }
+    ],
+    "evpi_usd": 0.0,
+    "evpi_bayes_usd": 0.0,
+    "mixture_gain_usd": 0.0,
+    "plan_under_mixture": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "can_change_decision": false,
+    "needs_human": false,
+    "linked": false,
+    "changed_by_readings": [],
+    "reason": "no activity, lever, milestone or delay cost cites this fact: no reading can change a plan",
+    "methods": [
+     {
+      "method": "code check",
+      "level": "code",
+      "by": "quote_ok",
+      "accuracy": null,
+      "cost_usd": 0.0,
+      "delay_days": 0,
+      "synthetic": false,
+      "note": "exact-quote check re-run now; cannot tell the readings apart (parse and locale evidence are already in the reading probabilities)",
+      "available": true,
+      "status": "done: quote matches the source",
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": 0.0,
+      "net_per_usd": null,
+      "answer_matrix": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     },
+     {
+      "method": "model re-read",
+      "level": "model",
+      "by": "gemini-frontier",
+      "accuracy": 0.9,
+      "cost_usd": 0.01,
+      "delay_days": 0,
+      "synthetic": true,
+      "note": "SYNTHETIC accuracy 0.90 and price $0.01 per re-read (order of magnitude of one short prompt at frontier-model prices); a different model id from the extractor's",
+      "available": false,
+      "status": "pending: no model provider configured (no keys)",
+      "commit_now": [],
+      "reserve": [],
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": -0.01,
+      "net_per_usd": -1.0,
+      "answer_matrix": [
+       [
+        0.9,
+        0.1
+       ],
+       [
+        0.1,
+        0.9
+       ]
+      ]
+     },
+     {
+      "method": "ask the sender",
+      "level": "stakeholder",
+      "by": "document sender",
+      "accuracy": 0.98,
+      "cost_usd": 25.0,
+      "delay_days": 1,
+      "synthetic": true,
+      "note": "SYNTHETIC: 0.98 accuracy, $25 of staff time, answer next day",
+      "available": true,
+      "status": "available",
+      "commit_now": [],
+      "reserve": [],
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": -25.0,
+      "net_per_usd": -1.0,
+      "answer_matrix": [
+       [
+        0.98,
+        0.02
+       ],
+       [
+        0.02,
+        0.98
+       ]
+      ]
+     }
+    ],
+    "best_method": null,
+    "verified_by": [],
+    "mandatory": false,
+    "status": "skipped: cannot change today's decision"
+   },
+   {
+    "fact_id": "F-RANGE-UPS-FAB",
+    "kind": "outcomes",
+    "subject": "UPS-FAB",
+    "source": {
+     "doc_id": "D-UPS-02",
+     "start": 270,
+     "end": 344,
+     "quote": "manufacturing is 30 days, or 35 calendar days if our test bay is backed up"
+    },
+    "quote": null,
+    "evidence_claim": null,
+    "readings": [
+     {
+      "label": "30 d",
+      "value": 30,
+      "probability": 0.7,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 56273.75,
+      "loss_of_todays_plan_usd": 56273.75,
+      "regret_usd": 0.0
+     },
+     {
+      "label": "35 d",
+      "value": 35,
+      "probability": 0.3,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 56273.75,
+      "loss_of_todays_plan_usd": 56273.75,
+      "regret_usd": 0.0
+     }
+    ],
+    "evpi_usd": 0.0,
+    "evpi_bayes_usd": 0.0,
+    "mixture_gain_usd": 0.0,
+    "plan_under_mixture": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "can_change_decision": false,
+    "needs_human": false,
+    "linked": true,
+    "changed_by_readings": null,
+    "reason": "today's plan is already the best plan under every reading",
+    "methods": [
+     {
+      "method": "code check",
+      "level": "code",
+      "by": "quote_ok",
+      "accuracy": null,
+      "cost_usd": 0.0,
+      "delay_days": 0,
+      "synthetic": false,
+      "note": "exact-quote check re-run now; cannot tell the readings apart (parse and locale evidence are already in the reading probabilities)",
+      "available": true,
+      "status": "done: quote matches the source",
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": 0.0,
+      "net_per_usd": null,
+      "answer_matrix": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     }
+    ],
+    "best_method": null,
+    "verified_by": [],
+    "mandatory": false,
+    "status": "skipped: cannot change today's decision"
+   },
+   {
+    "fact_id": "F-RANGE-UPS-SHIP",
+    "kind": "outcomes",
+    "subject": "UPS-SHIP",
+    "source": {
+     "doc_id": "D-UPS-02",
+     "start": 426,
+     "end": 475,
+     "quote": "anywhere from 14 to 30 calendar days door to door"
+    },
+    "quote": null,
+    "evidence_claim": null,
+    "readings": [
+     {
+      "label": "14 d",
+      "value": 14,
+      "probability": 0.25,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 56273.75,
+      "loss_of_todays_plan_usd": 56273.75,
+      "regret_usd": 0.0
+     },
+     {
+      "label": "20 d",
+      "value": 20,
+      "probability": 0.45,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 56273.75,
+      "loss_of_todays_plan_usd": 56273.75,
+      "regret_usd": 0.0
+     },
+     {
+      "label": "30 d",
+      "value": 30,
+      "probability": 0.3,
+      "plan_if_true": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ],
+      "loss_if_true_usd": 56273.75,
+      "loss_of_todays_plan_usd": 56273.75,
+      "regret_usd": 0.0
+     }
+    ],
+    "evpi_usd": 0.0,
+    "evpi_bayes_usd": 0.0,
+    "mixture_gain_usd": 0.0,
+    "plan_under_mixture": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "can_change_decision": false,
+    "needs_human": false,
+    "linked": true,
+    "changed_by_readings": null,
+    "reason": "today's plan is already the best plan under every reading",
+    "methods": [
+     {
+      "method": "code check",
+      "level": "code",
+      "by": "quote_ok",
+      "accuracy": null,
+      "cost_usd": 0.0,
+      "delay_days": 0,
+      "synthetic": false,
+      "note": "exact-quote check re-run now; cannot tell the readings apart (parse and locale evidence are already in the reading probabilities)",
+      "available": true,
+      "status": "done: quote matches the source",
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": 0.0,
+      "net_per_usd": null,
+      "answer_matrix": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     },
+     {
+      "method": "ask Q-UPS-ETA",
+      "level": "stakeholder",
+      "by": "UPS vendor logistics desk (Halden Power Systems)",
+      "accuracy": null,
+      "question_id": "Q-UPS-ETA",
+      "cost_usd": 150.0,
+      "delay_days": 2,
+      "synthetic": false,
+      "available": true,
+      "status": "available",
+      "note": "the project's own V2 question (cost, delay and reliability from the data)",
+      "commit_now": [],
+      "reserve": [],
+      "evsi_usd": 0.0,
+      "delay_cost_usd": 0.0,
+      "net_usd": -150.0,
+      "net_per_usd": -1.0,
+      "answer_matrix": [
+       [
+        0.85,
+        0.1,
+        0.05
+       ],
+       [
+        0.075,
+        0.85,
+        0.075
+       ],
+       [
+        0.05,
+        0.1,
+        0.85
+       ]
+      ]
+     }
+    ],
+    "best_method": null,
+    "verified_by": [],
+    "mandatory": false,
+    "status": "skipped: cannot change today's decision"
+   }
+  ],
+  "critical": [
+   "F-RANGE-XFMR-FAB",
+   "F-FACTOR-ROUTE-WINTER",
+   "F-FACTOR-NB-CONGESTION",
+   "F-RANGE-SWGR-FAB",
+   "F-RANGE-SWGR-FAT"
+  ],
+  "skipped": [
+   "F-BUSWAY-ATTIC-SHIP",
+   "F-RANGE-UPS-FAB",
+   "F-RANGE-UPS-SHIP",
+   "F-OWNER-REQ-H2",
+   "F-EOR-RELEASE",
+   "F-EOR-SD-DUR",
+   "F-EOR-CS-DUR",
+   "F-EOR-XFMR-DUR",
+   "F-EOR-GEN-DUR",
+   "F-EOR-5DAY-DUR",
+   "F-L-SD-FAST",
+   "F-L-CS-FAST",
+   "F-SWGR-FAB-DUR",
+   "F-SWGR-FAB-PRED",
+   "F-SWGR-FAT",
+   "F-SWGR-SHIP",
+   "F-L-SWGR-OT",
+   "F-L-SWGR-AIR",
+   "F-L-SWGR-AIR-DEADLINE",
+   "F-XFMR-FAB",
+   "F-XFMR-SHIP",
+   "F-UPS-RELEASE",
+   "F-UPS-FAB-DUR",
+   "F-UPS-SHIP",
+   "F-L-UPS-AIR",
+   "F-L-UPS-AIR-DEADLINE",
+   "F-ELEC-INSTALL-PRED",
+   "F-ELEC-SWGR-INST",
+   "F-ELEC-XFMR-INST",
+   "F-ELEC-UPS-INST",
+   "F-L-SWGR-CREW",
+   "F-ELEC-ENERGIZE-DUR",
+   "F-ELEC-ENERGIZE-PRED",
+   "F-SCHED-BUSWAY-FAB",
+   "F-SCHED-BUSWAY-INST",
+   "F-SCHED-TRAY-INST",
+   "F-SCHED-LIGHT-INST",
+   "F-SCHED-FA-INST",
+   "F-SCHED-BMS-INT",
+   "F-SCHED-GEN-FAB",
+   "F-SCHED-GEN-INST",
+   "F-LOG-SUB-SWGR-SD",
+   "F-LOG-SUB-SWGR-CS",
+   "F-LOG-SUB-XFMR",
+   "F-LOG-SUB-UPS",
+   "F-LOG-SUB-BUSWAY",
+   "F-LOG-SUB-TRAY",
+   "F-LOG-SUB-LIGHT",
+   "F-LOG-SUB-FA",
+   "F-LOG-SUB-BMS",
+   "F-LOG-SUB-GEN",
+   "F-CONTRACT-LD",
+   "F-OWNER-RELIABILITY",
+   "F-Q-UPS-ETA",
+   "F-Q-XFMR-WITNESS",
+   "F-XFMR-WITNESS-OFFER",
+   "F-L-XFMR-EXPRESS",
+   "F-L-XFMR-EXPRESS-PRICE-1",
+   "F-L-XFMR-EXPRESS-PRICE-2",
+   "F-L-XFMR-EXPRESS-PRICE-3",
+   "F-L-XFMR-EXPRESS-DEADLINE",
+   "F-L-XFMR-EXPRESS-HOLD"
+  ],
+  "skipped_ambiguous": [
+   "F-BUSWAY-ATTIC-SHIP",
+   "F-RANGE-UPS-FAB",
+   "F-RANGE-UPS-SHIP"
+  ],
+  "single_reading": [
+   {
+    "fact_id": "F-OWNER-REQ-H2",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-EOR-RELEASE",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-EOR-SD-DUR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-EOR-CS-DUR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-EOR-XFMR-DUR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-EOR-GEN-DUR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-EOR-5DAY-DUR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-SD-FAST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-CS-FAST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SWGR-FAB-DUR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SWGR-FAB-PRED",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SWGR-FAT",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SWGR-SHIP",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-SWGR-OT",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-SWGR-AIR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-SWGR-AIR-DEADLINE",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-XFMR-FAB",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-XFMR-SHIP",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-UPS-RELEASE",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-UPS-FAB-DUR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-UPS-SHIP",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-UPS-AIR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-UPS-AIR-DEADLINE",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-ELEC-INSTALL-PRED",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-ELEC-SWGR-INST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-ELEC-XFMR-INST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-ELEC-UPS-INST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-SWGR-CREW",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-ELEC-ENERGIZE-DUR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-ELEC-ENERGIZE-PRED",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SCHED-BUSWAY-FAB",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SCHED-BUSWAY-INST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SCHED-TRAY-INST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SCHED-LIGHT-INST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SCHED-FA-INST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SCHED-BMS-INT",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SCHED-GEN-FAB",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-SCHED-GEN-INST",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-SWGR-SD",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-SWGR-CS",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-XFMR",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-UPS",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-BUSWAY",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-TRAY",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-LIGHT",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-FA",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-BMS",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-LOG-SUB-GEN",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-CONTRACT-LD",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-OWNER-RELIABILITY",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-Q-UPS-ETA",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-Q-XFMR-WITNESS",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-XFMR-WITNESS-OFFER",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-XFMR-EXPRESS",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-XFMR-EXPRESS-PRICE-1",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-XFMR-EXPRESS-PRICE-2",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-XFMR-EXPRESS-PRICE-3",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-XFMR-EXPRESS-DEADLINE",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   },
+   {
+    "fact_id": "F-L-XFMR-EXPRESS-HOLD",
+    "evpi_usd": 0.0,
+    "verified": false,
+    "verified_by": [],
+    "mandatory": false,
+    "reason": "single reading on record: EVPI $0 under the model (not proof it is right)"
+   }
+  ],
+  "counts": {
+   "critical": 5,
+   "skipped": 62,
+   "skipped_ambiguous": 3,
+   "skipped_single_reading": 59,
+   "valued": 8,
+   "needs_human": 0,
+   "facts": 67
+  },
+  "allocation": {
+   "method": "greedy by marginal net value per dollar",
+   "budget_usd": null,
+   "spent_usd": 3000.0,
+   "net_value_usd": 7653.66,
+   "plan": [
+    {
+     "fact_id": "F-RANGE-XFMR-FAB",
+     "methods": [
+      "ask Q-XFMR-WITNESS"
+     ],
+     "cost_usd": 3000.0,
+     "net_usd": 7653.66
+    }
+   ],
+   "steps": [
+    {
+     "fact_id": "F-RANGE-XFMR-FAB",
+     "method": "ask Q-XFMR-WITNESS",
+     "cost_usd": 3000.0,
+     "marginal_net_usd": 7653.66,
+     "net_per_usd": 2.55
+    }
+   ],
+   "note": "net value = expected loss with today's belief - expected loss after the answers (incl. their cost and delay); facts valued one at a time"
+  },
+  "mandatory": {
+   "flagged": [],
+   "suggested_not_flagged": [
+    {
+     "fact_id": "F-OWNER-REQ-H2",
+     "category": "contract date"
+    },
+    {
+     "fact_id": "F-LOG-SUB-SWGR-SD",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-LOG-SUB-SWGR-CS",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-LOG-SUB-XFMR",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-LOG-SUB-UPS",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-LOG-SUB-BUSWAY",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-LOG-SUB-TRAY",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-LOG-SUB-LIGHT",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-LOG-SUB-FA",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-LOG-SUB-BMS",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-LOG-SUB-GEN",
+     "category": "submittal status"
+    },
+    {
+     "fact_id": "F-CONTRACT-LD",
+     "category": "liquidated damages"
+    }
+   ],
+   "rule": "mandatory facts need a code check and a human confirmation before any consequential action that depends on them, whatever their EVPI"
+  },
+  "assumptions": [
+   "Loss = price of the lever set on its execution day + expected delay loss at the milestone (the delay_cost fact: rate, cap and LD steps), the same loss as the risk and ask analyzers.",
+   "Today's plan = the lever set the ask analyzer would buy now (approval latency 1 day) on the project as recorded; EVPI is measured against it (PLAN F1).",
+   "Facts are valued one at a time, the others at today's belief.",
+   "A fact with a single reading on record has EVPI $0 under the model; that is not proof that it is right.",
+   "Model re-read and stakeholder-confirmation accuracies and prices are SYNTHETIC unless the project defines a Question for the fact; no model is called by this module.",
+   "Belief: exact enumeration over 192 scenarios."
+  ],
+  "demo_properties": {
+   "11": {
+    "critical": [
+     "F-RANGE-XFMR-FAB",
+     "F-FACTOR-ROUTE-WINTER",
+     "F-FACTOR-NB-CONGESTION",
+     "F-RANGE-SWGR-FAB",
+     "F-RANGE-SWGR-FAT"
+    ],
+    "critical_count": 5,
+    "skipped_count": 62,
+    "evpi": {
+     "F-RANGE-XFMR-FAB": 15008.75,
+     "F-FACTOR-ROUTE-WINTER": 1162.5,
+     "F-FACTOR-NB-CONGESTION": 877.5,
+     "F-RANGE-SWGR-FAB": 860.62,
+     "F-RANGE-SWGR-FAT": 48.75,
+     "F-BUSWAY-ATTIC-SHIP": 0.0,
+     "F-RANGE-UPS-FAB": 0.0,
+     "F-RANGE-UPS-SHIP": 0.0
+    },
+    "attic_0304_evpi_usd": 0.0,
+    "attic_0304_status": "skipped: cannot change today's decision"
+   }
+  }
+ },
+ "sources": [
+  {
+   "doc_id": "D-XFMR-02",
+   "start": 353,
+   "end": 411,
+   "quote": "If it needs rework, add a week: 67 calendar days in total."
+  },
+  {
+   "doc_id": "D-HAUL-01",
+   "start": 1180,
+   "end": 1278,
+   "quote": "every road load to your site, including your switchgear and transformer, arrives about 3 days late"
+  },
+  {
+   "doc_id": "D-SWGR-02",
+   "start": 585,
+   "end": 668,
+   "quote": "If a priority order is pushed onto your line, fabrication takes about 4 days longer"
+  },
+  {
+   "doc_id": "D-SWGR-02",
+   "start": 375,
+   "end": 436,
+   "quote": "if the copper bus arrives late it can run to 60 calendar days"
+  },
+  {
+   "doc_id": "D-SWGR-02",
+   "start": 490,
+   "end": 546,
+   "quote": "the retest takes the FAT to 8 calendar days instead of 5"
+  },
+  {
+   "doc_id": "D-BUSWAY-02",
+   "start": 358,
+   "end": 389,
+   "quote": "the attic stock will ship 03/04"
+  },
+  {
+   "doc_id": "D-UPS-02",
+   "start": 270,
+   "end": 344,
+   "quote": "manufacturing is 30 days, or 35 calendar days if our test bay is backed up"
+  },
+  {
+   "doc_id": "D-UPS-02",
+   "start": 426,
+   "end": 475,
+   "quote": "anywhere from 14 to 30 calendar days door to door"
+  },
+  {
+   "doc_id": "D-CONTRACT-01",
+   "start": 485,
+   "end": 607,
+   "quote": "the Contractor shall pay the Owner liquidated damages of $20,000 per calendar day of delay beyond the Hall 2 Required Date"
+  }
+ ],
+ "confidence": 1.0,
+ "needs_human": false,
+ "reason": null,
+ "checks": [
+  {
+   "check": "verify_evpi_arithmetic",
+   "passed": true,
+   "detail": "EVPI = sum p x regret re-derived for 8 items"
+  },
+  {
+   "check": "verify_unlinked_zero",
+   "passed": true,
+   "detail": "1 uncited fact(s) have EVPI exactly $0"
+  },
+  {
+   "check": "verify_mandatory_floor",
+   "passed": true,
+   "detail": "mandatory floor met for the plan (0 fact(s) flagged mandatory in the data)"
+  },
+  {
+   "check": "verify_evpi_independent",
+   "passed": true,
+   "detail": "losses and EVPI of 7 uncertain-duration / factor items re-derived over 192 scenarios by independent enumeration"
+  }
+ ],
+ "usage": [],
+ "assumptions": [
+  "Loss = price of the lever set on its execution day + expected delay loss at the milestone (the delay_cost fact: rate, cap and LD steps), the same loss as the risk and ask analyzers.",
+  "Today's plan = the lever set the ask analyzer would buy now (approval latency 1 day) on the project as recorded; EVPI is measured against it (PLAN F1).",
+  "Facts are valued one at a time, the others at today's belief.",
+  "A fact with a single reading on record has EVPI $0 under the model; that is not proof that it is right.",
+  "Model re-read and stakeholder-confirmation accuracies and prices are SYNTHETIC unless the project defines a Question for the fact; no model is called by this module.",
+  "Belief: exact enumeration over 192 scenarios."
+ ],
+ "optimality_scope": "",
+ "specialist_calls": []
+}

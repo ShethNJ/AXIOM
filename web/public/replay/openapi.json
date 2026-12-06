@@ -1,0 +1,3229 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "CriticalPath local API",
+  "description": "Local only (127.0.0.1). Approvals are a human channel: session cookie + CSRF + typed plan-hash prefix, or the CLI's X-Human-Token.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/api/meta": {
+   "get": {
+    "summary": "Meta",
+    "operationId": "meta_api_meta_get",
+    "parameters": [
+     {
+      "name": "project_path",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Project Path"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MetaOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/project": {
+   "get": {
+    "summary": "Project V1",
+    "operationId": "project_v1_api_project_get",
+    "parameters": [
+     {
+      "name": "project_path",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Project Path"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Project V1 Api Project Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/schedule": {
+   "get": {
+    "summary": "Schedule",
+    "operationId": "schedule_api_schedule_get",
+    "parameters": [
+     {
+      "name": "project_path",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Project Path"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScheduleOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/card": {
+   "get": {
+    "summary": "Card",
+    "operationId": "card_api_card_get",
+    "parameters": [
+     {
+      "name": "project_path",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Project Path"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CardOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/analyzers": {
+   "get": {
+    "summary": "Analyzers V1",
+    "operationId": "analyzers_v1_api_analyzers_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Analyzers V1 Api Analyzers Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/envelopes/{analyzer}": {
+   "get": {
+    "summary": "Envelope V1",
+    "operationId": "envelope_v1_api_envelopes__analyzer__get",
+    "parameters": [
+     {
+      "name": "analyzer",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Analyzer"
+      }
+     },
+     {
+      "name": "project_path",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Project Path"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/recompute": {
+   "post": {
+    "summary": "Recompute V1",
+    "operationId": "recompute_v1_api_recompute_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/JudgeOverrides"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecomputeOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/evidence/samples": {
+   "get": {
+    "summary": "Evidence Samples",
+    "operationId": "evidence_samples_api_evidence_samples_get",
+    "parameters": [
+     {
+      "name": "project_path",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Project Path"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SamplesOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/evidence/preview": {
+   "post": {
+    "summary": "Evidence Preview",
+    "operationId": "evidence_preview_api_evidence_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PreviewOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/compile": {
+   "post": {
+    "summary": "Compile V1",
+    "operationId": "compile_v1_api_compile_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CompileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CompileOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/jobs": {
+   "get": {
+    "summary": "Jobs List",
+    "operationId": "jobs_list_api_jobs_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/JobSummary"
+         },
+         "type": "array",
+         "title": "Response Jobs List Api Jobs Get"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create Job",
+    "operationId": "create_job_api_jobs_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/JobIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/jobs/{job_id}": {
+   "get": {
+    "summary": "Job Get",
+    "operationId": "job_get_api_jobs__job_id__get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/jobs/{job_id}/events": {
+   "get": {
+    "summary": "Job Events",
+    "operationId": "job_events_api_jobs__job_id__events_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EventsOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Job Inject",
+    "operationId": "job_inject_api_jobs__job_id__events_post",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EventIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EventOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/jobs/{job_id}/actions": {
+   "get": {
+    "summary": "Job Actions V1",
+    "operationId": "job_actions_v1_api_jobs__job_id__actions_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionsOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/jobs/{job_id}/outbox": {
+   "get": {
+    "summary": "Job Outbox V1",
+    "operationId": "job_outbox_v1_api_jobs__job_id__outbox_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OutboxOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/jobs/{job_id}/restart": {
+   "post": {
+    "summary": "Job Restart",
+    "operationId": "job_restart_api_jobs__job_id__restart_post",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RestartIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RestartOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/session": {
+   "get": {
+    "summary": "Session Status",
+    "operationId": "session_status_api_session_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionOut"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Session Login",
+    "operationId": "session_login_api_session_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Session Logout",
+    "operationId": "session_logout_api_session_delete",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SessionOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/jobs/{job_id}/approve": {
+   "post": {
+    "summary": "Approve V1",
+    "operationId": "approve_v1_api_jobs__job_id__approve_post",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     },
+     {
+      "name": "x-csrf",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Csrf"
+      }
+     },
+     {
+      "name": "x-human-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Human-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApproveIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApproveOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/benchmarks": {
+   "get": {
+    "summary": "Benchmarks",
+    "operationId": "benchmarks_api_benchmarks_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BenchmarksOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/limitations": {
+   "get": {
+    "summary": "Limitations",
+    "operationId": "limitations_api_limitations_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LimitationsOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/project": {
+   "get": {
+    "summary": "Project",
+    "operationId": "project_project_get",
+    "parameters": [
+     {
+      "name": "project_path",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Project Path"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Project Project Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/analyzers": {
+   "get": {
+    "summary": "Analyzers",
+    "operationId": "analyzers_analyzers_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Analyzers Analyzers Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/envelopes/{analyzer}": {
+   "get": {
+    "summary": "Envelope",
+    "operationId": "envelope_envelopes__analyzer__get",
+    "parameters": [
+     {
+      "name": "analyzer",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Analyzer"
+      }
+     },
+     {
+      "name": "project_path",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Project Path"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Envelope Envelopes  Analyzer  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/recompute": {
+   "post": {
+    "summary": "Post Recompute",
+    "operationId": "post_recompute_recompute_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecomputeBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Post Recompute Recompute Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/jobs/{job_store}": {
+   "get": {
+    "summary": "Job Status",
+    "operationId": "job_status_jobs__job_store__get",
+    "parameters": [
+     {
+      "name": "job_store",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Store"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Job Status Jobs  Job Store  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/jobs/{job_store}/actions": {
+   "get": {
+    "summary": "Job Actions",
+    "operationId": "job_actions_jobs__job_store__actions_get",
+    "parameters": [
+     {
+      "name": "job_store",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Store"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Job Actions Jobs  Job Store  Actions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/jobs/{job_store}/outbox": {
+   "get": {
+    "summary": "Job Outbox",
+    "operationId": "job_outbox_jobs__job_store__outbox_get",
+    "parameters": [
+     {
+      "name": "job_store",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Store"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Job Outbox Jobs  Job Store  Outbox Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/jobs/{job_store}/pending": {
+   "get": {
+    "summary": "Job Pending",
+    "operationId": "job_pending_jobs__job_store__pending_get",
+    "parameters": [
+     {
+      "name": "job_store",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Store"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Job Pending Jobs  Job Store  Pending Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/jobs/{job_store}/approve": {
+   "post": {
+    "summary": "Approve",
+    "operationId": "approve_jobs__job_store__approve_post",
+    "parameters": [
+     {
+      "name": "job_store",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Store"
+      }
+     },
+     {
+      "name": "x-human-token",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Human-Token"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApproveBody"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Approve Jobs  Job Store  Approve Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "ActionsOut": {
+    "properties": {
+     "job_store": {
+      "type": "string",
+      "title": "Job Store"
+     },
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "actions": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Actions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_store",
+     "job_id",
+     "actions"
+    ],
+    "title": "ActionsOut"
+   },
+   "AnalyzerDiff": {
+    "properties": {
+     "n_changed": {
+      "type": "integer",
+      "title": "N Changed"
+     },
+     "changed": {
+      "items": {
+       "$ref": "#/components/schemas/DiffEntry"
+      },
+      "type": "array",
+      "title": "Changed"
+     },
+     "truncated": {
+      "type": "boolean",
+      "title": "Truncated"
+     }
+    },
+    "type": "object",
+    "required": [
+     "n_changed",
+     "changed",
+     "truncated"
+    ],
+    "title": "AnalyzerDiff"
+   },
+   "ApproveBody": {
+    "properties": {
+     "plan_hash": {
+      "type": "string",
+      "title": "Plan Hash"
+     },
+     "approved_by": {
+      "type": "string",
+      "title": "Approved By"
+     },
+     "action_id": {
+      "type": "string",
+      "title": "Action Id",
+      "default": "*"
+     }
+    },
+    "type": "object",
+    "required": [
+     "plan_hash",
+     "approved_by"
+    ],
+    "title": "ApproveBody"
+   },
+   "ApproveIn": {
+    "properties": {
+     "plan_hash_prefix": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Hash Prefix",
+      "description": "the first 8 characters of the plan hash"
+     },
+     "plan_hash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Hash",
+      "description": "X-Human-Token (CLI) channel only"
+     },
+     "approved_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved By"
+     },
+     "action_id": {
+      "type": "string",
+      "title": "Action Id",
+      "default": "*"
+     }
+    },
+    "type": "object",
+    "title": "ApproveIn"
+   },
+   "ApproveOut": {
+    "properties": {
+     "approved": {
+      "type": "boolean",
+      "title": "Approved"
+     },
+     "job_store": {
+      "type": "string",
+      "title": "Job Store"
+     },
+     "plan_hash": {
+      "type": "string",
+      "title": "Plan Hash"
+     },
+     "action_id": {
+      "type": "string",
+      "title": "Action Id"
+     },
+     "approved_by": {
+      "type": "string",
+      "title": "Approved By"
+     },
+     "channel": {
+      "type": "string",
+      "title": "Channel"
+     },
+     "simulated_human": {
+      "type": "boolean",
+      "title": "Simulated Human"
+     },
+     "event_seq": {
+      "type": "integer",
+      "title": "Event Seq"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "approved",
+     "job_store",
+     "plan_hash",
+     "action_id",
+     "approved_by",
+     "channel",
+     "simulated_human",
+     "event_seq"
+    ],
+    "title": "ApproveOut"
+   },
+   "BenchmarksOut": {
+    "properties": {
+     "public": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Public"
+     },
+     "cli_runs": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Cli Runs"
+     },
+     "runs": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Runs"
+     },
+     "runs_report": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Runs Report"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "public",
+     "cli_runs",
+     "runs",
+     "note"
+    ],
+    "title": "BenchmarksOut"
+   },
+   "CardOut": {
+    "properties": {
+     "diagnose": {
+      "$ref": "#/components/schemas/Envelope"
+     },
+     "recover": {
+      "$ref": "#/components/schemas/Envelope"
+     },
+     "risk": {
+      "$ref": "#/components/schemas/Envelope"
+     },
+     "ask": {
+      "$ref": "#/components/schemas/Envelope"
+     },
+     "verify": {
+      "$ref": "#/components/schemas/Envelope"
+     },
+     "evidence": {
+      "$ref": "#/components/schemas/Envelope"
+     }
+    },
+    "type": "object",
+    "required": [
+     "diagnose",
+     "recover",
+     "risk",
+     "ask",
+     "verify",
+     "evidence"
+    ],
+    "title": "CardOut"
+   },
+   "CompileIn": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "project_path": {
+      "type": "string",
+      "title": "Project Path",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "CompileIn"
+   },
+   "CompileOut": {
+    "properties": {
+     "ok": {
+      "type": "boolean",
+      "title": "Ok"
+     },
+     "program": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Program"
+     },
+     "needs_human": {
+      "type": "boolean",
+      "title": "Needs Human"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "question": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Question"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ok",
+     "needs_human"
+    ],
+    "title": "CompileOut"
+   },
+   "DelayCostOverride": {
+    "properties": {
+     "usd_per_day": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Usd Per Day"
+     },
+     "cap_usd": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cap Usd"
+     }
+    },
+    "type": "object",
+    "required": [
+     "usd_per_day"
+    ],
+    "title": "DelayCostOverride"
+   },
+   "DiffEntry": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "title": "Path"
+     },
+     "before": {
+      "title": "Before"
+     },
+     "after": {
+      "title": "After"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "added",
+       "removed",
+       "changed"
+      ],
+      "title": "Status"
+     }
+    },
+    "type": "object",
+    "required": [
+     "path",
+     "status"
+    ],
+    "title": "DiffEntry"
+   },
+   "DocText": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "title": "File"
+     },
+     "text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Text"
+     },
+     "missing": {
+      "type": "boolean",
+      "title": "Missing"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file",
+     "text",
+     "missing"
+    ],
+    "title": "DocText"
+   },
+   "Envelope": {
+    "properties": {
+     "run_id": {
+      "type": "string",
+      "title": "Run Id"
+     },
+     "analyzer": {
+      "type": "string",
+      "title": "Analyzer"
+     },
+     "result": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Result"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceRef"
+      },
+      "type": "array",
+      "title": "Sources",
+      "default": []
+     },
+     "confidence": {
+      "type": "number",
+      "title": "Confidence",
+      "default": 1.0
+     },
+     "needs_human": {
+      "type": "boolean",
+      "title": "Needs Human",
+      "default": false
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/Verdict"
+      },
+      "type": "array",
+      "title": "Checks",
+      "default": []
+     },
+     "usage": {
+      "items": {
+       "$ref": "#/components/schemas/ModelUsage"
+      },
+      "type": "array",
+      "title": "Usage",
+      "default": []
+     },
+     "assumptions": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Assumptions",
+      "default": []
+     },
+     "optimality_scope": {
+      "type": "string",
+      "title": "Optimality Scope",
+      "default": ""
+     },
+     "specialist_calls": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Specialist Calls",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "analyzer",
+     "result"
+    ],
+    "title": "Envelope",
+    "description": "Every analyzer, MCP tool and job returns this."
+   },
+   "EventIn": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "day": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Day"
+     },
+     "payload": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Payload",
+      "default": {}
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind"
+    ],
+    "title": "EventIn"
+   },
+   "EventOut": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "plan_hash_before": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Hash Before"
+     },
+     "plan_hash_after": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Hash After"
+     },
+     "replanned": {
+      "type": "boolean",
+      "title": "Replanned"
+     },
+     "invalidated_approvals": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Invalidated Approvals"
+     },
+     "envelope": {
+      "$ref": "#/components/schemas/Envelope"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "plan_hash_before",
+     "plan_hash_after",
+     "replanned",
+     "invalidated_approvals",
+     "envelope"
+    ],
+    "title": "EventOut"
+   },
+   "EventRow": {
+    "properties": {
+     "seq": {
+      "type": "integer",
+      "title": "Seq"
+     },
+     "day": {
+      "type": "integer",
+      "title": "Day"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "payload": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Payload"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "input",
+       "runtime"
+      ],
+      "title": "Source"
+     },
+     "duplicate_of": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duplicate Of"
+     }
+    },
+    "type": "object",
+    "required": [
+     "seq",
+     "day",
+     "kind",
+     "payload",
+     "source"
+    ],
+    "title": "EventRow"
+   },
+   "EventsOut": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "events": {
+      "items": {
+       "$ref": "#/components/schemas/EventRow"
+      },
+      "type": "array",
+      "title": "Events"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "events"
+    ],
+    "title": "EventsOut"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "JobDetail": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "objective": {
+      "type": "string",
+      "title": "Objective"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "step": {
+      "type": "integer",
+      "title": "Step"
+     },
+     "plan_hash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Hash"
+     },
+     "program": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Program"
+     },
+     "steps": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Steps"
+     },
+     "specialist_calls": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Specialist Calls",
+      "default": []
+     },
+     "pending_approval": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PendingApproval"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "invalidated_approvals": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Invalidated Approvals",
+      "default": []
+     },
+     "rejected_approvals": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Rejected Approvals",
+      "default": []
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "job_id",
+     "text",
+     "objective",
+     "status",
+     "step",
+     "program",
+     "steps"
+    ],
+    "title": "JobDetail"
+   },
+   "JobIn": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Id"
+     },
+     "project_path": {
+      "type": "string",
+      "title": "Project Path",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "JobIn"
+   },
+   "JobOut": {
+    "properties": {
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Id"
+     },
+     "envelope": {
+      "$ref": "#/components/schemas/Envelope"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "envelope"
+    ],
+    "title": "JobOut"
+   },
+   "JobSummary": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Text"
+     },
+     "objective": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Objective"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "text",
+     "objective",
+     "status",
+     "updated_at"
+    ],
+    "title": "JobSummary"
+   },
+   "JudgeOverrides": {
+    "properties": {
+     "project_path": {
+      "type": "string",
+      "title": "Project Path",
+      "default": ""
+     },
+     "milestone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Milestone"
+     },
+     "deadline_day": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deadline Day"
+     },
+     "target": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMaximum": 1.0,
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target"
+     },
+     "levers_off": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Levers Off",
+      "default": []
+     },
+     "lever_prices": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Lever Prices",
+      "default": {}
+     },
+     "delay_cost": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DelayCostOverride"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "documents": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Documents",
+      "default": []
+     },
+     "analyzers": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Analyzers",
+      "default": []
+     }
+    },
+    "type": "object",
+    "title": "JudgeOverrides"
+   },
+   "LimitationsOut": {
+    "properties": {
+     "limitations": {
+      "$ref": "#/components/schemas/DocText"
+     },
+     "benchmarks": {
+      "$ref": "#/components/schemas/DocText"
+     }
+    },
+    "type": "object",
+    "required": [
+     "limitations",
+     "benchmarks"
+    ],
+    "title": "LimitationsOut"
+   },
+   "MetaOut": {
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "live",
+       "replay"
+      ],
+      "title": "Mode"
+     },
+     "commit": {
+      "type": "string",
+      "title": "Commit"
+     },
+     "schema_version": {
+      "type": "integer",
+      "title": "Schema Version"
+     },
+     "project_id": {
+      "type": "string",
+      "title": "Project Id"
+     },
+     "project_name": {
+      "type": "string",
+      "title": "Project Name"
+     },
+     "today": {
+      "type": "integer",
+      "title": "Today"
+     },
+     "day0_date": {
+      "type": "string",
+      "title": "Day0 Date"
+     },
+     "recorded_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Recorded At"
+     },
+     "api_version": {
+      "type": "string",
+      "title": "Api Version",
+      "default": "v1"
+     },
+     "human_login_available": {
+      "type": "boolean",
+      "title": "Human Login Available",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "mode",
+     "commit",
+     "schema_version",
+     "project_id",
+     "project_name",
+     "today",
+     "day0_date"
+    ],
+    "title": "MetaOut"
+   },
+   "ModelUsage": {
+    "properties": {
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "tokens_in": {
+      "type": "integer",
+      "title": "Tokens In",
+      "default": 0
+     },
+     "tokens_out": {
+      "type": "integer",
+      "title": "Tokens Out",
+      "default": 0
+     },
+     "cost_usd": {
+      "type": "number",
+      "title": "Cost Usd",
+      "default": 0.0
+     },
+     "latency_ms": {
+      "type": "integer",
+      "title": "Latency Ms",
+      "default": 0
+     },
+     "cached": {
+      "type": "boolean",
+      "title": "Cached",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "model"
+    ],
+    "title": "ModelUsage"
+   },
+   "OutboxOut": {
+    "properties": {
+     "job_store": {
+      "type": "string",
+      "title": "Job Store"
+     },
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/OutboxRow"
+      },
+      "type": "array",
+      "title": "Rows"
+     },
+     "mailbox": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Mailbox"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_store",
+     "job_id",
+     "rows",
+     "mailbox",
+     "note"
+    ],
+    "title": "OutboxOut"
+   },
+   "OutboxRow": {
+    "properties": {
+     "action_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Action Id"
+     },
+     "key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Key"
+     },
+     "to": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "To"
+     },
+     "subject": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Subject"
+     },
+     "state": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "State"
+     },
+     "plan_hash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Hash"
+     },
+     "attempts": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Attempts"
+     },
+     "result": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "action_id",
+     "key",
+     "to",
+     "subject",
+     "state",
+     "plan_hash",
+     "attempts",
+     "result",
+     "reason"
+    ],
+    "title": "OutboxRow"
+   },
+   "Overrides": {
+    "properties": {
+     "milestone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Milestone"
+     },
+     "deadline_day": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deadline Day"
+     },
+     "reliability_target": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 1.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reliability Target"
+     },
+     "levers_off": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Levers Off",
+      "default": []
+     },
+     "levers_on": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Levers On",
+      "default": []
+     },
+     "price_overrides": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Price Overrides",
+      "default": {}
+     },
+     "delay_cost_usd_per_day": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Delay Cost Usd Per Day"
+     }
+    },
+    "type": "object",
+    "title": "Overrides"
+   },
+   "PendingApproval": {
+    "properties": {
+     "plan_hash": {
+      "type": "string",
+      "title": "Plan Hash"
+     },
+     "plan_diff": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan Diff"
+     },
+     "actions": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Actions",
+      "default": []
+     },
+     "how_to_approve": {
+      "type": "string",
+      "title": "How To Approve",
+      "default": ""
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "plan_hash"
+    ],
+    "title": "PendingApproval"
+   },
+   "PreviewIn": {
+    "properties": {
+     "document": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Document"
+     },
+     "project_path": {
+      "type": "string",
+      "title": "Project Path",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "document"
+    ],
+    "title": "PreviewIn"
+   },
+   "PreviewOut": {
+    "properties": {
+     "document": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Document"
+     },
+     "claims": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Claims"
+     },
+     "conflicts": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Conflicts"
+     },
+     "ambiguous": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Ambiguous"
+     },
+     "changed_analyzers": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Changed Analyzers"
+     },
+     "diff": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/AnalyzerDiff"
+      },
+      "type": "object",
+      "title": "Diff"
+     },
+     "evidence_needs_human": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Evidence Needs Human"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "document",
+     "claims",
+     "conflicts",
+     "ambiguous",
+     "changed_analyzers",
+     "diff",
+     "note"
+    ],
+    "title": "PreviewOut"
+   },
+   "RecomputeBody": {
+    "properties": {
+     "project_path": {
+      "type": "string",
+      "title": "Project Path",
+      "default": ""
+     },
+     "analyzers": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Analyzers",
+      "default": []
+     },
+     "overrides": {
+      "$ref": "#/components/schemas/Overrides",
+      "default": {
+       "levers_off": [],
+       "levers_on": [],
+       "price_overrides": {}
+      }
+     }
+    },
+    "type": "object",
+    "title": "RecomputeBody"
+   },
+   "RecomputeOut": {
+    "properties": {
+     "diagnose": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Envelope"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "recover": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Envelope"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "risk": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Envelope"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "ask": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Envelope"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "verify": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Envelope"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "evidence": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Envelope"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "overrides": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Overrides"
+     },
+     "applied": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Applied"
+     },
+     "analyzers": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Analyzers"
+     },
+     "diff": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/AnalyzerDiff"
+      },
+      "type": "object",
+      "title": "Diff"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "overrides",
+     "applied",
+     "analyzers",
+     "diff",
+     "note"
+    ],
+    "title": "RecomputeOut"
+   },
+   "RestartIn": {
+    "properties": {
+     "crash_step": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Crash Step"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "after",
+       "before"
+      ],
+      "title": "Mode",
+      "default": "after"
+     }
+    },
+    "type": "object",
+    "title": "RestartIn"
+   },
+   "RestartOut": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "mode": {
+      "type": "string",
+      "title": "Mode"
+     },
+     "crash_step": {
+      "type": "integer",
+      "title": "Crash Step"
+     },
+     "killed": {
+      "type": "boolean",
+      "title": "Killed"
+     },
+     "resumed_at_step": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resumed At Step"
+     },
+     "final_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Final Status"
+     },
+     "mailbox_messages": {
+      "type": "integer",
+      "title": "Mailbox Messages"
+     },
+     "duplicate_messages": {
+      "type": "integer",
+      "title": "Duplicate Messages"
+     },
+     "faithful": {
+      "type": "boolean",
+      "title": "Faithful"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "job_id",
+     "mode",
+     "crash_step",
+     "killed",
+     "resumed_at_step",
+     "final_status",
+     "mailbox_messages",
+     "duplicate_messages",
+     "faithful"
+    ],
+    "title": "RestartOut"
+   },
+   "Sample": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "applies_to_project": {
+      "type": "boolean",
+      "title": "Applies To Project"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "document": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Document"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "applies_to_project",
+     "description"
+    ],
+    "title": "Sample"
+   },
+   "SamplesOut": {
+    "properties": {
+     "samples": {
+      "items": {
+       "$ref": "#/components/schemas/Sample"
+      },
+      "type": "array",
+      "title": "Samples"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     }
+    },
+    "type": "object",
+    "required": [
+     "samples",
+     "label"
+    ],
+    "title": "SamplesOut"
+   },
+   "ScheduleOut": {
+    "properties": {
+     "milestones": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Milestones",
+      "default": []
+     },
+     "schedule": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Schedule",
+      "default": []
+     },
+     "checks": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Checks",
+      "default": []
+     },
+     "needs_human": {
+      "type": "boolean",
+      "title": "Needs Human",
+      "default": false
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "title": "ScheduleOut"
+   },
+   "SessionIn": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "title": "Token"
+     }
+    },
+    "type": "object",
+    "required": [
+     "token"
+    ],
+    "title": "SessionIn"
+   },
+   "SessionOut": {
+    "properties": {
+     "authenticated": {
+      "type": "boolean",
+      "title": "Authenticated"
+     },
+     "csrf": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Csrf"
+     },
+     "csrf_token": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Csrf Token"
+     },
+     "expires_at": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expires At"
+     },
+     "cookie": {
+      "type": "string",
+      "title": "Cookie",
+      "default": "cp_human_session"
+     }
+    },
+    "type": "object",
+    "required": [
+     "authenticated"
+    ],
+    "title": "SessionOut"
+   },
+   "SourceRef": {
+    "properties": {
+     "doc_id": {
+      "type": "string",
+      "title": "Doc Id"
+     },
+     "start": {
+      "type": "integer",
+      "title": "Start"
+     },
+     "end": {
+      "type": "integer",
+      "title": "End"
+     },
+     "quote": {
+      "type": "string",
+      "title": "Quote"
+     }
+    },
+    "type": "object",
+    "required": [
+     "doc_id",
+     "start",
+     "end",
+     "quote"
+    ],
+    "title": "SourceRef",
+    "description": "A pointer into a source document. `quote` MUST equal document.text[start:end] (checked by code)."
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "Verdict": {
+    "properties": {
+     "check": {
+      "type": "string",
+      "title": "Check"
+     },
+     "passed": {
+      "type": "boolean",
+      "title": "Passed"
+     },
+     "detail": {
+      "type": "string",
+      "title": "Detail",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "check",
+     "passed"
+    ],
+    "title": "Verdict"
+   }
+  }
+ }
+}

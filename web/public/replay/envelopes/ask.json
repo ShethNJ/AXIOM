@@ -1,0 +1,439 @@
+{
+ "run_id": "a1b7e21f4708",
+ "analyzer": "ask",
+ "result": {
+  "milestone_id": "ENERGIZE-H2",
+  "milestone": "ENERGIZE-H2",
+  "required_day": 95,
+  "today": 0,
+  "delay_cost_usd_per_day": 20000.0,
+  "budget_usd": null,
+  "remaining_budget_usd": null,
+  "spent_usd": 0.0,
+  "committed": [],
+  "approval_latency_days": 1,
+  "horizon_day": 95,
+  "belief": {
+   "method": "exact enumeration",
+   "scenarios": 192,
+   "exact": true,
+   "low_ess": []
+  },
+  "act": {
+   "value": 56273.75,
+   "lever_ids": [
+    "L-SWGR-AIR",
+    "L-SD-FAST",
+    "L-CS-FAST"
+   ],
+   "nothing": 194000.0,
+   "latent": "joint"
+  },
+  "ask": [
+   {
+    "question_id": "Q-XFMR-WITNESS",
+    "latent": "XFMR-FAB",
+    "owner_role": "general contractor QA inspector (Oakridge Build Group)",
+    "cost_usd": 3000.0,
+    "delay_days": 5,
+    "answer_day": 5,
+    "reliability": "imperfect",
+    "Q_act": 56273.75,
+    "nothing": 194000.0,
+    "Q_ask": 48620.09,
+    "ask_alone": 57147.76,
+    "best_ask_without_reservation": 57147.76,
+    "net_value": 7653.66,
+    "gross_value": 10653.66,
+    "value_if_free_and_instant": 14693.66,
+    "commit_now": [],
+    "reserve": [
+     "L-XFMR-EXPRESS"
+    ],
+    "reservation_cost_usd": 2000.0,
+    "then": [
+     {
+      "answer": "answer says XFMR-FAB 60 d",
+      "p_answer": 0.745,
+      "then_buy": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ]
+     },
+     {
+      "answer": "answer says XFMR-FAB 67 d",
+      "p_answer": 0.255,
+      "then_buy": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST",
+       "L-XFMR-EXPRESS"
+      ]
+     }
+    ],
+    "min_branch_ess": null,
+    "rank": 1
+   },
+   {
+    "question_id": "Q-UPS-ETA",
+    "latent": "UPS-SHIP",
+    "owner_role": "UPS vendor logistics desk (Halden Power Systems)",
+    "cost_usd": 150.0,
+    "delay_days": 2,
+    "answer_day": 2,
+    "reliability": "imperfect",
+    "Q_act": 56273.75,
+    "nothing": 194000.0,
+    "Q_ask": 56423.75,
+    "ask_alone": 56423.75,
+    "best_ask_without_reservation": 56423.75,
+    "net_value": -150.0,
+    "gross_value": 0.0,
+    "value_if_free_and_instant": 0.0,
+    "commit_now": [],
+    "reserve": [],
+    "reservation_cost_usd": 0.0,
+    "then": [
+     {
+      "answer": "answer says UPS-SHIP 14 d",
+      "p_answer": 0.26125,
+      "then_buy": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ]
+     },
+     {
+      "answer": "answer says UPS-SHIP 20 d",
+      "p_answer": 0.4375,
+      "then_buy": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ]
+     },
+     {
+      "answer": "answer says UPS-SHIP 30 d",
+      "p_answer": 0.30125,
+      "then_buy": [
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-CS-FAST"
+      ]
+     }
+    ],
+    "min_branch_ess": null,
+    "dont_chase": "no_flip",
+    "rank": 2
+   }
+  ],
+  "wait": {
+   "best": null,
+   "horizon_day": 95,
+   "events_considered": 0,
+   "events_ignored_outside_horizon": []
+  },
+  "decision": {
+   "choice": "reserve+ask",
+   "lever_ids_now": [],
+   "value": 48620.09,
+   "question_id": "Q-XFMR-WITNESS",
+   "reserve": [
+    "L-XFMR-EXPRESS"
+   ],
+   "option": "reserve+ask",
+   "rule": "one-step",
+   "saving_vs_act": 7653.66,
+   "executes_day": 1
+  },
+  "dont_chase": [
+   {
+    "question_id": "Q-UPS-ETA",
+    "reason": "no_flip",
+    "number": 15.0,
+    "detail": "Even in the worst case (every duration at its longest, every factor active) UPS-SHIP keeps 15 days of float with the best lever set (L-SWGR-AIR, L-SD-FAST, L-CS-FAST), so no answer changes it (value even if free and instant: $0)."
+   }
+  ],
+  "comparison": [
+   {
+    "option": "act now",
+    "detail": "L-SWGR-AIR + L-SD-FAST + L-CS-FAST",
+    "value": 56273.75,
+    "chosen": false
+   },
+   {
+    "option": "do nothing",
+    "detail": "accept the expected delay loss",
+    "value": 194000.0,
+    "chosen": false
+   },
+   {
+    "option": "ask",
+    "detail": "Q-XFMR-WITNESS, then decide",
+    "value": 57147.76,
+    "chosen": false
+   },
+   {
+    "option": "reserve+ask",
+    "detail": "hold L-XFMR-EXPRESS",
+    "value": 48620.09,
+    "chosen": true
+   }
+  ],
+  "expiring": [
+   {
+    "lever_id": "L-UPS-AIR",
+    "name": "Air-freight the UPS",
+    "valid_until_day": 10,
+    "days_left": 10,
+    "price_now": 40000.0,
+    "reservation_cost_usd": null,
+    "hold_days": null,
+    "reservation_value_usd": null,
+    "reserve_recommended": false
+   },
+   {
+    "lever_id": "L-SWGR-AIR",
+    "name": "Air-freight the switchgear",
+    "valid_until_day": 10,
+    "days_left": 10,
+    "price_now": 26000.0,
+    "reservation_cost_usd": null,
+    "hold_days": null,
+    "reservation_value_usd": null,
+    "reserve_recommended": false
+   },
+   {
+    "lever_id": "L-XFMR-EXPRESS",
+    "name": "Express heavy haul for the transformer",
+    "valid_until_day": 3,
+    "days_left": 3,
+    "price_now": 22000.0,
+    "reservation_cost_usd": 2000.0,
+    "hold_days": 14,
+    "reservation_value_usd": 8527.68,
+    "reserve_recommended": true
+   }
+  ],
+  "pairs": [
+   {
+    "question_ids": [
+     "Q-UPS-ETA",
+     "Q-XFMR-WITNESS"
+    ],
+    "Q_act": 56273.75,
+    "Q_ask": 48770.09,
+    "net_value": 7503.66,
+    "complementary": false
+   }
+  ],
+  "sequential": [
+   {
+    "first": "Q-UPS-ETA",
+    "then_maybe": "Q-XFMR-WITNESS",
+    "value": 48770.09,
+    "net_value": 7503.66,
+    "beats_first_question_alone": true
+   },
+   {
+    "first": "Q-XFMR-WITNESS",
+    "then_maybe": "Q-UPS-ETA",
+    "value": 48620.09,
+    "net_value": 7653.66,
+    "beats_first_question_alone": false
+   }
+  ],
+  "two_step": {
+   "value": 48620.09,
+   "net_value": 7653.66,
+   "first_action": {
+    "ask": "Q-XFMR-WITNESS",
+    "commit_now": [],
+    "reserve": [
+     "L-XFMR-EXPRESS"
+    ],
+    "buy_now": []
+   }
+  },
+  "best_plan": null,
+  "levers_considered": [
+   "L-UPS-AIR",
+   "L-SWGR-OT",
+   "L-SWGR-AIR",
+   "L-SWGR-CREW",
+   "L-SD-FAST",
+   "L-CS-FAST",
+   "L-XFMR-EXPRESS"
+  ],
+  "assumptions": [
+   "Joint belief over every uncertain duration and shared factor (exact enumeration when small, otherwise Monte Carlo with common random numbers); a posterior is the prior reweighted by P(answer | scenario).",
+   "A question reveals its activity's own outcome (before any factor shift), through its reliability matrix.",
+   "One-step lookahead in production: after the answer the best lever set is bought (two-step values are reported separately for <= 3 questions).",
+   "A lever's effect does not depend on the day it is bought, only its price and availability do.",
+   "Every purchase and reservation executes after the approval latency; questions are sent without it.",
+   "Waiting is only valued for explicit scheduled update events inside the finite horizon; never indefinitely.",
+   "Loss = delay cost per day x days late at the milestone; spend and loss are in the same US dollars.",
+   "Committing a lever before an answer is only considered when it would expire or get dearer before the answer can act on it (otherwise deferring it is never worse), and likewise for reservations.",
+   "Belief: exact enumeration over 192 scenarios.",
+   "Approval latency: 1 day(s) before any purchase or hold executes."
+  ],
+  "levers_ignored": [],
+  "needs_human_reason": null,
+  "delay_loss": {
+   "usd_per_day": 20000.0,
+   "cap_usd": null,
+   "steps": [],
+   "source": "fact:F-CONTRACT-LD"
+  },
+  "delay_cost_source": "fact F-CONTRACT-LD"
+ },
+ "sources": [
+  {
+   "doc_id": "D-CONTRACT-01",
+   "start": 485,
+   "end": 607,
+   "quote": "the Contractor shall pay the Owner liquidated damages of $20,000 per calendar day of delay beyond the Hall 2 Required Date"
+  },
+  {
+   "doc_id": "D-UPS-01",
+   "start": 430,
+   "end": 511,
+   "quote": "After manufacturing, standard sea and road freight to site takes 20 calendar days"
+  },
+  {
+   "doc_id": "D-XFMR-01",
+   "start": 319,
+   "end": 400,
+   "quote": "will be built in 60 calendar days from the date we receive the approved submittal"
+  },
+  {
+   "doc_id": "D-UPS-01",
+   "start": 550,
+   "end": 615,
+   "quote": "we can air-freight it for $40,000, which saves 12 days in transit"
+  },
+  {
+   "doc_id": "D-UPS-01",
+   "start": 647,
+   "end": 692,
+   "quote": "booking must be confirmed by 17 December 2026"
+  },
+  {
+   "doc_id": "D-SWGR-01",
+   "start": 706,
+   "end": 758,
+   "quote": "Factory overtime: 5 days off fabrication for $18,000"
+  },
+  {
+   "doc_id": "D-SWGR-01",
+   "start": 763,
+   "end": 827,
+   "quote": "Air freight instead of road: saves 9 days in transit for $26,000"
+  },
+  {
+   "doc_id": "D-SWGR-01",
+   "start": 867,
+   "end": 912,
+   "quote": "booking must be confirmed by 17 December 2026"
+  },
+  {
+   "doc_id": "D-ELEC-01",
+   "start": 647,
+   "end": 745,
+   "quote": "second switchgear install crew on it: that takes 3 days off the switchgear installation for $9,000"
+  },
+  {
+   "doc_id": "D-EOR-01",
+   "start": 928,
+   "end": 1005,
+   "quote": "Shop drawings: expedited review in 6 calendar days instead of 10, fee $2,500."
+  },
+  {
+   "doc_id": "D-EOR-01",
+   "start": 1008,
+   "end": 1089,
+   "quote": "Coordination study: expedited review in 4 calendar days instead of 7, fee $1,500."
+  },
+  {
+   "doc_id": "D-HAUL-01",
+   "start": 447,
+   "end": 552,
+   "quote": "an express move with a dedicated escort crew that delivers in 6 calendar days instead of 12, from $22,000"
+  },
+  {
+   "doc_id": "D-HAUL-01",
+   "start": 801,
+   "end": 885,
+   "quote": "Unless you confirm it or hold it, we release the express slot after 10 December 2026"
+  },
+  {
+   "doc_id": "D-HAUL-01",
+   "start": 642,
+   "end": 679,
+   "quote": "confirmed by 8 December 2026: $22,000"
+  },
+  {
+   "doc_id": "D-HAUL-01",
+   "start": 682,
+   "end": 739,
+   "quote": "confirmed on 9 December 2026 or 10 December 2026: $25,000"
+  },
+  {
+   "doc_id": "D-HAUL-01",
+   "start": 742,
+   "end": 800,
+   "quote": "confirmed from 11 December 2026 (held slots only): $30,000"
+  },
+  {
+   "doc_id": "D-HAUL-01",
+   "start": 919,
+   "end": 1048,
+   "quote": "a $2,000 non-refundable deposit holds the express slot for 14 days; you then pay the express rate in force on the day you confirm"
+  }
+ ],
+ "confidence": 1.0,
+ "needs_human": false,
+ "reason": null,
+ "checks": [
+  {
+   "check": "ask.chosen_is_min",
+   "passed": true,
+   "detail": "chosen 'reserve+ask' $48,620.09; cheapest row $48,620.09; decision $48,620.09"
+  },
+  {
+   "check": "ask.saving",
+   "passed": true,
+   "detail": "saving $7,653.66 vs act - decision = $7,653.66"
+  },
+  {
+   "check": "ask.reserve_needed",
+   "passed": true,
+   "detail": "L-XFMR-EXPRESS: offer ends before day 6 and the hold covers it"
+  },
+  {
+   "check": "ask.buy_now_open",
+   "passed": true,
+   "detail": "levers bought now are open on day 1"
+  },
+  {
+   "check": "ask.no_flip",
+   "passed": true,
+   "detail": "every no_flip question is worth $0 even free"
+  },
+  {
+   "check": "ask.dont_chase",
+   "passed": true,
+   "detail": "1 listed, all with net <= 0"
+  },
+  {
+   "check": "ask.budget",
+   "passed": true,
+   "detail": "no budget"
+  }
+ ],
+ "usage": [],
+ "assumptions": [],
+ "optimality_scope": "",
+ "specialist_calls": []
+}

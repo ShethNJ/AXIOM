@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "mode": "replay",
+  "commit": "ae9a3fc",
+  "recorded_at": "2026-12-06T18:01:18+00:00"
+ },
+ "gets": {
+  "/api/meta": "meta.json",
+  "/api/project": "project.json",
+  "/api/schedule": "schedule.json",
+  "/api/card": "card.json",
+  "/api/analyzers": "analyzers.json",
+  "/api/envelopes/diagnose": "envelopes/diagnose.json",
+  "/api/envelopes/recover": "envelopes/recover.json",
+  "/api/envelopes/risk": "envelopes/risk.json",
+  "/api/envelopes/ask": "envelopes/ask.json",
+  "/api/envelopes/verify": "envelopes/verify.json",
+  "/api/envelopes/evidence": "envelopes/evidence.json",
+  "/api/evidence/samples": "evidence/samples.json",
+  "/api/benchmarks": "benchmarks.json",
+  "/api/limitations": "limitations.json",
+  "/api/openapi.json": "openapi.json",
+  "/api/jobs": "jobs.json",
+  "/api/jobs/replay-recover": "jobs/replay-recover.json",
+  "/api/jobs/replay-recover/events": "jobs/replay-recover/events.json",
+  "/api/jobs/replay-recover/actions": "jobs/replay-recover/actions.json",
+  "/api/jobs/replay-recover/outbox": "jobs/replay-recover/outbox.json",
+  "/api/jobs/replay-chase": "jobs/replay-chase.json",
+  "/api/jobs/replay-chase/events": "jobs/replay-chase/events.json",
+  "/api/jobs/replay-chase/actions": "jobs/replay-chase/actions.json",
+  "/api/jobs/replay-chase/outbox": "jobs/replay-chase/outbox.json"
+ },
+ "posts": [
+  {
+   "path": "/api/recompute",
+   "body": {
+    "deadline_day": 102
+   },
+   "file": "posts/recompute/0.json"
+  },
+  {
+   "path": "/api/recompute",
+   "body": {
+    "target": 0.95,
+    "levers_off": [
+     "L-CS-FAST"
+    ]
+   },
+   "file": "posts/recompute/1.json"
+  },
+  {
+   "path": "/api/evidence/preview",
+   "body": {
+    "document": {
+     "doc_id": "D-SCENE-CS-REPLY",
+     "kind": "email",
+     "sender": "submittals@northbridge-switchgear.example",
+     "sent_day": 0,
+     "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
+     "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
+    }
+   },
+   "file": "posts/evidence/preview/0.json"
+  },
+  {
+   "path": "/api/compile",
+   "body": {
+    "text": "Recover ENERGIZE-H2 by day 95 at minimum cost"
+   },
+   "file": "posts/compile/0.json"
+  },
+  {
+   "path": "/api/compile",
+   "body": {
+    "text": "Make the project better"
+   },
+   "file": "posts/compile/1.json"
+  },
+  {
+   "path": "/api/jobs",
+   "body": {
+    "text": "Chase every submittal more than a week late",
+    "job_id": "replay-chase"
+   },
+   "file": "posts/jobs/0.json"
+  },
+  {
+   "path": "/api/jobs/replay-chase/events",
+   "body": {
+    "kind": "email_received",
+    "payload": {
+     "document": {
+      "doc_id": "D-SCENE-CS-REPLY",
+      "kind": "email",
+      "sender": "submittals@northbridge-switchgear.example",
+      "sent_day": 0,
+      "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
+      "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
+     },
+     "submittal_id": "SUB-SWGR-CS"
+    }
+   },
+   "file": "posts/jobs/replay-chase/events/0.json"
+  },
+  {
+   "path": "/api/jobs/replay-chase/restart",
+   "body": {},
+   "file": "posts/jobs/replay-chase/restart/0.json"
+  },
+  {
+   "path": "/api/jobs",
+   "body": {
+    "text": "Recover ENERGIZE-H2 by day 95 at minimum cost",
+    "job_id": "replay-recover"
+   },
+   "file": "posts/jobs/1.json"
+  }
+ ]
+}
