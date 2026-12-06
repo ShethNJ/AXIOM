@@ -1,447 +1,486 @@
 {
-  "schema_version": 2,
-  "project_id": "project-alpha",
-  "name": "Project Alpha (synthetic)",
-  "day0_date": "2026-12-07",
-  "today": 0,
-  "documents": [
+ "schema_version": 2,
+ "project_id": "project-alpha",
+ "name": "Project Alpha (synthetic)",
+ "day0_date": "2026-12-07",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER-01",
+   "kind": "email",
+   "sender": "Sarah Whitlock <s.whitlock@halcyon-dc.example> (Owner's Project Manager, Halcyon Digital Infrastructure)",
+   "sent_day": -21,
+   "subject": "Project Alpha - Hall 2 energization date",
+   "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Sarah Whitlock, Owner's Project Manager, Halcyon Digital Infrastructure\nTo: Jordan Hale, Project Manager, Oakridge Build Group (general contractor)\nDate: 16 November 2026\nSubject: Project Alpha - Hall 2 energization date\n\nJordan,\n\nTo confirm what we agreed at Tuesday's progress meeting: Hall 2 must be energized and commissioned no later than 12 March 2027.\nOur first tenant starts IT load-in the week after, and that date is fixed in their lease.\n\nHalls 1 and 3 are not affected by this note. Please flag any risk to the Hall 2 date as soon as you see it.\n\nRegards,\nSarah\n",
+   "version": 1,
+   "effective_day": null,
+   "thread_id": null,
+   "supersedes": null,
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "D-EOR-01",
+   "kind": "email",
+   "sender": "Dana Okafor, PE <d.okafor@fennwick-eng.example> (Engineer of Record, Fennwick Engineering)",
+   "sent_day": -2,
+   "subject": "Project Alpha - review turnaround for open Hall 2 submittals",
+   "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Dana Okafor, PE, Engineer of Record, Fennwick Engineering\nTo: Jordan Hale, Oakridge Build Group\nDate: 5 December 2026\nSubject: Project Alpha - review turnaround for open Hall 2 submittals\n\nJordan,\n\nOur review turnaround for the open Hall 2 submittals, counted in calendar days from receipt of a complete package:\n\n- 480 V switchgear shop drawings (Northbridge): 10 calendar days\n- Breaker coordination study (Northbridge): 7 calendar days\n- 2.5 MVA pad-mount transformer (Kestrel): 7 calendar days\n- Standby generator (Tarn): 7 calendar days\n- Busway, cable tray, lighting fixtures, fire alarm and BMS points list: 5 calendar days each\n\nOur reviewers are booked on another job until the weekend, so no review can start before Monday 7 December 2026.\n\nIf it helps the Hall 2 date, we can expedite two of these reviews for an additional fee:\n- Shop drawings: expedited review in 6 calendar days instead of 10, fee $2,500.\n- Coordination study: expedited review in 4 calendar days instead of 7, fee $1,500.\n\nAs before, Northbridge cannot release the switchgear for fabrication until both the shop drawings and the coordination study are approved.\n\nDana\n",
+   "version": 1,
+   "effective_day": null,
+   "thread_id": null,
+   "supersedes": null,
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "D-BUSWAY-02",
+   "kind": "email",
+   "sender": "Rick Dawson <r.dawson@corvane-busway.example> (Inside Sales, Corvane Busway, Ohio, USA)",
+   "sent_day": -1,
+   "subject": "RE: Project Alpha busway - attic stock",
+   "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Rick Dawson, Inside Sales, Corvane Busway (Ohio, USA)\nTo: Jordan Hale, Oakridge Build Group\nDate: 6 December 2026\nSubject: RE: Project Alpha busway - attic stock\n\nJordan,\n\nQuick update on the owner's attic stock (spare plug-in units and tap boxes for the Hall 3 fit-out): the attic stock will ship 03/04.\nThis is separate from the Hall 2 busway run, which is still waiting on your submittal.\n\nThanks,\nRick\n",
+   "version": 1,
+   "effective_day": null,
+   "thread_id": null,
+   "supersedes": null,
+   "quoted_spans": []
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-OWNER-REQ-H2",
+   "value": {
+    "milestone": "ENERGIZE-H2",
+    "required_day": 95,
+    "date": "2027-03-12"
+   },
+   "source": {
+    "doc_id": "D-OWNER-01",
+    "start": 374,
+    "end": 443,
+    "quote": "Hall 2 must be energized and commissioned no later than 12 March 2027"
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0,
+   "alternatives": [],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  },
+  {
+   "id": "F-EOR-RELEASE",
+   "value": {
+    "release_day": 0,
+    "date": "2026-12-07"
+   },
+   "source": {
+    "doc_id": "D-EOR-01",
+    "start": 785,
+    "end": 834,
+    "quote": "no review can start before Monday 7 December 2026"
+   },
+   "role": "committed",
+   "authority": "engineer of record",
+   "confidence": 1.0,
+   "alternatives": [],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  },
+  {
+   "id": "F-EOR-SD-DUR",
+   "value": {
+    "activity": "SUB-SWGR-SD-REV",
+    "duration_days": 10
+   },
+   "source": {
+    "doc_id": "D-EOR-01",
+    "start": 402,
+    "end": 464,
+    "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+   },
+   "role": "committed",
+   "authority": "engineer of record",
+   "confidence": 1.0,
+   "alternatives": [],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  },
+  {
+   "id": "F-EOR-CS-DUR",
+   "value": {
+    "activity": "SUB-SWGR-CS-REV",
+    "duration_days": 7
+   },
+   "source": {
+    "doc_id": "D-EOR-01",
+    "start": 467,
+    "end": 524,
+    "quote": "Breaker coordination study (Northbridge): 7 calendar days"
+   },
+   "role": "committed",
+   "authority": "engineer of record",
+   "confidence": 1.0,
+   "alternatives": [],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  },
+  {
+   "id": "F-EOR-XFMR-DUR",
+   "value": {
+    "activity": "SUB-XFMR-REV",
+    "duration_days": 7
+   },
+   "source": {
+    "doc_id": "D-EOR-01",
+    "start": 527,
+    "end": 583,
+    "quote": "2.5 MVA pad-mount transformer (Kestrel): 7 calendar days"
+   },
+   "role": "committed",
+   "authority": "engineer of record",
+   "confidence": 1.0,
+   "alternatives": [],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  },
+  {
+   "id": "F-EOR-GEN-DUR",
+   "value": {
+    "activity": "SUB-GEN-REV",
+    "duration_days": 7
+   },
+   "source": {
+    "doc_id": "D-EOR-01",
+    "start": 586,
+    "end": 627,
+    "quote": "Standby generator (Tarn): 7 calendar days"
+   },
+   "role": "committed",
+   "authority": "engineer of record",
+   "confidence": 1.0,
+   "alternatives": [],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  },
+  {
+   "id": "F-EOR-5DAY-DUR",
+   "value": {
+    "activities": [
+     "SUB-BUSWAY-REV",
+     "SUB-TRAY-REV",
+     "SUB-LIGHT-REV",
+     "SUB-FA-REV",
+     "SUB-BMS-REV"
+    ],
+    "duration_days": 5
+   },
+   "source": {
+    "doc_id": "D-EOR-01",
+    "start": 630,
+    "end": 721,
+    "quote": "Busway, cable tray, lighting fixtures, fire alarm and BMS points list: 5 calendar days each"
+   },
+   "role": "committed",
+   "authority": "engineer of record",
+   "confidence": 1.0,
+   "alternatives": [],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  },
+  {
+   "id": "F-L-SD-FAST",
+   "value": {
+    "lever": "L-SD-FAST",
+    "target": "SUB-SWGR-SD-REV",
+    "effect_days": 4,
+    "cost_usd": 2500
+   },
+   "source": {
+    "doc_id": "D-EOR-01",
+    "start": 928,
+    "end": 1005,
+    "quote": "Shop drawings: expedited review in 6 calendar days instead of 10, fee $2,500."
+   },
+   "role": "committed",
+   "authority": "engineer of record",
+   "confidence": 1.0,
+   "alternatives": [],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  },
+  {
+   "id": "F-L-CS-FAST",
+   "value": {
+    "lever": "L-CS-FAST",
+    "target": "SUB-SWGR-CS-REV",
+    "effect_days": 3,
+    "cost_usd": 1500
+   },
+   "source": {
+    "doc_id": "D-EOR-01",
+    "start": 1008,
+    "end": 1089,
+    "quote": "Coordination study: expedited review in 4 calendar days instead of 7, fee $1,500."
+   },
+   "role": "committed",
+   "authority": "engineer of record",
+   "confidence": 1.0,
+   "alternatives": [],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  },
+  {
+   "id": "F-BUSWAY-ATTIC-SHIP",
+   "value": "2027-03-04",
+   "source": {
+    "doc_id": "D-BUSWAY-02",
+    "start": 358,
+    "end": 389,
+    "quote": "the attic stock will ship 03/04"
+   },
+   "role": "forecast",
+   "authority": "vendor",
+   "confidence": 0.8,
+   "alternatives": [
     {
-      "doc_id": "D-OWNER-01",
-      "kind": "email",
-      "sender": "Sarah Whitlock <s.whitlock@halcyon-dc.example> (Owner's Project Manager, Halcyon Digital Infrastructure)",
-      "sent_day": -21,
-      "subject": "Project Alpha - Hall 2 energization date",
-      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Sarah Whitlock, Owner's Project Manager, Halcyon Digital Infrastructure\nTo: Jordan Hale, Project Manager, Oakridge Build Group (general contractor)\nDate: 16 November 2026\nSubject: Project Alpha - Hall 2 energization date\n\nJordan,\n\nTo confirm what we agreed at Tuesday's progress meeting: Hall 2 must be energized and commissioned no later than 12 March 2027.\nOur first tenant starts IT load-in the week after, and that date is fixed in their lease.\n\nHalls 1 and 3 are not affected by this note. Please flag any risk to the Hall 2 date as soon as you see it.\n\nRegards,\nSarah\n",
-      "version": 1,
-      "effective_day": null,
-      "thread_id": null,
-      "supersedes": null,
-      "quoted_spans": []
+     "value": "2027-03-04",
+     "probability": 0.8,
+     "note": "US month/day reading: 4 March 2027 (vendor is in Ohio, USA)"
     },
     {
-      "doc_id": "D-EOR-01",
-      "kind": "email",
-      "sender": "Dana Okafor, PE <d.okafor@fennwick-eng.example> (Engineer of Record, Fennwick Engineering)",
-      "sent_day": -2,
-      "subject": "Project Alpha - review turnaround for open Hall 2 submittals",
-      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Dana Okafor, PE, Engineer of Record, Fennwick Engineering\nTo: Jordan Hale, Oakridge Build Group\nDate: 5 December 2026\nSubject: Project Alpha - review turnaround for open Hall 2 submittals\n\nJordan,\n\nOur review turnaround for the open Hall 2 submittals, counted in calendar days from receipt of a complete package:\n\n- 480 V switchgear shop drawings (Northbridge): 10 calendar days\n- Breaker coordination study (Northbridge): 7 calendar days\n- 2.5 MVA pad-mount transformer (Kestrel): 7 calendar days\n- Standby generator (Tarn): 7 calendar days\n- Busway, cable tray, lighting fixtures, fire alarm and BMS points list: 5 calendar days each\n\nOur reviewers are booked on another job until the weekend, so no review can start before Monday 7 December 2026.\n\nIf it helps the Hall 2 date, we can expedite two of these reviews for an additional fee:\n- Shop drawings: expedited review in 6 calendar days instead of 10, fee $2,500.\n- Coordination study: expedited review in 4 calendar days instead of 7, fee $1,500.\n\nAs before, Northbridge cannot release the switchgear for fabrication until both the shop drawings and the coordination study are approved.\n\nDana\n",
-      "version": 1,
-      "effective_day": null,
-      "thread_id": null,
-      "supersedes": null,
-      "quoted_spans": []
-    },
-    {
-      "doc_id": "D-BUSWAY-02",
-      "kind": "email",
-      "sender": "Rick Dawson <r.dawson@corvane-busway.example> (Inside Sales, Corvane Busway, Ohio, USA)",
-      "sent_day": -1,
-      "subject": "RE: Project Alpha busway - attic stock",
-      "text": "SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.\n\nFrom: Rick Dawson, Inside Sales, Corvane Busway (Ohio, USA)\nTo: Jordan Hale, Oakridge Build Group\nDate: 6 December 2026\nSubject: RE: Project Alpha busway - attic stock\n\nJordan,\n\nQuick update on the owner's attic stock (spare plug-in units and tap boxes for the Hall 3 fit-out): the attic stock will ship 03/04.\nThis is separate from the Hall 2 busway run, which is still waiting on your submittal.\n\nThanks,\nRick\n",
-      "version": 1,
-      "effective_day": null,
-      "thread_id": null,
-      "supersedes": null,
-      "quoted_spans": []
+     "value": "2027-04-03",
+     "probability": 0.2,
+     "note": "day/month reading: 3 April 2027"
     }
-  ],
-  "facts": [
-    {
-      "id": "F-OWNER-REQ-H2",
-      "value": {
-        "milestone": "ENERGIZE-H2",
-        "required_day": 95,
-        "date": "2027-03-12"
-      },
-      "source": {
-        "doc_id": "D-OWNER-01",
-        "start": 374,
-        "end": 443,
-        "quote": "Hall 2 must be energized and commissioned no later than 12 March 2027"
-      },
-      "role": "required",
-      "authority": "owner",
-      "confidence": 1.0,
-      "alternatives": [],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    },
-    {
-      "id": "F-EOR-RELEASE",
-      "value": {
-        "release_day": 0,
-        "date": "2026-12-07"
-      },
-      "source": {
-        "doc_id": "D-EOR-01",
-        "start": 785,
-        "end": 834,
-        "quote": "no review can start before Monday 7 December 2026"
-      },
-      "role": "committed",
-      "authority": "engineer of record",
-      "confidence": 1.0,
-      "alternatives": [],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    },
-    {
-      "id": "F-EOR-SD-DUR",
-      "value": {
-        "activity": "SUB-SWGR-SD-REV",
-        "duration_days": 10
-      },
-      "source": {
-        "doc_id": "D-EOR-01",
-        "start": 402,
-        "end": 464,
-        "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
-      },
-      "role": "committed",
-      "authority": "engineer of record",
-      "confidence": 1.0,
-      "alternatives": [],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    },
-    {
-      "id": "F-EOR-CS-DUR",
-      "value": {
-        "activity": "SUB-SWGR-CS-REV",
-        "duration_days": 7
-      },
-      "source": {
-        "doc_id": "D-EOR-01",
-        "start": 467,
-        "end": 524,
-        "quote": "Breaker coordination study (Northbridge): 7 calendar days"
-      },
-      "role": "committed",
-      "authority": "engineer of record",
-      "confidence": 1.0,
-      "alternatives": [],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    },
-    {
-      "id": "F-EOR-XFMR-DUR",
-      "value": {
-        "activity": "SUB-XFMR-REV",
-        "duration_days": 7
-      },
-      "source": {
-        "doc_id": "D-EOR-01",
-        "start": 527,
-        "end": 583,
-        "quote": "2.5 MVA pad-mount transformer (Kestrel): 7 calendar days"
-      },
-      "role": "committed",
-      "authority": "engineer of record",
-      "confidence": 1.0,
-      "alternatives": [],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    },
-    {
-      "id": "F-EOR-GEN-DUR",
-      "value": {
-        "activity": "SUB-GEN-REV",
-        "duration_days": 7
-      },
-      "source": {
-        "doc_id": "D-EOR-01",
-        "start": 586,
-        "end": 627,
-        "quote": "Standby generator (Tarn): 7 calendar days"
-      },
-      "role": "committed",
-      "authority": "engineer of record",
-      "confidence": 1.0,
-      "alternatives": [],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    },
-    {
-      "id": "F-EOR-5DAY-DUR",
-      "value": {
-        "activities": [
-          "SUB-BUSWAY-REV",
-          "SUB-TRAY-REV",
-          "SUB-LIGHT-REV",
-          "SUB-FA-REV",
-          "SUB-BMS-REV"
-        ],
-        "duration_days": 5
-      },
-      "source": {
-        "doc_id": "D-EOR-01",
-        "start": 630,
-        "end": 721,
-        "quote": "Busway, cable tray, lighting fixtures, fire alarm and BMS points list: 5 calendar days each"
-      },
-      "role": "committed",
-      "authority": "engineer of record",
-      "confidence": 1.0,
-      "alternatives": [],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    },
-    {
-      "id": "F-L-SD-FAST",
-      "value": {
-        "lever": "L-SD-FAST",
-        "target": "SUB-SWGR-SD-REV",
-        "effect_days": 4,
-        "cost_usd": 2500
-      },
-      "source": {
-        "doc_id": "D-EOR-01",
-        "start": 928,
-        "end": 1005,
-        "quote": "Shop drawings: expedited review in 6 calendar days instead of 10, fee $2,500."
-      },
-      "role": "committed",
-      "authority": "engineer of record",
-      "confidence": 1.0,
-      "alternatives": [],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    },
-    {
-      "id": "F-L-CS-FAST",
-      "value": {
-        "lever": "L-CS-FAST",
-        "target": "SUB-SWGR-CS-REV",
-        "effect_days": 3,
-        "cost_usd": 1500
-      },
-      "source": {
-        "doc_id": "D-EOR-01",
-        "start": 1008,
-        "end": 1089,
-        "quote": "Coordination study: expedited review in 4 calendar days instead of 7, fee $1,500."
-      },
-      "role": "committed",
-      "authority": "engineer of record",
-      "confidence": 1.0,
-      "alternatives": [],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    },
-    {
-      "id": "F-BUSWAY-ATTIC-SHIP",
-      "value": "2027-03-04",
-      "source": {
-        "doc_id": "D-BUSWAY-02",
-        "start": 358,
-        "end": 389,
-        "quote": "the attic stock will ship 03/04"
-      },
-      "role": "forecast",
-      "authority": "vendor",
-      "confidence": 0.8,
-      "alternatives": [
-        {
-          "value": "2027-03-04",
-          "probability": 0.8,
-          "note": "US month/day reading: 4 March 2027 (vendor is in Ohio, USA)"
-        },
-        {
-          "value": "2027-04-03",
-          "probability": 0.2,
-          "note": "day/month reading: 3 April 2027"
-        }
-      ],
-      "subject": "",
-      "attribute": "",
-      "effective_day": null,
-      "doc_version": 1,
-      "mandatory_verification": false,
-      "verification": []
-    }
-  ],
-  "activities": [
-    {
-      "id": "SUB-SWGR-SD-REV",
-      "name": "Engineer review: 480 V switchgear shop drawings",
-      "package": "480V switchgear",
-      "duration": {
-        "nominal_days": 10,
-        "outcomes": null,
-        "probs": null,
-        "factors": []
-      },
-      "release_day": 0,
-      "fact_ids": ["F-EOR-SD-DUR", "F-EOR-RELEASE"],
-      "resources": {},
-      "windows": [],
-      "modes": []
-    },
-    {
-      "id": "SUB-SWGR-CS-REV",
-      "name": "Engineer review: breaker coordination study",
-      "package": "480V switchgear",
-      "duration": {
-        "nominal_days": 7,
-        "outcomes": null,
-        "probs": null,
-        "factors": []
-      },
-      "release_day": 0,
-      "fact_ids": ["F-EOR-CS-DUR", "F-EOR-RELEASE"],
-      "resources": {},
-      "windows": [],
-      "modes": []
-    }
-  ],
-  "precedences": [
-    {
-      "before": "SUB-SWGR-SD-REV",
-      "after": "SWGR-FAB",
-      "lag_days": 0,
-      "max_lag_days": null,
-      "fact_ids": ["F-SWGR-FAB-PRED"]
-    },
-    {
-      "before": "SUB-SWGR-CS-REV",
-      "after": "SWGR-FAB",
-      "lag_days": 0,
-      "max_lag_days": null,
-      "fact_ids": ["F-SWGR-FAB-PRED"]
-    }
-  ],
-  "milestones": [
-    {
-      "id": "ENERGIZE-H2",
-      "name": "Hall 2 energization",
-      "activity": "ENERGIZE-H2",
-      "required_day": 95,
-      "fact_ids": ["F-OWNER-REQ-H2"]
-    }
-  ],
-  "levers": [
-    {
-      "id": "L-UPS-AIR",
-      "name": "Air-freight the UPS",
-      "kind": "shorten",
-      "target": "UPS-SHIP",
-      "effect_days": 12,
-      "cost_usd": 40000.0,
-      "owner_role": "UPS vendor (Halden Power Systems)",
-      "valid_until_day": 10,
-      "cost_schedule": null,
-      "reservation": null,
-      "excludes": [],
-      "fact_ids": ["F-L-UPS-AIR", "F-L-UPS-AIR-DEADLINE"],
-      "prerequisites": [],
-      "mode_of": null,
-      "monotone": true,
-      "effects": []
-    },
-    {
-      "id": "L-SWGR-OT",
-      "name": "Switchgear factory overtime",
-      "kind": "shorten",
-      "target": "SWGR-FAB",
-      "effect_days": 5,
-      "cost_usd": 18000.0,
-      "owner_role": "switchgear vendor (Northbridge Switchgear)",
-      "valid_until_day": null,
-      "cost_schedule": null,
-      "reservation": null,
-      "excludes": [],
-      "fact_ids": ["F-L-SWGR-OT"],
-      "prerequisites": [],
-      "mode_of": null,
-      "monotone": true,
-      "effects": []
-    }
-  ],
-  "submittals": [
-    {
-      "id": "SUB-SWGR-SD",
-      "title": "480 V switchgear shop drawings",
-      "package": "480V switchgear",
-      "vendor": "Northbridge Switchgear",
-      "vendor_email": "submittals@northbridge-switchgear.example",
-      "due_day": -12,
-      "status": "open",
-      "gates_activity": "SUB-SWGR-SD-REV",
-      "fact_ids": ["F-LOG-SUB-SWGR-SD"]
-    },
-    {
-      "id": "SUB-SWGR-CS",
-      "title": "Breaker coordination study",
-      "package": "480V switchgear",
-      "vendor": "Northbridge Switchgear",
-      "vendor_email": "submittals@northbridge-switchgear.example",
-      "due_day": -9,
-      "status": "open",
-      "gates_activity": "SUB-SWGR-CS-REV",
-      "fact_ids": ["F-LOG-SUB-SWGR-CS"]
-    }
-  ],
-  "questions": [
-    {
-      "id": "Q-UPS-ETA",
-      "latent": "UPS-SHIP",
-      "cost_usd": 150.0,
-      "delay_days": 2,
-      "owner_role": "UPS vendor logistics desk (Halden Power Systems)",
-      "reliability": [
-        [0.85, 0.1, 0.05],
-        [0.075, 0.85, 0.075],
-        [0.05, 0.1, 0.85]
-      ]
-    },
-    {
-      "id": "Q-XFMR-WITNESS",
-      "latent": "XFMR-FAB",
-      "cost_usd": 3000.0,
-      "delay_days": 5,
-      "owner_role": "general contractor QA inspector (Oakridge Build Group)",
-      "reliability": [
-        [0.99, 0.01],
-        [0.01, 0.99]
-      ]
-    }
-  ],
-  "quotes": [],
-  "belief_version": 0
+   ],
+   "subject": "",
+   "attribute": "",
+   "effective_day": null,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "SUB-SWGR-SD-REV",
+   "name": "Engineer review: 480 V switchgear shop drawings",
+   "package": "480V switchgear",
+   "duration": {
+    "nominal_days": 10,
+    "outcomes": null,
+    "probs": null,
+    "factors": []
+   },
+   "release_day": 0,
+   "fact_ids": [
+    "F-EOR-SD-DUR",
+    "F-EOR-RELEASE"
+   ],
+   "resources": {},
+   "windows": [],
+   "modes": []
+  },
+  {
+   "id": "SUB-SWGR-CS-REV",
+   "name": "Engineer review: breaker coordination study",
+   "package": "480V switchgear",
+   "duration": {
+    "nominal_days": 7,
+    "outcomes": null,
+    "probs": null,
+    "factors": []
+   },
+   "release_day": 0,
+   "fact_ids": [
+    "F-EOR-CS-DUR",
+    "F-EOR-RELEASE"
+   ],
+   "resources": {},
+   "windows": [],
+   "modes": []
+  }
+ ],
+ "precedences": [
+  {
+   "before": "SUB-SWGR-SD-REV",
+   "after": "SWGR-FAB",
+   "lag_days": 0,
+   "max_lag_days": null,
+   "fact_ids": [
+    "F-SWGR-FAB-PRED"
+   ]
+  },
+  {
+   "before": "SUB-SWGR-CS-REV",
+   "after": "SWGR-FAB",
+   "lag_days": 0,
+   "max_lag_days": null,
+   "fact_ids": [
+    "F-SWGR-FAB-PRED"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "ENERGIZE-H2",
+   "name": "Hall 2 energization",
+   "activity": "ENERGIZE-H2",
+   "required_day": 95,
+   "fact_ids": [
+    "F-OWNER-REQ-H2"
+   ]
+  }
+ ],
+ "levers": [
+  {
+   "id": "L-UPS-AIR",
+   "name": "Air-freight the UPS",
+   "kind": "shorten",
+   "target": "UPS-SHIP",
+   "effect_days": 12,
+   "cost_usd": 40000.0,
+   "owner_role": "UPS vendor (Halden Power Systems)",
+   "valid_until_day": 10,
+   "cost_schedule": null,
+   "reservation": null,
+   "excludes": [],
+   "fact_ids": [
+    "F-L-UPS-AIR",
+    "F-L-UPS-AIR-DEADLINE"
+   ],
+   "prerequisites": [],
+   "mode_of": null,
+   "monotone": true,
+   "effects": []
+  },
+  {
+   "id": "L-SWGR-OT",
+   "name": "Switchgear factory overtime",
+   "kind": "shorten",
+   "target": "SWGR-FAB",
+   "effect_days": 5,
+   "cost_usd": 18000.0,
+   "owner_role": "switchgear vendor (Northbridge Switchgear)",
+   "valid_until_day": null,
+   "cost_schedule": null,
+   "reservation": null,
+   "excludes": [],
+   "fact_ids": [
+    "F-L-SWGR-OT"
+   ],
+   "prerequisites": [],
+   "mode_of": null,
+   "monotone": true,
+   "effects": []
+  }
+ ],
+ "submittals": [
+  {
+   "id": "SUB-SWGR-SD",
+   "title": "480 V switchgear shop drawings",
+   "package": "480V switchgear",
+   "vendor": "Northbridge Switchgear",
+   "vendor_email": "submittals@northbridge-switchgear.example",
+   "due_day": -12,
+   "status": "open",
+   "gates_activity": "SUB-SWGR-SD-REV",
+   "fact_ids": [
+    "F-LOG-SUB-SWGR-SD"
+   ]
+  },
+  {
+   "id": "SUB-SWGR-CS",
+   "title": "Breaker coordination study",
+   "package": "480V switchgear",
+   "vendor": "Northbridge Switchgear",
+   "vendor_email": "submittals@northbridge-switchgear.example",
+   "due_day": -9,
+   "status": "open",
+   "gates_activity": "SUB-SWGR-CS-REV",
+   "fact_ids": [
+    "F-LOG-SUB-SWGR-CS"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q-UPS-ETA",
+   "latent": "UPS-SHIP",
+   "cost_usd": 150.0,
+   "delay_days": 2,
+   "owner_role": "UPS vendor logistics desk (Halden Power Systems)",
+   "reliability": [
+    [
+     0.85,
+     0.1,
+     0.05
+    ],
+    [
+     0.075,
+     0.85,
+     0.075
+    ],
+    [
+     0.05,
+     0.1,
+     0.85
+    ]
+   ]
+  },
+  {
+   "id": "Q-XFMR-WITNESS",
+   "latent": "XFMR-FAB",
+   "cost_usd": 3000.0,
+   "delay_days": 5,
+   "owner_role": "general contractor QA inspector (Oakridge Build Group)",
+   "reliability": [
+    [
+     0.99,
+     0.01
+    ],
+    [
+     0.01,
+     0.99
+    ]
+   ]
+  }
+ ],
+ "quotes": [],
+ "belief_version": 0
 }

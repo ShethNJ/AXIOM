@@ -1,7 +1,7 @@
 {
-  "authenticated": false,
-  "csrf": null,
-  "csrf_token": null,
-  "expires_at": null,
-  "cookie": "cp_human_session"
+ "authenticated": false,
+ "csrf": null,
+ "csrf_token": null,
+ "expires_at": null,
+ "cookie": "cp_human_session"
 }

@@ -1,42 +1,42 @@
 {
-  "job_id": "replay-chase",
-  "plan_hash_before": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-  "plan_hash_after": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-  "replanned": true,
-  "invalidated_approvals": [
-    {
-      "action_id": "*",
-      "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-      "reason": "plan changed: email_received (seq 2) about SUB-SWGR-CS"
-    }
-  ],
-  "envelope": {
-    "run_id": "58c577873490",
-    "analyzer": "job:chase",
-    "result": {
-      "status": "waiting_approval",
-      "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-      "job_store": "replay-chase"
-    },
-    "sources": [],
-    "confidence": 1.0,
-    "needs_human": true,
-    "reason": "approval required: send 7 chase email(s); approve plan_hash a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41 a human approves with `python -m cpath.cli approve <job_store> a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41`",
-    "checks": [
-      {
-        "check": "contact_policy",
-        "passed": true,
-        "detail": "0 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)"
-      },
-      {
-        "check": "approval_required",
-        "passed": true,
-        "detail": "all 0 sent message(s) had an approval bound to their plan hash"
-      }
-    ],
-    "usage": [],
-    "assumptions": [],
-    "optimality_scope": "",
-    "specialist_calls": []
+ "job_id": "replay-chase",
+ "plan_hash_before": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+ "plan_hash_after": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+ "replanned": true,
+ "invalidated_approvals": [
+  {
+   "action_id": "*",
+   "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+   "reason": "plan changed: email_received (seq 2) about SUB-SWGR-CS"
   }
+ ],
+ "envelope": {
+  "run_id": "58c577873490",
+  "analyzer": "job:chase",
+  "result": {
+   "status": "waiting_approval",
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "job_store": "replay-chase"
+  },
+  "sources": [],
+  "confidence": 1.0,
+  "needs_human": true,
+  "reason": "approval required: send 7 chase email(s); approve plan_hash a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41 a human approves with `python -m cpath.cli approve <job_store> a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41`",
+  "checks": [
+   {
+    "check": "contact_policy",
+    "passed": true,
+    "detail": "0 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)"
+   },
+   {
+    "check": "approval_required",
+    "passed": true,
+    "detail": "all 0 sent message(s) had an approval bound to their plan hash"
+   }
+  ],
+  "usage": [],
+  "assumptions": [],
+  "optimality_scope": "",
+  "specialist_calls": []
+ }
 }

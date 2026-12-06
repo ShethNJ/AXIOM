@@ -1,47 +1,47 @@
 {
-  "samples": [
-    {
-      "id": "scene-cs-reply",
-      "label": "SYNTHETIC (scripted demo email, Project Alpha)",
-      "applies_to_project": true,
-      "description": "SUB-SWGR-CS's vendor promises a submission date (demo scene 'days')",
-      "document": {
-        "doc_id": "D-SCENE-CS-REPLY",
-        "kind": "email",
-        "sender": "submittals@northbridge-switchgear.example",
-        "sent_day": 0,
-        "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
-        "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
-      }
-    },
-    {
-      "id": "ambiguous_locale:AMB-1",
-      "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
-      "applies_to_project": false,
-      "description": "phenomenon 'ambiguous_locale' from tests/fixtures/evidence/ambiguous_locale.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
-      "document": {
-        "doc_id": "AMB-1",
-        "kind": "email",
-        "sender": "Jim Carter <j.carter@acme-pumps.us.example> (Sales, Acme Pumps, Houston, Texas, USA)",
-        "sent_day": 2,
-        "subject": "Pump skid shipping",
-        "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nTo: Site Team <team@pune-site.in.example> (Pune, India)\n\nHi team,\n\nThe pump skid will ship 03/04.\n\nJim\n"
-      }
-    },
-    {
-      "id": "ambiguous_locale:AMB-2",
-      "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
-      "applies_to_project": false,
-      "description": "phenomenon 'ambiguous_locale' from tests/fixtures/evidence/ambiguous_locale.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
-      "document": {
-        "doc_id": "AMB-2",
-        "kind": "email",
-        "sender": "Priya Nair <p.nair@deccan-pumps.in.example> (Sales, Deccan Pumps, Pune, India)",
-        "sent_day": 2,
-        "subject": "Spare pumps",
-        "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe spare pumps will ship 05/06.\n\nPriya\n"
-      }
-    }
-  ],
-  "label": "synthetic: every sample is invented test/demo data"
+ "samples": [
+  {
+   "id": "scene-cs-reply",
+   "label": "SYNTHETIC (scripted demo email, Project Alpha)",
+   "applies_to_project": true,
+   "description": "SUB-SWGR-CS's vendor promises a submission date (demo scene 'days')",
+   "document": {
+    "doc_id": "D-SCENE-CS-REPLY",
+    "kind": "email",
+    "sender": "submittals@northbridge-switchgear.example",
+    "sent_day": 0,
+    "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
+    "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
+   }
+  },
+  {
+   "id": "ambiguous_locale:AMB-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'ambiguous_locale' from tests/fixtures/evidence/ambiguous_locale.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "AMB-1",
+    "kind": "email",
+    "sender": "Jim Carter <j.carter@acme-pumps.us.example> (Sales, Acme Pumps, Houston, Texas, USA)",
+    "sent_day": 2,
+    "subject": "Pump skid shipping",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nTo: Site Team <team@pune-site.in.example> (Pune, India)\n\nHi team,\n\nThe pump skid will ship 03/04.\n\nJim\n"
+   }
+  },
+  {
+   "id": "ambiguous_locale:AMB-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'ambiguous_locale' from tests/fixtures/evidence/ambiguous_locale.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "AMB-2",
+    "kind": "email",
+    "sender": "Priya Nair <p.nair@deccan-pumps.in.example> (Sales, Deccan Pumps, Pune, India)",
+    "sent_day": 2,
+    "subject": "Spare pumps",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe spare pumps will ship 05/06.\n\nPriya\n"
+   }
+  }
+ ],
+ "label": "synthetic: every sample is invented test/demo data"
 }

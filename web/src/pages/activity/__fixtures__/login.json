@@ -1,7 +1,7 @@
 {
-  "authenticated": true,
-  "csrf": "REDACTED",
-  "csrf_token": "REDACTED",
-  "expires_at": 1796608714.9533312,
-  "cookie": "cp_human_session"
+ "authenticated": true,
+ "csrf": "REDACTED",
+ "csrf_token": "REDACTED",
+ "expires_at": 1796608714.9533312,
+ "cookie": "cp_human_session"
 }

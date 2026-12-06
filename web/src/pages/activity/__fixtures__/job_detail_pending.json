@@ -1,136 +1,136 @@
 {
+ "job_id": "job-641ee4fbda",
+ "text": "Chase every submittal more than a week late",
+ "objective": "chase",
+ "status": "waiting_approval",
+ "step": 3,
+ "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+ "program": {
   "job_id": "job-641ee4fbda",
-  "text": "Chase every submittal more than a week late",
+  "raw_text": "Chase every submittal more than a week late",
   "objective": "chase",
-  "status": "waiting_approval",
-  "step": 3,
-  "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-  "program": {
-    "job_id": "job-641ee4fbda",
-    "raw_text": "Chase every submittal more than a week late",
-    "objective": "chase",
-    "constraints": [
-      {
-        "type": "contact_policy",
-        "rule": "all_overdue",
-        "overdue_days": 7
-      },
-      {
-        "type": "approval_required",
-        "action_kind": "send_email"
-      }
-    ],
-    "confidence": 1.0,
-    "compiler": "rules",
-    "sub_jobs": []
-  },
-  "steps": [
-    {
-      "n": 2,
-      "step": 1,
-      "kind": "init",
-      "detail": {
-        "submittals": 10,
-        "today": 0
-      }
-    },
-    {
-      "n": 3,
-      "step": 2,
-      "kind": "assess_risk",
-      "detail": {
-        "activities": 28,
-        "error": null
-      }
-    },
-    {
-      "n": 4,
-      "step": 3,
-      "kind": "plan",
-      "detail": {
-        "chases": [
-          "chase:SUB-SWGR-SD",
-          "chase:SUB-SWGR-CS",
-          "chase:SUB-XFMR",
-          "chase:SUB-BUSWAY",
-          "chase:SUB-TRAY",
-          "chase:SUB-LIGHT",
-          "chase:SUB-FA"
-        ],
-        "invalidated_approvals": [],
-        "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-        "previous_hash": null,
-        "why": "initial plan"
-      }
-    }
+  "constraints": [
+   {
+    "type": "contact_policy",
+    "rule": "all_overdue",
+    "overdue_days": 7
+   },
+   {
+    "type": "approval_required",
+    "action_kind": "send_email"
+   }
   ],
-  "specialist_calls": [],
-  "pending_approval": {
+  "confidence": 1.0,
+  "compiler": "rules",
+  "sub_jobs": []
+ },
+ "steps": [
+  {
+   "n": 2,
+   "step": 1,
+   "kind": "init",
+   "detail": {
+    "submittals": 10,
+    "today": 0
+   }
+  },
+  {
+   "n": 3,
+   "step": 2,
+   "kind": "assess_risk",
+   "detail": {
+    "activities": 28,
+    "error": null
+   }
+  },
+  {
+   "n": 4,
+   "step": 3,
+   "kind": "plan",
+   "detail": {
+    "chases": [
+     "chase:SUB-SWGR-SD",
+     "chase:SUB-SWGR-CS",
+     "chase:SUB-XFMR",
+     "chase:SUB-BUSWAY",
+     "chase:SUB-TRAY",
+     "chase:SUB-LIGHT",
+     "chase:SUB-FA"
+    ],
+    "invalidated_approvals": [],
     "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-    "plan_diff": {
-      "from_hash": null,
-      "to_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-      "added": [
-        "chase:SUB-BUSWAY",
-        "chase:SUB-FA",
-        "chase:SUB-LIGHT",
-        "chase:SUB-SWGR-CS",
-        "chase:SUB-SWGR-SD",
-        "chase:SUB-TRAY",
-        "chase:SUB-XFMR"
-      ],
-      "removed": [],
-      "changed": []
-    },
-    "actions": [
-      {
-        "action_id": "chase:SUB-SWGR-SD",
-        "to": "submittals@northbridge-switchgear.example",
-        "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
-        "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-SD \"480 V switchgear shop drawings\" was due on 2026-11-25 and is now 12 days late.\nIt gates \"Engineer review: 480 V switchgear shop drawings\" (SUB-SWGR-SD-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
-      },
-      {
-        "action_id": "chase:SUB-SWGR-CS",
-        "to": "submittals@northbridge-switchgear.example",
-        "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
-        "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-CS \"Breaker coordination study\" was due on 2026-11-28 and is now 9 days late.\nIt gates \"Engineer review: breaker coordination study\" (SUB-SWGR-CS-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
-      }
-    ],
-    "how_to_approve": "a human runs: python -m cpath.cli approve job-641ee4fbda 9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-    "job_store": "job-641ee4fbda",
-    "job_id": "job-641ee4fbda",
-    "status": "waiting_approval",
-    "already_committed": []
+    "previous_hash": null,
+    "why": "initial plan"
+   }
+  }
+ ],
+ "specialist_calls": [],
+ "pending_approval": {
+  "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+  "plan_diff": {
+   "from_hash": null,
+   "to_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+   "added": [
+    "chase:SUB-BUSWAY",
+    "chase:SUB-FA",
+    "chase:SUB-LIGHT",
+    "chase:SUB-SWGR-CS",
+    "chase:SUB-SWGR-SD",
+    "chase:SUB-TRAY",
+    "chase:SUB-XFMR"
+   ],
+   "removed": [],
+   "changed": []
   },
-  "invalidated_approvals": [],
-  "rejected_approvals": [],
-  "updated_at": "2026-12-06T17:58:34+00:00",
-  "created_at": "2026-12-06T17:58:34+00:00",
-  "project_path": "demo/project_alpha/project.json",
-  "backend": "sqlite",
-  "needs_human": true,
-  "reason": "approval required: send 7 chase email(s); approve plan_hash 9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7 a human approves with `python -m cpath.cli approve <job_store> 9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7`",
-  "checks": [
-    {
-      "check": "contact_policy",
-      "detail": "0 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)",
-      "passed": true
-    },
-    {
-      "check": "approval_required",
-      "detail": "all 0 sent message(s) had an approval bound to their plan hash",
-      "passed": true
-    },
-    {
-      "check": "contact_policy",
-      "detail": "0 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)",
-      "passed": true
-    },
-    {
-      "check": "approval_required",
-      "detail": "all 0 sent message(s) had an approval bound to their plan hash",
-      "passed": true
-    }
+  "actions": [
+   {
+    "action_id": "chase:SUB-SWGR-SD",
+    "to": "submittals@northbridge-switchgear.example",
+    "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
+    "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-SD \"480 V switchgear shop drawings\" was due on 2026-11-25 and is now 12 days late.\nIt gates \"Engineer review: 480 V switchgear shop drawings\" (SUB-SWGR-SD-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
+   },
+   {
+    "action_id": "chase:SUB-SWGR-CS",
+    "to": "submittals@northbridge-switchgear.example",
+    "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
+    "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-CS \"Breaker coordination study\" was due on 2026-11-28 and is now 9 days late.\nIt gates \"Engineer review: breaker coordination study\" (SUB-SWGR-CS-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
+   }
   ],
-  "envelope": null
+  "how_to_approve": "a human runs: python -m cpath.cli approve job-641ee4fbda 9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+  "job_store": "job-641ee4fbda",
+  "job_id": "job-641ee4fbda",
+  "status": "waiting_approval",
+  "already_committed": []
+ },
+ "invalidated_approvals": [],
+ "rejected_approvals": [],
+ "updated_at": "2026-12-06T17:58:34+00:00",
+ "created_at": "2026-12-06T17:58:34+00:00",
+ "project_path": "demo/project_alpha/project.json",
+ "backend": "sqlite",
+ "needs_human": true,
+ "reason": "approval required: send 7 chase email(s); approve plan_hash 9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7 a human approves with `python -m cpath.cli approve <job_store> 9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7`",
+ "checks": [
+  {
+   "check": "contact_policy",
+   "detail": "0 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)",
+   "passed": true
+  },
+  {
+   "check": "approval_required",
+   "detail": "all 0 sent message(s) had an approval bound to their plan hash",
+   "passed": true
+  },
+  {
+   "check": "contact_policy",
+   "detail": "0 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)",
+   "passed": true
+  },
+  {
+   "check": "approval_required",
+   "detail": "all 0 sent message(s) had an approval bound to their plan hash",
+   "passed": true
+  }
+ ],
+ "envelope": null
 }

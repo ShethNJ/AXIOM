@@ -1,58 +1,58 @@
 {
-  "job_store": "job-641ee4fbda",
-  "job_id": "job-641ee4fbda",
-  "rows": [
-    {
-      "action_id": "chase:SUB-SWGR-SD",
-      "key": "2a7153c70dc54a8be6059eac3fc0e3e968754d17a2c550dbc54e3dc96e030bde",
-      "to": "submittals@northbridge-switchgear.example",
-      "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
-      "state": "acknowledged",
-      "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-      "attempts": 1,
-      "result": "delivered",
-      "reason": null
-    },
-    {
-      "action_id": "chase:SUB-SWGR-CS",
-      "key": "a9880d2c4e9458b3fef83719296937206203af03708d74f875979ba7ddbe9b4f",
-      "to": "submittals@northbridge-switchgear.example",
-      "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
-      "state": "acknowledged",
-      "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-      "attempts": 1,
-      "result": "delivered",
-      "reason": null
-    },
-    {
-      "action_id": "chase:SUB-XFMR",
-      "key": "dd5e791e4be404397ad9d32b4ee9e9e4753e46cc6aac833c8ca9e962c9da0a9e",
-      "to": "orders@kestrel-transformers.example",
-      "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)",
-      "state": "acknowledged",
-      "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-      "attempts": 1,
-      "result": "delivered",
-      "reason": null
-    }
-  ],
-  "mailbox": [
-    {
-      "action_id": "chase:SUB-SWGR-SD",
-      "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-SD \"480 V switchgear shop drawings\" was due on 2026-11-25 and is now 12 days late.\nIt gates \"Engineer review: 480 V switchgear shop drawings\" (SUB-SWGR-SD-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
-      "job_id": "job-641ee4fbda",
-      "key": "2a7153c70dc54a8be6059eac3fc0e3e968754d17a2c550dbc54e3dc96e030bde",
-      "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
-      "to": "submittals@northbridge-switchgear.example"
-    },
-    {
-      "action_id": "chase:SUB-SWGR-CS",
-      "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-CS \"Breaker coordination study\" was due on 2026-11-28 and is now 9 days late.\nIt gates \"Engineer review: breaker coordination study\" (SUB-SWGR-CS-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
-      "job_id": "job-641ee4fbda",
-      "key": "a9880d2c4e9458b3fef83719296937206203af03708d74f875979ba7ddbe9b4f",
-      "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
-      "to": "submittals@northbridge-switchgear.example"
-    }
-  ],
-  "note": "simulated mailbox: exactly-once effect via idempotency keys; real email providers differ"
+ "job_store": "job-641ee4fbda",
+ "job_id": "job-641ee4fbda",
+ "rows": [
+  {
+   "action_id": "chase:SUB-SWGR-SD",
+   "key": "2a7153c70dc54a8be6059eac3fc0e3e968754d17a2c550dbc54e3dc96e030bde",
+   "to": "submittals@northbridge-switchgear.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
+   "state": "acknowledged",
+   "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  },
+  {
+   "action_id": "chase:SUB-SWGR-CS",
+   "key": "a9880d2c4e9458b3fef83719296937206203af03708d74f875979ba7ddbe9b4f",
+   "to": "submittals@northbridge-switchgear.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
+   "state": "acknowledged",
+   "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  },
+  {
+   "action_id": "chase:SUB-XFMR",
+   "key": "dd5e791e4be404397ad9d32b4ee9e9e4753e46cc6aac833c8ca9e962c9da0a9e",
+   "to": "orders@kestrel-transformers.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)",
+   "state": "acknowledged",
+   "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  }
+ ],
+ "mailbox": [
+  {
+   "action_id": "chase:SUB-SWGR-SD",
+   "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-SD \"480 V switchgear shop drawings\" was due on 2026-11-25 and is now 12 days late.\nIt gates \"Engineer review: 480 V switchgear shop drawings\" (SUB-SWGR-SD-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+   "job_id": "job-641ee4fbda",
+   "key": "2a7153c70dc54a8be6059eac3fc0e3e968754d17a2c550dbc54e3dc96e030bde",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
+   "to": "submittals@northbridge-switchgear.example"
+  },
+  {
+   "action_id": "chase:SUB-SWGR-CS",
+   "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-CS \"Breaker coordination study\" was due on 2026-11-28 and is now 9 days late.\nIt gates \"Engineer review: breaker coordination study\" (SUB-SWGR-CS-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+   "job_id": "job-641ee4fbda",
+   "key": "a9880d2c4e9458b3fef83719296937206203af03708d74f875979ba7ddbe9b4f",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
+   "to": "submittals@northbridge-switchgear.example"
+  }
+ ],
+ "note": "simulated mailbox: exactly-once effect via idempotency keys; real email providers differ"
 }
