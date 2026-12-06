@@ -609,3 +609,59 @@ def test_crn_variance_reduction_on_alpha_like():
         crn.append(pb_same - pa)
         ind.append(pb_ind - pa)
     assert np.var(crn) < 0.5 * np.var(ind)
+
+
+# --------------------------------------------------------------------------- stable helpers used by voi
+
+
+def test_factor_facts_keeps_wave1_shape():
+    s = tiny(series=True, factor=True)
+    ff = st.factor_facts(s)
+    assert ff == [{"name": "congestion", "p_active": 0.5, "shift": {"A": 2}, "fact_id": "F-FAC"}]
+    d = st.draw(s, 200, seed=0)
+    assert set(d.factors_active) == {"congestion"}
+    assert np.array_equal(d.factors_active["congestion"], d.factor_state["congestion"] == 0)
+    # k-state factors: listed with worst-case shift and k_state flag, never in factors_active
+    d2, f2 = _doc_fact("F-W", {"kind": "factor", "name": "weather", "states": [
+        {"p": 0.5, "shift": {}}, {"p": 0.5, "shift": {"B": 3}}]})
+    s.documents.append(d2)
+    s.facts.append(f2)
+    w = next(f for f in st.factor_facts(s) if f["name"] == "weather")
+    assert w["k_state"] and w["shift"] == {"B": 3} and w["p_active"] is None
+    assert "weather" not in st.draw(s, 50, seed=0).factors_active
+
+
+def test_own_outcome_index_matches_shift_removal():
+    s = tiny(series=True, factor=True)
+    for d in (st.draw(s, 500, seed=3), st.enumerate_exact(s)):
+        idx = st.own_outcome_index(s, d, "A")
+        own = d.base[:, 0] - d.factors_active["congestion"].astype(int) * 2
+        assert np.array_equal(np.asarray([2, 4])[idx], own)
+    par = tiny(series=False)
+    with pytest.raises(ValueError):  # C has no duration outcomes
+        st.own_outcome_index(par, st.draw(par, 5, seed=0), "C")
+
+
+def test_property_12_via_judge_mode_on_alpha():
+    """DEMO property 12 through judge mode: target 0.91, seed 0. {L-SWGR-OT, L-SWGR-AIR, L-XFMR-EXPRESS}
+    ($66,000) meets the target on the search estimate but its validated lower bound does not: NOT ACCEPTED.
+    Property 9 stays at the data target (0.90)."""
+    from cpath.project import DEMO_PROJECT, load_project
+
+    if not DEMO_PROJECT.exists():
+        pytest.skip("demo project not present")
+    s = load_project()
+    if not st.uncertain_activities(s):
+        pytest.skip("demo project has no duration outcomes")
+    rc = chance.recompute(s, 0.91, [], seed=0)
+    ch = rc["chance"]
+    props = demo_properties({"minimum": 0.91, "chance": ch})["12"]
+    assert props["holds"]
+    hit = next(c for c in props["not_accepted"]
+               if sorted(c["lever_ids"]) == sorted(["L-SWGR-OT", "L-SWGR-AIR", "L-XFMR-EXPRESS"]))
+    assert hit["cost_usd"] == 66000 and hit["verdict"] == "not accepted"
+    assert hit["p_on_time_search"] >= 0.91 > hit["lcb"]
+    assert hit["p_on_time_exact"] < 0.91  # the search estimate was optimistic; validation caught it
+    assert ch["accepted"]["cost_usd"] == 59500
+    env = RiskAnalyzer().run(s)
+    assert env.result["minimum"] == 0.9 and env.result["demo_properties"]["9"]["holds"]

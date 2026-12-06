@@ -257,7 +257,7 @@ def tensor_key(state: ProjectState, n: int, seed: int, stream: int = SEARCH_STRE
             "precedences": [p.model_dump() for p in state.precedences],
             "milestones": [(m.id, m.activity) for m in state.milestones],
         },
-        "factors": st.factor_facts(state),
+        "factors": st.factor_models(state),
         "resource_order": getattr(state, "resource_order", None),
         "levers": [{**lv.model_dump(exclude={"name", "owner_role", "fact_ids"}),
                     "price_today": price(lv, state.today), "available_today": lv.id in avail_ids}

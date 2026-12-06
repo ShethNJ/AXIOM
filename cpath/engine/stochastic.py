@@ -37,6 +37,11 @@ Public API:
     forward(state, durations, lever_ids=()) -> (finish by milestone, early finishes, max-lag violated mask)
     finish_days(state, durations, lever_ids=()) -> (finish by milestone, early finishes)
     milestone_stats(finish, required_day, weights=None, kind=None, violated=None, loss=None) -> dict
+    factor_models(state) -> list[dict]                  (full binary + k-state factor models)
+STABLE helpers used by other modules (keep shapes):
+    factor_facts(state) -> list[{name, p_active, shift, fact_id}]   (wave-1 shape; k-state: worst-case shift)
+    Draws.factors_active -> {binary factor name: bool array}        (state 0 = active)
+    own_outcome_index(state, draws, activity_id) -> np.ndarray       (own outcome index per sample, pre-shift)
 All probabilities are MODELED probabilities under the stated (synthetic) distributions, not forecasts.
 """
 from __future__ import annotations
@@ -64,8 +69,8 @@ def _num(x) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool) and not math.isnan(float(x))
 
 
-def factor_facts(state: ProjectState) -> list[dict]:
-    """Factor definitions from facts, sorted by name (stable draw order).
+def factor_models(state: ProjectState) -> list[dict]:
+    """Normalised factor models (binary and k-state), sorted by name (stable draw order).
     Each: {name, states: [{"p", "shift"}], binary: bool, fact_id}. Malformed ones are reported by unsupported()."""
     out = []
     for f in state.facts:
@@ -84,6 +89,27 @@ def factor_facts(state: ProjectState) -> list[dict]:
             binary = True
         out.append({"name": v.get("name"), "states": states, "binary": binary, "fact_id": f.id})
     return sorted(out, key=lambda d: str(d["name"]))
+
+
+def factor_facts(state: ProjectState) -> list[dict]:
+    """STABLE wave-1 shape (used by cpath.engine.voi): one dict per factor, sorted by name, with keys
+    {name, p_active, shift, fact_id}. Binary factors: exactly the fact's p_active and shift.
+    k-state factors additionally carry {"states", "k_state": True}; their p_active is None and `shift` is the
+    worst case (per-activity maximum over states), so it is only an upper bound. Use factor_models() for the full
+    model and own_outcome_index() to recover an activity's own outcome per sample."""
+    out = []
+    for f in factor_models(state):
+        if f["binary"]:
+            out.append({"name": f["name"], "p_active": f["states"][0]["p"], "shift": f["states"][0]["shift"],
+                        "fact_id": f["fact_id"]})
+        else:
+            worst: dict = {}
+            for s_ in f["states"]:
+                for act, days in (s_["shift"] or {}).items() if isinstance(s_["shift"], dict) else []:
+                    worst[act] = max(worst.get(act, 0), days) if isinstance(days, int) else worst.get(act, 0)
+            out.append({"name": f["name"], "p_active": None, "shift": worst, "fact_id": f["fact_id"],
+                        "states": f["states"], "k_state": True})
+    return out
 
 
 def uncertain_activities(state: ProjectState) -> list:
@@ -133,7 +159,7 @@ def unsupported(state: ProjectState, job=None) -> list[str]:
             probs.append(f"{a.id}: negative duration outcome")
         if d.nominal_days not in d.outcomes:
             probs.append(f"{a.id}: nominal_days {d.nominal_days} is not one of the outcomes {d.outcomes}")
-    facs = factor_facts(state)
+    facs = factor_models(state)
     names = [f["name"] for f in facs]
     for f in facs:
         if not isinstance(f["name"], str) or not f["name"]:
@@ -288,14 +314,16 @@ class Draws:
     weights: Optional[np.ndarray] = None  # exact enumeration only (sums to 1)
     outcome_idx: dict[str, np.ndarray] = field(default_factory=dict)  # activity -> outcome index per sample
     factor_state: dict[str, np.ndarray] = field(default_factory=dict)  # factor -> state index per sample
+    binary_factors: tuple = ()  # names of binary (p_active) factors
 
     @property
     def n(self) -> int:
         return int(self.base.shape[0])
 
     @property
-    def factors_active(self) -> dict[str, np.ndarray]:  # binary factors: state 0 = active
-        return {k: v == 0 for k, v in self.factor_state.items()}
+    def factors_active(self) -> dict[str, np.ndarray]:
+        """STABLE wave-1 view: binary factors only (state 0 = active). k-state factors are not listed."""
+        return {k: v == 0 for k, v in self.factor_state.items() if k in self.binary_factors}
 
 
 def rng_for(seed: int, stream: int) -> np.random.Generator:
@@ -313,7 +341,7 @@ def draw(state: ProjectState, n: int, seed: int, stream: int = 0) -> Draws:
     """n Monte Carlo scenarios. Uniform matrix shape depends only on the project, so CRN hold across lever sets."""
     net = _net(state)
     unc = uncertain_activities(state)
-    facs = factor_facts(state)
+    facs = factor_models(state)
     rng = rng_for(seed, stream)
     U = rng.random((n, len(unc)))
     V = rng.random((n, len(facs)))
@@ -332,14 +360,27 @@ def draw(state: ProjectState, n: int, seed: int, stream: int = 0) -> Draws:
         si = np.minimum(np.searchsorted(cp, V[:, k], side="right"), len(cp) - 1)
         fstate[f["name"]] = si
         _apply_factor(base, net, f, si)
-    return Draws(base=base, seed=seed, stream=stream, exact=False, outcome_idx=oidx, factor_state=fstate)
+    return Draws(base=base, seed=seed, stream=stream, exact=False, outcome_idx=oidx, factor_state=fstate,
+                 binary_factors=tuple(f["name"] for f in facs if f["binary"]))
+
+
+def own_outcome_index(state: ProjectState, draws, activity_id: str) -> np.ndarray:
+    """STABLE: per sample/scenario, the index (into activity.duration.outcomes) of `activity_id`'s OWN outcome,
+    before any factor shift. Works on Draws (MC or exact) and on SampleSets made from them."""
+    a = state.activity(activity_id)
+    if not a.duration.outcomes:
+        raise ValueError(f"{activity_id} has no duration outcomes")
+    idx = getattr(draws, "outcome_idx", None) or {}
+    if activity_id not in idx:
+        raise ValueError(f"{activity_id}: these samples carry no outcome index (draw them with stochastic.draw)")
+    return np.asarray(idx[activity_id], dtype=np.int64)
 
 
 def scenario_count(state: ProjectState) -> int:
     c = 1
     for a in uncertain_activities(state):
         c *= len(a.duration.outcomes)
-    for f in factor_facts(state):
+    for f in factor_models(state):
         c *= len(f["states"])
     return c
 
@@ -350,7 +391,7 @@ def enumerate_exact(state: ProjectState, cap: int = EXACT_CAP) -> Optional[Draws
         return None
     net = _net(state)
     unc = uncertain_activities(state)
-    facs = factor_facts(state)
+    facs = factor_models(state)
     sizes = [len(f["states"]) for f in facs] + [len(a.duration.outcomes) for a in unc]
     grid = np.indices(sizes).reshape(len(sizes), -1).T if sizes else np.zeros((1, 0), dtype=int)
     n = grid.shape[0]
@@ -369,7 +410,7 @@ def enumerate_exact(state: ProjectState, cap: int = EXACT_CAP) -> Optional[Draws
         w *= np.asarray([float(s["p"]) for s in f["states"]])[col]
         _apply_factor(base, net, f, col)
     return Draws(base=base, seed=None, stream=None, exact=True, weights=w / w.sum(), outcome_idx=oidx,
-                 factor_state=fstate)
+                 factor_state=fstate, binary_factors=tuple(f["name"] for f in facs if f["binary"]))
 
 
 # --------------------------------------------------------------------------- evaluation
