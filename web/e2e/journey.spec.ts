@@ -19,6 +19,7 @@ async function go(page: Page, label: RegExp, url: RegExp) {
 const isPost = (suffix: string | RegExp) => (r: Response) =>
   r.request().method() === "POST" && (typeof suffix === "string" ? new URL(r.url()).pathname.endsWith(suffix) : suffix.test(new URL(r.url()).pathname));
 
+// job ids avoid words that also name controls ("approve", "restart"), so a role query never hits the job list
 const uid = (p: string) => `${p}-${Date.now().toString(36)}`;
 
 /** Select a job on the Activity page (a row, link or button that names its id). */
@@ -118,7 +119,7 @@ test.describe("journey (live)", () => {
   });
 
   test("5. Activity: log in with the token, wrong prefix rejected, correct prefix approves", async ({ page, api, backend }) => {
-    const { jobId, planHash } = await createChaseJob(api, uid("e2e-approve"));
+    const { jobId, planHash } = await createChaseJob(api, uid("e2e-ap"));
     await openJob(page, jobId);
     await page.getByLabel(/login token|one-time token|token/i).fill(backend.loginToken);
     const login = page.waitForResponse(isPost("/api/session"));
@@ -133,14 +134,20 @@ test.describe("journey (live)", () => {
     const approve = page.getByRole("button", { name: /^approve/i });
     const wrong = planHash.startsWith("00000000") ? "ffffffff" : "00000000";
     await prefix.fill(wrong);
-    let resp = page.waitForResponse(isPost(/\/approve$/));
-    await approve.click();
-    expect((await resp).status()).toBe(409);
-    await expect(page.getByText(/reject|does not match|doesn.t match|mismatch|current plan hash|not the current/i).first()).toBeVisible();
+    // rejected either in the page (approve stays disabled, the mismatch is said) or by the server (409 shown)
+    if (await approve.isDisabled()) {
+      await expect(page.getByText(/do(es)? not match|doesn.t match|mismatch/i).first()).toBeVisible();
+    } else {
+      const refused = page.waitForResponse(isPost(/\/approve$/));
+      await approve.click();
+      expect((await refused).status()).toBe(409);
+      await expect(page.getByRole("alert").filter({ hasText: /409|reject|does not match|current plan hash/i })).toBeVisible();
+    }
     expect((await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox).toHaveLength(0);
 
     await prefix.fill(planHash.slice(0, 8));
-    resp = page.waitForResponse(isPost(/\/approve$/));
+    await expect(approve).toBeEnabled();
+    const resp = page.waitForResponse(isPost(/\/approve$/));
     await approve.click();
     const ok = await resp;
     expect(ok.status(), await ok.text()).toBe(200);
@@ -150,7 +157,7 @@ test.describe("journey (live)", () => {
   });
 
   test("6. New evidence through the job events API replans and invalidates the old approval", async ({ page, api, backend }) => {
-    const { jobId, planHash } = await createChaseJob(api, uid("e2e-evidence"));
+    const { jobId, planHash } = await createChaseJob(api, uid("e2e-ev"));
     await approveViaCliChannel(api, backend, jobId, planHash); // set-up: an approved plan
     const samples = (await (await api.get("/api/evidence/samples")).json()).samples;
     const doc = samples.find((s: { applies_to_project: boolean; document: unknown }) => s.applies_to_project && s.document).document;
@@ -162,17 +169,35 @@ test.describe("journey (live)", () => {
       .soft(out.invalidated_approvals.map((a: { plan_hash: string }) => a.plan_hash), "the old approval is invalidated")
       .toContain(planHash);
     await openJob(page, jobId);
-    await expect(page.getByText(/invalidated/i).first(), "Activity shows the invalidated approval").toBeVisible();
+    const table = page.getByRole("table", { name: /invalidated/i });
+    await expect(table.getByRole("row").filter({ hasText: planHash.slice(0, 8) }), "Activity lists the invalidated approval").toBeVisible();
+  });
+
+  test("6b. New evidence BEFORE approval replans: the page asks for the new hash, the old prefix is refused", async ({ page, api }) => {
+    const { jobId, planHash } = await createChaseJob(api, uid("e2e-eb"));
+    const samples = (await (await api.get("/api/evidence/samples")).json()).samples;
+    const doc = samples.find((s: { applies_to_project: boolean; document: unknown }) => s.applies_to_project && s.document).document;
+    const out = await (await api.post(`/api/jobs/${jobId}/events`, { data: { kind: "email_received", payload: { document: doc } } })).json();
+    expect(out.replanned).toBe(true);
+    const newHash = out.plan_hash_after as string;
+    expect(newHash).not.toBe(planHash);
+    await openJob(page, jobId);
+    const panel = page.getByRole("main");
+    await expect(panel.getByText(newHash.slice(0, 8)).first(), "the pending plan shown is the new one").toBeVisible();
+    await page.getByLabel(/plan hash|hash prefix|first 8/i).fill(planHash.slice(0, 8));
+    await expect(page.getByRole("button", { name: /^approve/i }), "the old prefix cannot approve").toBeDisabled();
+    // and the server agrees (no session needed to see that nothing was sent)
+    expect((await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox).toHaveLength(0);
   });
 
   test("7. Restart the job: resumed, no duplicate delivery", async ({ page, api, backend }) => {
-    const { jobId, planHash } = await createChaseJob(api, uid("e2e-restart"));
+    const { jobId, planHash } = await createChaseJob(api, uid("e2e-rs"));
     await approveViaCliChannel(api, backend, jobId, planHash);
     const sent = (await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox.length;
     expect(sent).toBeGreaterThan(0);
     await openJob(page, jobId);
     const rs = page.waitForResponse(isPost(/\/restart$/), { timeout: 120_000 });
-    await page.getByRole("button", { name: /restart/i }).first().click();
+    await page.getByRole("main").getByRole("button", { name: /restart/i }).first().click();
     const r = await rs;
     expect(r.ok(), await r.text()).toBeTruthy();
     const out = await r.json();
@@ -194,9 +219,21 @@ test.describe("journey (replay)", () => {
     await expect(page.getByTestId("mode-badge")).toHaveText(/^REPLAY/);
     await go(page, /Activity/, /\/activity/);
     await expect(page.getByTestId("mode-badge"), "replay survives in-app navigation").toHaveText(/^REPLAY/);
-    const approve = page.getByRole("button", { name: /approve/i });
-    await expect(approve.first(), "an approve control is present").toBeVisible();
-    for (const b of await approve.all()) await expect(b).toBeDisabled();
+    await expect(page.getByText(/replay.*(cannot|can.t|nobody can|disabled).*(approve|log in)/i).first()).toBeVisible();
+    const noEnabledHumanControl = async () => {
+      for (const b of await page.getByRole("main").getByRole("button", { name: /^approve|log ?in|sign ?in/i }).all())
+        await expect(b).toBeDisabled();
+      for (const t of await page.getByLabel(/token|plan hash|hash prefix/i).all()) await expect(t).toBeDisabled();
+    };
+    await noEnabledHumanControl();
+    // every recorded job, opened: still no way to approve
+    const jobs = page.getByRole("list", { name: "Jobs" }).getByRole("button");
+    const n = await jobs.count();
+    expect(n, "the recording lists jobs").toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) {
+      await jobs.nth(i).click();
+      await noEnabledHumanControl();
+    }
     expect(live, "replay mode must not call the live API").toEqual([]);
   });
 });

@@ -1,12 +1,12 @@
 """API contract v1 (orchestration/UI_BRIEF.md) as the web UI relies on it. Owner: wUI-test (independent of wG).
 
 FastAPI TestClient against cpath.api.create_app. Every job store lives in a temp CPATH_JOBS_DIR; the one-time
-login token is generated here and never printed. Endpoints not implemented yet are xfail(strict=False) with
-"pending wG contract v1"; known defects are xfail(strict=True) with "DEFECT ..." so they turn red when fixed.
+login token is generated here and never printed. Every v1 endpoint is implemented (w/runtime ae9a3fc and later), so
+nothing is xfail as "pending wG contract v1"; a known defect is xfail(strict=True) "DEFECT ...", so it turns red
+the moment it is fixed and the marker must then be removed.
 """
 from __future__ import annotations
 
-import os
 import secrets
 import shutil
 import tempfile
@@ -19,7 +19,6 @@ from cpath import api
 
 ROOT = Path(__file__).resolve().parents[1]
 CHASE = "Chase every submittal more than a week late"
-PENDING = "pending wG contract v1"
 COOKIE = "cp_human_session"
 
 
@@ -79,8 +78,13 @@ def test_meta_shape(live):
     assert m["mode"] == "live" and m["api_version"] == "v1" and m["commit"] not in ("", "unknown")
     assert "recorded_at" in m and m["recorded_at"] is None  # live answers are never labelled as recorded
     assert m["human_login_available"] is True
+    assert m.get("login_token_consumed") in (None, False)
     _login(c, tok)
-    assert c.get("/api/meta").json()["human_login_available"] is False  # the token was one-time
+    after = c.get("/api/meta").json()
+    if "login_token_consumed" in after:  # agreed v1 semantics (H1, 2026-12-06): login stays available, token used
+        assert after["login_token_consumed"] is True and after["human_login_available"] is True
+    else:  # ae9a3fc semantics: the one-time token is gone
+        assert after["human_login_available"] is False
 
 
 def test_meta_in_replay_mode_says_replay(replay):
@@ -427,13 +431,60 @@ def test_built_ui_served_at_root_without_shadowing_the_api(jobs_env, tmp_path, m
 # --------------------------------------------------------------------------- replay recorder
 
 
-@pytest.mark.xfail(strict=False, reason=PENDING + " (replay recorder `python -m cpath.api record` not committed)")
-def test_recorder_writes_meta_and_no_secrets(tmp_path, jobs_env):
-    from cpath.runtime.recorder import record  # noqa: F401  (module named by cpath/api.py main())
+def test_recorder_writes_a_manifest_the_ui_client_can_read_and_no_secrets(tmp_path, jobs_env):
+    """`python -m cpath.api record`: meta says replay, every manifest entry exists, POSTs carry their body
+    (the UI matches them by canonical JSON), and no token / csrf / session cookie is recorded."""
+    import json
 
-    index = record(tmp_path / "replay")
-    meta = (tmp_path / "replay" / "meta.json")
-    assert meta.exists() and index["meta"]["mode"] == "replay" and index["meta"]["recorded_at"]
-    text = "\n".join(p.read_text(encoding="utf-8") for p in (tmp_path / "replay").rglob("*.json"))
-    assert COOKIE not in text and "csrf" not in text.lower()
-    assert os.environ.get("CPATH_HUMAN_TOKEN_FILE")
+    from cpath.runtime.recorder import record
+
+    out = tmp_path / "replay"
+    index = record(out, restart=False)
+    meta = json.loads((out / "meta.json").read_text(encoding="utf-8"))
+    assert meta["mode"] == "replay" and meta["recorded_at"] and meta["human_login_available"] is False
+    assert index["meta"]["mode"] == "replay"
+    man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert man["gets"]["/api/meta"] == "meta.json"
+    for path, f in man["gets"].items():
+        assert path.startswith("/api/") and (out / f).is_file(), (path, f)
+    assert man["posts"], "no POST (recompute / compile) recorded for judge mode"
+    for p in man["posts"]:
+        assert {"path", "body", "file"} <= set(p) and (out / p["file"]).is_file(), p
+        assert not str(p["path"]).endswith(("/approve", "/session")), f"recorded a human-channel call: {p}"
+    def secret_values(o, where):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k.lower() in {"csrf", "csrf_token", "token", "login_token", "session_id", "human_token"} \
+                        and isinstance(v, str) and v:
+                    yield f"{where}.{k}"
+                yield from secret_values(v, f"{where}.{k}")
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                yield from secret_values(v, f"{where}[{i}]")
+
+    for f in out.rglob("*.json"):
+        text = f.read_text(encoding="utf-8")
+        assert f"{COOKIE}=" not in text, f  # the cookie NAME may appear (OpenAPI default), never a value
+        assert not list(secret_values(json.loads(text), f.name)), f
+
+
+# --------------------------------------------------------------------------- v1.1 independent verify
+
+
+def test_verify_certificate_accepts_the_real_one_and_rejects_a_tampered_one(live, jobs_env):
+    """Evidence Explorer's "independently verify" action: read-only, and it is not a rubber stamp."""
+    import copy
+
+    c, _ = live
+    cert = c.get("/api/card").json()["diagnose"]["result"]["milestones"][0]["certificate"]
+    before = _snapshot(jobs_env)
+    ok = c.post("/api/verify_certificate", json={"certificate": cert})
+    assert ok.status_code == 200, ok.text
+    assert ok.json()["passed"] is True and ok.json()["checked_by"]
+    bad = copy.deepcopy(cert)
+    dur = next(x for x in bad["constraints"] if x["kind"] == "duration")
+    dur["weight"] = dur["weight"] // 2 if dur["weight"] else -1  # a shorter duration than the documents say
+    r = c.post("/api/verify_certificate", json={"certificate": bad})
+    assert r.status_code == 200 and r.json()["passed"] is False, r.text
+    assert c.post("/api/verify_certificate", json={"certificate": {"kind": "nonsense"}}).status_code == 422
+    assert _snapshot(jobs_env) == before

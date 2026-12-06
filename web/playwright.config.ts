@@ -1,6 +1,6 @@
 /**
  * End-to-end journey (owned by wUI-test). Chromium only, 127.0.0.1 only, no external network.
- *   npm run e2e                       builds web/dist, then runs e2e/*.spec.ts
+ *   npm run e2e                       bundles web/dist (vite build), then runs e2e/*.spec.ts
  *   E2E_SKIP_BUILD=1 npm run e2e      reuse the existing web/dist
  *   CPATH_PYTHON=<python> npm run e2e choose the interpreter (default: C:/dev/cp-venv, else `python`)
  * Each Playwright worker starts its own backend (`python -m cpath.cli serve` on a free port, temp job store)
