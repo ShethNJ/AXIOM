@@ -1,9 +1,12 @@
 """Approvals bound to a plan hash.
 
-plan_hash = sha256(canonical JSON of the plan, i.e. every drafted message). An action executes only if an
-approval exists whose plan_hash equals the CURRENT plan hash and whose action_id is the action's id or the
-batch wildcard ("*" or "all"). When an event changes the plan, older approvals become stale: they are
-reported as invalidated and never executed.
+plan_hash (PLAN §3) = sha256(canonical JSON of plan_contents(...)): the job program, the lever set, every
+action's parameters (for a chase job: each drafted message), the lever prices on the decision day, the ids +
+values + document versions of the facts the plan depends on, and the project's belief_version (plus the
+monitor triggers that have fired). An action executes only if an approval exists whose plan_hash equals the
+CURRENT plan hash and whose action_id is the action's id or the batch wildcard ("*" or "all"). The runtime
+recomputes the hash from the current state immediately before every dispatch (jobs.py); any difference means
+the plan changed, older approvals become stale: they are reported as invalidated and never executed.
 """
 from __future__ import annotations
 
@@ -17,6 +20,49 @@ BATCH_IDS = {"*", "all"}
 
 def plan_hash(plan) -> str:
     return hashlib.sha256(canonical_json(plan).encode("utf-8")).hexdigest()
+
+
+def price_on_day(lever, day: int) -> float:
+    """INTERFACES.md: the cost of the last cost_schedule entry with from_day <= day, else cost_usd."""
+    price = float(lever.cost_usd)
+    for from_day, cost in sorted(getattr(lever, "cost_schedule", None) or []):
+        if from_day <= day:
+            price = float(cost)
+    return price
+
+
+def fact_snapshot(state, fact_ids) -> list[dict]:
+    """id + value + source document (+ version) of each fact the plan depends on. Missing facts are listed as
+    missing (so adding the fact later changes the hash) rather than silently skipped."""
+    out = []
+    for fid in sorted(set(fact_ids)):
+        f = next((x for x in state.facts if x.id == fid), None)
+        if f is None:
+            out.append({"id": fid, "missing": True})
+            continue
+        doc_id = f.source.doc_id
+        doc = next((d for d in state.documents if d.doc_id == doc_id), None)
+        out.append({"id": fid, "value": f.value, "doc_id": doc_id,
+                    "doc_version": getattr(f, "doc_version", None) or getattr(doc, "version", None) or 1})
+    return out
+
+
+def plan_contents(state, program, actions: list[dict], lever_ids=(), fact_ids=(), day: int | None = None,
+                  extra: dict | None = None) -> dict:
+    """Everything an approval of this plan is an approval OF (PLAN §3). Schema-v2 fields are read with
+    defaults (Fact.doc_version, Document.version, ProjectState.belief_version) until they exist."""
+    day = state.today if day is None else day
+    levers = sorted(set(lever_ids))
+    prices = {}
+    for lid in levers:
+        lv = next((x for x in state.levers if x.id == lid), None)
+        prices[lid] = None if lv is None else price_on_day(lv, day)
+    body = {"program": program.model_dump(mode="json"), "levers": levers, "actions": actions,
+            "prices_on_decision_day": {"day": day, "usd": prices}, "facts": fact_snapshot(state, fact_ids),
+            "belief_version": getattr(state, "belief_version", 0)}
+    if extra:
+        body["extra"] = extra
+    return body
 
 
 class ApprovalBook:
