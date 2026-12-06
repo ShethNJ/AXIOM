@@ -5,7 +5,8 @@ requires-python = ">=3.11"
 dependencies = ["pydantic>=2.6", "mcp>=1.0", "numpy>=1.26"]
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis", "scipy", "networkx", "matplotlib"]
+dev = ["pytest", "hypothesis", "scipy", "networkx", "matplotlib", "httpx"]
+web = ["fastapi", "uvicorn"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

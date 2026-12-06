@@ -18,3 +18,11 @@
 - wJ-public: bench/public/** , BENCHMARKS.md, tests/test_public_bench.py, results/public/**
 - wK-harness: bench/run.py, bench/report.py, bench/baseline.py, bench/sandbox_agent.py, bench/models.yaml, bench/PREREGISTRATION.md, bench/providers.py, bench/construction/** , tests/test_harness.py, results/runs/**
 - wL-docs: ARCHITECTURE.md, CONTRACT.md, LIMITATIONS.md, RESEARCH.md, VIDEO_SCRIPT.md, tasks.py, Makefile, examples/** , tests/test_examples.py
+
+## Wave 2 (21:25 IST) — see orchestration/PLAN.md §4 for task detail
+- wD-risk (D2–D8): cpath/engine/{stochastic,chance,belief}.py, cpath/analyzers/risk.py, cpath/checkers/risk_checks.py, cpath/ui/panels/risk.py, tests/test_risk.py, tests/test_belief.py
+- wE-voi (E1–E3): cpath/engine/voi.py, cpath/analyzers/ask.py, cpath/ui/panels/ask.py, tests/test_voi*.py
+- wH-oracle (H1–H3): gen/{oracle,expectimax,simulator}.py, tests/test_oracle.py, tests/test_simulator.py
+- wG-runtime (G1–G9): cpath/runtime/** , cpath/mcp_server.py (ownership transferred from H1 for wave 2), cpath/api.py, cpath/cli.py, tests/test_runtime*.py, tests/test_mcp.py, tests/test_api.py
+- wA-engine (A1–A6, B1–B6, oracle findings F1/F2): cpath/engine/{stn,checker,certs,optimize,counterfactual,scheduler}.py, cpath/analyzers/{diagnose,recover}.py, cpath/checkers/schedule_checks.py, tests/test_engine.py, tests/test_stn_props.py, tests/test_optimize.py
+- H1 keeps: schemas.py, registry.py, llm.py, dispatch.py, ir/compile.py (until wF starts), demo.py, check.py, DEMO_SPEC, INTERFACES, README, pyproject
