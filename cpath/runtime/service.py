@@ -3,7 +3,7 @@
 Nothing here grants an approval: the only approval-granting function is cpath.runtime.human.grant_approval,
 which the CLI and the token-guarded API call and the MCP server never imports.
 
-Job stores live in <repo>/var/<job_store>/ where job_store is a plain name (never an arbitrary path).
+Job stores live in <repo>/var/jobs/<job_store>/ where job_store is a plain name (never an arbitrary path).
 """
 from __future__ import annotations
 
@@ -50,6 +50,16 @@ def load_state(project_path: str) -> ProjectState:
     return load_project(resolve_project(project_path))
 
 
+def job_view(state: ProjectState, program) -> ProjectState:
+    """The project as the job sees it: a chase with Scope.packages only sees those packages (the same view
+    cpath.dispatch gives it). Every path that runs or resumes a job uses this, so the plan hash is stable."""
+    try:
+        from cpath.specialists.conductor import scoped_state
+    except ImportError:  # specialists not installed: no scoping
+        return state
+    return scoped_state(state, program)
+
+
 def external_events(store) -> list[Event]:
     """The job's input event stream (events the runtime itself recorded, e.g. tool_failed, excluded)."""
     return [e for e in store.events() if e.seq < jobs.RUNTIME_SEQ_BASE]
@@ -88,10 +98,11 @@ def resume(job_store: str, project_path: Optional[str] = None, signed_only: bool
     """Run a saved chase job forward over its own event log (e.g. after a human approval). Returns the Envelope."""
     st, js = open_job(job_store)
     ref = project_path if project_path is not None else (st.get_meta("project_path") or "")
-    state = load_state(ref)
+    state = job_view(load_state(ref), js.program)
     env = jobs.run_job(state, js.program, external_events(st), st.dir, require_signed_approvals=signed_only)
     out = env.model_dump()
     out["result"]["job_store"] = st.dir.name
+    st.set_meta("last_envelope", out)
     return out
 
 
@@ -183,6 +194,9 @@ def run_any(job_text: str, new_events: list[dict], job_store: str, project_path:
                        expect_step=js.step - 1)
     out = env.model_dump()
     out["result"]["job_store"] = d.name
+    if st.get_meta("created_at") is None:
+        st.set_meta("created_at", _now())
+    st.set_meta("last_envelope", out)
     return out
 
 
@@ -193,7 +207,7 @@ def replay(job_store: str, project_path: Optional[str] = None) -> dict:
     if js.program.objective != "chase":
         raise ServiceError("replay applies to event-driven (chase) jobs; analyzer runs are recomputed by run_job")
     ref = project_path if project_path is not None else (st.get_meta("project_path") or "")
-    return {"job_store": st.dir.name, **replay_store(st.dir, load_state(ref))}
+    return {"job_store": st.dir.name, **replay_store(st.dir, job_view(load_state(ref), js.program))}
 
 
 def ingest_document(document: dict, job_store: str = "", job_text: str = "", project_path: str = "",
@@ -216,3 +230,163 @@ def ingest_document(document: dict, job_store: str = "", job_text: str = "", pro
     env = run_any(job_text or "Chase every submittal more than a week late",
                   [{"kind": kind, "day": doc.sent_day, "payload": payload}], job_store, project_path)
     return {**out, "attached_to_job": env["result"].get("job_store"), "job": env}
+
+
+# --------------------------------------------------------------------------- job listing / detail (local API)
+
+
+def _now() -> str:
+    import datetime as _dt
+
+    return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def _updated_at(d: Path) -> Optional[str]:
+    import datetime as _dt
+
+    files = [f for f in d.iterdir() if f.is_file()] if d.exists() else []
+    if not files:
+        return None
+    ts = max(f.stat().st_mtime for f in files)
+    return _dt.datetime.fromtimestamp(ts, _dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def list_jobs() -> list[dict]:
+    from cpath.runtime.store import jobs_root
+
+    root = jobs_root()
+    out = []
+    for d in sorted(root.iterdir()) if root.exists() else []:
+        if not d.is_dir() or not _NAME.fullmatch(d.name):
+            continue
+        from cpath.runtime.store import detect_backend
+
+        if detect_backend(d) is None:  # not a job store: never create one by listing
+            continue
+        try:
+            st = Store(d)
+            js = st.load_state()
+        except Exception:  # noqa: BLE001 - a broken store is listed as such, never hidden
+            out.append({"job_id": d.name, "text": None, "objective": None, "status": "unreadable",
+                        "updated_at": _updated_at(d)})
+            continue
+        if js is None:
+            continue
+        out.append({"job_id": d.name, "text": js.program.raw_text, "objective": js.program.objective,
+                    "status": js.status, "updated_at": _updated_at(d)})
+    return sorted(out, key=lambda r: r["updated_at"] or "", reverse=True)
+
+
+def job_detail(job_store: str) -> dict:
+    st, js = open_job(job_store)
+    data = js.data or {}
+    env = st.get_meta("last_envelope") or {}
+    out = {"job_id": st.dir.name, "text": js.program.raw_text, "objective": js.program.objective,
+           "status": js.status, "step": js.step, "plan_hash": js.plan_hash or None, "program": js.program.model_dump(),
+           "updated_at": _updated_at(st.dir), "created_at": st.get_meta("created_at"),
+           "project_path": st.get_meta("project_path"), "backend": getattr(st, "backend", "jsonl"),
+           "steps": [a for a in st.actions() if a["kind"] not in ("job_created", "restart", "report")],
+           "specialist_calls": env.get("specialist_calls") or [],
+           "needs_human": env.get("needs_human"), "reason": env.get("reason"),
+           "checks": env.get("checks") or [], "envelope": env or None,
+           "pending_approval": None, "invalidated_approvals": [], "rejected_approvals": []}
+    if js.program.objective == "chase" and data.get("plan"):
+        p = pending_approval(job_store)
+        out["pending_approval"] = p if p["actions"] else None
+        keys = ("action_id", "plan_hash", "approved_by", "day", "reason", "channel")
+        out["invalidated_approvals"] = [{k: r.get(k) for k in keys} for r in data.get("approvals", [])
+                                        if r.get("status") == "invalidated"]
+        out["rejected_approvals"] = [{k: r.get(k) for k in keys} for r in data.get("approvals", [])
+                                     if r.get("status") == "rejected"]
+    return out
+
+
+def job_events(job_store: str) -> dict:
+    st, js = open_job(job_store)
+    dups = st.duplicate_events() if hasattr(st, "duplicate_events") else {}
+    evs = []
+    for e in st.events():
+        p = dict(e.payload or {})
+        if "sig" in p:  # the HMAC of a human approval is not a secret, but nothing needs to display it
+            p["sig"] = "(signed)"
+        evs.append({"seq": e.seq, "day": e.day, "kind": e.kind, "payload": p,
+                    "source": "runtime" if e.seq >= jobs.RUNTIME_SEQ_BASE else "input",
+                    "duplicate_of": dups.get(e.seq)})
+    return {"job_id": st.dir.name, "events": sorted(evs, key=lambda x: (x["seq"] >= jobs.RUNTIME_SEQ_BASE, x["seq"]))}
+
+
+def inject_event(job_store: str, event: dict) -> dict:
+    """Append one input event to a chase job and resume it: the job re-plans, and any approval whose plan hash
+    no longer matches is invalidated. approval_given is refused (human channels only)."""
+    st, js = open_job(job_store)
+    if js.program.objective != "chase":
+        raise ServiceError(f"objective {js.program.objective!r} is not event-driven; run the job again instead")
+    before = js.plan_hash or (js.data.get("plan") or {}).get("hash")
+    n_inv = sum(1 for r in js.data.get("approvals", []) if r.get("status") == "invalidated")
+    data = js.data or {}
+    append_events(st, [event], int(data.get("today", 0)))
+    env = resume(job_store, signed_only=True)
+    _, js2 = open_job(job_store)
+    inv = [r for r in js2.data.get("approvals", []) if r.get("status") == "invalidated"][n_inv:]
+    return {"job_id": st.dir.name, "plan_hash_before": before, "plan_hash_after": env["result"].get("plan_hash"),
+            "replanned": before != env["result"].get("plan_hash"),
+            "invalidated_approvals": [{k: r.get(k) for k in ("action_id", "plan_hash", "reason")} for r in inv],
+            "envelope": env}
+
+
+def restart_sim(job_store: str, crash_step: Optional[int] = None, mode: str = "after") -> dict:
+    """Kill-and-restart simulation of a chase job, in subprocesses, on a scratch copy of its event log:
+    process 1 replays the job and is hard-killed at step `crash_step` (default: the middle of the job's
+    steps); process 2 restarts from the saved state and finishes. Reports where it resumed, whether the
+    result matches the original (replay diff), and duplicate messages in the scratch mailbox (must be 0)."""
+    import json
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+    from collections import Counter
+
+    from cpath.project import ROOT
+    from cpath.runtime.crashsim import KILLED
+    from cpath.runtime.replay import diff_actions
+
+    st, js = open_job(job_store)
+    if js.program.objective != "chase":
+        raise ServiceError("restart simulation applies to event-driven (chase) jobs")
+    if mode not in ("after", "before"):
+        raise ServiceError("mode must be 'after' (killed after a step commits) or 'before' (mid-step)")
+    total = js.step
+    k = int(crash_step) if crash_step is not None else max(1, total // 2)
+    if not 1 <= k <= max(1, total):
+        raise ServiceError(f"crash_step must be between 1 and {total} (the job's steps so far)")
+    project = st.get_meta("project_path") or ""
+    tmp = Path(tempfile.mkdtemp(prefix="cpath-restart-"))
+    try:
+        dst = tmp / "job"
+        base = [sys.executable, "-m", "cpath.runtime.crashsim", "--src", str(st.dir), "--dst", str(dst),
+                "--project", project]
+        p1 = subprocess.run(base + [f"--crash-{mode}", str(k)], cwd=ROOT, capture_output=True, text=True,
+                            timeout=600)
+        p2 = subprocess.run(base, cwd=ROOT, capture_output=True, text=True, timeout=600)
+        if p2.returncode != 0:
+            raise ServiceError(f"restart process failed (exit {p2.returncode}): {p2.stderr[-500:]}")
+        sim = Store(dst)
+        acts = sim.actions()
+        try:
+            resumed = json.loads(p2.stdout.strip().splitlines()[-1]).get("resumed_from_step")
+        except (ValueError, IndexError):
+            resumed = None
+        keys = [m["key"] for m in jobs.mailbox(dst)]
+        dup = sum(c - 1 for c in Counter(keys).values() if c > 1)
+        rep = diff_actions(st.actions(), acts)
+        fin = sim.load_state()
+        return {"job_id": st.dir.name, "mode": mode, "crash_step": k, "steps_in_original": total,
+                "killed": p1.returncode == KILLED, "kill_exit_code": p1.returncode,
+                "resumed_at_step": resumed,
+                "final_status": fin.status if fin else None, "final_step": fin.step if fin else None,
+                "mailbox_messages": len(keys), "duplicate_messages": dup, "faithful": rep["faithful"],
+                "identical": rep["identical"], "differences": rep["differences"],
+                "note": ("simulation on a scratch copy of the job's event log in separate processes; the job "
+                         "itself is not modified")}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)

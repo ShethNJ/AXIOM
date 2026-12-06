@@ -1,5 +1,6 @@
 """CriticalPath command line: the human's side of the runtime.
 
+    python -m cpath.cli serve   [--port 8765]   (local API + built UI on 127.0.0.1; prints a one-time login token)
     python -m cpath.cli run     "<job text>" [--store NAME] [--project P] [--events FILE.json]
     python -m cpath.cli status  <job_store>
     python -m cpath.cli approve <job_store> <plan_hash> [--approver NAME] [--action-id ID] [--yes] [--no-run]
@@ -132,9 +133,25 @@ def cmd_ingest(args) -> int:
     return 0
 
 
+def cmd_serve(args) -> int:
+    from cpath import api
+    from cpath.runtime.session import new_login_token
+
+    token = new_login_token()  # kept only as a hash inside the server process
+    ui = "the built UI at /" if (api.WEB_DIST / "index.html").exists() else "no built UI (web/dist missing)"
+    print(f"CriticalPath control tower: http://{api.HOST}:{args.port}/  ({ui}; API at /api, local only)")
+    print("One-time human login token (enter it in the UI to approve actions; valid once, until the server stops):")
+    print(f"    {token}")
+    print("Do not share it. No endpoint and no MCP tool returns it.", flush=True)
+    return api.serve(args.port, login_token=token)
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m cpath.cli", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sv = sub.add_parser("serve", help="run the local API (+ web/dist) on 127.0.0.1 and print a one-time login token")
+    sv.add_argument("--port", type=int, default=8765)
+    sv.set_defaults(fn=cmd_serve)
     r = sub.add_parser("run", help="run any job described in plain English (chase jobs are durable)")
     r.add_argument("job_text")
     r.add_argument("--store", default=None, help="job store name under var/ (default: the job id)")

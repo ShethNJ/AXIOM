@@ -44,7 +44,7 @@ def _run(job_text: str, new_events: list[dict], job_store: str, project_path: st
     store.set_meta("job_text", program.raw_text)
     service.append_events(store, new_events, state.today)  # refuses approval_given (human-only)
     with signed_approvals_only():
-        env = jobs.run_job(state, program, service.external_events(store), d)
+        env = jobs.run_job(service.job_view(state, program), program, service.external_events(store), d)
     out = env.model_dump()
     out["result"]["job_store"] = d.name
     return out

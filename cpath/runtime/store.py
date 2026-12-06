@@ -68,8 +68,17 @@ def Store(directory: str | Path, backend: Optional[str] = None):  # noqa: N802 -
     raise ValueError(f"unknown store backend {b!r} (known: {', '.join(BACKENDS)})")
 
 
+JOBS_ENV = "CPATH_JOBS_DIR"  # override the durable jobs root (tests, the replay recorder)
+
+
+def jobs_root() -> Path:
+    """Durable job stores live in <repo>/var/jobs/<job_id>/ (or $CPATH_JOBS_DIR/<job_id>/)."""
+    p = os.environ.get(JOBS_ENV)
+    return Path(p) if p else VAR_DIR / "jobs"
+
+
 def default_store_dir(job_id: str) -> Path:
-    return VAR_DIR / job_id
+    return jobs_root() / job_id
 
 
 def _append_jsonl(path: Path, obj: dict) -> None:
