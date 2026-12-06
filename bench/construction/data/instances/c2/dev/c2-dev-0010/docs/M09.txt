@@ -1,0 +1,9 @@
+From: Sales Desk <sales@ironbay-xfmr.example> (Sales, Ironbay Transformers)
+Subject: Order acknowledgement.
+Sent: project day -20
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the transformers on site on 30 April 2027.

@@ -1,0 +1,56 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "GEN",
+    "aliases": [
+     "generator",
+     "generators"
+    ],
+    "activities": {
+     "delivery": "GEN-DEL"
+    }
+   },
+   {
+    "key": "AHU",
+    "aliases": [
+     "AHU",
+     "AHUs",
+     "air handling units"
+    ],
+    "activities": {
+     "delivery": "AHU-DEL"
+    }
+   },
+   {
+    "key": "ATS",
+    "aliases": [
+     "transfer switch",
+     "transfer switches"
+    ],
+    "activities": {
+     "delivery": "ATS-DEL"
+    }
+   },
+   {
+    "key": "CT",
+    "aliases": [
+     "cooling tower",
+     "cooling towers"
+    ],
+    "activities": {
+     "delivery": "CT-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "dunmore-gen.example": "vendor",
+  "eastvale-ahu.example": "vendor",
+  "coldwater-ats.example": "vendor",
+  "ironbay-ct.example": "vendor"
+ }
+}

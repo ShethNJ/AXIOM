@@ -1,0 +1,9 @@
+From: Sales Desk <sales@eastvale-ahu.example> (Sales, Eastvale Ahus)
+Subject: Order acknowledgement.
+Sent: project day -6
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the AHUs on site on 13 April 2027.

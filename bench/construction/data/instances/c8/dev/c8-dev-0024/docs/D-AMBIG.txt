@@ -1,0 +1,11 @@
+From: Document control <control@example.invalid>
+Subject: Items that can be read more than one way
+Sent: project day 0
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+The contract completion date for M1 is quoted inconsistently: project day 97 or project day 106.
+The engineering review status gating A02 (Busway install) is unclear: approved means 7 days; approved as noted (rework) means 11 days.
+A01 (Site survey) delivery is written as an ambiguous date; it reads as 2027-01-15 (project day 11) or 2027-01-28 (project day 24).
+The engineering review status gating A03 (Generator set) is unclear: approved means 30 days; approved as noted (rework) means 35 days.
+

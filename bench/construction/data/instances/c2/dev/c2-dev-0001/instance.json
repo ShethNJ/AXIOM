@@ -1,0 +1,67 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "UPS",
+    "aliases": [
+     "UPS modules",
+     "UPS"
+    ],
+    "activities": {
+     "delivery": "UPS-DEL"
+    }
+   },
+   {
+    "key": "PUMP",
+    "aliases": [
+     "pump skid",
+     "pump skids"
+    ],
+    "activities": {
+     "delivery": "PUMP-DEL"
+    }
+   },
+   {
+    "key": "CT",
+    "aliases": [
+     "cooling tower",
+     "cooling towers"
+    ],
+    "activities": {
+     "delivery": "CT-DEL"
+    }
+   },
+   {
+    "key": "CHLR",
+    "aliases": [
+     "chiller",
+     "chillers"
+    ],
+    "activities": {
+     "delivery": "CHLR-DEL"
+    }
+   },
+   {
+    "key": "AHU",
+    "aliases": [
+     "AHU",
+     "AHUs",
+     "air handling units"
+    ],
+    "activities": {
+     "delivery": "AHU-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "harlow-ups.example": "vendor",
+  "eastvale-pump.example": "vendor",
+  "dunmore-ct.example": "vendor",
+  "juniper-chlr.example": "vendor",
+  "coldwater-ahu.example": "vendor"
+ }
+}

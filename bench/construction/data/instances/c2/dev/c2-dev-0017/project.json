@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0017",
+ "name": "CIB c2-dev-0017 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@arcfield-fap.example> (Sales, Arcfield Fire Alarm Panels)",
+   "sent_day": -17,
+   "subject": "Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the fire alarm panels arrive on site on 12 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-xfmr.example> (Sales, Ironbay Transformers)",
+   "sent_day": -19,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transformers arrive on site on 25 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@arcfield-fap.example> (Sales, Arcfield Fire Alarm Panels)",
+   "sent_day": -16,
+   "subject": "Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the fire alarm panels delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-ct.example> (Sales, Dunmore Cooling Towers)",
+   "sent_day": -14,
+   "subject": "Cooling Towers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the cooling towers arrive on site on 18 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@juniper-ats.example> (Sales, Juniper Transfer Switches)",
+   "sent_day": -1,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transfer switches are now expected on site on 4 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@juniper-ats.example> (Sales, Juniper Transfer Switches)",
+   "sent_day": -13,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transfer switches are now expected on site on 26 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Sales Desk <sales@juniper-ats.example> (Sales, Juniper Transfer Switches)",
+   "sent_day": -19,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transfer switches arrive on site on 15 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M08",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-xfmr.example> (Sales, Ironbay Transformers)",
+   "sent_day": -6,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the transformers on site on 13 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M09",
+   "kind": "email",
+   "sender": "Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)",
+   "sent_day": -14,
+   "subject": "ETA cooling towers",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOur ETA for the cooling towers on site is 2 May 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

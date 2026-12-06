@@ -1,0 +1,7 @@
+From: Sales Desk <sales@coldwater-fap.example> (Sales, Coldwater Fire Alarm Panels)
+Subject: Fire Alarm Panels delivery
+Sent: project day -7
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Update: the fire alarm panels are now expected on site on 20 March 2027.

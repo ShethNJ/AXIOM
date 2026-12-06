@@ -1,0 +1,9 @@
+From: Sales Desk <sales@brightmoor-swbd.example> (Sales, Brightmoor Main Switchboard)
+Subject: Order acknowledgement.
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the main switchboard on site on 22 March 2027.

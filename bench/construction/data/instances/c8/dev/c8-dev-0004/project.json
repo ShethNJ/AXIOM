@@ -1,0 +1,609 @@
+{
+ "schema_version": 1,
+ "project_id": "c8-dev-0004",
+ "name": "CIB c8-dev-0004 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A04 finishes and must be reached by project day 48.\n\nDelay to milestone M1 costs $690 per day late.\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 Commissioning prep - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (Commissioning prep) will take 16 days once it starts.\nA01 (Commissioning prep) cannot start before project day 6.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Switchgear fabrication - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Switchgear fabrication) will take 6 days once it starts.\nA02 (Switchgear fabrication) cannot start before project day 31.\nA02 can only start after A01 is finished plus a 5-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 Roofing - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (Roofing) will take 9 days once it starts.\nA03 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (Energization) will take 13 days once it starts.\nA04 can only start after A02 is finished plus a 2-day waiting period.\nA04 can only start after A03 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-OPTIONS",
+   "kind": "email",
+   "sender": "Recovery coordinator <recovery@example.invalid>",
+   "sent_day": -1,
+   "subject": "Recovery options",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOption O1: we can shorten A04 by 7 days for $1,500.0.\nOption O2: we can shorten A03 by 8 days for $7,700.0.\n\n"
+  },
+  {
+   "doc_id": "D-AMBIG",
+   "kind": "email",
+   "sender": "Document control <control@example.invalid>",
+   "sent_day": 0,
+   "subject": "Items that can be read more than one way",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nThe contract completion date for M1 is quoted inconsistently: project day 48 or project day 56.\nA01 (Commissioning prep) delivery is written as an ambiguous date; it reads as 2027-01-10 (project day 6) or 2027-01-17 (project day 13).\nThe engineering review status gating A02 (Switchgear fabrication) is unclear: approved means 6 days; approved as noted (rework) means 10 days.\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 16,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 140,
+    "quote": "A01 (Commissioning prep) will take 16 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-rel",
+   "value": 6,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 141,
+    "end": 200,
+    "quote": "A01 (Commissioning prep) cannot start before project day 6."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": 6,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 143,
+    "quote": "A02 (Switchgear fabrication) will take 6 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-rel",
+   "value": 31,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 144,
+    "end": 208,
+    "quote": "A02 (Switchgear fabrication) cannot start before project day 31."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 5
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 209,
+    "end": 278,
+    "quote": "A02 can only start after A01 is finished plus a 5-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": 9,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 128,
+    "quote": "A03 (Roofing) will take 9 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 129,
+    "end": 170,
+    "quote": "A03 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": 13,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 134,
+    "quote": "A04 (Energization) will take 13 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A04",
+   "value": {
+    "before": "A02",
+    "after": "A04",
+    "lag_days": 2
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 135,
+    "end": 204,
+    "quote": "A04 can only start after A02 is finished plus a 2-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A04",
+   "value": {
+    "before": "A03",
+    "after": "A04",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 205,
+    "end": 246,
+    "quote": "A04 can only start after A03 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 48,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 179,
+    "quote": "Milestone M1 (Hall energized) is reached when A04 finishes and must be reached by project day 48."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O1",
+   "value": {
+    "kind": "shorten",
+    "target": "A04",
+    "effect_days": 7,
+    "cost_usd": 1500.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 82,
+    "end": 135,
+    "quote": "Option O1: we can shorten A04 by 7 days for $1,500.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O2",
+   "value": {
+    "kind": "shorten",
+    "target": "A03",
+    "effect_days": 8,
+    "cost_usd": 7700.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 136,
+    "end": 189,
+    "quote": "Option O2: we can shorten A03 by 8 days for $7,700.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-DELAY",
+   "value": {
+    "kind": "delay_cost",
+    "milestone": "M1",
+    "usd_per_day": 690.0
+   },
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 181,
+    "end": 227,
+    "quote": "Delay to milestone M1 costs $690 per day late."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-AMB1",
+   "value": {
+    "milestone": "M1",
+    "required_day": 48,
+    "date": "2027-02-21"
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 82,
+    "end": 177,
+    "quote": "The contract completion date for M1 is quoted inconsistently: project day 48 or project day 56."
+   },
+   "role": "required",
+   "authority": "document control",
+   "confidence": 0.765,
+   "alternatives": [
+    {
+     "value": {
+      "milestone": "M1",
+      "required_day": 48,
+      "date": "2027-02-21"
+     },
+     "probability": 0.765,
+     "note": "project day 48"
+    },
+    {
+     "value": {
+      "milestone": "M1",
+      "required_day": 56,
+      "date": "2027-03-01"
+     },
+     "probability": 0.235,
+     "note": "project day 56"
+    }
+   ],
+   "subject": "M1.required",
+   "attribute": "date",
+   "mandatory_verification": true
+  },
+  {
+   "id": "F-AMB2",
+   "value": {
+    "release_day": 6,
+    "date": "2027-01-10"
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 178,
+    "end": 315,
+    "quote": "A01 (Commissioning prep) delivery is written as an ambiguous date; it reads as 2027-01-10 (project day 6) or 2027-01-17 (project day 13)."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.586,
+   "alternatives": [
+    {
+     "value": {
+      "release_day": 6,
+      "date": "2027-01-10"
+     },
+     "probability": 0.586,
+     "note": "2027-01-10"
+    },
+    {
+     "value": {
+      "release_day": 13,
+      "date": "2027-01-17"
+     },
+     "probability": 0.414,
+     "note": "2027-01-17"
+    }
+   ],
+   "subject": "A01.delivery",
+   "attribute": "date",
+   "mandatory_verification": false
+  },
+  {
+   "id": "F-AMB3",
+   "value": {
+    "status": "approved",
+    "duration_days": 6
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 316,
+    "end": 458,
+    "quote": "The engineering review status gating A02 (Switchgear fabrication) is unclear: approved means 6 days; approved as noted (rework) means 10 days."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.801,
+   "alternatives": [
+    {
+     "value": {
+      "status": "approved",
+      "duration_days": 6
+     },
+     "probability": 0.801,
+     "note": "approved"
+    },
+    {
+     "value": {
+      "status": "approved as noted (rework)",
+      "duration_days": 10
+     },
+     "probability": 0.199,
+     "note": "approved as noted (rework)"
+    }
+   ],
+   "subject": "A02.status",
+   "attribute": "status",
+   "mandatory_verification": true
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "Commissioning prep",
+   "package": "",
+   "duration": {
+    "nominal_days": 16
+   },
+   "release_day": 6,
+   "fact_ids": [
+    "F-A01-dur",
+    "F-A01-rel",
+    "F-AMB2"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Switchgear fabrication",
+   "package": "",
+   "duration": {
+    "nominal_days": 6
+   },
+   "release_day": 31,
+   "fact_ids": [
+    "F-A02-dur",
+    "F-A02-rel",
+    "F-AMB3"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "Roofing",
+   "package": "",
+   "duration": {
+    "nominal_days": 9
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A03-dur"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 13
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A04-dur"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 5,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A04",
+   "lag_days": 2,
+   "fact_ids": [
+    "F-A02-A04"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A04",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A03-A04"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A04",
+   "required_day": 48,
+   "fact_ids": [
+    "F-M1",
+    "F-AMB1"
+   ]
+  }
+ ],
+ "levers": [
+  {
+   "id": "O1",
+   "name": "shorten A04 by 7 d",
+   "kind": "shorten",
+   "target": "A04",
+   "effect_days": 7,
+   "cost_usd": 1500.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O1"
+   ]
+  },
+  {
+   "id": "O2",
+   "name": "shorten A03 by 8 d",
+   "kind": "shorten",
+   "target": "A03",
+   "effect_days": 8,
+   "cost_usd": 7700.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O2"
+   ]
+  }
+ ],
+ "submittals": [],
+ "questions": [
+  {
+   "id": "Q-F-AMB1-human",
+   "latent": "F-AMB1",
+   "cost_usd": 140.0,
+   "delay_days": 0,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.975,
+     0.025000000000000022
+    ],
+    [
+     0.025000000000000022,
+     0.975
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB1-stakeholder",
+   "latent": "F-AMB1",
+   "cost_usd": 75.0,
+   "delay_days": 1,
+   "owner_role": "owner's counsel",
+   "reliability": [
+    [
+     0.9,
+     0.09999999999999998
+    ],
+    [
+     0.09999999999999998,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB2-human",
+   "latent": "F-AMB2",
+   "cost_usd": 120.0,
+   "delay_days": 0,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.957,
+     0.04300000000000004
+    ],
+    [
+     0.04300000000000004,
+     0.957
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB2-stakeholder",
+   "latent": "F-AMB2",
+   "cost_usd": 50.0,
+   "delay_days": 2,
+   "owner_role": "supplier",
+   "reliability": [
+    [
+     0.869,
+     0.131
+    ],
+    [
+     0.131,
+     0.869
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB3-human",
+   "latent": "F-AMB3",
+   "cost_usd": 245.0,
+   "delay_days": 1,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.951,
+     0.049000000000000044
+    ],
+    [
+     0.049000000000000044,
+     0.951
+    ]
+   ]
+  }
+ ]
+}

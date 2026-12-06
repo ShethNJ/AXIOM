@@ -1,0 +1,7 @@
+From: Sales Desk <sales@dunmore-chlr.example> (Sales, Dunmore Chillers)
+Subject: Chillers delivery
+Sent: project day -16
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Current estimate: the chillers arrive on site on 12 March 2027.

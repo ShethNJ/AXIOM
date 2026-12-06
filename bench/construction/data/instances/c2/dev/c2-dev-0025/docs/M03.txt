@@ -1,0 +1,7 @@
+From: Sales Desk <sales@dunmore-ahu.example> (Sales, Dunmore Ahus)
+Subject: Ahus delivery
+Sent: project day -12
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Current estimate: the AHUs arrive on site on 23 April 2027.

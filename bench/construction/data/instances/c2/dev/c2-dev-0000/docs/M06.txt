@@ -1,0 +1,7 @@
+From: Sales Desk <sales@arcfield-ct.example> (Sales, Arcfield Cooling Towers)
+Subject: Cooling Towers delivery
+Sent: project day -10
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Current estimate: the cooling towers arrive on site on 10 April 2027.

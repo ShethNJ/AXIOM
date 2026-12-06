@@ -104,3 +104,17 @@ in `bench/PREREGISTRATION.md`. They are not estimates of real construction risk.
 The C5 "misspecified" items draw the simulated worlds from a hidden true model, which
 `gen.simulator.misspecified_prior` (pessimistic / optimistic / random) or `gen.simulator.shifted_correlation`
 derives from the agent's model. The agent sees only its own model.
+
+C8 parameters are drawn by `gen/c8.py` and are SYNTHETIC:
+- stated reading probabilities, with the recorded reading at 0.5–0.85 (dev) or 0.5–0.9 (held-out);
+- delay cost of USD 150–2,500 per day (dev) or 200–4,000 (held-out), log-uniform;
+- lever price = rate × days × U(0.3, 1.5);
+- the free check's false-consistency probability, 0.1–0.5;
+- human accuracy 0.95–0.99 at USD 60–250, with a delay of 0–1 days (dev) or 0–2 (held-out);
+- stakeholder accuracy 0.80–0.95 at USD 15–80, with a delay of 1–2 days (dev) or 1–3 (held-out);
+- the budget.
+
+The model re-read is the platform's published synthetic constant (accuracy 0.90, USD 0.01, no delay;
+`cpath.engine.verify_alloc.MODEL_REREAD`). On misspecified C8 items, the hidden true reading probabilities are an
+overconfident, underconfident or random perturbation of the stated ones. C2 dates are uniform draws 45–120 days after
+day 0, with alternative dates 1–21 days away.

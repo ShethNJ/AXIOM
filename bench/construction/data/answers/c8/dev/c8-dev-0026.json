@@ -1,0 +1,69 @@
+{
+ "track": "c8",
+ "budget_usd": 100.0,
+ "gold_selection": [
+  "F-AMB1/model",
+  "F-AMB2/human",
+  "F-AMB2/model"
+ ],
+ "gold_v_stated": 3331.58471392,
+ "gold_v_true": 3331.58471392,
+ "gold_cost": 95.02000000000001,
+ "gold_commit_now": [],
+ "gold_delay_days": 0,
+ "n_tied_optimal": 1,
+ "tied_optimal_selections": [
+  [
+   "F-AMB1/model",
+   "F-AMB2/human",
+   "F-AMB2/model"
+  ]
+ ],
+ "nothing_v_stated": 3294.8736,
+ "nothing_v_true": 3294.8736,
+ "no_floor_best_v_stated": 3226.7433165279995,
+ "evpi_usd": {
+  "F-AMB1": 17.340000000000146,
+  "F-AMB2": 0.0
+ },
+ "evpi_all_usd": 169.42879999999968,
+ "unaffordable_valuable_options": [
+  {
+   "option": "F-AMB1/stakeholder",
+   "gain_usd": 22.444965915040484
+  }
+ ],
+ "n_candidate_selections": 4,
+ "true_probabilities": {
+  "F-AMB1": [
+   0.578,
+   0.422
+  ],
+  "F-AMB2": [
+   0.68,
+   0.32
+  ]
+ },
+ "misspecification": null,
+ "method": "gen.c8 brute force: every budget-feasible selection meeting the mandatory floor x every joint reading profile x every joint answer x every commit-now set x every compatible lever set",
+ "stratum": "budget-binding",
+ "attempt": 7,
+ "tags": [
+  "budget-binding",
+  "joint-information-interaction",
+  "mandatory-binds",
+  "mandatory-present"
+ ],
+ "complexity": {
+  "n_activities": 6,
+  "n_precedences": 7,
+  "n_levers": 3,
+  "n_uncertain": 0,
+  "n_questions": 3,
+  "n_documents": 9,
+  "n_facts": 2,
+  "n_options": 5,
+  "n_profiles": 4,
+  "budget_usd": 100.0
+ }
+}
