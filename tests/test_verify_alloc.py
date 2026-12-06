@@ -379,3 +379,16 @@ def test_panel_numbers_equal_result(alpha):
     assert shown["verify.fact.F-RANGE-XFMR-FAB.best_method"] == "ask Q-XFMR-WITNESS"
     singles = [k for k in shown if k.startswith("verify.single.")]
     assert len(singles) == r["counts"]["skipped_single_reading"]
+
+
+def test_floor_covers_buy_nothing_and_the_milestone_network():
+    """C8 dev finding (wK2): "buy nothing" is a decision too, so a mandatory fact on the milestone network is required
+    even when today's plan is empty; a narrow action (named facts only) keeps its narrow dependency set."""
+    s = hand_state(mandatory=True)
+    for plan in ([], {"lever_ids": []}):
+        req = va.required_verifications(s, plan)
+        assert [r["fact_id"] for r in req] == ["F-A-DUR"] and req[0]["blocking"]
+        assert "buy nothing" in req[0]["depends_via"]
+    assert va.required_verifications(s, {"fact_ids": []}) == []
+    ok = VerificationRecord(level="human", verdict="confirmed", by="engineer of record", day=0)
+    assert va.required_verifications(hand_state(mandatory=True, records=[ok]), []) == []
