@@ -61,7 +61,7 @@
     ],
     "needs_human": false,
     "reason": null,
-    "run_id": "904c3059f8e1"
+    "run_id": "cc2f47cc2d3d"
    }
   }
  ],
@@ -69,8 +69,8 @@
  "pending_approval": null,
  "invalidated_approvals": [],
  "rejected_approvals": [],
- "updated_at": "2026-12-06T18:03:59+00:00",
- "created_at": "2026-12-06T18:03:59+00:00",
+ "updated_at": "2026-12-06T18:12:15+00:00",
+ "created_at": "2026-12-06T18:12:15+00:00",
  "project_path": "demo/project_alpha/project.json",
  "backend": "sqlite",
  "needs_human": false,
@@ -1557,7 +1557,7 @@
    "slip_days": 7,
    "status": "optimal"
   },
-  "run_id": "904c3059f8e1",
+  "run_id": "cc2f47cc2d3d",
   "sources": [
    {
     "doc_id": "D-ELEC-01",
