@@ -1298,3 +1298,70 @@ def _sequential(J: Joint, q1: Source, q2: Source, t: int) -> Optional[float]:
         if r is not None and (best is None or r[0] < best - EPS):
             best = r[0]
     return best
+
+
+# --------------------------------------------------------------------------- E5 prep: value of one contact
+
+
+def contact_value(state: ProjectState, item_id: str, milestone: Optional[str] = None,
+                  ranking: Optional[dict] = None, delay_cost_usd_per_day: Optional[float] = None,
+                  **rank_kw) -> dict:
+    """Value of contacting about one item, for the CHASE job (pure; no side effects).
+
+    item_id: a Question id, or a Submittal id (mapped to the questions about the activity it gates; the best one
+    counts). `ranking` reuses a rank_questions result; otherwise the milestone (default: the one with a
+    delay_cost fact, else the first) and its delay loss (chance.delay_loss_from: rate, cap, steps; or the given
+    rate) are used. Returns
+        {"could_change_plan": bool, "net_value_usd": float | None, "reason": str, "question_id": str | None,
+         "valued": bool, "reason_code": "voi_positive" | "two_step_first" | "no_flip" | "too_late" | "costs_more"
+                                        | "not_valued" | "worth_but_not_first"}
+    could_change_plan = some answer, arriving in time, changes the best lever set (gross value > 0) or the
+    two-step plan asks it first. An item no question models cannot be valued: could_change_plan is True (fail
+    closed: never call a contact avoidable without evidence) and valued is False."""
+    from cpath.engine import chance  # local: keeps voi importable without the risk engine's optional parts
+
+    qs = [q for q in state.questions if q.id == item_id]
+    if not qs:
+        sub = next((s for s in state.submittals if s.id == item_id), None)
+        if sub is not None:
+            qs = [q for q in state.questions if q.latent == sub.gates_activity]
+    if not qs:
+        return {"could_change_plan": True, "net_value_usd": None, "question_id": None, "valued": False,
+                "reason_code": "not_valued",
+                "reason": f"no question models {item_id}: its value cannot be computed, so it is not called avoidable"}
+    if ranking is None:
+        if milestone is None:
+            dc = [f.value.get("milestone") for f in state.facts
+                  if isinstance(f.value, dict) and f.value.get("kind") == "delay_cost"]
+            milestone = dc[0] if dc else state.milestones[0].id
+        dl = None
+        if delay_cost_usd_per_day is None:
+            dl, probs = chance.delay_loss_from(state, None, milestone)
+            if dl is None or probs:
+                return {"could_change_plan": True, "net_value_usd": None, "question_id": qs[0].id, "valued": False,
+                        "reason_code": "not_valued",
+                        "reason": "no usable delay cost for " + milestone + (": " + "; ".join(probs) if probs else "")}
+            delay_cost_usd_per_day = dl.usd_per_day
+        ranking = rank_questions(state, milestone, float(delay_cost_usd_per_day), delay_loss=dl, **rank_kw)
+    rows = {r["question_id"]: r for r in ranking.get("ask") or []}
+    cand = [rows[q.id] for q in qs if q.id in rows]
+    if not cand:
+        return {"could_change_plan": True, "net_value_usd": None, "question_id": qs[0].id, "valued": False,
+                "reason_code": "not_valued", "reason": f"{qs[0].id} could not be valued by the engine"}
+    best = max(cand, key=lambda r: (r.get("two_step_first", False), r["net_value"] or 0.0))
+    dc = {d["question_id"]: d for d in ranking.get("dont_chase") or []}
+    net = float(best["net_value"] or 0.0)
+    if best.get("two_step_first"):
+        code, could = "two_step_first", True
+        why = (f"{best['question_id']} is the first question of the cheaper two-step plan "
+               f"(one-step net value ${net:,.0f})")
+    elif net > EPS:
+        code, could = "voi_positive", True
+        why = f"asking {best['question_id']} lowers expected cost by ${net:,.0f}"
+    else:
+        d = dc.get(best["question_id"], {})
+        code = d.get("reason", "costs_more")
+        could = (best.get("gross_value") or 0.0) > EPS
+        why = d.get("detail") or f"net value ${net:,.0f}"
+    return {"could_change_plan": bool(could), "net_value_usd": net, "question_id": best["question_id"],
+            "valued": True, "reason_code": code, "reason": why}

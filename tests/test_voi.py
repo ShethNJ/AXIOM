@@ -488,3 +488,19 @@ def test_ask_checks_pass_on_engine_results_and_catch_tampering():
         st_ = {"ask.no_flip": tiny(required=25), "ask.reserve_needed": st3}.get(check, st)
         failed = {v.check for v in run_ask_checks(st_, tampered) if not v.passed}
         assert check in failed, (check, failed)
+
+
+def test_contact_value_for_chase():
+    st = _with_submittals(tiny())  # S1, S2 gate X; Q1 ($1k) net +$7,400; Q9 ($9k) costs more
+    v = voi.contact_value(st, "S1")
+    assert v == {**v, "could_change_plan": True, "question_id": "Q1", "valued": True, "reason_code": "voi_positive"}
+    assert v["net_value_usd"] == A(7400.0)
+    q9 = voi.contact_value(st, "Q9")
+    assert q9["reason_code"] == "costs_more" and q9["could_change_plan"] is True and q9["net_value_usd"] == A(-600.0)
+    slack = _with_submittals(tiny(required=25))
+    nf = voi.contact_value(slack, "S2")
+    assert (nf["could_change_plan"], nf["reason_code"]) == (False, "no_flip")
+    unknown = voi.contact_value(st, "NOPE")
+    assert unknown["valued"] is False and unknown["could_change_plan"] is True  # fail closed
+    r = rank(st)
+    assert voi.contact_value(st, "S1", ranking=r)["net_value_usd"] == A(7400.0)
