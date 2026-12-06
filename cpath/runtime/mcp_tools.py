@@ -2,42 +2,34 @@
 
 Job state lives in <repo>/var/<job_store>/ (a plain name, never an arbitrary path). Events sent through these
 tools are appended to that job's durable event log, so successive calls (and restarts) see the whole stream.
+
+No tool here can grant an approval (audit finding F-1). An agent may only *request* one (`request_approval`);
+a human grants it through `python -m cpath.cli approve` or the token-guarded local API. Every job these tools
+run is signed-approvals-only: an approval_given event that was not signed with the local human token (which
+no MCP tool can read) is recorded as rejected and never executed, and these tools refuse to submit one at all.
 """
 from __future__ import annotations
 
 import json
-import re
 from typing import Any
 
 from cpath.ir.compile import NeedsHuman, compile as compile_job
-from cpath.project import load_project, new_run_id
-from cpath.runtime.jobs import RUNTIME_SEQ_BASE, action_log, mailbox, run_job
-from cpath.runtime.store import Store, default_store_dir
-from cpath.schemas import Envelope, Event
+from cpath.project import new_run_id
+from cpath.runtime import service
+from cpath.runtime.jobs import action_log, mailbox, run_job, signed_approvals_only
+from cpath.runtime.store import Store
+from cpath.schemas import Envelope
 
 DEFAULT_JOB = "Chase every submittal more than a week late"
 
 
-def _store_dir(job_store: str, job_id: str):
-    name = job_store or job_id
-    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", name) or name in (".", ".."):
-        raise ValueError("job_store must be a simple name (letters, digits, _ . -)")
-    return default_store_dir(name)
-
-
-def _state(project_path: str):
-    from cpath.mcp_server import _resolve_project
-
-    return load_project(_resolve_project(project_path))
-
-
-def _hand_off(reason: str) -> dict[str, Any]:
-    return Envelope(run_id=new_run_id(), analyzer="job:chase", result={}, confidence=0.0, needs_human=True,
+def _hand_off(reason: str, analyzer: str = "job:chase") -> dict[str, Any]:
+    return Envelope(run_id=new_run_id(), analyzer=analyzer, result={}, confidence=0.0, needs_human=True,
                     reason=reason).model_dump()
 
 
 def _run(job_text: str, new_events: list[dict], job_store: str, project_path: str) -> dict[str, Any]:
-    state = _state(project_path)
+    state = service.load_state(project_path)
     try:
         program = compile_job(job_text or DEFAULT_JOB, state)
     except NeedsHuman as e:
@@ -45,17 +37,13 @@ def _run(job_text: str, new_events: list[dict], job_store: str, project_path: st
     if program.objective != "chase":
         return _hand_off(f"job compiled to objective {program.objective!r}; only 'chase' jobs run here — "
                          f"call the matching analyzer tool instead")
-    d = _store_dir(job_store, program.job_id)
+    d = service.store_dir(job_store or program.job_id)
     store = Store(d)
-    old = [e for e in store.events() if e.seq < RUNTIME_SEQ_BASE]
-    seq = max((e.seq for e in old), default=0)
-    events = list(old)
-    for raw in new_events:
-        seq += 1
-        ev = Event(seq=seq, day=int(raw.get("day", state.today)), kind=raw["kind"], payload=raw.get("payload", {}))
-        store.append_event(ev)  # durable before the job runs, so a crash cannot lose it
-        events.append(ev)
-    env = run_job(state, program, events, d)
+    store.set_meta("project_path", service.project_ref(project_path))
+    store.set_meta("job_text", program.raw_text)
+    service.append_events(store, new_events, state.today)  # refuses approval_given (human-only)
+    with signed_approvals_only():
+        env = run_job(state, program, service.external_events(store), d)
     out = env.model_dump()
     out["result"]["job_store"] = d.name
     return out
@@ -64,28 +52,40 @@ def _run(job_text: str, new_events: list[dict], job_store: str, project_path: st
 def run_chase_job(job_text: str = DEFAULT_JOB, events_json: str = "[]", job_store: str = "",
                   project_path: str = "") -> dict[str, Any]:
     """Run or resume a 'chase overdue submittals' job. events_json: list of {kind, day, payload} to append
-    (e.g. submittal_reply, email_received, day_advanced). Nothing is sent without approve_job."""
+    (e.g. submittal_reply, email_received, day_advanced). Nothing is sent until a HUMAN approves the plan hash
+    (python -m cpath.cli approve); an agent cannot approve, it can only call request_approval."""
     try:
         return _run(job_text, json.loads(events_json or "[]"), job_store, project_path)
     except Exception as e:  # noqa: BLE001 - never crash the caller; hand off instead
         return _hand_off(f"{type(e).__name__}: {e}")
 
 
-def approve_job(plan_hash: str, approved_by: str, job_text: str = DEFAULT_JOB, action_id: str = "*",
-                job_store: str = "", project_path: str = "") -> dict[str, Any]:
-    """Human approval of the CURRENT plan (plan_hash from run_chase_job). A stale hash is reported, never executed."""
+def request_approval(job_text: str = DEFAULT_JOB, job_store: str = "", project_path: str = "",
+                     note: str = "", requested_by: str = "agent") -> dict[str, Any]:
+    """Ask a human to approve the job's current plan. Records a pending request in the job's event log and
+    returns what the human must review: the plan hash, the diff against the previous plan, and every action
+    awaiting approval. This does NOT approve anything; the human approves with
+    `python -m cpath.cli approve <job_store> <plan_hash>` (or the local web UI)."""
     try:
-        ev = {"kind": "approval_given", "payload": {"action_id": action_id, "plan_hash": plan_hash,
-                                                    "approved_by": approved_by}}
-        return _run(job_text, [ev], job_store, project_path)
+        ev = {"kind": "approval_requested", "payload": {"requested_by": requested_by, "note": note}}
+        env = _run(job_text, [ev], job_store, project_path)
+        if "job_store" not in env.get("result", {}):
+            return env
+        pending = service.pending_approval(env["result"]["job_store"])
+        waiting = bool(pending["actions"])
+        return Envelope(run_id=new_run_id(), analyzer="request_approval", needs_human=waiting,
+                        reason=("a human must approve plan " + pending["plan_hash"] + ": " + pending["how_to_approve"]
+                                if waiting else "nothing awaits approval"),
+                        result={**pending, "approval_granted": False, "job_status": env["result"].get("status")}
+                        ).model_dump()
     except Exception as e:  # noqa: BLE001
-        return _hand_off(f"{type(e).__name__}: {e}")
+        return _hand_off(f"{type(e).__name__}: {e}", "request_approval")
 
 
 def job_log(job_text: str = DEFAULT_JOB, job_store: str = "") -> dict[str, Any]:
     """Every step the job took, every event it saw, every message it sent, and its saved state."""
     try:
-        d = _store_dir(job_store, compile_job(job_text or DEFAULT_JOB).job_id)
+        d = service.store_dir(job_store or compile_job(job_text or DEFAULT_JOB).job_id)
         st = Store(d).load_state()
         return {"job_store": d.name, "state": st.model_dump() if st else None, "actions": action_log(d),
                 "events": [e.model_dump() for e in Store(d).events()], "mailbox": mailbox(d)}
@@ -93,7 +93,9 @@ def job_log(job_text: str = DEFAULT_JOB, job_store: str = "") -> dict[str, Any]:
         return _hand_off(f"{type(e).__name__}: {e}")
 
 
+TOOLS = {"run_chase_job": run_chase_job, "request_approval": request_approval, "job_log": job_log}
+
+
 def register(server) -> None:
-    server.add_tool(run_chase_job, name="run_chase_job")
-    server.add_tool(approve_job, name="approve_job")
-    server.add_tool(job_log, name="job_log")
+    for name, fn in TOOLS.items():
+        server.add_tool(fn, name=name)

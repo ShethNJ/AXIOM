@@ -118,3 +118,17 @@ class Store:
 
     def save_state(self, state: JobState) -> None:
         atomic_write_text(self.state_path, state.model_dump_json(indent=1))
+
+    # ---------------------------------------------------------------- metadata (project path, job text)
+    def get_meta(self, key: str, default=None):
+        p = self.dir / "meta.json"
+        if not p.exists():
+            return default
+        return json.loads(p.read_text(encoding="utf-8")).get(key, default)
+
+    def set_meta(self, key: str, value) -> None:
+        p = self.dir / "meta.json"
+        meta = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        if meta.get(key) != value:
+            meta[key] = value
+            atomic_write_text(p, json.dumps(meta, sort_keys=True, indent=1))

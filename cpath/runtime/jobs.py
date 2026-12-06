@@ -15,12 +15,16 @@ Nothing is sent without an approval for the current plan hash; stale approvals a
 """
 from __future__ import annotations
 
+import contextlib
+import contextvars
 import datetime as _dt
 from pathlib import Path
 from typing import Callable, Optional
 
 from cpath.project import new_run_id
-from cpath.runtime.approvals import ApprovalBook, plan_hash
+from cpath import registry
+from cpath.runtime import human
+from cpath.runtime.approvals import ApprovalBook, plan_diff, plan_hash
 from cpath.runtime.outbox import MailboxTransport, Outbox, TransportError, idempotency_key
 from cpath.runtime.store import Store, default_store_dir
 from cpath.schemas import (
@@ -32,6 +36,23 @@ MAX_ATTEMPTS_PER_RUN = 3
 RUNTIME_SEQ_BASE = 1_000_000  # events the runtime itself observes (tool_failed) use seq >= this
 
 FloatsFn = Callable[[ProjectState], dict]
+
+registry.register_event_kind("approval_requested",
+                             "an agent asked a human to approve the current plan (payload: requested_by, note)")
+
+# Approvals only count when signed by a human channel (cpath.runtime.human) while this is set. Every MCP-driven
+# run sets it, so an agent cannot approve its own plan by writing an approval_given event. In-process callers
+# (tests, the scripted demo) may leave it off; once a job has run signed-only it stays signed-only.
+_SIGNED_ONLY: contextvars.ContextVar[bool] = contextvars.ContextVar("cpath_signed_approvals_only", default=False)
+
+
+@contextlib.contextmanager
+def signed_approvals_only():
+    tok = _SIGNED_ONLY.set(True)
+    try:
+        yield
+    finally:
+        _SIGNED_ONLY.reset(tok)
 
 
 class CrashForTest(RuntimeError):
@@ -171,6 +192,7 @@ def run_job(
     *,
     crash_before_persist: Optional[int] = None,
     transport: Optional[MailboxTransport] = None,
+    require_signed_approvals: Optional[bool] = None,
 ) -> Envelope:
     """Run (or resume) the chase job until it must wait (approval / external event) or is done.
 
@@ -194,6 +216,8 @@ def run_job(
         store.log_action(js.step, "restart", {"resumed_at_step": js.step, "status": js.status})
     js.status = "running" if js.status != "done" else js.status
     data = js.data
+    if require_signed_approvals or (require_signed_approvals is None and _SIGNED_ONLY.get()):
+        data["signed_only"] = True  # sticky: persisted with the next step
     run_attempts: dict[str, int] = {}
 
     while True:
@@ -260,6 +284,8 @@ def _next_step(state, program, data, events, store, transport, floats_fn, run_at
     if "plan" not in data or data["dirty"]:
         why = data["dirty"] or "initial plan"
         old = data.get("plan", {}).get("hash")
+        if old and "plan" in data:
+            data["previous_plan"] = data["plan"]
         data["plan"] = _make_plan(state, program, data)
         data["dirty"] = None
         stale = book.on_replan(data["plan"]["hash"], why) if old and old != data["plan"]["hash"] else []
@@ -271,7 +297,7 @@ def _next_step(state, program, data, events, store, transport, floats_fn, run_at
     nxt = next((e for e in events if e.seq > data["last_seq"]), None)
     if nxt is not None:
         store.append_event(nxt)
-        detail = _ingest(state, data, book, nxt)
+        detail = _ingest(state, program, data, book, nxt)
         data["last_seq"] = nxt.seq
         return "ingest_event", {"seq": nxt.seq, "kind": nxt.kind, **detail}
 
@@ -318,13 +344,26 @@ def _next_step(state, program, data, events, store, transport, floats_fn, run_at
     return None, None
 
 
-def _ingest(state: ProjectState, data: dict, book: ApprovalBook, ev: Event) -> dict:
+def _ingest(state: ProjectState, program: JobProgram, data: dict, book: ApprovalBook, ev: Event) -> dict:
     p = ev.payload or {}
     cur = data["plan"]["hash"]
     frozen = set(data["outbox"])
     if ev.kind == "approval_given":
         rec = book.add(p.get("action_id", "*"), p.get("plan_hash", ""), p.get("approved_by", "unknown"), ev.day, cur)
+        if p.get("channel"):
+            rec["channel"] = p["channel"]
+            rec["simulated_human"] = bool(p.get("simulated_human"))
+        if data.get("signed_only"):
+            ok, why = human.verify_payload(program.job_id, ev.day, p)
+            if not ok:
+                rec["status"] = "rejected"
+                rec["reason"] = why
         return {"approval": rec["status"], "action_id": rec["action_id"]}
+    if ev.kind == "approval_requested":
+        data.setdefault("approval_requests", []).append(
+            {"seq": ev.seq, "day": ev.day, "plan_hash": cur, "requested_by": p.get("requested_by", "agent"),
+             "note": p.get("note", "")})
+        return {"approval_requested": cur, "requested_by": p.get("requested_by", "agent")}
     if ev.kind == "approval_revoked":
         return {"revoked": book.revoke(p.get("action_id", "*"))}
     if ev.kind == "day_advanced":
@@ -399,6 +438,10 @@ def _report(state: ProjectState, program: JobProgram, data: dict) -> dict:
         "drafts": [{k: d[k] for k in ("action_id", "to", "subject", "body")} for d in plan["chases"]],
         "invalidated_approvals": [{k: r.get(k) for k in ("action_id", "plan_hash", "approved_by", "day", "reason")}
                                   for r in ApprovalBook(data["approvals"]).invalidated()],
+        "rejected_approvals": [{k: r.get(k) for k in ("action_id", "plan_hash", "approved_by", "day", "reason")}
+                               for r in data["approvals"] if r["status"] == "rejected"],
+        "signed_approvals_only": bool(data.get("signed_only")),
+        "plan_diff": plan_diff(data.get("previous_plan"), plan),
         "cancelled_intents": list(data["cancelled"]),
         "submittal_log": data["log"],
         "tool_failures": len(data["tool_failures"]),

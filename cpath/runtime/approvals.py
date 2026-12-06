@@ -62,3 +62,27 @@ class ApprovalBook:
 
     def invalidated(self) -> list[dict]:
         return [r for r in self.records if r["status"] == "invalidated"]
+
+
+def plan_diff(old: Optional[dict], new: dict) -> dict:
+    """What changed between two plans (what a human approving `new` should look at).
+
+    Returns {"from_hash", "to_hash", "added": [action_id], "removed": [action_id],
+             "changed": [{"action_id", "fields": [...], "body_diff": [unified diff lines]}]}.
+    With no previous plan every action is "added"."""
+    import difflib
+
+    new_actions = {c["action_id"]: c for c in new.get("chases", [])}
+    old_actions = {c["action_id"]: c for c in (old or {}).get("chases", [])}
+    changed = []
+    for aid in sorted(set(new_actions) & set(old_actions)):
+        a, b = old_actions[aid], new_actions[aid]
+        fields = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k) and k != "key")
+        if fields:
+            body = list(difflib.unified_diff((a.get("body") or "").splitlines(), (b.get("body") or "").splitlines(),
+                                             fromfile=f"{aid} (old)", tofile=f"{aid} (new)", lineterm="", n=0))
+            changed.append({"action_id": aid, "fields": fields, "body_diff": body})
+    return {"from_hash": (old or {}).get("hash"), "to_hash": new.get("hash"),
+            "added": sorted(set(new_actions) - set(old_actions)),
+            "removed": sorted(set(old_actions) - set(new_actions)),
+            "changed": changed}
