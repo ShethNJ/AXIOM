@@ -57,3 +57,23 @@ export function renderPage(ui: ReactElement, { route = "/" }: { route?: string }
     </QueryClientProvider>,
   );
 }
+
+/**
+ * Replay mode against the recorded fixtures in web/public/replay (written by `python -m cpath.api record`):
+ * the real client resolves /replay/<file> through the manifest; this serves those files from disk.
+ */
+export async function mockReplayFetch() {
+  const files = import.meta.glob("/public/replay/**/*.json", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+  const calls: string[] = [];
+  const fn = vi.fn(async (input: RequestInfo | URL) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.pathname : input.url;
+    calls.push(url);
+    const rel = url.split("?")[0].replace(/^.*?\/replay\//, "");
+    const text = url.includes("/replay/") ? files[`/public/replay/${rel}`] : undefined;
+    if (text === undefined) return new Response("not found", { status: 404 });
+    return new Response(text, { status: 200, headers: { "content-type": "application/json" } });
+  });
+  vi.stubGlobal("fetch", fn);
+  window.sessionStorage.setItem("cp-replay", "1");
+  return { fn, calls };
+}
