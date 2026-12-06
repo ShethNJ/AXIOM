@@ -377,6 +377,104 @@ def score(row: dict, schedule) -> dict:
     return res
 
 
+# ----------------------------------------------------------------------------- Amendment 1: benchmark artifacts
+# The RCPSP-SM rendering can drop precedence arcs (protocol 1.3). An exact solver on the text can then beat a proven
+# optimum without optimising better. These helpers flag such items from the TEXT ALONE (before any run) and from the
+# scored makespan; they are used for every row (engine, legacy, model rows) alike. Never an input to a system.
+LOSSY_SHAPE = re.compile(r"^\s*(.+?) must finish before (.+?) can start\.?\s*$", re.M)
+LOSSY_FLAGS = V2_DIR / "rcpsp_sm_lossy_flags_v2.json"
+LOSSY_SEAL = V2_DIR / "rcpsp_sm_lossy_flags_v2.sha256"
+
+
+def lossy_text_lines(problem_text: str) -> int:
+    """Number of sentences of the shape '{predecessor} must finish before {successor_lower} can start.' (structs
+    single[0] == multi[0]); > 0 means the text may omit arcs. Read from the text only."""
+    return len(LOSSY_SHAPE.findall(problem_text))
+
+
+def bks_proven_optimal(source_family: str, source_instance: str) -> bool:
+    """True only where the BKS is known to be a proven optimum offline: RCPSP-SM j30 (Datagen bks.py reads
+    j30opt.sm). JSPLib and j60-j120 BKS are 'best known' here (optimality not verifiable offline)."""
+    return source_family == "RCPSP-SM" and instance_family(source_family, source_instance) == "j30"
+
+
+def build_lossy_flags(rows: list[dict] | None = None) -> dict:
+    rows = rows if rows is not None else _rows()
+    man = load_manifest()
+    where = {i: s for s, ids in man["splits"].items() for i in ids}
+    items = {item_id(r): lossy_text_lines(r["problem_text"]) for r in rows if r["source_family"] == "RCPSP-SM"}
+    counts: dict = {}
+    for i, n in items.items():
+        fam = man["items"][i]["family"]
+        c = counts.setdefault(where[i], {}).setdefault(fam, {"lossy": 0, "clean": 0})
+        c["lossy" if n else "clean"] += 1
+    order = sorted(items, key=lambda x: int(x.split("-")[1]))
+    return {"rule": "RCPSP-SM item is 'lossy-shape' iff its problem_text has >= 1 sentence matching pattern; "
+                    "computed from the text only, before any v2 run (protocol Amendment 1)",
+            "pattern": LOSSY_SHAPE.pattern, "revision": SCHEDBENCH_SHA,
+            "splits_manifest_sha256": SEAL.read_text(encoding="ascii").split()[0],
+            "counts": {s: dict(sorted(v.items())) for s, v in sorted(counts.items())},
+            "clean_ids": {s: [i for i in order if where[i] == s and items[i] == 0] for s in ("diagnostic", "heldout", "dev")},
+            "items": {i: items[i] for i in order}}
+
+
+def write_lossy_flags(body: dict | None = None) -> str:
+    body = body or build_lossy_flags()
+    data = _canonical(body)
+    if LOSSY_FLAGS.exists() and LOSSY_FLAGS.read_bytes() != data:
+        raise RuntimeError("a different sealed lossy-flag file exists")
+    LOSSY_FLAGS.write_bytes(data)
+    digest = hashlib.sha256(data).hexdigest()
+    LOSSY_SEAL.write_text(f"{digest}  {LOSSY_FLAGS.name}\n", encoding="ascii")
+    return digest
+
+
+def load_lossy_flags(verify: bool = True) -> dict:
+    data = LOSSY_FLAGS.read_bytes()
+    if verify and hashlib.sha256(data).hexdigest() != LOSSY_SEAL.read_text(encoding="ascii").split()[0]:
+        raise RuntimeError("lossy-flag seal mismatch")
+    return json.loads(data)
+
+
+# Amendment 1, point 6: held-out items exposed to a v2 engine during development (disclosed by wOPT-A via H1).
+# The split and its seal are unchanged; exclusion from the PRIMARY analysis is a pre-declared analysis rule.
+EXPOSURE = V2_DIR / "heldout_exposure_v2.json"
+EXPOSURE_SEAL = V2_DIR / "heldout_exposure_v2.sha256"
+
+
+def load_exposure(verify: bool = True) -> dict:
+    if not EXPOSURE.exists():
+        return {"exposed": {}}
+    data = EXPOSURE.read_bytes()
+    if verify and hashlib.sha256(data).hexdigest() != EXPOSURE_SEAL.read_text(encoding="ascii").split()[0]:
+        raise RuntimeError("exposure-declaration seal mismatch")
+    return json.loads(data)
+
+
+def write_exposure(body: dict) -> str:
+    data = _canonical(body)
+    if EXPOSURE.exists() and EXPOSURE.read_bytes() != data:
+        raise RuntimeError("a different sealed exposure declaration exists; append an amendment instead")
+    EXPOSURE.write_bytes(data)
+    digest = hashlib.sha256(data).hexdigest()
+    EXPOSURE_SEAL.write_text(f"{digest}  {EXPOSURE.name}\n", encoding="ascii")
+    return digest
+
+
+def annotate(rec: dict, manifest: dict | None = None, flags: dict | None = None) -> dict:
+    """Artifact fields for ANY scored record with item_id, feasible, makespan, below_bks (engine, legacy, model
+    rows): lossy_text_lines, bks_proven_optimal, below_proven_optimal. Uses only the sealed files + the record."""
+    manifest = manifest or load_manifest()
+    flags = flags or load_lossy_flags()
+    it = manifest["items"][rec["item_id"]]
+    proven = bks_proven_optimal(it["source_family"], it["source_instance"])
+    exposed = load_exposure()["exposed"]
+    return rec | {"lossy_text_lines": flags["items"].get(rec["item_id"], 0) if it["source_family"] == "RCPSP-SM" else 0,
+                  "bks_proven_optimal": proven,
+                  "exposed_to_engine_dev": rec["item_id"] in exposed,
+                  "below_proven_optimal": bool(rec.get("below_bks") and proven)}
+
+
 # ----------------------------------------------------------------------------- runner
 def _git(*args: str) -> str:
     import subprocess
@@ -432,7 +530,7 @@ def run_item(row: dict, system: str, budget_s: float | None = None, workers: int
             "feasible": sc["feasible"], "makespan": sc["makespan"], "gap": sc["gap"], "joint": sc["joint"],
             "verified": sc["verified"], "possibly_underspecified_lines": sc.get("possibly_underspecified_lines"),
             "below_bks": sc.get("below_bks", False), "check_reason": sc["reason"]}
-    return rec
+    return annotate(rec)
 
 
 PROTOCOL = Path(__file__).with_name("SCHEDBENCH_V2_PROTOCOL.md")
@@ -499,51 +597,87 @@ def cluster_bootstrap_mean(values: dict[str, list[float]], b: int = 2000, seed: 
     return [means[int(0.025 * b)], means[int(0.975 * b) - 1]]
 
 
-def summarise(records: list[dict], legacy: list[dict] | None = None, manifest: dict | None = None) -> dict:
-    """Per benchmark family: Wilson intervals; paired vs legacy: exact McNemar on joint and feasible, paired gap
-    difference with cluster bootstrap by family (primary) and by generator group (sensitivity)."""
+def _block(rs: list[dict], leg: dict, groups: dict) -> dict:
     from .common import wilson
+    n = len(rs)
+    blk: dict = {"n": n}
+    if n == 0:
+        return blk
+    for key in ("parsed", "feasible", "verified", "joint", "proved_optimal", "below_bks", "below_proven_optimal"):
+        k = sum(bool(r.get(key)) for r in rs)
+        blk[key] = {"k": k, "rate": k / n, "wilson95": list(wilson(k, n))}
+    gaps = sorted(r["gap"] for r in rs if r["gap"] is not None)
+    blk["gap_mean_on_feasible"] = sum(gaps) / len(gaps) if gaps else None
+    blk["gap_median_on_feasible"] = gaps[len(gaps) // 2] if gaps else None
+    if leg:
+        pairs = [(r, leg[r["item_id"]]) for r in rs if r["item_id"] in leg]
+        paired: dict = {"n_pairs": len(pairs)}
+        for key in ("joint", "feasible"):
+            b_ = sum(1 for a, l in pairs if a[key] and not l[key])
+            c_ = sum(1 for a, l in pairs if l[key] and not a[key])
+            paired[key] = {"system_only": b_, "legacy_only": c_, "mcnemar_exact_p": mcnemar_exact(b_, c_)}
+        diffs = [(a, a["gap"] - l["gap"]) for a, l in pairs if a["gap"] is not None and l["gap"] is not None]
+        by_fam: dict[str, list[float]] = collections.defaultdict(list)
+        by_grp: dict[str, list[float]] = collections.defaultdict(list)
+        for a, d in diffs:
+            by_fam[a["family"]].append(d)
+            by_grp[groups.get(a["item_id"], a["item_id"])].append(d)
+        paired["gap_diff"] = {
+            "n_both_feasible": len(diffs),
+            "mean": (sum(d for _, d in diffs) / len(diffs)) if diffs else None,
+            "cluster_bootstrap95_by_family": cluster_bootstrap_mean(by_fam),
+            "cluster_bootstrap95_by_generator_group": cluster_bootstrap_mean(by_grp),
+            "n_clusters_family": len(by_fam), "n_clusters_group": len(by_grp)}
+        blk["paired_vs_legacy"] = paired
+    return blk
+
+
+def summarise(records: list[dict], legacy: list[dict] | None = None, manifest: dict | None = None,
+              flags: dict | None = None) -> dict:
+    """Per benchmark family: Wilson intervals; paired vs legacy: exact McNemar on joint and feasible, paired gap
+    difference with cluster bootstrap by family (primary) and by generator group (sensitivity).
+    Amendment 1: every record (system and legacy alike) is annotated from the sealed files; artifacts (makespan
+    below BKS / below a proven-optimal BKS) are counted and listed per family; RCPSP-SM is reported (a) as scored
+    and (b) on the clean-text subset (no lossy-shape sentence)."""
     manifest = manifest or load_manifest()
+    flags = flags if flags is not None else load_lossy_flags()
     groups = {i: it["generator_group"] for i, it in manifest["items"].items()}
-    leg = {r["item_id"]: r for r in (legacy or [])}
+    records = [annotate(r, manifest, flags) for r in records]
+    leg = {r["item_id"]: annotate(r, manifest, flags) for r in (legacy or [])}
     out = {}
     for fam in FAMILIES:
         rs = [r for r in records if r["source_family"] == fam]
         if not rs:
             continue
-        n = len(rs)
         if any(r.get("pending") for r in rs):
-            out[fam] = {"n": n, "status": "pending",
+            out[fam] = {"n": len(rs), "status": "pending",
                         "pending_items": sum(bool(r.get("pending")) for r in rs),
                         "note": "dispatch returned 'unsupported' (no solver registered); no score is reported"}
             continue
-        blk = {"n": n, "status": "scored"}
-        for key in ("parsed", "feasible", "verified", "joint", "proved_optimal", "below_bks"):
-            k = sum(bool(r.get(key)) for r in rs)
-            blk[key] = {"k": k, "rate": k / n, "wilson95": list(wilson(k, n))}
-        gaps = sorted(r["gap"] for r in rs if r["gap"] is not None)
-        blk["gap_mean_on_feasible"] = sum(gaps) / len(gaps) if gaps else None
-        blk["gap_median_on_feasible"] = gaps[len(gaps) // 2] if gaps else None
-        if leg:
-            pairs = [(r, leg[r["item_id"]]) for r in rs if r["item_id"] in leg]
-            paired = {"n_pairs": len(pairs)}
-            for key in ("joint", "feasible"):
-                b_ = sum(1 for a, l in pairs if a[key] and not l[key])
-                c_ = sum(1 for a, l in pairs if l[key] and not a[key])
-                paired[key] = {"system_only": b_, "legacy_only": c_, "mcnemar_exact_p": mcnemar_exact(b_, c_)}
-            diffs = [(a, a["gap"] - l["gap"]) for a, l in pairs if a["gap"] is not None and l["gap"] is not None]
-            by_fam: dict[str, list[float]] = collections.defaultdict(list)
-            by_grp: dict[str, list[float]] = collections.defaultdict(list)
-            for a, d in diffs:
-                by_fam[a["family"]].append(d)
-                by_grp[groups.get(a["item_id"], a["item_id"])].append(d)
-            paired["gap_diff"] = {
-                "n_both_feasible": len(diffs),
-                "mean": (sum(d for _, d in diffs) / len(diffs)) if diffs else None,
-                "cluster_bootstrap95_by_family": cluster_bootstrap_mean(by_fam),
-                "cluster_bootstrap95_by_generator_group": cluster_bootstrap_mean(by_grp),
-                "n_clusters_family": len(by_fam), "n_clusters_group": len(by_grp)}
-            blk["paired_vs_legacy"] = paired
+        blk = {"status": "scored", **_block(rs, leg, groups)}
+        exposed = [r["item_id"] for r in rs if r.get("exposed_to_engine_dev")]
+        if exposed:
+            blk["analysis"] = (f"SECONDARY: all {len(rs)} items, including {len(exposed)} exposed to a v2 engine during "
+                               "development (Amendment 1 point 6)")
+            blk["exposed_items"] = sorted(exposed, key=lambda x: int(x.split("-")[1]))
+            unexp = [r for r in rs if not r.get("exposed_to_engine_dev")]
+            blk["primary_unexposed"] = {"analysis": f"PRIMARY: {len(unexp)} unexposed items",
+                                        **_block(unexp, {i: l for i, l in leg.items()
+                                                         if not l.get("exposed_to_engine_dev")}, groups)}
+        blk["artifacts"] = {
+            "below_bks": sorted((r["item_id"] for r in rs if r.get("below_bks")), key=lambda x: int(x.split("-")[1])),
+            "below_proven_optimal": sorted((r["item_id"] for r in rs if r.get("below_proven_optimal")),
+                                           key=lambda x: int(x.split("-")[1])),
+            "legacy_below_bks": sorted((i for i, l in leg.items() if l["source_family"] == fam and l.get("below_bks")),
+                                       key=lambda x: int(x.split("-")[1])),
+        }
+        if fam == "RCPSP-SM":
+            clean = [r for r in rs if r["lossy_text_lines"] == 0]
+            blk["scoring"] = "(a) as scored by our unchanged checker (feasible = feasible for the text)"
+            blk["clean_text_subset"] = {"scoring": "(b) sensitivity: items whose text has no lossy-shape sentence",
+                                        "n_excluded_lossy": len(rs) - len(clean),
+                                        **_block(clean, {i: l for i, l in leg.items() if l["lossy_text_lines"] == 0},
+                                                 groups)}
         out[fam] = blk
     return out
 
@@ -625,6 +759,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("verify-seal")
+    sub.add_parser("seal-lossy-flags")
     a = sub.add_parser("audit")
     a.add_argument("--time-limit", type=float, default=30.0)
     r_ = sub.add_parser("run")
@@ -642,6 +777,11 @@ if __name__ == "__main__":
     if args.cmd == "verify-seal":
         m_ = load_manifest(verify=True)
         print("seal OK", SEAL.read_text(encoding="ascii").split()[0], m_["totals"])
+        if LOSSY_FLAGS.exists():
+            load_lossy_flags(verify=True)
+            print("lossy-flag seal OK", LOSSY_SEAL.read_text(encoding="ascii").split()[0])
+    elif args.cmd == "seal-lossy-flags":
+        print(write_lossy_flags())
     elif args.cmd == "audit":
         res = audit_text_relaxation(time_limit=args.time_limit)
         print(json.dumps(res, indent=1))

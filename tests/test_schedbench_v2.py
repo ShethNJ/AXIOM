@@ -318,13 +318,14 @@ def test_cluster_bootstrap_is_deterministic_and_brackets_the_mean():
 
 
 def test_summarise_pairs_against_legacy():
-    m = {"items": {f"i{k}": {"generator_group": f"g{k % 3}"} for k in range(6)}}
+    m = {"items": {f"i{k}": {"generator_group": f"g{k % 3}", "source_family": "JSPLib", "source_instance": f"la{k:02d}",
+                             "family": "la"} for k in range(6)}}
     def rec(i, joint, gap, fam="JSPLib"):
         return {"item_id": i, "source_family": fam, "family": "la", "parsed": True, "feasible": True,
                 "verified": True, "joint": joint, "gap": gap, "proved_optimal": False, "below_bks": False}
     sysr = [rec(f"i{k}", True, 0.01) for k in range(6)]
     leg = [rec(f"i{k}", k < 2, 0.2) for k in range(6)]
-    s = v2.summarise(sysr, leg, manifest=m)["JSPLib"]
+    s = v2.summarise(sysr, leg, manifest=m, flags={"items": {}})["JSPLib"]
     assert s["joint"]["k"] == 6 and s["paired_vs_legacy"]["joint"] == {
         "system_only": 4, "legacy_only": 0, "mcnemar_exact_p": v2.mcnemar_exact(4, 0)}
     assert abs(s["paired_vs_legacy"]["gap_diff"]["mean"] + 0.19) < 1e-12
@@ -384,3 +385,80 @@ def test_structure_on_gold_is_labelled_and_never_end_to_end():
     if not (DATA / "psplib" / "j3010_1.sm").exists():
         sm = v2.structure_on_gold({"source_family": "RCPSP-SM", "source_instance": "j3010_1.sm", "bks": 1})
         assert sm["row"] == v2.GOLD_LABEL and sm["status"] == "not_available"
+
+
+# ----------------------------------------------------------------------------- Amendment 1 (artifacts, exposure)
+SPLIT_SEAL_AT_F55E20B = "4a9377aa60dd6d146ed1c78fe7311cc48ca6c8cf29692d74960dcf4f8d8058b9"
+EXPOSED = [f"schedbench-{n}" for n in (2, 69, 70, 200, 295, 378, 386, 576, 606, 712)]
+
+
+def test_split_seal_is_unchanged_by_the_amendment():
+    assert v2.SEAL.read_text(encoding="ascii").split()[0] == SPLIT_SEAL_AT_F55E20B
+    assert hashlib.sha256(v2.MANIFEST.read_bytes()).hexdigest() == SPLIT_SEAL_AT_F55E20B
+
+
+def test_exposure_declaration_is_sealed_and_names_ten_heldout_jsplib_items():
+    e = v2.load_exposure(verify=True)
+    m = v2.load_manifest()
+    assert sorted(e["exposed"], key=lambda x: int(x.split("-")[1])) == EXPOSED
+    assert all(i in m["splits"]["heldout"] and m["items"][i]["source_family"] == "JSPLib" for i in EXPOSED)
+    assert e["splits_manifest_sha256"] == SPLIT_SEAL_AT_F55E20B
+    held_jsp = [i for i in m["splits"]["heldout"] if m["items"][i]["source_family"] == "JSPLib"]
+    assert len([i for i in held_jsp if i not in e["exposed"]]) == 110
+    assert "no per-instance tuning was done" in e["disclosure_relayed_verbatim"]
+
+
+def test_lossy_flags_are_sealed_and_text_only():
+    f = v2.load_lossy_flags(verify=True)
+    m = v2.load_manifest()
+    sm = [i for i, it in m["items"].items() if it["source_family"] == "RCPSP-SM"]
+    assert set(f["items"]) == set(sm) and f["pattern"] == v2.LOSSY_SHAPE.pattern
+    assert f["clean_ids"]["heldout"] == ["schedbench-52", "schedbench-285", "schedbench-847", "schedbench-864",
+                                         "schedbench-936", "schedbench-1094"]
+    assert sum(1 for n in f["items"].values() if n) == 381  # BENCHMARKS.md: 381/400 flagged
+    assert v2.lossy_text_lines("A must finish before b can start.\nB cannot start until A has finished.") == 1
+
+
+@needs_data
+def test_lossy_text_detector_agrees_with_the_parser_flag_on_diagnostic_items():
+    for r in v2.rows_for("diagnostic"):
+        if r["source_family"] == "RCPSP-SM":
+            assert v2.lossy_text_lines(r["problem_text"]) == rcpsp.parse(r["problem_text"]).lossy_lines
+
+
+def test_bks_proven_optimal_only_for_j30():
+    assert v2.bks_proven_optimal("RCPSP-SM", "j3010_1.sm")
+    assert not v2.bks_proven_optimal("RCPSP-SM", "j6010_1.sm")
+    assert not v2.bks_proven_optimal("JSPLib", "ft06")
+
+
+def _rec(i, m, below=False, joint=True, gap=0.0):
+    it = m["items"][i]
+    return {"item_id": i, "source_family": it["source_family"], "family": it["family"], "parsed": True,
+            "feasible": True, "verified": True, "joint": joint, "gap": (-0.05 if below else gap),
+            "proved_optimal": True, "below_bks": below, "makespan": 1}
+
+
+def test_summary_lists_artifacts_reports_rcpsp_two_ways_and_jsplib_primary_unexposed():
+    m = v2.load_manifest()
+    f = v2.load_lossy_flags()
+    held = m["splits"]["heldout"]
+    sm = [i for i in held if m["items"][i]["source_family"] == "RCPSP-SM"]
+    jsp = [i for i in held if m["items"][i]["source_family"] == "JSPLib"]
+    j30_lossy = next(i for i in sm if m["items"][i]["family"] == "j30" and f["items"][i] > 0)
+    j60_lossy = next(i for i in sm if m["items"][i]["family"] == "j60" and f["items"][i] > 0)
+    sysr = [_rec(i, m, below=i in (j30_lossy, j60_lossy)) for i in sm] + [_rec(i, m, gap=0.01) for i in jsp]
+    leg = [_rec(i, m, below=(i == j60_lossy), joint=False, gap=0.1) for i in sm + jsp]
+    s = v2.summarise(sysr, leg, manifest=m)
+    a = s["RCPSP-SM"]["artifacts"]
+    assert a["below_bks"] == sorted([j30_lossy, j60_lossy], key=lambda x: int(x.split("-")[1]))
+    assert a["below_proven_optimal"] == [j30_lossy]  # only j30 BKS are proven optima
+    assert a["legacy_below_bks"] == [j60_lossy]  # the same rule applies to the legacy row
+    clean = s["RCPSP-SM"]["clean_text_subset"]
+    assert clean["n"] == 6 and clean["n_excluded_lossy"] == 114 and clean["below_bks"]["k"] == 0
+    js = s["JSPLib"]
+    assert js["n"] == 120 and js["exposed_items"] == EXPOSED and js["analysis"].startswith("SECONDARY")
+    assert js["primary_unexposed"]["n"] == 110 and js["primary_unexposed"]["paired_vs_legacy"]["n_pairs"] == 110
+    # model rows (any record with item_id + scored fields) are annotated the same way
+    ann = v2.annotate({"item_id": j30_lossy, "below_bks": True}, m, f)
+    assert ann["below_proven_optimal"] and ann["lossy_text_lines"] > 0 and not ann["exposed_to_engine_dev"]
