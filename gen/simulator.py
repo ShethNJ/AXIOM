@@ -547,8 +547,9 @@ def random_small_instance(rng, max_questions: int = 2, single_question: bool = F
     precs = [{"before": a["id"], "after": "END", "lag_days": 0} for a in acts[:-1]]
     facts = []
     if rng.random() < 0.3:
-        facts.append({"id": "F", "value": {"kind": "factor", "name": "FX", "p_active": 0.3,
-                                           "shift": {"U0": rng.randint(1, 4)}}})
+        facts.append({"id": "F", "role": "forecast", "authority": "synthetic",
+                      "source": {"doc_id": "SYNTHETIC", "start": 0, "end": 0, "quote": ""},
+                      "value": {"kind": "factor", "name": "FX", "p_active": 0.3, "shift": {"U0": rng.randint(1, 4)}}})
     epochs = sorted(rng.sample(range(0, 5), rng.randint(2, 3)))
     levers = []
     for j in range(rng.randint(1, 3)):
@@ -586,8 +587,10 @@ def random_small_instance(rng, max_questions: int = 2, single_question: bool = F
 def public_view(instance: dict, obs: dict) -> dict:
     """What an external agent (e.g. the production one-step policy, called from bench/) may see on this epoch:
     a project dict as of obs['day'] with bought levers applied and removed, expired levers removed, reserved
-    levers' validity extended to their hold, asked questions removed, and the uncertain activities' outcome
-    probabilities replaced by the agent-model POSTERIOR marginals given the answers and events so far.
+    levers' validity extended to their hold, asked questions removed, answers still on their way and future
+    scheduled events added as INTERFACES "scheduled_update" facts, and the uncertain activities' outcome
+    probabilities replaced by the agent-model POSTERIOR marginals given the answers and events so far (bought
+    `shorten` levers shift every outcome, floor 0, see gen.oracle.apply_levers).
 
     The posterior marginals are exact for the agent's model when items are independent of each other and of the
     factors (the INTERFACES model); the view never contains world data."""
@@ -602,6 +605,9 @@ def public_view(instance: dict, obs: dict) -> dict:
     for lv in project.get("levers", []):
         if lv["id"] in obs["bought"]:
             continue
+        if not compatible({**{x["id"]: x for x in instance["project"].get("levers", [])}},
+                          set(obs["bought"]) | {lv["id"]}):
+            continue  # excluded by a lever already bought
         hold = obs["reserved"].get(lv["id"])
         if hold is not None and hold >= day:
             v = lv.get("valid_until_day")
@@ -610,7 +616,19 @@ def public_view(instance: dict, obs: dict) -> dict:
             continue
         keep.append(lv)
     project["levers"] = keep
-    project["questions"] = [q for q in project.get("questions", []) if q["id"] not in obs["asked"]]
+    questions = {q["id"]: q for q in project.get("questions", [])}
+    project["questions"] = [q for q in questions.values() if q["id"] not in obs["asked"]]
+    # information already on its way is shown as INTERFACES "scheduled_update" facts: pending answers (due day,
+    # the question's reliability) and instance events not yet observed
+    upd = [(f"SIM-PENDING-{q}", due, questions[q]["latent"], questions[q].get("reliability"))
+           for q, due in sorted(obs["pending"].items())]
+    upd += [(f"SIM-EVENT-{e['id']}", int(e["day"]), e["latent"], e.get("reliability"))
+            for e in instance.get("events", []) if e["id"] not in obs["events"]]
+    for fid, due, latent, R in upd:
+        project.setdefault("facts", []).append({
+            "id": fid, "role": "forecast", "authority": "simulator",
+            "source": {"doc_id": "SIMULATOR", "start": 0, "end": 0, "quote": ""},
+            "value": {"kind": "scheduled_update", "day": due, "latent": latent, "reliability": R, "name": fid}})
     project["today"] = day
     return {"project": project, "milestone": instance["milestone"], "delay_cost_per_day": delay_cost(instance),
             "observation": copy.deepcopy(obs)}

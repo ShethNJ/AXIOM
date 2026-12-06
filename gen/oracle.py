@@ -16,7 +16,10 @@ Conventions (documented decisions; the tests pin them):
 - Duration = nominal_days. Lever `shorten`: duration -> max(0, duration - effect_days) (floored at 0).
   Lever `advance_release`: release_day -> release_day - effect_days; on an activity with no release_day it
   has no effect. Because of the day-0 floor, advancing a release below 0 gains nothing past day 0.
-  Several levers on one activity add up (then the floor applies).
+  Several levers on one activity add up (then the floor applies). On an activity with duration.outcomes,
+  apply_levers shortens every outcome too (floor 0, equal outcomes merged by summing probabilities), so
+  nominal stays one of the outcomes. (Factor shifts are added after this in gen.oracle.scenarios on the
+  modified project; FastNet instead floors outcome + shift - effect, which differs only when the floor binds.)
 - Milestone m is met iff earliest finish of m.activity <= m.required_day.
 - Delta*(m) = smallest integer d >= 0 such that the network plus the single deadline
   finish(m) <= required_day + d is feasible (other milestones' deadlines are not imposed).
@@ -98,7 +101,15 @@ def apply_levers(project: dict, lever_ids: Iterable[str]) -> dict:
         e = int(lv["effect_days"])
         if lv["kind"] == "shorten":
             if isinstance(act["duration"], dict):
-                act["duration"]["nominal_days"] = max(0, _duration(act) - e)
+                d = act["duration"]
+                d["nominal_days"] = max(0, _duration(act) - e)
+                if d.get("outcomes"):  # every outcome shortened (floor 0); equal outcomes merged
+                    merged: dict[int, float] = {}
+                    for o, p in zip(d["outcomes"], d.get("probs") or [1.0 / len(d["outcomes"])] * len(d["outcomes"])):
+                        k = max(0, int(o) - e)
+                        merged[k] = merged.get(k, 0.0) + float(p)
+                    d["outcomes"] = sorted(merged)
+                    d["probs"] = [merged[k] for k in d["outcomes"]]
             else:
                 act["duration"] = max(0, _duration(act) - e)
         elif lv["kind"] == "advance_release":

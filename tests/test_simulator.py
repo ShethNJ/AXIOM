@@ -295,63 +295,143 @@ def _voi_decide(view):
     voi = pytest.importorskip("cpath.engine.voi")
     from cpath.schemas import ProjectState
 
-    proj = {k: v for k, v in view["project"].items() if k != "facts"}
     st = ProjectState.model_validate({"project_id": "sim", "name": "sim (synthetic)", "day0_date": "2026-12-07",
-                                      **proj})
+                                      **view["project"]})
     d = voi.rank_questions(st, view["milestone"], view["delay_cost_per_day"])["decision"]
     return {"buy": list(d.get("lever_ids_now") or []), "reserve": list(d.get("reserve") or []),
             "ask": [d["question_id"]] if d.get("question_id") else []}
 
 
-VOI_FINDING = ("FINDING F3 (major for closed-loop use): production voi.rank_questions ignores the outcome "
-               "distribution of any latent that no remaining question asks about (it holds such activities at "
-               "nominal_days). Minimal case: X outcomes (10, 20) probs (0.6, 0.4), nominal 10, required day 10, "
-               "$10k/day, expedite -10 d for $14k, no questions: true E[loss] with no lever = $40,000 and the best "
-               "act is $14,000, production reports nothing = $0 and recommends no lever. In closed loop the agent "
-               "therefore cannot act on an answer once the question is consumed: KICKOFF example $41,000 (vs "
-               "expectimax $6,600), reservation case $43,000 (vs $8,600).")
-
-
-@pytest.mark.xfail(strict=True, reason=VOI_FINDING)
-def test_voi_minimal_counterexample_no_question():
+def test_voi_regression_latent_without_question():
+    """Regression for finding F3 (fixed in voi wave 2, commit 225af96): production used to ignore the outcome
+    distribution of a latent no question asks about (reported nothing = $0 here)."""
     voi = pytest.importorskip("cpath.engine.voi")
     from cpath.schemas import ProjectState
 
     inst = one_latent(levers=[lever(valid_until=1)], questions=[])
-    proj = {k: v for k, v in inst["project"].items() if k != "facts"}
     st = ProjectState.model_validate({"project_id": "min", "name": "min (synthetic)", "day0_date": "2026-12-07",
-                                      **proj})
+                                      **inst["project"]})
     r = voi.rank_questions(st, "M", 10000.0)
     assert ex.solve(ex.from_instance(inst))["act"] == pytest.approx(14000)
     assert r["act"]["nothing"] == pytest.approx(40000) and r["act"]["value"] == pytest.approx(14000)
 
 
-@pytest.mark.xfail(strict=True, reason=VOI_FINDING)
-def test_production_voi_through_adapter_hand_cases():
-    """The production one-step agent plugged in through gen.simulator.view_policy (as bench/ will do)."""
+def reserve_and_wait_case(with_question: bool):
+    """Lever expires on day 0 but a $500 hold keeps it 3 days; a free scheduled update reveals X on day 2.
+    Optimal: reserve, wait for the update, buy only if needed = $500 + 0.4 x $14,000 = $6,100."""
+    return one_latent(levers=[lever(valid_until=0, reservation={"cost_usd": 500.0, "hold_days": 3})],
+                      questions=[question(delay=2)] if with_question else [], epochs=(0, 1, 2, 3),
+                      events=[{"id": "E-UPDATE", "day": 2, "latent": "X", "reliability": None}])
+
+
+def test_production_voi_closed_loop_hand_cases():
+    """Production one-step agent (current voi) in closed loop through gen.simulator.view_policy: exact expected
+    cost equals expectimax on the KICKOFF, reservation, imperfect-answer and scheduled-event cases."""
     pytest.importorskip("cpath.engine.voi")
-    for inst, want in [
+    cases = [
         (one_latent(levers=[lever(valid_until=1)], questions=[question(delay=1)]), 6600),
         (one_latent(levers=[lever(valid_until=0, reservation={"cost_usd": 2000.0, "hold_days": 2})],
                     questions=[question(delay=2)]), 8600),
-    ]:
+        (one_latent(levers=[lever(valid_until=1)], questions=[question(reliability=[[0.85, 0.15], [0.15, 0.85]])]),
+         13020),
+        (one_latent(levers=[lever(valid_until=2)], questions=[question(delay=1)], epochs=(0, 1, 2),
+                    events=[{"id": "E", "day": 1, "latent": "X", "reliability": None}]), 5600),
+    ]
+    for inst, want in cases:
+        assert ex.instance_value(inst)["expectimax"] == pytest.approx(want)
         assert exact(inst, sim.view_policy(_voi_decide)) == pytest.approx(want)
 
 
-def test_production_voi_adapter_runs_and_first_decision_matches():
-    """The adapter works end to end (legal actions only), and the production FIRST decision equals the
-    expectimax first action on the single-question hand cases; on the complementary-questions trap the production
-    agent pays at least the greedy gap."""
+TRAP_FINDING = ("FINDING F4 (inherent to one-step lookahead, by design): on complementary questions "
+                "(greedy_trap: two 65 %-reliable $500 sources, $30k lever, $100k miss, P = 0.5) production pays "
+                "$30,000 in closed loop (= the independent GreedyOneStep reference) vs expectimax $28,700. "
+                "A two-step decision rule (E2 pairs) would be needed to close it.")
+WAIT_FINDING = ("FINDING F5 (minor): production Q_wait has no 'reserve and wait for a free scheduled update' "
+                "option. Minimal case (reserve_and_wait_case): X 10/20 d p 0.6/0.4, $10k/day, expedite -10 d "
+                "$14k open only on day 0, $500 hold for 3 days, free update on day 2: production $14,000 (act now; "
+                "$7,100 = reserve+ask when a $1k question exists) vs expectimax $6,100.")
+
+
+def test_production_voi_equals_one_step_reference_on_trap():
     pytest.importorskip("cpath.engine.voi")
-    for inst in [one_latent(levers=[lever(valid_until=1)], questions=[question(delay=1)]),
-                 one_latent(levers=[lever(valid_until=0, reservation={"cost_usd": 2000.0, "hold_days": 2})],
-                            questions=[question(delay=2)])]:
-        obs0 = sim._observation(0, 0, sim.epochs_of(inst), set(), {}, {}, {}, {}, {}, sim.levers_of(inst),
-                                sim.questions_of(inst))
-        assert sim.normalize_action(_voi_decide(sim.public_view(inst, obs0))) ==             sim.normalize_action(ex.ExpectimaxPolicy(inst)(obs0))
-        sim.evaluate_exact(inst, sim.view_policy(_voi_decide))  # raises on any illegal action
-    trap = greedy_trap()
-    assert exact(trap, sim.view_policy(_voi_decide)) >= ex.instance_value(trap)["expectimax"] + 1000
+    assert exact(greedy_trap(), sim.view_policy(_voi_decide)) == pytest.approx(30000)
+    assert exact(greedy_trap(), ex.GreedyOneStep) == pytest.approx(30000)
+
+
+@pytest.mark.xfail(strict=True, reason=TRAP_FINDING)
+def test_production_voi_closed_loop_trap_is_optimal():
+    pytest.importorskip("cpath.engine.voi")
+    assert exact(greedy_trap(), sim.view_policy(_voi_decide)) == pytest.approx(28700, abs=1)
+
+
+@pytest.mark.xfail(strict=True, reason=WAIT_FINDING)
+def test_production_voi_reserve_and_wait():
+    pytest.importorskip("cpath.engine.voi")
+    for with_q in (False, True):
+        inst = reserve_and_wait_case(with_q)
+        assert ex.instance_value(inst)["expectimax"] == pytest.approx(6100)
+        assert exact(inst, sim.view_policy(_voi_decide)) == pytest.approx(6100)
+
+
+def test_production_voi_random_daily_instances():
+    """60 seeded random small instances with a decision every day (production does not know a sparser decision
+    calendar): production never takes an illegal action, never beats expectimax, and is never worse than the
+    independent one-step reference GreedyOneStep. (Observed at 225af96: equal to expectimax on 58/60.)"""
+    pytest.importorskip("cpath.engine.voi")
+    rng = random.Random(2026)
+    equal = 0
+    for _ in range(60):
+        inst = sim.random_small_instance(rng)
+        inst["epochs"] = list(range(inst["epochs"][0], inst["epochs"][-1] + 1))
+        v = exact(inst, sim.view_policy(_voi_decide))
+        e = ex.instance_value(inst)["expectimax"]
+        assert v >= e - 1e-6
+        assert v <= exact(inst, ex.GreedyOneStep) + 1e-6
+        equal += abs(v - e) < 1e-6
+    assert equal >= 55
+
+
+def test_public_view_satisfies_interfaces():
+    """After any sequence of legal actions the agent's view is a valid INTERFACES project: nominal is one of the
+    outcomes, probabilities sum to 1, no bought, expired or excluded lever remains, asked questions are gone,
+    pending answers appear as scheduled_update facts."""
+    rng = random.Random(77)
+    for _ in range(60):
+        inst = sim.random_small_instance(rng)
+        lv = sim.levers_of(inst)
+        for w in sim.sample_worlds(inst, 3, seed=rng.randint(0, 10 ** 6)):
+            views = []
+
+            def pol(obs):
+                views.append(sim.public_view(inst, obs))
+                acts = list(sim.legal_actions(lv, sim.questions_of(inst), obs["day"], frozenset(obs["bought"]),
+                                              obs["reserved"], obs["asked"]))
+                B, R, Q = rng.choice(acts)
+                return {"buy": B, "reserve": R, "ask": Q}
+
+            sim.run_episode(inst, pol, w)
+            for v in views:
+                obs, proj = v["observation"], v["project"]
+                for a in proj["activities"]:
+                    d = a["duration"]
+                    if d.get("outcomes"):
+                        assert d["nominal_days"] in d["outcomes"]
+                        assert len(d["probs"]) == len(d["outcomes"]) and sum(d["probs"]) == pytest.approx(1)
+                        assert d["outcomes"] == sorted(set(d["outcomes"])) and min(d["outcomes"]) >= 0
+                ids = {x["id"] for x in proj["levers"]}
+                assert not ids & set(obs["bought"])
+                assert all(sim.compatible(lv, {i} | set(obs["bought"])) for i in ids)
+                for x in proj["levers"]:
+                    assert sim.lever_open(x, obs["day"])
+                assert not {q["id"] for q in proj["questions"]} & set(obs["asked"])
+                ups = {f["value"]["name"] for f in proj.get("facts", [])
+                       if f["value"].get("kind") == "scheduled_update"}
+                assert {f"SIM-PENDING-{q}" for q in obs["pending"]} <= ups
+                try:
+                    from cpath.schemas import ProjectState
+                except ImportError:
+                    continue
+                ProjectState.model_validate({"project_id": "v", "name": "v", "day0_date": "2026-12-07", **proj})
 
 
 def test_case_tags_cover_the_c5_mix():
