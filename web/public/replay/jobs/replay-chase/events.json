@@ -1,0 +1,53 @@
+{
+ "job_id": "replay-chase",
+ "events": [
+  {
+   "seq": 1,
+   "day": 0,
+   "kind": "approval_given",
+   "payload": {
+    "action_id": "*",
+    "approved_by": "simulated human (replay recorder; scripted, not a person)",
+    "channel": "cli:simulated",
+    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "sig": "(signed)",
+    "simulated_human": true
+   },
+   "source": "input",
+   "duplicate_of": null
+  },
+  {
+   "seq": 2,
+   "day": 0,
+   "kind": "email_received",
+   "payload": {
+    "document": {
+     "doc_id": "D-SCENE-CS-REPLY",
+     "kind": "email",
+     "sender": "submittals@northbridge-switchgear.example",
+     "sent_day": 0,
+     "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
+     "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
+    },
+    "submittal_id": "SUB-SWGR-CS"
+   },
+   "source": "input",
+   "duplicate_of": null
+  },
+  {
+   "seq": 3,
+   "day": 0,
+   "kind": "approval_given",
+   "payload": {
+    "action_id": "*",
+    "approved_by": "simulated human (replay recorder; scripted, not a person)",
+    "channel": "cli:simulated",
+    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "sig": "(signed)",
+    "simulated_human": true
+   },
+   "source": "input",
+   "duplicate_of": null
+  }
+ ]
+}

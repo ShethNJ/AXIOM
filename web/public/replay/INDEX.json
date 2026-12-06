@@ -1,0 +1,700 @@
+{
+ "meta": {
+  "mode": "replay",
+  "commit": "d012fe5",
+  "recorded_at": "2026-12-06T18:12:08+00:00"
+ },
+ "mapping": "GET <path> -> <path without the leading /api/>.json (so /api/envelopes/risk -> envelopes/risk.json, /api/jobs/<id>/events -> jobs/<id>/events.json, /api/openapi.json -> openapi.json); POST <path> #i -> posts/<path without /api/>/<i>.json, matched on its exact request body; manifest.json lists every file explicitly",
+ "simulated_approvals": "the chase job's approvals in these fixtures were given in-process by a SIMULATED human (channel cli:simulated), as in the demo; the approval endpoint is never called in replay and replay mode refuses to approve",
+ "never_recorded": [
+  "/api/session",
+  "/api/jobs/{id}/approve",
+  "tokens",
+  "cookies",
+  "CSRF values",
+  "approval signatures"
+ ],
+ "entries": [
+  {
+   "method": "GET",
+   "path": "/api/meta",
+   "label": "meta",
+   "request": null,
+   "file": "meta.json",
+   "status": 200,
+   "description": "API metadata (rewritten: mode replay, recorded_at)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/project",
+   "label": "project",
+   "request": null,
+   "file": "project.json",
+   "status": 200,
+   "description": "the project state (synthetic Project Alpha)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/schedule",
+   "label": "schedule",
+   "request": null,
+   "file": "schedule.json",
+   "status": 200,
+   "description": "CPM schedule"
+  },
+  {
+   "method": "GET",
+   "path": "/api/card",
+   "label": "card",
+   "request": null,
+   "file": "card.json",
+   "status": 200,
+   "description": "the decision card: every card analyzer's Envelope"
+  },
+  {
+   "method": "GET",
+   "path": "/api/analyzers",
+   "label": "analyzers",
+   "request": null,
+   "file": "analyzers.json",
+   "status": 200,
+   "description": "installed analyzers"
+  },
+  {
+   "method": "GET",
+   "path": "/api/envelopes/diagnose",
+   "label": "diagnose",
+   "request": null,
+   "file": "envelopes/diagnose.json",
+   "status": 200,
+   "description": "the diagnose analyzer's Envelope"
+  },
+  {
+   "method": "GET",
+   "path": "/api/envelopes/recover",
+   "label": "recover",
+   "request": null,
+   "file": "envelopes/recover.json",
+   "status": 200,
+   "description": "the recover analyzer's Envelope"
+  },
+  {
+   "method": "GET",
+   "path": "/api/envelopes/risk",
+   "label": "risk",
+   "request": null,
+   "file": "envelopes/risk.json",
+   "status": 200,
+   "description": "the risk analyzer's Envelope"
+  },
+  {
+   "method": "GET",
+   "path": "/api/envelopes/ask",
+   "label": "ask",
+   "request": null,
+   "file": "envelopes/ask.json",
+   "status": 200,
+   "description": "the ask analyzer's Envelope"
+  },
+  {
+   "method": "GET",
+   "path": "/api/envelopes/verify",
+   "label": "verify",
+   "request": null,
+   "file": "envelopes/verify.json",
+   "status": 200,
+   "description": "the verify analyzer's Envelope"
+  },
+  {
+   "method": "GET",
+   "path": "/api/envelopes/evidence",
+   "label": "evidence",
+   "request": null,
+   "file": "envelopes/evidence.json",
+   "status": 200,
+   "description": "the evidence analyzer's Envelope"
+  },
+  {
+   "method": "GET",
+   "path": "/api/evidence/samples",
+   "label": "samples",
+   "request": null,
+   "file": "evidence/samples.json",
+   "status": 200,
+   "description": "prepared SYNTHETIC evidence emails"
+  },
+  {
+   "method": "GET",
+   "path": "/api/benchmarks",
+   "label": "benchmarks",
+   "request": null,
+   "file": "benchmarks.json",
+   "status": 200,
+   "description": "recorded benchmark results as committed"
+  },
+  {
+   "method": "GET",
+   "path": "/api/limitations",
+   "label": "limitations",
+   "request": null,
+   "file": "limitations.json",
+   "status": 200,
+   "description": "LIMITATIONS.md and BENCHMARKS.md"
+  },
+  {
+   "method": "GET",
+   "path": "/api/openapi.json",
+   "label": "openapi",
+   "request": null,
+   "file": "openapi.json",
+   "status": 200,
+   "description": "the API's OpenAPI schema"
+  },
+  {
+   "method": "POST",
+   "path": "/api/recompute",
+   "label": "deadline_102",
+   "request": {
+    "deadline_day": 102
+   },
+   "file": "posts/recompute/0.json",
+   "status": 200,
+   "description": "judge mode: milestone required day moved to 102 (the unrecovered earliest finish)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/recompute",
+   "label": "target95_cs_off",
+   "request": {
+    "target": 0.95,
+    "levers_off": [
+     "L-CS-FAST"
+    ]
+   },
+   "file": "posts/recompute/1.json",
+   "status": 200,
+   "description": "judge mode: reliability target 0.95 and lever L-CS-FAST switched off"
+  },
+  {
+   "method": "POST",
+   "path": "/api/evidence/preview",
+   "label": "scene_email",
+   "request": {
+    "document": {
+     "doc_id": "D-SCENE-CS-REPLY",
+     "kind": "email",
+     "sender": "submittals@northbridge-switchgear.example",
+     "sent_day": 0,
+     "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
+     "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
+    }
+   },
+   "file": "posts/evidence/preview/0.json",
+   "status": 200,
+   "description": "evidence preview of the scripted SYNTHETIC scene email"
+  },
+  {
+   "method": "POST",
+   "path": "/api/compile",
+   "label": "recover",
+   "request": {
+    "text": "Recover ENERGIZE-H2 by day 95 at minimum cost"
+   },
+   "file": "posts/compile/0.json",
+   "status": 200,
+   "description": "compile a minimum-cost recovery request (no execution)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/compile",
+   "label": "ambiguous",
+   "request": {
+    "text": "Make the project better"
+   },
+   "file": "posts/compile/1.json",
+   "status": 200,
+   "description": "an ambiguous request -> needs_human"
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs",
+   "label": "chase_created",
+   "request": {
+    "text": "Chase every submittal more than a week late",
+    "job_id": "replay-chase"
+   },
+   "file": "posts/jobs/0.json",
+   "status": 200,
+   "description": "the chase job runs until it needs human approval; nothing is sent"
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs/replay-chase/events",
+   "label": "scene_email",
+   "request": {
+    "kind": "email_received",
+    "payload": {
+     "document": {
+      "doc_id": "D-SCENE-CS-REPLY",
+      "kind": "email",
+      "sender": "submittals@northbridge-switchgear.example",
+      "sent_day": 0,
+      "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
+      "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
+     },
+     "submittal_id": "SUB-SWGR-CS"
+    }
+   },
+   "file": "posts/jobs/replay-chase/events/0.json",
+   "status": 200,
+   "description": "after a SIMULATED human approved the plan, and before anything was sent, the vendor's scripted synthetic email arrives: replan, that approval is invalidated"
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs/replay-chase/restart",
+   "label": "restart",
+   "request": {},
+   "file": "posts/jobs/replay-chase/restart/0.json",
+   "status": 200,
+   "description": "kill-and-restart simulation of the finished chase job (subprocesses, scratch copy)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs",
+   "label": "recover_created",
+   "request": {
+    "text": "Recover ENERGIZE-H2 by day 95 at minimum cost",
+    "job_id": "replay-recover"
+   },
+   "file": "posts/jobs/1.json",
+   "status": 200,
+   "description": "a minimum-cost recovery job, run and recorded"
+  },
+  {
+   "method": "POST",
+   "path": "/api/verify_certificate",
+   "label": "diagnose_certificate",
+   "request": {
+    "certificate": {
+     "kind": "infeasible",
+     "claim": "ENERGIZE-H2 cannot finish by day 95: the chain SUB-SWGR-SD-REV(10) -> SWGR-FAB(56) -> SWGR-FAT(5) -> SWGR-SHIP(14) -> SWGR-INST(10) -> ENERGIZE-H2(7) needs 102 days {milestone: ENERGIZE-H2}",
+     "constraints": [
+      {
+       "kind": "deadline",
+       "frm": "Z",
+       "to": "ENERGIZE-H2.f",
+       "weight": 95,
+       "description": "ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95",
+       "sources": [
+        {
+         "doc_id": "D-OWNER-01",
+         "start": 374,
+         "end": 443,
+         "quote": "Hall 2 must be energized and commissioned no later than 12 March 2027"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "ENERGIZE-H2.f",
+       "to": "ENERGIZE-H2.s",
+       "weight": -7,
+       "description": "ENERGIZE-H2 takes 7 days",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 748,
+         "end": 808,
+         "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "ENERGIZE-H2.s",
+       "to": "SWGR-INST.f",
+       "weight": 0,
+       "description": "ENERGIZE-H2 starts after SWGR-INST finishes",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 809,
+         "end": 963,
+         "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete."
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-INST.f",
+       "to": "SWGR-INST.s",
+       "weight": -10,
+       "description": "SWGR-INST takes 10 days",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 444,
+         "end": 504,
+         "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-INST.s",
+       "to": "SWGR-SHIP.f",
+       "weight": 0,
+       "description": "SWGR-INST starts after SWGR-SHIP finishes",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 375,
+         "end": 440,
+         "quote": "Each installation starts when its equipment is delivered to site."
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-SHIP.f",
+       "to": "SWGR-SHIP.s",
+       "weight": -14,
+       "description": "SWGR-SHIP takes 14 days",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 607,
+         "end": 668,
+         "quote": "Road freight to site: 14 calendar days after a successful FAT"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-SHIP.s",
+       "to": "SWGR-FAT.f",
+       "weight": 0,
+       "description": "SWGR-SHIP starts after SWGR-FAT finishes",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 607,
+         "end": 668,
+         "quote": "Road freight to site: 14 calendar days after a successful FAT"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-FAT.f",
+       "to": "SWGR-FAT.s",
+       "weight": -5,
+       "description": "SWGR-FAT takes 5 days",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 525,
+         "end": 602,
+         "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-FAT.s",
+       "to": "SWGR-FAB.f",
+       "weight": 0,
+       "description": "SWGR-FAT starts after SWGR-FAB finishes",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 525,
+         "end": 602,
+         "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-FAB.f",
+       "to": "SWGR-FAB.s",
+       "weight": -56,
+       "description": "SWGR-FAB takes 56 days",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 370,
+         "end": 414,
+         "quote": "Fabrication takes 8 weeks (56 calendar days)"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-FAB.s",
+       "to": "SUB-SWGR-SD-REV.f",
+       "weight": 0,
+       "description": "SWGR-FAB starts after SUB-SWGR-SD-REV finishes",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 419,
+         "end": 520,
+         "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SUB-SWGR-SD-REV.f",
+       "to": "SUB-SWGR-SD-REV.s",
+       "weight": -10,
+       "description": "SUB-SWGR-SD-REV takes 10 days",
+       "sources": [
+        {
+         "doc_id": "D-EOR-01",
+         "start": 402,
+         "end": 464,
+         "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+        },
+        {
+         "doc_id": "D-EOR-01",
+         "start": 785,
+         "end": 834,
+         "quote": "no review can start before Monday 7 December 2026"
+        }
+       ]
+      },
+      {
+       "kind": "release",
+       "frm": "SUB-SWGR-SD-REV.s",
+       "to": "Z",
+       "weight": 0,
+       "description": "SUB-SWGR-SD-REV cannot start before day 0",
+       "sources": [
+        {
+         "doc_id": "D-EOR-01",
+         "start": 402,
+         "end": 464,
+         "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+        },
+        {
+         "doc_id": "D-EOR-01",
+         "start": 785,
+         "end": 834,
+         "quote": "no review can start before Monday 7 December 2026"
+        }
+       ]
+      }
+     ],
+     "total": -7,
+     "schedule": null
+    }
+   },
+   "file": "posts/verify_certificate/0.json",
+   "status": 200,
+   "description": "independent re-check of the diagnose envelope's certificate (result.milestones[0].certificate)"
+  },
+  {
+   "method": "POST",
+   "path": "/api/verify_certificate",
+   "label": "recover_job_optimality",
+   "request": {
+    "certificate": {
+     "budget_usd": null,
+     "candidates": [
+      "L-UPS-AIR",
+      "L-SWGR-OT",
+      "L-SWGR-AIR",
+      "L-SWGR-CREW",
+      "L-SD-FAST",
+      "L-CS-FAST",
+      "L-XFMR-EXPRESS"
+     ],
+     "chosen": [
+      "L-CS-FAST",
+      "L-SD-FAST",
+      "L-SWGR-CREW"
+     ],
+     "chosen_cost_usd": 13000.0,
+     "chosen_finish": {
+      "ENERGIZE-H2": 95
+     },
+     "claim": "L-CS-FAST, L-SD-FAST, L-SWGR-CREW at $13,000 is the cheapest among the 128 subsets of these 7 levers on day 0 meeting ENERGIZE-H2 by day 95; the 7 subsets costing no more are listed with the reason each fails.",
+     "day": 0,
+     "deadlines": {
+      "ENERGIZE-H2": 95
+     },
+     "excluded": {},
+     "kind": "optimal_over_candidates",
+     "n_subsets": 128,
+     "preceding": [
+      {
+       "cost_usd": 0.0,
+       "detail": "ENERGIZE-H2 day 102 > 95",
+       "finish": {
+        "ENERGIZE-H2": 102
+       },
+       "levers": [],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 9000.0,
+       "detail": "ENERGIZE-H2 day 99 > 95",
+       "finish": {
+        "ENERGIZE-H2": 99
+       },
+       "levers": [
+        "L-SWGR-CREW"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 2500.0,
+       "detail": "ENERGIZE-H2 day 99 > 95",
+       "finish": {
+        "ENERGIZE-H2": 99
+       },
+       "levers": [
+        "L-SD-FAST"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 11500.0,
+       "detail": "ENERGIZE-H2 day 96 > 95",
+       "finish": {
+        "ENERGIZE-H2": 96
+       },
+       "levers": [
+        "L-SD-FAST",
+        "L-SWGR-CREW"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 1500.0,
+       "detail": "ENERGIZE-H2 day 102 > 95",
+       "finish": {
+        "ENERGIZE-H2": 102
+       },
+       "levers": [
+        "L-CS-FAST"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 10500.0,
+       "detail": "ENERGIZE-H2 day 99 > 95",
+       "finish": {
+        "ENERGIZE-H2": 99
+       },
+       "levers": [
+        "L-CS-FAST",
+        "L-SWGR-CREW"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 4000.0,
+       "detail": "ENERGIZE-H2 day 98 > 95",
+       "finish": {
+        "ENERGIZE-H2": 98
+       },
+       "levers": [
+        "L-CS-FAST",
+        "L-SD-FAST"
+       ],
+       "reason": "deadline"
+      }
+     ]
+    },
+    "job_id": "replay-recover"
+   },
+   "file": "posts/verify_certificate/1.json",
+   "status": 200,
+   "description": "job-aware re-check of the recover job's optimality certificate (envelope.result.optimality, with job_id)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jobs",
+   "label": "jobs",
+   "request": null,
+   "file": "jobs.json",
+   "status": 200,
+   "description": "every job (final state)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jobs/replay-recover",
+   "label": "replay-recover",
+   "request": null,
+   "file": "jobs/replay-recover.json",
+   "status": 200,
+   "description": "job detail (final state)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jobs/replay-recover/events",
+   "label": "replay-recover:events",
+   "request": null,
+   "file": "jobs/replay-recover/events.json",
+   "status": 200,
+   "description": "job events (final state)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jobs/replay-recover/actions",
+   "label": "replay-recover:actions",
+   "request": null,
+   "file": "jobs/replay-recover/actions.json",
+   "status": 200,
+   "description": "job actions (final state)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jobs/replay-recover/outbox",
+   "label": "replay-recover:outbox",
+   "request": null,
+   "file": "jobs/replay-recover/outbox.json",
+   "status": 200,
+   "description": "job outbox (final state)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jobs/replay-chase",
+   "label": "replay-chase",
+   "request": null,
+   "file": "jobs/replay-chase.json",
+   "status": 200,
+   "description": "job detail (final state)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jobs/replay-chase/events",
+   "label": "replay-chase:events",
+   "request": null,
+   "file": "jobs/replay-chase/events.json",
+   "status": 200,
+   "description": "job events (final state)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jobs/replay-chase/actions",
+   "label": "replay-chase:actions",
+   "request": null,
+   "file": "jobs/replay-chase/actions.json",
+   "status": 200,
+   "description": "job actions (final state)"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jobs/replay-chase/outbox",
+   "label": "replay-chase:outbox",
+   "request": null,
+   "file": "jobs/replay-chase/outbox.json",
+   "status": 200,
+   "description": "job outbox (final state)"
+  }
+ ]
+}

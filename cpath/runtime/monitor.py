@@ -9,7 +9,7 @@ comparison is one of four operator functions. Nothing is parsed or eval()'d.
   p_on_time            risk       modeled P(on time) of the milestone with no levers (needs duration outcomes)
   expected_days_late   risk       modeled E[days late] of the milestone with no levers
   cost_to_target       recover    cost (USD) of the cheapest certified lever set meeting the required day;
-                                  +inf if no admissible set reaches it
+                                  unknown (fail closed, fired=None) if no admissible set reaches it
 
 Fail closed: a trigger whose metric cannot be evaluated (analyzer missing, engine error, milestone unknown)
 is reported with fired=None and an error; the job runner treats that like a fired trigger (re-plan,
