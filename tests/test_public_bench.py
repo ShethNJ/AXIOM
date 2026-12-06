@@ -154,3 +154,16 @@ def test_schedbench_checker_rejects_bad_schedules():
 def test_schedbench_parser_rejects_size_mismatch():
     with pytest.raises(sb.ParseError):
         sb.parse_jsp(JSP_TEXT.replace("there are 2 batches", "there are 3 batches"))
+
+
+# ----------------------------------------------------------------------------- harness entry points
+def test_suites_score_offline():
+    from bench.public import suites
+    assert suites.score("p3", {"gold": NP_GOLD}, NP_GOLD)["correct"]
+    assert not suites.score("p3", {"gold": NP_GOLD}, "Monday, 9:00 - 10:00")["correct"]
+    assert suites.score("p1", {"gold": "2022-03-15", "meta": {"kind": "long"}}, "2022-03-15")["correct"]
+    item = {"gold": 6, "meta": {"problem_text": JSP_TEXT}}
+    good = "Batch Alpha step 1: start=0\nBatch Alpha step 2: start=4\nBatch Beta step 1: start=0\nBatch Beta step 2: start=4"
+    s = suites.score("p2", item, good)
+    assert s["feasible"] and s["gap"] == 0 and s["correct"]
+    assert suites.score("p2", item, "garbage")["feasible"] is False

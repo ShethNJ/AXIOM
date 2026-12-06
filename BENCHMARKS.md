@@ -19,6 +19,11 @@ C:/dev/cp-venv/Scripts/python.exe -m bench.public.schedbench
 C:/dev/cp-venv/Scripts/python.exe -m pytest tests/test_public_bench.py   # offline, inline examples
 ```
 
+**Harness entry points** (for `bench/run.py`): `bench.public.suites.items(suite, split)` returns
+`{id, prompt, gold, meta}` items and `bench.public.suites.score(suite, item, response)` scores a
+response. Suites are `p1` (TCP), `p2` (SCHEDBench JSPLib) and `p3` (Natural Plan). Splits are `eval`,
+`dev` and `all`. Eval sizes are 100 / 40 / 100.
+
 **Split rule (all three benchmarks).** A seeded held-out subset (seed 0, `common.seeded_subset`) is
 fixed in code before any run. All rules, parsers and semantics choices were written by looking only at
 the remaining *dev* items. The held-out subset is the headline. Dev and all-items numbers are shown for
