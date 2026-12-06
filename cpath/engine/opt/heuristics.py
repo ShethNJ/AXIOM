@@ -92,19 +92,25 @@ def prepare(p: SchedProblem) -> Inst:
             for r, u in m.demands.items():
                 if u < 0:
                     reasons.append(f"{t.id}: negative demand on {r}")
-                elif u and r not in caps:
+                elif u and m.duration > 0 and r not in caps:
                     reasons.append(f"{t.id}: demand on undeclared resource {r}")
-            if all(u <= caps.get(r, 0) for r, u in m.demands.items() if u > 0):
+            # A zero-duration mode holds nothing (dispatch.check, OPT-2), so it always fits.
+            if m.duration == 0 or all(u <= caps.get(r, 0) for r, u in m.demands.items() if u > 0):
                 fits.append((m.duration, k))
         if not fits:
             if reasons:
                 break
-            raise ProvedInfeasible(f"{t.id}: every mode demands more than a resource's capacity")
+            # Sound: every mode has duration > 0 and holds more units than some resource's capacity.
+            raise ProvedInfeasible(f"{t.id}: every mode (all of positive duration) demands more than a "
+                                   "resource's capacity")
         d, k = min(fits)
         multi += len(t.modes) > 1
         dur.append(d)
         mode.append(k)
-        dem.append({r: u for r, u in t.modes[k].demands.items() if u > 0})
+        dk = {r: u for r, u in t.modes[k].demands.items() if u > 0}
+        if d == 0 and not (len(dk) == 1 and all(u == 1 and caps.get(r) == 1 for r, u in dk.items())):
+            dk = {}  # holds nothing; a unit demand on a machine is kept only as an ordering choice
+        dem.append(dk)
     preds: list[list[tuple[int, int]]] = [[] for _ in p.tasks]
     succs: list[list[tuple[int, int]]] = [[] for _ in p.tasks]
     for pr in p.precedences:
@@ -499,6 +505,16 @@ def tabu_search(ins: Inst, starts: list[int], time_limit: float, seed: int = 0,
         out.append(cur)
         return out
 
+    def swap(u: int, v: int) -> None:
+        """Machine order a u v b -> a v u b (u directly before v)."""
+        a, b = mp[u], mn[v]
+        if a >= 0:
+            mn[a] = v
+        mp[v], mn[v] = a, u
+        mp[u], mn[u] = v, b
+        if b >= 0:
+            mp[b] = u
+
     res = evaluate()
     if res is None:
         raise ValueError("starting schedule induces a cyclic machine order")
@@ -524,7 +540,7 @@ def tabu_search(ins: Inst, starts: list[int], time_limit: float, seed: int = 0,
         moves = list(dict.fromkeys(moves))
         if not moves:
             break  # a single critical block spanning the path: no N5 move can shorten it
-        best_mv, best_est, fallback = None, None, None
+        scored, tabu_moves = [], []
         for u, v in moves:
             a, b2 = mp[u], mn[v]
             x = jp[v]
@@ -536,25 +552,26 @@ def tabu_search(ins: Inst, starts: list[int], time_limit: float, seed: int = 0,
             x = jn[v]
             qv = max(q[x] + p[x] if x >= 0 else 0, qu + p[u])
             est = max(rv + p[v] + qv, ru + p[u] + qu)
-            key = (est, rng.random())
             if tabu.get((v, u), 0) > it and est >= best_c:  # tabu unless it aspires below the best
-                if fallback is None or tabu[(v, u)] < fallback[0]:
-                    fallback = (tabu[(v, u)], (u, v))
-                continue
-            if best_est is None or key < best_est:
-                best_mv, best_est = (u, v), key
-        if best_mv is None:
-            best_mv = fallback[1]
-        u, v = best_mv
-        a, b2 = mp[u], mn[v]  # a u v b  ->  a v u b
-        if a >= 0:
-            mn[a] = v
-        mp[v], mn[v] = a, u
-        mp[u], mn[u] = v, b2
-        if b2 >= 0:
-            mp[b2] = u
+                tabu_moves.append((tabu[(v, u)], rng.random(), u, v))
+            else:
+                scored.append((est, rng.random(), u, v))
+        scored.sort()
+        tabu_moves.sort()  # all tabu: the one whose tabu status expires first
+        res = None
+        for *_, u, v in scored + tabu_moves:
+            # With zero durations or a job visiting a machine twice, a swap of adjacent critical operations can
+            # close a cycle (the classical N5 acyclicity argument needs positive durations): revert and try
+            # the next candidate.
+            swap(u, v)
+            res = evaluate()
+            if res is not None:
+                break
+            swap(v, u)
+        if res is None:
+            break  # every candidate move would create a cycle
         tabu[(u, v)] = it + rng.randint(t_lo, t_hi)
-        r, q, cmax = evaluate()
+        r, q, cmax = res
         if cmax < best_c:
             best_c, best_r, best_mp, best_mn = cmax, list(r), list(mp), list(mn)
             stall = 0
@@ -562,9 +579,9 @@ def tabu_search(ins: Inst, starts: list[int], time_limit: float, seed: int = 0,
                 on_improve(list(best_r), best_c)
         else:
             stall += 1
-            if stall >= stall_limit:  # perturb: random critical swaps (from the current sequence by default; dev-split choice)
+            if stall >= stall_limit:  # perturb: random critical swaps (from the current sequence by default)
                 if kick_from_best:
-                    mp, mn = list(best_mp), list(best_mn)
+                    mp[:], mn[:] = best_mp, best_mn
                     r, q, cmax = evaluate()
                 for _ in range(rng.randint(*kick)):
                     bl = [b for b in blocks(r, q, cmax) if len(b) >= 2]
@@ -573,14 +590,12 @@ def tabu_search(ins: Inst, starts: list[int], time_limit: float, seed: int = 0,
                     b = rng.choice(bl)
                     k = rng.randrange(len(b) - 1)
                     u, v = b[k], b[k + 1]
-                    a, b2 = mp[u], mn[v]
-                    if a >= 0:
-                        mn[a] = v
-                    mp[v], mn[v] = a, u
-                    mp[u], mn[u] = v, b2
-                    if b2 >= 0:
-                        mp[b2] = u
-                    r, q, cmax = evaluate()
+                    swap(u, v)
+                    res = evaluate()
+                    if res is None:
+                        swap(v, u)
+                    else:
+                        r, q, cmax = res
                 tabu.clear()
                 stall = 0
     return best_r, best_c, it

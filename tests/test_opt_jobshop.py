@@ -356,3 +356,84 @@ def test_tabu_not_applied_with_deadlines_or_other_objectives():
     assert not H.tabu_applicable(H.prepare(p2))
     p3 = jsp(FT06, horizon=100)
     assert not H.tabu_applicable(H.prepare(p3))
+
+
+# ---------------------------------------------------------------- regressions (wOPT-D findings OPT-4/5/6)
+
+
+ALL_ENGINES = ("heuristic", "heuristic-gt", "heuristic-ts", "cpsat-jobshop", "cpsat-jobshop-cold", "auto")
+
+
+def test_opt4_zero_duration_task_holds_nothing_not_infeasible():
+    p = SchedProblem(tasks=[Task(id="z", modes=[Mode(duration=0, demands={"M": 5})])],
+                     resources=[Resource(id="M", capacity=1)])
+    for e in ("heuristic", "heuristic-gt", "heuristic-ts"):
+        sol = D.solve(p, budget_s=1, engine=e, workers=1)
+        assert_valid(p, sol)
+        assert (sol.status, sol.objective) == ("optimal", 0), e
+    assert D.solve(p, engine="cpsat-jobshop").status == "unsupported"  # demand 5 is not job-shop structure
+
+
+def test_heuristic_infeasible_only_with_a_sound_proof():
+    # positive duration and demand above capacity in every mode: a real proof
+    p = SchedProblem(tasks=[Task(id="a", modes=[Mode(duration=2, demands={"M": 2}), Mode(duration=1, demands={"M": 3})])],
+                     resources=[Resource(id="M", capacity=1)])
+    assert D.solve(p, engine="heuristic").status == "infeasible"
+    q = SchedProblem(tasks=[Task(id="a", modes=[Mode(duration=2, demands={"M": 2}), Mode(duration=0, demands={"M": 3})])],
+                     resources=[Resource(id="M", capacity=1)])
+    sol = D.solve(q, engine="heuristic")
+    assert_valid(q, sol)
+    assert sol.status in ("optimal", "feasible") and sol.modes == {"a": 1}
+
+
+def test_opt5_zero_duration_predecessor_on_same_machine():
+    p = SchedProblem(tasks=[Task(id="t1", modes=[Mode(duration=1, demands={"M0": 1})]),
+                            Task(id="t2", modes=[Mode(duration=0, demands={"M0": 1})])],
+                     precedences=[Precedence(before="t2", after="t1")], resources=[Resource(id="M0", capacity=1)])
+    for e in ALL_ENGINES:
+        sol = D.solve(p, budget_s=1, engine=e, workers=1)
+        assert_valid(p, sol)
+        assert (sol.status, sol.objective) == ("optimal", 1), (e, sol.notes)
+
+
+def test_opt6_multimode_chain_on_one_resource():
+    p = SchedProblem(tasks=[Task(id="t0", modes=[Mode(duration=1, demands={"R0": 1})]),
+                            Task(id="t3", modes=[Mode(duration=1, demands={"R0": 1}), Mode(duration=3, demands={"R0": 0})])],
+                     precedences=[Precedence(before="t0", after="t3")], resources=[Resource(id="R0", capacity=1)])
+    for e in ("heuristic", "heuristic-gt", "heuristic-ts", "auto"):
+        sol = D.solve(p, budget_s=1, engine=e, workers=1)
+        assert_valid(p, sol)
+        assert sol.status in ("optimal", "feasible") and sol.objective == 2, (e, sol.notes)
+
+
+def test_tabu_never_closes_a_cycle_when_a_job_revisits_a_machine():
+    # job 0 visits m0 twice in a row; job 1 has zero-duration operations: swaps of adjacent critical
+    # operations can close a cycle here, and must be rejected.
+    jobs = [[(0, 3), (0, 2), (1, 1)], [(1, 0), (0, 0), (1, 4)], [(0, 2), (1, 2)]]
+    p = jsp(jobs)
+    ins = H.prepare(p)
+    st, c, _ = H.tabu_search(ins, H.run_rules(ins)[0].starts, 5.0, seed=0, max_iter=500)
+    ok, detail, obj = D.check(p, H.to_solution(p, ins, H.Cand("ts", st, c, True), "ts", []))
+    assert ok and obj == c, detail
+    for e in ALL_ENGINES:
+        sol = D.solve(p, budget_s=1, engine=e, workers=1)
+        assert_valid(p, sol)
+        assert sol.status in ("optimal", "feasible"), (e, sol.notes)
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_fuzz_small_jobshops_with_zero_durations_agree_with_cold_cpsat(seed):
+    rng = random.Random(1000 + seed)
+    nm = rng.randint(1, 3)
+    jobs = [[(rng.randrange(nm), rng.choice([0, 0, 1, 2, 5])) for _ in range(rng.randint(1, 4))]
+            for _ in range(rng.randint(1, 4))]
+    p = jsp(jobs)
+    cold = D.solve(p, budget_s=10, engine="cpsat-jobshop-cold", workers=1, seed=seed)
+    assert_valid(p, cold)
+    assert cold.status == "optimal"
+    for e in ("heuristic", "heuristic-gt", "heuristic-ts", "cpsat-jobshop"):
+        sol = D.solve(p, budget_s=0.3 if e == "heuristic-ts" else 10, engine=e, workers=1, seed=seed)
+        assert_valid(p, sol)
+        assert sol.objective >= cold.objective and (sol.bound is None or sol.bound <= cold.objective), e
+        if sol.status == "optimal":
+            assert sol.objective == cold.objective, e
