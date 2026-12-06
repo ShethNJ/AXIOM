@@ -82,6 +82,29 @@ def assert_sound(engine: str, p: dict, s: dict, optimum, tag: str = "") -> None:
         assert s.get("unsupported"), "unsupported without reasons: " + ctx
     ok, viol, obj = R.verify(p, s, optimum=optimum)
     assert ok, f"{viol} " + ctx
+    hu = s.get("horizon_used")
+    if hu is not None:
+        if s["status"] in ("optimal", "feasible"):
+            fin = max((s["starts"][t["id"]] + t["modes"][s["modes"].get(t["id"], 0)]["duration"]
+                       for t in p["tasks"]), default=0)
+            assert hu >= fin, f"horizon_used {hu} < a finish {fin}: " + ctx
+        if p.get("horizon") is not None:
+            assert hu <= p["horizon"], f"horizon_used {hu} > the problem's horizon {p['horizon']}: " + ctx
+
+
+# ------------------------------------------------------------------------------------ known defects
+# Real defects found by this suite stay as xfails (strict where the failure is deterministic) until fixed.
+OPT3 = ("OPT-3 (wOPT-B 9b09ff9): with no CP-SAT proof the rcpsp engines report bound 0 for max_lateness, but "
+        "lateness can be negative, so the bound exceeds the optimum")
+
+
+def known_defects(request, p: dict, s: dict, optimum, budget: float) -> None:
+    """Mark a run that hits a KNOWN defect, predicted from the instance, the budget and the solver that ran
+    (never from the outcome). Budget 0.0 reproduces OPT-3 every time (strict); 0.001 only sometimes."""
+    ran = (s.get("solver") or "").split("/")[0]
+    if (ran in ("cpsat-rcpsp", "cpsat-rcpsp-cold") and p.get("objective") == "max_lateness"
+            and isinstance(optimum, int) and optimum < 0 and budget < 0.005):
+        request.applymarker(pytest.mark.xfail(strict=budget == 0.0, reason=OPT3))
 
 
 # ------------------------------------------------------------------------------- random, every engine
@@ -97,10 +120,11 @@ def test_random_instance_against_exhaustive(engine, seed):
 @pytest.mark.parametrize("engine", ENGINES)
 @pytest.mark.parametrize("budget", [0.0, 0.001, 0.01])
 @pytest.mark.parametrize("seed", range(0, N_SEEDS, 7))
-def test_tiny_budget_never_claims_a_false_optimum(engine, budget, seed):
+def test_tiny_budget_never_claims_a_false_optimum(request, engine, budget, seed):
     need(engine)
     fam, p, r = ref(seed)
     sol, s = run(p, engine, budget=budget, workers=8, seed=seed)
+    known_defects(request, p, s, optimum_of(r), budget)
     assert_sound(engine, p, s, optimum_of(r), f"{fam} seed={seed} budget={budget}")
     assert s["time_s"] <= budget + 5.0, f"[{engine}] took {s['time_s']} s on a {budget} s budget"
 
@@ -166,6 +190,9 @@ TRAPS = {
     "js_deadline_forces_order": P([T("a", 3, {"M": 1}), T("b", 1, {"M": 1}, deadline=1)], res=M1, kind="jobshop"),
     "min_lag_idle": P([T("a", 1), T("b", 1)], [prec("a", "b", 5)]),
     "no_due_dates": P([T("a", 2)], objective="max_lateness"),
+    "max_lateness_negative": P([T("a", 1, due=5)], objective="max_lateness"),
+    "max_lateness_negative_shared": P([T("a", 2, {"M": 1}, due=9), T("b", 1, {"M": 1}, due=4), T("c", 0, due=3)],
+                                      res=M1, objective="max_lateness"),
     "no_weights": P([T("a", 2), T("b", 3)], objective="sum_finish"),
     "empty": P([]),
     "horizon_exact": P([T("a", 2, {"M": 1}), T("b", 2, {"M": 1})], res=M1, horizon=4),
@@ -193,7 +220,8 @@ def test_traps_reference_values():
               "maxlag_greedy_fails": 3, "modes_slow_parallel": 3, "neg_maxlag_overlap_ok": 3,
               "js_release": 7, "js_big_release": 1002, "js_max_lateness": 1, "js_sum_finish": 12,
               "js_deadline_forces_order": 4, "min_lag_idle": 7, "no_due_dates": 0, "no_weights": 0, "empty": 0,
-              "horizon_exact": 4, "mode_zero_dur_option": 3, "neg_min_lag": 4}
+              "horizon_exact": 4, "mode_zero_dur_option": 3, "neg_min_lag": 4, "max_lateness_negative": -4,
+              "max_lateness_negative_shared": -3}
     for name, val in expect.items():
         assert trap_ref(name)["objective"] == val, name
     for name in TRAPS:
@@ -204,13 +232,15 @@ def test_traps_reference_values():
 
 
 @pytest.mark.parametrize("engine", ENGINES)
+@pytest.mark.parametrize("budget", [BUDGET, 0.0])
 @pytest.mark.parametrize("name", sorted(TRAPS))
-def test_trap(engine, name):
+def test_trap(request, engine, budget, name):
     need(engine)
     p = TRAPS[name]
     r = trap_ref(name)
-    sol, s = run(p, engine, workers=4)
-    assert_sound(engine, p, s, optimum_of(r), name)
+    sol, s = run(p, engine, budget=budget, workers=4)
+    known_defects(request, p, s, optimum_of(r), budget)
+    assert_sound(engine, p, s, optimum_of(r), f"{name} budget={budget}")
 
 
 @pytest.mark.parametrize("engine", ENGINES)
@@ -371,20 +401,16 @@ def _replay(monkeypatch, starts, modes=None):
                                                                     modes=modes or {}, solver=FAKE))
 
 
-@pytest.mark.xfail(strict=True, reason="OPT-1: dispatch.check does not enforce SchedProblem.horizon; a schedule "
-                   "finishing after the given horizon is returned as feasible")
 def test_dispatcher_rejects_a_schedule_beyond_the_given_horizon(monkeypatch):
-    """Contract: horizon is 'an upper bound on every finish the solver may use'."""
+    """OPT-1 (fixed in 162331c). Contract: horizon is 'an upper bound on every finish the solver may use'."""
     p = P([T("a", 2, {"M": 1}), T("b", 2, {"M": 1})], res=M1, horizon=4)
     _replay(monkeypatch, {"a": 0, "b": 4})  # b finishes at 6 > horizon 4; otherwise valid
     assert R.violations(p, {"a": 0, "b": 4})[0]
     assert D.solve(SchedProblem(**p), engine=FAKE).status == "error"
 
 
-@pytest.mark.xfail(strict=True, reason="OPT-2: dispatch.check flags 'demand on undeclared resource' for a 0-unit "
-                   "demand and turns a correct schedule into status error")
 def test_dispatcher_accepts_zero_units_of_an_undeclared_resource(monkeypatch):
-    """Holding 0 units of anything holds nothing: a correct schedule must not be turned into an error."""
+    """OPT-2 (fixed in 162331c). Holding 0 units of anything holds nothing: a correct schedule must not be turned into an error."""
     p = P([T("a", 2, {"M": 1, "Q": 0}), T("b", 2, {"M": 1})], res=M1)
     assert not R.model_issues(p) and not R.violations(p, {"a": 0, "b": 2})[0]
     _replay(monkeypatch, {"a": 0, "b": 2})
