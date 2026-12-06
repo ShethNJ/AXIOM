@@ -1,0 +1,67 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "AHU",
+    "aliases": [
+     "AHU",
+     "AHUs",
+     "air handling units"
+    ],
+    "activities": {
+     "delivery": "AHU-DEL"
+    }
+   },
+   {
+    "key": "UPS",
+    "aliases": [
+     "UPS modules",
+     "UPS"
+    ],
+    "activities": {
+     "delivery": "UPS-DEL"
+    }
+   },
+   {
+    "key": "SWBD",
+    "aliases": [
+     "switchboard",
+     "main switchboard"
+    ],
+    "activities": {
+     "delivery": "SWBD-DEL"
+    }
+   },
+   {
+    "key": "CHLR",
+    "aliases": [
+     "chiller",
+     "chillers"
+    ],
+    "activities": {
+     "delivery": "CHLR-DEL"
+    }
+   },
+   {
+    "key": "CT",
+    "aliases": [
+     "cooling tower",
+     "cooling towers"
+    ],
+    "activities": {
+     "delivery": "CT-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "arcfield-ahu.example": "vendor",
+  "eastvale-ups.example": "vendor",
+  "fernhill-swbd.example": "vendor",
+  "brightmoor-chlr.example": "vendor",
+  "dunmore-ct.example": "vendor"
+ }
+}

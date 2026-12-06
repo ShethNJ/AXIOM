@@ -1,0 +1,9 @@
+From: Sales Desk <sales@fernhill-ct.example> (Sales, Fernhill Cooling Towers)
+Subject: Order acknowledgement.
+Sent: project day -16
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the cooling towers on site on 8 April 2027.

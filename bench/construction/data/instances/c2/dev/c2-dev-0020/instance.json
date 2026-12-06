@@ -1,0 +1,67 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "SWBD",
+    "aliases": [
+     "switchboard",
+     "main switchboard"
+    ],
+    "activities": {
+     "delivery": "SWBD-DEL"
+    }
+   },
+   {
+    "key": "UPS",
+    "aliases": [
+     "UPS modules",
+     "UPS"
+    ],
+    "activities": {
+     "delivery": "UPS-DEL"
+    }
+   },
+   {
+    "key": "AHU",
+    "aliases": [
+     "AHU",
+     "AHUs",
+     "air handling units"
+    ],
+    "activities": {
+     "delivery": "AHU-DEL"
+    }
+   },
+   {
+    "key": "CT",
+    "aliases": [
+     "cooling tower",
+     "cooling towers"
+    ],
+    "activities": {
+     "delivery": "CT-DEL"
+    }
+   },
+   {
+    "key": "PUMP",
+    "aliases": [
+     "pump skid",
+     "pump skids"
+    ],
+    "activities": {
+     "delivery": "PUMP-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "glenrock-swbd.example": "vendor",
+  "fernhill-ups.example": "vendor",
+  "juniper-ahu.example": "vendor",
+  "arcfield-ct.example": "vendor",
+  "harlow-pump.example": "vendor"
+ }
+}

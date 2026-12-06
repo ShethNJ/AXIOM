@@ -1,0 +1,7 @@
+From: Sales Desk <sales@dunmore-ct.example> (Sales, Dunmore Cooling Towers)
+Subject: Cooling Towers delivery
+Sent: project day -1
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Update: the cooling towers are now expected on site on 26 April 2027.

@@ -1,0 +1,9 @@
+From: Document control <control@example.invalid>
+Subject: Items that can be read more than one way
+Sent: project day 0
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A04 (Load bank test) delivery is written as an ambiguous date; it reads as 2027-03-10 (project day 65) or 2027-03-24 (project day 79).
+The engineering review status gating A06 (Energization) is unclear: approved means 26 days; approved as noted (rework) means 28 days; revise and resubmit means 33 days.
+

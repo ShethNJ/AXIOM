@@ -1,0 +1,106 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0029",
+ "name": "CIB c2-dev-0029 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@coldwater-fap.example> (Sales, Coldwater Fire Alarm Panels)",
+   "sent_day": -14,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the fire alarm panels on site on 7 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@coldwater-fap.example> (Sales, Coldwater Fire Alarm Panels)",
+   "sent_day": -7,
+   "subject": "Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the fire alarm panels are now expected on site on 20 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-chlr.example> (Sales, Glenrock Chillers)",
+   "sent_day": -20,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the chillers on site on 9 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-xfmr.example> (Sales, Dunmore Transformers)",
+   "sent_day": -17,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the transformers on site on 21 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@harlow-ats.example> (Sales, Harlow Transfer Switches)",
+   "sent_day": -15,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the transfer switches delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-xfmr.example> (Sales, Dunmore Transformers)",
+   "sent_day": -9,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transformers are now expected on site on 6 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Sales Desk <sales@harlow-ats.example> (Sales, Harlow Transfer Switches)",
+   "sent_day": -16,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transfer switches arrive on site on 22 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M08",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-chlr.example> (Sales, Glenrock Chillers)",
+   "sent_day": -7,
+   "subject": "Chillers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the chillers are now expected on site on 12 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M09",
+   "kind": "email",
+   "sender": "Sales Desk <sales@arcfield-swbd.example> (Sales, Arcfield Main Switchboard)",
+   "sent_day": -6,
+   "subject": "Correction: Main Switchboard delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the main switchboard will arrive on site on 27 March 2027, not 19 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M10",
+   "kind": "email",
+   "sender": "Sales Desk <sales@arcfield-swbd.example> (Sales, Arcfield Main Switchboard)",
+   "sent_day": -8,
+   "subject": "Main Switchboard delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the main switchboard arrive on site on 19 March 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

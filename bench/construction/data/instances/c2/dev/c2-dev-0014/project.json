@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0014",
+ "name": "CIB c2-dev-0014 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-ahu.example> (Sales, Glenrock Ahus)",
+   "sent_day": -11,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the AHUs delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@fernhill-xfmr.example> (Sales, Fernhill Transformers)",
+   "sent_day": -6,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transformers are now expected on site on 14 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-ahu.example> (Sales, Glenrock Ahus)",
+   "sent_day": -15,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the AHUs arrive on site on 26 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-ct.example> (Sales, Brightmoor Cooling Towers)",
+   "sent_day": -19,
+   "subject": "Cooling Towers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the cooling towers arrive on site on 19 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-ct.example> (Sales, Brightmoor Cooling Towers)",
+   "sent_day": -17,
+   "subject": "Correction: Cooling Towers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the cooling towers will arrive on site on 16 April 2027, not 19 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@fernhill-xfmr.example> (Sales, Fernhill Transformers)",
+   "sent_day": -2,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transformers are now expected on site on 13 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Sales Desk <sales@fernhill-xfmr.example> (Sales, Fernhill Transformers)",
+   "sent_day": -15,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transformers arrive on site on 30 April 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

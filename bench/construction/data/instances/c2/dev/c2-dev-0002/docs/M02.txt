@@ -1,0 +1,9 @@
+From: Sales Desk <sales@coldwater-gen.example> (Sales, Coldwater Generators)
+Subject: Order acknowledgement.
+Sent: project day -10
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the generators on site on 15 April 2027.

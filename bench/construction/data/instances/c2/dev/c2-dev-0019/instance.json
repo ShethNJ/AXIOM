@@ -1,0 +1,55 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "GEN",
+    "aliases": [
+     "generator",
+     "generators"
+    ],
+    "activities": {
+     "delivery": "GEN-DEL"
+    }
+   },
+   {
+    "key": "ATS",
+    "aliases": [
+     "transfer switch",
+     "transfer switches"
+    ],
+    "activities": {
+     "delivery": "ATS-DEL"
+    }
+   },
+   {
+    "key": "PUMP",
+    "aliases": [
+     "pump skid",
+     "pump skids"
+    ],
+    "activities": {
+     "delivery": "PUMP-DEL"
+    }
+   },
+   {
+    "key": "CHLR",
+    "aliases": [
+     "chiller",
+     "chillers"
+    ],
+    "activities": {
+     "delivery": "CHLR-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "brightmoor-gen.example": "vendor",
+  "glenrock-ats.example": "vendor",
+  "juniper-pump.example": "vendor",
+  "dunmore-chlr.example": "vendor"
+ }
+}

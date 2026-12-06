@@ -1,0 +1,7 @@
+From: Sales Desk <sales@glenrock-fap.example> (Sales, Glenrock Fire Alarm Panels)
+Subject: Correction: Fire Alarm Panels delivery
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Correction: the fire alarm panels will arrive on site on 2 March 2027, not 22 February 2027.

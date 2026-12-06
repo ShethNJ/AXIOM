@@ -1,0 +1,7 @@
+From: Sales Desk <sales@arcfield-chlr.example> (Sales, Arcfield Chillers)
+Subject: Correction: Chillers delivery
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Correction: the chillers will arrive on site on 20 February 2027, not 21 February 2027.

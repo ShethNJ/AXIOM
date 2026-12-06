@@ -1,0 +1,791 @@
+{
+ "schema_version": 1,
+ "project_id": "c8-dev-0020",
+ "name": "CIB c8-dev-0020 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A04 finishes and must be reached by project day 41.\n\nDelay to milestone M1 costs $360 per day late.\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 Fire alarm - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (Fire alarm) will take 7 days once it starts.\nA01 (Fire alarm) cannot start before project day 13.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Lighting fixtures - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Lighting fixtures) will take 5 days once it starts.\nA02 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 Steel erection - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (Steel erection) will take 4 days once it starts.\nA03 (Steel erection) cannot start before project day 21.\nA03 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (Energization) will take 16 days once it starts.\nA04 (Energization) cannot start before project day 24.\nA04 can only start after A02 is finished.\nA04 can only start after A03 is finished plus a 2-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-OPTIONS",
+   "kind": "email",
+   "sender": "Recovery coordinator <recovery@example.invalid>",
+   "sent_day": -1,
+   "subject": "Recovery options",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOption O1: we can move the stated earliest start day of A04 6 days earlier for $1,100.0.\nOption O2: we can move the stated earliest start day of A03 4 days earlier for $1,400.0.\nOption O3: we can shorten A01 by 4 days for $900.0.\n\nOption O1 must be ordered today; it cannot be ordered after project day 0 (it would execute on day 1).\nOption O2 must be ordered today; it cannot be ordered after project day 0 (it would execute on day 1).\nOption O3 must be ordered today; it cannot be ordered after project day 0 (it would execute on day 1).\n"
+  },
+  {
+   "doc_id": "D-AMBIG",
+   "kind": "email",
+   "sender": "Document control <control@example.invalid>",
+   "sent_day": 0,
+   "subject": "Items that can be read more than one way",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (Energization) delivery is written as an ambiguous date; it reads as 2027-01-28 (project day 24) or 2027-02-08 (project day 35).\nA03 (Steel erection) delivery is written as an ambiguous date; it reads as 2027-01-25 (project day 21) or 2027-01-17 (project day 13).\nThe engineering review status gating A02 (Lighting fixtures) is unclear: approved means 5 days; approved as noted (rework) means 8 days.\nA01 (Fire alarm) delivery is written as an ambiguous date; it reads as 2027-01-17 (project day 13) or 2027-01-28 (project day 24).\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 7,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 131,
+    "quote": "A01 (Fire alarm) will take 7 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-rel",
+   "value": 13,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 132,
+    "end": 184,
+    "quote": "A01 (Fire alarm) cannot start before project day 13."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": 5,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 138,
+    "quote": "A02 (Lighting fixtures) will take 5 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 139,
+    "end": 180,
+    "quote": "A02 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": 4,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 135,
+    "quote": "A03 (Steel erection) will take 4 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-rel",
+   "value": 21,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 136,
+    "end": 192,
+    "quote": "A03 (Steel erection) cannot start before project day 21."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 193,
+    "end": 234,
+    "quote": "A03 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": 16,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 134,
+    "quote": "A04 (Energization) will take 16 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-rel",
+   "value": 24,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 135,
+    "end": 189,
+    "quote": "A04 (Energization) cannot start before project day 24."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A04",
+   "value": {
+    "before": "A02",
+    "after": "A04",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 190,
+    "end": 231,
+    "quote": "A04 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A04",
+   "value": {
+    "before": "A03",
+    "after": "A04",
+    "lag_days": 2
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 232,
+    "end": 301,
+    "quote": "A04 can only start after A03 is finished plus a 2-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 41,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 179,
+    "quote": "Milestone M1 (Hall energized) is reached when A04 finishes and must be reached by project day 41."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O1",
+   "value": {
+    "kind": "advance_release",
+    "target": "A04",
+    "effect_days": 6,
+    "cost_usd": 1100.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 82,
+    "end": 170,
+    "quote": "Option O1: we can move the stated earliest start day of A04 6 days earlier for $1,100.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O2",
+   "value": {
+    "kind": "advance_release",
+    "target": "A03",
+    "effect_days": 4,
+    "cost_usd": 1400.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 171,
+    "end": 259,
+    "quote": "Option O2: we can move the stated earliest start day of A03 4 days earlier for $1,400.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O3",
+   "value": {
+    "kind": "shorten",
+    "target": "A01",
+    "effect_days": 4,
+    "cost_usd": 900.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 260,
+    "end": 311,
+    "quote": "Option O3: we can shorten A01 by 4 days for $900.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-DELAY",
+   "value": {
+    "kind": "delay_cost",
+    "milestone": "M1",
+    "usd_per_day": 360.0
+   },
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 181,
+    "end": 227,
+    "quote": "Delay to milestone M1 costs $360 per day late."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O1-valid",
+   "value": {
+    "lever": "O1",
+    "valid_until_day": 1
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 313,
+    "end": 415,
+    "quote": "Option O1 must be ordered today; it cannot be ordered after project day 0 (it would execute on day 1)."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O2-valid",
+   "value": {
+    "lever": "O2",
+    "valid_until_day": 1
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 416,
+    "end": 518,
+    "quote": "Option O2 must be ordered today; it cannot be ordered after project day 0 (it would execute on day 1)."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O3-valid",
+   "value": {
+    "lever": "O3",
+    "valid_until_day": 1
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 519,
+    "end": 621,
+    "quote": "Option O3 must be ordered today; it cannot be ordered after project day 0 (it would execute on day 1)."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-AMB1",
+   "value": {
+    "release_day": 24,
+    "date": "2027-01-28"
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 82,
+    "end": 214,
+    "quote": "A04 (Energization) delivery is written as an ambiguous date; it reads as 2027-01-28 (project day 24) or 2027-02-08 (project day 35)."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.512,
+   "alternatives": [
+    {
+     "value": {
+      "release_day": 24,
+      "date": "2027-01-28"
+     },
+     "probability": 0.512,
+     "note": "2027-01-28"
+    },
+    {
+     "value": {
+      "release_day": 35,
+      "date": "2027-02-08"
+     },
+     "probability": 0.488,
+     "note": "2027-02-08"
+    }
+   ],
+   "subject": "A04.delivery",
+   "attribute": "date",
+   "mandatory_verification": false
+  },
+  {
+   "id": "F-AMB2",
+   "value": {
+    "release_day": 21,
+    "date": "2027-01-25"
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 215,
+    "end": 349,
+    "quote": "A03 (Steel erection) delivery is written as an ambiguous date; it reads as 2027-01-25 (project day 21) or 2027-01-17 (project day 13)."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.616,
+   "alternatives": [
+    {
+     "value": {
+      "release_day": 21,
+      "date": "2027-01-25"
+     },
+     "probability": 0.616,
+     "note": "2027-01-25"
+    },
+    {
+     "value": {
+      "release_day": 13,
+      "date": "2027-01-17"
+     },
+     "probability": 0.384,
+     "note": "2027-01-17"
+    }
+   ],
+   "subject": "A03.delivery",
+   "attribute": "date",
+   "mandatory_verification": false
+  },
+  {
+   "id": "F-AMB3",
+   "value": {
+    "status": "approved",
+    "duration_days": 5
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 350,
+    "end": 486,
+    "quote": "The engineering review status gating A02 (Lighting fixtures) is unclear: approved means 5 days; approved as noted (rework) means 8 days."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.64,
+   "alternatives": [
+    {
+     "value": {
+      "status": "approved",
+      "duration_days": 5
+     },
+     "probability": 0.64,
+     "note": "approved"
+    },
+    {
+     "value": {
+      "status": "approved as noted (rework)",
+      "duration_days": 8
+     },
+     "probability": 0.36,
+     "note": "approved as noted (rework)"
+    }
+   ],
+   "subject": "A02.status",
+   "attribute": "status",
+   "mandatory_verification": false
+  },
+  {
+   "id": "F-AMB4",
+   "value": {
+    "release_day": 13,
+    "date": "2027-01-17"
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 487,
+    "end": 617,
+    "quote": "A01 (Fire alarm) delivery is written as an ambiguous date; it reads as 2027-01-17 (project day 13) or 2027-01-28 (project day 24)."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.587,
+   "alternatives": [
+    {
+     "value": {
+      "release_day": 13,
+      "date": "2027-01-17"
+     },
+     "probability": 0.587,
+     "note": "2027-01-17"
+    },
+    {
+     "value": {
+      "release_day": 24,
+      "date": "2027-01-28"
+     },
+     "probability": 0.413,
+     "note": "2027-01-28"
+    }
+   ],
+   "subject": "A01.delivery",
+   "attribute": "date",
+   "mandatory_verification": false
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "Fire alarm",
+   "package": "",
+   "duration": {
+    "nominal_days": 7
+   },
+   "release_day": 13,
+   "fact_ids": [
+    "F-A01-dur",
+    "F-A01-rel",
+    "F-AMB4"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Lighting fixtures",
+   "package": "",
+   "duration": {
+    "nominal_days": 5
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A02-dur",
+    "F-AMB3"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "Steel erection",
+   "package": "",
+   "duration": {
+    "nominal_days": 4
+   },
+   "release_day": 21,
+   "fact_ids": [
+    "F-A03-dur",
+    "F-A03-rel",
+    "F-AMB2"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 16
+   },
+   "release_day": 24,
+   "fact_ids": [
+    "F-A04-dur",
+    "F-A04-rel",
+    "F-AMB1"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A04",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A04"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A04",
+   "lag_days": 2,
+   "fact_ids": [
+    "F-A03-A04"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A04",
+   "required_day": 41,
+   "fact_ids": [
+    "F-M1"
+   ]
+  }
+ ],
+ "levers": [
+  {
+   "id": "O1",
+   "name": "advance_release A04 by 6 d",
+   "kind": "advance_release",
+   "target": "A04",
+   "effect_days": 6,
+   "cost_usd": 1100.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O1"
+   ],
+   "valid_until_day": 1
+  },
+  {
+   "id": "O2",
+   "name": "advance_release A03 by 4 d",
+   "kind": "advance_release",
+   "target": "A03",
+   "effect_days": 4,
+   "cost_usd": 1400.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O2"
+   ],
+   "valid_until_day": 1
+  },
+  {
+   "id": "O3",
+   "name": "shorten A01 by 4 d",
+   "kind": "shorten",
+   "target": "A01",
+   "effect_days": 4,
+   "cost_usd": 900.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O3"
+   ],
+   "valid_until_day": 1
+  }
+ ],
+ "submittals": [],
+ "questions": [
+  {
+   "id": "Q-F-AMB1-human",
+   "latent": "F-AMB1",
+   "cost_usd": 100.0,
+   "delay_days": 1,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.957,
+     0.04300000000000004
+    ],
+    [
+     0.04300000000000004,
+     0.957
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB1-stakeholder",
+   "latent": "F-AMB1",
+   "cost_usd": 60.0,
+   "delay_days": 2,
+   "owner_role": "supplier",
+   "reliability": [
+    [
+     0.826,
+     0.17400000000000004
+    ],
+    [
+     0.17400000000000004,
+     0.826
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB2-check",
+   "latent": "F-AMB2",
+   "cost_usd": 0.0,
+   "delay_days": 0,
+   "owner_role": "calendar / weekday consistency check",
+   "reliability": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.48,
+     0.52
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB2-human",
+   "latent": "F-AMB2",
+   "cost_usd": 85.0,
+   "delay_days": 0,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.965,
+     0.03500000000000003
+    ],
+    [
+     0.03500000000000003,
+     0.965
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB2-stakeholder",
+   "latent": "F-AMB2",
+   "cost_usd": 20.0,
+   "delay_days": 1,
+   "owner_role": "supplier",
+   "reliability": [
+    [
+     0.922,
+     0.07799999999999996
+    ],
+    [
+     0.07799999999999996,
+     0.922
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB3-human",
+   "latent": "F-AMB3",
+   "cost_usd": 180.0,
+   "delay_days": 0,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.95,
+     0.050000000000000044
+    ],
+    [
+     0.050000000000000044,
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB3-stakeholder",
+   "latent": "F-AMB3",
+   "cost_usd": 40.0,
+   "delay_days": 1,
+   "owner_role": "engineer of record",
+   "reliability": [
+    [
+     0.853,
+     0.14700000000000002
+    ],
+    [
+     0.14700000000000002,
+     0.853
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB4-human",
+   "latent": "F-AMB4",
+   "cost_usd": 60.0,
+   "delay_days": 0,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.985,
+     0.015000000000000013
+    ],
+    [
+     0.015000000000000013,
+     0.985
+    ]
+   ]
+  }
+ ]
+}

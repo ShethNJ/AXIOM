@@ -1,0 +1,10 @@
+From: Package lead 3 <lead3@example.invalid>
+Subject: A03 Steel erection - schedule input
+Sent: project day -3
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A03 (Steel erection) will take 4 days once it starts.
+A03 (Steel erection) cannot start before project day 21.
+A03 can only start after A01 is finished.
+

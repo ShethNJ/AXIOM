@@ -1,0 +1,7 @@
+From: Sales Desk <sales@brightmoor-swbd.example> (Sales, Brightmoor Main Switchboard)
+Subject: Main Switchboard delivery
+Sent: project day -15
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Current estimate: the main switchboard arrive on site on 9 March 2027.

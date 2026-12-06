@@ -1,0 +1,35 @@
+{
+ "track": "c2",
+ "facts": {
+  "CT.delivery": {
+   "best_estimate": "2027-04-01",
+   "basis": "forecast",
+   "contractual": "2027-03-19",
+   "conflict": false,
+   "scenario": "commit-then-forecast"
+  },
+  "ATS.delivery": {
+   "best_estimate": "2027-03-30",
+   "basis": "forecast",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "update"
+  },
+  "GEN.delivery": {
+   "best_estimate": "2027-04-18",
+   "basis": "forecast",
+   "contractual": "2027-04-11",
+   "conflict": false,
+   "scenario": "commit-then-forecast"
+  }
+ },
+ "method": "gen.c2 hidden draws (the generator wrote the documents from these values)",
+ "tags": [
+  "scenario:commit-then-forecast",
+  "scenario:update"
+ ],
+ "complexity": {
+  "n_documents": 6,
+  "n_packages": 3
+ }
+}

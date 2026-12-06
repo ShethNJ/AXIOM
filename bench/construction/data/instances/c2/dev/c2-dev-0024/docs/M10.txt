@@ -1,0 +1,7 @@
+From: Sales Desk <sales@arcfield-ahu.example> (Sales, Arcfield Ahus)
+Subject: Ahus delivery
+Sent: project day -10
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Please disregard my previous email about the AHUs delivery date; I will send a confirmed date next week.

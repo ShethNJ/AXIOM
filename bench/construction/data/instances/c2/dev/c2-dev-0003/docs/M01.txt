@@ -1,0 +1,9 @@
+From: Sales Desk <sales@coldwater-chlr.example> (Sales, Coldwater Chillers)
+Subject: Order acknowledgement.
+Sent: project day -15
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the chillers on site on 21 February 2027.

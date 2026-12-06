@@ -1,0 +1,62 @@
+{
+ "track": "c8",
+ "budget_usd": 25.0,
+ "gold_selection": [
+  "F-AMB1/model"
+ ],
+ "gold_v_stated": 1976.6539999999998,
+ "gold_v_true": 1976.6539999999998,
+ "gold_cost": 0.01,
+ "gold_commit_now": [],
+ "gold_delay_days": 0,
+ "n_tied_optimal": 1,
+ "tied_optimal_selections": [
+  [
+   "F-AMB1/model"
+  ]
+ ],
+ "nothing_v_stated": 2803.48,
+ "nothing_v_true": 2803.48,
+ "no_floor_best_v_stated": 1976.6539999999998,
+ "evpi_usd": {
+  "F-AMB1": 1059.85,
+  "F-AMB2": 0.0
+ },
+ "evpi_all_usd": 1059.85,
+ "unaffordable_valuable_options": [
+  {
+   "option": "F-AMB1/human",
+   "gain_usd": 0.1481199999996079
+  }
+ ],
+ "n_candidate_selections": 4,
+ "true_probabilities": {
+  "F-AMB1": [
+   0.517,
+   0.483
+  ],
+  "F-AMB2": [
+   0.784,
+   0.216
+  ]
+ },
+ "misspecification": null,
+ "method": "gen.c8 brute force: every budget-feasible selection meeting the mandatory floor x every joint reading profile x every joint answer x every commit-now set x every compatible lever set",
+ "stratum": "budget-binding",
+ "attempt": 23,
+ "tags": [
+  "budget-binding"
+ ],
+ "complexity": {
+  "n_activities": 4,
+  "n_precedences": 4,
+  "n_levers": 2,
+  "n_uncertain": 0,
+  "n_questions": 4,
+  "n_documents": 7,
+  "n_facts": 2,
+  "n_options": 6,
+  "n_profiles": 4,
+  "budget_usd": 25.0
+ }
+}

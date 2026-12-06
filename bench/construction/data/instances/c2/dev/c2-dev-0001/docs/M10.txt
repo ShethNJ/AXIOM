@@ -1,0 +1,7 @@
+From: Sales Desk <sales@juniper-chlr.example> (Sales, Juniper Chillers)
+Subject: Chillers delivery
+Sent: project day -7
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Update: the chillers are now expected on site on 6 February 2027.

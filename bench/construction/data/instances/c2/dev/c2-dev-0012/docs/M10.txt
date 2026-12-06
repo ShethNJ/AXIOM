@@ -1,0 +1,9 @@
+From: Sales Desk <sales@glenrock-ups.example> (Sales, Glenrock Ups Modules)
+Subject: Order acknowledgement.
+Sent: project day -8
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the UPS modules on site on 8 March 2027.
