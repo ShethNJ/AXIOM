@@ -12,10 +12,12 @@ Model (OR-Tools CP-SAT):
 - precedences: s_after >= e_before + min_lag and, if set, s_after <= e_before + max_lag;
 - releases: s_i >= max(release, 0) (every start is >= 0); hard deadlines: e_i <= deadline;
 - horizon: problem.horizon, else derived as documented in model.py: max(0, max release) + sum of max mode
-  durations + sum of positive min lags + sum of positive max lags. Without max lags this is a valid bound on
-  some optimal schedule (any feasible schedule left-shifts to one whose starts are chained by releases,
-  finishes and lags, each task at most once); with max lags it is the contract's formula and an
-  "infeasible" answer is stated as "within the derived horizon".
+  durations + sum of positive min lags + sum of |negative max lags| (the idle time they force; OPT-7) + sum of
+  positive max lags (not required by the compression lemma, only looser). This meets the contract's proven
+  bound, so "infeasible" within it is a proof; the note still names the derived horizon.
+  For makespan the horizon is then tightened to the makespan M of a warm-start schedule that passed the
+  production check (max lags and deadlines included): the optimum is <= M, and the optimum's own schedule
+  finishes every task by its makespan, so no optimal schedule is cut off.
 - objectives: makespan (max finish), max_lateness (max finish - due over tasks with a due; 0 if none),
   sum_finish (sum weight * finish over tasks with weight > 0; 0 if none).
 
@@ -98,8 +100,9 @@ def derive_horizon(p: SchedProblem) -> int:
     rel = max([0] + [t.release for t in p.tasks])
     dur = sum(max(m.duration for m in t.modes) for t in p.tasks)
     lags = sum(max(0, pr.min_lag) for pr in p.precedences)
-    mlags = sum(max(0, pr.max_lag) for pr in p.precedences if pr.max_lag is not None)
-    return rel + dur + lags + mlags
+    neg = sum(max(0, -pr.max_lag) for pr in p.precedences if pr.max_lag is not None)  # forced idle (OPT-7)
+    mlags = sum(max(0, pr.max_lag) for pr in p.precedences if pr.max_lag is not None)  # not needed; only looser
+    return rel + dur + lags + neg + mlags
 
 
 def earliest_finishes(p: SchedProblem) -> Optional[dict[str, int]]:
@@ -261,7 +264,7 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
     if cp_model is None:
         return _sol("unsupported", unsupported=["OR-Tools is not installed"])
     horizon = p.horizon if p.horizon is not None else derive_horizon(p)
-    notes = [f"horizon {horizon} ({'given' if p.horizon is not None else 'derived: max release + sum of max mode durations + positive min lags + positive max lags'})"]
+    notes = [f"horizon {horizon} ({'given' if p.horizon is not None else 'derived: max release + sum of max mode durations + positive min lags + |negative max lags| + positive max lags'})"]
     has_max_lag = any(pr.max_lag is not None for pr in p.precedences)
     bad = impossible_modes(p)
     for t in p.tasks:
@@ -413,7 +416,7 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
                     notes=notes + [f"time limit {budget_s}s reached: best schedule found, optimality not proved"],
                     **common)
     if code == cp_model.INFEASIBLE:
-        scope = (" within the derived horizon (max lags present: the horizon is the contract's formula)"
+        scope = (" within the derived horizon (it meets the contract's proven bound, max lags included)"
                  if has_max_lag and p.horizon is None else
                  " within the given horizon" if p.horizon is not None else "")
         return _sol("infeasible", notes=notes + [f"CP-SAT proved that no schedule meets every constraint{scope}"],

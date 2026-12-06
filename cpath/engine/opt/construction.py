@@ -33,6 +33,7 @@ Exact encodings with auxiliary tasks (ids start with "~"; never activities; list
   proves infeasibility.
 - start_overrun: "~over:A" (zero duration, released at the latest start day, after the anchor, weight 1):
   its earliest finish is max(latest, start(A)), so the sum_finish objective = sum of latest days + overrun.
+- horizon: set explicitly to the model.py bound with R = max(release, every booking-window day) (OPT-7).
 - With auxiliary tasks present "makespan" is encoded as max_lateness with due 0 on every activity (= the latest
   activity finish), so auxiliary finishes never count.
 
@@ -238,7 +239,17 @@ def from_project(state: ProjectState, capacities: list[ResourceCapacity], scenar
             t.due = 0
         notes.append("makespan encoded as max_lateness with due 0 on every activity (auxiliary tasks excluded)")
 
-    return SchedProblem(name=f"{state.project_id}:{scenario}", kind="construction", tasks=list(tasks.values()) + aux,
+    all_tasks = list(tasks.values()) + aux
+    # horizon per model.py (OPT-7): R = max(release, every booking-window day) + sum of max mode durations +
+    # positive min lags + |negative max lags| (+ positive max lags: looser, never needed)
+    win_days = [int(w) for a in state.activities for w in (a.windows or [])]
+    horizon = (max([0] + [t.release for t in all_tasks] + win_days)
+               + sum(max(m.duration for m in t.modes) for t in all_tasks)
+               + sum(max(0, pr.min_lag) for pr in precs)
+               + sum(abs(pr.max_lag) for pr in precs if pr.max_lag is not None))
+    notes.append(f"horizon {horizon}: max release or booking-window day + sum of max mode durations + positive min "
+                 "lags + |max lags| (model.py bound)")
+    return SchedProblem(name=f"{state.project_id}:{scenario}", kind="construction", tasks=all_tasks, horizon=horizon,
                         precedences=precs, resources=resources, objective=obj,
                         source={"project_id": state.project_id, "scenario": scenario, "objective": objective,
                                 "milestones": mids, "aux_tasks": [t.id for t in aux],

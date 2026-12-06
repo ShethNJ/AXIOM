@@ -297,3 +297,82 @@ def test_lower_bound_per_objective_by_hand():
     assert rcpsp.lower_bound(p) == max(2 - 1, 7 - 10) == 1  # max, not min
     p.objective = "sum_finish"
     assert rcpsp.lower_bound(p) == 2 * 2 + 7
+
+
+# --------------------------------------------------------------------------- OPT-7: negative max lags
+
+
+@pytest.mark.parametrize("engine", ["cpsat-rcpsp", "cpsat-rcpsp-cold", "auto"])
+@pytest.mark.parametrize("objective", ["makespan", "sum_finish", "max_lateness"])
+def test_negative_max_lag_minimal(engine, objective):
+    """OPT-7 (wOPT-D): t1 -> t0 with lag in [-6, -2] forces t1 to finish >= 2 after t0 starts: optimum 2, not
+    "infeasible" (the derived horizon must count the idle time a negative max lag forces)."""
+    p = SchedProblem(tasks=[_t("t0", (0, {}), weight=1, due=0), _t("t1", (0, {}), weight=1, due=0)],
+                     precedences=[Precedence(before="t1", after="t0", min_lag=-6, max_lag=-2)], objective=objective)
+    sol = D.solve(p, budget_s=5, engine=engine, workers=W)
+    assert sol.status == "optimal" and sol.starts == {"t0": 0, "t1": 2} and sol.checked
+    assert sol.objective == 2 and sol.horizon_used >= 2
+    assert rcpsp.derive_horizon(p) == 2
+
+
+def _grid_optima(p, grid):
+    """Exact by enumeration (independent of the solver): every mode choice x every integer start in [0, grid),
+    feasibility by the production check; returns {objective: optimum} or None if nothing is feasible."""
+    import itertools
+
+    from cpath.engine.opt.model import SchedSolution
+
+    best: dict = {}
+    ids = [t.id for t in p.tasks]
+    for modes in itertools.product(*[range(len(t.modes)) for t in p.tasks]):
+        md = dict(zip(ids, modes))
+        for starts in itertools.product(range(grid), repeat=len(ids)):
+            st = dict(zip(ids, starts))
+            if not D.check(p, SchedSolution(status="feasible", starts=st, modes=md))[0]:
+                continue
+            fin = {t.id: st[t.id] + t.modes[md[t.id]].duration for t in p.tasks}
+            vals = {"makespan": max(fin.values()),
+                    "sum_finish": sum(t.weight * fin[t.id] for t in p.tasks if t.weight > 0),
+                    "max_lateness": max(fin[t.id] - t.due for t in p.tasks if t.due is not None)}
+            for k, v in vals.items():
+                best[k] = v if k not in best else min(best[k], v)
+    return best or None
+
+
+def test_negative_max_lags_random_sweep_against_enumeration():
+    """OPT-7 sweep: generalised precedences with negative max lags, releases and hard deadlines; both engines
+    (the warm one also tightens the makespan horizon to its checked SGS makespan) must match the enumeration."""
+    rng, grid, seen = random.Random(70), 18, {"feasible": 0, "infeasible": 0, "negative": 0}
+    for _ in range(40):
+        n = 3
+        tight = rng.random() < .5  # short tasks, no releases, strongly negative lags: little slack in the horizon
+        tasks = [_t(f"t{i}", *[(rng.randint(0, 1 if tight else 3), {"M": rng.randint(0, 1)})
+                               for _ in range(1 + (i == 0 and rng.random() < .4))],
+                    release=0 if tight else rng.randint(0, 2), weight=rng.randint(0, 2), due=rng.randint(0, 6),
+                    deadline=rng.choice([None, None, rng.randint(2, 12)]))
+                 for i in range(n)]
+        precs = []
+        for _ in range(rng.randint(1, 3)):
+            a, b = rng.sample(range(n), 2)
+            lo = rng.randint(-7, -2) if tight else rng.randint(-4, 2)
+            precs.append(Precedence(before=f"t{a}", after=f"t{b}", min_lag=lo,
+                                    max_lag=None if rng.random() < .2 else lo + rng.randint(0, 3)))
+        p = SchedProblem(tasks=tasks, precedences=precs, resources=[Resource(id="M", capacity=1)])
+        need = (max(t.release for t in tasks) + sum(max(m.duration for m in t.modes) for t in tasks)
+                + sum(max(0, x.min_lag) for x in precs) + sum(max(0, -x.max_lag) for x in precs if x.max_lag is not None))
+        if need >= grid:  # the enumeration grid must cover the proven horizon bound (model.py)
+            continue
+        assert rcpsp.derive_horizon(p) >= need
+        seen["negative"] += any(x.max_lag is not None and x.max_lag < 0 for x in precs)
+        opt = _grid_optima(p, grid)
+        for obj in ("makespan", "sum_finish", "max_lateness"):
+            q = p.model_copy(update={"objective": obj})
+            for engine in ("cpsat-rcpsp", "cpsat-rcpsp-cold"):
+                sol = D.solve(q, budget_s=5, engine=engine, workers=W)
+                if opt is None:
+                    assert sol.status == "infeasible", (engine, obj, q)
+                else:
+                    assert (sol.status, sol.objective) == ("optimal", opt[obj]), (engine, obj, q, sol)
+                    assert sol.checked
+        seen["infeasible" if opt is None else "feasible"] += 1
+    assert seen["feasible"] >= 10 and seen["infeasible"] >= 3 and seen["negative"] >= 10, seen
