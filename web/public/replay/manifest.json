@@ -1,8 +1,8 @@
 {
  "meta": {
   "mode": "replay",
-  "commit": "8e391a3",
-  "recorded_at": "2026-12-06T18:13:25+00:00"
+  "commit": "fb13d8c",
+  "recorded_at": "2026-12-06T18:28:40+00:00"
  },
  "gets": {
   "/api/meta": "meta.json",
@@ -101,6 +101,20 @@
     }
    },
    "file": "posts/jobs/replay-chase/events/0.json"
+  },
+  {
+   "path": "/api/jobs/replay-chase/advance",
+   "body": {
+    "plan_hash_prefix": "9d39a9f8"
+   },
+   "file": "posts/jobs/replay-chase/advance/0.json"
+  },
+  {
+   "path": "/api/jobs/replay-chase/advance",
+   "body": {
+    "plan_hash_prefix": "a1efb92a"
+   },
+   "file": "posts/jobs/replay-chase/advance/1.json"
   },
   {
    "path": "/api/jobs/replay-chase/restart",

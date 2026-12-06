@@ -1,11 +1,11 @@
 {
  "meta": {
   "mode": "replay",
-  "commit": "8e391a3",
-  "recorded_at": "2026-12-06T18:13:25+00:00"
+  "commit": "fb13d8c",
+  "recorded_at": "2026-12-06T18:28:40+00:00"
  },
  "mapping": "GET <path> -> <path without the leading /api/>.json (so /api/envelopes/risk -> envelopes/risk.json, /api/jobs/<id>/events -> jobs/<id>/events.json, /api/openapi.json -> openapi.json); POST <path> #i -> posts/<path without /api/>/<i>.json, matched on its exact request body; manifest.json lists every file explicitly",
- "simulated_approvals": "the chase job's approvals in these fixtures were given in-process by a SIMULATED human (channel cli:simulated), as in the demo; the approval endpoint is never called in replay and replay mode refuses to approve",
+ "simulated_approvals": "the chase job's approvals in these fixtures were given in-process by a SIMULATED human (channel cli:simulated), as in the demo, through the same staging path as POST /api/jobs/{id}/approve (record now, dispatch on POST /api/jobs/{id}/advance); the approve endpoint is never recorded and replay mode refuses to approve or advance",
  "never_recorded": [
   "/api/session",
   "/api/jobs/{id}/approve",
@@ -247,7 +247,29 @@
    },
    "file": "posts/jobs/replay-chase/events/0.json",
    "status": 200,
-   "description": "after a SIMULATED human approved the plan, and before anything was sent, the vendor's scripted synthetic email arrives: replan, that approval is invalidated"
+   "description": "after a SIMULATED human approved the plan, and before the dispatch step, the vendor's scripted synthetic email arrives: replan, that approval is invalidated"
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs/replay-chase/advance",
+   "label": "advance_stale",
+   "request": {
+    "plan_hash_prefix": "9d39a9f8"
+   },
+   "file": "posts/jobs/replay-chase/advance/0.json",
+   "status": 200,
+   "description": "the dispatch step after the evidence: the old approval is void, nothing is sent"
+  },
+  {
+   "method": "POST",
+   "path": "/api/jobs/replay-chase/advance",
+   "label": "advance_approved",
+   "request": {
+    "plan_hash_prefix": "a1efb92a"
+   },
+   "file": "posts/jobs/replay-chase/advance/1.json",
+   "status": 200,
+   "description": "the dispatch step after the NEW plan was approved: each approved email is sent once"
   },
   {
    "method": "POST",
