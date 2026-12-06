@@ -1,0 +1,270 @@
+"""wOPT-A: CP-SAT job-shop solver (cpath.engine.opt.jobshop) and constructive heuristics (heuristics.py).
+
+Oracles are hand-computed optima and one literature optimum (ft06 = 55), used only to assert results; nothing
+here is passed to a solver except the problem itself.
+"""
+import random
+
+import pytest
+
+from cpath.engine.opt import dispatch as D
+from cpath.engine.opt import heuristics as H
+from cpath.engine.opt import jobshop as J
+from cpath.engine.opt.model import Mode, Precedence, Resource, SchedProblem, Task
+
+# Fisher & Thompson (1963) 6x6 instance "ft06", as distributed in the OR-Library job-shop file
+# (J.E. Beasley, http://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/jobshop1.txt). Each job is a list of
+# (machine, duration). Optimal makespan 55 (literature value; used as a test oracle only).
+FT06 = [
+    [(2, 1), (0, 3), (1, 6), (3, 7), (5, 3), (4, 6)],
+    [(1, 8), (2, 5), (4, 10), (5, 10), (0, 10), (3, 4)],
+    [(2, 5), (3, 4), (5, 8), (0, 9), (1, 1), (4, 7)],
+    [(1, 5), (0, 5), (2, 5), (3, 3), (4, 8), (5, 9)],
+    [(2, 9), (1, 3), (4, 5), (5, 4), (0, 3), (3, 1)],
+    [(1, 3), (3, 3), (5, 9), (0, 10), (4, 4), (2, 1)],
+]
+FT06_OPT = 55
+
+
+def jsp(jobs, **kw) -> SchedProblem:
+    tasks, prec, machines = [], [], set()
+    for j, seq in enumerate(jobs):
+        for k, (m, d) in enumerate(seq):
+            tasks.append(Task(id=f"j{j}s{k}", modes=[Mode(duration=d, demands={f"m{m}": 1})]))
+            machines.add(m)
+            if k:
+                prec.append(Precedence(before=f"j{j}s{k - 1}", after=f"j{j}s{k}"))
+    return SchedProblem(kind="jobshop", tasks=tasks, precedences=prec,
+                        resources=[Resource(id=f"m{m}", capacity=1) for m in sorted(machines)], **kw)
+
+
+def random_jsp(n_jobs, n_machines, seed, dmax=99):
+    rng = random.Random(seed)
+    jobs = []
+    for _ in range(n_jobs):
+        ms = list(range(n_machines))
+        rng.shuffle(ms)
+        jobs.append([(m, rng.randint(1, dmax)) for m in ms])
+    return jsp(jobs)
+
+
+def one_machine(specs, objective):
+    """specs: [(id, duration, extra Task kwargs)] all on a single capacity-1 machine M."""
+    return SchedProblem(tasks=[Task(id=i, modes=[Mode(duration=d, demands={"M": 1})], **kw) for i, d, kw in specs],
+                        resources=[Resource(id="M", capacity=1)], objective=objective)
+
+
+def assert_valid(p, sol):
+    """Every returned schedule passes the production check, and status/bound semantics hold."""
+    if sol.status in ("optimal", "feasible"):
+        ok, detail, obj = D.check(p, sol)
+        assert ok, detail
+        assert sol.checked is True and sol.objective == obj
+        if sol.bound is not None:
+            assert sol.bound <= sol.objective
+        if sol.status == "optimal":
+            assert sol.bound == sol.objective
+    else:
+        assert not sol.starts
+
+
+# ---------------------------------------------------------------- hand-computed tiny instances
+
+
+def test_two_by_two_proved_optimum():
+    # J0: M0(3) -> M1(2); J1: M1(2) -> M0(4). M0 carries 3 + 4 = 7 units, so makespan >= 7; the schedule
+    # J0s0 [0,3), J1s0 [0,2), J1s1 [3,7), J0s1 [3,5) reaches 7.
+    p = jsp([[(0, 3), (1, 2)], [(1, 2), (0, 4)]])
+    sol = D.solve(p, budget_s=5, engine="cpsat-jobshop", workers=1)
+    assert_valid(p, sol)
+    assert (sol.status, sol.objective, sol.bound) == ("optimal", 7, 7)
+    assert sol.gap_proven == 0.0
+    assert sol.solver.startswith("cpsat-jobshop/9.")
+
+
+def test_sum_finish_single_machine_matches_wspt():
+    # WSPT (Smith's rule) is optimal on one machine: b(1, w2), c(2, w1), a(3, w1) -> 2*1 + 1*3 + 1*6 = 11.
+    p = one_machine([("a", 3, {"weight": 1}), ("b", 1, {"weight": 2}), ("c", 2, {"weight": 1})], "sum_finish")
+    sol = D.solve(p, budget_s=5, engine="cpsat-jobshop", workers=1)
+    assert_valid(p, sol)
+    assert (sol.status, sol.objective) == ("optimal", 11)
+    assert sol.starts == {"b": 0, "c": 1, "a": 3}
+
+
+def test_max_lateness_single_machine_matches_edd():
+    # EDD (Jackson's rule) is optimal on one machine: b [0,2) due 2, a [2,5) due 4, c [5,6) due 7 -> Lmax = 1.
+    p = one_machine([("a", 3, {"due": 4}), ("b", 2, {"due": 2}), ("c", 1, {"due": 7})], "max_lateness")
+    sol = D.solve(p, budget_s=5, engine="cpsat-jobshop", workers=1)
+    assert_valid(p, sol)
+    assert (sol.status, sol.objective) == ("optimal", 1)
+    h = D.solve(p, engine="heuristic")
+    assert_valid(p, h)
+    assert h.objective == 1  # the EDD rule is in the portfolio for max_lateness
+
+
+def test_release_and_deadline_are_enforced():
+    # a released at 5; b (deadline 4) must therefore go first: b [0,4), a [5,7) -> makespan 7.
+    p = one_machine([("a", 2, {"release": 5}), ("b", 4, {"deadline": 4})], "makespan")
+    sol = D.solve(p, budget_s=5, engine="cpsat-jobshop", workers=1)
+    assert_valid(p, sol)
+    assert (sol.status, sol.objective, sol.starts) == ("optimal", 7, {"b": 0, "a": 5})
+
+
+def test_infeasible_deadlines_are_proved_not_guessed():
+    # Two 3-unit tasks on one machine cannot both finish by 5.
+    p = one_machine([("a", 3, {"deadline": 5}), ("b", 3, {"deadline": 5})], "makespan")
+    sol = D.solve(p, budget_s=5, engine="cpsat-jobshop", workers=1)
+    assert sol.status == "infeasible" and not sol.starts
+    h = D.solve(p, engine="heuristic")
+    assert h.status == "unknown" and not h.starts  # a heuristic cannot prove infeasibility
+
+
+def test_problem_horizon_is_a_hard_limit():
+    p = jsp([[(0, 3), (1, 2)], [(1, 2), (0, 4)]], horizon=6)  # optimum is 7 > 6
+    sol = D.solve(p, budget_s=5, engine="cpsat-jobshop", workers=1)
+    assert sol.status == "infeasible" and sol.horizon_used == 6
+
+
+# ---------------------------------------------------------------- ft06 (literature optimum as oracle)
+
+
+def test_ft06_optimum_55_proved():
+    p = jsp(FT06)
+    assert D.is_jobshop(p)
+    sol = D.solve(p, budget_s=30, engine="auto", workers=4, seed=0)
+    assert_valid(p, sol)
+    assert sol.solver.startswith("cpsat-jobshop/")
+    assert (sol.status, sol.objective, sol.bound) == ("optimal", FT06_OPT, FT06_OPT)
+    assert sol.warm_start and sol.warm_start.startswith("heuristic-gt-")
+    assert sol.horizon_used is not None and sol.horizon_used >= FT06_OPT
+
+
+def test_ft06_heuristics_feasible_and_best_of_rules_is_best():
+    p = jsp(FT06)
+    objs = {}
+    for rule in H.GT_RULES:
+        s = H.solve_gt(p, rule=rule)
+        s2 = D.solve(p, engine="heuristic-gt") if rule == "mwkr" else None
+        ok, detail, obj = D.check(p, s)
+        assert ok, (rule, detail)
+        assert obj >= FT06_OPT and s.bound is not None and s.bound <= FT06_OPT
+        objs[rule] = obj
+        if s2 is not None:
+            assert_valid(p, s2)
+            assert s2.objective == obj
+    best = D.solve(p, engine="heuristic")
+    assert_valid(p, best)
+    assert best.objective == min(objs.values())
+
+
+def test_warm_start_flag():
+    p = jsp(FT06)
+    off = D.solve(p, budget_s=30, engine="cpsat-jobshop", workers=1, warm_start=False)
+    assert_valid(p, off)
+    assert off.warm_start is None and off.objective == FT06_OPT
+
+
+# ---------------------------------------------------------------- timeout, determinism
+
+
+def test_tiny_budget_on_large_instance_returns_checked_incumbent_with_bound():
+    p = random_jsp(50, 20, seed=1)
+    sol = D.solve(p, budget_s=0.05, engine="cpsat-jobshop", workers=1, seed=0)
+    assert sol.status == "feasible", sol.notes
+    assert_valid(p, sol)
+    assert sol.bound is not None and 0 < sol.bound <= sol.objective
+    assert sol.gap_proven is not None and 0 <= sol.gap_proven < 1
+
+
+def test_deterministic_with_fixed_seed_and_one_worker():
+    p = jsp(FT06)
+    a = D.solve(p, budget_s=30, engine="cpsat-jobshop", workers=1, seed=7)
+    b = D.solve(p, budget_s=30, engine="cpsat-jobshop", workers=1, seed=7)
+    assert a.status == b.status == "optimal"
+    assert a.starts == b.starts and a.objective == b.objective
+    h1, h2 = D.solve(random_jsp(10, 5, 3), engine="heuristic"), D.solve(random_jsp(10, 5, 3), engine="heuristic")
+    assert h1.starts == h2.starts
+
+
+@pytest.mark.parametrize("seed", range(4))
+def test_random_small_instances_optimal_and_never_beat_heuristic_bound(seed):
+    p = random_jsp(4, 3, seed, dmax=9)
+    sol = D.solve(p, budget_s=10, engine="cpsat-jobshop", workers=2, seed=seed)
+    assert_valid(p, sol)
+    assert sol.status == "optimal"
+    h = D.solve(p, engine="heuristic")
+    assert_valid(p, h)
+    assert h.bound <= sol.objective <= h.objective
+
+
+# ---------------------------------------------------------------- unsupported inputs, generic heuristic
+
+
+def _rcpsp(seed, n=12, cap=3, max_lag=None):
+    rng = random.Random(seed)
+    tasks = [Task(id=f"t{i}", modes=[Mode(duration=rng.randint(0, 6),
+                                          demands={"R1": rng.randint(0, cap), "R2": rng.randint(0, 1)})],
+                  release=rng.choice([0, 0, 0, 3])) for i in range(n)]
+    prec = [Precedence(before=f"t{i}", after=f"t{j}", min_lag=rng.choice([0, 0, 1, -1]))
+            for i in range(n) for j in range(i + 1, n) if rng.random() < 0.15]
+    if max_lag is not None:
+        prec.append(Precedence(before="t0", after="t1", max_lag=max_lag))
+    return SchedProblem(kind="rcpsp", tasks=tasks, precedences=prec,
+                        resources=[Resource(id="R1", capacity=cap), Resource(id="R2", capacity=1)])
+
+
+def test_cpsat_jobshop_refuses_non_jobshop_inputs():
+    cases = {
+        "capacity": _rcpsp(0),
+        "multi-mode": SchedProblem(tasks=[Task(id="a", modes=[Mode(duration=1, demands={"M": 1}),
+                                                              Mode(duration=2, demands={"M": 1})])],
+                                   resources=[Resource(id="M", capacity=1)]),
+        "lag": SchedProblem(tasks=[Task(id=x, modes=[Mode(duration=1, demands={"M": 1})]) for x in "ab"],
+                            precedences=[Precedence(before="a", after="b", min_lag=2)],
+                            resources=[Resource(id="M", capacity=1)]),
+        "undeclared": SchedProblem(tasks=[Task(id="a", modes=[Mode(duration=1, demands={"X": 1})])]),
+    }
+    for why, p in cases.items():
+        assert not D.is_jobshop(p)
+        sol = D.solve(p, engine="cpsat-jobshop")
+        assert sol.status == "unsupported" and sol.unsupported and not sol.starts, why
+
+
+def test_kind_hint_is_not_trusted():
+    p = _rcpsp(1)
+    p.kind = "jobshop"
+    assert D.solve(p, engine="cpsat-jobshop").status == "unsupported"
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_heuristic_serial_sgs_feasible_on_general_rcpsp(seed):
+    p = _rcpsp(seed)
+    sol = D.solve(p, engine="heuristic")
+    assert sol.status in ("feasible", "optimal"), sol.notes
+    assert_valid(p, sol)
+    assert sol.solver.startswith("heuristic-sgs-")
+    assert D.solve(p, engine="heuristic-gt").status == "unsupported"
+
+
+def test_heuristic_multimode_fixes_a_valid_mode():
+    p = SchedProblem(tasks=[Task(id="a", modes=[Mode(duration=1, demands={"R": 5}), Mode(duration=4, demands={"R": 1})]),
+                            Task(id="b", modes=[Mode(duration=2, demands={"R": 1})])],
+                     resources=[Resource(id="R", capacity=2)])
+    sol = D.solve(p, engine="heuristic")
+    assert_valid(p, sol)
+    assert sol.modes == {"a": 1} and sol.bound is None  # mode 0 exceeds capacity; no bound claimed for MM
+
+
+def test_heuristic_refuses_max_lags():
+    sol = D.solve(_rcpsp(0, max_lag=3), engine="heuristic")
+    assert sol.status == "unsupported" and any("max_lag" in r for r in sol.unsupported)
+
+
+def test_jobshop_reasons_empty_iff_is_jobshop():
+    for p in (jsp(FT06), _rcpsp(2), random_jsp(3, 3, 0)):
+        assert (not J.jobshop_reasons(p)) == D.is_jobshop(p)
+
+
+def test_lower_bound_never_exceeds_proved_optimum():
+    p = jsp(FT06)
+    assert H.lower_bound(H.prepare(p)) <= FT06_OPT
