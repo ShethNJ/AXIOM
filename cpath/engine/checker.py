@@ -797,7 +797,7 @@ def unconstrained_activities(state: ProjectState) -> set[str]:
 
 
 def verify_sequence(state: ProjectState, seq: dict) -> Verdict:
-    """Independent check of a scheduler.sequence() result: the P50 schedule meets durations, precedences,
+    """Independent check of a scheduler.sequence() result: the schedule (P50 or nominal scenario) meets durations, precedences,
     releases, booking windows and every capacity; and every pair of activities sharing a resource that the
     partial order (precedences + arcs) leaves unordered overlapped in that schedule - so any set of mutually
     unordered activities was running at one common instant (intervals on a line) and can never exceed the
@@ -813,6 +813,11 @@ def verify_sequence(state: ProjectState, seq: dict) -> Verdict:
     acts = {a.id: a for a in state.activities}
     if set(sch) != set(acts) or set(dur) != set(acts):
         return Verdict(check=name, passed=False, detail="schedule must cover every activity")
+    scen = str(seq.get("scenario", "p50"))
+    if scen == "nominal":
+        off = [a for a in acts if dur[a] != acts[a].duration.nominal_days]
+        if off:
+            return Verdict(check=name, passed=False, detail=f"nominal scenario but durations differ for {off[:3]}")
     for a, (s, f) in sch.items():
         if f - s != dur[a]:
             return Verdict(check=name, passed=False, detail=f"{a}: {f} - {s} != duration {dur[a]}")
@@ -861,5 +866,5 @@ def verify_sequence(state: ProjectState, seq: dict) -> Verdict:
             return Verdict(check=name, passed=False,
                            detail=f"{i} and {j} share a resource, are unordered, and did not overlap")
     return Verdict(check=name, passed=True,
-                   detail=f"P50 schedule within every capacity; {len(arcs)} sequencing arcs make the partial order "
+                   detail=f"{scen} schedule within every capacity; {len(arcs)} sequencing arcs make the partial order "
                           f"resource-feasible for any durations")

@@ -1,5 +1,12 @@
 """Typed Trigger evaluator: an allowlist of metric x op x threshold. No eval(), no expression language.
 
+One trigger semantics: the metric values come from cpath.runtime.monitor.METRICS (the runtime's allowlisted
+metric functions) and the comparison from cpath.runtime.monitor.OPS. This module adds the fail-closed reading
+used by the specialists and the checker: a metric that cannot be evaluated, or a non-finite value (e.g.
+cost_to_target = +inf when no lever set reaches the target), is "unknown" -> the job goes to a human; it is
+never compared as a number.
+
+    evaluate_on_state(trigger, state, cache=None) -> TriggerResult     (value via runtime.monitor.METRICS)
     evaluate(trigger, metrics) -> TriggerResult
         metrics: {metric_name: value or None} for the trigger's milestone, computed by the caller (the monitor
         specialist computes them with the engines). A metric the caller could not compute (None / missing)
@@ -16,7 +23,10 @@ import operator
 from dataclasses import asdict, dataclass
 from typing import Any, Optional
 
-OPS = {"<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
+try:
+    from cpath.runtime.monitor import OPS  # the one comparison table
+except ImportError:  # pragma: no cover - runtime package absent
+    OPS = {"<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
 METRICS = {
     "p_on_time": (0.0, 1.0),
     "float_days": (-math.inf, math.inf),
@@ -77,3 +87,25 @@ def evaluate(trigger: Any, metrics: dict[str, Optional[float]]) -> TriggerResult
     fired = OPS[op](float(v), thr)
     return TriggerResult(metric, ms, op, thr, float(v), "fired" if fired else "not_fired",
                          f"{metric} of {ms} = {float(v):g} {op} {thr:g} is {'true' if fired else 'false'}")
+
+
+def evaluate_on_state(trigger: Any, state, cache: Optional[dict] = None) -> TriggerResult:
+    """Value from the runtime's metric function for this metric (same semantics as the job runner), then the
+    fail-closed comparison above. An evaluation error or a non-finite value -> "unknown" with the reason."""
+    metric, op, ms, thr = validate(trigger)
+    from cpath.runtime import monitor as rtm
+
+    spec = rtm.METRICS.get(metric)
+    if spec is None:
+        return TriggerResult(metric, ms, op, thr, None, "unknown", f"metric {metric} has no runtime evaluator")
+    try:
+        v = spec[1](state, ms, {} if cache is None else cache)
+    except Exception as e:  # noqa: BLE001 - fail closed with the reason
+        return TriggerResult(metric, ms, op, thr, None, "unknown",
+                             f"{metric} of {ms} could not be evaluated ({type(e).__name__}: {e}): the trigger "
+                             f"cannot be evaluated")
+    if v is not None and isinstance(v, (int, float)) and math.isinf(float(v)) and metric == "cost_to_target":
+        return TriggerResult(metric, ms, op, thr, None, "unknown",
+                             f"no admissible lever set brings {ms} back to its required day: cost_to_target is "
+                             f"undefined (not a number to compare)")
+    return evaluate(trigger, {metric: v})

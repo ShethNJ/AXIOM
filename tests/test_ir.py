@@ -43,7 +43,7 @@ def test_chase_job_id_is_stable():
 
 def test_order_job():
     p = compile("Get the 480 V switchgear package for Project Alpha ordered by 2027-03-15 within budget $50k")
-    assert p.objective == "min_cost"
+    assert p.objective == "select_quote"  # v2: buying a package = choosing among its quotations
     dl = next(c for c in p.constraints if isinstance(c, Deadline))
     assert dl.milestone == "SWGR-ORDER" and dl.day == 98  # 2027-03-15 - 2026-12-07
     assert next(c for c in p.constraints if isinstance(c, Budget)).max_usd == 50_000
