@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest time they can complete the project is **2017-12-10 12:00 GMT**.\n\n### 1. Working Hours & Constraints (in GMT)\n* **Sarah (AEST = GMT+10):**\n  * Working hours: `10:00–18:00 AEST` = **`00:00–08:00 GMT`**\n  * Meal break: `13:00–14:00 AEST` = **`03:00–04:00 GMT`**\n  * Available blocks per day: **`00:00–03:00 GMT`** and **`04:00–08:00 GMT`**\n  * Minimum break between her tasks: **3 hours**\n* **David (GMT):**\n  * Working hours: **`10:00–18:00 GMT`**\n  * Lunch break: **`15:00–16:00 GMT`**\n  * Available blocks per day: **`10:00–15:00 GMT`** and **`16:00–18:00 GMT`**\n  * Minimum break between his tasks: **2 hours**\n\n### 2. Tasks (Strictly Sequential)\n1. **Pinpoint TechCrunch Headline & Link HTML Structures** — 3 hours\n2. **Develop Python Web Scraper for TechCrunch Headlines** — 2 hours (after Task 1)\n3. **Implement CSV Export for Scraped Headline Data** — 2 hours (after Task 2)\n\n### 3. Optimal Schedule (starting `2017-12-10 00:00 GMT`)\n1. **Task 1 (3h) — Sarah:** `2017-12-10 00:00–03:00 GMT` (`10:00–13:00 AEST`)\n   * Ends right before Sarah's meal break (`03:00–04:00 GMT`).\n2. **Task 2 (2h) — Sarah:** `2017-12-10 06:00–08:00 GMT` (`16:00–18:00 AEST`)\n   * Satisfies Sarah's 3-hour minimum break after Task 1 (`03:00–06:00 GMT`, which includes her `03:00–04:00 GMT` meal break) and fits within her remaining shift.\n3. **Task 3 (2h) — David:** `2017-12-10 10:00–12:00 GMT`\n   * Starts as soon as David's workday begins (after Task 2 finishes at `08:00 GMT`) and finishes before his `15:00–16:00 GMT` lunch break.\n\nBecause Sarah cannot finish Task 2 earlier than `08:00 GMT` and neither worker is available between `08:00` and `10:00 GMT`, Task 3 cannot start before `10:00 GMT`, making **`2017-12-10 12:00 GMT`** the earliest possible completion time.\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2017-12-10 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest time they can complete the project is **2023-01-20 13:00 GMT**.\n\n### Working Hours & Constraints (in GMT)\n- **David Chen** (UTC = GMT):\n  - Available: **07:00–11:00 GMT** and **12:00–15:00 GMT** (meal break 11:00–12:00 GMT)\n  - Constraint: At least a **3-hour break** between any two tasks he handles.\n- **Sarah Miller** (CET = GMT+1):\n  - Available: **09:00–13:00 GMT** and **14:00–17:00 GMT** (10:00–18:00 CET, meal break 14:00–15:00 CET = 13:00–14:00 GMT)\n  - Constraint: Up to **4 consecutive hours** of work, followed by at least a **2-hour break** before starting again.\n\n### Optimal Schedule (2023-01-20, GMT)\n1. **Gather Springfield Utility Bills & Minimum Wage Data (2020-2022)** (3 hours)\n   - **David Chen**: **07:00–10:00 GMT** (earliest possible start; finishes before his 11:00 GMT meal break)\n2. **Calculate Yearly 'Work Hours to Pay Utility Bill' for Springfield (2020-2022)** (2 hours, depends on Task 1)\n   - **Sarah Miller**: **10:00–12:00 GMT** (David cannot start another task until 13:00 GMT due to his 3-hour inter-task break, whereas Sarah is available at 10:00 GMT)\n3. **Draft Springfield Utility Affordability Trend Summary (2020-2022)** (1 hour, depends on Task 2)\n   - **Sarah Miller**: **12:00–13:00 GMT** (brings Sarah to 3 consecutive hours, which is within her 4-hour consecutive limit, and finishes right when her 13:00 GMT meal break begins)\n\nBecause the three strictly sequential tasks total 6 hours ($3 + 2 + 1$) and neither person is available before 07:00 GMT, **2023-01-20 13:00 GMT** is also the theoretical lower bound and cannot be improved.\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2023-01-20 13:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

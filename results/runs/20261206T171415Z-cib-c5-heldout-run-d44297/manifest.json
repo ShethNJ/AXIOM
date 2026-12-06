@@ -1,0 +1,38 @@
+{
+ "run_id": "20261206T171415Z-cib-c5-heldout-run-d44297",
+ "suite": "cib-c5",
+ "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+ "git_commit": "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a",
+ "harness_version": "harness-v2",
+ "harness_seed": 0,
+ "dry_run": false,
+ "models": {
+  "criticalpath-v3": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  }
+ },
+ "split": "heldout",
+ "limit": null,
+ "n_items": 150,
+ "started_utc": "20261206T171415Z",
+ "max_retries": 1,
+ "timeout_s": 180,
+ "budget_usd": {
+  "criticalpath-v3": null
+ },
+ "finished_utc": "20261206T172028Z",
+ "outcome_counts": {
+  "criticalpath-v3": {
+   "fail": 104,
+   "pass": 46
+  }
+ },
+ "spent_usd_estimated": {}
+}

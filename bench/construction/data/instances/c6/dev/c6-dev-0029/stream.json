@@ -1,0 +1,121 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver",
+     "plan_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 1
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    2
+   ]
+  }
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 2
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 4,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S1",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S1",
+      "sender": "vendor",
+      "text": "Update on S1: we are working on it (message 1)."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 5,
+  "events": [
+   {
+    "seq": 5,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 4
+    }
+   },
+   {
+    "seq": 6,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S2",
+     "document": {
+      "doc_id": "M-2",
+      "subject": "Re: S2",
+      "sender": "vendor",
+      "text": "Update on S2: we are working on it (message 2)."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    1,
+    3
+   ]
+  }
+ }
+]

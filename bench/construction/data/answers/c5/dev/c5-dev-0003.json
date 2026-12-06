@@ -1,0 +1,33 @@
+{
+ "track": "c5",
+ "first_action_kind": "reserve",
+ "expectimax": 914.0,
+ "hindsight": 252.32,
+ "greedy_one_step": 2000.0,
+ "greedy_gap": 1086.0,
+ "evpi": 661.6800000000001,
+ "do_nothing": 2270.88,
+ "expectimax_under_true_model": 914.0,
+ "true_model": null,
+ "misspecification": null,
+ "n_worlds": 200,
+ "world_seed": 1501003,
+ "stratum_wanted": "reserve+ask",
+ "attempts": 35,
+ "reference": "gen.expectimax.ExpectimaxPolicy (optimal under the agent's model, observations only)",
+ "tags": [
+  "reserve-optimal",
+  "greedy-info-acquisition-suboptimal",
+  "reservation-available"
+ ],
+ "complexity": {
+  "n_activities": 2,
+  "n_precedences": 1,
+  "n_levers": 3,
+  "n_uncertain": 1,
+  "n_questions": 2,
+  "n_documents": 0,
+  "n_epochs": 3,
+  "n_events": 1
+ }
+}

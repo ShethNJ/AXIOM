@@ -1,0 +1,485 @@
+{
+ "schema_version": 1,
+ "project_id": "c6-dev-0017",
+ "name": "CIB c6-dev-0017 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A06 finishes and must be reached by project day 97.\n\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 Generator set - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (Generator set) will take 10 days once it starts.\nA01 (Generator set) cannot start before project day 11.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Steel erection - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Steel erection) will take 27 days once it starts.\nA02 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 Transformer delivery - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (Transformer delivery) will take 20 days once it starts.\nA03 can only start after A01 is finished plus a 3-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 BMS points - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (BMS points) will take 17 days once it starts.\nA04 (BMS points) cannot start before project day 18.\nA04 can only start after A02 is finished plus a 5-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A05",
+   "kind": "email",
+   "sender": "Package lead 5 <lead5@example.invalid>",
+   "sent_day": -5,
+   "subject": "A05 Busway install - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA05 (Busway install) will take 18 days once it starts.\nA05 can only start after A03 is finished.\nA05 can only start after A02 is finished plus a 5-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A06",
+   "kind": "email",
+   "sender": "Package lead 6 <lead6@example.invalid>",
+   "sent_day": -6,
+   "subject": "A06 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA06 (Energization) will take 21 days once it starts.\nA06 can only start after A04 is finished plus a 1-day waiting period.\nA06 can only start after A05 is finished.\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 10,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 135,
+    "quote": "A01 (Generator set) will take 10 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-rel",
+   "value": 11,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 136,
+    "end": 191,
+    "quote": "A01 (Generator set) cannot start before project day 11."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": 27,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 136,
+    "quote": "A02 (Steel erection) will take 27 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 137,
+    "end": 178,
+    "quote": "A02 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": 20,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 142,
+    "quote": "A03 (Transformer delivery) will take 20 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 3
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 143,
+    "end": 212,
+    "quote": "A03 can only start after A01 is finished plus a 3-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": 17,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 132,
+    "quote": "A04 (BMS points) will take 17 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-rel",
+   "value": 18,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 133,
+    "end": 185,
+    "quote": "A04 (BMS points) cannot start before project day 18."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A04",
+   "value": {
+    "before": "A02",
+    "after": "A04",
+    "lag_days": 5
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 186,
+    "end": 255,
+    "quote": "A04 can only start after A02 is finished plus a 5-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-dur",
+   "value": 18,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 82,
+    "end": 136,
+    "quote": "A05 (Busway install) will take 18 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A05",
+   "value": {
+    "before": "A03",
+    "after": "A05",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 137,
+    "end": 178,
+    "quote": "A05 can only start after A03 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A05",
+   "value": {
+    "before": "A02",
+    "after": "A05",
+    "lag_days": 5
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 179,
+    "end": 248,
+    "quote": "A05 can only start after A02 is finished plus a 5-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A06-dur",
+   "value": 21,
+   "source": {
+    "doc_id": "D-A06",
+    "start": 82,
+    "end": 134,
+    "quote": "A06 (Energization) will take 21 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-A06",
+   "value": {
+    "before": "A04",
+    "after": "A06",
+    "lag_days": 1
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 135,
+    "end": 204,
+    "quote": "A06 can only start after A04 is finished plus a 1-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-A06",
+   "value": {
+    "before": "A05",
+    "after": "A06",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 205,
+    "end": 246,
+    "quote": "A06 can only start after A05 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 97,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 179,
+    "quote": "Milestone M1 (Hall energized) is reached when A06 finishes and must be reached by project day 97."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "Generator set",
+   "package": "",
+   "duration": {
+    "nominal_days": 10
+   },
+   "release_day": 11,
+   "fact_ids": [
+    "F-A01-dur",
+    "F-A01-rel"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Steel erection",
+   "package": "",
+   "duration": {
+    "nominal_days": 27
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A02-dur"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "Transformer delivery",
+   "package": "",
+   "duration": {
+    "nominal_days": 20
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A03-dur"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "BMS points",
+   "package": "",
+   "duration": {
+    "nominal_days": 17
+   },
+   "release_day": 18,
+   "fact_ids": [
+    "F-A04-dur",
+    "F-A04-rel"
+   ]
+  },
+  {
+   "id": "A05",
+   "name": "Busway install",
+   "package": "",
+   "duration": {
+    "nominal_days": 18
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A05-dur"
+   ]
+  },
+  {
+   "id": "A06",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 21
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A06-dur"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 3,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A04",
+   "lag_days": 5,
+   "fact_ids": [
+    "F-A02-A04"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A05",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A03-A05"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A05",
+   "lag_days": 5,
+   "fact_ids": [
+    "F-A02-A05"
+   ]
+  },
+  {
+   "before": "A04",
+   "after": "A06",
+   "lag_days": 1,
+   "fact_ids": [
+    "F-A04-A06"
+   ]
+  },
+  {
+   "before": "A05",
+   "after": "A06",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A05-A06"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A06",
+   "required_day": 97,
+   "fact_ids": [
+    "F-M1"
+   ]
+  }
+ ],
+ "levers": [],
+ "submittals": [
+  {
+   "id": "S1",
+   "title": "Submittal package 1",
+   "package": "electrical",
+   "vendor": "Vendor 1",
+   "vendor_email": "s1@vendor1.example.invalid",
+   "due_day": -4,
+   "status": "submitted",
+   "gates_activity": "A02",
+   "fact_ids": []
+  },
+  {
+   "id": "S2",
+   "title": "Submittal package 2",
+   "package": "electrical",
+   "vendor": "Vendor 2",
+   "vendor_email": "s2@vendor2.example.invalid",
+   "due_day": -16,
+   "status": "open",
+   "gates_activity": "A04",
+   "fact_ids": []
+  },
+  {
+   "id": "S3",
+   "title": "Submittal package 3",
+   "package": "electrical",
+   "vendor": "Vendor 3",
+   "vendor_email": "s3@vendor3.example.invalid",
+   "due_day": -9,
+   "status": "open",
+   "gates_activity": "A06",
+   "fact_ids": []
+  }
+ ],
+ "questions": []
+}

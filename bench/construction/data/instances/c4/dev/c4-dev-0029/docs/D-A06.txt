@@ -1,0 +1,11 @@
+From: Package lead 6 <lead6@example.invalid>
+Subject: A06 Transformer delivery - schedule input
+Sent: project day -6
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A06 (Transformer delivery) will take 12 days once it starts.
+A06 (Transformer delivery) cannot start before project day 35.
+A06 can only start after A05 is finished.
+A06 can only start after A03 is finished.
+

@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest date they can complete the project is **2021-11-24** (Wednesday, November 24, 2021).\n\n### Breakdown\n\n- **Project kickoff:** Since the conversation takes place on **Friday, 2021-11-19**, \"the day after tomorrow\" is **Sunday, 2021-11-21**.\n- **Dependencies:** Both *Statistical Analysis* (3 days) and *Correlational Study* (2 days) depend only on *Compile Time-Series Data* (1 day), so they can run in parallel once the first phase is complete.\n- **Constraints:**\n  - **Dr. Anya Sharma** can work any day (including weekends), up to 3 consecutive days before needing at least a 1-day break.\n  - **Dr. Ben Carter** works weekdays only (Mon–Fri) and needs at least a 1-day break between any two tasks he takes on.\n\n### Optimal Schedule\n\n| Date | Day | Dr. Anya Sharma | Dr. Ben Carter |\n| :--- | :--- | :--- | :--- |\n| **2021-11-21** | Sunday | Compile Time-Series Data (Day 1/1 — **done**) | Off (weekend) |\n| **2021-11-22** | Monday | Correlational Study (Day 1/2) | Statistical Analysis (Day 1/3) |\n| **2021-11-23** | Tuesday | Correlational Study (Day 2/2 — **done**) | Statistical Analysis (Day 2/3) |\n| **2021-11-24** | Wednesday | Off (break after 3 consecutive days) | Statistical Analysis (Day 3/3 — **done**) |\n\n- Anya works 3 consecutive days (Sun–Tue), staying within her 3-consecutive-day maximum.\n- Ben works only on weekdays (Mon–Wed) and takes on only one task, satisfying both of his constraints.\n- Because *Compile Time-Series Data* (1 day) must finish before *Statistical Analysis* (3 days) can start, 4 days from 2021-11-21 (**2021-11-24**) is the earliest possible completion date.\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2021-11-24 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

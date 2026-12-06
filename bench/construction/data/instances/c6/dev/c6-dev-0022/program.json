@@ -1,0 +1,12 @@
+{
+ "job_id": "c6-dev-0022",
+ "raw_text": "Chase every overdue open submittal (synthetic benchmark stream).",
+ "objective": "chase",
+ "constraints": [
+  {
+   "type": "contact_policy",
+   "rule": "all_overdue",
+   "overdue_days": 0
+  }
+ ]
+}

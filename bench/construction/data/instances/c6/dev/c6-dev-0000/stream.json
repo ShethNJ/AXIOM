@@ -1,0 +1,88 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 0
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S2",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S2",
+      "sender": "vendor",
+      "text": "Update on S2: we are working on it (message 1)."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 2
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 1
+  }
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 4,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 3
+    }
+   },
+   {
+    "seq": 5,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S3",
+     "document": {
+      "doc_id": "M-2",
+      "subject": "Re: S3",
+      "sender": "vendor",
+      "text": "Update on S3: we are working on it (message 2)."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "track": "c5",
+ "first_action_kind": "no-intervention",
+ "expectimax": 107.25000000000003,
+ "hindsight": 107.25,
+ "greedy_one_step": 107.25,
+ "greedy_gap": -2.842170943040401e-14,
+ "evpi": 2.842170943040401e-14,
+ "do_nothing": 107.25000000000003,
+ "expectimax_under_true_model": 50.5399748177703,
+ "true_model": {
+  "probs": {
+   "U0": [
+    0.6174179344160259,
+    0.3519517778156285,
+    0.03063028776834564
+   ],
+   "U1": [
+    0.7799799514485807,
+    0.22002004855141938
+   ]
+  }
+ },
+ "misspecification": "optimistic",
+ "n_worlds": 200,
+ "world_seed": 1501049,
+ "stratum_wanted": "no-intervention",
+ "attempts": 4,
+ "reference": "gen.expectimax.ExpectimaxPolicy (optimal under the agent's model, observations only)",
+ "tags": [
+  "no-intervention-optimal",
+  "misspecified-prior",
+  "reservation-available"
+ ],
+ "complexity": {
+  "n_activities": 3,
+  "n_precedences": 2,
+  "n_levers": 3,
+  "n_uncertain": 2,
+  "n_questions": 1,
+  "n_documents": 0,
+  "n_epochs": 3,
+  "n_events": 0
+ }
+}

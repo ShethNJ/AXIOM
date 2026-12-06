@@ -1,0 +1,9 @@
+From: Package lead 4 <lead4@example.invalid>
+Subject: A04 Inspections - schedule input
+Sent: project day -4
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A04 (Inspections) will take 28 days (probability 0.67) or 40 days (probability 0.33) once it starts.
+A04 can only start after A03 is finished.
+

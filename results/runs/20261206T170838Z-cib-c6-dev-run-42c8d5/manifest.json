@@ -1,0 +1,193 @@
+{
+ "run_id": "20261206T170838Z-cib-c6-dev-run-42c8d5",
+ "suite": "cib-c6",
+ "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+ "git_commit": "42732caaab4e0fc181130290b284283e82e651af",
+ "harness_version": "harness-v2",
+ "harness_seed": 0,
+ "dry_run": false,
+ "models": {
+  "criticalpath-v5": {
+   "kind": "engine",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "ablation-no-persistent-memory": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "reference-policy": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "reference",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "oracle": {
+   "kind": "oracle",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "reference",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "claude-opus-5-5": {
+   "kind": "direct",
+   "vendor": "anthropic",
+   "api_model_id": "claude-opus-5-5",
+   "tier": "frontier",
+   "reasoning": {
+    "effort": "high"
+   },
+   "max_tokens": 16000,
+   "price_in": 4.0,
+   "price_out": 20.0,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 20.0
+  },
+  "gpt-frontier": {
+   "kind": "direct",
+   "vendor": "openai",
+   "api_model_id": "gpt-FILL-ME-frontier",
+   "tier": "frontier",
+   "reasoning": {
+    "effort": "high"
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 20.0
+  },
+  "gemini-frontier": {
+   "kind": "direct",
+   "vendor": "google",
+   "api_model_id": "gemini-FILL-ME-frontier",
+   "tier": "frontier",
+   "reasoning": {
+    "thinking_budget": 8192
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 20.0
+  },
+  "claude-haiku-5-5": {
+   "kind": "direct",
+   "vendor": "anthropic",
+   "api_model_id": "claude-haiku-5-5",
+   "tier": "lightweight",
+   "reasoning": {
+    "effort": "medium"
+   },
+   "max_tokens": 16000,
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 3.0
+  },
+  "gpt-light": {
+   "kind": "direct",
+   "vendor": "openai",
+   "api_model_id": "gpt-FILL-ME-light",
+   "tier": "lightweight",
+   "reasoning": {
+    "effort": "low"
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 3.0
+  },
+  "gemini-light": {
+   "kind": "direct",
+   "vendor": "google",
+   "api_model_id": "gemini-FILL-ME-light",
+   "tier": "lightweight",
+   "reasoning": {
+    "thinking_budget": 1024
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 3.0
+  }
+ },
+ "split": "dev",
+ "limit": null,
+ "n_items": 30,
+ "started_utc": "20261206T170838Z",
+ "max_retries": 1,
+ "timeout_s": 180,
+ "budget_usd": {
+  "criticalpath-v5": null,
+  "ablation-no-persistent-memory": null,
+  "reference-policy": null,
+  "oracle": null,
+  "claude-opus-5-5": 20.0,
+  "gpt-frontier": 20.0,
+  "gemini-frontier": 20.0,
+  "claude-haiku-5-5": 3.0,
+  "gpt-light": 3.0,
+  "gemini-light": 3.0
+ },
+ "finished_utc": "20261206T171323Z",
+ "outcome_counts": {
+  "criticalpath-v5": {
+   "pass": 30
+  },
+  "ablation-no-persistent-memory": {
+   "pass": 30
+  },
+  "reference-policy": {
+   "pass": 30
+  },
+  "oracle": {
+   "pass": 30
+  },
+  "claude-opus-5-5": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "gpt-frontier": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "gemini-frontier": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "claude-haiku-5-5": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "gpt-light": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "gemini-light": {
+   "n/a: no direct-model protocol for this track": 30
+  }
+ },
+ "spent_usd_estimated": {}
+}

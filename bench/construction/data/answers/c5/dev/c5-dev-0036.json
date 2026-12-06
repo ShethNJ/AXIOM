@@ -1,0 +1,32 @@
+{
+ "track": "c5",
+ "first_action_kind": "wait",
+ "expectimax": 2492.0,
+ "hindsight": 1865.0,
+ "greedy_one_step": 2492.0,
+ "greedy_gap": 0.0,
+ "evpi": 627.0,
+ "do_nothing": 2984.0,
+ "expectimax_under_true_model": 2492.0,
+ "true_model": null,
+ "misspecification": null,
+ "n_worlds": 200,
+ "world_seed": 1501036,
+ "stratum_wanted": "wait",
+ "attempts": 2,
+ "reference": "gen.expectimax.ExpectimaxPolicy (optimal under the agent's model, observations only)",
+ "tags": [
+  "wait-optimal",
+  "unresolvable-uncertainty"
+ ],
+ "complexity": {
+  "n_activities": 3,
+  "n_precedences": 2,
+  "n_levers": 1,
+  "n_uncertain": 2,
+  "n_questions": 1,
+  "n_documents": 0,
+  "n_epochs": 3,
+  "n_events": 1
+ }
+}

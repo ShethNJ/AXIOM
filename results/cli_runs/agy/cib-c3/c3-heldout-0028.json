@@ -1,0 +1,45 @@
+{
+ "vendor": "agy",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh",
+ "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+ "suite": "cib-c3",
+ "split": "heldout",
+ "item_id": "c3-heldout-0028",
+ "prompt_sha256": "ace191be6f0ba6fc",
+ "started": "2026-12-06T23:14:12+0530",
+ "raw_output": "{\"plan\": [\"O3\", \"O5\"], \"zero_impact\": [\"O1\", \"O4\"]}\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 2324,
+  "output_tokens": 11557,
+  "thinking_tokens": 11532,
+  "cache_read_tokens": 9602,
+  "total_tokens": 13881
+ },
+ "latency_s": 84.5,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "plan": [
+   "O3",
+   "O5"
+  ],
+  "zero_impact": [
+   "O1",
+   "O4"
+  ]
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "plan_verified": 1.0,
+   "cost_optimal": 1.0,
+   "zero_impact_f1": 1.0,
+   "cost_gap": 0.0
+  },
+  "detail": "plan finish=81 cost=59500.0 opt=59500.0"
+ }
+}
