@@ -1,0 +1,166 @@
+# CriticalPath contract (human-readable summary)
+
+This file summarizes the code. If it disagrees with `cpath/schemas.py`, `cpath/registry.py`, `cpath/dispatch.py`
+or `cpath/mcp_server.py`, the code is right and this file is out of date. It was written by reading those files
+at `SCHEMA_VERSION = 1`.
+
+Contract rules (from the `schemas.py` docstring):
+- Fields are only **added**, never renamed or removed. `SCHEMA_VERSION` is bumped when a field is added.
+- Fields marked (V1) to (V4) are reserved for later modules and stay `None` or empty until those modules exist.
+- Time is in **integer project days**. Day 0 is `ProjectState.day0_date`; `ProjectState.today` is the decision day.
+- All models are pydantic v2 `BaseModel`s, so every object serializes to JSON with `.model_dump()` and
+  validates with `.model_validate(...)`.
+
+## 1. The Envelope: what every tool returns
+
+Every analyzer, MCP tool and job returns one `Envelope`.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `run_id` | str | 12-hex-character id of this run (`cpath.project.new_run_id`) |
+| `analyzer` | str | who produced it: `diagnose`, `recover`, `dispatch`, `job:chase`, ... |
+| `result` | dict | the payload, e.g. a `DiagnoseResult` or `RecoverResult` dumped to a dict. Every number a UI shows must come from here. |
+| `sources` | list[`SourceRef`] | the evidence the answer rests on (document id, character span, exact quote) |
+| `confidence` | float, default 1.0 | the analyzer's confidence; hand-offs use 0.0 |
+| `needs_human` | bool, default false | true when the answer must not be acted on without a person |
+| `reason` | str or null | why `needs_human` is true (or why the result is limited) |
+| `checks` | list[`Verdict`] | independent checks that ran: `{check, passed, detail}` |
+| `usage` | list[`ModelUsage`] | every model call made: `{model, tokens_in, tokens_out, cost_usd, latency_ms, cached}`; empty when no model was called (the demo path) |
+
+Exception: the MCP tool `verify_certificate` returns a bare `Verdict` (`{check, passed, detail}`), not an Envelope.
+
+**Hand-off rule.** Errors are never raised to the caller. The MCP tool wrappers and `dispatch.do_job` catch failures
+and return an Envelope with `needs_human: true`, `confidence: 0.0`, an empty or partial `result`, and the reason.
+`dispatch.do_job` also sets `needs_human` when any constraint check fails.
+
+## 2. Evidence
+
+- **`SourceRef`** `{doc_id, start, end, quote}`. `quote` must equal `document.text[start:end]`;
+  `cpath.project.quote_ok(state, src)` checks this.
+- **`Document`** `{doc_id, kind, sender, sent_day, subject, text}`; `kind` is one of `email`, `submittal_log`,
+  `schedule`, `po`, `note`.
+- **`Fact`** `{id, value, source, role, authority, confidence, alternatives}`. `role` is one of `required`,
+  `committed`, `forecast`, `actual`, `other`. `alternatives` (V4) is a list of `Reading {value, probability, note}`.
+
+## 3. The project (`ProjectState`)
+
+`ProjectState {schema_version, project_id, name, day0_date, today, documents, facts, activities, precedences,
+milestones, levers, submittals, questions}` with lookup helpers `doc()`, `fact()`, `activity()`, `lever()`,
+`milestone()` and `sources_for(fact_ids)`.
+
+| Model | Fields | Meaning |
+| --- | --- | --- |
+| `Duration` | `nominal_days`; (V1) `outcomes`, `probs`, `factors` | deterministic duration, plus an optional discrete distribution and shared latent factors |
+| `Activity` | `id, name, package, duration, release_day, fact_ids` | `release_day` = "not before": start >= release_day |
+| `Precedence` | `before, after, lag_days=0, fact_ids` | `after.start >= before.finish + lag_days` |
+| `Milestone` | `id, name, activity, required_day, fact_ids` | reached when `activity` finishes; required `finish <= required_day` |
+| `Lever` | `id, name, kind, target, effect_days, cost_usd, owner_role, excludes, fact_ids`; (V2) `valid_until_day, cost_schedule, reservation` | `kind` is `shorten` (days off the target's duration) or `advance_release` (release moves earlier). `excludes` = lever ids it cannot be combined with |
+| `Reservation` (V2) | `cost_usd, hold_days` | pay now to keep a lever buyable longer |
+| `Submittal` | `id, title, package, vendor, vendor_email, due_day, status, gates_activity, fact_ids` | `status` is `open`, `submitted`, `approved`, `approved_as_noted` or `revise_resubmit`; `gates_activity` cannot start until it is approved |
+| `Question` (V2) | `id, latent, cost_usd, delay_days, owner_role, reliability` | a question whose answer reveals the outcome of activity `latent`, arriving `delay_days` later; `reliability[i][j]` = P(answer j given true outcome i), `None` = perfectly reliable |
+
+Further data conventions (factor facts, delay-cost facts, reliability targets, lever prices over time) are fixed in
+[INTERFACES.md](INTERFACES.md).
+
+## 4. Analyzer results
+
+**Distance-graph constraint.** `Constraint {kind, frm, to, weight, description, sources}` means
+`t[to] - t[frm] <= weight`. Nodes are `Z` (day 0), `<activity>.s` and `<activity>.f`. `kind` is `duration`,
+`precedence`, `release` or `deadline`.
+
+**`Certificate {kind, claim, constraints, total, schedule}`**, three kinds:
+
+| kind | What it asserts | How `cpath/engine/checker.py` re-checks it (without importing the solver) |
+| --- | --- | --- |
+| `infeasible` | `constraints` form a cycle whose weights sum to `total` < 0, so the stated network cannot meet the deadline | every edge weight must be implied by the raw project data; consecutive edges must chain; the sum must equal `total` and be negative; every quote must pass `quote_ok` |
+| `feasible` | `schedule` (node -> day) satisfies every constraint of the network, with the levers named in the claim applied | every structural constraint and every stated deadline must hold in `schedule`; `Z` must be 0 |
+| `zero_impact` | applying the levers in the claim does not move the milestone's earliest finish | recomputes the earliest finish with and without the levers |
+
+The claim carries machine-readable tags `{levers: A, B}` and `{milestone: M}` that the checker reads.
+
+| Model | Fields |
+| --- | --- |
+| `ScheduleRow` | `activity_id, name, es, ef, ls, lf, total_float` (float relative to milestone required days; negative = late) |
+| `MilestoneStatus` | `milestone_id, required_day, earliest_day, slip_days` (Δ* = max(0, earliest − required)), `feasible, binding_chain, certificate`; (V1) `p_on_time, p_on_time_lcb` |
+| `DiagnoseResult` | `milestones: [MilestoneStatus], schedule: [ScheduleRow]` |
+| `LeverEffect` | `lever_id, name, cost_usd, days_gained, zero_impact, reason, certificate` |
+| `RecoveryPlan` | `lever_ids, cost_usd, new_earliest_day, feasible, certificate` |
+| `RecoverResult` | `milestone_id, slip_days, effects: [LeverEffect], best_plan, infeasible_reason` |
+
+## 5. Job language (`JobProgram`)
+
+`JobProgram {job_id, raw_text, objective, constraints, confidence, compiler}`.
+`objective` is one of `min_cost`, `min_expected_loss`, `max_p_on_time`, `diagnose_only`, `rank_risks`, `chase`.
+`compiler` is `"rules"` or the id of the model that compiled it.
+
+`constraints` is a list of **primitives**, discriminated by `type`:
+
+| type | Fields | Checker registered today |
+| --- | --- | --- |
+| `deadline` | `milestone, day` | yes (`cpath/checkers/schedule_checks.py`) |
+| `budget` | `max_usd` | yes (`schedule_checks.py`) |
+| `contact_policy` | `rule` (`voi_positive_only`, `all_overdue`, `none`), `overdue_days` | yes (`policy_checks.py`) |
+| `approval_required` | `action_kind` (e.g. `send_email`, `place_order`) | yes (`policy_checks.py`) |
+| `scope` | `packages, halls` | yes (`policy_checks.py`) |
+| `probability` (V1) | `milestone, minimum` | not in this build |
+| `delay_cost` (V1) | `milestone, usd_per_day` | not in this build |
+| `buffer` (V3) | `milestone, days` | not in this build |
+| `resource_capacity` (V3) | `resource, capacity, windows` | not in this build |
+| `trigger` (V3) | `metric` (`p_on_time`, `float_days`, `expected_days_late`, `cost_to_target`), `milestone, op` (`<`, `<=`, `>`, `>=`), `threshold` | not in this build |
+
+A primitive without a registered checker is reported by `dispatch.check_all` as a **failed** check
+("no checker registered for this constraint type"), so the job ends in `needs_human`. Triggers are typed data for an
+allowlisted evaluator; nothing is passed to `eval`.
+
+## 6. Runtime
+
+| Model | Fields | Meaning |
+| --- | --- | --- |
+| `Event` | `seq, day, kind, payload` | `kind` must be registered in `registry.EVENT_KINDS` |
+| `OutboxMessage` | `key, job_id, action_id, to, subject, body` | `key` is the idempotency key: sha256 over job id and action id; the transport refuses duplicates |
+| `Approval` | `action_id, plan_hash, approved_by, day` | valid only for the plan hash it names |
+| `JobState` | `job_id, program, status, step, plan_hash, data` | `status`: `pending`, `running`, `waiting_approval`, `waiting_event`, `done`, `needs_human` |
+
+Registered event kinds: `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`,
+`restart`, `day_advanced`.
+
+## 7. Plug-in registries (`cpath/registry.py`)
+
+A new capability is a new file plus one `register_*` call at import time. `load_plugins()` imports every module in
+`cpath.analyzers`, `cpath.checkers`, `cpath.ui.panels` and `bench.suites`.
+
+| Registry | Register with | Contract |
+| --- | --- | --- |
+| `ANALYZERS` | `register_analyzer(obj)` | object with `name`, `description` (becomes the MCP tool description), `needs` (set of data needs) and `run(state, job=None) -> Envelope` |
+| `CHECKERS` | `register_checker(primitive_type, fn)` | `fn(primitive, state, result_dict) -> Verdict`, written without importing the solver |
+| `EVENT_KINDS` | `register_event_kind(kind, description)` | |
+| `PANELS` | `register_panel(name, analyzer, render, order)` | `render(envelope, state) -> HTML fragment`; renders only if `analyzer` produced a result |
+| `SUITES` | `register_suite(obj)` | object with `name` and `run() -> list[Verdict]` |
+
+Data needs understood by `has_need`: `durations.outcomes`, `questions`, `facts.alternatives`, `levers`,
+`submittals`. An analyzer runs only if the project has all its needs (`applicable_analyzers`).
+
+## 8. Front door: `dispatch.do_job(text, state)`
+
+1. `cpath.ir.compile.compile(text, state)` turns the text into a `JobProgram` (rule-based tonight).
+   If it does not understand the text, it raises `NeedsHuman`, and `do_job` returns a hand-off Envelope.
+2. `typecheck` and a milestone check: unknown project items -> hand-off.
+3. Route by objective: `diagnose_only` -> `diagnose` analyzer, `min_cost` -> `recover` analyzer, `chase` -> the
+   chase job runner. Any other objective -> hand-off "not supported yet".
+4. Run the checker of **every** primitive; append the verdicts to `checks`; add `program` to `result`.
+5. Any failed verdict sets `needs_human` with the failing checks as the reason.
+
+## 9. MCP tools (`python -m cpath.mcp_server`, stdio)
+
+| Tool | Arguments | Returns |
+| --- | --- | --- |
+| one tool per registered analyzer (today `diagnose`, `recover`) | `project_path=""` (a `.json` inside the repo; empty = the demo project) | Envelope |
+| `do_job` | `job_text`, `project_path=""` | Envelope (section 8) |
+| `compile_job` | `text` | `JobProgram` dict, or a hand-off Envelope |
+| `verify_certificate` | `certificate_json`, `project_path=""` | `Verdict` |
+| `run_chase_job` | `job_text`, `events_json="[]"`, `job_store=""`, `project_path=""` | Envelope; job state persists in `var/<job_store>/` |
+| `approve_job` | `plan_hash`, `approved_by`, `job_text`, `action_id="*"`, `job_store=""`, `project_path=""` | Envelope |
+| `job_log` | `job_text`, `job_store=""` | `{job_store, state, actions, events, mailbox}` |
+
+`project_path` outside the repo is refused. `job_store` must be a simple name. Analyzers registered later appear as
+tools with no change to the server. `examples/mcp_client.py` calls these tools over stdio as an outside agent would.

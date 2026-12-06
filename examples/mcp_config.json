@@ -1,0 +1,18 @@
+{
+  "_comment": "Paste the 'criticalpath' entry into the mcpServers block of Claude Desktop's claude_desktop_config.json or of a Claude Code .mcp.json at your project root. Replace every REPO_PATH with the absolute path of your CriticalPath checkout (forward slashes work on Windows) after running `python tasks.py setup`. On macOS/Linux the command is REPO_PATH/.venv/bin/python. Some hosts ignore cwd; PYTHONPATH makes `-m cpath.mcp_server` resolve anyway. tests/test_examples.py spawns exactly this entry (REPO_PATH and the interpreter substituted).",
+  "mcpServers": {
+    "criticalpath": {
+      "type": "stdio",
+      "command": "REPO_PATH/.venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "cpath.mcp_server"
+      ],
+      "cwd": "REPO_PATH",
+      "env": {
+        "PYTHONPATH": "REPO_PATH",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
