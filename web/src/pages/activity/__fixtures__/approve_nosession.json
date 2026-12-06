@@ -1,3 +1,3 @@
 {
- "detail": "no human session: log in with the token printed by `python -m cpath.cli serve`"
+  "detail": "no human session: log in with the token printed by `python -m cpath.cli serve`"
 }

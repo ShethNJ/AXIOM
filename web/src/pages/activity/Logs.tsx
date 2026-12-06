@@ -4,13 +4,18 @@ import { Badge } from "@/components/ui/badge";
 import { DataTable, Hash, StatusBadge } from "@/pages/workspace/common/bits";
 import { RawValue } from "@/pages/workspace/common/RawValue";
 import { StepsTable } from "@/pages/workspace/JobDetail";
-import { useJobActions, useJobEvents, useJobOutbox } from "@/pages/workspace/jobsApi";
+import {
+  useJobActions,
+  useJobEvents,
+  useJobOutbox,
+} from "@/pages/workspace/jobsApi";
 
 /** Chronological event log (GET /api/jobs/{id}/events): input events, then the runtime's own events. */
 export function EventLog({ jobId }: { jobId: string }) {
   const q = useJobEvents(jobId);
   if (q.isLoading) return <LoadingState label="Loading events" />;
-  if (q.isError) return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
+  if (q.isError)
+    return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
   const events = q.data?.events ?? [];
   if (!events.length)
     return (
@@ -43,17 +48,30 @@ export function EventLog({ jobId }: { jobId: string }) {
               <code className="font-mono font-medium">{e.kind}</code>
               {e.duplicate_of != null && (
                 <Badge variant="neutral" className="ml-1 normal-case">
-                  duplicate of <Num value={e.duplicate_of} unit="count" source={`events[${i}].duplicate_of`} /> (ignored)
+                  duplicate of{" "}
+                  <Num
+                    value={e.duplicate_of}
+                    unit="count"
+                    source={`events[${i}].duplicate_of`}
+                  />{" "}
+                  (ignored)
                 </Badge>
               )}
             </td>
             <td>
-              <Badge variant={e.source === "input" ? "outline" : "neutral"} className="normal-case">
+              <Badge
+                variant={e.source === "input" ? "outline" : "neutral"}
+                className="normal-case"
+              >
                 {e.source}
               </Badge>
             </td>
             <td className="min-w-64">
-              <RawValue value={e.payload} source={`events[${i}].payload`} depth={1} />
+              <RawValue
+                value={e.payload}
+                source={`events[${i}].payload`}
+                depth={1}
+              />
             </td>
           </tr>
         ))}
@@ -65,7 +83,8 @@ export function EventLog({ jobId }: { jobId: string }) {
 export function ActionLog({ jobId }: { jobId: string }) {
   const q = useJobActions(jobId);
   if (q.isLoading) return <LoadingState label="Loading action log" />;
-  if (q.isError) return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
+  if (q.isError)
+    return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
   return <StepsTable steps={q.data?.actions ?? []} source="actions" />;
 }
 
@@ -73,7 +92,8 @@ export function ActionLog({ jobId }: { jobId: string }) {
 export function Outbox({ jobId }: { jobId: string }) {
   const q = useJobOutbox(jobId);
   if (q.isLoading) return <LoadingState label="Loading outbox" />;
-  if (q.isError) return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
+  if (q.isError)
+    return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
   const d = q.data;
   if (!d) return null;
   return (
@@ -113,11 +133,17 @@ export function Outbox({ jobId }: { jobId: string }) {
                   <Hash value={r.plan_hash} />
                 </td>
                 <td>
-                  <Num value={r.attempts} unit="count" source={`outbox.rows[${i}].attempts`} />
+                  <Num
+                    value={r.attempts}
+                    unit="count"
+                    source={`outbox.rows[${i}].attempts`}
+                  />
                 </td>
                 <td>
                   {r.result ?? ""}
-                  {r.reason ? <div className="text-fg-muted">{r.reason}</div> : null}
+                  {r.reason ? (
+                    <div className="text-fg-muted">{r.reason}</div>
+                  ) : null}
                 </td>
                 <td>
                   <Hash value={r.key} />
@@ -128,7 +154,13 @@ export function Outbox({ jobId }: { jobId: string }) {
         </DataTable>
       )}
       <p className="text-xs text-fg-muted">
-        Simulated mailbox: <Num value={d.mailbox.length} unit="count" source="outbox.mailbox.length" /> message
+        Simulated mailbox:{" "}
+        <Num
+          value={d.mailbox.length}
+          unit="count"
+          source="outbox.mailbox.length"
+        />{" "}
+        message
         {d.mailbox.length === 1 ? "" : "s"} delivered. {d.note}
       </p>
     </div>

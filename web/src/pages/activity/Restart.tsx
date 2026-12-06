@@ -36,14 +36,26 @@ export function RestartResult({ r }: { r: RestartOut }) {
         <div>
           <dt className="text-fg-muted">Process 1 killed</dt>
           <dd>
-            <VerdictBadge passed={r.killed}>{r.killed ? "killed" : "not killed"}</VerdictBadge> at step{" "}
-            <Num value={r.crash_step} unit="count" source="restart.crash_step" /> ({r.mode} the step committed)
+            <VerdictBadge passed={r.killed}>
+              {r.killed ? "killed" : "not killed"}
+            </VerdictBadge>{" "}
+            at step{" "}
+            <Num
+              value={r.crash_step}
+              unit="count"
+              source="restart.crash_step"
+            />{" "}
+            ({r.mode} the step committed)
           </dd>
         </div>
         <div>
           <dt className="text-fg-muted">Resumed at step</dt>
           <dd>
-            <Num value={r.resumed_at_step} unit="count" source="restart.resumed_at_step" />
+            <Num
+              value={r.resumed_at_step}
+              unit="count"
+              source="restart.resumed_at_step"
+            />
           </dd>
         </div>
         <div>
@@ -55,14 +67,23 @@ export function RestartResult({ r }: { r: RestartOut }) {
         <div>
           <dt className="text-fg-muted">Messages delivered</dt>
           <dd>
-            <Num value={r.mailbox_messages} unit="count" source="restart.mailbox_messages" />
+            <Num
+              value={r.mailbox_messages}
+              unit="count"
+              source="restart.mailbox_messages"
+            />
           </dd>
         </div>
         <div>
           <dt className="text-fg-muted">Duplicate check</dt>
           <dd>
             <VerdictBadge passed={noDuplicates}>
-              <Num value={r.duplicate_messages} unit="count" source="restart.duplicate_messages" /> duplicate
+              <Num
+                value={r.duplicate_messages}
+                unit="count"
+                source="restart.duplicate_messages"
+              />{" "}
+              duplicate
               {r.duplicate_messages === 1 ? "" : "s"}
             </VerdictBadge>
           </dd>
@@ -70,21 +91,27 @@ export function RestartResult({ r }: { r: RestartOut }) {
         <div>
           <dt className="text-fg-muted">Faithful replay</dt>
           <dd>
-            <VerdictBadge passed={r.faithful}>{r.faithful ? "faithful" : "diverged"}</VerdictBadge>
+            <VerdictBadge passed={r.faithful}>
+              {r.faithful ? "faithful" : "diverged"}
+            </VerdictBadge>
           </dd>
         </div>
         {r.identical !== undefined && (
           <div>
             <dt className="text-fg-muted">Identical action log</dt>
             <dd>
-              <VerdictBadge passed={!!r.identical}>{r.identical ? "identical" : "differs"}</VerdictBadge>
+              <VerdictBadge passed={!!r.identical}>
+                {r.identical ? "identical" : "differs"}
+              </VerdictBadge>
             </dd>
           </div>
         )}
       </dl>
       {r.differences && r.differences.length > 0 && (
         <div>
-          <div className="text-2xs font-medium uppercase tracking-wide text-fg-muted">Differences vs the original run</div>
+          <div className="text-2xs font-medium uppercase tracking-wide text-fg-muted">
+            Differences vs the original run
+          </div>
           <RawValue value={r.differences} source="restart.differences" />
         </div>
       )}
@@ -95,7 +122,13 @@ export function RestartResult({ r }: { r: RestartOut }) {
 }
 
 /** Kill-and-restart simulation (POST /api/jobs/{id}/restart): runs on a scratch copy in subprocesses. */
-export function RestartDemo({ jobId, objective }: { jobId: string; objective: string }) {
+export function RestartDemo({
+  jobId,
+  objective,
+}: {
+  jobId: string;
+  objective: string;
+}) {
   const id = useId();
   const [step, setStep] = useState("");
   const [mode, setMode] = useState<"after" | "before">("after");
@@ -120,12 +153,16 @@ export function RestartDemo({ jobId, objective }: { jobId: string; objective: st
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        Process 1 replays this job on a scratch copy of its event log and is hard-killed at a step; process 2 restarts from the saved state
-        and finishes. The job itself is not modified. A correct runtime resumes where it stopped and sends no message twice.
+        Process 1 replays this job on a scratch copy of its event log and is
+        hard-killed at a step; process 2 restarts from the saved state and
+        finishes. The job itself is not modified. A correct runtime resumes
+        where it stopped and sends no message twice.
       </p>
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex flex-col gap-1">
-          <Label htmlFor={`${id}-step`}>Crash at step (blank: the backend picks the middle)</Label>
+          <Label htmlFor={`${id}-step`}>
+            Crash at step (blank: the backend picks the middle)
+          </Label>
           <Input
             id={`${id}-step`}
             inputMode="numeric"
@@ -153,13 +190,29 @@ export function RestartDemo({ jobId, objective }: { jobId: string; objective: st
             ))}
           </div>
         </fieldset>
-        <Button type="button" variant="outline" onClick={() => m.mutate()} disabled={m.isPending || stepInvalid}>
-          {m.isPending ? <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden /> : <RotateCcw aria-hidden />}
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => m.mutate()}
+          disabled={m.isPending || stepInvalid}
+        >
+          {m.isPending ? (
+            <Loader2
+              className="animate-spin motion-reduce:animate-none"
+              aria-hidden
+            />
+          ) : (
+            <RotateCcw aria-hidden />
+          )}
           Kill and restart
         </Button>
       </div>
       <div aria-live="polite">
-        {m.isPending && <p className="text-xs text-fg-muted">Running two subprocesses; this can take a while.</p>}
+        {m.isPending && (
+          <p className="text-xs text-fg-muted">
+            Running two subprocesses; this can take a while.
+          </p>
+        )}
         {m.isError && <ErrorState error={m.error} />}
         {m.data && <RestartResult r={m.data} />}
       </div>

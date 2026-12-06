@@ -1,10 +1,10 @@
 {
- "approved": true,
- "job_store": "job-641ee4fbda",
- "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
- "action_id": "*",
- "approved_by": "human (web session)",
- "channel": "web",
- "simulated_human": false,
- "event_seq": 1
+  "approved": true,
+  "job_store": "job-641ee4fbda",
+  "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+  "action_id": "*",
+  "approved_by": "human (web session)",
+  "channel": "web",
+  "simulated_human": false,
+  "event_seq": 1
 }

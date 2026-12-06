@@ -12,7 +12,8 @@ interface MetaLogin {
  */
 export function useSessionBlock(replay: boolean): string | null | undefined {
   const meta = useMeta();
-  if (replay) return "Replay mode: this is a recording, not a live backend. Nobody can log in or approve from a replay.";
+  if (replay)
+    return "Replay mode: this is a recording, not a live backend. Nobody can log in or approve from a replay.";
   if (meta.isLoading) return undefined;
   return null;
 }

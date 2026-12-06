@@ -1,306 +1,304 @@
 {
- "job_id": "replay-chase",
- "text": "Chase every submittal more than a week late",
- "objective": "chase",
- "status": "done",
- "step": 21,
- "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
- "program": {
-  "job_id": "job-641ee4fbda",
-  "raw_text": "Chase every submittal more than a week late",
+  "job_id": "replay-chase",
+  "text": "Chase every submittal more than a week late",
   "objective": "chase",
-  "constraints": [
-   {
-    "type": "contact_policy",
-    "rule": "all_overdue",
-    "overdue_days": 7
-   },
-   {
-    "type": "approval_required",
-    "action_kind": "send_email"
-   }
+  "status": "done",
+  "step": 21,
+  "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+  "program": {
+    "job_id": "job-641ee4fbda",
+    "raw_text": "Chase every submittal more than a week late",
+    "objective": "chase",
+    "constraints": [
+      {
+        "type": "contact_policy",
+        "rule": "all_overdue",
+        "overdue_days": 7
+      },
+      {
+        "type": "approval_required",
+        "action_kind": "send_email"
+      }
+    ],
+    "confidence": 1.0,
+    "compiler": "rules",
+    "sub_jobs": []
+  },
+  "steps": [
+    {
+      "n": 2,
+      "step": 1,
+      "kind": "init",
+      "detail": {
+        "submittals": 10,
+        "today": 0
+      }
+    },
+    {
+      "n": 3,
+      "step": 2,
+      "kind": "assess_risk",
+      "detail": {
+        "activities": 28,
+        "error": null
+      }
+    },
+    {
+      "n": 4,
+      "step": 3,
+      "kind": "plan",
+      "detail": {
+        "chases": [
+          "chase:SUB-SWGR-SD",
+          "chase:SUB-SWGR-CS",
+          "chase:SUB-XFMR",
+          "chase:SUB-BUSWAY",
+          "chase:SUB-TRAY",
+          "chase:SUB-LIGHT",
+          "chase:SUB-FA"
+        ],
+        "invalidated_approvals": [],
+        "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+        "previous_hash": null,
+        "why": "initial plan"
+      }
+    },
+    {
+      "n": 7,
+      "step": 4,
+      "kind": "ingest_event",
+      "detail": {
+        "action_id": "*",
+        "approval": "active",
+        "kind": "approval_given",
+        "seq": 1
+      }
+    },
+    {
+      "n": 8,
+      "step": 5,
+      "kind": "ingest_event",
+      "detail": {
+        "kind": "email_received",
+        "replans": true,
+        "seq": 2,
+        "submittals": ["SUB-SWGR-CS"]
+      }
+    },
+    {
+      "n": 9,
+      "step": 6,
+      "kind": "plan",
+      "detail": {
+        "chases": [
+          "chase:SUB-SWGR-SD",
+          "chase:SUB-SWGR-CS",
+          "chase:SUB-XFMR",
+          "chase:SUB-BUSWAY",
+          "chase:SUB-TRAY",
+          "chase:SUB-LIGHT",
+          "chase:SUB-FA"
+        ],
+        "invalidated_approvals": [
+          [
+            "*",
+            "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7"
+          ]
+        ],
+        "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+        "previous_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+        "why": "email_received (seq 2) about SUB-SWGR-CS"
+      }
+    },
+    {
+      "n": 12,
+      "step": 7,
+      "kind": "ingest_event",
+      "detail": {
+        "action_id": "*",
+        "approval": "active",
+        "kind": "approval_given",
+        "seq": 3
+      }
+    },
+    {
+      "n": 13,
+      "step": 8,
+      "kind": "send_intent",
+      "detail": {
+        "action_id": "chase:SUB-SWGR-SD",
+        "approved_by": "simulated human (replay recorder; scripted, not a person)",
+        "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+        "to": "submittals@northbridge-switchgear.example"
+      }
+    },
+    {
+      "n": 14,
+      "step": 9,
+      "kind": "send_delivered",
+      "detail": {
+        "action_id": "chase:SUB-SWGR-SD",
+        "outcome": "delivered",
+        "to": "submittals@northbridge-switchgear.example"
+      }
+    },
+    {
+      "n": 15,
+      "step": 10,
+      "kind": "send_intent",
+      "detail": {
+        "action_id": "chase:SUB-SWGR-CS",
+        "approved_by": "simulated human (replay recorder; scripted, not a person)",
+        "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+        "to": "submittals@northbridge-switchgear.example"
+      }
+    },
+    {
+      "n": 16,
+      "step": 11,
+      "kind": "send_delivered",
+      "detail": {
+        "action_id": "chase:SUB-SWGR-CS",
+        "outcome": "delivered",
+        "to": "submittals@northbridge-switchgear.example"
+      }
+    },
+    {
+      "n": 17,
+      "step": 12,
+      "kind": "send_intent",
+      "detail": {
+        "action_id": "chase:SUB-XFMR",
+        "approved_by": "simulated human (replay recorder; scripted, not a person)",
+        "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+        "to": "orders@kestrel-transformers.example"
+      }
+    },
+    {
+      "n": 18,
+      "step": 13,
+      "kind": "send_delivered",
+      "detail": {
+        "action_id": "chase:SUB-XFMR",
+        "outcome": "delivered",
+        "to": "orders@kestrel-transformers.example"
+      }
+    },
+    {
+      "n": 19,
+      "step": 14,
+      "kind": "send_intent",
+      "detail": {
+        "action_id": "chase:SUB-BUSWAY",
+        "approved_by": "simulated human (replay recorder; scripted, not a person)",
+        "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+        "to": "submittals@corvane-busway.example"
+      }
+    },
+    {
+      "n": 20,
+      "step": 15,
+      "kind": "send_delivered",
+      "detail": {
+        "action_id": "chase:SUB-BUSWAY",
+        "outcome": "delivered",
+        "to": "submittals@corvane-busway.example"
+      }
+    },
+    {
+      "n": 21,
+      "step": 16,
+      "kind": "send_intent",
+      "detail": {
+        "action_id": "chase:SUB-TRAY",
+        "approved_by": "simulated human (replay recorder; scripted, not a person)",
+        "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+        "to": "docs@linfield-tray.example"
+      }
+    },
+    {
+      "n": 22,
+      "step": 17,
+      "kind": "send_delivered",
+      "detail": {
+        "action_id": "chase:SUB-TRAY",
+        "outcome": "delivered",
+        "to": "docs@linfield-tray.example"
+      }
+    },
+    {
+      "n": 23,
+      "step": 18,
+      "kind": "send_intent",
+      "detail": {
+        "action_id": "chase:SUB-LIGHT",
+        "approved_by": "simulated human (replay recorder; scripted, not a person)",
+        "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+        "to": "submittals@brightmoor-lighting.example"
+      }
+    },
+    {
+      "n": 24,
+      "step": 19,
+      "kind": "send_delivered",
+      "detail": {
+        "action_id": "chase:SUB-LIGHT",
+        "outcome": "delivered",
+        "to": "submittals@brightmoor-lighting.example"
+      }
+    },
+    {
+      "n": 25,
+      "step": 20,
+      "kind": "send_intent",
+      "detail": {
+        "action_id": "chase:SUB-FA",
+        "approved_by": "simulated human (replay recorder; scripted, not a person)",
+        "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+        "to": "projects@sentra-safety.example"
+      }
+    },
+    {
+      "n": 26,
+      "step": 21,
+      "kind": "send_delivered",
+      "detail": {
+        "action_id": "chase:SUB-FA",
+        "outcome": "delivered",
+        "to": "projects@sentra-safety.example"
+      }
+    }
   ],
-  "confidence": 1.0,
-  "compiler": "rules",
-  "sub_jobs": []
- },
- "steps": [
-  {
-   "n": 2,
-   "step": 1,
-   "kind": "init",
-   "detail": {
-    "submittals": 10,
-    "today": 0
-   }
-  },
-  {
-   "n": 3,
-   "step": 2,
-   "kind": "assess_risk",
-   "detail": {
-    "activities": 28,
-    "error": null
-   }
-  },
-  {
-   "n": 4,
-   "step": 3,
-   "kind": "plan",
-   "detail": {
-    "chases": [
-     "chase:SUB-SWGR-SD",
-     "chase:SUB-SWGR-CS",
-     "chase:SUB-XFMR",
-     "chase:SUB-BUSWAY",
-     "chase:SUB-TRAY",
-     "chase:SUB-LIGHT",
-     "chase:SUB-FA"
-    ],
-    "invalidated_approvals": [],
-    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-    "previous_hash": null,
-    "why": "initial plan"
-   }
-  },
-  {
-   "n": 7,
-   "step": 4,
-   "kind": "ingest_event",
-   "detail": {
-    "action_id": "*",
-    "approval": "active",
-    "kind": "approval_given",
-    "seq": 1
-   }
-  },
-  {
-   "n": 8,
-   "step": 5,
-   "kind": "ingest_event",
-   "detail": {
-    "kind": "email_received",
-    "replans": true,
-    "seq": 2,
-    "submittals": [
-     "SUB-SWGR-CS"
-    ]
-   }
-  },
-  {
-   "n": 9,
-   "step": 6,
-   "kind": "plan",
-   "detail": {
-    "chases": [
-     "chase:SUB-SWGR-SD",
-     "chase:SUB-SWGR-CS",
-     "chase:SUB-XFMR",
-     "chase:SUB-BUSWAY",
-     "chase:SUB-TRAY",
-     "chase:SUB-LIGHT",
-     "chase:SUB-FA"
-    ],
-    "invalidated_approvals": [
-     [
-      "*",
-      "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7"
-     ]
-    ],
-    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-    "previous_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-    "why": "email_received (seq 2) about SUB-SWGR-CS"
-   }
-  },
-  {
-   "n": 12,
-   "step": 7,
-   "kind": "ingest_event",
-   "detail": {
-    "action_id": "*",
-    "approval": "active",
-    "kind": "approval_given",
-    "seq": 3
-   }
-  },
-  {
-   "n": 13,
-   "step": 8,
-   "kind": "send_intent",
-   "detail": {
-    "action_id": "chase:SUB-SWGR-SD",
-    "approved_by": "simulated human (replay recorder; scripted, not a person)",
-    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-    "to": "submittals@northbridge-switchgear.example"
-   }
-  },
-  {
-   "n": 14,
-   "step": 9,
-   "kind": "send_delivered",
-   "detail": {
-    "action_id": "chase:SUB-SWGR-SD",
-    "outcome": "delivered",
-    "to": "submittals@northbridge-switchgear.example"
-   }
-  },
-  {
-   "n": 15,
-   "step": 10,
-   "kind": "send_intent",
-   "detail": {
-    "action_id": "chase:SUB-SWGR-CS",
-    "approved_by": "simulated human (replay recorder; scripted, not a person)",
-    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-    "to": "submittals@northbridge-switchgear.example"
-   }
-  },
-  {
-   "n": 16,
-   "step": 11,
-   "kind": "send_delivered",
-   "detail": {
-    "action_id": "chase:SUB-SWGR-CS",
-    "outcome": "delivered",
-    "to": "submittals@northbridge-switchgear.example"
-   }
-  },
-  {
-   "n": 17,
-   "step": 12,
-   "kind": "send_intent",
-   "detail": {
-    "action_id": "chase:SUB-XFMR",
-    "approved_by": "simulated human (replay recorder; scripted, not a person)",
-    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-    "to": "orders@kestrel-transformers.example"
-   }
-  },
-  {
-   "n": 18,
-   "step": 13,
-   "kind": "send_delivered",
-   "detail": {
-    "action_id": "chase:SUB-XFMR",
-    "outcome": "delivered",
-    "to": "orders@kestrel-transformers.example"
-   }
-  },
-  {
-   "n": 19,
-   "step": 14,
-   "kind": "send_intent",
-   "detail": {
-    "action_id": "chase:SUB-BUSWAY",
-    "approved_by": "simulated human (replay recorder; scripted, not a person)",
-    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-    "to": "submittals@corvane-busway.example"
-   }
-  },
-  {
-   "n": 20,
-   "step": 15,
-   "kind": "send_delivered",
-   "detail": {
-    "action_id": "chase:SUB-BUSWAY",
-    "outcome": "delivered",
-    "to": "submittals@corvane-busway.example"
-   }
-  },
-  {
-   "n": 21,
-   "step": 16,
-   "kind": "send_intent",
-   "detail": {
-    "action_id": "chase:SUB-TRAY",
-    "approved_by": "simulated human (replay recorder; scripted, not a person)",
-    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-    "to": "docs@linfield-tray.example"
-   }
-  },
-  {
-   "n": 22,
-   "step": 17,
-   "kind": "send_delivered",
-   "detail": {
-    "action_id": "chase:SUB-TRAY",
-    "outcome": "delivered",
-    "to": "docs@linfield-tray.example"
-   }
-  },
-  {
-   "n": 23,
-   "step": 18,
-   "kind": "send_intent",
-   "detail": {
-    "action_id": "chase:SUB-LIGHT",
-    "approved_by": "simulated human (replay recorder; scripted, not a person)",
-    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-    "to": "submittals@brightmoor-lighting.example"
-   }
-  },
-  {
-   "n": 24,
-   "step": 19,
-   "kind": "send_delivered",
-   "detail": {
-    "action_id": "chase:SUB-LIGHT",
-    "outcome": "delivered",
-    "to": "submittals@brightmoor-lighting.example"
-   }
-  },
-  {
-   "n": 25,
-   "step": 20,
-   "kind": "send_intent",
-   "detail": {
-    "action_id": "chase:SUB-FA",
-    "approved_by": "simulated human (replay recorder; scripted, not a person)",
-    "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
-    "to": "projects@sentra-safety.example"
-   }
-  },
-  {
-   "n": 26,
-   "step": 21,
-   "kind": "send_delivered",
-   "detail": {
-    "action_id": "chase:SUB-FA",
-    "outcome": "delivered",
-    "to": "projects@sentra-safety.example"
-   }
-  }
- ],
- "specialist_calls": [],
- "pending_approval": null,
- "invalidated_approvals": [
-  {
-   "action_id": "*",
-   "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-   "approved_by": "simulated human (replay recorder; scripted, not a person)",
-   "day": 0,
-   "reason": "plan changed: email_received (seq 2) about SUB-SWGR-CS",
-   "channel": "cli:simulated"
-  }
- ],
- "rejected_approvals": [],
- "updated_at": "2026-12-06T18:03:56+00:00",
- "created_at": "2026-12-06T18:03:55+00:00",
- "project_path": "demo/project_alpha/project.json",
- "backend": "sqlite",
- "needs_human": false,
- "reason": null,
- "checks": [
-  {
-   "check": "contact_policy",
-   "detail": "7 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)",
-   "passed": true
-  },
-  {
-   "check": "approval_required",
-   "detail": "all 7 sent message(s) had an approval bound to their plan hash",
-   "passed": true
-  }
- ],
- "envelope": null
+  "specialist_calls": [],
+  "pending_approval": null,
+  "invalidated_approvals": [
+    {
+      "action_id": "*",
+      "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+      "approved_by": "simulated human (replay recorder; scripted, not a person)",
+      "day": 0,
+      "reason": "plan changed: email_received (seq 2) about SUB-SWGR-CS",
+      "channel": "cli:simulated"
+    }
+  ],
+  "rejected_approvals": [],
+  "updated_at": "2026-12-06T18:03:56+00:00",
+  "created_at": "2026-12-06T18:03:55+00:00",
+  "project_path": "demo/project_alpha/project.json",
+  "backend": "sqlite",
+  "needs_human": false,
+  "reason": null,
+  "checks": [
+    {
+      "check": "contact_policy",
+      "detail": "7 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)",
+      "passed": true
+    },
+    {
+      "check": "approval_required",
+      "detail": "all 7 sent message(s) had an approval bound to their plan hash",
+      "passed": true
+    }
+  ],
+  "envelope": null
 }

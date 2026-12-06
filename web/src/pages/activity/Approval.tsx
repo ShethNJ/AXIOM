@@ -10,13 +10,21 @@ import { Label } from "@/components/ui/label";
 import { Num } from "@/components/Num";
 import { Term } from "@/components/Term";
 import { DataTable, Hash } from "@/pages/workspace/common/bits";
-import { jobKeys, type ApprovalRecord, type ApproveOut, type PendingApproval } from "@/pages/workspace/jobsApi";
-import { DispatchPanel } from "./Dispatch";
+import {
+  jobKeys,
+  type ApprovalRecord,
+  type ApproveOut,
+  type PendingApproval,
+} from "@/pages/workspace/jobsApi";
 
 /** How many leading characters of the plan hash a human types (cpath/api.py ApproveIn.plan_hash_prefix). */
 export const PREFIX_LEN = 8;
 
-function errorView(err: unknown): { title: string; body: string; current?: string } {
+function errorView(err: unknown): {
+  title: string;
+  body: string;
+  current?: string;
+} {
   if (err instanceof ApiError) {
     const d = err.detail;
     const reason =
@@ -26,30 +34,48 @@ function errorView(err: unknown): { title: string; body: string; current?: strin
           ? String((d as { reason: unknown }).reason)
           : JSON.stringify(d);
     const current =
-      d && typeof d === "object" && "current_plan_hash" in d ? String((d as { current_plan_hash: unknown }).current_plan_hash) : undefined;
+      d && typeof d === "object" && "current_plan_hash" in d
+        ? String((d as { current_plan_hash: unknown }).current_plan_hash)
+        : undefined;
     if (err.status === 401)
-      return { title: "HTTP 401: no human session", body: `${reason}. Log in with the one-time token above, then approve.` };
+      return {
+        title: "HTTP 401: no human session",
+        body: `${reason}. Log in with the one-time token above, then approve.`,
+      };
     if (err.status === 403)
       return {
         title: "HTTP 403: refused",
         body: `${reason}. If the page was reloaded after logging in, its in-memory CSRF value is gone: log out and log in again with a new token.`,
       };
-    if (err.status === 409) return { title: "HTTP 409: plan changed or nothing to approve", body: reason, current };
+    if (err.status === 409)
+      return {
+        title: "HTTP 409: plan changed or nothing to approve",
+        body: reason,
+        current,
+      };
     return { title: `HTTP ${err.status}`, body: reason };
   }
-  return { title: "Approval failed", body: err instanceof Error ? err.message : String(err) };
+  return {
+    title: "Approval failed",
+    body: err instanceof Error ? err.message : String(err),
+  };
 }
 
 function PlanDiffView({ p }: { p: PendingApproval }) {
   const d = p.plan_diff;
-  if (!d) return <p className="text-xs text-fg-muted">No plan diff recorded.</p>;
+  if (!d)
+    return <p className="text-xs text-fg-muted">No plan diff recorded.</p>;
   return (
     <div className="flex flex-col gap-2 text-xs">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-fg-muted">from</span> <Hash value={d.from_hash} />
         <span className="text-fg-muted">to</span> <Hash value={d.to_hash} />
       </div>
-      {d.from_hash === null && <p className="text-fg-muted">First plan of this job: every action is new.</p>}
+      {d.from_hash === null && (
+        <p className="text-fg-muted">
+          First plan of this job: every action is new.
+        </p>
+      )}
       {(["added", "removed"] as const).map((k) =>
         d[k].length ? (
           <div key={k}>
@@ -57,7 +83,11 @@ function PlanDiffView({ p }: { p: PendingApproval }) {
               {k === "added" ? "Added" : "Removed"} ({d[k].length}):{" "}
             </span>
             {d[k].map((a) => (
-              <Badge key={a} variant={k === "added" ? "accent" : "danger"} className="mr-1 normal-case font-mono">
+              <Badge
+                key={a}
+                variant={k === "added" ? "accent" : "danger"}
+                className="mr-1 normal-case font-mono"
+              >
                 {a}
               </Badge>
             ))}
@@ -65,9 +95,13 @@ function PlanDiffView({ p }: { p: PendingApproval }) {
         ) : null,
       )}
       {d.changed.map((c) => (
-        <div key={c.action_id} className="rounded-md border border-border px-2 py-1.5">
+        <div
+          key={c.action_id}
+          className="rounded-md border border-border px-2 py-1.5"
+        >
           <div className="font-medium">
-            Changed <code className="font-mono">{c.action_id}</code>: {c.fields.join(", ")}
+            Changed <code className="font-mono">{c.action_id}</code>:{" "}
+            {c.fields.join(", ")}
           </div>
           {c.body_diff.length > 0 && (
             <pre className="mt-1 overflow-x-auto font-mono text-2xs leading-relaxed">
@@ -112,7 +146,8 @@ export function ApprovalPanel({
   const qc = useQueryClient();
   const [prefix, setPrefix] = useState("");
   const approve = useMutation({
-    mutationFn: (p: string) => humanSession.approve(jobId, p) as Promise<ApproveOut>,
+    mutationFn: (p: string) =>
+      humanSession.approve(jobId, p) as Promise<ApproveOut>,
     onSettled: () => {
       void qc.invalidateQueries({ queryKey: jobKeys.detail(jobId) });
       void qc.invalidateQueries({ queryKey: jobKeys.all() });
@@ -157,8 +192,10 @@ export function ApprovalPanel({
             </div>
             <Hash value={pending.plan_hash} full className="text-sm" />
             <p className="text-xs text-fg-muted">
-              The hash covers the program, every message below, lever prices, the facts the plan depends on and the belief version. If any
-              of that changes, this approval no longer applies and the plan must be reviewed again.
+              The hash covers the program, every message below, lever prices,
+              the facts the plan depends on and the belief version. If any of
+              that changes, this approval no longer applies and the plan must be
+              reviewed again.
             </p>
           </div>
           <PlanDiffView p={pending} />
@@ -168,18 +205,25 @@ export function ApprovalPanel({
             </div>
             <ul className="flex flex-col gap-1.5">
               {pending.actions.map((a) => (
-                <li key={a.action_id} className="rounded-md border border-border px-3 py-2 text-xs">
+                <li
+                  key={a.action_id}
+                  className="rounded-md border border-border px-3 py-2 text-xs"
+                >
                   <div className="flex flex-wrap items-center gap-2">
                     <code className="font-mono font-medium">{a.action_id}</code>
                     {a.to && <span className="text-fg-muted">to {a.to}</span>}
                   </div>
-                  {a.subject && <div className="mt-0.5 font-medium">{a.subject}</div>}
+                  {a.subject && (
+                    <div className="mt-0.5 font-medium">{a.subject}</div>
+                  )}
                   {a.body && (
                     <details className="mt-1">
                       <summary className="cursor-pointer text-fg-muted focus-visible:outline-2 focus-visible:outline-ring">
                         Message body
                       </summary>
-                      <pre className="mt-1 whitespace-pre-wrap font-sans text-xs">{a.body}</pre>
+                      <pre className="mt-1 whitespace-pre-wrap font-sans text-xs">
+                        {a.body}
+                      </pre>
                     </details>
                   )}
                 </li>
@@ -191,7 +235,9 @@ export function ApprovalPanel({
             className="flex flex-col gap-2 rounded-md border border-border-strong px-3 py-3"
             aria-label="Approve plan"
           >
-            <Label htmlFor={`${id}-prefix`}>Type the first {PREFIX_LEN} characters of the plan hash to approve</Label>
+            <Label htmlFor={`${id}-prefix`}>
+              Type the first {PREFIX_LEN} characters of the plan hash to approve
+            </Label>
             <div className="flex flex-wrap gap-2">
               <Input
                 id={`${id}-prefix`}
@@ -205,19 +251,40 @@ export function ApprovalPanel({
                 aria-describedby={`${id}-why`}
                 aria-invalid={typed.length > 0 && !matches ? true : undefined}
               />
-              <Button type="submit" variant="accent" disabled={!matches || !canApprove || !!blockedReason || approve.isPending}>
+              <Button
+                type="submit"
+                variant="accent"
+                disabled={
+                  !matches ||
+                  !canApprove ||
+                  !!blockedReason ||
+                  approve.isPending
+                }
+              >
                 {approve.isPending ? (
-                  <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden />
+                  <Loader2
+                    className="animate-spin motion-reduce:animate-none"
+                    aria-hidden
+                  />
                 ) : (
                   <CheckCheck aria-hidden />
                 )}
                 Approve plan
               </Button>
             </div>
-            <p id={`${id}-why`} className="text-xs text-fg-muted" data-testid="approve-why">
-              {why ?? "Prefix matches. Approving records a signed approval event and resumes the job."}
+            <p
+              id={`${id}-why`}
+              className="text-xs text-fg-muted"
+              data-testid="approve-why"
+            >
+              {why ??
+                "Prefix matches. Approving records a signed approval event and resumes the job."}
             </p>
-            {pending.how_to_approve && <p className="text-2xs text-fg-subtle">CLI alternative: {pending.how_to_approve}</p>}
+            {pending.how_to_approve && (
+              <p className="text-2xs text-fg-subtle">
+                CLI alternative: {pending.how_to_approve}
+              </p>
+            )}
           </form>
         </>
       )}
@@ -243,30 +310,53 @@ export function ApprovalPanel({
             data-testid="approve-ok"
           >
             <div className="font-medium text-success">
-              Approved: plan <Hash value={approve.data.plan_hash} /> (action {approve.data.action_id})
+              Approved: plan <Hash value={approve.data.plan_hash} /> (action{" "}
+              {approve.data.action_id})
             </div>
             <div>
               by {approve.data.approved_by} via {approve.data.channel}
               {approve.data.event_seq !== undefined && (
                 <>
-                  ; event seq <Num value={approve.data.event_seq} unit="count" source="approve.event_seq" />
+                  ; event seq{" "}
+                  <Num
+                    value={approve.data.event_seq}
+                    unit="count"
+                    source="approve.event_seq"
+                  />
                 </>
               )}
               {approve.data.simulated_human ? " (simulated human)" : ""}
             </div>
           </div>
         )}
-        {approve.data?.dispatch === "pending" && <DispatchPanel jobId={jobId} blockedReason={blockedReason} />}
+        {approve.data?.dispatch === "pending" && (
+          <p className="mt-2 text-xs text-fg-muted">
+            Recorded, not yet sent: dispatch it from "Approved, awaiting
+            dispatch" above.
+          </p>
+        )}
       </div>
     </div>
   );
 }
 
-export function ApprovalRecords({ rows, kind, source }: { rows: ApprovalRecord[]; kind: "invalidated" | "rejected"; source: string }) {
+export function ApprovalRecords({
+  rows,
+  kind,
+  source,
+}: {
+  rows: ApprovalRecord[];
+  kind: "invalidated" | "rejected";
+  source: string;
+}) {
   if (!rows.length) {
     return (
       <EmptyState
-        title={kind === "invalidated" ? "No invalidated approvals" : "No rejected approvals"}
+        title={
+          kind === "invalidated"
+            ? "No invalidated approvals"
+            : "No rejected approvals"
+        }
         reason={
           kind === "invalidated"
             ? "No approval of this job was made stale by a plan change."
