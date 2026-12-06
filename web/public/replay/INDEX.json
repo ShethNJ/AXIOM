@@ -1,8 +1,8 @@
 {
  "meta": {
   "mode": "replay",
-  "commit": "fb13d8c",
-  "recorded_at": "2026-12-06T18:28:40+00:00"
+  "commit": "27de774",
+  "recorded_at": "2026-12-06T18:29:12+00:00"
  },
  "mapping": "GET <path> -> <path without the leading /api/>.json (so /api/envelopes/risk -> envelopes/risk.json, /api/jobs/<id>/events -> jobs/<id>/events.json, /api/openapi.json -> openapi.json); POST <path> #i -> posts/<path without /api/>/<i>.json, matched on its exact request body; manifest.json lists every file explicitly",
  "simulated_approvals": "the chase job's approvals in these fixtures were given in-process by a SIMULATED human (channel cli:simulated), as in the demo, through the same staging path as POST /api/jobs/{id}/approve (record now, dispatch on POST /api/jobs/{id}/advance); the approve endpoint is never recorded and replay mode refuses to approve or advance",

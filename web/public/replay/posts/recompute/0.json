@@ -1,6 +1,6 @@
 {
  "diagnose": {
-  "run_id": "01b596f3e647",
+  "run_id": "f9ef164049f5",
   "analyzer": "diagnose",
   "result": {
    "milestones": [
@@ -805,7 +805,7 @@
   "specialist_calls": []
  },
  "recover": {
-  "run_id": "2f800a99caf5",
+  "run_id": "6dedd7a13c22",
   "analyzer": "recover",
   "result": {
    "milestone_id": "ENERGIZE-H2",
@@ -2148,7 +2148,7 @@
   "specialist_calls": []
  },
  "risk": {
-  "run_id": "780768133ef2",
+  "run_id": "1c8e714568df",
   "analyzer": "risk",
   "result": {
    "label": "modeled",
@@ -2859,7 +2859,7 @@
   "specialist_calls": []
  },
  "ask": {
-  "run_id": "2d9272b2f183",
+  "run_id": "b1a8e41da364",
   "analyzer": "ask",
   "result": {
    "milestone_id": "ENERGIZE-H2",
@@ -3310,7 +3310,7 @@
   "specialist_calls": []
  },
  "verify": {
-  "run_id": "6edad2d0cc38",
+  "run_id": "b32ee62b8732",
   "analyzer": "verify",
   "result": {
    "status": "ok",
@@ -4911,7 +4911,7 @@
   "specialist_calls": []
  },
  "evidence": {
-  "run_id": "7f490eb470e5",
+  "run_id": "aab866500933",
   "analyzer": "evidence",
   "result": {
    "summary": {
@@ -4984,7 +4984,7 @@
        "by": "value_roundtrip",
        "day": -1,
        "cost_usd": 0.0,
-       "note": "span '03/04' parses to {('2027-04-03', '2027-04-03'), ('2027-03-04', '2027-03-04')}"
+       "note": "span '03/04' parses to {('2027-03-04', '2027-03-04'), ('2027-04-03', '2027-04-03')}"
       },
       {
        "level": "code",

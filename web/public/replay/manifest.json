@@ -1,8 +1,8 @@
 {
  "meta": {
   "mode": "replay",
-  "commit": "fb13d8c",
-  "recorded_at": "2026-12-06T18:28:40+00:00"
+  "commit": "27de774",
+  "recorded_at": "2026-12-06T18:29:12+00:00"
  },
  "gets": {
   "/api/meta": "meta.json",

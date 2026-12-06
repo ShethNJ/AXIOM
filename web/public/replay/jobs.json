@@ -4,13 +4,13 @@
   "text": "Recover ENERGIZE-H2 by day 95 at minimum cost",
   "objective": "min_cost",
   "status": "done",
-  "updated_at": "2026-12-06T18:28:56+00:00"
+  "updated_at": "2026-12-06T18:29:24+00:00"
  },
  {
   "job_id": "replay-chase",
   "text": "Chase every submittal more than a week late",
   "objective": "chase",
   "status": "done",
-  "updated_at": "2026-12-06T18:28:51+00:00"
+  "updated_at": "2026-12-06T18:29:19+00:00"
  }
 ]
