@@ -164,7 +164,7 @@
       "price_in": 0.0,
       "price_out": 0.0,
       "price_estimated": false,
-      "_note": "ask every question at the first epoch, then act; defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+      "_note": "C5: cpath.engine.policies 'chase-all' (ask every question on the first decision day, then the shared act rule)"
     },
     "baseline-most-uncertain-first": {
       "kind": "system",
@@ -175,7 +175,7 @@
       "price_in": 0.0,
       "price_out": 0.0,
       "price_estimated": false,
-      "_note": "ask one question at a time, highest posterior entropy first; defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+      "_note": "C5: cpath.engine.policies 'most-uncertain-first'"
     },
     "baseline-critical-path-first": {
       "kind": "system",
@@ -186,7 +186,7 @@
       "price_in": 0.0,
       "price_out": 0.0,
       "price_estimated": false,
-      "_note": "ask one question at a time, lowest nominal total float first; defined per suite in suite.systems (rows are 'n/a' where a suite does not define it)"
+      "_note": "C5: cpath.engine.policies 'critical-path-first'"
     },
     "baseline-greedy-one-step": {
       "kind": "system",
@@ -253,6 +253,28 @@
       "price_out": 0.0,
       "price_estimated": false,
       "_note": "returns the hidden brute-force answer; a sanity ceiling, must score 100%"
+    },
+    "ablation-one-step": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C5: cpath.engine.policies 'greedy-net-voi' (production one-step rule, -two-step lookahead)"
+    },
+    "policy-two-step": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C5: cpath.engine.policies 'two-step' (first action of the two-step lookahead)"
     }
   }
 }

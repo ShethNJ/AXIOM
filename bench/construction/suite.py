@@ -288,6 +288,9 @@ from bench.construction import c4 as _c4, c5 as _c5, c6 as _c6  # noqa: E402  (t
 SUITE_C4 = registry.register_suite(_c4.C4Suite("c4"))
 SUITE_C5 = registry.register_suite(_c5.C5Suite("c5"))
 SUITE_C6 = registry.register_suite(_c6.C6Suite("c6"))
-SUITE_C2 = registry.register_suite(PendingSuite("c2", "wC (evidence compiler)"))
+SUITE_C2 = registry.register_suite(PendingSuite(
+    "c2", "a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)"))
 SUITE_C7 = registry.register_suite(PendingSuite("c7", "wF (job language / composed jobs)"))
-SUITE_C8 = registry.register_suite(PendingSuite("c8", "wC / wF (decision-critical verification)"))
+SUITE_C8 = registry.register_suite(PendingSuite(
+    "c8", "a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; "
+          "generator not built in wave 2c)"))

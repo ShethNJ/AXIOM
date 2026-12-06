@@ -7,16 +7,20 @@ model, which differs from the agent's model on misspecified-prior items). regret
 agent's model with the same observations, actions and timing. exact_regret_usd = exact expectation over every
 world x signal combination when that enumeration has <= EXACT_CAP worlds.
 
-Systems (register more with `register_policy(system_id, factory, description)`, e.g. cpath/engine/policies.py
-policies once they merge; until then the baselines are STAND-INS from gen.simulator / gen.expectimax):
-  criticalpath-v5            production one-step rule: cpath.engine.voi.rank_questions on gen.simulator.public_view
-  ablation-no-voi            the same production rule with every question hidden (never asks)
-  ablation-no-reservations   the same production rule with every reservation option hidden
-  criticalpath-v3            deterministic: on the first decision day buy the recover-analyzer plan for the NOMINAL
-                             schedule; never asks or reserves
-  baseline-act-now / -chase-all / -most-uncertain-first / -critical-path-first   gen.simulator stand-ins
-  baseline-greedy-one-step   gen.expectimax.GreedyOneStep (independent one-step reference)
-  reference-policy           gen.expectimax.ExpectimaxPolicy (regret 0 by construction; sanity row)
+Systems (register more with `register_policy(system_id, factory, description)`). Production policies are
+cpath.engine.policies.POLICIES run through gen.simulator.view_policy (memoised per observation; they are
+deterministic functions of the public view):
+  criticalpath-v5               'ours' (production decision)
+  ablation-one-step             'greedy-net-voi' (-two-step lookahead)
+  policy-two-step               'two-step'
+  ablation-no-voi               'ours' with every question hidden (never asks)
+  ablation-no-reservations      'ours' with every reservation option hidden
+  baseline-chase-all / -most-uncertain-first / -critical-path-first   the production heuristic askers
+  criticalpath-v3               deterministic: on the first decision day buy the recover-analyzer plan for the
+                                NOMINAL schedule; never asks or reserves
+  baseline-act-now              gen.simulator.act_now
+  baseline-greedy-one-step      gen.expectimax.GreedyOneStep (independent one-step reference)
+  reference-policy              gen.expectimax.ExpectimaxPolicy (regret 0 by construction; sanity row)
 correct := regret_usd <= 1.0 and no illegal action and no policy error.
 """
 from __future__ import annotations
@@ -37,20 +41,11 @@ from bench.construction.suite import NO_DIRECT_NOTE, CIBSuite
 
 EXACT_CAP = 3000
 TOL_USD = 1.0
-STAND_IN = "stand-in from gen (until cpath/engine/policies.py merges)"
 
 
 def _state(view: dict) -> ProjectState:
     return ProjectState.model_validate({"project_id": "cib-c5", "name": "CIB C5 (synthetic)",
                                         "day0_date": "2027-01-04", **view["project"]})
-
-
-def _voi_decide(view: dict) -> dict:
-    from cpath.engine import voi
-
-    d = voi.rank_questions(_state(view), view["milestone"], view["delay_cost_per_day"])["decision"]
-    return {"buy": list(d.get("lever_ids_now") or []), "reserve": list(d.get("reserve") or []),
-            "ask": [d["question_id"]] if d.get("question_id") else []}
 
 
 def _hide(view: dict, questions: bool = False, reservations: bool = False) -> dict:
@@ -86,7 +81,7 @@ class _Memo:
             key = json.dumps(obs, sort_keys=True)
             if key not in self.cache:
                 try:
-                    self.cache[key] = self.decide(sim.public_view(instance, obs))
+                    self.cache[key] = sim.view_policy(self.decide)(instance)(obs)
                 except Exception as e:  # noqa: BLE001  a crash is recorded and scored as a failure
                     self.errors.append(f"{type(e).__name__}: {e}"[:300])
                     self.cache[key] = {}
@@ -117,18 +112,39 @@ def _plain(factory):
     return lambda: _P()
 
 
+def _production(name: str) -> Callable[[dict], dict]:
+    from cpath.engine import policies
+
+    return policies.POLICIES[name]
+
+
+def _prod_decide(name: str, questions: bool = False, reservations: bool = False) -> Callable[[dict], dict]:
+    def decide(view: dict) -> dict:
+        v = _hide(view, questions, reservations) if (questions or reservations) else view
+        return _production(name)(v)
+    return decide
+
+
+PROD = "cpath.engine.policies"
 POLICIES: dict[str, tuple[Callable, str]] = {
-    "criticalpath-v5": (_memo_factory(_voi_decide), "production one-step rule (cpath.engine.voi) via public_view"),
-    "ablation-no-voi": (_memo_factory(lambda v: _voi_decide(_hide(v, questions=True))),
-                        "production rule with questions hidden (-VOI)"),
-    "ablation-no-reservations": (_memo_factory(lambda v: _voi_decide(_hide(v, reservations=True))),
-                                 "production rule with reservations hidden (-reservations)"),
+    "criticalpath-v5": (_memo_factory(_prod_decide("ours")),
+                        f"{PROD} 'ours' (production decision: rank_questions one-step, two-step override)"),
+    "ablation-one-step": (_memo_factory(_prod_decide("greedy-net-voi")),
+                          f"{PROD} 'greedy-net-voi' (production one-step rule only: -two-step lookahead)"),
+    "policy-two-step": (_memo_factory(_prod_decide("two-step")), f"{PROD} 'two-step' (lookahead first action)"),
+    "ablation-no-voi": (_memo_factory(_prod_decide("ours", questions=True)),
+                        f"{PROD} 'ours' with every question hidden (-VOI: never asks)"),
+    "ablation-no-reservations": (_memo_factory(_prod_decide("ours", reservations=True)),
+                                 f"{PROD} 'ours' with every reservation option hidden (-reservations)"),
     "criticalpath-v3": (_memo_factory(_v3_decide), "deterministic recover plan on nominal durations at day 0"),
-    "baseline-act-now": (_plain(sim.act_now), f"act now, never ask ({STAND_IN})"),
-    "baseline-chase-all": (_plain(sim.ChaseAll), f"ask everything first ({STAND_IN})"),
-    "baseline-most-uncertain-first": (_plain(sim.MostUncertainFirst), f"highest entropy first ({STAND_IN})"),
-    "baseline-critical-path-first": (_plain(sim.CriticalPathFirst), f"lowest float first ({STAND_IN})"),
-    "baseline-greedy-one-step": (_plain(lambda inst: ex.GreedyOneStep(inst)), "gen.expectimax.GreedyOneStep"),
+    "baseline-chase-all": (_memo_factory(_prod_decide("chase-all")), f"{PROD} 'chase-all' (ask everything first)"),
+    "baseline-most-uncertain-first": (_memo_factory(_prod_decide("most-uncertain-first")),
+                                      f"{PROD} 'most-uncertain-first' (highest posterior entropy first)"),
+    "baseline-critical-path-first": (_memo_factory(_prod_decide("critical-path-first")),
+                                     f"{PROD} 'critical-path-first' (lowest total float first)"),
+    "baseline-act-now": (_plain(sim.act_now), "gen.simulator.act_now (buy the best static set now, never ask)"),
+    "baseline-greedy-one-step": (_plain(lambda inst: ex.GreedyOneStep(inst)),
+                                 "gen.expectimax.GreedyOneStep (independent one-step reference)"),
     "reference-policy": (_plain(ex.expectimax_policy), "gen.expectimax.ExpectimaxPolicy (exact reference)"),
 }
 
@@ -136,20 +152,6 @@ POLICIES: dict[str, tuple[Callable, str]] = {
 def register_policy(system_id: str, factory: Callable, description: str, memo_decide: bool = False) -> None:
     """Add a C5 system: factory(instance) -> policy(obs), or (memo_decide=True) decide(public_view) -> action."""
     POLICIES[system_id] = ((_memo_factory(factory) if memo_decide else _plain(factory)), description)
-
-
-def _try_register_production_policies() -> None:
-    try:
-        from cpath.engine import policies  # noqa: F401  (wE-voi, wave 2c)
-    except Exception:  # noqa: BLE001  not merged yet: stand-ins stay
-        return
-    table = getattr(policies, "POLICIES", None)
-    if isinstance(table, dict):
-        for name, fn in table.items():
-            register_policy(f"policy-{name}", fn, f"cpath.engine.policies.{name}")
-
-
-_try_register_production_policies()
 
 
 class C5Suite(CIBSuite):

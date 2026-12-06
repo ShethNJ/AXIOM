@@ -522,7 +522,7 @@ def _fig_verification(records, fig_dir) -> tuple[Optional[Path], str]:
     rs = [r for r in records if r["suite"] == "cib-c8" and is_scored(r)
           and _num((r.get("metrics") or {}).get("verification_budget"))]
     if not rs:
-        return None, "pending: depends on wC (no scored cib-c8 records)"
+        return None, "pending: depends on the C8 generator (no scored cib-c8 records)"
     col = _colors(sorted({r["model_id"] for r in rs}))
     fig, ax = plt.subplots(figsize=(6.5, 4), dpi=150)
     for m in sorted(col):
