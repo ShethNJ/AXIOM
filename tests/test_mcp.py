@@ -19,3 +19,10 @@ def test_project_path_cannot_escape_repo():
 def test_bad_certificate_is_rejected_not_crashed():
     out = mcp_server.verify_certificate(json.dumps({"kind": "nonsense"}))
     assert out["passed"] is False
+
+
+def test_do_job_tool_is_exposed_and_hands_off_unknown_jobs():
+    server = mcp_server.build_server()
+    assert "do_job" in {t.name for t in asyncio.run(server.list_tools())}
+    out = mcp_server.do_job("Paint the fence green")
+    assert out["needs_human"] is True

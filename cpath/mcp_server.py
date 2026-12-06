@@ -78,11 +78,25 @@ def verify_certificate(certificate_json: str, project_path: str = "") -> dict[st
         return {"check": "verify_certificate", "passed": False, "detail": f"{type(e).__name__}: {e}"}
 
 
+def do_job(job_text: str, project_path: str = "") -> dict[str, Any]:
+    """Run any construction job described in plain English, end to end: compile it to typed constraints,
+    route it to the right engine, check every constraint independently, and return one JSON envelope.
+    If the job is not understood or a check fails, needs_human is true with the reason (never a guess)."""
+    try:
+        from cpath.dispatch import do_job as _do_job
+
+        state = load_project(_resolve_project(project_path))
+        return _do_job(job_text, state).model_dump()
+    except Exception as e:
+        return _needs_human("do_job", f"{type(e).__name__}: {e}")
+
+
 def build_server() -> MCPServer:
     registry.load_plugins()
     server = MCPServer(name="criticalpath", instructions=INSTRUCTIONS, version="0.1.0")
     for name, analyzer in sorted(registry.ANALYZERS.items()):
         server.add_tool(_analyzer_tool(name), name=name, description=analyzer.description)
+    server.add_tool(do_job, name="do_job")
     server.add_tool(compile_job, name="compile_job")
     server.add_tool(verify_certificate, name="verify_certificate")
     try:  # the job runner registers its MCP tools if present (W-B)
