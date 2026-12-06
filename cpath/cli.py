@@ -1,7 +1,10 @@
 """CriticalPath command line: the human's side of the runtime.
 
+    python -m cpath.cli run     "<job text>" [--store NAME] [--project P] [--events FILE.json]
     python -m cpath.cli status  <job_store>
     python -m cpath.cli approve <job_store> <plan_hash> [--approver NAME] [--action-id ID] [--yes] [--no-run]
+    python -m cpath.cli replay  <job_store>
+    python -m cpath.cli ingest  <document.json> [--store NAME] [--job "<job text>"] [--effective-day D]
 
 `approve` is a HUMAN approval channel (the MCP server has none). It shows the plan and the diff against the
 previous plan, then asks you to type the first 8 characters of the plan hash. `--yes` skips the prompt; it
@@ -83,9 +86,72 @@ def cmd_approve(args) -> int:
     return 0
 
 
+def _summary(env: dict) -> None:
+    r = env.get("result") or {}
+    print(f"{env.get('analyzer')}: needs_human={env.get('needs_human')}"
+          + (f" ({env.get('reason')})" if env.get("reason") else ""))
+    for k in ("job_store", "status", "plan_hash", "contacts_made", "summary"):
+        if r.get(k) not in (None, ""):
+            print(f"  {k}: {r[k]}")
+
+
+def cmd_run(args) -> int:
+    from cpath.runtime import service
+
+    events = []
+    if args.events:
+        with open(args.events, encoding="utf-8") as f:
+            events = json.load(f)
+    env = service.run_any(args.job_text, events, args.store or "", args.project or "")
+    if args.json:
+        print(json.dumps(env, indent=1, sort_keys=True, default=str))
+    else:
+        _summary(env)
+    return 0
+
+
+def cmd_replay(args) -> int:
+    from cpath.runtime import service
+
+    rep = service.replay(args.job_store)
+    print(json.dumps({k: v for k, v in rep.items() if k != "differences"}, indent=1, sort_keys=True))
+    for d in rep["differences"]:
+        print(f"  [{d['type']}] #{d['index']}: original={d['original']} replay={d['replay']}")
+    return 0 if rep["faithful"] else 1
+
+
+def cmd_ingest(args) -> int:
+    from cpath.runtime import service
+
+    with open(args.document, encoding="utf-8") as f:
+        doc = json.load(f)
+    out = service.ingest_document(doc, args.store or "", args.job or "", args.project or "", args.effective_day)
+    print(f"{out['doc_id']} ({out['kind']}) concerns {out['submittals'] or 'no known submittal'}")
+    if out.get("job"):
+        _summary(out["job"])
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m cpath.cli", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="run any job described in plain English (chase jobs are durable)")
+    r.add_argument("job_text")
+    r.add_argument("--store", default=None, help="job store name under var/ (default: the job id)")
+    r.add_argument("--project", default=None, help="project .json inside the repo (default: the demo project)")
+    r.add_argument("--events", default=None, help="JSON file: list of {kind, day, payload} input events")
+    r.add_argument("--json", action="store_true", help="print the whole Envelope")
+    r.set_defaults(fn=cmd_run)
+    rp = sub.add_parser("replay", help="re-run a job's event log into a fresh store and diff the action logs")
+    rp.add_argument("job_store")
+    rp.set_defaults(fn=cmd_replay)
+    i = sub.add_parser("ingest", help="ingest a document (schemas.Document JSON) into a chase job")
+    i.add_argument("document")
+    i.add_argument("--store", default=None)
+    i.add_argument("--job", default=None, help="job text (default: the default chase job when --store is given)")
+    i.add_argument("--project", default=None)
+    i.add_argument("--effective-day", type=int, default=None)
+    i.set_defaults(fn=cmd_ingest)
     s = sub.add_parser("status", help="show a job's saved status")
     s.add_argument("job_store")
     s.set_defaults(fn=cmd_status)
@@ -113,7 +179,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     try:
         return args.fn(args)
-    except ServiceError as e:
+    except (ServiceError, OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
 

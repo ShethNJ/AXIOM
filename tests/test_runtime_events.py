@@ -344,3 +344,32 @@ def test_trigger_that_cannot_be_evaluated_fails_closed(state, program, tmp_path)
                 floats_fn=floats_stub).result
     assert r["monitor"][0]["evaluations"][0]["fired"] is None
     assert r["contacts_made"] == 0 and r["invalidated_approvals"]
+
+
+# --------------------------------------------------------------------------- replay
+
+
+def test_replay_reproduces_the_action_log_even_after_crashes(state, program, tmp_path):  # noqa: F811
+    from cpath.runtime.replay import replay_store
+
+    d0 = tmp_path / "base"
+    h = run_job(state, program, [], d0, floats_fn=floats_stub).result["plan_hash"]
+    run_job(state, program, [approve(1, h)], d0, floats_fn=floats_stub)
+    rep = replay_store(d0, state, floats_fn=floats_stub)
+    assert rep["identical"] and rep["faithful"] and rep["mailbox_identical"] and rep["batches"] == [0, 1]
+
+    deliver = [a["step"] for a in action_log(d0) if a["kind"] == "send_delivered"][2]
+    d = tmp_path / "crashed"
+    run_job(state, program, [], d, floats_fn=floats_stub)
+    with pytest.raises(CrashForTest):
+        run_job(state, program, [approve(1, h)], d, floats_fn=floats_stub, crash_before_persist=deliver)
+    with pytest.raises(CrashForTest):
+        run_job(state, program, [approve(1, h)], d, floats_fn=floats_stub, crash_after_step=deliver + 3)
+    run_job(state, program, [approve(1, h)], d, floats_fn=floats_stub)
+    rep = replay_store(d, state, floats_fn=floats_stub)
+    assert rep["faithful"] and not rep["identical"] and rep["mailbox_identical"], rep
+    assert [x["type"] for x in rep["differences"]] == ["provider_outcome"]  # "already_delivered" vs "delivered"
+
+    # a changed project is NOT reproduced: replay reports where it diverges
+    rep = replay_store(d0, with_fact(state, 3), floats_fn=floats_stub)
+    assert not rep["faithful"] and rep["n_unexplained"] >= 1
