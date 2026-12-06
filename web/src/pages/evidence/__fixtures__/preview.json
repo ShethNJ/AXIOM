@@ -1,0 +1,165 @@
+{
+ "document": {
+  "doc_id": "D-SCENE-CS-REPLY",
+  "kind": "email",
+  "sender": "submittals@northbridge-switchgear.example",
+  "sent_day": 0,
+  "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
+  "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
+ },
+ "claims": [
+  {
+   "id": "EV:D-SCENE-CS-REPLY:v1:96-112:date:SUB-SWGR-CS.submittal",
+   "value": {
+    "kind": "date",
+    "date": "2026-12-11",
+    "day": 4,
+    "qualifier": "by"
+   },
+   "source": {
+    "doc_id": "D-SCENE-CS-REPLY",
+    "start": 0,
+    "end": 113,
+    "quote": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026."
+   },
+   "role": "forecast",
+   "authority": "vendor",
+   "confidence": 0.9,
+   "alternatives": [],
+   "subject": "SUB-SWGR-CS.submittal",
+   "attribute": "date",
+   "effective_day": 0,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": [
+    {
+     "level": "code",
+     "verdict": "confirmed",
+     "by": "quote_exact",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": ""
+    },
+    {
+     "level": "code",
+     "verdict": "confirmed",
+     "by": "value_roundtrip",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": "span '11 December 2026' parses to {('2026-12-11', '2026-12-11')}"
+    },
+    {
+     "level": "code",
+     "verdict": "confirmed",
+     "by": "subject_mention",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": "the quote names SUB-SWGR-CS"
+    },
+    {
+     "level": "code",
+     "verdict": "unclear",
+     "by": "role_keyword",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": "default: a date from a vendor / carrier / GC is a forecast unless committed"
+    },
+    {
+     "level": "code",
+     "verdict": "confirmed",
+     "by": "consistency",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": ""
+    }
+   ],
+   "extractor": "rules-v1:date",
+   "sender": "submittals@northbridge-switchgear.example",
+   "sender_role": "vendor",
+   "source_type": "vendor_message",
+   "thread": "overdue submittal sub-swgr-cs: breaker coordination study",
+   "modality": "assertion",
+   "value_span": [
+    96,
+    112
+   ],
+   "entity": "SUB-SWGR-CS",
+   "event": "submittal",
+   "subject_basis": "sentence",
+   "role_basis": "default: a date from a vendor / carrier / GC is a forecast unless committed",
+   "rank": 0,
+   "correction": false,
+   "maintained": true,
+   "semantic_ok": false,
+   "needs_human_if_decision_relevant": false,
+   "flags": [],
+   "notes": [
+    "event from subject_line"
+   ]
+  }
+ ],
+ "conflicts": [],
+ "ambiguous": [],
+ "changed_analyzers": [
+  "evidence"
+ ],
+ "diff": {
+  "ask": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  },
+  "diagnose": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  },
+  "evidence": {
+   "n_changed": 1097,
+   "changed": [
+    {
+     "path": "result.summary.claims",
+     "before": 95,
+     "after": 96,
+     "status": "changed"
+    },
+    {
+     "path": "result.summary.documents",
+     "before": 16,
+     "after": 17,
+     "status": "changed"
+    },
+    {
+     "path": "result.summary.keys",
+     "before": 51,
+     "after": 52,
+     "status": "changed"
+    },
+    {
+     "path": "result.summary.maintained_claims",
+     "before": 53,
+     "after": 54,
+     "status": "changed"
+    }
+   ],
+   "truncated": true
+  },
+  "recover": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  },
+  "risk": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  },
+  "verify": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  }
+ },
+ "evidence_needs_human": false,
+ "note": "computed on a deep copy of the project; no file was written"
+}

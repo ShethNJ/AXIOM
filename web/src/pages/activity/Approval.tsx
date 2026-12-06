@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Num } from "@/components/Num";
 import { DataTable, Hash } from "@/pages/workspace/common/bits";
 import { jobKeys, type ApprovalRecord, type ApproveOut, type PendingApproval } from "@/pages/workspace/jobsApi";
+import { DispatchPanel } from "./Dispatch";
 
 /** How many leading characters of the plan hash a human types (cpath/api.py ApproveIn.plan_hash_prefix). */
 export const PREFIX_LEN = 8;
@@ -242,12 +243,17 @@ export function ApprovalPanel({
               Approved: plan <Hash value={approve.data.plan_hash} /> (action {approve.data.action_id})
             </div>
             <div>
-              by {approve.data.approved_by} via {approve.data.channel}; event seq{" "}
-              <Num value={approve.data.event_seq} unit="count" source="approve.event_seq" />
+              by {approve.data.approved_by} via {approve.data.channel}
+              {approve.data.event_seq !== undefined && (
+                <>
+                  ; event seq <Num value={approve.data.event_seq} unit="count" source="approve.event_seq" />
+                </>
+              )}
               {approve.data.simulated_human ? " (simulated human)" : ""}
             </div>
           </div>
         )}
+        {approve.data?.dispatch === "pending" && <DispatchPanel jobId={jobId} blockedReason={blockedReason} />}
       </div>
     </div>
   );

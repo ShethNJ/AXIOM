@@ -179,7 +179,9 @@ export interface ApproveOut {
   approved_by: string;
   channel: string;
   simulated_human: boolean;
-  event_seq: number;
+  event_seq?: number;
+  /** "pending" when the backend records the approval but sends only on a separate advance/dispatch step. */
+  dispatch?: string;
   [extra: string]: unknown;
 }
 

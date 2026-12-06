@@ -11,6 +11,8 @@ import { ApprovalPanel, ApprovalRecords } from "./Approval";
 import { InjectEvent } from "./Inject";
 import { ActionLog, EventLog, Outbox } from "./Logs";
 import { RestartDemo } from "./Restart";
+import { DispatchPanel } from "./Dispatch";
+import { awaitingDispatch } from "./dispatchApi";
 import { SessionPanel } from "./Session";
 import { useSessionBlock } from "./sessionBlock";
 
@@ -41,7 +43,10 @@ function JobActivity({ jobId, canApprove, blocked }: { jobId: string; canApprove
         </div>
       </div>
       <Section title="Pending approval" description="A plan executes only with a human approval bound to its exact hash.">
-        <ApprovalPanel jobId={d.job_id} pending={d.pending_approval} canApprove={canApprove} blockedReason={blocked} />
+        <div className="flex flex-col gap-3">
+          {awaitingDispatch(d) && <DispatchPanel jobId={d.job_id} blockedReason={blocked} />}
+          <ApprovalPanel jobId={d.job_id} pending={d.pending_approval} canApprove={canApprove} blockedReason={blocked} />
+        </div>
       </Section>
       <Section
         title="Invalidated and rejected approvals"
