@@ -1,76 +1,97 @@
-# Video script (≤ 5:00, target 4:30)
+# Video script (≤ 5:00, target 4:45)
+
+This script follows orchestration/PLAN.md §8. The short video uses acts 1, 2, 3+4, 5, 7 and 8. Act 6
+(decision-critical verification) is cut until property 11 exists. Every number below comes from
+`python -m cpath.demo --verify` (102/102 PASS at master 9b600b9) or from the Decision Card rendered by the same
+run.
 
 Rules for recording:
-- **Every number spoken must be on screen at that moment** and must come from `python -m cpath.demo --verify`
-  (DEMO_SPEC). The numbers below are DEMO_SPEC values that `--verify` re-derives today. Do not add any other number.
+- **Every number spoken must be on screen at that moment.** If a number is not on screen, do not say it.
 - **Say "synthetic" once on screen and once aloud.** Project Alpha, its companies and its emails are fictional.
-- `[SLOT ...]` marks something that does not exist yet. Record those scenes only once the slot is filled and
-  `python check.py` is GREEN on the build you record. Otherwise **cut the scene**; do not narrate around it.
-- The act-1 model answer must be the real, unedited reply in `demo/act1_cached.json`. **That file is PENDING. Never
-  write, paraphrase or "improve" the answer.** If it is still pending at recording time, cut scene 1b.
-- Run everything from a clean terminal at the repo root with the venv active. Font ≥ 18 pt. Windows commands
-  shown; on macOS/Linux use `open` instead of `start`.
+- **Act 1 claims no model mistake.** The recorded general-model answer chose the same $13,000 plan that
+  CriticalPath certifies, in 3 of 3 fresh Claude Opus 5.5 samples. The method and the disclosed deviation are in
+  `demo/act1_samples/METHOD.md`. The act shows what that answer does not include: a certificate, the odds of
+  landing on time, and the plan that meets the owner's 90% target.
+- **Probabilities are "modelled under the stated synthetic uncertainty".** Never say "forecast", "chance in
+  reality" or "guaranteed".
+- `[SLOT ...]` means the scene cannot be recorded yet. Record it only once the slot is filled and
+  `python check.py` is GREEN on the build you record. Otherwise cut the scene.
+- Commands are shown for Windows, run from the repo root with the venv active (`python tasks.py setup` first).
+  On macOS/Linux use `open` for `start`, `cat` for `type` and `grep` for `findstr`.
 
-Before recording (not on camera): `python tasks.py check` must print `CHECK GREEN`.
+Before recording (off camera):
+1. `python tasks.py check` must print `CHECK GREEN`.
+2. `python -m cpath.demo` writes `out\decision_card.html`.
 
-| # | Time | Command on screen | Narration (one line) |
+| # | Time | On screen | Narration (one line) |
 | --- | --- | --- | --- |
-| 0 | 0:00–0:15 | (title card) "CriticalPath · Project Alpha · synthetic data" | "Most tools tell you what's late. CriticalPath tells you which late items matter, which fix is worth paying for, and proves each answer." |
+| 0 | 0:00–0:12 | title: "CriticalPath · Project Alpha · synthetic data" | "Most tools tell you what's late. CriticalPath tells you which late items matter, which fix is worth paying for, and proves each answer." |
 
-## Act 1: the $40k mistake (0:15–0:55)
+## Act 1: same answer, no proof, no odds (0:12–1:05)
 
-| # | Time | Command on screen | Narration (one line) |
+| # | Time | On screen | Narration (one line) |
 | --- | --- | --- | --- |
-| 1a | 0:15–0:25 | `type demo\act1_prompt.md` (scroll to the question) | "Hall 2 must be energized by 12 March 2027. We asked a general chat model which of six offers to buy." |
-| 1b | 0:25–0:35 | `[SLOT: real recorded model answer, from demo/act1_cached.json — show model name and date as stored. PENDING: cut this scene if still pending]` | `[SLOT: one line quoting only what the stored answer actually says; write it after the answer exists]` |
-| 1c | 0:35–0:45 | `python -m cpath.demo` then `start out\decision_card.html` (Spend panel) | "Air-freighting the UPS costs $40,000 and gains 0 days: CriticalPath marks it ZERO-IMPACT." |
-| 1d | 0:45–0:55 | (card: Spend panel, ZERO-IMPACT reason; Status panel float row for the UPS chain) | "The UPS chain has 30 days of float, so a faster UPS cannot move energization, and there's a certificate for that too." |
+| 1a | 0:12–0:22 | `type demo\act1_prompt.md` (scroll to the six offers and the question) | "Hall 2 must be energized by 12 March 2027. We're about a week late, with six offers on the table: the same data a project manager would have." |
+| 1b | 0:22–0:34 | `start out\decision_card.html`, Spend panel: the "Recorded general-model answer" box (quote, model, date, "3/3 samples recommended options 4+5+6 ($13,000)") | "We asked a general model, Claude Opus 5.5, three times in fresh sessions. Each time it picked options 4, 5 and 6 for $13,000, and that's the right plan." |
+| 1c | 0:34–0:44 | Spend panel: "Same lever set as the certified" plan; the L-UPS-AIR row: $40,000, 0 days, ZERO-IMPACT ✓ certified | "CriticalPath agrees, and proves it: the $40,000 UPS air freight gains 0 days, with a certificate any checker can re-run." |
+| 1d | 0:44–0:55 | Risk panel: row "Deterministically feasible plan … $13,000 … 32.0%" | "What the answer can't tell you: under the stated uncertainty, that plan lands on time only 32% of the time, as modelled." |
+| 1e | 0:55–1:05 | Risk panel: row "Reliable at target (validated) … $59,500 … 94.4%" | "The owner wants 90%. The cheapest plan that clears it, with a validated lower bound of 94.4%, costs $59,500." |
 
-## Act 2: the certificate, and the cheapest fix that works (0:55–1:55)
+## Act 2: diagnosis with a proof (1:05–1:45)
 
-| # | Time | Command on screen | Narration (one line) |
+| # | Time | On screen | Narration (one line) |
 | --- | --- | --- | --- |
-| 2a | 0:55–1:10 | (card: Status + Why panels) | "Earliest energization is day 102 against a required day 95: 7 days late, through the switchgear shop drawings." |
-| 2b | 1:10–1:25 | (card: Why panel, certificate chain with email quotes) | "The proof is a cycle of 13 constraints that adds up to minus 7, each edge quoting the email it came from." |
-| 2c | 1:25–1:40 | `python examples\mcp_client.py` (highlight the two `verify_certificate` lines) | "Another agent calls us over MCP and hands the certificate to an independent checker: it passes; change one number and it's rejected." |
-| 2d | 1:40–1:55 | (card: Spend panel, best plan) | "The cheapest certified recovery is $13,000: expedite both engineer reviews and add a second install crew, back to 12 March." |
+| 2a | 1:05–1:15 | Status panel: required 12 March 2027 (day 95), earliest 19 March 2027 (day 102) | "Earliest energization is 19 March against 12 March: 7 days late, driven by the switchgear shop drawings." |
+| 2b | 1:15–1:28 | Why panel: binding chain with email quotes; "13-edge cycle, total -7" | "The proof is a 13-edge cycle that adds up to minus 7, and every edge quotes the email it came from." |
+| 2c | 1:28–1:45 | `python examples\mcp_client.py` (highlight the `verify_certificate` lines: one passed true, the forged one passed false) | "Another agent calls us over MCP and hands the certificate to an independent checker. It passes; change one number and it's rejected." |
 
-Optional line for 2d if time allows (on screen in the Spend panel): "The coordination-study expedite gains 0 days
-alone but pays off in combination; the shop-drawing expedite gains 3 days, not 4."
+## Acts 3+4: ask before you spend, and keep the option open (1:45–2:40)
 
-## Act 3: Kaya's job, word for word, over days (1:55–3:05)
-
-| # | Time | Command on screen | Narration (one line) |
+| # | Time | On screen | Narration (one line) |
 | --- | --- | --- | --- |
-| 3a | 1:55–2:10 | (card: Act panel) | "Kaya's job, word for word: 'Chase every submittal more than a week late.' It chases all 7, as told." |
-| 3b | 2:10–2:25 | (card: Act panel, at-risk column) | "And it reports the 3 that put energization at risk (shop drawings minus 7 days, coordination study minus 4, transformer plus 3); the other 4 can't change the plan." |
-| 3c | 2:25–2:40 | `python -m cpath.demo --scene days --crash-at 9` (pause on the first "waiting for approval" line) | "Nothing is sent without approval of this exact plan, identified by its hash." |
-| 3d | 2:40–2:50 | (same output: "STALE approval(s) invalidated") | "Before anything goes out, a vendor email changes the plan, so the old approval goes stale and is never used. This email is scripted, synthetic." |
-| 3e | 2:50–3:05 | (same output: "KILLED at step 9", "resumed at step 10", "outbox: 7 messages, 0 duplicates") | "After the new approval, we kill the process mid-send; it resumes from its saved state and the outbox ends with 7 emails and no duplicates." |
+| 3a | 1:45–2:00 | Ask panel, don't-chase list: Q-UPS-ETA "no answer changes the plan · no_flip · 15.0" | "The UPS ship date is uncertain, but even in the worst case it keeps 15 days of float. No answer changes the plan, so don't chase it." |
+| 3b | 2:00–2:15 | Ask panel: "Recommended now RESERVE+ASK · ask Q-XFMR-WITNESS · hold L-XFMR-EXPRESS · expected cost $48,620 · saves $7,654" | "The transformer witness test is worth asking for, but the express offer ends before the answer arrives." |
+| 3c | 2:15–2:40 | Reserve panel: compare row; "Acting now costs $56,274" | "So it holds the offer and asks: $48,620 expected, against $56,274 for acting now. That saves $7,654, all under the stated synthetic uncertainty." |
 
-## Act 4: risk-aware recovery (3:05–3:35) `[SLOT: Risk panel, being built in parallel]`
+## Act 5: risk-aware recovery, judge mode (2:40–3:20)
 
-| # | Time | Command on screen | Narration (one line) |
+| # | Time | On screen | Narration (one line) |
 | --- | --- | --- | --- |
-| 4a | 3:05–3:20 | `[SLOT: card Risk panel — P50 / P90 / P(on time) with interval]` | `[SLOT: one line, numbers only from the Risk panel and --verify]` |
-| 4b | 3:20–3:35 | `[SLOT: frontier, deterministic plan vs reliable-at-target plan]` | `[SLOT: say "modelled probability under synthetic assumptions", never "forecast" or "guaranteed"]` |
+| 5a | 2:40–2:55 | Risk panel: frontier; the three plan rows (no levers, $13,000, $59,500) | "Cost against reliability: the cheap plan works on paper but is fragile. The reliable one pays for switchgear air freight and the transformer express." |
+| 5b | 2:55–3:20 | `python -m cpath.demo --verify \| findstr /C:"prop 12"` | "Raise the target to 91% on the same samples. A three-lever set that looked good on the search samples fails validation with a lower bound of 0.9019, so it's shown as 'not accepted'." |
 
-## Act 5: ask before you spend (3:35–4:10) `[SLOT: Ask and Reserve panels, being built in parallel]`
+Notes for 5b:
+- **Do not say "$66,000" unless it is on screen.** The verify line prints the set's lever ids (L-SWGR-OT,
+  L-SWGR-AIR, L-XFMR-EXPRESS) but not its cost, which is $18,000 + $26,000 + $22,000 = $66,000 (DEMO_SPEC lever
+  table). Show that table next to the line if you want to say the cost.
+- **Do not read "p̂" aloud.** The line prints "p̂ 0.9082" next to the words "point estimate >= 0.91". The estimate
+  that reached 0.91 is the search-sample one (0.9125, not printed); 0.9082 is the validation estimate.
+- At 0.91 the $59,500 plan is still accepted (lower bound 0.9439). So the "not accepted" set is a costlier
+  alternative, not the cheapest plan failing.
+- `[SLOT: a judge-mode control in the card that shows the not-accepted row with its cost would replace this
+  terminal shot]`
 
-| # | Time | Command on screen | Narration (one line) |
+## Act 7: Kaya's job, word for word, over days (3:20–4:15)
+
+| # | Time | On screen | Narration (one line) |
 | --- | --- | --- | --- |
-| 5a | 3:35–3:50 | `[SLOT: card Ask panel — net value of each question; don't-chase list with reason codes]` | `[SLOT: one line, e.g. which question is worth asking and why, numbers from the panel only]` |
-| 5b | 3:50–4:10 | `[SLOT: card Reserve panel — hold-then-ask vs act now]` | `[SLOT: one line, numbers from the panel only]` |
+| 7a | 3:20–3:32 | Act panel: chased 7; put energization at risk 3 | "Kaya's job, word for word: 'Chase every submittal more than a week late.' It chases all 7, as told, and flags the 3 that put energization at risk." |
+| 7b | 3:32–3:40 | Act panel: "4 of the 7 chases cannot change the plan … Recommendation only" | "The other 4 can't change the plan. It says so as a recommendation, and still does what it was told." |
+| 7c | 3:40–3:52 | `python -m cpath.demo --scene days --crash-at 9` (first "waiting for approval of plan …" line) | "Nothing is sent until a human approves this exact plan. `[TODO H1: align this line with the approval path after wG-runtime's F-1 change]`" |
+| 7d | 3:52–4:03 | same output: "STALE approval(s) invalidated" | "Before anything goes out, a vendor email (scripted, synthetic) changes the plan, so the old approval goes stale and is never used." |
+| 7e | 4:03–4:15 | same output: "KILLED at step 9", "resumed at step 10", "outbox: 7 messages, 0 duplicates" | "After the new approval we kill the process mid-send. It resumes from its saved state: 7 emails, no duplicates." |
 
-## Close: how to check us (4:10–4:40)
+## Act 8: evidence and how to check us (4:15–4:45)
 
-| # | Time | Command on screen | Narration (one line) |
+| # | Time | On screen | Narration (one line) |
 | --- | --- | --- | --- |
-| 6a | 4:10–4:25 | `python -m cpath.demo --verify` (scroll to `DEMO-VERIFY PASS`) | "Every number you saw is recomputed from the source data and checked: here they all pass." |
-| 6b | 4:25–4:35 | (README: Kaya's requirements table; `examples\mcp_config.json`) | "It's an MCP server Amber can call; every answer is JSON with sources, confidence and a hand-off to a human when unsure." |
-| 6c | 4:35–4:40 | `[SLOT: benchmark results — only committed runs with interval and commit hash; else cut]` | "Synthetic data, offline, no model calls in this demo: the limits are in LIMITATIONS.md." |
+| 8a | 4:15–4:27 | `python -m cpath.demo --verify` (scroll to `DEMO-VERIFY PASS (102/102 passed)`) | "Every number you saw is recomputed from the source data, cross-checked against an independent oracle: 102 of 102 checks pass." |
+| 8b | 4:27–4:37 | `[SLOT: BENCHMARKS.md / results table. Committed runs only, with run id and interval; model rows pending API keys. If nothing is committed, cut]` | `[SLOT: one line, numbers from the committed table only]` |
+| 8c | 4:37–4:45 | README "Kaya's requirements" table; `examples\mcp_config.json` | "It's an MCP server Amber can call. The data is synthetic, the demo makes no model calls, and the limits are written down in LIMITATIONS.md." |
 
 ## Cut list (if over time)
 
-Cut in this order: the 2d optional line, 6c, 1d, 4b, 5b. Never cut 2b/2c (the proof) or 3d/3e (stale approval and
-restart).
+Cut in this order: 8b, 5a, 1a, 7b, 3a. Never cut:
+- 1c–1e (the act-1 point);
+- 2b–2c (the proof);
+- 7d–7e (stale approval and restart).
