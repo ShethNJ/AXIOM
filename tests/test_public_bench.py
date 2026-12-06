@@ -235,3 +235,30 @@ def test_suite_registry_contract_offline():
     assert s2["correct"] and s2["metrics"]["feasible"] == 1.0
     assert sr.SUITE_P2.score(p2, sr.SUITE_P2.parse_direct("garbage"))["correct"] is False
     assert sr.SUITE_P3.direct_prompt(p3) == NP_PROMPT  # official prompt, unchanged
+
+
+# ----------------------------------------------------------------------------- TCP extraction scorer
+def _tcp_short_full():
+    r = dict(TCP_SHORT)
+    r["dependencies"] = [["Specs", "Servo"], ["Specs", "Pneumatic"]]
+    r["agent_constraints"] = {
+        "Sarah": {"working_hours": [10, 18], "lunch_break": [13, 14], "tz_offset": 2, "max_consecutive": 8,
+                  "break_after": 1},
+        "Ben": {"working_hours": [7, 15], "lunch_break": [11, 12], "tz_offset": 0, "break_between": 1}}
+    return r
+
+
+def test_tcp_extraction_scorer():
+    r = _tcp_short_full()
+    gold = tcp.gold_extraction(r)
+    s = tcp.score_extraction(gold, r)
+    assert s["exact"] and s["answer_from_extraction_correct"] and s["dependency_f1"] == 1.0
+    # paraphrased names still match; a wrong duration and a wrong timezone are caught
+    pred = {"tasks": {"specs": 1, "servo": 1, "pneumatic": 2},
+            "dependencies": [["specs", "servo"], ["specs", "pneumatic"]],
+            "agents": {"sarah": dict(gold["agents"]["Sarah"], tz_offset=0), "ben": gold["agents"]["Ben"]}}
+    s = tcp.score_extraction(pred, r)
+    assert s["task_recall"] == 1.0 and abs(s["duration_acc"] - 2 / 3) < 1e-9 and not s["exact"]
+    assert abs(s["agent_field_acc"] - 11 / 12) < 1e-9 and "Sarah.tz_offset" in s["detail"]
+    assert tcp.score_extraction(None, r)["task_recall"] == 0.0
+    assert tcp.score_extraction({"tasks": "x"}, r)["exact"] is False
