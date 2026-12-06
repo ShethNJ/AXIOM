@@ -1,0 +1,122 @@
+{
+ "run_id": "20261206T153922Z-cib-c1-dev-dry-ddad9e",
+ "suite": "cib-c1",
+ "dataset_version": "cib-gen-0.1:455624db8db8eae8",
+ "git_commit": "953d446a6bacecbd3bbdab4657abddddbf1d0e91",
+ "harness_version": "harness-v1",
+ "harness_seed": 0,
+ "dry_run": true,
+ "models": {
+  "claude-opus-5-5": {
+   "kind": "direct",
+   "vendor": "anthropic",
+   "api_model_id": "claude-opus-5-5",
+   "tier": "frontier",
+   "reasoning": {
+    "effort": "high"
+   },
+   "max_tokens": 16000,
+   "price_in": 4.0,
+   "price_out": 20.0,
+   "price_estimated": true,
+   "id_verified": false
+  },
+  "gpt-frontier": {
+   "kind": "direct",
+   "vendor": "openai",
+   "api_model_id": "gpt-FILL-ME-frontier",
+   "tier": "frontier",
+   "reasoning": {
+    "effort": "high"
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false
+  },
+  "gemini-frontier": {
+   "kind": "direct",
+   "vendor": "google",
+   "api_model_id": "gemini-FILL-ME-frontier",
+   "tier": "frontier",
+   "reasoning": {
+    "thinking_budget": 8192
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false
+  },
+  "claude-haiku-5-5": {
+   "kind": "direct",
+   "vendor": "anthropic",
+   "api_model_id": "claude-haiku-5-5",
+   "tier": "lightweight",
+   "reasoning": {
+    "effort": "medium"
+   },
+   "max_tokens": 16000,
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "price_estimated": true,
+   "id_verified": false
+  },
+  "gpt-light": {
+   "kind": "direct",
+   "vendor": "openai",
+   "api_model_id": "gpt-FILL-ME-light",
+   "tier": "lightweight",
+   "reasoning": {
+    "effort": "low"
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false
+  },
+  "gemini-light": {
+   "kind": "direct",
+   "vendor": "google",
+   "api_model_id": "gemini-FILL-ME-light",
+   "tier": "lightweight",
+   "reasoning": {
+    "thinking_budget": 1024
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false
+  }
+ },
+ "split": "dev",
+ "limit": null,
+ "n_items": 50,
+ "started_utc": "20261206T153922Z",
+ "max_retries": 2,
+ "timeout_s": 180,
+ "finished_utc": "20261206T153923Z",
+ "outcome_counts": {
+  "claude-opus-5-5": {
+   "pending: no credentials": 50
+  },
+  "gpt-frontier": {
+   "pending: no credentials": 50
+  },
+  "gemini-frontier": {
+   "pending: no credentials": 50
+  },
+  "claude-haiku-5-5": {
+   "pending: no credentials": 50
+  },
+  "gpt-light": {
+   "pending: no credentials": 50
+  },
+  "gemini-light": {
+   "pending: no credentials": 50
+  }
+ }
+}

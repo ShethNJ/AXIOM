@@ -196,6 +196,7 @@ def charts(rows: list[dict], out: Path) -> list[Path]:
                 ax.text(0.01, y, r["status"], va="center", fontsize=8, color=INK2, style="italic")
         ax.set_yticks(range(len(rs)), [r["model_id"] for r in reversed(rs)], fontsize=8, color=INK)
         ax.set_xlim(0, 1.25)
+        ax.set_ylim(-0.6, len(rs) - 0.2)
         ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0%", "25%", "50%", "75%", "100%"], fontsize=8, color=INK2)
         ax.grid(axis="x", color=GRID, linewidth=0.8)
         ax.set_axisbelow(True)
