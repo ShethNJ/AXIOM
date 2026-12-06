@@ -4,11 +4,16 @@
  * __fixtures__ folders), so the real client, hooks and error handling run unchanged.
  */
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render } from "@testing-library/react";
+import { configure, render } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
+
+// These page tests render whole pages (lazy charts, many queries). On a loaded machine (e.g. pytest running in
+// parallel) the 1 s findBy and 5 s test defaults time out spuriously; the waits still end as soon as the UI is there.
+configure({ asyncUtilTimeout: 5000 });
+vi.setConfig({ testTimeout: 30000 });
 
 export interface Reply {
   status?: number;
