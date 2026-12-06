@@ -905,12 +905,14 @@ def _plan_fact_ids(state: ProjectState, action) -> tuple[list[tuple[str, str]], 
         return action.get(k) if isinstance(action, dict) else getattr(action, k, None)
 
     lever_ids, subs, facts, acts, probs = [], [], [], [], []
+    is_plan = False  # a plan decision (levers to buy, possibly none) vs a narrow action (a chase, named facts)
     if isinstance(action, (list, tuple, set)):
-        lever_ids = list(action)
+        lever_ids, is_plan = list(action), True
     elif isinstance(action, str):
-        lever_ids = [action]
+        lever_ids, is_plan = [action], True
     elif action is not None:
         lever_ids = list(get("lever_ids") or get("levers") or get("lever_ids_now") or [])
+        is_plan = any(get(k) is not None for k in ("lever_ids", "levers", "lever_ids_now"))
         for k in ("submittal_id", "submittal"):
             if get(k):
                 subs.append(get(k))
@@ -939,7 +941,34 @@ def _plan_fact_ids(state: ProjectState, action) -> tuple[list[tuple[str, str]], 
             deps += [(f, f"activity {aid}") for f in state.activity(aid).fact_ids]
         except StopIteration:
             probs.append(f"unknown activity {aid}")
-    if lever_ids:  # a purchase is justified by the milestone dates and the delay cost
+    if is_plan and not subs:
+        # A plan decision (including "buy nothing / accept the schedule") rests on the whole milestone network:
+        # every activity and precedence on a path into a milestone, the milestone dates and the delay cost.
+        # (C8 dev finding: with an empty plan, or a mandatory status on a non-target critical activity, the
+        # floor used to require nothing.) Max lags tie successors back, so the walk follows min-lag edges
+        # backwards and max-lag edges both ways: a superset of the network, never a subset.
+        preds: dict[str, set[str]] = {}
+        for p in state.precedences:
+            preds.setdefault(p.after, set()).add(p.before)
+            if p.max_lag_days is not None:
+                preds.setdefault(p.before, set()).add(p.after)
+        net: list[str] = []
+        stack = [m.activity for m in state.milestones]
+        while stack:
+            a = stack.pop()
+            if a in net:
+                continue
+            net.append(a)
+            stack += sorted(preds.get(a, ()))
+        label = "plan" if lever_ids else "decision to buy nothing (accept the schedule)"
+        net_set = set(net)
+        for aid in net:
+            act = next((x for x in state.activities if x.id == aid), None)
+            if act is not None:
+                deps += [(f, f"activity {aid} on the milestone network ({label})") for f in act.fact_ids]
+        for p in state.precedences:
+            if p.before in net_set and p.after in net_set:
+                deps += [(f, f"precedence {p.before}->{p.after} ({label})") for f in p.fact_ids]
         for m in state.milestones:
             deps += [(f, f"milestone {m.id}") for f in m.fact_ids]
         for f in state.facts:
@@ -955,7 +984,8 @@ def _plan_fact_ids(state: ProjectState, action) -> tuple[list[tuple[str, str]], 
 
 
 def required_verifications(state: ProjectState, action_or_plan) -> list[dict]:
-    """F2: before a consequential action, every mandatory_verification fact it depends on needs a passing code
+    """F2: before a consequential action or plan decision (an empty plan = "buy nothing" is a decision too), every
+    mandatory_verification fact it depends on (for a plan: the whole milestone network) needs a passing code
     check AND a human (or stakeholder) confirmation, whatever its EVPI. Returns one entry per fact still missing
     something: {"fact_id", "depends_via", "missing": ["code"|"human"], "have": [...], "blocking": True, "reason"}.
     The code check (exact quote) is free, so it is run here. Unknown references are returned as blocking entries
