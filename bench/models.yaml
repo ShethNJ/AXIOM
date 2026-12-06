@@ -330,6 +330,17 @@
       "price_out": 0.0,
       "price_estimated": false,
       "_note": "C8: mandatory floor, then k ~ U{1..#facts} random affordable options (seeded by the item seed)"
+    },
+    "criticalpath-v5-floorfix": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C8: the criticalpath-v5 composition (mandatory floor + verify_alloc.allocate) run on the cpath commit with the widened mandatory floor (PREREGISTRATION Amendment 3); the record carries that commit"
     }
   }
 }

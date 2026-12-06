@@ -272,3 +272,20 @@ def test_c8_case_mix_covers_required_cases():
     for tag in ("high-uncertainty-irrelevant-fact", "low-uncertainty-decisive-fact", "budget-binding",
                 "nothing-worth-verifying", "mandatory-binds", "misspecified-probabilities"):
         assert mix.get(tag, 0) > 0, tag
+
+
+@pytest.mark.xfail(reason="cpath fix pending from H1 (required_verifications ignores mandatory facts when today's "
+                          "plan buys nothing); remove this mark after merging master with the fix", strict=False)
+def test_c8_mandatory_critical_fact_is_required_even_when_todays_plan_is_empty():
+    from cpath.engine import verify_alloc as va
+    from cpath.schemas import ProjectState
+    from bench.construction import c8 as BC8
+
+    it = next(i for i in S.SUITE_C8.items("dev") if i["item_id"] == "c8-dev-0010")
+    p, _ = BC8._files(it)
+    st = ProjectState.model_validate(p)
+    res = BC8._with_model_option(lambda: va.analyse(st, budget_usd=None))
+    assert res["todays_plan"]["lever_ids"] == []
+    assert "F-AMB2" in res["critical"] and st.fact("F-AMB2").mandatory_verification
+    req = {r["fact_id"] for r in va.required_verifications(st, res["todays_plan"]["lever_ids"])}
+    assert "F-AMB2" in req

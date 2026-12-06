@@ -10,6 +10,9 @@ Gold (hidden): gen.c8 brute force over every budget-feasible selection that meet
 reading profile x every joint answer x every commit-now set x every lever set. It shares no code with cpath.
 
 Systems
+  criticalpath-v5-floorfix        the same composition, run on the cpath commit that widens required_verifications
+                                  to every mandatory fact on the milestone network (H1's fix of the C8 dev finding;
+                                  Amendment 3). Rows (a) criticalpath-v5 and (b) this one differ only in cpath code.
   criticalpath-v5                 production composition, as in cpath/analyzers/verify.py: the mandatory floor
                                   va.required_verifications(state, today's plan from va.analyse) is met first (the
                                   cheapest human-level option of each listed fact), then
@@ -35,7 +38,8 @@ human-level option, that fact's cheapest human-level option (the floor is enforc
 lowers regret); raw_regret_usd (the selection as returned); stated_regret_usd (as regret_usd, stated model;
 >= 0 for compliant selections),
 selection_match (compliant and stated regret <= $0.01: a tied-optimal selection), exact_set_match, budget_violation,
-mandatory_violation, spent_usd, n_selected, verification_budget.
+mandatory_violation, repaired_over_budget (the repaired selection costs more than the budget: the excess is charged
+as spend, not otherwise penalised), spent_usd, n_selected, verification_budget.
 correct := within budget, mandatory floor met, stated regret <= $1.
 """
 from __future__ import annotations
@@ -52,6 +56,19 @@ from gen import c8 as GC8
 from bench.construction.suite import NO_DIRECT_NOTE, CIBSuite
 
 TOL_USD = 1.0
+VA_PATH = "cpath/engine/verify_alloc.py"
+
+
+def _file_commit(rel: str) -> str:
+    """Last commit that touched a file (recorded with every floorfix record)."""
+    import subprocess
+
+    root = Path(__file__).resolve().parent.parent.parent
+    try:
+        return subprocess.run(["git", "log", "-1", "--format=%H", "--", rel], cwd=root, capture_output=True,
+                              text=True, timeout=10).stdout.strip() or "unknown"
+    except Exception:  # noqa: BLE001
+        return "unknown"
 LEVEL_RANK = {"human": 0, "stakeholder": 1, "model": 2, "check": 3}
 
 
@@ -204,7 +221,9 @@ BASELINES = ("baseline-verify-all", "baseline-most-uncertain-first", "baseline-v
 class C8Suite(CIBSuite):
     direct_protocol = False
     direct_protocol_note = NO_DIRECT_NOTE
-    systems = {"ablation-allocate-only": "verify_alloc.allocate(state, budget) alone (no mandatory floor)",
+    systems = {"criticalpath-v5-floorfix": "the criticalpath-v5 composition run on the cpath commit that widens "
+                                           "required_verifications to the whole milestone network (Amendment 3)",
+               "ablation-allocate-only": "verify_alloc.allocate(state, budget) alone (no mandatory floor)",
                "ablation-exact-per-fact": "mandatory floor + verify_alloc.allocate_bruteforce (per-fact value model, "
                                           "exact subset search; refuses > 16 pairs)",
                "baseline-verify-all": "floor, then each fact in order: its most reliable option that fits",
@@ -228,6 +247,8 @@ class C8Suite(CIBSuite):
         return production(item, floor=True)
 
     def run_system(self, system_id: str, item: dict) -> dict:
+        if system_id == "criticalpath-v5-floorfix":
+            return {**production(item, floor=True), "_cpath_verify_alloc_commit": _file_commit(VA_PATH)}
         if system_id == "ablation-allocate-only":
             return production(item, floor=False)
         if system_id == "ablation-exact-per-fact":
@@ -265,6 +286,7 @@ class C8Suite(CIBSuite):
                             "raw_regret_usd": raw["v_true"] - a["gold_v_true"], "selection_match": float(match),
                             "exact_set_match": float(sorted(set(sel)) == sorted(a["gold_selection"])),
                             "budget_violation": float(not raw["within_budget"]),
+                            "repaired_over_budget": float(not ev["within_budget"]),
                             "mandatory_violation": float(bool(raw["mandatory_missing"])),
                             "spent_usd": raw["cost"], "n_selected": float(len(set(sel))),
                             "verification_budget": a["budget_usd"]},

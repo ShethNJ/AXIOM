@@ -1,0 +1,161 @@
+{
+ "run_id": "20261206T181815Z-cib-c8-dev-run-e202f7",
+ "suite": "cib-c8",
+ "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+ "git_commit": "fea083d3e2b7dd496b0083af21bc92a7f07d7126+dirty",
+ "harness_version": "harness-v2",
+ "harness_seed": 0,
+ "dry_run": false,
+ "models": {
+  "criticalpath-v5": {
+   "kind": "engine",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "ablation-allocate-only": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "ablation-exact-per-fact": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "baseline-verify-all": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "baseline-most-uncertain-first": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "baseline-verify-nothing": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "baseline-random-k": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "reference-policy": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "reference",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "claude-opus-5-5": {
+   "kind": "direct",
+   "vendor": "anthropic",
+   "api_model_id": "claude-opus-5-5",
+   "tier": "frontier",
+   "reasoning": {
+    "effort": "high"
+   },
+   "max_tokens": 16000,
+   "price_in": 4.0,
+   "price_out": 20.0,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 20.0
+  }
+ },
+ "split": "dev",
+ "limit": null,
+ "n_items": 30,
+ "started_utc": "20261206T181815Z",
+ "max_retries": 1,
+ "timeout_s": 180,
+ "budget_usd": {
+  "criticalpath-v5": null,
+  "ablation-allocate-only": null,
+  "ablation-exact-per-fact": null,
+  "baseline-verify-all": null,
+  "baseline-most-uncertain-first": null,
+  "baseline-verify-nothing": null,
+  "baseline-random-k": null,
+  "reference-policy": null,
+  "claude-opus-5-5": 20.0
+ },
+ "finished_utc": "20261206T181820Z",
+ "outcome_counts": {
+  "criticalpath-v5": {
+   "fail": 22,
+   "pass": 8
+  },
+  "ablation-allocate-only": {
+   "fail": 22,
+   "pass": 8
+  },
+  "ablation-exact-per-fact": {
+   "fail": 22,
+   "pass": 8
+  },
+  "baseline-verify-all": {
+   "fail": 24,
+   "pass": 6
+  },
+  "baseline-most-uncertain-first": {
+   "fail": 24,
+   "pass": 6
+  },
+  "baseline-verify-nothing": {
+   "pass": 17,
+   "fail": 13
+  },
+  "baseline-random-k": {
+   "fail": 23,
+   "pass": 7
+  },
+  "reference-policy": {
+   "pass": 30
+  },
+  "claude-opus-5-5": {
+   "n/a: no direct-model protocol for this track": 30
+  }
+ },
+ "spent_usd_estimated": {}
+}
