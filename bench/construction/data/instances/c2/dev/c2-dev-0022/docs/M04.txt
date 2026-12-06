@@ -1,0 +1,7 @@
+From: Sales Desk <sales@brightmoor-ups.example> (Sales, Brightmoor Ups Modules)
+Subject: Ups Modules delivery
+Sent: project day -12
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Current estimate: the UPS modules arrive on site on 3 March 2027.

@@ -1,0 +1,70 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0008",
+ "name": "CIB c2-dev-0008 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@fernhill-ups.example> (Sales, Fernhill Ups Modules)",
+   "sent_day": -4,
+   "subject": "Correction: Ups Modules delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the UPS modules will arrive on site on 13 April 2027, not 15 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-ahu.example> (Sales, Dunmore Ahus)",
+   "sent_day": -10,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the AHUs arrive on site on 27 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)",
+   "sent_day": -10,
+   "subject": "ETA transformers",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOur ETA for the transformers on site is 16 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@fernhill-ups.example> (Sales, Fernhill Ups Modules)",
+   "sent_day": -17,
+   "subject": "Ups Modules delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the UPS modules arrive on site on 15 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-xfmr.example> (Sales, Ironbay Transformers)",
+   "sent_day": -10,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transformers arrive on site on 14 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-ahu.example> (Sales, Dunmore Ahus)",
+   "sent_day": -8,
+   "subject": "Correction: Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the AHUs will arrive on site on 4 March 2027, not 27 February 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

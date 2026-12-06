@@ -1,0 +1,115 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0024",
+ "name": "CIB c2-dev-0024 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-swbd.example> (Sales, Glenrock Main Switchboard)",
+   "sent_day": -18,
+   "subject": "Main Switchboard delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the main switchboard arrive on site on 7 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-chlr.example> (Sales, Dunmore Chillers)",
+   "sent_day": -16,
+   "subject": "Chillers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the chillers arrive on site on 12 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-ats.example> (Sales, Brightmoor Transfer Switches)",
+   "sent_day": -10,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transfer switches arrive on site on 9 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@arcfield-ahu.example> (Sales, Arcfield Ahus)",
+   "sent_day": -14,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the AHUs arrive on site on 20 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-ats.example> (Sales, Brightmoor Transfer Switches)",
+   "sent_day": -1,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the transfer switches on site on 20 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-chlr.example> (Sales, Dunmore Chillers)",
+   "sent_day": -5,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the chillers on site on 24 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Site Team <site@harbor-gc.example> (general contractor site team)",
+   "sent_day": -3,
+   "subject": "Re: Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nThanks, we are planning around this. Please keep us posted.\n\nOn 20 Dec 2026, Sales Desk <sales@eastvale-pump.example> wrote:\n> Current estimate: the pump skids arrive on site on 7 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M08",
+   "kind": "email",
+   "sender": "Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)",
+   "sent_day": -18,
+   "subject": "ETA main switchboard",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOur ETA for the main switchboard on site is 25 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M09",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-pump.example> (Sales, Eastvale Pump Skids)",
+   "sent_day": -15,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the pump skids arrive on site on 7 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M10",
+   "kind": "email",
+   "sender": "Sales Desk <sales@arcfield-ahu.example> (Sales, Arcfield Ahus)",
+   "sent_day": -10,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the AHUs delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M11",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-pump.example> (Sales, Eastvale Pump Skids)",
+   "sent_day": -13,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the pump skids are now expected on site on 30 March 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

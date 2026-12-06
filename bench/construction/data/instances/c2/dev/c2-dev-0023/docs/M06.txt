@@ -1,0 +1,7 @@
+From: Sales Desk <sales@fernhill-pump.example> (Sales, Fernhill Pump Skids)
+Subject: Correction: Pump Skids delivery
+Sent: project day -3
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Correction: the pump skids will arrive on site on 21 March 2027, not 22 March 2027.

@@ -1,0 +1,7 @@
+From: Sales Desk <sales@dunmore-ahu.example> (Sales, Dunmore Ahus)
+Subject: Correction: Ahus delivery
+Sent: project day -8
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Correction: the AHUs will arrive on site on 4 March 2027, not 27 February 2027.

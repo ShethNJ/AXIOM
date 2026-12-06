@@ -1,0 +1,11 @@
+From: Recovery coordinator <recovery@example.invalid>
+Subject: Recovery options
+Sent: project day -1
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Option O1: we can shorten A06 by 7 days for $450.0.
+Option O2: we can shorten A03 by 6 days for $150.0.
+Options O1 and O2 cannot both be used.
+
+Option O2 must be ordered today; it cannot be ordered after project day 0 (it would execute on day 1).

@@ -1,0 +1,9 @@
+From: Document control <control@example.invalid>
+Subject: Items that can be read more than one way
+Sent: project day 0
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+The contract completion date for M1 is quoted inconsistently: project day 125 or project day 133.
+A03 (BMS points) delivery is written as an ambiguous date; it reads as 2027-02-23 (project day 50) or 2027-03-08 (project day 63).
+

@@ -1,0 +1,7 @@
+From: Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)
+Subject: ETA generators
+Sent: project day -14
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Our ETA for the generators on site is 17 April 2027.

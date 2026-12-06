@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0019",
+ "name": "CIB c2-dev-0019 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-gen.example> (Sales, Brightmoor Generators)",
+   "sent_day": -14,
+   "subject": "Generators delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the generators arrive on site on 4 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@juniper-pump.example> (Sales, Juniper Pump Skids)",
+   "sent_day": -19,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the pump skids arrive on site on 27 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-ats.example> (Sales, Glenrock Transfer Switches)",
+   "sent_day": -15,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transfer switches arrive on site on 18 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)",
+   "sent_day": -11,
+   "subject": "ETA chillers",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOur ETA for the chillers on site is 9 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-chlr.example> (Sales, Dunmore Chillers)",
+   "sent_day": -11,
+   "subject": "Chillers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the chillers arrive on site on 23 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)",
+   "sent_day": -14,
+   "subject": "ETA generators",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOur ETA for the generators on site is 17 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Site Team <site@harbor-gc.example> (general contractor site team)",
+   "sent_day": -2,
+   "subject": "Re: Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nThanks, we are planning around this. Please keep us posted.\n\nOn 20 Dec 2026, Sales Desk <sales@glenrock-ats.example> wrote:\n> Current estimate: the transfer switches arrive on site on 18 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M08",
+   "kind": "email",
+   "sender": "Sales Desk <sales@juniper-pump.example> (Sales, Juniper Pump Skids)",
+   "sent_day": -12,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the pump skids delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M09",
+   "kind": "email",
+   "sender": "Sales Desk <sales@glenrock-ats.example> (Sales, Glenrock Transfer Switches)",
+   "sent_day": -4,
+   "subject": "Transfer Switches delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the transfer switches are now expected on site on 5 March 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

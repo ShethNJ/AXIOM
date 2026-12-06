@@ -151,18 +151,37 @@ def load_records(runs_dir: Path = RUNS_DIR) -> list[dict]:
             if not line.strip():
                 continue
             r = json.loads(line)
-            key = (r["suite"], r["split"], r["model_id"], r["item_id"])
+            ver = str(r.get("dataset_version") or "").split(":")[0] if r["split"] == "heldout" else ""
+            key = (r["suite"], r["split"], r["model_id"], r["item_id"], ver)
             rank = (is_scored(r), r["run_id"])
             if key not in best or rank >= best[key][0]:
                 best[key] = (rank, r)
-    return [best[k][1] for k in sorted(best)]
+    # A held-out split regenerated under a new generator version (a re-sealed gold, logged as an amendment) keeps the
+    # earlier version's records as their own rows: split "heldout (superseded <version>)".
+    latest: dict[str, tuple] = {}
+    for (suite, split, _, _, ver), (rank, r) in best.items():
+        if split == "heldout" and is_scored(r) and (suite not in latest or r["run_id"] > latest[suite][0]):
+            latest[suite] = (r["run_id"], ver)
+    built = {(k[0], k[1]) for k in best if not str(best[k][1].get("dataset_version") or "").startswith("pending")}
+    out = []
+    for k in sorted(best):
+        r = best[k][1]
+        suite, split, ver = k[0], k[1], k[4]
+        if str(r.get("dataset_version") or "").startswith("pending") and (suite, split) in built:
+            continue  # placeholder records from before the track existed: superseded by real runs
+        if split == "heldout" and suite in latest and ver != latest[suite][1]:
+            r = {**r, "split": f"heldout (superseded {ver})"}
+        out.append(r)
+    return out
 
 
 def _num(v) -> bool:
     return isinstance(v, (int, float)) and not (isinstance(v, float) and math.isnan(v))
 
 
-REGRET_SLICES = {"cib-c5": ["reservation-available"]}  # preregistered (PREREGISTRATION v2.4, H3)
+REGRET_SLICES = {"cib-c5": ["reservation-available"],  # preregistered (PREREGISTRATION v2.4, H3)
+                 "cib-c8": ["mandatory-present", "budget-binding", "misspecified-probabilities",
+                            "joint-information-interaction"]}  # preregistered (Amendment 3, H4)
 
 
 def summarise(records: list[dict], reference: str = "criticalpath-v5") -> list[dict]:
@@ -523,29 +542,39 @@ def _fig_calibration(rows, fig_dir) -> tuple[Optional[Path], str]:
 
 
 def _fig_verification(records, fig_dir) -> tuple[Optional[Path], str]:
+    """C8: mean $ regret against the verification budget (items grouped into budget quartiles), per system."""
     plt = _plt()
-    rs = [r for r in records if r["suite"] == "cib-c8" and is_scored(r)
-          and _num((r.get("metrics") or {}).get("verification_budget"))]
+    for split in ("heldout", "dev"):
+        rs = [r for r in records if r["suite"] == "cib-c8" and r["split"] == split and is_scored(r)
+              and _num((r.get("metrics") or {}).get("verification_budget"))
+              and _num((r.get("metrics") or {}).get("regret_usd"))]
+        if rs:
+            break
     if not rs:
-        return None, "pending: depends on the C8 generator (no scored cib-c8 records)"
+        return None, "pending: no scored cib-c8 records"
+    budgets = sorted({float(r["metrics"]["verification_budget"]) for r in rs})
+    edges = np.quantile(budgets, [0.25, 0.5, 0.75])
     col = _colors(sorted({r["model_id"] for r in rs}))
     fig, ax = plt.subplots(figsize=(6.5, 4), dpi=150)
     for m in sorted(col):
         pts = defaultdict(list)
         for r in rs:
             if r["model_id"] == m:
-                pts[float(r["metrics"]["verification_budget"])].append(r["verdict"] == "pass")
+                pts[int(np.searchsorted(edges, float(r["metrics"]["verification_budget"]), side="right"))].append(
+                    float(r["metrics"]["regret_usd"]))
         xs = sorted(pts)
         ax.plot(xs, [np.mean(pts[x]) for x in xs], color=col[m], linewidth=2, marker="o", markersize=4, label=m)
-    ax.set_ylim(-0.05, 1.05)
-    ax.set_xlabel("verification budget", fontsize=8, color=INK2)
-    ax.set_ylabel("decision accuracy", fontsize=8, color=INK2)
+    ax.set_xticks(range(4))
+    ax.set_xticklabels([f"Q{i + 1}" for i in range(4)], fontsize=7)
+    ax.set_xlabel(f"verification budget quartile ({split}; edges ${edges[0]:,.0f} / ${edges[1]:,.0f} / "
+                  f"${edges[2]:,.0f})", fontsize=8, color=INK2)
+    ax.set_ylabel("mean $ regret vs gold", fontsize=8, color=INK2)
     _style(ax)
     if len(col) >= 2:
-        ax.legend(fontsize=7, frameon=False)
-    ax.set_title("C8 decision accuracy against verification budget", fontsize=9, color=INK, loc="left")
+        ax.legend(fontsize=6, frameon=False)
+    ax.set_title("C8 $ regret against verification budget", fontsize=9, color=INK, loc="left")
     fig.tight_layout(rect=(0, 0.06, 1, 1))
-    p = _save(fig, fig_dir / "6_verification_budget_c8.png", [r["run_id"] for r in rs])
+    p = _save(fig, fig_dir / "6_verification_budget_c8.png", sorted({r["run_id"] for r in rs}))
     return p, p.name
 
 

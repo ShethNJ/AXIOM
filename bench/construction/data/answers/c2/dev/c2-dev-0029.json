@@ -1,0 +1,50 @@
+{
+ "track": "c2",
+ "facts": {
+  "SWBD.delivery": {
+   "best_estimate": "2027-03-27",
+   "basis": "forecast",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "correction"
+  },
+  "FAP.delivery": {
+   "best_estimate": "2027-03-20",
+   "basis": "forecast",
+   "contractual": "2027-03-07",
+   "conflict": false,
+   "scenario": "commit-then-forecast"
+  },
+  "ATS.delivery": {
+   "best_estimate": null,
+   "basis": "none",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "disregard"
+  },
+  "CHLR.delivery": {
+   "best_estimate": "2027-03-12",
+   "basis": "forecast",
+   "contractual": "2027-03-09",
+   "conflict": false,
+   "scenario": "commit-then-forecast"
+  },
+  "XFMR.delivery": {
+   "best_estimate": "2027-04-06",
+   "basis": "forecast",
+   "contractual": "2027-03-21",
+   "conflict": false,
+   "scenario": "commit-then-forecast"
+  }
+ },
+ "method": "gen.c2 hidden draws (the generator wrote the documents from these values)",
+ "tags": [
+  "scenario:commit-then-forecast",
+  "scenario:correction",
+  "scenario:disregard"
+ ],
+ "complexity": {
+  "n_documents": 10,
+  "n_packages": 5
+ }
+}

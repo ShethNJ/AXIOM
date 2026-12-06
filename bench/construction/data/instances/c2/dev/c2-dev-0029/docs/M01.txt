@@ -1,0 +1,9 @@
+From: Sales Desk <sales@coldwater-fap.example> (Sales, Coldwater Fire Alarm Panels)
+Subject: Order acknowledgement.
+Sent: project day -14
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the fire alarm panels on site on 7 March 2027.

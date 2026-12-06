@@ -1,0 +1,7 @@
+From: Dispatch <dispatch@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)
+Subject: ETA main switchboard
+Sent: project day -11
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Our ETA for the main switchboard on site is 9 April 2027.

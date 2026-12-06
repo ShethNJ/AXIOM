@@ -1,0 +1,38 @@
+{
+ "run_id": "20261206T185124Z-cib-c8-dev-run-2a9199",
+ "suite": "cib-c8",
+ "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+ "git_commit": "6bf36e2f4446caffd1774bd88ccf6ddaf153eb37",
+ "harness_version": "harness-v2",
+ "harness_seed": 0,
+ "dry_run": false,
+ "models": {
+  "criticalpath-v5-floorfix": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  }
+ },
+ "split": "dev",
+ "limit": null,
+ "n_items": 30,
+ "started_utc": "20261206T185124Z",
+ "max_retries": 1,
+ "timeout_s": 180,
+ "budget_usd": {
+  "criticalpath-v5-floorfix": null
+ },
+ "finished_utc": "20261206T185127Z",
+ "outcome_counts": {
+  "criticalpath-v5-floorfix": {
+   "pass": 20,
+   "fail": 10
+  }
+ },
+ "spent_usd_estimated": {}
+}

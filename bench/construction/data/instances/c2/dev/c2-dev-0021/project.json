@@ -1,0 +1,124 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0021",
+ "name": "CIB c2-dev-0021 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-swbd.example> (Sales, Eastvale Main Switchboard)",
+   "sent_day": -15,
+   "subject": "Main Switchboard delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the main switchboard arrive on site on 27 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-pump.example> (Sales, Ironbay Pump Skids)",
+   "sent_day": -2,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the pump skids are now expected on site on 24 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-ups.example> (Sales, Brightmoor Ups Modules)",
+   "sent_day": -16,
+   "subject": "Ups Modules delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the UPS modules arrive on site on 27 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-swbd.example> (Sales, Eastvale Main Switchboard)",
+   "sent_day": -9,
+   "subject": "Correction: Main Switchboard delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCorrection: the main switchboard will arrive on site on 19 March 2027, not 27 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-pump.example> (Sales, Ironbay Pump Skids)",
+   "sent_day": -8,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the pump skids are now expected on site on 8 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@brightmoor-ups.example> (Sales, Brightmoor Ups Modules)",
+   "sent_day": -4,
+   "subject": "Ups Modules delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the UPS modules delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Sales Desk <sales@harlow-ahu.example> (Sales, Harlow Ahus)",
+   "sent_day": -5,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the AHUs are now expected on site on 27 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M08",
+   "kind": "email",
+   "sender": "Sales Desk <sales@harlow-ahu.example> (Sales, Harlow Ahus)",
+   "sent_day": -15,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the AHUs on site on 10 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M09",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-ct.example> (Sales, Dunmore Cooling Towers)",
+   "sent_day": -17,
+   "subject": "Cooling Towers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the cooling towers arrive on site on 16 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M10",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-pump.example> (Sales, Ironbay Pump Skids)",
+   "sent_day": -18,
+   "subject": "Pump Skids delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the pump skids arrive on site on 15 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M11",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-ct.example> (Sales, Dunmore Cooling Towers)",
+   "sent_day": -1,
+   "subject": "Cooling Towers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the cooling towers are now expected on site on 26 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M12",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-ct.example> (Sales, Dunmore Cooling Towers)",
+   "sent_day": -2,
+   "subject": "Cooling Towers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the cooling towers are now expected on site on 20 April 2027.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

@@ -1,0 +1,7 @@
+From: Sales Desk <sales@eastvale-swbd.example> (Sales, Eastvale Main Switchboard)
+Subject: Correction: Main Switchboard delivery
+Sent: project day -9
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Correction: the main switchboard will arrive on site on 19 March 2027, not 27 March 2027.

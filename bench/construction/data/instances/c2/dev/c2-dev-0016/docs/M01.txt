@@ -1,0 +1,9 @@
+From: Sales Desk <sales@harlow-pump.example> (Sales, Harlow Pump Skids)
+Subject: Order acknowledgement.
+Sent: project day -10
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the pump skids on site on 2 May 2027.

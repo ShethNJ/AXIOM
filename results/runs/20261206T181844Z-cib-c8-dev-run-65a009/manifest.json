@@ -1,0 +1,142 @@
+{
+ "run_id": "20261206T181844Z-cib-c8-dev-run-65a009",
+ "suite": "cib-c8",
+ "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+ "git_commit": "f4dac197527df52994a8ea9d2a81e0cee14fadd7",
+ "harness_version": "harness-v2",
+ "harness_seed": 0,
+ "dry_run": false,
+ "models": {
+  "criticalpath-v5": {
+   "kind": "engine",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "ablation-allocate-only": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "ablation-exact-per-fact": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "baseline-verify-all": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "baseline-most-uncertain-first": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "baseline-verify-nothing": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "baseline-random-k": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "deterministic",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "reference-policy": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "reference",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  }
+ },
+ "split": "dev",
+ "limit": null,
+ "n_items": 30,
+ "started_utc": "20261206T181844Z",
+ "max_retries": 1,
+ "timeout_s": 180,
+ "budget_usd": {
+  "criticalpath-v5": null,
+  "ablation-allocate-only": null,
+  "ablation-exact-per-fact": null,
+  "baseline-verify-all": null,
+  "baseline-most-uncertain-first": null,
+  "baseline-verify-nothing": null,
+  "baseline-random-k": null,
+  "reference-policy": null
+ },
+ "finished_utc": "20261206T181848Z",
+ "outcome_counts": {
+  "criticalpath-v5": {
+   "fail": 22,
+   "pass": 8
+  },
+  "ablation-allocate-only": {
+   "fail": 22,
+   "pass": 8
+  },
+  "ablation-exact-per-fact": {
+   "fail": 22,
+   "pass": 8
+  },
+  "baseline-verify-all": {
+   "fail": 24,
+   "pass": 6
+  },
+  "baseline-most-uncertain-first": {
+   "fail": 24,
+   "pass": 6
+  },
+  "baseline-verify-nothing": {
+   "pass": 17,
+   "fail": 13
+  },
+  "baseline-random-k": {
+   "fail": 23,
+   "pass": 7
+  },
+  "reference-policy": {
+   "pass": 30
+  }
+ },
+ "spent_usd_estimated": {}
+}
