@@ -53,6 +53,11 @@ def _scoped(state: ProjectState, program: JobProgram) -> ProjectState:
     return new
 
 
+def scoped_state(state: ProjectState, program: JobProgram) -> ProjectState:
+    """For dispatch: the state a chase job with Scope.packages should see (only those packages' submittals)."""
+    return _scoped(state, program)
+
+
 def problems(program: JobProgram, state: ProjectState) -> list[str]:
     from cpath.ir.compile import typecheck
 
