@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest date that Dr. Vance and Ben Carter can complete this phase of the project is **2023-11-27** (Monday, November 27, 2023).\n\n### Reasoning\n- **Dates:** Since the conversation takes place on **Tuesday, 2023-11-21**, \"this Saturday\" is **2023-11-25** and \"next Tuesday\" (when Ben is unavailable) is **2023-11-28**.\n- **Dependencies & Parallelism:** Both *Analyze Pre-SB 202 vs. Post-SB 202 Voter Turnout Data from Fulton County* (2 days) and *Review ACLU and Brennan Center Reports on SB 202 Ballot Access Issues* (1 day) depend only on completing *Compile SB 202 Legislative Text and Official Summaries* (1 day) first—not on each other. Once the first task is done, Dr. Vance and Ben Carter can work on the remaining two tasks in parallel.\n- **Earliest Schedule:**\n  - **Saturday, 2023-11-25:** Ben Carter completes *Compile SB 202 Legislative Text and Official Summaries* (1 day).\n  - **Sunday, 2023-11-26:** Dr. Vance starts *Analyze Pre-SB 202 vs. Post-SB 202 Voter Turnout Data from Fulton County* (Day 1 of 2), while Ben Carter completes *Review ACLU and Brennan Center Reports on SB 202 Ballot Access Issues* (1 day).\n  - **Monday, 2023-11-27:** Dr. Vance completes *Analyze Pre-SB 202 vs. Post-SB 202 Voter Turnout Data from Fulton County* (Day 2 of 2).\n- **Constraints Check:** Neither exceeds 3 consecutive days of work (Ben works Sat–Sun; Dr. Vance works Sun–Mon), and the phase finishes before Ben's unavailable day on Tuesday, 2023-11-28.\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2023-11-27 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

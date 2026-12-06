@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest date that Maya and Liam can complete the project is **2021-02-09** (Tuesday, February 9, 2021).\n\n### Step-by-Step Breakdown\n\n1. **Key Dates & Calendar**\n   - **Conversation date:** Monday, **2021-01-25**\n   - **Earliest start date (\"this coming Sunday\"):** Sunday, **2021-01-31**\n   - **Maya's unavailable day (\"next Thursday\"):** Whether interpreted as Thursday, **2021-01-28** (before the project starts) or Thursday, **2021-02-04**, it does not delay the optimal schedule below.\n\n2. **Tasks & Dependencies (5 workdays total, strictly sequential)**\n   1. *Identify Crisis Risks & Key Audiences for The Daily Grind* — **2 days**\n   2. *Develop Initial Response Steps & Holding Statement Templates* — **1 day** (after Task 1)\n   3. *Set Up Cafe's Crisis Communication Channels & Monitoring* — **2 days** (after Task 2)\n\n3. **Availability Constraints (working together)**\n   - **Maya:** Weekdays only (Mon–Fri); max **2 consecutive workdays** followed by at least **2 break days**; unavailable next Thursday.\n   - **Liam:** Any day of the week; max **3 consecutive workdays** followed by at least **2 break days** (automatically satisfied whenever Maya's stricter schedule is met).\n\n4. **Earliest Possible Schedule**\n   - **Sun, 2021-01-31:** No work (weekend — Maya unavailable).\n   - **Mon, 2021-02-01 & Tue, 2021-02-02:** Complete Task 1 (**2 days**).\n   - **Wed, 2021-02-03 & Thu, 2021-02-04:** Mandatory 2-day break for Maya (also avoids Thursday, 2021-02-04).\n   - **Fri, 2021-02-05:** Complete Task 2 (**1 day**).\n   - **Sat, 2021-02-06 & Sun, 2021-02-07:** No work (weekend — Maya unavailable, also gives 2 rest days).\n   - **Mon, 2021-02-08 & Tue, 2021-02-09:** Complete Task 3 (**2 days**).\n\nBecause Maya cannot work on weekends and can work at most 3 days in any 5-day workweek (any 4 days in Mon–Fri would either exceed 2 consecutive workdays or leave only a 1-day break), at most 3 of the 5 project days can be finished by Sunday, 2021-02-07, making **2021-02-09** the earliest possible completion date.\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2021-02-05 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

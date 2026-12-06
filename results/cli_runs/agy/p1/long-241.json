@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest date they can complete the project is **2017-05-03** (Wednesday, May 3, 2017).\n\n### Reasoning\n\n1. **Kickoff Date:**\n   - The conversation takes place on **Wednesday, 2017-04-26**.\n   - \"This Saturday\" is **2017-04-29**, so work can begin on Saturday, April 29, 2017.\n\n2. **Tasks & Constraints:**\n   - **Task 1 — Analyzing Radio News Coverage** (2 days)\n   - **Task 2 — Selecting and Prepping Podcast Episodes** (1 day)\n   - **Task 3 — Synthesizing the Findings** (1 day): can only start after both Task 1 and Task 2 are complete.\n   - **Prof. Anya Sharma:** can work any day; needs at least **2 full days** off between any two tasks she takes on.\n   - **Ben Carter:** can only work **weekdays (Mon–Fri)**; needs at least **1 full day** off between any two tasks he handles.\n\n3. **Earliest Possible Schedule:**\n   - **Sat, 2017-04-29 – Sun, 2017-04-30:** Prof. Anya Sharma completes *Analyzing Radio News Coverage* (2 days).\n   - **Mon, 2017-05-01:** Ben Carter completes *Selecting and Prepping Podcast Episodes* (1 day).\n   - **Tue, 2017-05-02:** Rest day for both (Day 2 of Prof. Sharma's 2-day break across May 1–2; Ben's 1-day break after May 1).\n   - **Wed, 2017-05-03:** Either Prof. Sharma or Ben completes *Synthesizing the Findings* (1 day).\n\n   *(Alternatively, Prof. Sharma can do Task 2 on Sat, 2017-04-29, Ben can do Task 1 on Mon–Tue, 2017-05-01 to 2017-05-02, and Prof. Sharma can do Task 3 on Wed, 2017-05-03—yielding the same completion date.)*\n\n4. **Why 2017-05-02 is Impossible:**\n   - To finish on Tuesday, 2017-05-02, Task 3 must happen on May 2, so Tasks 1 and 2 (3 days of work total) would both have to finish by Monday, 2017-05-01.\n   - Ben is only available on Monday, May 1 in that window (1 day), so Prof. Sharma must do at least 2 days of work across Apr 29–May 1. Because of her 2-day break requirement, she can only handle one task in that 3-day span—meaning she must take Task 1 (Apr 29–30) and Ben must take Task 2 (May 1).\n   - On Tuesday, 2017-05-02, neither person is eligible to work (Prof. Sharma is on day 2 of her 2-day break, and Ben is on his 1-day break), pushing Task 3 to **2017-05-03**.\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2017-05-03 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

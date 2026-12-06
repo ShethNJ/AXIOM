@@ -91,6 +91,54 @@
    "rule": "dashes -> ' - ', last 'Day, H:MM - H:MM' prefixed with 'Here is the proposed time: '"
   }
  },
+ "agy/p1": {
+  "model": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+  "suite": "p1",
+  "n_planned": 30,
+  "n_attempted": 30,
+  "correct": 19,
+  "pct": 63.3,
+  "wilson95": [
+   45.5,
+   78.1
+  ],
+  "items_with_tool_use": 0,
+  "format_normalised_posthoc": {
+   "correct": 20,
+   "pct": 66.7,
+   "wilson95": [
+    48.8,
+    80.8
+   ],
+   "rule": "also read 'Month D, YYYY[ at H:MM AM/PM]'; prefer the first sentence's date, else the last"
+  }
+ },
+ "agy/cib-c1": {
+  "model": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+  "suite": "cib-c1",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
+ "agy/cib-c3": {
+  "model": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+  "suite": "cib-c3",
+  "n_planned": 20,
+  "n_attempted": 20,
+  "correct": 20,
+  "pct": 100.0,
+  "wilson95": [
+   83.9,
+   100.0
+  ],
+  "items_with_tool_use": 0
+ },
  "claude/p3": {
   "model": "Claude Opus 5.5 via Claude Code subagents",
   "suite": "p3",

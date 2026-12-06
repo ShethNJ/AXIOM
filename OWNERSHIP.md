@@ -35,3 +35,9 @@
 - wK-harness (I + K1–K6): bench/{run,report,baseline,sandbox_agent,providers}.py, bench/models.yaml, bench/PREREGISTRATION.md, bench/construction/**, gen/generator.py, gen/configs/**, data/cib/**, results/runs/**, results/figures/**, tests/test_harness.py, tests/test_cib*.py, the CIB sections of DATA.md / PRIORS.md.
 - wL-docs: README.md, DEMO_SPEC.md, INTERFACES.md (all three transferred from H1 for this wave), VIDEO_SCRIPT.md, ARCHITECTURE.md, CONTRACT.md, LIMITATIONS.md, RESEARCH.md, examples/**, tasks.py, Makefile, tests/test_examples.py, tests/test_docs*.py.
 - wC-evidence → wV (F1–F3, prop 11): cpath/engine/verify_alloc.py and cpath/checkers/verify_checks.py (moved from wF), cpath/analyzers/verify.py, cpath/ui/panels/verify.py, tests/test_verify_alloc.py, plus its own cpath/evidence/** for fixes.
+
+## UI wave (H1, 23:20 IST) — brief: orchestration/UI_BRIEF.md
+- wG-runtime (API): cpath/api.py, cpath/cli.py (serve, record), cpath/runtime/**, tests/test_api*.py, tests/test_runtime*.py.
+- wUI-shell (design system + shell + priority pages): web/package.json, web/package-lock.json, web/*.config.*, web/tsconfig*.json, web/index.html, web/DESIGN.md, web/src/{main.tsx,App.tsx,router.tsx}, web/src/components/**, web/src/lib/**, web/src/api/**, web/src/styles/**, web/src/pages/{control-tower,decision,judge}/**, web/public/** (except replay fixtures, written only by `cpath.api record`).
+- wUI-pages: web/src/pages/{workspace,evidence,research,activity}/** (uses shell components; requests new shared components from wUI-shell via H1).
+- wUI-test: web/tests/**, web/e2e/**, web/playwright.config.ts, web/vitest.config.ts, tests/test_web*.py.

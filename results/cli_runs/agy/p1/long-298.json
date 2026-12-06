@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest date that Dr. Sharma and Ben can complete the analysis is **2022-12-07** (Wednesday, December 7, 2022).\n\n### Key Dates & Constraints\n- **Conversation date:** Thursday, `2022-12-01`\n- **Kickoff date (\"the day after tomorrow\"):** Saturday, `2022-12-03`\n- **Stages & durations:**\n  1. *Compile State Minimum Wage Data and Identify Control/Treatment States* (Stage 1): 2 days\n  2. *Gather QCEW Fast-Food Employment Data for Selected States* (Stage 2): 2 days\n  3. *Perform DiD Regression Analysis and Draft Preliminary Report* (Stage 3): 2 days — can only start after **both** Stage 1 and Stage 2 are fully completed.\n- **Availability:**\n  - **Dr. Anya Sharma:** Weekdays (Mon–Fri) only; at most 2 consecutive working days, then at least a 1-day break.\n  - **Ben Carter:** Every day (Mon–Sun); at most 3 consecutive working days, then at least a 1-day rest.\n\n### Why `2022-12-06` Is Impossible\nThe three stages require $2 + 2 + 2 = 6$ total work-days. Across the 4-day window from `2022-12-03` (Sat) through `2022-12-06` (Tue):\n- **Ben** can work at most **3** of those 4 days (due to his 3-consecutive-day limit).\n- **Dr. Sharma** can work at most **2** of those 4 days (only Mon `2022-12-05` and Tue `2022-12-06` are weekdays).\n\nThat gives at most $3 + 2 = 5$ total worker-days through `2022-12-06`, so the project cannot finish before `2022-12-07`.\n\n### Optimal Schedule Completing on `2022-12-07`\n\n| Date | Day | Ben Carter | Dr. Anya Sharma | Stage Progress |\n| :--- | :--- | :--- | :--- | :--- |\n| `2022-12-03` | Sat | Stage 1 (day 1/2) | Off (weekend) | Stage 1: 1/2 |\n| `2022-12-04` | Sun | Stage 2 (day 1/2) | Off (weekend) | Stage 1: 1/2, Stage 2: 1/2 |\n| `2022-12-05` | Mon | Stage 1 (day 2/2) | Stage 2 (day 2/2) | **Stage 1 done**, **Stage 2 done** |\n| `2022-12-06` | Tue | Rest (after 3 days) | Stage 3 (day 1/2) | Stage 3: 1/2 |\n| `2022-12-07` | Wed | Stage 3 (day 2/2) | Break (after 2 days) | **Stage 3 done** |\n\n*(Note: Even if both worked simultaneously on Stage 2 on `2022-12-05` after Ben finished Stage 1 on `2022-12-03`–`2022-12-04`, the earliest completion date is still **2022-12-07**.)*\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2022-12-08 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }
