@@ -543,3 +543,22 @@ dev templates were written in the style of the `tests/fixtures/evidence` phrasin
 robustness. latest-mention: 0/30 (fact accuracy 0.661). latest-unquoted: 1/30 (0.725). reference: 30/30. The dev
 numbers come from an in-process check; the dev run itself is recorded after this commit. No phrasing-B text was
 passed to cpath before this commit.
+
+### Amendment 6 (2026-12-07, before the C8 floorfix run): execution record for C8 rows (a) and (b)
+
+- **Row (a) `criticalpath-v5`** ran on the C8 held-out set as Amendment 3 planned. Run `20261206T182212Z-cib-c8-heldout-run-e202f7`
+  started at 18:22:12Z and finished at 18:22:53Z (UTC) on commit `2c6b0bf`. In that commit, `verify_alloc.py` was
+  last changed in `e358fb1`, which does not contain the fix. This happened before the floor fix reached this branch.
+- **Row (b) `criticalpath-v5-floorfix`** runs after merging master at `ade7925`. That merge brings in H1's fix,
+  `6aa9cb2` (`required_verifications` covers every mandatory fact on the milestone network, for any plan decision,
+  including an empty one). Row (b) runs once on dev and once on the same sealed held-out (`c61834d3…`). It is the
+  same harness composition, and every record carries the `verify_alloc.py` commit.
+- H1 wrote the fix from the dev finding alone: `c8-dev-0007` and `c8-dev-0010`, and 19 of the 20 dev items with
+  mandatory facts missing the floor. The fix was requested and made before row (a) ran. Its author did not see any C8
+  held-out result.
+- After the merge, the C8 held-out results of row (a) were already in the repository. Nothing in the C8 harness,
+  generator or scorer changed between row (a) and row (b). The only difference is the cpath code merged from master.
+  The merge also brings master's other cpath changes since `8e76e12`. That merge is the cause of any difference
+  between the rows.
+- `tests/test_cib.py::test_c8_mandatory_critical_fact_is_required_even_when_todays_plan_is_empty` (c8-dev-0010) was
+  xfail before the fix and passes after the merge.

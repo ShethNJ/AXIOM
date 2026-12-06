@@ -274,9 +274,8 @@ def test_c8_case_mix_covers_required_cases():
         assert mix.get(tag, 0) > 0, tag
 
 
-@pytest.mark.xfail(reason="cpath fix pending from H1 (required_verifications ignores mandatory facts when today's "
-                          "plan buys nothing); remove this mark after merging master with the fix", strict=False)
 def test_c8_mandatory_critical_fact_is_required_even_when_todays_plan_is_empty():
+    """C8 dev finding, fixed in cpath 6aa9cb2: the mandatory floor covers a plan that buys nothing."""
     from cpath.engine import verify_alloc as va
     from cpath.schemas import ProjectState
     from bench.construction import c8 as BC8
