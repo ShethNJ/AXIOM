@@ -482,3 +482,64 @@ and the decision rule (H5, v2.4) are unchanged.
 `...171903Z-...-d63833` and `...172051Z-...-f473ba`. `bench/report.py` now keys held-out records by generator version and
 shows the older version as split `heldout (superseded cib-gen-0.2)`. Both sets of results therefore appear in the
 leaderboard.
+
+### Amendment 5 (2026-12-07, before any C2 held-out run): C2 contradictory evidence
+
+This amendment is committed on its own, before any system ran on the C2 held-out split. The C2 held-out row in
+`results/runs` dated before this commit (`...171415Z-cib-c2-heldout-run-e1c5be`) holds only `pending` records.
+
+**Data.** Generator `gen/c2.py`, called from `gen/generator.py` as track c2, version `cib-gen-0.3`. It does not
+import `cpath`. Seeds are `seed_base + 3,000,000 + i`.
+
+Each item is a set of synthetic e-mails about the delivery dates of 3–5 equipment packages (dev) or 4–6 (held-out).
+Each package follows one scenario:
+- `update`: 2–3 forecasts; the latest-sent is current.
+- `correction`.
+- `commit-then-forecast`: best estimate = the forecast; contractual = the commitment.
+- `forecast-then-commit`: the forecast is stale, so best estimate = contractual = the commitment.
+- `quoted`: a later GC e-mail quotes an older vendor date.
+- `conflict`: vendor and carrier give different dates on the same day; gold = conflict, no best estimate.
+- `disregard`: the vendor retracts; no current forecast.
+
+The first package of item i takes scenario i mod 7; the other packages draw a scenario at random. Documents are
+listed in a seeded random order (out-of-order arrival).
+
+The gold is the generator's own hidden draws. The documents are written from those draws, and the gold never comes
+from `cpath.extract`. Dev uses phrasing A (dates "12 March 2027"). Held-out uses phrasing B ("March 12, 2027" and
+different forecast and acknowledgement wording), so held-out measures robustness to unseen wording.
+
+| Split | n | Seeds | dataset sha256 |
+| --- | --- | --- | --- |
+| dev | 30 | 3001000–3001029 | `ce20cddd58db89b3e88ed0ae276570753f40be76c25b2b301ad08842ffadb4df` |
+| held-out (sealed `sealed_manifest_c2_heldout.json`) | 200 | 10700000–10700199 | `9739a1c2684aef0f5b22a434f079913fe6d94c381bd669162c4412ee9a0f6dce` |
+
+Packages per scenario on held-out (from the manifest): commit-then-forecast 99, conflict 112, correction 110,
+disregard 103, forecast-then-commit 116, quoted 97, update 98. The held-out size keeps PLAN's 200, so it is not scaled
+down. The scenario set is narrower than a real mailbox: dates only, one site-delivery attribute per package, and no
+Incoterms or ambiguous numeric dates. That limitation is stated wherever C2 is cited.
+
+**Systems.**
+- `criticalpath-v5`: `cpath.evidence.compiler.compile_documents` with rules only (no model extractor), given the
+  visible `instance.json` aliases and sender roles. It returns each package's view `best_estimate` and `contractual`
+  claim dates, and whether truth maintenance reports a date conflict on the package.
+- `baseline-latest-mention`: the latest-sent date mentioned with the package, quoted text included.
+- `baseline-latest-unquoted`: the same with quoted lines removed.
+- `reference-policy`.
+- The direct models through the generic prompt (`docs/*.txt` + `question.txt`). They stay pending without credentials.
+
+**Metrics.**
+- Primary: item `correct` = every package's best estimate and contractual date are exact, and the set of conflicted
+  packages is exact.
+- Secondary: `fact_accuracy` (2 facts per package), `best_estimate_accuracy`, `contractual_accuracy`,
+  `conflict_precision` and `conflict_recall`, and `conflict_exact`.
+- Statistics as in v2.5: Wilson intervals, plus McNemar and paired bootstrap against `criticalpath-v5`.
+
+**Decision rule** (evidence pipeline, no hypothesis number). `criticalpath-v5` beats a baseline if McNemar p < 0.05
+and the paired bootstrap 95% CI of the difference in `correct` (criticalpath-v5 − baseline) lies above 0. A loss, or
+no detectable difference, is reported as such.
+
+**Known before held-out (dev, disclosed).** criticalpath-v5 is correct on 30/30 dev items (fact accuracy 1.000). The
+dev templates were written in the style of the `tests/fixtures/evidence` phrasing, so dev is not evidence of
+robustness. latest-mention: 0/30 (fact accuracy 0.661). latest-unquoted: 1/30 (0.725). reference: 30/30. The dev
+numbers come from an in-process check; the dev run itself is recorded after this commit. No phrasing-B text was
+passed to cpath before this commit.
