@@ -44,3 +44,8 @@ NOTE (H1, real clock 22:05 IST): log times above from 22:40 onward were written 
 - Below-BKS "correct" answers on the old 80 (RCPSP-SM dropped-arc artifact): Codex 1, Gemini 3, Opus 2 (item 1024
   in all three). To be flagged under wOPT-C's protocol amendment; not yet re-scored.
 - Retries of quota-stopped Opus/Codex items await user approval. Frontend paused.
+- ec1b4b0 merged wOPT-C protocol Amendment 1 (gate GREEN 624). a2b0148 contract: derived-horizon bound (OPT-7).
+- 703796c merged wOPT-B (7b12085): cpsat-rcpsp/-cold + construction path. Gate GREEN 669 passed, demo 115/115.
+  wOPT-D verdict: merge after OPT-7 (fixed, confirmed by H1 on the minimal instance; D re-running its sweep).
+  RCPSP-SM diagnostic 40: 40/40 feasible, 32 proved optimal, mean gap 0.005 @60 s (3 below-BKS = text artifact).
+- wOPT-A: fixing OPT-4/5/6 (+ horizon check per OPT-7). Not merged.
