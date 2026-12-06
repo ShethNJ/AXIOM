@@ -42,6 +42,7 @@ if chk.exists():
 
 # 3. tests
 basetemp = ROOT / "var" / "pytest"  # repo-local: some Windows machines deny the default temp dir
+basetemp.parent.mkdir(parents=True, exist_ok=True)  # var/ is gitignored, so a fresh clone does not have it
 r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider",
                     f"--basetemp={basetemp}"], cwd=ROOT)
 rule(r.returncode in (0, 5), "pytest")  # 5 = no tests collected
