@@ -22,5 +22,15 @@
  "latency_s": 38.9,
  "exit_code": 0,
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "I couldn’t determine and verify a minimum-makespan schedule for all 750 steps from the text alone."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "JSPLib bks=6189 makespan=None bad line 'I couldn’t determine and verify a minimum-makespan schedule ' (checker=ours; correct = feasible and gap<=5%)"
+ }
 }
