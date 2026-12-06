@@ -1,0 +1,3509 @@
+{
+ "generator_version": "cib-gen-0.2",
+ "track": "c5",
+ "split": "heldout",
+ "n": 150,
+ "config": {
+  "seed_base": 7700000,
+  "track_offset": 1500000,
+  "n_uncertain": [
+   2,
+   2
+  ],
+  "n_outcomes": [
+   2,
+   3
+  ],
+  "n_questions": [
+   2,
+   3
+  ],
+  "n_levers": [
+   2,
+   4
+  ],
+  "n_epochs": [
+   4,
+   6
+  ],
+  "structure": "chain",
+  "p_factor": 0.5,
+  "p_event": 0.4,
+  "p_reservation": 0.5,
+  "p_price_step": 0.4,
+  "p_exclusion": 0.35,
+  "reliabilities": [
+   null,
+   0.9,
+   0.75,
+   0.65
+  ],
+  "p_misspecified": 0.4,
+  "misspecification": [
+   "pessimistic",
+   "optimistic",
+   "random",
+   "shifted-correlation"
+  ],
+  "n_worlds": 200,
+  "phrasing": "B"
+ },
+ "seeds": [
+  9200000,
+  9200001,
+  9200002,
+  9200003,
+  9200004,
+  9200005,
+  9200006,
+  9200007,
+  9200008,
+  9200009,
+  9200010,
+  9200011,
+  9200012,
+  9200013,
+  9200014,
+  9200015,
+  9200016,
+  9200017,
+  9200018,
+  9200019,
+  9200020,
+  9200021,
+  9200022,
+  9200023,
+  9200024,
+  9200025,
+  9200026,
+  9200027,
+  9200028,
+  9200029,
+  9200030,
+  9200031,
+  9200032,
+  9200033,
+  9200034,
+  9200035,
+  9200036,
+  9200037,
+  9200038,
+  9200039,
+  9200040,
+  9200041,
+  9200042,
+  9200043,
+  9200044,
+  9200045,
+  9200046,
+  9200047,
+  9200048,
+  9200049,
+  9200050,
+  9200051,
+  9200052,
+  9200053,
+  9200054,
+  9200055,
+  9200056,
+  9200057,
+  9200058,
+  9200059,
+  9200060,
+  9200061,
+  9200062,
+  9200063,
+  9200064,
+  9200065,
+  9200066,
+  9200067,
+  9200068,
+  9200069,
+  9200070,
+  9200071,
+  9200072,
+  9200073,
+  9200074,
+  9200075,
+  9200076,
+  9200077,
+  9200078,
+  9200079,
+  9200080,
+  9200081,
+  9200082,
+  9200083,
+  9200084,
+  9200085,
+  9200086,
+  9200087,
+  9200088,
+  9200089,
+  9200090,
+  9200091,
+  9200092,
+  9200093,
+  9200094,
+  9200095,
+  9200096,
+  9200097,
+  9200098,
+  9200099,
+  9200100,
+  9200101,
+  9200102,
+  9200103,
+  9200104,
+  9200105,
+  9200106,
+  9200107,
+  9200108,
+  9200109,
+  9200110,
+  9200111,
+  9200112,
+  9200113,
+  9200114,
+  9200115,
+  9200116,
+  9200117,
+  9200118,
+  9200119,
+  9200120,
+  9200121,
+  9200122,
+  9200123,
+  9200124,
+  9200125,
+  9200126,
+  9200127,
+  9200128,
+  9200129,
+  9200130,
+  9200131,
+  9200132,
+  9200133,
+  9200134,
+  9200135,
+  9200136,
+  9200137,
+  9200138,
+  9200139,
+  9200140,
+  9200141,
+  9200142,
+  9200143,
+  9200144,
+  9200145,
+  9200146,
+  9200147,
+  9200148,
+  9200149
+ ],
+ "dataset_sha256": "3d2654a3d9171298342f14be49a2c2c3d4dd115147b9c5518c480074edd8b9cd",
+ "case_mix": {
+  "act+ask-optimal": 3,
+  "act-now-optimal": 30,
+  "ask-optimal": 27,
+  "greedy-info-acquisition-suboptimal": 51,
+  "misspecified-prior": 44,
+  "no-intervention-optimal": 30,
+  "reservation-available": 133,
+  "reserve+ask-optimal": 8,
+  "reserve-optimal": 22,
+  "shifted-correlation": 19,
+  "unresolvable-uncertainty": 40,
+  "wait-optimal": 30
+ },
+ "items": [
+  {
+   "item_id": "c5-heldout-0000",
+   "seed": 9200000,
+   "tags": [
+    "act-now-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0001",
+   "seed": 9200001,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "shifted-correlation",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0002",
+   "seed": 9200002,
+   "tags": [
+    "ask-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0003",
+   "seed": 9200003,
+   "tags": [
+    "reserve+ask-optimal",
+    "shifted-correlation",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0004",
+   "seed": 9200004,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0005",
+   "seed": 9200005,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0006",
+   "seed": 9200006,
+   "tags": [
+    "wait-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0007",
+   "seed": 9200007,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0008",
+   "seed": 9200008,
+   "tags": [
+    "reserve+ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0009",
+   "seed": 9200009,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0010",
+   "seed": 9200010,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0011",
+   "seed": 9200011,
+   "tags": [
+    "wait-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0012",
+   "seed": 9200012,
+   "tags": [
+    "ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0013",
+   "seed": 9200013,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0014",
+   "seed": 9200014,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0015",
+   "seed": 9200015,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0016",
+   "seed": 9200016,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0017",
+   "seed": 9200017,
+   "tags": [
+    "ask-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0018",
+   "seed": 9200018,
+   "tags": [
+    "reserve+ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0019",
+   "seed": 9200019,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0020",
+   "seed": 9200020,
+   "tags": [
+    "act-now-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0021",
+   "seed": 9200021,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0022",
+   "seed": 9200022,
+   "tags": [
+    "ask-optimal",
+    "unresolvable-uncertainty"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0023",
+   "seed": 9200023,
+   "tags": [
+    "reserve-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0024",
+   "seed": 9200024,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0025",
+   "seed": 9200025,
+   "tags": [
+    "act-now-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0026",
+   "seed": 9200026,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0027",
+   "seed": 9200027,
+   "tags": [
+    "ask-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0028",
+   "seed": 9200028,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0029",
+   "seed": 9200029,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0030",
+   "seed": 9200030,
+   "tags": [
+    "act-now-optimal",
+    "shifted-correlation",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0031",
+   "seed": 9200031,
+   "tags": [
+    "wait-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0032",
+   "seed": 9200032,
+   "tags": [
+    "ask-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0033",
+   "seed": 9200033,
+   "tags": [
+    "reserve+ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0034",
+   "seed": 9200034,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0035",
+   "seed": 9200035,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0036",
+   "seed": 9200036,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0037",
+   "seed": 9200037,
+   "tags": [
+    "act+ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0038",
+   "seed": 9200038,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0039",
+   "seed": 9200039,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0040",
+   "seed": 9200040,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0041",
+   "seed": 9200041,
+   "tags": [
+    "wait-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0042",
+   "seed": 9200042,
+   "tags": [
+    "ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0043",
+   "seed": 9200043,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0044",
+   "seed": 9200044,
+   "tags": [
+    "no-intervention-optimal"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0045",
+   "seed": 9200045,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0046",
+   "seed": 9200046,
+   "tags": [
+    "wait-optimal",
+    "shifted-correlation",
+    "unresolvable-uncertainty"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0047",
+   "seed": 9200047,
+   "tags": [
+    "ask-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0048",
+   "seed": 9200048,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0049",
+   "seed": 9200049,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0050",
+   "seed": 9200050,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0051",
+   "seed": 9200051,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0052",
+   "seed": 9200052,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0053",
+   "seed": 9200053,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0054",
+   "seed": 9200054,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0055",
+   "seed": 9200055,
+   "tags": [
+    "act-now-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0056",
+   "seed": 9200056,
+   "tags": [
+    "wait-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0057",
+   "seed": 9200057,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0058",
+   "seed": 9200058,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0059",
+   "seed": 9200059,
+   "tags": [
+    "no-intervention-optimal"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0060",
+   "seed": 9200060,
+   "tags": [
+    "act-now-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0061",
+   "seed": 9200061,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0062",
+   "seed": 9200062,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0063",
+   "seed": 9200063,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0064",
+   "seed": 9200064,
+   "tags": [
+    "no-intervention-optimal"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0065",
+   "seed": 9200065,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0066",
+   "seed": 9200066,
+   "tags": [
+    "wait-optimal"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0067",
+   "seed": 9200067,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0068",
+   "seed": 9200068,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0069",
+   "seed": 9200069,
+   "tags": [
+    "no-intervention-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0070",
+   "seed": 9200070,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0071",
+   "seed": 9200071,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0072",
+   "seed": 9200072,
+   "tags": [
+    "ask-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0073",
+   "seed": 9200073,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0074",
+   "seed": 9200074,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0075",
+   "seed": 9200075,
+   "tags": [
+    "act-now-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0076",
+   "seed": 9200076,
+   "tags": [
+    "wait-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0077",
+   "seed": 9200077,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0078",
+   "seed": 9200078,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0079",
+   "seed": 9200079,
+   "tags": [
+    "no-intervention-optimal",
+    "shifted-correlation",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0080",
+   "seed": 9200080,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0081",
+   "seed": 9200081,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0082",
+   "seed": 9200082,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "shifted-correlation",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0083",
+   "seed": 9200083,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0084",
+   "seed": 9200084,
+   "tags": [
+    "no-intervention-optimal"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0085",
+   "seed": 9200085,
+   "tags": [
+    "act-now-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "shifted-correlation"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0086",
+   "seed": 9200086,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0087",
+   "seed": 9200087,
+   "tags": [
+    "ask-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0088",
+   "seed": 9200088,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0089",
+   "seed": 9200089,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0090",
+   "seed": 9200090,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0091",
+   "seed": 9200091,
+   "tags": [
+    "wait-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0092",
+   "seed": 9200092,
+   "tags": [
+    "ask-optimal",
+    "shifted-correlation"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0093",
+   "seed": 9200093,
+   "tags": [
+    "reserve+ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0094",
+   "seed": 9200094,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0095",
+   "seed": 9200095,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0096",
+   "seed": 9200096,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0097",
+   "seed": 9200097,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0098",
+   "seed": 9200098,
+   "tags": [
+    "reserve+ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0099",
+   "seed": 9200099,
+   "tags": [
+    "no-intervention-optimal",
+    "shifted-correlation",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0100",
+   "seed": 9200100,
+   "tags": [
+    "act-now-optimal",
+    "shifted-correlation",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0101",
+   "seed": 9200101,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0102",
+   "seed": 9200102,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0103",
+   "seed": 9200103,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0104",
+   "seed": 9200104,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0105",
+   "seed": 9200105,
+   "tags": [
+    "act-now-optimal",
+    "shifted-correlation",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0106",
+   "seed": 9200106,
+   "tags": [
+    "wait-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0107",
+   "seed": 9200107,
+   "tags": [
+    "ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0108",
+   "seed": 9200108,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0109",
+   "seed": 9200109,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0110",
+   "seed": 9200110,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0111",
+   "seed": 9200111,
+   "tags": [
+    "wait-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0112",
+   "seed": 9200112,
+   "tags": [
+    "ask-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0113",
+   "seed": 9200113,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "shifted-correlation",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0114",
+   "seed": 9200114,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0115",
+   "seed": 9200115,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0116",
+   "seed": 9200116,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0117",
+   "seed": 9200117,
+   "tags": [
+    "act+ask-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0118",
+   "seed": 9200118,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0119",
+   "seed": 9200119,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0120",
+   "seed": 9200120,
+   "tags": [
+    "act-now-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0121",
+   "seed": 9200121,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0122",
+   "seed": 9200122,
+   "tags": [
+    "ask-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0123",
+   "seed": 9200123,
+   "tags": [
+    "reserve+ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0124",
+   "seed": 9200124,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0125",
+   "seed": 9200125,
+   "tags": [
+    "act-now-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0126",
+   "seed": 9200126,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0127",
+   "seed": 9200127,
+   "tags": [
+    "ask-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0128",
+   "seed": 9200128,
+   "tags": [
+    "reserve+ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0129",
+   "seed": 9200129,
+   "tags": [
+    "no-intervention-optimal",
+    "shifted-correlation",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0130",
+   "seed": 9200130,
+   "tags": [
+    "act-now-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0131",
+   "seed": 9200131,
+   "tags": [
+    "wait-optimal",
+    "shifted-correlation",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0132",
+   "seed": 9200132,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0133",
+   "seed": 9200133,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0134",
+   "seed": 9200134,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0135",
+   "seed": 9200135,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0136",
+   "seed": 9200136,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0137",
+   "seed": 9200137,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0138",
+   "seed": 9200138,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0139",
+   "seed": 9200139,
+   "tags": [
+    "no-intervention-optimal"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0140",
+   "seed": 9200140,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0141",
+   "seed": 9200141,
+   "tags": [
+    "wait-optimal",
+    "shifted-correlation",
+    "unresolvable-uncertainty"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0142",
+   "seed": 9200142,
+   "tags": [
+    "act+ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "shifted-correlation",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0143",
+   "seed": 9200143,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0144",
+   "seed": 9200144,
+   "tags": [
+    "no-intervention-optimal",
+    "shifted-correlation",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0145",
+   "seed": 9200145,
+   "tags": [
+    "act-now-optimal",
+    "shifted-correlation",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0146",
+   "seed": 9200146,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0147",
+   "seed": 9200147,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "shifted-correlation",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 3,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-heldout-0148",
+   "seed": 9200148,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 5,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-heldout-0149",
+   "seed": 9200149,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 6,
+    "n_events": 1
+   }
+  }
+ ],
+ "files": {
+  "instances/c5/heldout/c5-heldout-0000/instance.json": "9d3568991e7d51edb0247ecaf5f240c971abf45dcf2939b400c113223949b8d2",
+  "instances/c5/heldout/c5-heldout-0000/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0000.json": "98a208a7cc53c9b05d7acd418a4f700c79d53bf41d7247a2adc0d9367561a2c1",
+  "instances/c5/heldout/c5-heldout-0001/instance.json": "ead918a5f3daa68b301941220e6df55b962147a1f54f0fb2507e3a9f27add10f",
+  "instances/c5/heldout/c5-heldout-0001/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0001.json": "18440c1855de2f08d3563fb794cc22bac258448a670c7205ed5a3bfcdd8f48a9",
+  "instances/c5/heldout/c5-heldout-0002/instance.json": "c6758d500db739f2ebd503d9025589ba2851e5e026c3213a974db4c642816c5b",
+  "instances/c5/heldout/c5-heldout-0002/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0002.json": "c21a8b3f7ebc5d082ee506bbe58a3059f69a99f7739c3e41a6c064d8b545dc52",
+  "instances/c5/heldout/c5-heldout-0003/instance.json": "fb57c3a5908dcc08d3e127de0ee0424a5313b38fcefed03e4ee77cb22ffa79b8",
+  "instances/c5/heldout/c5-heldout-0003/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0003.json": "6ee08d47e68f589831d58f722c437aa57f5c03ee7acd961364ffe50918e40d14",
+  "instances/c5/heldout/c5-heldout-0004/instance.json": "03efc9efcedf123038880571f44765ecf22d0bf02684a5ff006d243bab476f32",
+  "instances/c5/heldout/c5-heldout-0004/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0004.json": "bd6f7581cb70e7ace755d9224df74d49433fc519da1f6f39579b7a0a7ede95a4",
+  "instances/c5/heldout/c5-heldout-0005/instance.json": "b6c69916f1655d410baba818db78eafc63c6548245c0ae081c468f272ed19947",
+  "instances/c5/heldout/c5-heldout-0005/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0005.json": "44ece7c2dbdf71cbd9dec288f87d79fe28a4f22fdaf0ad9c805fd26412345863",
+  "instances/c5/heldout/c5-heldout-0006/instance.json": "4a71deccb9507454eb7d5346ef2a767d6eddd5066e9ee1c366a6d263c3280084",
+  "instances/c5/heldout/c5-heldout-0006/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0006.json": "cacd7067c708ff97f13d7bb3e41b19c68975e8431090f2dcc482f1491e756c40",
+  "instances/c5/heldout/c5-heldout-0007/instance.json": "bd2263f5f0d980df116e66f6f7a258151bbed2f72398ff4c6c60e54cc4e630d6",
+  "instances/c5/heldout/c5-heldout-0007/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0007.json": "92b0a41fe6ded7780d1a83a8933f1b559c9fa0cfc1ec76f1722e218ddd9b6518",
+  "instances/c5/heldout/c5-heldout-0008/instance.json": "3cae79279d4de349aec42c04bef9e913bc22d415e1ae9933f4eba276b6d453b8",
+  "instances/c5/heldout/c5-heldout-0008/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0008.json": "41d3cccae917393acb4207cdea6c212987945c00e30024a78e0e089f2ab510ef",
+  "instances/c5/heldout/c5-heldout-0009/instance.json": "86de34ca2d8ecb3a926d000a158d53f6253ad947103cad50a07b4b787219afa5",
+  "instances/c5/heldout/c5-heldout-0009/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0009.json": "ec4f2a1081c75d15cf5dc9f89a9f7b273903f5ac96a4cf08a1d511dacb8799aa",
+  "instances/c5/heldout/c5-heldout-0010/instance.json": "70dbb706cdd6e5bf36a8dd73b547e6d050d70b1d0e2040dc40f3a3a1ddf7af7b",
+  "instances/c5/heldout/c5-heldout-0010/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0010.json": "1fdc7ae9f8acc5a11294325d4eca9512564957ff28c576c65c9f17f442a50ab5",
+  "instances/c5/heldout/c5-heldout-0011/instance.json": "65baa09c7b8b7153bb5aa764e59d314544fa9789c80d9066c5218f2d3103455b",
+  "instances/c5/heldout/c5-heldout-0011/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0011.json": "64294ff7bed3c05496e16ff82908d7e95906b7adf68c2c373af836243cfd9c68",
+  "instances/c5/heldout/c5-heldout-0012/instance.json": "010731bc27d921351253880e444c574d427a0f837e6bc4a050423428ad9ba5be",
+  "instances/c5/heldout/c5-heldout-0012/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0012.json": "b568d38a2c28d502ebbe1099c7b921cc62e65993d8dd4b6862952d86593d8ac2",
+  "instances/c5/heldout/c5-heldout-0013/instance.json": "9dc1138d7b4c1cefc1bbf3c66f620640a435d0c326abd7f2103648dc0051a1c7",
+  "instances/c5/heldout/c5-heldout-0013/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0013.json": "b14b512ca618ca4f7900da0f6941951eaf0a263b9c1d9ebf46d4bc7434b357ec",
+  "instances/c5/heldout/c5-heldout-0014/instance.json": "f721de4765f4196cfc548575f76b37d731c046e9f40b0a94749f200977cf5fc7",
+  "instances/c5/heldout/c5-heldout-0014/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0014.json": "3bf6dac346eef6852e5884d8f9a41c80b62fac88bc65e34926e2acc80bfef529",
+  "instances/c5/heldout/c5-heldout-0015/instance.json": "942a97834dceb91f7aee79d3a050138cfc4cbb866836be187052450bc3ed92dd",
+  "instances/c5/heldout/c5-heldout-0015/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0015.json": "e9a52e26daf70d48f5384a00a4cc37de95d1f05b3402c3b19812c93b72c39824",
+  "instances/c5/heldout/c5-heldout-0016/instance.json": "d34535df297f0b1c9ed01808e22e17b9dad62b7ac7525313817b1c5ab68e3b51",
+  "instances/c5/heldout/c5-heldout-0016/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0016.json": "eb84ec114a1f9dff03b9bf55ecb3c92f158fda91f030e9a5731fe4617011b121",
+  "instances/c5/heldout/c5-heldout-0017/instance.json": "685c7c2b5ae67a290ddf6ad1e53b267698eda32b91e1f784c4d8f54727b80bc8",
+  "instances/c5/heldout/c5-heldout-0017/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0017.json": "45ce5173d53b521602b8cbd5b99469bf67cdb7a2eeaa462f4e9249953430b723",
+  "instances/c5/heldout/c5-heldout-0018/instance.json": "2e2935cf58bd081a27ef8be48eef1f979edc28731e6797c2e65346ce4663e144",
+  "instances/c5/heldout/c5-heldout-0018/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0018.json": "f9ff6acf5f8c31d0cda35ce9ee7ec32d910cfb2efea2f46bb34b52c8d47bec12",
+  "instances/c5/heldout/c5-heldout-0019/instance.json": "605b9f4e0583a8f6ac5a61468122d748942d2a7eefc5ca16cbe7f7096e307403",
+  "instances/c5/heldout/c5-heldout-0019/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0019.json": "93347b9a79564fd8d9ec034c990504390a2e483716482328ce2a64c330016e18",
+  "instances/c5/heldout/c5-heldout-0020/instance.json": "8ffd55b49dc5db2f6e0ae93bd28fb31ad874418793cdd58c0e09dc975e165a53",
+  "instances/c5/heldout/c5-heldout-0020/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0020.json": "e93fedc7f64f445c14de4b59f9b4ff1820ddf5565a61f7a5b9d18b2890d0b60b",
+  "instances/c5/heldout/c5-heldout-0021/instance.json": "73f9fcbffefd85767a9439893164d608a6c015608f3ee69d9dca706577e91252",
+  "instances/c5/heldout/c5-heldout-0021/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0021.json": "f080a19f6c019cba4fb80e16d7485f295f5db7125df8c5e17dca2e6edfe9f59e",
+  "instances/c5/heldout/c5-heldout-0022/instance.json": "79a7ba83db2b43f63b4765efeb00d7080785afdde0953b1f5972a913e309c27a",
+  "instances/c5/heldout/c5-heldout-0022/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0022.json": "a5318a060821bc81eb0693155536011446cad6e23cc60bee9fc3439e483d604f",
+  "instances/c5/heldout/c5-heldout-0023/instance.json": "1def456fbe6c6467f2feb3ce491f645b8a483f7c57ed9035488b7cb1c84735ff",
+  "instances/c5/heldout/c5-heldout-0023/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0023.json": "ef7bc7bb8e1faee9fb87a38101445e59291b5819264f08bebbd7c8f8aec942d1",
+  "instances/c5/heldout/c5-heldout-0024/instance.json": "bb4e879edc7c1bcef42c2bf725bac53b9b8962b4ccfa44e5047c37238f90bd0a",
+  "instances/c5/heldout/c5-heldout-0024/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0024.json": "a29391df51c4b82ad60ece64d930a409f1a49c4b6b5dd22072cc50714e41dee9",
+  "instances/c5/heldout/c5-heldout-0025/instance.json": "b5e5a7b77b0d98971190c9c9b8900be6f9c223496b33bee850c3c5fd5d8e5774",
+  "instances/c5/heldout/c5-heldout-0025/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0025.json": "4b1ba53b76da2a52ad89b7e86caae9255e92e2d92d95692433e7cd6a5c4efd7a",
+  "instances/c5/heldout/c5-heldout-0026/instance.json": "92d8760880e5e14a02350922eae5ae49a9a3decdb96b911feda70e681965063f",
+  "instances/c5/heldout/c5-heldout-0026/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0026.json": "f9a6e13266305cdb408cc38681670229c90c1d871f05f1dbc71483f3ac5995d5",
+  "instances/c5/heldout/c5-heldout-0027/instance.json": "30e6036818f7e96a6cb50972f14b9c78ec99e26922515ca0ec2ffc1242e1c1c2",
+  "instances/c5/heldout/c5-heldout-0027/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0027.json": "a41efc1be4e769d8225a137a7da8f30ffcfa727fe04a62c5c386b1625dd35bea",
+  "instances/c5/heldout/c5-heldout-0028/instance.json": "13e6ba603a7b66b63276a900d44e2a42e6e0c5b28937dcd4d43971a61022db71",
+  "instances/c5/heldout/c5-heldout-0028/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0028.json": "31e646d34aa1aa5291605e331e6b165976e1ce08a26d3c13028b9b54b9a0ab73",
+  "instances/c5/heldout/c5-heldout-0029/instance.json": "8f828f084e3769895da513fadd945f58f66344dfa644c6259f88fa4a0486dccf",
+  "instances/c5/heldout/c5-heldout-0029/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0029.json": "8b97c74ae2cc4b9bafc897a80f7af4976ccee96abbd5c649d591f917a8728b50",
+  "instances/c5/heldout/c5-heldout-0030/instance.json": "e7941bc3a322265798d934254c0ca1d4a4fb762430b8e756ed171423c5761c82",
+  "instances/c5/heldout/c5-heldout-0030/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0030.json": "2563912fac8392eeff434c6869e40cd7f9060075d2779e988091b197953f01f0",
+  "instances/c5/heldout/c5-heldout-0031/instance.json": "b7219cdbf72c1538c92e65ba3231ac7d737606fa1c52c6ae455fa44f919460af",
+  "instances/c5/heldout/c5-heldout-0031/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0031.json": "924859666473de9db798764cc99be63d0f74ea4b56fd46d16c15577185a73c2f",
+  "instances/c5/heldout/c5-heldout-0032/instance.json": "0ece51e28a93aca7a2c1049c50eb2fc20b67ed89271a1959e772a04ddcc51758",
+  "instances/c5/heldout/c5-heldout-0032/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0032.json": "6c312c0d0bd12bc6184ede7460a5e8a21ef66bd5d4eb416494232060bc78e10c",
+  "instances/c5/heldout/c5-heldout-0033/instance.json": "db0f2dfbe4694fa75e1466113e9e384e29d925964357f2a2b179e91d924f3ca9",
+  "instances/c5/heldout/c5-heldout-0033/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0033.json": "514991f8a65835da0d3e847569125a71b97701b81e1aad7f0f6411bb222a2942",
+  "instances/c5/heldout/c5-heldout-0034/instance.json": "633cae694f9961e6e93db5f7bfede73edc0a2ea74385ae0be7951fa849fb8b76",
+  "instances/c5/heldout/c5-heldout-0034/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0034.json": "f6b52cdcc71c23a84061694d282fe99f0b1307ae9d9910d0d6003cf3ade41015",
+  "instances/c5/heldout/c5-heldout-0035/instance.json": "141ff7e1d5d89a276c91c17506f199e7f8a952fbc898e2c8aa6b16dde1a8b1f0",
+  "instances/c5/heldout/c5-heldout-0035/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0035.json": "a8f70550d0a2823e8cdc0e79d26b369beef91b8e568e10b11400652de2e35693",
+  "instances/c5/heldout/c5-heldout-0036/instance.json": "cfcc8b5eab652dd3632e9be9edc018137aa10124d43067766c457b33afd70b00",
+  "instances/c5/heldout/c5-heldout-0036/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0036.json": "5de94daccedb50a52b31826855f485f790d9104e81ecb4e02eb2302762e56b9d",
+  "instances/c5/heldout/c5-heldout-0037/instance.json": "37522fc25518aaa2d2b25813754afa1aa79e28c5375dee1a9591b336901653cc",
+  "instances/c5/heldout/c5-heldout-0037/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0037.json": "0ebfa50ee077989d3acf1da40a3d754cd68d83012208da5f48b2d0d04d12498c",
+  "instances/c5/heldout/c5-heldout-0038/instance.json": "ccc2f9f991fe0737b6618a48855cd69f513114b2810ca2ceb81757c63bf30e87",
+  "instances/c5/heldout/c5-heldout-0038/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0038.json": "121c4a3614f56df84a1cef3dee45202441b0bac1adcc9489f260002a48481f1e",
+  "instances/c5/heldout/c5-heldout-0039/instance.json": "35295059b14d35d238e8c09bb4587190b5cda4af24309e33a9a6f95d1033623e",
+  "instances/c5/heldout/c5-heldout-0039/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0039.json": "ae19c560d682db2135852ed56a2be091011b38e3610154ada79ba8ab71fe72d8",
+  "instances/c5/heldout/c5-heldout-0040/instance.json": "7624b8d49fcb926b9bd988397eab5a0fd0ad703dd8746321aa6897e76bccec18",
+  "instances/c5/heldout/c5-heldout-0040/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0040.json": "177ced727dfdca8a92adc31baab54f7698dc028b3d742aeb2979f98889221855",
+  "instances/c5/heldout/c5-heldout-0041/instance.json": "0759a1a564c315ede686dc2beb808878e99b3ffe5b2ca8d02f3397d5c004fcc1",
+  "instances/c5/heldout/c5-heldout-0041/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0041.json": "5c6e977a5cc405292213428330e43872e9d2afe8f9ec14c98ccd55684901a3fb",
+  "instances/c5/heldout/c5-heldout-0042/instance.json": "e211292c44b6697d7e34ab887fd0e6f65e0b74226c54971a13c333d77d072da7",
+  "instances/c5/heldout/c5-heldout-0042/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0042.json": "ee79a2313da1f747fa93f156c5bccc8a5e2b597bf9e6f5cee986120c67f0abd5",
+  "instances/c5/heldout/c5-heldout-0043/instance.json": "57e6341d1de4dd612ea1300d4593899c83c9ea98dc5c02294f1640a305af8abc",
+  "instances/c5/heldout/c5-heldout-0043/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0043.json": "b0460ab133f7af7d597ffd806e475fe89de7952b45fffb56cf494ad4fe69f5c7",
+  "instances/c5/heldout/c5-heldout-0044/instance.json": "85e4074e73b80d334196c58e19bf19db1ba07ae803c62c3dcaa8b2e62c6ae360",
+  "instances/c5/heldout/c5-heldout-0044/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0044.json": "7fa23e2f1ca78a66ec463c58625ef98b98787c936cb71db77e3fea548a89c27c",
+  "instances/c5/heldout/c5-heldout-0045/instance.json": "c205d6c03af6dbaf05bc0798c5ac8449cf69c6cb41b82c5495d4a20863ece9a9",
+  "instances/c5/heldout/c5-heldout-0045/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0045.json": "e25f675ac50a8121f6fe2f7d9002a66f029e2727f29b1ef846fa76cbf9ad542b",
+  "instances/c5/heldout/c5-heldout-0046/instance.json": "877558e9782ed46ef5d7203d19949e654d4797bb4468b4a1a2c20acdbb93c7c1",
+  "instances/c5/heldout/c5-heldout-0046/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0046.json": "3e04b70a1e39e4cfa13b989575a9940947913124efeb7c1c525d71bc7b0eca17",
+  "instances/c5/heldout/c5-heldout-0047/instance.json": "2fc17eea0eb99bcac5d72a834f34800bb0520a5b26c593a5dc5faa05c3614ac5",
+  "instances/c5/heldout/c5-heldout-0047/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0047.json": "7d26cb06a8ea76a9fa589e1a87880a94005bce5cccdc3afa58273e0c36bb1102",
+  "instances/c5/heldout/c5-heldout-0048/instance.json": "b5a8a16ff28b24dd5b163c021a0ef1f59324ca4870e1448fb93ddb6f8985bff0",
+  "instances/c5/heldout/c5-heldout-0048/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0048.json": "2117ff1a444c9f7a967f79e7a6a5203d86dec1389be21fe70a30065155940b54",
+  "instances/c5/heldout/c5-heldout-0049/instance.json": "e00f7c9b6bf13e9361a3134c95783728e69ecbe8f3588df5197c0fea70ac6773",
+  "instances/c5/heldout/c5-heldout-0049/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0049.json": "e1074f8e5c3daae13d606ab54d7d230577ff9cc95e784b469dc128e93076a870",
+  "instances/c5/heldout/c5-heldout-0050/instance.json": "1d5f8f73be65ec141fdd42e2f4e4a36177c84e693cca47a61c85bd5c3de99ae7",
+  "instances/c5/heldout/c5-heldout-0050/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0050.json": "7ea994403720160bf8e0bb4ce394c26af9cb7dbad5b8430eae5ad3c6efe6c28f",
+  "instances/c5/heldout/c5-heldout-0051/instance.json": "075f3a28941a85e8272ebfbbecbb0b84478225a564abe0149082166aaf7c6df4",
+  "instances/c5/heldout/c5-heldout-0051/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0051.json": "58c6bf1044d5c03b74c4c31660519429f57f07d7e7f7960d7d73eadcc81b8c03",
+  "instances/c5/heldout/c5-heldout-0052/instance.json": "5533260774e3dda369d5a67119d7fe255bdf4cfb71807e9b293d5a9054442f02",
+  "instances/c5/heldout/c5-heldout-0052/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0052.json": "20f57409105abe02928610cf2f3c3e792fcb14da2b87349ab37dd9f857d33fdc",
+  "instances/c5/heldout/c5-heldout-0053/instance.json": "93daebc42869a0a34231422baa6cc2bffe0517d043af0e8ed41826077ebdd552",
+  "instances/c5/heldout/c5-heldout-0053/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0053.json": "711fcaf126b69d89a00b180bc086b8b8e689ebae073536fd0d5b809c8244aa70",
+  "instances/c5/heldout/c5-heldout-0054/instance.json": "675ac1e09a7a0ac5250658fc85856835a708dae3c95aa4cffdd8b5b36917f037",
+  "instances/c5/heldout/c5-heldout-0054/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0054.json": "77ac11868c2adb78c1138718666161374beef582fae2a56d8fe558ab7446ce21",
+  "instances/c5/heldout/c5-heldout-0055/instance.json": "8c75b8c77e4f420d97d0c57aa5a0109ed48b426c20dfaae998390db0aef36897",
+  "instances/c5/heldout/c5-heldout-0055/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0055.json": "2a7bb7fba8c17d32fb5d30ac5bf853a53c056658b4bc1f2e463f931d39cc2b82",
+  "instances/c5/heldout/c5-heldout-0056/instance.json": "f704620a73792530356c0b99d8a666db49ba82e3a87366e3eee6166ffd25e4e1",
+  "instances/c5/heldout/c5-heldout-0056/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0056.json": "213eb06da5329943c2246d632b50df8b266d422cdb0c009f768eaaa573cd1bef",
+  "instances/c5/heldout/c5-heldout-0057/instance.json": "fc1d3dbe00f0b9b8a8b2b42d7d7ffac182c785ecd6388275b30ad8c309f842ef",
+  "instances/c5/heldout/c5-heldout-0057/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0057.json": "fb257b7c7cb395432329e3f7aff5a86e2ac363ee646ca04eab48ce5dfc08a16a",
+  "instances/c5/heldout/c5-heldout-0058/instance.json": "65da7d1e593bb8b6ee8967a6613b0dbd7b4221b1f2ec6ac0297089d1ef64ee81",
+  "instances/c5/heldout/c5-heldout-0058/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0058.json": "d372adf763fac2704e6b0ee47693cf03bac7e2188980a9dca49f3724a2c1d8db",
+  "instances/c5/heldout/c5-heldout-0059/instance.json": "d6750b9df27a0b86fe7c2af830bd6c3edd99d197f72fac88660605446f251371",
+  "instances/c5/heldout/c5-heldout-0059/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0059.json": "d198491d4f661307580ff2987b22ea1ec6db94f54119d04eb52b082ada979b64",
+  "instances/c5/heldout/c5-heldout-0060/instance.json": "f1a4566ddb8536c28d0035fa9bd37617157edf373567b816d501a90182db76d6",
+  "instances/c5/heldout/c5-heldout-0060/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0060.json": "3df8d6bd0c00964773438475dc39e91c9dcbbc126e4c53e6ad1fbb232ec90484",
+  "instances/c5/heldout/c5-heldout-0061/instance.json": "7f4028b776e4516144d01538fa71f8f1da7a9c1d22452372a1c432d17d0cd533",
+  "instances/c5/heldout/c5-heldout-0061/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0061.json": "16c0194a67944de465751c825bb898707d7e3226a07522d16e7fa7414f2071eb",
+  "instances/c5/heldout/c5-heldout-0062/instance.json": "205a75182da64fb8830788e74b91bc3935abd3203647fdcfe48617283ed4ce8d",
+  "instances/c5/heldout/c5-heldout-0062/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0062.json": "a00e27560e61cf5edca94f35bf9afb859a15b15bfb767617c01826b978b9cba6",
+  "instances/c5/heldout/c5-heldout-0063/instance.json": "04f71e2cdf76dcdef7b068e1f143bc1060cf8bcee288bd9c5e96626e13a34b58",
+  "instances/c5/heldout/c5-heldout-0063/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0063.json": "c03a25dc6a6e05f6e1bf147cee48e31185ff54b21051ded12697f51d4e5d0e3d",
+  "instances/c5/heldout/c5-heldout-0064/instance.json": "c0688758ba3a0a979efff108a77755a0e5512a335102af2a591bede55b81a9ac",
+  "instances/c5/heldout/c5-heldout-0064/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0064.json": "b429b705a3b38cfe07baaf9bcfc7fc5cb8a46fd9f078157e8bca38047be2800f",
+  "instances/c5/heldout/c5-heldout-0065/instance.json": "ccea7047aead2bc1fdbb46f26931ab3433f695ef99aa80503c94eda753aa93b5",
+  "instances/c5/heldout/c5-heldout-0065/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0065.json": "1b0950f16e977aff41142268d75995b46ec70a65e20a1834e9f447fa70214497",
+  "instances/c5/heldout/c5-heldout-0066/instance.json": "4d084e8c76c96e81afbc22d3c5a0b1aeedfee00cbaf38df5bbc732b6d6309413",
+  "instances/c5/heldout/c5-heldout-0066/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0066.json": "3372dc981703de4da6d363395438119a7ddde59ac746662cc924d88b63464653",
+  "instances/c5/heldout/c5-heldout-0067/instance.json": "9255756bf243e75e7ca595a424e9c23e3245b148634e426159299420d06d28a3",
+  "instances/c5/heldout/c5-heldout-0067/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0067.json": "40c7b231fcad6536a7c7c90c4f0b28bcaf3b00438148cd68dd884939283b52ed",
+  "instances/c5/heldout/c5-heldout-0068/instance.json": "f652cb1019feaa482ceff2f8eec07a9f8ab4c6ec73e5a7a2551913e4e1783f4b",
+  "instances/c5/heldout/c5-heldout-0068/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0068.json": "af0b07f2a9f356f8c4f58f49268d95253f83f5e9b8a8896e099e8e05c0fee492",
+  "instances/c5/heldout/c5-heldout-0069/instance.json": "eb090b7716ccfdd1bb069beac2f4bb3fbfdbe2226f30b1ac95592ffd519d1036",
+  "instances/c5/heldout/c5-heldout-0069/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0069.json": "0025920423de8f6311a488c579f743380c9f5bd3c4127243825ddd34f28548c6",
+  "instances/c5/heldout/c5-heldout-0070/instance.json": "6243992026f89e465d7711ff7e1a8e1583238547215ba44d9bbc5375da99fcdb",
+  "instances/c5/heldout/c5-heldout-0070/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0070.json": "594f6599fec7f9526ee94d720df1157c68e9150c6fd99556881ca88a1bf2a376",
+  "instances/c5/heldout/c5-heldout-0071/instance.json": "44eff184258dcb90ac8436cc6868db59d9ac4a42e1fb412ea6d08adb393813e7",
+  "instances/c5/heldout/c5-heldout-0071/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0071.json": "de686e1ba63e9f3fc169158248a9869a9f58f4465714bb7943e0fc04a7c67a86",
+  "instances/c5/heldout/c5-heldout-0072/instance.json": "5091a3a1d8bbe7cbe9be662caaac0657e3e7cf1747d326b72f3e8051c06db2fa",
+  "instances/c5/heldout/c5-heldout-0072/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0072.json": "58debe50cfd07a979abbe7e404c198eaca53a4f8206c88d686c71cca9a67ea2f",
+  "instances/c5/heldout/c5-heldout-0073/instance.json": "e97b10cbba881fd6b0bef89d0ee98bc965cfd00c1f79f1f17c18133735b82966",
+  "instances/c5/heldout/c5-heldout-0073/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0073.json": "8b1816ab3102fcafbdcd6535d529253c3b0e479655cd7d7a913b9b2efe3753e7",
+  "instances/c5/heldout/c5-heldout-0074/instance.json": "575dbf899030093d5b700d92a5855a08c7fbea5d89079b1a6902612ab03a0d5a",
+  "instances/c5/heldout/c5-heldout-0074/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0074.json": "8794b90a8dca77855a0322d34803dc63433d08978792cf3c93b2c35a6da8d76f",
+  "instances/c5/heldout/c5-heldout-0075/instance.json": "fb544bd57938ce7f9da5f929fc4e4a2a65620375e3624d2a3743f1ea10187e55",
+  "instances/c5/heldout/c5-heldout-0075/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0075.json": "a06a27ca2f8e0b81bad16ba4bd7925e2e386901b69aa7f0d25094b6326414a61",
+  "instances/c5/heldout/c5-heldout-0076/instance.json": "3091dab2d50a3b7ff6ffaef4b503ceb977d1098473351da6131b1b38113bf50b",
+  "instances/c5/heldout/c5-heldout-0076/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0076.json": "a11e97488cbbbedab5a2ab6cbc0b5f7d5741913237b33b2c656895226c7b72c5",
+  "instances/c5/heldout/c5-heldout-0077/instance.json": "3fb2de7e5bf59f7b4dd77a54cbe2fdc894a55b78195d84690af13536c4bc7465",
+  "instances/c5/heldout/c5-heldout-0077/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0077.json": "d0d603165dc1c6bb5d63ed99ec2a87818446aaf1a2891ab65a4f4c3bfe25a074",
+  "instances/c5/heldout/c5-heldout-0078/instance.json": "ce2b6067d041a9eb902fa5b2fbd8297fec3b0ad440475fed95b5e9d2f283d47d",
+  "instances/c5/heldout/c5-heldout-0078/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0078.json": "79b6efc47f01745e1ea121f8ae01a3878140b02f915c1899a77d6017fd925e79",
+  "instances/c5/heldout/c5-heldout-0079/instance.json": "e358a1c90520a4e39e1ddc8d0f8cc430006fac3502df049d063e70a1c5ebea35",
+  "instances/c5/heldout/c5-heldout-0079/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0079.json": "b283f9c62125b2b368052fab48db663f535c526d26407f3f85e0dc29315d09bc",
+  "instances/c5/heldout/c5-heldout-0080/instance.json": "b191cae105a0039bca4d4e77703925a6edb01f2396dda0892edbbfe988aebccc",
+  "instances/c5/heldout/c5-heldout-0080/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0080.json": "60930445f8fbf66e6d95f75263ce9cadd5cf1a6a9ff89afbbe4254789c6e0bdd",
+  "instances/c5/heldout/c5-heldout-0081/instance.json": "ad5c9f8d9dfbedf7bf9f539cacdda235c172cab99490ae97a561d80767843af0",
+  "instances/c5/heldout/c5-heldout-0081/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0081.json": "45dee582ff80f22ff6e25289161a7cfc7e1e2c24b8a2b87a119dd8f37cbff3ef",
+  "instances/c5/heldout/c5-heldout-0082/instance.json": "dc45210a3fa18aaaac0d43ee7c0ce71c74b5951cf367696bf31eac9cb108bb7d",
+  "instances/c5/heldout/c5-heldout-0082/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0082.json": "c10a9cf544e9327c14b3fa46aadb2d9ec28760b31e34efd08542a48c0c3fda78",
+  "instances/c5/heldout/c5-heldout-0083/instance.json": "9509c7cc5e4934f188275aebe2df8e7c72bb0784600ab75278be9f420831394c",
+  "instances/c5/heldout/c5-heldout-0083/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0083.json": "4ac288f9b720506fd1d755388c9d7bc0f9d7343201ac5023d579ee82f4917312",
+  "instances/c5/heldout/c5-heldout-0084/instance.json": "345c251c9e2f386cb8ae6ae261087bdb9c9f04a558f8528a15d18e3d6e1575ac",
+  "instances/c5/heldout/c5-heldout-0084/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0084.json": "568f905d5c8dd283823e6bc7512c1e4e4df72ae2abe8fef18bed9c45559378ea",
+  "instances/c5/heldout/c5-heldout-0085/instance.json": "2504689744ba2af2f67e1fe3b87251a95154defd99eadb5f77757782eff9648d",
+  "instances/c5/heldout/c5-heldout-0085/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0085.json": "a12acd2faf1aa3a9b51a6c1bba5ce502a4720023ad6e3caf3a2d752a5f911acc",
+  "instances/c5/heldout/c5-heldout-0086/instance.json": "f8c19d19eb2ca85b12647c63ff9a4e8bd71071e80a61611aeb1555828e6c63fe",
+  "instances/c5/heldout/c5-heldout-0086/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0086.json": "7e45d524da255a2363781abfcfeb8997e7a2256d4c3e4a402834e44fa1560c9e",
+  "instances/c5/heldout/c5-heldout-0087/instance.json": "763f0295a7c5a8306f1fd3f32b53d5d547ad4797dcfb3d50c96c483809f28cec",
+  "instances/c5/heldout/c5-heldout-0087/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0087.json": "80d00610b550572ba4e236e9956c76b8d7da5fb6e18cc09c3c6a9ec622a84b4e",
+  "instances/c5/heldout/c5-heldout-0088/instance.json": "04afe537a1b0a3ca250272d01ca4ad3fa3dc87d71bea18629e0c1229be84846e",
+  "instances/c5/heldout/c5-heldout-0088/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0088.json": "197f8079fa65ec8f26c04b5f32c44a9a74ba0f6c05cac4aadadad35ff0145ece",
+  "instances/c5/heldout/c5-heldout-0089/instance.json": "b71fadb83f5ec81946da380c4eb14adc87b94d94b37b15259f2d8ddde0c377b4",
+  "instances/c5/heldout/c5-heldout-0089/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0089.json": "db6e9240cb1f39b42af6419906f6322122f8ba0e91e2d1ef477e6a001c81727e",
+  "instances/c5/heldout/c5-heldout-0090/instance.json": "8f735305a53b4ca7d93f312b70e4f6dd9990753835130c4da5e5c73e2c155ab8",
+  "instances/c5/heldout/c5-heldout-0090/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0090.json": "bf38dfdc2e75fe1d382e6d1d618792b42cda143b0029ce9dbd17ca708ed5ab16",
+  "instances/c5/heldout/c5-heldout-0091/instance.json": "46ff7d8ff12b8e54f994bc34f52aed4200d72a4890333254eb905d4f6b425370",
+  "instances/c5/heldout/c5-heldout-0091/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0091.json": "d18900223f73321a291b0f54295b22d762f70d005327a8c79619f8fc0859ab30",
+  "instances/c5/heldout/c5-heldout-0092/instance.json": "a9898c8ffa1480bbce7de58f59666c29ba730672a71f827831aeae23180b3b3e",
+  "instances/c5/heldout/c5-heldout-0092/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0092.json": "f7f9b7a7495cae9b9b66e6fd8b553a8491e27eea30c91e4f0faec161c80b1b29",
+  "instances/c5/heldout/c5-heldout-0093/instance.json": "535fd6c5eb66ef94023988199e07342a5068182cf43dd01a7ff4f45d1658b806",
+  "instances/c5/heldout/c5-heldout-0093/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0093.json": "4ae321bbafe669bd09e25a3d267d6abe6cc541c420d945eb2747c1c68957873f",
+  "instances/c5/heldout/c5-heldout-0094/instance.json": "4a5ff078d2537e40f4f2a39527498f2bd9461c220527445ef71f301beedb3f82",
+  "instances/c5/heldout/c5-heldout-0094/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0094.json": "e275ee326ef8062679c9e0350b56f2fadaae973540d48d2719e47ea1a863ffc1",
+  "instances/c5/heldout/c5-heldout-0095/instance.json": "7af6bf447d2b0ec24ff276a1c940f06e292d6168966130af485e01d618d3156c",
+  "instances/c5/heldout/c5-heldout-0095/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0095.json": "d1f28f7c0676e0bc7ab9db34bb162ba035af7d8e105f0413f9b8cae1e0c58b8a",
+  "instances/c5/heldout/c5-heldout-0096/instance.json": "c57e61ff76ebc6f25c484fa308975e7e2c899f3df7f18a1a0795b97099edc80a",
+  "instances/c5/heldout/c5-heldout-0096/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0096.json": "5848bbf02a8fe4e22fd4c5dcb3b034c673772c18fab34108e7e29dd64bac6321",
+  "instances/c5/heldout/c5-heldout-0097/instance.json": "5edc7ca33cdf8f5e338e11eda66a5f986dba50f7b34388dcd603ce702aa23334",
+  "instances/c5/heldout/c5-heldout-0097/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0097.json": "41491798380a9114a0af8c65976974ff4c278f660079d3e598eaafa846265272",
+  "instances/c5/heldout/c5-heldout-0098/instance.json": "61e79c6caddf0dc1669bebf59b5998449aaa32d5264a3fab3ae93ee4ae77060a",
+  "instances/c5/heldout/c5-heldout-0098/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0098.json": "45be239b2db9254646ee3774b2ca90709d6dc1b776aa2a6bae728cd16c3ba272",
+  "instances/c5/heldout/c5-heldout-0099/instance.json": "55cf8a627ab29975ba7a6ced78f30c8677278c4a53e955fa839c924bb2350646",
+  "instances/c5/heldout/c5-heldout-0099/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0099.json": "cea8baea897a2cdb8a8c3b48afdb24c287b8ef3ead995c9fd15d9d3700c130ae",
+  "instances/c5/heldout/c5-heldout-0100/instance.json": "6e41916f4fdbca1f67a95b77b925945c32c935664b6cbd569e76ac840159efbe",
+  "instances/c5/heldout/c5-heldout-0100/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0100.json": "da322576ab7f0ed77b0414a5e87ff809fe2630091a4aff100cff96f720c21bde",
+  "instances/c5/heldout/c5-heldout-0101/instance.json": "7ab2e80a4998d74ba49a1ed61a7ef83a5e90d9b915796ee82e623e523743c8ff",
+  "instances/c5/heldout/c5-heldout-0101/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0101.json": "782d2643b48182ccdcef2a16c9014a82ccce6ab5bdf31177dd3a90b07207113f",
+  "instances/c5/heldout/c5-heldout-0102/instance.json": "99860844c325d88057960768fe377706152f43c29eecc49f829ff64d76eacf28",
+  "instances/c5/heldout/c5-heldout-0102/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0102.json": "d7e8566425c351d2a578763be8539db8043a0ccb2ddd590c6f5d24bb191e1945",
+  "instances/c5/heldout/c5-heldout-0103/instance.json": "30a8bfb5edd0c7e3711ea65605ac820c73baea931e129565b13ead629c223072",
+  "instances/c5/heldout/c5-heldout-0103/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0103.json": "631abe6eceee0321ccf4fd9dfc5228d089544c2fd5335658861048033eb4d3fb",
+  "instances/c5/heldout/c5-heldout-0104/instance.json": "99e626967891aad1e7e17bf6bfc372663498db7024d2e8a371c9cc40f09fc2da",
+  "instances/c5/heldout/c5-heldout-0104/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0104.json": "83479aa97e04e6175601686dd833e38b1a6b4bc23f0c452db97192a0bb8e836d",
+  "instances/c5/heldout/c5-heldout-0105/instance.json": "30f486f25a1600f4420fe485876dbd0604212ac6108ba8c4a2a217bd31ad2749",
+  "instances/c5/heldout/c5-heldout-0105/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0105.json": "f0776bb941afd61db2602b546912a8cc31f685c7a4fef57dd5a14a7b9472ebe9",
+  "instances/c5/heldout/c5-heldout-0106/instance.json": "8cd8fa1bf47a139b42d92edda88d09ff1fbec2cb97f9ccd152ed0792e065da54",
+  "instances/c5/heldout/c5-heldout-0106/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0106.json": "23c8c184e3ad7fd33508d58ee3c451113bd61275b854050babbb1560d7543e9f",
+  "instances/c5/heldout/c5-heldout-0107/instance.json": "458aab79bc099bb10c94265da97ef4c8ba0a6308e9cf5acc904bc20fe41f5cda",
+  "instances/c5/heldout/c5-heldout-0107/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0107.json": "ed9e3fa968efec2afa754f84e3299c5d3ed81f2108a9627399fb07ed76330869",
+  "instances/c5/heldout/c5-heldout-0108/instance.json": "3aebb33d778978c8914ed60e916d1dec0bf7cd1ea2041509b962555354474ee7",
+  "instances/c5/heldout/c5-heldout-0108/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0108.json": "206536604012a25e5d4ce6f7676ef6d0846146930bf292d6c800233646dd656d",
+  "instances/c5/heldout/c5-heldout-0109/instance.json": "7882c3072461e8e3672a3229eb392361e6abf4c5060067e847cd73871a1adb84",
+  "instances/c5/heldout/c5-heldout-0109/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0109.json": "9495343d89cfdd91b53fa05af3d646c56aa522555b817b13e613d4e26bcf99db",
+  "instances/c5/heldout/c5-heldout-0110/instance.json": "427dc64ef6305650842af21c00481b134b129a908a14ce03a3251d251756be1d",
+  "instances/c5/heldout/c5-heldout-0110/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0110.json": "2c65f6cbc3b4f399d12325621c268a3de4dc099736c383e5755c38f80d8818a0",
+  "instances/c5/heldout/c5-heldout-0111/instance.json": "68fb820a7ff95f56918f9aef53c619b184f2e9c9d56813391111b0807c1b5972",
+  "instances/c5/heldout/c5-heldout-0111/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0111.json": "41a8f1455df06947ad4404af771bb2b993dbd037f09be005aaacc437e3e0601f",
+  "instances/c5/heldout/c5-heldout-0112/instance.json": "62de213fbfcc04d47ec883521f9e7b933484bb403ae7c6093085be0039126e15",
+  "instances/c5/heldout/c5-heldout-0112/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0112.json": "2a391cb0a4add5cea667d5352f7c664cbf39cc7bfe596325638aa996e725e6b0",
+  "instances/c5/heldout/c5-heldout-0113/instance.json": "234c688ad82a5936f8d1a18e54d37a0bacc780ee5e1e55747a8262538c459ac4",
+  "instances/c5/heldout/c5-heldout-0113/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0113.json": "e110d3ebf93fe9c49d90519ca0bad038e0e963ab7db5d815bfa2f63e51fe9675",
+  "instances/c5/heldout/c5-heldout-0114/instance.json": "1a7623e75fcd7dc6700fb3fcce402fd00863bc79f01ddcdc72fb727fa440d7b9",
+  "instances/c5/heldout/c5-heldout-0114/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0114.json": "ab4718001c0ab5b8ebac65bf542390b3b711928a8acded1d5c4772cd95c01dbd",
+  "instances/c5/heldout/c5-heldout-0115/instance.json": "5c7adf9aea13ea00dcdf723358e57c8055bcc7a702724d29222be577627b4499",
+  "instances/c5/heldout/c5-heldout-0115/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0115.json": "e10e91049d3bb1e517fb3257d3a1022e875c2864be275f7a88e4ae399178e652",
+  "instances/c5/heldout/c5-heldout-0116/instance.json": "916e2bbda1dcd70dcdfca3536d16a80121473e17ab8f3f58cd15e1b28847f612",
+  "instances/c5/heldout/c5-heldout-0116/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0116.json": "ee280a69fe65c6122519e3a6e536acaa08b1f863cdc432a3b2202fdf8266d923",
+  "instances/c5/heldout/c5-heldout-0117/instance.json": "2ec6630ad7a04f4fe4a9089d1c34473e541bedba1dd2432e355545817347243e",
+  "instances/c5/heldout/c5-heldout-0117/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0117.json": "da2d39f94154d32d31fd45108fec07fb78de4db7fbbcdd6a19e4d35f83fa4562",
+  "instances/c5/heldout/c5-heldout-0118/instance.json": "4b42887145dc1f7cfdf4aaf08673fab672fa9ccf6f8ae11b2c39d90906182cbf",
+  "instances/c5/heldout/c5-heldout-0118/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0118.json": "16ae4252efde18a041ce443c73dd926f8cc54a175c7a2dd0c0ea3bf1b0d5dbdf",
+  "instances/c5/heldout/c5-heldout-0119/instance.json": "2365d1caeba966c23fe2ca8e70032d9cc5806ef5d837fa9226456f63280b0a2e",
+  "instances/c5/heldout/c5-heldout-0119/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0119.json": "1610b4c463e4a83df545e05c92f7d5615366904c48e7d334ce21793773e6ca66",
+  "instances/c5/heldout/c5-heldout-0120/instance.json": "1e2d9d629d7f33da0e1f5a3467bf066beb280bee27feb44786ce7422df561b06",
+  "instances/c5/heldout/c5-heldout-0120/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0120.json": "f803786544c431993ea27ac17845e3c6a0252fdc36f45b6ba6542fd90ab9162f",
+  "instances/c5/heldout/c5-heldout-0121/instance.json": "f18f6dabb003e2b9a583a7034793fc068f0d68fe2a7213fb3888b83a1fb78215",
+  "instances/c5/heldout/c5-heldout-0121/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0121.json": "bcf110c52605f3e9376cb4dcb7cd61ff228a87eecbb30a97e82a0087b4f06139",
+  "instances/c5/heldout/c5-heldout-0122/instance.json": "279afbf389324befa4610147739a5f8166d3550b7c804e2554c16b496fc93f8a",
+  "instances/c5/heldout/c5-heldout-0122/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0122.json": "93aa67fd92c4c1957c33aeaa8d53c076d4de13cce4aaca6a64aeb3925e2fa4eb",
+  "instances/c5/heldout/c5-heldout-0123/instance.json": "a199d029a922df9590f9f528ec680dc8fb890dc68e3da5e67575a5c8d97be52f",
+  "instances/c5/heldout/c5-heldout-0123/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0123.json": "b4e54887ea8c9558c2d0d34100378ef6acc992ec106e5e1e7f86d0449d263f09",
+  "instances/c5/heldout/c5-heldout-0124/instance.json": "dd8e18462a8c3106c6bf3f8ef056f058eb41b1ae865ed7578b15f79de9f15570",
+  "instances/c5/heldout/c5-heldout-0124/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0124.json": "c6c63cbc142c4000b21c0a9e17a2b3807de2ad40bb8653899e95bbac789f1131",
+  "instances/c5/heldout/c5-heldout-0125/instance.json": "4cfca2003156818dbecca01f2bddb4b9a5cb8dafeb00a188c3977a6afd1fd19d",
+  "instances/c5/heldout/c5-heldout-0125/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0125.json": "bb2a1564ffaaa98ec2c0e670b21c4e6504ca112250bf391570b1a4723ba962e9",
+  "instances/c5/heldout/c5-heldout-0126/instance.json": "dbcf3764595e864599759abb4bf7f42c016bd18f6121c64e9d2b9e62505ab8d4",
+  "instances/c5/heldout/c5-heldout-0126/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0126.json": "62e5491b92431bc4cfb74a10fea9c1a263384071ff11b9fc12bff7c4967b9a23",
+  "instances/c5/heldout/c5-heldout-0127/instance.json": "45280834998a8ee66ae4b806f0469f6ae2958adde606e504e11d02a3e4139e21",
+  "instances/c5/heldout/c5-heldout-0127/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0127.json": "becb95e9d1fa96ff308dc20c4942d3e8e3ecdba66aa04df5c991eadcd360cec4",
+  "instances/c5/heldout/c5-heldout-0128/instance.json": "2422465b15b86b11989168d975e2d403faf3bfe97a8f51493bce74dafca77b01",
+  "instances/c5/heldout/c5-heldout-0128/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0128.json": "99523e489724306d99a179a4601d932f3eaf9d262905b174399883378460db22",
+  "instances/c5/heldout/c5-heldout-0129/instance.json": "4100bc829e1df25a604b7cbf0680d716194d80f790976f29a2f00a218de3130c",
+  "instances/c5/heldout/c5-heldout-0129/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0129.json": "bd6919f8f6de1c4792fb831bbe6d19b818793d70933288c1a4fec1d76f3ffdda",
+  "instances/c5/heldout/c5-heldout-0130/instance.json": "0de3c50aac7940c7a1109879bf5e377d94276e18b40f972200129b7937bb96ad",
+  "instances/c5/heldout/c5-heldout-0130/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0130.json": "255dae87b966e692fa649d09e1d0ec44b6586b7db7b6a64c3dd5ad19a3a2986e",
+  "instances/c5/heldout/c5-heldout-0131/instance.json": "304c637bf70c8d8684ce59f7ffdda693783fda63f41a86cc7554202de23bd2a8",
+  "instances/c5/heldout/c5-heldout-0131/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0131.json": "26115912fd0c3c6fd4da6be52956e3fe55840bfd0d637bfc8b8b97bbe374e8fb",
+  "instances/c5/heldout/c5-heldout-0132/instance.json": "5238142569efd37fa2a187caaa2fcf3c5ca6451d27ea4ed1ff02c0219a268924",
+  "instances/c5/heldout/c5-heldout-0132/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0132.json": "31c2820cafb571e263479f99a6818d2b7ef926a60d01c1e4b15fbd4f990a0c27",
+  "instances/c5/heldout/c5-heldout-0133/instance.json": "abc53b4ee62e72986c69ec8b70689d243b707e30cd4cacbf44c4be05af6a15a8",
+  "instances/c5/heldout/c5-heldout-0133/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0133.json": "8532684ea0cfeaeb6e3b06611df47de2c5f1f77e81c26f56335b7bead2d12beb",
+  "instances/c5/heldout/c5-heldout-0134/instance.json": "81a3f316bf0cf8c639f27e75239b42b5f6d289b02675985e442478f98b812142",
+  "instances/c5/heldout/c5-heldout-0134/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0134.json": "ee7b03e06cb1c622905aed416d3c6188a6b6b16dec45d37507d1d7b44e15693e",
+  "instances/c5/heldout/c5-heldout-0135/instance.json": "3b1b1a93c1a3a3f68acec1c957f81cb626a262add62f124ac6a570d088895938",
+  "instances/c5/heldout/c5-heldout-0135/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0135.json": "c3d5c0a9c1880d5105c0bb387409b064301b7de0b12b0da472d6692b4805005f",
+  "instances/c5/heldout/c5-heldout-0136/instance.json": "b153dd74f865e46ad7e7e53a234faa8b9bbd6fcd2b5baf037bbd6a2eb862318c",
+  "instances/c5/heldout/c5-heldout-0136/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0136.json": "2077c9869234324ba3e786e1f73bfc88092e2fcc6090478c29eeffedf9d4295d",
+  "instances/c5/heldout/c5-heldout-0137/instance.json": "bc6d3731179c06e9860ec19302e0bf1d67f326cf91950b089f54de14d7699eb0",
+  "instances/c5/heldout/c5-heldout-0137/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0137.json": "8d3136f5de64df6e19bd5655e3a2a1e0524c9804ed360596e5e329972b9db83a",
+  "instances/c5/heldout/c5-heldout-0138/instance.json": "cd5d338f060d6398210188c6b4f909b7ec0260e3246d8dc9cf3d2626db5ca86a",
+  "instances/c5/heldout/c5-heldout-0138/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0138.json": "b7d0c5209171bdba50221cfd9599f4939e873e5e4e19917ffa1e0d9c1077a6d6",
+  "instances/c5/heldout/c5-heldout-0139/instance.json": "8d82fb815b2dd38d1918fde4f6996f0f1f7f177d0abc003ac6b89e7c6d246524",
+  "instances/c5/heldout/c5-heldout-0139/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0139.json": "f888646c0193befa393febc7e04fb6be76ee3b98f6299fdb758d22d522d8a345",
+  "instances/c5/heldout/c5-heldout-0140/instance.json": "7649d3ee43ee2a28047dce48d04a1ac2ac414bf40937e96c2623b0399f9d01dd",
+  "instances/c5/heldout/c5-heldout-0140/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0140.json": "e710fa612a44ac2bb2babc8dd019e0ef116fd877b008636a5f2738da29242160",
+  "instances/c5/heldout/c5-heldout-0141/instance.json": "583db1f738d5d424b33ac2b0867c92e62aaf982ec57ecc6620db01831b6a86e7",
+  "instances/c5/heldout/c5-heldout-0141/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0141.json": "65220b9ab62d7f648e8a0333cdc3d909e7afe9c1af33ee2d0b23f0c2e41487a2",
+  "instances/c5/heldout/c5-heldout-0142/instance.json": "d79edf22c13eb84007e59c536bc0f5e4796fd1779f202d49639878c62183f4b4",
+  "instances/c5/heldout/c5-heldout-0142/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0142.json": "a913f5a5f204f0ddf7e7625cf7c79bc44437741ba796158530c64854468f2972",
+  "instances/c5/heldout/c5-heldout-0143/instance.json": "21b2000d602a170efc317cd8371b22d7e76bb515b75d74c0515ef222719cede6",
+  "instances/c5/heldout/c5-heldout-0143/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0143.json": "ff562e0f7bc0d3ec84d059a8d430489ce7d81cbc717b1f59abb88671cf847f71",
+  "instances/c5/heldout/c5-heldout-0144/instance.json": "a1cef9f54fb8656e058eba2c634f21a81757cc4ede0edea6794add8b87a66363",
+  "instances/c5/heldout/c5-heldout-0144/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0144.json": "3b5d45371923f93df915ae3730c5558d46ad3d7a8baa3e0b91b1d484f99fc6d4",
+  "instances/c5/heldout/c5-heldout-0145/instance.json": "e4436957cc9080fff11d87a835906b127887892e304cd071fb9a8026dba4bd72",
+  "instances/c5/heldout/c5-heldout-0145/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0145.json": "1bbee143c78c8ccc9aa033474249daf0df53e726420929066a2488ca05931044",
+  "instances/c5/heldout/c5-heldout-0146/instance.json": "96ead939321fcdf3af8ebaf35f6f4b79ea4acb699bfc8aa7d87b3eb51146ec76",
+  "instances/c5/heldout/c5-heldout-0146/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0146.json": "b7a3b67a8f22471e70c3892607574f3885fdb4c4c1f7cbea22c42853d960fb38",
+  "instances/c5/heldout/c5-heldout-0147/instance.json": "c1a300af459aed7377a93bcedf5b71c94c1eb23ce49d78cc0999cf61c3d7a23d",
+  "instances/c5/heldout/c5-heldout-0147/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0147.json": "845bbbd1aa47852e28587a9d800b32ffb56c978e7ad036e43dc05aa78f8dbeef",
+  "instances/c5/heldout/c5-heldout-0148/instance.json": "eee2a54d6e869bce92f719cc623ea7f713cf752ea51232b84eaf0ac8dea7d86f",
+  "instances/c5/heldout/c5-heldout-0148/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0148.json": "c7b836a2e3f5c56462f58c14ab9723baccc55adf42605c8964643eeb7b3d707a",
+  "instances/c5/heldout/c5-heldout-0149/instance.json": "ad1a878ff0ff7ed34f65c95cc831fd0bbaf3d022a2f0903a0c6e238840c0e91f",
+  "instances/c5/heldout/c5-heldout-0149/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/heldout/c5-heldout-0149.json": "b5be7531486214efe1e1a6055a4cc7d6f18d81bfcae0323b7fa743108a55e87a"
+ }
+}

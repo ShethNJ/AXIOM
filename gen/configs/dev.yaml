@@ -1,0 +1,19 @@
+{
+  "_format": "JSON-compatible YAML (the venv has no PyYAML; gen/generator.py reads it with json). DEV generator configuration: all prompt/parser/policy iteration happens on this split.",
+  "split": "dev",
+  "seed_base": 1000,
+  "phrasing": "A",
+  "sizes": {"c1": 50, "c3": 50, "c4": 50, "c5": 50, "c6": 30},
+  "c1": {"n_acts": [6, 9], "p_two_preds": 0.35},
+  "c3": {"n_acts": [6, 9], "n_levers": [3, 6], "p_two_preds": 0.35},
+  "c4": {"n_acts": [5, 7], "p_two_preds": 0.3, "n_uncertain": [2, 3], "n_outcomes": [2, 3], "n_factors": [0, 1],
+         "n_levers": [3, 5], "targets": [0.8, 0.9], "required_offset": [2, 16]},
+  "c5": {"n_uncertain": [1, 2], "n_outcomes": [2, 3], "n_questions": [1, 2], "n_levers": [1, 3], "n_epochs": [3, 4],
+         "structure": "parallel", "p_factor": 0.3, "p_event": 0.25, "p_reservation": 0.35, "p_price_step": 0.3,
+         "p_exclusion": 0.25, "reliabilities": [null, 0.9, 0.7], "p_misspecified": 0.3,
+         "misspecification": ["pessimistic", "optimistic", "random", "shifted-correlation"], "n_worlds": 200},
+  "c6": {"n_submittals": [3, 5], "n_batches": [4, 7], "overdue_days": [0, 3, 7], "p_crash": 0.3,
+         "p_crash_before_persist": 0.15, "p_transport_fail": 0.25,
+         "ops": {"approve_current": 3, "approve_stale": 1, "approve_then_revoke": 1, "reply": 2, "email": 1,
+                 "advance_day": 1, "duplicate_same_seq": 1, "duplicate_new_seq": 1}}
+}

@@ -1,0 +1,149 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S4",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S4",
+      "sender": "vendor",
+      "text": "Update on S4: we are working on it (message 1)."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S4",
+     "new_status": "open",
+     "document": {
+      "doc_id": "R-2",
+      "subject": "Re: S4",
+      "sender": "vendor",
+      "text": "S4 status is now open."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 2
+  }
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S4",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S4",
+      "sender": "vendor",
+      "text": "Update on S4: we are working on it (message 1)."
+     }
+    },
+    "duplicate_of": 1
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 4,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 3
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 2
+  }
+ },
+ {
+  "batch": 5,
+  "events": [
+   {
+    "seq": 5,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S2",
+     "new_status": "approved",
+     "document": {
+      "doc_id": "R-5",
+      "subject": "Re: S2",
+      "sender": "vendor",
+      "text": "S2 status is now approved."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 6,
+  "events": [
+   {
+    "seq": 6,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S2",
+     "new_status": "revise_resubmit",
+     "document": {
+      "doc_id": "R-6",
+      "subject": "Re: S2",
+      "sender": "vendor",
+      "text": "S2 status is now revise_resubmit."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 7,
+  "events": [
+   {
+    "seq": 7,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S3",
+     "new_status": "approved_as_noted",
+     "document": {
+      "doc_id": "R-7",
+      "subject": "Re: S3",
+      "sender": "vendor",
+      "text": "S3 status is now approved_as_noted."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ }
+]

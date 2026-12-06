@@ -91,3 +91,16 @@ the deterministic cheapest plan.
 Re-run the Act 3/4 decision under wider, narrower, shifted and independent-versus-correlated variants of the
 priors above and report how often the decision changes. DATA.md records the delay-cost range over which the
 designed story held in our hand check ($15k–$25k per day). No other results are claimed here.
+
+## CIB (ConstructionIntervene-Bench) distributions: synthetic generator parameters
+
+The CIB tracks do not reuse Project Alpha's priors. Every duration outcome, outcome probability, shared factor,
+question reliability, lever price, reservation fee, delay cost and reliability target in CIB is drawn by
+`gen/generator.py` from the ranges in `gen/configs/{dev,heldout}.yaml` (for example, C5 question reliabilities
+{perfect, 0.9, 0.7} on dev and {perfect, 0.9, 0.75, 0.65} on held-out, C5 delay cost $2,000–$10,000 per day, C4 targets {0.8, 0.9} on dev and
+{0.8, 0.9, 0.95} on held-out). These are synthetic design choices that make the benchmark exercise the case mix
+in `bench/PREREGISTRATION.md`. They are not estimates of real construction risk.
+
+The C5 "misspecified" items draw the simulated worlds from a hidden true model, which
+`gen.simulator.misspecified_prior` (pessimistic / optimistic / random) or `gen.simulator.shifted_correlation`
+derives from the agent's model. The agent sees only its own model.

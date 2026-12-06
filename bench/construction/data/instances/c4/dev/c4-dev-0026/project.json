@@ -1,0 +1,644 @@
+{
+ "schema_version": 1,
+ "project_id": "c4-dev-0026",
+ "name": "CIB c4-dev-0026 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A06 finishes and must be reached by project day 89.\nMilestone M1 must be met with probability at least 90%.\n\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 Commissioning prep - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (Commissioning prep) will take 11 days once it starts.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Lighting fixtures - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Lighting fixtures) will take 17 days (probability 0.62) or 29 days (probability 0.38) once it starts.\nA02 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 Fire alarm - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (Fire alarm) will take 11 days (probability 0.69) or 20 days (probability 0.31) once it starts.\nA03 can only start after A01 is finished plus a 1-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 Cable pulling - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (Cable pulling) will take 16 days (probability 0.59), 21 days (probability 0.06) or 23 days (probability 0.35) once it starts.\nA04 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A05",
+   "kind": "email",
+   "sender": "Package lead 5 <lead5@example.invalid>",
+   "sent_day": -5,
+   "subject": "A05 BMS points - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA05 (BMS points) will take 30 days once it starts.\nA05 (BMS points) cannot start before project day 8.\nA05 can only start after A03 is finished.\nA05 can only start after A02 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A06",
+   "kind": "email",
+   "sender": "Package lead 6 <lead6@example.invalid>",
+   "sent_day": -6,
+   "subject": "A06 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA06 (Energization) will take 16 days once it starts.\nA06 can only start after A04 is finished.\nA06 can only start after A05 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-RISK",
+   "kind": "email",
+   "sender": "Risk manager <risk@example.invalid>",
+   "sent_day": -3,
+   "subject": "Shared schedule risks",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nRisk R1 (probability 0.39): if it occurs, A03 takes 2 more days.\n\n"
+  },
+  {
+   "doc_id": "D-OPTIONS",
+   "kind": "email",
+   "sender": "Recovery coordinator <recovery@example.invalid>",
+   "sent_day": -1,
+   "subject": "Recovery options",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOption O1: we can shorten A03 by 4 days for $8,000.\nOption O2: we can shorten A04 by 5 days for $50,000.\nOption O3: we can shorten A01 by 10 days for $30,000.\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 11,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 140,
+    "quote": "A01 (Commissioning prep) will take 11 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": {
+    "outcomes": [
+     17,
+     29
+    ],
+    "probs": [
+     0.62,
+     0.38
+    ]
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 188,
+    "quote": "A02 (Lighting fixtures) will take 17 days (probability 0.62) or 29 days (probability 0.38) once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 189,
+    "end": 230,
+    "quote": "A02 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": {
+    "outcomes": [
+     11,
+     20
+    ],
+    "probs": [
+     0.69,
+     0.31
+    ]
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 181,
+    "quote": "A03 (Fire alarm) will take 11 days (probability 0.69) or 20 days (probability 0.31) once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 1
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 182,
+    "end": 251,
+    "quote": "A03 can only start after A01 is finished plus a 1-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": {
+    "outcomes": [
+     16,
+     21,
+     23
+    ],
+    "probs": [
+     0.59,
+     0.06,
+     0.35
+    ]
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 212,
+    "quote": "A04 (Cable pulling) will take 16 days (probability 0.59), 21 days (probability 0.06) or 23 days (probability 0.35) once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A04",
+   "value": {
+    "before": "A01",
+    "after": "A04",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 213,
+    "end": 254,
+    "quote": "A04 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-dur",
+   "value": 30,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 82,
+    "end": 132,
+    "quote": "A05 (BMS points) will take 30 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-rel",
+   "value": 8,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 133,
+    "end": 184,
+    "quote": "A05 (BMS points) cannot start before project day 8."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A05",
+   "value": {
+    "before": "A03",
+    "after": "A05",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 185,
+    "end": 226,
+    "quote": "A05 can only start after A03 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A05",
+   "value": {
+    "before": "A02",
+    "after": "A05",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 227,
+    "end": 268,
+    "quote": "A05 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A06-dur",
+   "value": 16,
+   "source": {
+    "doc_id": "D-A06",
+    "start": 82,
+    "end": 134,
+    "quote": "A06 (Energization) will take 16 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-A06",
+   "value": {
+    "before": "A04",
+    "after": "A06",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 135,
+    "end": 176,
+    "quote": "A06 can only start after A04 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-A06",
+   "value": {
+    "before": "A05",
+    "after": "A06",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 177,
+    "end": 218,
+    "quote": "A06 can only start after A05 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 89,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 179,
+    "quote": "Milestone M1 (Hall energized) is reached when A06 finishes and must be reached by project day 89."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-TARGET",
+   "value": {
+    "kind": "reliability_target",
+    "milestone": "M1",
+    "minimum": 0.9
+   },
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 180,
+    "end": 235,
+    "quote": "Milestone M1 must be met with probability at least 90%."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-RISK-R1",
+   "value": {
+    "kind": "factor",
+    "name": "R1",
+    "p_active": 0.39,
+    "shift": {
+     "A03": 2
+    }
+   },
+   "source": {
+    "doc_id": "D-RISK",
+    "start": 82,
+    "end": 146,
+    "quote": "Risk R1 (probability 0.39): if it occurs, A03 takes 2 more days."
+   },
+   "role": "forecast",
+   "authority": "risk manager",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O1",
+   "value": {
+    "kind": "shorten",
+    "target": "A03",
+    "effect_days": 4,
+    "cost_usd": 8000
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 82,
+    "end": 133,
+    "quote": "Option O1: we can shorten A03 by 4 days for $8,000."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O2",
+   "value": {
+    "kind": "shorten",
+    "target": "A04",
+    "effect_days": 5,
+    "cost_usd": 50000
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 134,
+    "end": 186,
+    "quote": "Option O2: we can shorten A04 by 5 days for $50,000."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O3",
+   "value": {
+    "kind": "shorten",
+    "target": "A01",
+    "effect_days": 10,
+    "cost_usd": 30000
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 187,
+    "end": 240,
+    "quote": "Option O3: we can shorten A01 by 10 days for $30,000."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "Commissioning prep",
+   "package": "",
+   "duration": {
+    "nominal_days": 11
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A01-dur"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Lighting fixtures",
+   "package": "",
+   "duration": {
+    "nominal_days": 17,
+    "outcomes": [
+     17,
+     29
+    ],
+    "probs": [
+     0.62,
+     0.38
+    ],
+    "factors": []
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A02-dur"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "Fire alarm",
+   "package": "",
+   "duration": {
+    "nominal_days": 11,
+    "outcomes": [
+     11,
+     20
+    ],
+    "probs": [
+     0.69,
+     0.31
+    ],
+    "factors": [
+     "R1"
+    ]
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A03-dur"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "Cable pulling",
+   "package": "",
+   "duration": {
+    "nominal_days": 16,
+    "outcomes": [
+     16,
+     21,
+     23
+    ],
+    "probs": [
+     0.59,
+     0.06,
+     0.35
+    ],
+    "factors": []
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A04-dur"
+   ]
+  },
+  {
+   "id": "A05",
+   "name": "BMS points",
+   "package": "",
+   "duration": {
+    "nominal_days": 30
+   },
+   "release_day": 8,
+   "fact_ids": [
+    "F-A05-dur",
+    "F-A05-rel"
+   ]
+  },
+  {
+   "id": "A06",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 16
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A06-dur"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 1,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A04",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A04"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A05",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A03-A05"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A05",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A05"
+   ]
+  },
+  {
+   "before": "A04",
+   "after": "A06",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A04-A06"
+   ]
+  },
+  {
+   "before": "A05",
+   "after": "A06",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A05-A06"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A06",
+   "required_day": 89,
+   "fact_ids": [
+    "F-M1"
+   ]
+  }
+ ],
+ "levers": [
+  {
+   "id": "O1",
+   "name": "shorten A03 by 4 d",
+   "kind": "shorten",
+   "target": "A03",
+   "effect_days": 4,
+   "cost_usd": 8000.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O1"
+   ]
+  },
+  {
+   "id": "O2",
+   "name": "shorten A04 by 5 d",
+   "kind": "shorten",
+   "target": "A04",
+   "effect_days": 5,
+   "cost_usd": 50000.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O2"
+   ]
+  },
+  {
+   "id": "O3",
+   "name": "shorten A01 by 10 d",
+   "kind": "shorten",
+   "target": "A01",
+   "effect_days": 10,
+   "cost_usd": 30000.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O3"
+   ]
+  }
+ ],
+ "submittals": [],
+ "questions": []
+}

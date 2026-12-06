@@ -1,0 +1,10 @@
+From: Package lead 5 <lead5@example.invalid>
+Subject: A05 Steel erection - schedule input
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A05 (Steel erection) will take 9 days (probability 0.67) or 19 days (probability 0.33) once it starts.
+A05 (Steel erection) cannot start before project day 11.
+A05 can only start after A01 is finished.
+

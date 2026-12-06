@@ -1,0 +1,10 @@
+From: Package lead 3 <lead3@example.invalid>
+Subject: A03 BMS points - schedule input
+Sent: project day -3
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A03 (BMS points) will take 18 days (probability 0.55) or 30 days (probability 0.45) once it starts.
+A03 (BMS points) cannot start before project day 19.
+A03 can only start after A02 is finished plus a 1-day waiting period.
+

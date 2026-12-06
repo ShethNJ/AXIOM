@@ -1,0 +1,438 @@
+{
+ "schema_version": 1,
+ "project_id": "c6-dev-0013",
+ "name": "CIB c6-dev-0013 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A05 finishes and must be reached by project day 112.\n\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 BMS points - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (BMS points) will take 29 days once it starts.\nA01 (BMS points) cannot start before project day 2.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Commissioning prep - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Commissioning prep) will take 29 days once it starts.\nA02 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 Cable pulling - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (Cable pulling) will take 18 days once it starts.\nA03 can only start after A01 is finished.\nA03 can only start after A02 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 Load bank test - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (Load bank test) will take 25 days once it starts.\nA04 (Load bank test) cannot start before project day 38.\nA04 can only start after A03 is finished.\nA04 can only start after A02 is finished plus a 2-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A05",
+   "kind": "email",
+   "sender": "Package lead 5 <lead5@example.invalid>",
+   "sent_day": -5,
+   "subject": "A05 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA05 (Energization) will take 4 days once it starts.\nA05 can only start after A04 is finished.\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 29,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 132,
+    "quote": "A01 (BMS points) will take 29 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-rel",
+   "value": 2,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 133,
+    "end": 184,
+    "quote": "A01 (BMS points) cannot start before project day 2."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": 29,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 140,
+    "quote": "A02 (Commissioning prep) will take 29 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 141,
+    "end": 182,
+    "quote": "A02 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": 18,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 135,
+    "quote": "A03 (Cable pulling) will take 18 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 136,
+    "end": 177,
+    "quote": "A03 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A03",
+   "value": {
+    "before": "A02",
+    "after": "A03",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 178,
+    "end": 219,
+    "quote": "A03 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": 25,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 136,
+    "quote": "A04 (Load bank test) will take 25 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-rel",
+   "value": 38,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 137,
+    "end": 193,
+    "quote": "A04 (Load bank test) cannot start before project day 38."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A04",
+   "value": {
+    "before": "A03",
+    "after": "A04",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 194,
+    "end": 235,
+    "quote": "A04 can only start after A03 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A04",
+   "value": {
+    "before": "A02",
+    "after": "A04",
+    "lag_days": 2
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 236,
+    "end": 305,
+    "quote": "A04 can only start after A02 is finished plus a 2-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-dur",
+   "value": 4,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 82,
+    "end": 133,
+    "quote": "A05 (Energization) will take 4 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-A05",
+   "value": {
+    "before": "A04",
+    "after": "A05",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 134,
+    "end": 175,
+    "quote": "A05 can only start after A04 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 112,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 180,
+    "quote": "Milestone M1 (Hall energized) is reached when A05 finishes and must be reached by project day 112."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "BMS points",
+   "package": "",
+   "duration": {
+    "nominal_days": 29
+   },
+   "release_day": 2,
+   "fact_ids": [
+    "F-A01-dur",
+    "F-A01-rel"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Commissioning prep",
+   "package": "",
+   "duration": {
+    "nominal_days": 29
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A02-dur"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "Cable pulling",
+   "package": "",
+   "duration": {
+    "nominal_days": 18
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A03-dur"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "Load bank test",
+   "package": "",
+   "duration": {
+    "nominal_days": 25
+   },
+   "release_day": 38,
+   "fact_ids": [
+    "F-A04-dur",
+    "F-A04-rel"
+   ]
+  },
+  {
+   "id": "A05",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 4
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A05-dur"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A03",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A03"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A04",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A03-A04"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A04",
+   "lag_days": 2,
+   "fact_ids": [
+    "F-A02-A04"
+   ]
+  },
+  {
+   "before": "A04",
+   "after": "A05",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A04-A05"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A05",
+   "required_day": 112,
+   "fact_ids": [
+    "F-M1"
+   ]
+  }
+ ],
+ "levers": [],
+ "submittals": [
+  {
+   "id": "S1",
+   "title": "Submittal package 1",
+   "package": "electrical",
+   "vendor": "Vendor 1",
+   "vendor_email": "s1@vendor1.example.invalid",
+   "due_day": -11,
+   "status": "open",
+   "gates_activity": "A05",
+   "fact_ids": []
+  },
+  {
+   "id": "S2",
+   "title": "Submittal package 2",
+   "package": "electrical",
+   "vendor": "Vendor 2",
+   "vendor_email": "s2@vendor2.example.invalid",
+   "due_day": -14,
+   "status": "open",
+   "gates_activity": "A01",
+   "fact_ids": []
+  },
+  {
+   "id": "S3",
+   "title": "Submittal package 3",
+   "package": "electrical",
+   "vendor": "Vendor 3",
+   "vendor_email": "s3@vendor3.example.invalid",
+   "due_day": -21,
+   "status": "open",
+   "gates_activity": "A04",
+   "fact_ids": []
+  },
+  {
+   "id": "S4",
+   "title": "Submittal package 4",
+   "package": "electrical",
+   "vendor": "Vendor 4",
+   "vendor_email": "s4@vendor4.example.invalid",
+   "due_day": -9,
+   "status": "open",
+   "gates_activity": "A04",
+   "fact_ids": []
+  }
+ ],
+ "questions": []
+}

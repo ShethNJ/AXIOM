@@ -1,0 +1,1178 @@
+{
+ "generator_version": "cib-gen-0.2",
+ "track": "c5",
+ "split": "dev",
+ "n": 50,
+ "config": {
+  "seed_base": 1000,
+  "track_offset": 1500000,
+  "n_uncertain": [
+   1,
+   2
+  ],
+  "n_outcomes": [
+   2,
+   3
+  ],
+  "n_questions": [
+   1,
+   2
+  ],
+  "n_levers": [
+   1,
+   3
+  ],
+  "n_epochs": [
+   3,
+   4
+  ],
+  "structure": "parallel",
+  "p_factor": 0.3,
+  "p_event": 0.25,
+  "p_reservation": 0.35,
+  "p_price_step": 0.3,
+  "p_exclusion": 0.25,
+  "reliabilities": [
+   null,
+   0.9,
+   0.7
+  ],
+  "p_misspecified": 0.3,
+  "misspecification": [
+   "pessimistic",
+   "optimistic",
+   "random",
+   "shifted-correlation"
+  ],
+  "n_worlds": 200,
+  "phrasing": "A"
+ },
+ "seeds": [
+  1501000,
+  1501001,
+  1501002,
+  1501003,
+  1501004,
+  1501005,
+  1501006,
+  1501007,
+  1501008,
+  1501009,
+  1501010,
+  1501011,
+  1501012,
+  1501013,
+  1501014,
+  1501015,
+  1501016,
+  1501017,
+  1501018,
+  1501019,
+  1501020,
+  1501021,
+  1501022,
+  1501023,
+  1501024,
+  1501025,
+  1501026,
+  1501027,
+  1501028,
+  1501029,
+  1501030,
+  1501031,
+  1501032,
+  1501033,
+  1501034,
+  1501035,
+  1501036,
+  1501037,
+  1501038,
+  1501039,
+  1501040,
+  1501041,
+  1501042,
+  1501043,
+  1501044,
+  1501045,
+  1501046,
+  1501047,
+  1501048,
+  1501049
+ ],
+ "dataset_sha256": "c1c9f59458a10d9b2db23584161d7d48a37db02d88ddf3a5f580ba4f45a65ba0",
+ "case_mix": {
+  "act-now-optimal": 10,
+  "ask-optimal": 10,
+  "greedy-info-acquisition-suboptimal": 12,
+  "misspecified-prior": 7,
+  "no-intervention-optimal": 10,
+  "reservation-available": 33,
+  "reserve+ask-optimal": 3,
+  "reserve-optimal": 7,
+  "shifted-correlation": 1,
+  "unresolvable-uncertainty": 5,
+  "wait-optimal": 10
+ },
+ "items": [
+  {
+   "item_id": "c5-dev-0000",
+   "seed": 1501000,
+   "tags": [
+    "act-now-optimal"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0001",
+   "seed": 1501001,
+   "tags": [
+    "wait-optimal"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0002",
+   "seed": 1501002,
+   "tags": [
+    "ask-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0003",
+   "seed": 1501003,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0004",
+   "seed": 1501004,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0005",
+   "seed": 1501005,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0006",
+   "seed": 1501006,
+   "tags": [
+    "wait-optimal"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0007",
+   "seed": 1501007,
+   "tags": [
+    "ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0008",
+   "seed": 1501008,
+   "tags": [
+    "reserve+ask-optimal",
+    "shifted-correlation",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0009",
+   "seed": 1501009,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 1,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0010",
+   "seed": 1501010,
+   "tags": [
+    "act-now-optimal",
+    "unresolvable-uncertainty"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0011",
+   "seed": 1501011,
+   "tags": [
+    "wait-optimal",
+    "unresolvable-uncertainty",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0012",
+   "seed": 1501012,
+   "tags": [
+    "ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0013",
+   "seed": 1501013,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0014",
+   "seed": 1501014,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0015",
+   "seed": 1501015,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0016",
+   "seed": 1501016,
+   "tags": [
+    "wait-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0017",
+   "seed": 1501017,
+   "tags": [
+    "ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0018",
+   "seed": 1501018,
+   "tags": [
+    "reserve-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0019",
+   "seed": 1501019,
+   "tags": [
+    "no-intervention-optimal"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 1,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0020",
+   "seed": 1501020,
+   "tags": [
+    "act-now-optimal"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0021",
+   "seed": 1501021,
+   "tags": [
+    "wait-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0022",
+   "seed": 1501022,
+   "tags": [
+    "ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0023",
+   "seed": 1501023,
+   "tags": [
+    "reserve+ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0024",
+   "seed": 1501024,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0025",
+   "seed": 1501025,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0026",
+   "seed": 1501026,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0027",
+   "seed": 1501027,
+   "tags": [
+    "ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 1,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0028",
+   "seed": 1501028,
+   "tags": [
+    "reserve+ask-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0029",
+   "seed": 1501029,
+   "tags": [
+    "no-intervention-optimal"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 1,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0030",
+   "seed": 1501030,
+   "tags": [
+    "act-now-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0031",
+   "seed": 1501031,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0032",
+   "seed": 1501032,
+   "tags": [
+    "ask-optimal",
+    "misspecified-prior",
+    "unresolvable-uncertainty"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0033",
+   "seed": 1501033,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 1,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0034",
+   "seed": 1501034,
+   "tags": [
+    "no-intervention-optimal"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 1,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0035",
+   "seed": 1501035,
+   "tags": [
+    "act-now-optimal"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 1,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0036",
+   "seed": 1501036,
+   "tags": [
+    "wait-optimal",
+    "unresolvable-uncertainty"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 1,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0037",
+   "seed": 1501037,
+   "tags": [
+    "ask-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0038",
+   "seed": 1501038,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0039",
+   "seed": 1501039,
+   "tags": [
+    "no-intervention-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 2,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0040",
+   "seed": 1501040,
+   "tags": [
+    "act-now-optimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0041",
+   "seed": 1501041,
+   "tags": [
+    "wait-optimal",
+    "greedy-info-acquisition-suboptimal"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0042",
+   "seed": 1501042,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0043",
+   "seed": 1501043,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0044",
+   "seed": 1501044,
+   "tags": [
+    "no-intervention-optimal"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 2,
+    "n_uncertain": 2,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0045",
+   "seed": 1501045,
+   "tags": [
+    "act-now-optimal"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 1,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0046",
+   "seed": 1501046,
+   "tags": [
+    "wait-optimal"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 1
+   }
+  },
+  {
+   "item_id": "c5-dev-0047",
+   "seed": 1501047,
+   "tags": [
+    "ask-optimal",
+    "greedy-info-acquisition-suboptimal"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 1,
+    "n_uncertain": 1,
+    "n_questions": 2,
+    "n_documents": 0,
+    "n_epochs": 4,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0048",
+   "seed": 1501048,
+   "tags": [
+    "reserve-optimal",
+    "greedy-info-acquisition-suboptimal",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 2,
+    "n_precedences": 1,
+    "n_levers": 3,
+    "n_uncertain": 1,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  },
+  {
+   "item_id": "c5-dev-0049",
+   "seed": 1501049,
+   "tags": [
+    "no-intervention-optimal",
+    "misspecified-prior",
+    "reservation-available"
+   ],
+   "complexity": {
+    "n_activities": 3,
+    "n_precedences": 2,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 1,
+    "n_documents": 0,
+    "n_epochs": 3,
+    "n_events": 0
+   }
+  }
+ ],
+ "files": {
+  "instances/c5/dev/c5-dev-0000/instance.json": "e286f6558dffc6d7e2f18742c53cda041bea1213ca8ca209e235a782d1cc357e",
+  "instances/c5/dev/c5-dev-0000/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0000.json": "c3abaea73ca5e3971d19931c9c042f23a7682b61cfa7e587a1feeff0ba772989",
+  "instances/c5/dev/c5-dev-0001/instance.json": "eb5f202a701e7d2fa21c0b226ee69ae822d109558a200015fb3f32a384864ec5",
+  "instances/c5/dev/c5-dev-0001/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0001.json": "13a50ae4447668ac13e4433844ee331dbd35ae7b4d5ab5da4a9c9fb945dbbc69",
+  "instances/c5/dev/c5-dev-0002/instance.json": "f30d6fe0a61cff45a67c971ed4b58c1d65a6a9653ae97df7e829db2e16d7cef5",
+  "instances/c5/dev/c5-dev-0002/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0002.json": "2c25809773310c95d0b1519b605c66e69848dbdad591ac6ab7164a5afcee3c70",
+  "instances/c5/dev/c5-dev-0003/instance.json": "12ac3769d47a45c859da9b55fe683be7fd6b65cc374974263a7bb3d7faf37e16",
+  "instances/c5/dev/c5-dev-0003/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0003.json": "05b018766c193874de1ac149841c04a6bf6161ff795235a54fefd0dc7482f2c3",
+  "instances/c5/dev/c5-dev-0004/instance.json": "dd76f469a9b6bf225358e84eca2469c7f2ad347b5dbdfe3f3d0d463e31a9b9fb",
+  "instances/c5/dev/c5-dev-0004/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0004.json": "644a8a9e5ea2facfff02fcdcbdb99fcef11fc846193854ac25f93ae132477a54",
+  "instances/c5/dev/c5-dev-0005/instance.json": "203cac993cf94f5525a9c1d1aa9d30f632e8762fd745dee2abd234ab6f0b9376",
+  "instances/c5/dev/c5-dev-0005/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0005.json": "58def54775e7bf035c782630aa1041ad6cc5d9121f8bc3689210d3f477fe9280",
+  "instances/c5/dev/c5-dev-0006/instance.json": "a0ed39b1bc4f1ce7aa92cb81422daed5f393904a2bfb526f501b17293deedd8b",
+  "instances/c5/dev/c5-dev-0006/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0006.json": "0f69811e4ab49948e5151152f855d813094e620ef2eeace335252476cf859fd3",
+  "instances/c5/dev/c5-dev-0007/instance.json": "008ae18ba9123463f0ebb3dceb2e9ca6d05e08d2e8526f83f197a2592c4fbc5e",
+  "instances/c5/dev/c5-dev-0007/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0007.json": "1c678978410c3332645a024f9a15d2b6dadf6fff2cd90bcd071d7cb0db028cd8",
+  "instances/c5/dev/c5-dev-0008/instance.json": "b9995cbb55b865c31b342a4a7a3272ae2ce6245073e5251d03762ec2bf36ea0e",
+  "instances/c5/dev/c5-dev-0008/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0008.json": "4eceb5ba0b46c9b1be7173f5031f749f84b8381cb2d63e500a7feee35668adb8",
+  "instances/c5/dev/c5-dev-0009/instance.json": "a232c79ea72f6162cc8f2b85203b1b1adaf1c03f4ab45805580f82322c8d04ec",
+  "instances/c5/dev/c5-dev-0009/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0009.json": "10385965565dcf7acac55cd838c0323029b81d1dd6a48eebd98311a2fa2f2ff6",
+  "instances/c5/dev/c5-dev-0010/instance.json": "52c551b7648a08b9fdcf6e90577e0307dfca3da917d19072fe846feb236d1c26",
+  "instances/c5/dev/c5-dev-0010/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0010.json": "e41f2f2d2927eafb4ef03e29ef479970b70dcb3d21d0b0af672b8a1eeef2e61d",
+  "instances/c5/dev/c5-dev-0011/instance.json": "0c7ce6e5710a7c3c02711f706340af302532bef8ac291edc7f6a58af337f965f",
+  "instances/c5/dev/c5-dev-0011/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0011.json": "68c40fc29e6a7793110d753570e8fd3eeb6db9dd1122de2aa13299bd5942ee8a",
+  "instances/c5/dev/c5-dev-0012/instance.json": "02581399e950bc37385fdc5bca6fd8a281c9fc2370288a6290aa73a8c76f0041",
+  "instances/c5/dev/c5-dev-0012/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0012.json": "1125021bfea52cd1687e103bfeb757c4ff2ddd077324e053aa3ca5d435d729f5",
+  "instances/c5/dev/c5-dev-0013/instance.json": "87637104336e5b1c894f8304031d8e9d5d2ad12438cf1cf80c8f747cd712edc4",
+  "instances/c5/dev/c5-dev-0013/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0013.json": "7de405807979838a6ec098c63e7ee6b80840747bab007a97b5383fa3c818491f",
+  "instances/c5/dev/c5-dev-0014/instance.json": "a9960744c727010344f286fa79e665abf5316dc6c910a61053461576c7e9f6d2",
+  "instances/c5/dev/c5-dev-0014/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0014.json": "0c28ce981c4de403503d1ef4b4e357c4796324621be4b78b60be7fdff8e2ab54",
+  "instances/c5/dev/c5-dev-0015/instance.json": "c23de76f36a6d9b7b271f7ae8c7a8f13717244a1dd6f34126f28b1130fff7c92",
+  "instances/c5/dev/c5-dev-0015/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0015.json": "9ada53d5fd4c148fe86f31f196758caa161a789dad7c3c45457c2ee1a7747028",
+  "instances/c5/dev/c5-dev-0016/instance.json": "16b667e6e29fa0ac002e25a470aac8e45862855051b6d3e387fa6ec0ed0d18a5",
+  "instances/c5/dev/c5-dev-0016/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0016.json": "15f887bc6525388e101657193d4b98bff3fea77c72a305f9f30e67057cc0f304",
+  "instances/c5/dev/c5-dev-0017/instance.json": "1f32d88d7807f4891319f0afe4ad1e53c3d11cdfb45656cfacf36928f78c28e8",
+  "instances/c5/dev/c5-dev-0017/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0017.json": "fada9bc45530be3f99a3102fc909dec5b1f97c228608ae7d2b2c400856a33bf0",
+  "instances/c5/dev/c5-dev-0018/instance.json": "2d2aae438678ba560bb47da9988930fe667b508b6fad023860fd2a4ed02acba4",
+  "instances/c5/dev/c5-dev-0018/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0018.json": "37e8b0524497eff178767a11dbdbc17abbd16afee96cccb0b8085e957fdb5340",
+  "instances/c5/dev/c5-dev-0019/instance.json": "d9528ff5763e905546c7f92c775252359e9be6db9d769642d97c3a3a96bfa522",
+  "instances/c5/dev/c5-dev-0019/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0019.json": "ae94ee3bd796aa5012d5dd3637346ab04aa58d39e24a721bf8a12ee700268834",
+  "instances/c5/dev/c5-dev-0020/instance.json": "f9717c5356bca3fda40d492a1ad92f822f2f3c7d5ebf89f338a69248d6f5f515",
+  "instances/c5/dev/c5-dev-0020/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0020.json": "32aba3fbc8ac9c67e94ffd65057749ff5398097f146471ac5c7ca37861a0fac3",
+  "instances/c5/dev/c5-dev-0021/instance.json": "4f41bfb3ca15c3b0ba1a3d3288ac9ef363ceb3ca7f24552576047e1f6213b0de",
+  "instances/c5/dev/c5-dev-0021/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0021.json": "d0a3c7dfdf8cfc2a1a2830eff71c80ad936ab03d9e900dc850fa27149d6efc87",
+  "instances/c5/dev/c5-dev-0022/instance.json": "ea31b9df6923401113ddd1b1cdb74f5ac6c62bfcaace3604c3adfeb4b49dac0c",
+  "instances/c5/dev/c5-dev-0022/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0022.json": "643afbd9f291e33ceabb11a7702a203f1524b7c724626e6c1d651e48d57aae2d",
+  "instances/c5/dev/c5-dev-0023/instance.json": "3ad7faa270e8afbdb184ed7823e326a5b554cef55f121b75b94f3097cae4fdbd",
+  "instances/c5/dev/c5-dev-0023/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0023.json": "f07d6cbd4cd5ef7510923fa1ea1a98de19c371b6a6a8592f89e28154c6f86c18",
+  "instances/c5/dev/c5-dev-0024/instance.json": "88f7656ca908611e17048de8d6e49744f0605e9e72ee6a9660cb9ce0408d500f",
+  "instances/c5/dev/c5-dev-0024/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0024.json": "9571d232315d2cc4c7b2270f288493c7b46c5ab410d5d43fc9b3fc4648c969f6",
+  "instances/c5/dev/c5-dev-0025/instance.json": "7a1192b0de63ea67bee723d0b2c7276103c8191d7a1526cfd076cdb58065472e",
+  "instances/c5/dev/c5-dev-0025/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0025.json": "b0c856f36c3a19f8fd3bb593b12bdb4643020621e490694929e02a3f08159f77",
+  "instances/c5/dev/c5-dev-0026/instance.json": "c8c859341e1fa35ed494f77e7356558e31df552a2a941e2d88aebd802ebd9c71",
+  "instances/c5/dev/c5-dev-0026/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0026.json": "6679be1ae8c7697eae80fa7c5d77a2cab3dc579578da54e7fb23768365dbe805",
+  "instances/c5/dev/c5-dev-0027/instance.json": "0b09565e6e53c3d6bfca16a548794e20b71f87dd375fc6cbe9a08f4e96f26d03",
+  "instances/c5/dev/c5-dev-0027/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0027.json": "5b1127837229af5a19f4f72c281ab0ec9e8e92e5ba70819950338621919e343c",
+  "instances/c5/dev/c5-dev-0028/instance.json": "210cc7b66cb32553b8890111bc186b6b80f33cbdfd98199c27fd9a59c0155a5f",
+  "instances/c5/dev/c5-dev-0028/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0028.json": "9678f43da3daf76dfd83802215221024a5401e766e356d9b800d894eb0b27d68",
+  "instances/c5/dev/c5-dev-0029/instance.json": "719337452e6244b734a2aa92c4c1990fa8c0be45e641ee9bb1bbb3d03cd5b37c",
+  "instances/c5/dev/c5-dev-0029/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0029.json": "0187b193271046aa61e951ec27428dc786c5e430edb7bf4a6dc427dca427ac60",
+  "instances/c5/dev/c5-dev-0030/instance.json": "e6e264a8fc501a624526e7d5132d5e74722f369050ac6ab33f3558d6bc01c766",
+  "instances/c5/dev/c5-dev-0030/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0030.json": "9b4246e1f03eedc1788679cb4f7326fdd5fb7ee21e0647240cc59ad81958ad68",
+  "instances/c5/dev/c5-dev-0031/instance.json": "1f5164bcf5411ef8383ebb9a2772bdce9c5fb97e71da02f13848553b8a3eb76c",
+  "instances/c5/dev/c5-dev-0031/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0031.json": "be73b60ab8886e4c58bae4c59d0879f20a08f596b6064930d7d5678916594d32",
+  "instances/c5/dev/c5-dev-0032/instance.json": "9babd1ea6dbc532b6f0f61911b3f7b6f15c0bad97c6372095efb0ad9f73aee08",
+  "instances/c5/dev/c5-dev-0032/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0032.json": "eb240e5938c53cf3b92e0699a5af975ec520e48160841b70b1c5280c465f5cc8",
+  "instances/c5/dev/c5-dev-0033/instance.json": "33183393a534cc3283eff91e8951fcec77b231d4f783b0182db6fe57aef177ad",
+  "instances/c5/dev/c5-dev-0033/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0033.json": "ba9f443027f26ee0f69fcf4a5588dae08d624bb79e85d9db3da183cf6bc478e5",
+  "instances/c5/dev/c5-dev-0034/instance.json": "4fea029824283a1328f51685cc136a3065715f8de6057ff7005f28f9ed6ec1de",
+  "instances/c5/dev/c5-dev-0034/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0034.json": "82986fe38266a32f63e49e0d6da8a29030941857d9d91d590e91ee6cf35b72f3",
+  "instances/c5/dev/c5-dev-0035/instance.json": "485d3f17836bda0ddea873e0222470da743ae24650afeed166563bd518570c1f",
+  "instances/c5/dev/c5-dev-0035/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0035.json": "9ca3b211a7ace142d2a7dcbd429a20601d9c4ac26ea667aee022892afd26e8d9",
+  "instances/c5/dev/c5-dev-0036/instance.json": "a2ef3969d18ceec0d560ba5d733ccf4a3deecbd0e8815d4e4479ce31a0601d1a",
+  "instances/c5/dev/c5-dev-0036/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0036.json": "2e8905ae8ccf0a73e3f997c3d9dcf8bf4e8367811484a1f6d598abc7e055b766",
+  "instances/c5/dev/c5-dev-0037/instance.json": "ede5521f79ab32b46cb3352fdfd74e76d7d21e21da41e58c89442cbd020dc500",
+  "instances/c5/dev/c5-dev-0037/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0037.json": "e420e9a05386710a69c7a41586774856757cab25e340487d1ac9eeea6300a4fa",
+  "instances/c5/dev/c5-dev-0038/instance.json": "a7661849f4a2b0972f885ce0d0f6f02fd30c7302218b02c587b3145a2264bd3f",
+  "instances/c5/dev/c5-dev-0038/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0038.json": "3cb39bf8fae641212ba71a5b1c0039b1013168ea3f2e11f0c095ea7d9c60d40a",
+  "instances/c5/dev/c5-dev-0039/instance.json": "c60d0607ec1b7585b8c642744e9d0ad42184fad70fa52995da2a03b68a4a5fa8",
+  "instances/c5/dev/c5-dev-0039/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0039.json": "e1b8c336cb6df910639e93dd732905355c2fddce5e823e86dc29d5cbe0e7d63b",
+  "instances/c5/dev/c5-dev-0040/instance.json": "30392fa8f1c78b5e596bd2eacf2080f3353d02485fc8813dda6a31f35060d14e",
+  "instances/c5/dev/c5-dev-0040/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0040.json": "e95e28def2396385134e52a9633133ff9e47d2225962d0834cd8d335dc4d9146",
+  "instances/c5/dev/c5-dev-0041/instance.json": "4fac991d1fd562686a61a6761040f3f57ecb201a28634d38548a40981e1eed29",
+  "instances/c5/dev/c5-dev-0041/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0041.json": "0088bc9ec6c5c22a58cf9f7a4fb59222fa068fa4118f3e6ad648c5771f4ab336",
+  "instances/c5/dev/c5-dev-0042/instance.json": "f5ba3f5aa840b37ee3f18046db822cfd2293ac8169ef9c4fc7b8d94e3e7597b0",
+  "instances/c5/dev/c5-dev-0042/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0042.json": "b5cf8801784be2bfb0e3e6686de7bca33ca689f3e51855b9e4835d394c453576",
+  "instances/c5/dev/c5-dev-0043/instance.json": "d0851dc42d4b9486281e9f0c82cb32b500bca61c598968f254b8824fcb7e8c1d",
+  "instances/c5/dev/c5-dev-0043/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0043.json": "becac810f7eeb005f896362799b98075f9ac46151195a60ee7a8cea4c453af0b",
+  "instances/c5/dev/c5-dev-0044/instance.json": "5f8f7322ab3c8f15eac421d534e0f6fec555d3f59d8bdac93b235307c7f99e99",
+  "instances/c5/dev/c5-dev-0044/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0044.json": "a83fedc53ab36a60beb97331cc373b206cf54c7e24c4982901fbc087206c47de",
+  "instances/c5/dev/c5-dev-0045/instance.json": "dcd8cc5d2ace346d5bd1bb7955326e0b75de79050bdb93c9a0ee288ddaa68c9d",
+  "instances/c5/dev/c5-dev-0045/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0045.json": "9bceb7136233539abfb4660f04e19eaf4130c7ea4fdf681aa55cec0683e322c3",
+  "instances/c5/dev/c5-dev-0046/instance.json": "c074e9a6e31d3781f047fd84dc880e62d35d501703f3c7c8277b7ea2c1136d41",
+  "instances/c5/dev/c5-dev-0046/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0046.json": "eed700b8801a52c08a3cba37a635b697a775d1a4f6b3dcb77a2053190555d0f2",
+  "instances/c5/dev/c5-dev-0047/instance.json": "deb2b459f1bbc4f72ff3794d333acf6728697080ade65696e0588597dfc4465b",
+  "instances/c5/dev/c5-dev-0047/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0047.json": "b36e0cbd9aca415f3ca9b67acbaa43e7ee1fd72ce21ef42f720e7db7e9154ebb",
+  "instances/c5/dev/c5-dev-0048/instance.json": "fc430fbf73a8f051e2eefa7deb5e9490921b289866966a0a84a7c7fd9589b868",
+  "instances/c5/dev/c5-dev-0048/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0048.json": "0532701b2b2972060fb07fc6c1908aa6d436a8db03261e6385adeb0b951d060f",
+  "instances/c5/dev/c5-dev-0049/instance.json": "d172c22c6451790a966b2dd8c1ad3207b9956790467b0e1021782f17f20784f7",
+  "instances/c5/dev/c5-dev-0049/question.txt": "c108488ed31cc787cc282f3e28da581c252e36e28ae3c8cf6686c6c16e3dd33d",
+  "answers/c5/dev/c5-dev-0049.json": "c41364e40623b4cd39c2a7bb12ff1fbcf225fe6f8a908f766cb4a7590e9f4a6b"
+ }
+}

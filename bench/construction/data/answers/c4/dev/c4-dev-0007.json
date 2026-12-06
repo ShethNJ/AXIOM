@@ -1,0 +1,100 @@
+{
+ "track": "c4",
+ "milestone": "M1",
+ "target": 0.9,
+ "required_day": 115,
+ "p_on_time_no_levers": 0.21014500000000003,
+ "reachable": false,
+ "opt_cost_usd": null,
+ "optimal_plans": [],
+ "best_achievable_p": 0.64401,
+ "subsets": {
+  "": {
+   "p_on_time": 0.21014500000000003,
+   "cost_usd": 0
+  },
+  "O1": {
+   "p_on_time": 0.21014500000000003,
+   "cost_usd": 32500.0
+  },
+  "O2": {
+   "p_on_time": 0.21014500000000003,
+   "cost_usd": 50000.0
+  },
+  "O3": {
+   "p_on_time": 0.32330000000000003,
+   "cost_usd": 57500.0
+  },
+  "O4": {
+   "p_on_time": 0.38531000000000004,
+   "cost_usd": 25000.0
+  },
+  "O1+O2": {
+   "p_on_time": 0.21014500000000003,
+   "cost_usd": 82500.0
+  },
+  "O1+O3": {
+   "p_on_time": 0.32330000000000003,
+   "cost_usd": 90000.0
+  },
+  "O1+O4": {
+   "p_on_time": 0.38531000000000004,
+   "cost_usd": 57500.0
+  },
+  "O2+O3": {
+   "p_on_time": 0.32330000000000003,
+   "cost_usd": 107500.0
+  },
+  "O2+O4": {
+   "p_on_time": 0.38531000000000004,
+   "cost_usd": 75000.0
+  },
+  "O3+O4": {
+   "p_on_time": 0.64401,
+   "cost_usd": 82500.0
+  },
+  "O1+O2+O3": {
+   "p_on_time": 0.32330000000000003,
+   "cost_usd": 140000.0
+  },
+  "O1+O2+O4": {
+   "p_on_time": 0.38531000000000004,
+   "cost_usd": 107500.0
+  },
+  "O1+O3+O4": {
+   "p_on_time": 0.64401,
+   "cost_usd": 115000.0
+  },
+  "O2+O3+O4": {
+   "p_on_time": 0.64401,
+   "cost_usd": 132500.0
+  },
+  "O1+O2+O3+O4": {
+   "p_on_time": 0.64401,
+   "cost_usd": 165000.0
+  }
+ },
+ "nominal_cheapest_plan": [],
+ "nominal_plan_p_on_time": 0.21014500000000003,
+ "realised_world": {
+  "u": 0.6192156780490151,
+  "durations": {
+   "A01": 32,
+   "A03": 24,
+   "A04": 18
+  }
+ },
+ "method": "gen.oracle.p_on_time_exact (exact enumeration) over every admissible lever subset",
+ "tags": [
+  "no-feasible-recovery",
+  "deterministic-plan-insufficient"
+ ],
+ "complexity": {
+  "n_activities": 7,
+  "n_precedences": 8,
+  "n_levers": 4,
+  "n_uncertain": 3,
+  "n_questions": 0,
+  "n_documents": 9
+ }
+}

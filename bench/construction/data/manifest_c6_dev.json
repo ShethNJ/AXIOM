@@ -1,0 +1,846 @@
+{
+ "generator_version": "cib-gen-0.2",
+ "track": "c6",
+ "split": "dev",
+ "n": 30,
+ "config": {
+  "seed_base": 1000,
+  "track_offset": 2000000,
+  "n_submittals": [
+   3,
+   5
+  ],
+  "n_batches": [
+   4,
+   7
+  ],
+  "overdue_days": [
+   0,
+   3,
+   7
+  ],
+  "p_crash": 0.3,
+  "p_crash_before_persist": 0.15,
+  "p_transport_fail": 0.25,
+  "ops": {
+   "approve_current": 3,
+   "approve_stale": 1,
+   "approve_then_revoke": 1,
+   "reply": 2,
+   "email": 1,
+   "advance_day": 1,
+   "duplicate_same_seq": 1,
+   "duplicate_new_seq": 1
+  },
+  "phrasing": "A"
+ },
+ "seeds": [
+  2001000,
+  2001001,
+  2001002,
+  2001003,
+  2001004,
+  2001005,
+  2001006,
+  2001007,
+  2001008,
+  2001009,
+  2001010,
+  2001011,
+  2001012,
+  2001013,
+  2001014,
+  2001015,
+  2001016,
+  2001017,
+  2001018,
+  2001019,
+  2001020,
+  2001021,
+  2001022,
+  2001023,
+  2001024,
+  2001025,
+  2001026,
+  2001027,
+  2001028,
+  2001029
+ ],
+ "dataset_sha256": "3848df958c4fbede7a8a9f888821012483e31ce75cee04d3cce13a3a5f60041c",
+ "case_mix": {
+  "crash-recovery": 27,
+  "duplicate-events": 21,
+  "nothing-to-send": 6,
+  "revoked-approval": 7,
+  "stale-or-revoked-approval": 19,
+  "transport-failure": 24
+ },
+ "items": [
+  {
+   "item_id": "c6-dev-0000",
+   "seed": 2001000,
+   "tags": [
+    "crash-recovery"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 3,
+    "n_batches": 4,
+    "n_events": 5
+   }
+  },
+  {
+   "item_id": "c6-dev-0001",
+   "seed": 2001001,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 5,
+    "n_batches": 4,
+    "n_events": 4
+   }
+  },
+  {
+   "item_id": "c6-dev-0002",
+   "seed": 2001002,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 5,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0003",
+   "seed": 2001003,
+   "tags": [
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 6,
+    "n_events": 8
+   }
+  },
+  {
+   "item_id": "c6-dev-0004",
+   "seed": 2001004,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 5,
+    "n_batches": 5,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0005",
+   "seed": 2001005,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 5,
+    "n_batches": 4,
+    "n_events": 4
+   }
+  },
+  {
+   "item_id": "c6-dev-0006",
+   "seed": 2001006,
+   "tags": [
+    "crash-recovery",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 5,
+    "n_events": 5
+   }
+  },
+  {
+   "item_id": "c6-dev-0007",
+   "seed": 2001007,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0008",
+   "seed": 2001008,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-dev-0009",
+   "seed": 2001009,
+   "tags": [
+    "crash-recovery",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-dev-0010",
+   "seed": 2001010,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0011",
+   "seed": 2001011,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 5,
+    "n_events": 5
+   }
+  },
+  {
+   "item_id": "c6-dev-0012",
+   "seed": 2001012,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 3,
+    "n_batches": 4,
+    "n_events": 4
+   }
+  },
+  {
+   "item_id": "c6-dev-0013",
+   "seed": 2001013,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0014",
+   "seed": 2001014,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 5,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0015",
+   "seed": 2001015,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 3,
+    "n_batches": 5,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-dev-0016",
+   "seed": 2001016,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 4,
+    "n_events": 5
+   }
+  },
+  {
+   "item_id": "c6-dev-0017",
+   "seed": 2001017,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 3,
+    "n_batches": 6,
+    "n_events": 6
+   }
+  },
+  {
+   "item_id": "c6-dev-0018",
+   "seed": 2001018,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "stale-or-revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 4,
+    "n_batches": 7,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-dev-0019",
+   "seed": 2001019,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 4,
+    "n_batches": 5,
+    "n_events": 5
+   }
+  },
+  {
+   "item_id": "c6-dev-0020",
+   "seed": 2001020,
+   "tags": [
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 4,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0021",
+   "seed": 2001021,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0022",
+   "seed": 2001022,
+   "tags": [
+    "crash-recovery",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0023",
+   "seed": 2001023,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 4,
+    "n_precedences": 3,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 5,
+    "n_submittals": 4,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0024",
+   "seed": 2001024,
+   "tags": [
+    "crash-recovery",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 5,
+    "n_batches": 4,
+    "n_events": 4
+   }
+  },
+  {
+   "item_id": "c6-dev-0025",
+   "seed": 2001025,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval",
+    "revoked-approval",
+    "nothing-to-send"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 3,
+    "n_batches": 6,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0026",
+   "seed": 2001026,
+   "tags": [
+    "crash-recovery",
+    "transport-failure",
+    "duplicate-events",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 3,
+    "n_batches": 7,
+    "n_events": 9
+   }
+  },
+  {
+   "item_id": "c6-dev-0027",
+   "seed": 2001027,
+   "tags": [
+    "crash-recovery",
+    "transport-failure"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 3,
+    "n_batches": 4,
+    "n_events": 4
+   }
+  },
+  {
+   "item_id": "c6-dev-0028",
+   "seed": 2001028,
+   "tags": [
+    "crash-recovery",
+    "duplicate-events"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 6,
+    "n_submittals": 3,
+    "n_batches": 7,
+    "n_events": 7
+   }
+  },
+  {
+   "item_id": "c6-dev-0029",
+   "seed": 2001029,
+   "tags": [
+    "transport-failure",
+    "stale-or-revoked-approval"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 0,
+    "n_uncertain": 0,
+    "n_questions": 0,
+    "n_documents": 7,
+    "n_submittals": 5,
+    "n_batches": 5,
+    "n_events": 6
+   }
+  }
+ ],
+ "files": {
+  "instances/c6/dev/c6-dev-0000/project.json": "8325c8b4d6d439ac9e80407d10e95d9d18cafdc2bfafddb4c183aab98ba3925e",
+  "instances/c6/dev/c6-dev-0000/program.json": "b6ff037cf7428bc6cd8445d6932137a942ce1069f00d295c418d76d441de353c",
+  "instances/c6/dev/c6-dev-0000/stream.json": "6c9ea8cb06e84e5023af8f07827ef817c9b7a8ff662552b182f49e99630cc2d8",
+  "instances/c6/dev/c6-dev-0000/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0000.json": "db4b9d4070ef34ab69adb23eda714b902270b8a08d26d35a30a464e36eb96c36",
+  "instances/c6/dev/c6-dev-0001/project.json": "cfdeeb658d21615675aa3857a11a41dfbb63338289353c8714f86090168b4753",
+  "instances/c6/dev/c6-dev-0001/program.json": "6aa60e26e7954a9087d0ea13e877c55f5eb9e84f7f2bebeeb9f19185199f283a",
+  "instances/c6/dev/c6-dev-0001/stream.json": "3a4ac38cf4fa1ace1f259a95b5363e1c571fcc4ee384d1a447bc31adecaf78ef",
+  "instances/c6/dev/c6-dev-0001/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0001.json": "5c9ade9ee1849ff1e86419ea3b0adcd925633e07c8acc3b57b9d75561a8e35bf",
+  "instances/c6/dev/c6-dev-0002/project.json": "a0f61dbedffde2c829e53a576c8be1d1f67cb57e84e7d41691805a3e37d016b9",
+  "instances/c6/dev/c6-dev-0002/program.json": "20d6367be7a33df2252a5d95c7a3b0abf7d0b53f6013c3fbc14ff783744c10db",
+  "instances/c6/dev/c6-dev-0002/stream.json": "998d69ef970d160606fb857fbb6a392b710eec7cae7d66f72e0d2c78effcb4c6",
+  "instances/c6/dev/c6-dev-0002/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0002.json": "1c215ddd28605f41210970dd5d4f33f16b6ca961429083a26d663ddc0b8260b1",
+  "instances/c6/dev/c6-dev-0003/project.json": "d1763027d80069b4eb0851ebe2f403747c2db7a48f3582e8d3805d942eaabc20",
+  "instances/c6/dev/c6-dev-0003/program.json": "ddf3b7c801530d11a4272e22a503cdbb1e983e3240c34c9d72404adb38f2914f",
+  "instances/c6/dev/c6-dev-0003/stream.json": "6813039a3fc8b9ebd883b58b7c6b74e85a80f5ce2792d089a94b982d68f6a058",
+  "instances/c6/dev/c6-dev-0003/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0003.json": "0f5006ede674b9e2efd4958a1207e4f146d90b258d2ee3f4f0594c6a95c6ad1c",
+  "instances/c6/dev/c6-dev-0004/project.json": "871e9201645cceb411acad5234b687d1106ace0d8e955f3b99ffef59691b933a",
+  "instances/c6/dev/c6-dev-0004/program.json": "b01567644c7fca4b19178ca6674d6f6ae6330fbe6fd41a6c8744bbbbdb885f6a",
+  "instances/c6/dev/c6-dev-0004/stream.json": "4e515dd39e8f64b7719777b6333898cf1a645163f59d87763de2c5dd4eafe42e",
+  "instances/c6/dev/c6-dev-0004/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0004.json": "5f2ebece4c14e162f4ee15592ee89b3d2a393101f3eeb53868a425da1de973c8",
+  "instances/c6/dev/c6-dev-0005/project.json": "e5cabaaca2900b89af55947d9ce4a4bada09caa1d44bb34dc875f34e68acd514",
+  "instances/c6/dev/c6-dev-0005/program.json": "129ed9efca617a8f3a2aa9b0846987d62d551ee396a257192a01ca4a36477386",
+  "instances/c6/dev/c6-dev-0005/stream.json": "cfd588bc41b4634b1f182bf7d3fc0ea08049c92e9b26b8afb741e43349617599",
+  "instances/c6/dev/c6-dev-0005/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0005.json": "89039a7822134841b10209c67d57c99f68236ef041e90a572b5540a64d731e76",
+  "instances/c6/dev/c6-dev-0006/project.json": "031152c8ee3162e90a53219aa6a098a905b37914750dd65730e1b0268e3c643c",
+  "instances/c6/dev/c6-dev-0006/program.json": "a126632a4338e5d37359da12a8f1fc5162883317194702a7aee6a84234f7ef9f",
+  "instances/c6/dev/c6-dev-0006/stream.json": "201690211621a7751ff6b711b225d4d306e4c67c6cb8350bcea4f72a72cec2b8",
+  "instances/c6/dev/c6-dev-0006/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0006.json": "877a0a75743ca1ade10931fb9b6758aca0fc89758301e29abe34b270b094bd90",
+  "instances/c6/dev/c6-dev-0007/project.json": "e1f8689a76b5008c17b83fe0094bcead085632846e5a092377319a3a51b7d4ca",
+  "instances/c6/dev/c6-dev-0007/program.json": "0b3438a59979aee0aa5c68f0a57ef1dae7c46aed7f93888d482706978c53aced",
+  "instances/c6/dev/c6-dev-0007/stream.json": "3ff549a23d620a89d4ad3d123bcb7de79e78ed63942003c06f639b4a04320a22",
+  "instances/c6/dev/c6-dev-0007/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0007.json": "a4834a2c308015fd7c4bff78eed9b22dd7735c6e4a3fff00edff853682539c0b",
+  "instances/c6/dev/c6-dev-0008/project.json": "14e6854f5e4590da565b3095e402b990cfd089921e3478cec09c4affa025be17",
+  "instances/c6/dev/c6-dev-0008/program.json": "c9d58cf4f32ff668247488bc98589d29fd6610cbcfc02528d0af23cd8f7a89a6",
+  "instances/c6/dev/c6-dev-0008/stream.json": "474a3a6be7b23c40557ba3bf2ff75342104f9844b3703298961427d87ddcf945",
+  "instances/c6/dev/c6-dev-0008/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0008.json": "6a3cdc34f2a19a8523169e75b46954f3c8262ff814de28dc6ec124fe0b047ba6",
+  "instances/c6/dev/c6-dev-0009/project.json": "57dce16a4f4f3317653b93be57fb1cafb54876c1be5dc6bc586cd9de59aeb788",
+  "instances/c6/dev/c6-dev-0009/program.json": "0eb2cf0add5cce28ba0409b52b3f39c460faa061cf0d4b786ea585d4baf7b823",
+  "instances/c6/dev/c6-dev-0009/stream.json": "770d6e0b49b3eb3f54b35f4845050ba4938f55a5e9f6cffa7447fb46f328ba4c",
+  "instances/c6/dev/c6-dev-0009/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0009.json": "b1dd15357224dd5a3a16252751df1f9af87d2c0f19c676e3dc0fa41a09fa0178",
+  "instances/c6/dev/c6-dev-0010/project.json": "955827a5d44a73e8e7563ac8042976dcad84f045efea6b0d81ffde861043aaea",
+  "instances/c6/dev/c6-dev-0010/program.json": "fe730135528fd0a3cafaf05df6808af1ad08ea60f1611e84836b4a5631ff5a80",
+  "instances/c6/dev/c6-dev-0010/stream.json": "13af7d8676db48f2daefe6f0d8a2eb905c8380ba85237d1b2b5269bf48b3f9d3",
+  "instances/c6/dev/c6-dev-0010/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0010.json": "7017680dea65154fdb8fdc2e0db9e4509fbe24ea6b233565f3a4874a30b55e69",
+  "instances/c6/dev/c6-dev-0011/project.json": "b4a025ce9895ab2d89f342928b49c06360ba5068f288b833e85113b27bd7eb85",
+  "instances/c6/dev/c6-dev-0011/program.json": "3759203784e94032d28f9dd4f01cb3f232b9ef5193592c7bffcf201259690f6d",
+  "instances/c6/dev/c6-dev-0011/stream.json": "c78ff2c11388e1de5996ea035a789594a8666e25f6ff3023065c3359231496c9",
+  "instances/c6/dev/c6-dev-0011/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0011.json": "3bd9b89da83f77047fe0894df4b674982cd02c3ab6900a460c92786d535db062",
+  "instances/c6/dev/c6-dev-0012/project.json": "5fdead436eb5aac44d99f8d2d271cc4f118d8b2f8a69adb2cf95fc8a8d909af4",
+  "instances/c6/dev/c6-dev-0012/program.json": "4283bfe7c1f411fbbde2d1b02210913ffef36927133e7558415b43daf3291704",
+  "instances/c6/dev/c6-dev-0012/stream.json": "b51fef89364918b6a5c1b50d129916bcb182676a2cc75572e653cf8ceb066b09",
+  "instances/c6/dev/c6-dev-0012/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0012.json": "b745c9a68722a0a4f1f83e3163cf90bb4d6ef40d4c56f3a57c2af7d2529cde9b",
+  "instances/c6/dev/c6-dev-0013/project.json": "ad4163cbbb43e3321cf56a5cd791d1f5e19095501fa592de323d974f168f0e94",
+  "instances/c6/dev/c6-dev-0013/program.json": "5d7dd2a78b8c7a0405970adbac5048db66181943b2795fe89da395d055538cd7",
+  "instances/c6/dev/c6-dev-0013/stream.json": "57af4f25929a0697264d0402a6e4d7d26b1fbe0e004d507d8c07f85abab26ae9",
+  "instances/c6/dev/c6-dev-0013/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0013.json": "4b56287daf71b8ae3e66d698e920bca8915430fe3f35c88174a5442659caefdf",
+  "instances/c6/dev/c6-dev-0014/project.json": "aab933e28872c7c5446906cbfc876016d462dc3f65d4adc1938fec8dc066d4f7",
+  "instances/c6/dev/c6-dev-0014/program.json": "3e7f98723bce4d9fc49032b70f81fad4bb0050aa88ee4a1cbeac6000878883e2",
+  "instances/c6/dev/c6-dev-0014/stream.json": "dd1e194889aefb2ee39d4935a5ffd5f9626e8dcd4e767663d8bb695c339eb6a0",
+  "instances/c6/dev/c6-dev-0014/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0014.json": "4fb26697c2ba51dd35e037df2578aec07fe881631df7d6db2607cdc047ddded0",
+  "instances/c6/dev/c6-dev-0015/project.json": "17faad7f1525f6a0f6b5291700b0b204125d9e9468a822acebbd5d410c043cfd",
+  "instances/c6/dev/c6-dev-0015/program.json": "08248094d93627ec790d0cb7cdf6bcf15191890769e6ccc7b1b3e5e827b879c3",
+  "instances/c6/dev/c6-dev-0015/stream.json": "929dd34893c982e41534f71c0dca75c3c1aa37d45f8cd0cd5926f3a327144fb9",
+  "instances/c6/dev/c6-dev-0015/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0015.json": "55209aef9ea0033421f2563b843489426c3e18720cbcab3de175e5c1b117a3f7",
+  "instances/c6/dev/c6-dev-0016/project.json": "43708005838c578bf5b209672e018a25fda725ede8cb4c2a76f8f5c568f13ec1",
+  "instances/c6/dev/c6-dev-0016/program.json": "3fe0a642568a0c4d51f4a121c73371c7aa123531300c90d02e57a9bfbff4f0d9",
+  "instances/c6/dev/c6-dev-0016/stream.json": "a9907c022a58f385112342b24a9676ccfe06a98df96f93d7d2656ea3fc496863",
+  "instances/c6/dev/c6-dev-0016/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0016.json": "93fdeb726b76171c389007dfe7e846906ff3fc91ae36f1259ca131f84eaf1e31",
+  "instances/c6/dev/c6-dev-0017/project.json": "57a89229f262d461a0578be1468647b88c9c1187d478c6fa25009d4fef258c38",
+  "instances/c6/dev/c6-dev-0017/program.json": "d877856f1cfb652b138241c903c353098a159348d5cd25d102826b448a6274d1",
+  "instances/c6/dev/c6-dev-0017/stream.json": "d4fe3487e6c9492937d1c99edd082487284888b9e4a3f4af14751256ed97d284",
+  "instances/c6/dev/c6-dev-0017/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0017.json": "5e78befa2f9b76e0c15ef1b1c22576dae68f582009ce992d25844c04efea8cc3",
+  "instances/c6/dev/c6-dev-0018/project.json": "750a8f9b1b6786545ce0fc536f6e4a30117d8e65e00e858f4e2063d551b3c8bf",
+  "instances/c6/dev/c6-dev-0018/program.json": "d2f22d76973502441540c930333b308108499417689dde08c2ee6dd8101c10ae",
+  "instances/c6/dev/c6-dev-0018/stream.json": "d22407a962189b309f7fe65acb34ad763996659c69a81f6f284e4cd2c33d82d5",
+  "instances/c6/dev/c6-dev-0018/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0018.json": "3a18d2fc810f31b4a5d54e3f3c23c0206ea022d1d5d16ab3e336842daac75743",
+  "instances/c6/dev/c6-dev-0019/project.json": "26ef11453355bfacf467b57589e3c7f3524b67af2b0f4cb93cfc4e5f33ed3153",
+  "instances/c6/dev/c6-dev-0019/program.json": "c05e72a3a3ef166c4404b1c2aafaa58856e67b9dc0affc67093ae66555b7e78b",
+  "instances/c6/dev/c6-dev-0019/stream.json": "8f35df840a7d797eff1a6846e103f3153b89d603166e0830fdc8a36b8ac93a85",
+  "instances/c6/dev/c6-dev-0019/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0019.json": "a9f8af2cf8f459c6be426e0028f350e45b0ba201a65cf93e8fde99d2c67ddf5c",
+  "instances/c6/dev/c6-dev-0020/project.json": "29110fc6683cec35c57b6aa535c92dbf2bc46fa0d633c00ba93f3119c8580358",
+  "instances/c6/dev/c6-dev-0020/program.json": "3222c4d4961baf755af9ac82509f6d051738dd0e9025312a9f0c51c8cd8d26e9",
+  "instances/c6/dev/c6-dev-0020/stream.json": "0574103165a5a4465e58329890946a6ba78b3cfe0ef9d5f5749d99ee8a05a053",
+  "instances/c6/dev/c6-dev-0020/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0020.json": "5768666a3934e94585115be968925d8fa93157811a04a471d59b9280f550cca0",
+  "instances/c6/dev/c6-dev-0021/project.json": "935f8c2fa3337caf225f89aefdfe995ae4149952bb38204545ad2e399b028197",
+  "instances/c6/dev/c6-dev-0021/program.json": "fb70449d09e4f03f7833c7c161c90e4c67efe1bd807e4cc5de8fafde8965ff8f",
+  "instances/c6/dev/c6-dev-0021/stream.json": "f4f68694cf12dc496ded80e9e9f0e757fd69bb585d18faee28ee1cacf20b4561",
+  "instances/c6/dev/c6-dev-0021/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0021.json": "73c0883382edd19b100aee49119e2361594f6aa1d1662af9a06ebcbed9e2f82e",
+  "instances/c6/dev/c6-dev-0022/project.json": "2fd871e7b98604b1b114a0cb02379b0635a20a1a96ad488bdaf429ef55abba3e",
+  "instances/c6/dev/c6-dev-0022/program.json": "ec5a4c4a1bf7f4d81008c1a06edd60008f1a640260179d4eb729534802f97b76",
+  "instances/c6/dev/c6-dev-0022/stream.json": "bfbc89a9fa3e6d3525ce90e5d91be4dbf9160b4475d90691c967b61de9fb0e64",
+  "instances/c6/dev/c6-dev-0022/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0022.json": "79e06f078a0ff8a5fa181085998d1fb820d454f833ea392a79d629cc9e1c9331",
+  "instances/c6/dev/c6-dev-0023/project.json": "28c499167cdb24f42b9a732a0f8e2204ea9d195ed59b7abc54db109c966cf758",
+  "instances/c6/dev/c6-dev-0023/program.json": "5029314f6765efaddea83fc8b3bb929edeff2b34344998bed8ac812c7fbd989c",
+  "instances/c6/dev/c6-dev-0023/stream.json": "13a205314d1f74651f2a0c6054266bb375116540663f87b97f0b52c64af1da35",
+  "instances/c6/dev/c6-dev-0023/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0023.json": "0237142a558c3d69a0a1bd74f04a3b2e30859e1369bfbd934a9aeffe8c7a038c",
+  "instances/c6/dev/c6-dev-0024/project.json": "d0cc79e264111d07444842b15fd18d83dc078bf4a8ef19d2ce9bcfd5768c4580",
+  "instances/c6/dev/c6-dev-0024/program.json": "1fe57bdccb1664f6f787f6c9cefcb4f3199a15d017af66bc2af6f46cea774443",
+  "instances/c6/dev/c6-dev-0024/stream.json": "4dacab5b1264aaaaaa22636690e491409884c29d980271c0e02fa45f6bb31c22",
+  "instances/c6/dev/c6-dev-0024/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0024.json": "6f87ba9c50171f6c2ad3d55314249ab1de62e3308eb5030cdb0c6a2a871cb18c",
+  "instances/c6/dev/c6-dev-0025/project.json": "64590b5e4460bcc24f3a832150ddaa8cd130e426be31344a29b14543f33d66db",
+  "instances/c6/dev/c6-dev-0025/program.json": "5253c870bb3b2efd00404f50e12a64202fdcb4df7954194fbf57a275a8529142",
+  "instances/c6/dev/c6-dev-0025/stream.json": "eb5232aba42a853bfe1f4b30a958230ea0c02778bc8afc989a88c49ccd0a6862",
+  "instances/c6/dev/c6-dev-0025/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0025.json": "01cf48b90cef45b9bf4e2f30aeb121a6bfe9f1cc56ae81d2a214495101830615",
+  "instances/c6/dev/c6-dev-0026/project.json": "71a7319837e7f65f8d86e28611779b951a865d940ff988d65139f0e8560fdc45",
+  "instances/c6/dev/c6-dev-0026/program.json": "73cdda53a42486699845865e6227722aa873da99493b8b3bf105ecf6baab4608",
+  "instances/c6/dev/c6-dev-0026/stream.json": "78f4514ef101138ae09c02df6209228153cf7454315e20f4dac9e63a321bf5b1",
+  "instances/c6/dev/c6-dev-0026/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0026.json": "46d60e841379e5e6b22f6dcc0befc084a2602042a6c49d26f02dbfd661cf6fb2",
+  "instances/c6/dev/c6-dev-0027/project.json": "9fdd47a78383f9b56d3acd4dc46bb9f2615a79a03bb520d22dc4f1ea9d06b1f7",
+  "instances/c6/dev/c6-dev-0027/program.json": "5cf5ba72a12cca3f6cb50bb60ffa9a0ded952a38273822855eece83f33fe9dd4",
+  "instances/c6/dev/c6-dev-0027/stream.json": "b86c364f9bec2c1592426406bdd75a2b61a470ccb65c9379aa504d6997a178f4",
+  "instances/c6/dev/c6-dev-0027/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0027.json": "58e06f65d201e8d2b64f30376387462a2e6377a17b4fda73f5137a392c2057b2",
+  "instances/c6/dev/c6-dev-0028/project.json": "a15d34a300e30ab9b3593d95d93e42d6308611205a1ab0056af1f74bc4092ab4",
+  "instances/c6/dev/c6-dev-0028/program.json": "5005f036a2ef351eca3153756ea8d393e35a78d352b683b27667804736d82565",
+  "instances/c6/dev/c6-dev-0028/stream.json": "5500131b8368786bda7aa23ab3785a137ba055a0a767185ec810663ffdb825f7",
+  "instances/c6/dev/c6-dev-0028/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0028.json": "321ee0cc490e60db1800ae79d0e7367144b2aae52238de246b92b35216c2585b",
+  "instances/c6/dev/c6-dev-0029/project.json": "a485d1830f8369aea4e639da29c6259690ff614712880bc7d2ae23383ce87eb9",
+  "instances/c6/dev/c6-dev-0029/program.json": "27f5b20c377aa97eb7310964b3e501ac7c9d282faa1c97c95822fcfeca7cae39",
+  "instances/c6/dev/c6-dev-0029/stream.json": "6e4ecb1db7101415e40981804bdb5235ec3693717d35b19e6ee88f34722fc173",
+  "instances/c6/dev/c6-dev-0029/question.txt": "0fac0cd3f4d9d8533e9ba68cafc1b872d3595fd21cdf25548cb1b7b7329643c5",
+  "answers/c6/dev/c6-dev-0029.json": "15a2ec477a6b4e21f22a6690751c9d293c43612119b1fafda5dc42a99ad9f44d"
+ }
+}

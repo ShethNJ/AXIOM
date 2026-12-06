@@ -1,0 +1,31 @@
+{
+ "track": "c5",
+ "first_action_kind": "no-intervention",
+ "expectimax": 8901.745920000001,
+ "hindsight": 8453.25216,
+ "greedy_one_step": 8901.74592,
+ "greedy_gap": -1.8189894035458565e-12,
+ "evpi": 448.4937600000012,
+ "do_nothing": 8901.745920000001,
+ "expectimax_under_true_model": 8901.745920000001,
+ "true_model": null,
+ "misspecification": null,
+ "n_worlds": 200,
+ "world_seed": 1501044,
+ "stratum_wanted": "no-intervention",
+ "attempts": 2,
+ "reference": "gen.expectimax.ExpectimaxPolicy (optimal under the agent's model, observations only)",
+ "tags": [
+  "no-intervention-optimal"
+ ],
+ "complexity": {
+  "n_activities": 3,
+  "n_precedences": 2,
+  "n_levers": 2,
+  "n_uncertain": 2,
+  "n_questions": 2,
+  "n_documents": 0,
+  "n_epochs": 3,
+  "n_events": 0
+ }
+}

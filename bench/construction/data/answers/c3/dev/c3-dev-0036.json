@@ -17,5 +17,17 @@
   "O1",
   "O2"
  ],
- "method": "brute-force enumeration of every admissible lever subset x every chain"
+ "method": "brute-force enumeration of every admissible lever subset x every chain",
+ "tags": [
+  "no-feasible-recovery",
+  "expensive-zero-effect-lever"
+ ],
+ "complexity": {
+  "n_activities": 6,
+  "n_precedences": 9,
+  "n_levers": 3,
+  "n_uncertain": 0,
+  "n_questions": 0,
+  "n_documents": 8
+ }
 }

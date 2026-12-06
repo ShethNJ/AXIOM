@@ -1,0 +1,63 @@
+{
+ "track": "c4",
+ "milestone": "M1",
+ "target": 0.8,
+ "required_day": 115,
+ "p_on_time_no_levers": 0.59004,
+ "reachable": true,
+ "opt_cost_usd": 15500.0,
+ "optimal_plans": [
+  [
+   "O1"
+  ]
+ ],
+ "best_achievable_p": 0.9328,
+ "subsets": {
+  "": {
+   "p_on_time": 0.59004,
+   "cost_usd": 0
+  },
+  "O1": {
+   "p_on_time": 0.8786919999999999,
+   "cost_usd": 15500.0
+  },
+  "O2": {
+   "p_on_time": 0.679696,
+   "cost_usd": 2500.0
+  },
+  "O3": {
+   "p_on_time": 0.679696,
+   "cost_usd": 13500.0
+  },
+  "O1+O3": {
+   "p_on_time": 0.9328,
+   "cost_usd": 29000.0
+  },
+  "O2+O3": {
+   "p_on_time": 0.820576,
+   "cost_usd": 16000.0
+  }
+ },
+ "nominal_cheapest_plan": [],
+ "nominal_plan_p_on_time": 0.59004,
+ "realised_world": {
+  "u": 0.6606581088956371,
+  "durations": {
+   "A03": 25,
+   "A04": 26
+  }
+ },
+ "method": "gen.oracle.p_on_time_exact (exact enumeration) over every admissible lever subset",
+ "tags": [
+  "target-reachable",
+  "deterministic-plan-insufficient"
+ ],
+ "complexity": {
+  "n_activities": 5,
+  "n_precedences": 4,
+  "n_levers": 3,
+  "n_uncertain": 2,
+  "n_questions": 0,
+  "n_documents": 8
+ }
+}

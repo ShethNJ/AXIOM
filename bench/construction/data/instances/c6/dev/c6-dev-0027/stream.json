@@ -1,0 +1,74 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 0
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    1
+   ]
+  }
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 2,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 2
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 5,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 5
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 4,
+    "day": 5,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 3
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 1
+  }
+ }
+]
