@@ -1,12 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "criticalpath"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2.6", "mcp>=1.0", "numpy>=1.26"]
+dependencies = ["pydantic>=2.6", "mcp>=1.0", "numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis", "scipy", "networkx", "matplotlib", "httpx"]
+dev = ["pytest", "hypothesis", "networkx", "matplotlib", "httpx"]
 web = ["fastapi", "uvicorn"]
+
+[tool.setuptools.packages.find]
+include = ["cpath*", "gen*", "bench*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,467 @@
+{
+ "samples": [
+  {
+   "id": "scene-cs-reply",
+   "label": "SYNTHETIC (scripted demo email, Project Alpha)",
+   "applies_to_project": true,
+   "description": "SUB-SWGR-CS's vendor promises a submission date (demo scene 'days')",
+   "document": {
+    "doc_id": "D-SCENE-CS-REPLY",
+    "kind": "email",
+    "sender": "submittals@northbridge-switchgear.example",
+    "sent_day": 0,
+    "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
+    "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
+   }
+  },
+  {
+   "id": "ambiguous_locale:AMB-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'ambiguous_locale' from tests/fixtures/evidence/ambiguous_locale.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "AMB-1",
+    "kind": "email",
+    "sender": "Jim Carter <j.carter@acme-pumps.us.example> (Sales, Acme Pumps, Houston, Texas, USA)",
+    "sent_day": 2,
+    "subject": "Pump skid shipping",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nTo: Site Team <team@pune-site.in.example> (Pune, India)\n\nHi team,\n\nThe pump skid will ship 03/04.\n\nJim\n"
+   }
+  },
+  {
+   "id": "ambiguous_locale:AMB-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'ambiguous_locale' from tests/fixtures/evidence/ambiguous_locale.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "AMB-2",
+    "kind": "email",
+    "sender": "Priya Nair <p.nair@deccan-pumps.in.example> (Sales, Deccan Pumps, Pune, India)",
+    "sent_day": 2,
+    "subject": "Spare pumps",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe spare pumps will ship 05/06.\n\nPriya\n"
+   }
+  },
+  {
+   "id": "ambiguous_locale_history:AMBH-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'ambiguous_locale_history' from tests/fixtures/evidence/ambiguous_locale_history.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "AMBH-1",
+    "kind": "email",
+    "sender": "Jim Carter <j.carter@acme-pumps.us.example> (Sales, Acme Pumps)",
+    "sent_day": 1,
+    "subject": "Pump skid FAT",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nFactory test of the pump skid passed on 12/21.\n\nJim\n"
+   }
+  },
+  {
+   "id": "ambiguous_locale_history:AMBH-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'ambiguous_locale_history' from tests/fixtures/evidence/ambiguous_locale_history.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "AMBH-2",
+    "kind": "email",
+    "sender": "Jim Carter <j.carter@acme-pumps.us.example> (Sales, Acme Pumps)",
+    "sent_day": 2,
+    "subject": "Pump skid shipping",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nTo: Site Team <team@pune-site.in.example> (Pune, India)\n\nThe pump skid will ship 03/04.\n\nJim\n"
+   }
+  },
+  {
+   "id": "ambiguous_locale_history:AMBH-3",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'ambiguous_locale_history' from tests/fixtures/evidence/ambiguous_locale_history.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "AMBH-3",
+    "kind": "email",
+    "sender": "Priya Nair <p.nair@deccan-pumps.in.example> (Sales, Deccan Pumps)",
+    "sent_day": 1,
+    "subject": "Spare pumps FAT",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe spare pumps passed their test on 21/12.\n\nPriya\n"
+   }
+  },
+  {
+   "id": "ambiguous_locale_history:AMBH-4",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'ambiguous_locale_history' from tests/fixtures/evidence/ambiguous_locale_history.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "AMBH-4",
+    "kind": "email",
+    "sender": "Priya Nair <p.nair@deccan-pumps.in.example> (Sales, Deccan Pumps)",
+    "sent_day": 2,
+    "subject": "Spare pumps",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe spare pumps will ship 05/06.\n\nPriya\n"
+   }
+  },
+  {
+   "id": "conflict:CON-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'conflict' from tests/fixtures/evidence/conflict.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "CON-1",
+    "kind": "email",
+    "sender": "Karl Stein <k.stein@stator-gen.example> (Sales, Stator Generators)",
+    "sent_day": 7,
+    "subject": "Transformer ETA",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe transformers are expected on site on 10 March 2027.\n\nKarl\n"
+   }
+  },
+  {
+   "id": "conflict:CON-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'conflict' from tests/fixtures/evidence/conflict.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "CON-2",
+    "kind": "email",
+    "sender": "Rita Gomez <r.gomez@fastlane-freight.example> (Dispatch, Fastlane Freight, carrier)",
+    "sent_day": 7,
+    "subject": "Transformer haul",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nOur ETA for the transformers on site is 14 March 2027.\n\nRita\n"
+   }
+  },
+  {
+   "id": "correction:COR-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'correction' from tests/fixtures/evidence/correction.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "COR-1",
+    "kind": "email",
+    "sender": "Lena Frost <l.frost@arctic-chillers.example> (Sales, Arctic Chillers)",
+    "sent_day": 3,
+    "subject": "Chiller shipping",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nThe chillers will ship on 12 March 2027.\n\nLena\n"
+   }
+  },
+  {
+   "id": "correction:COR-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'correction' from tests/fixtures/evidence/correction.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "COR-2",
+    "kind": "email",
+    "sender": "Lena Frost <l.frost@arctic-chillers.example> (Sales, Arctic Chillers)",
+    "sent_day": 3,
+    "subject": "RE: Chiller shipping",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nCorrection: the chillers will ship on 19 March 2027, not 12 March.\n\nLena\n"
+   }
+  },
+  {
+   "id": "correction:COR-3",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'correction' from tests/fixtures/evidence/correction.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "COR-3",
+    "kind": "email",
+    "sender": "Omar Reyes <o.reyes@breeze-ahu.example> (Sales, Breeze AHU)",
+    "sent_day": 2,
+    "subject": "AHU delivery",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe AHUs will be delivered on 8 March 2027.\n\nOmar\n"
+   }
+  },
+  {
+   "id": "correction:COR-4",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'correction' from tests/fixtures/evidence/correction.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "COR-4",
+    "kind": "email",
+    "sender": "Omar Reyes <o.reyes@breeze-ahu.example> (Sales, Breeze AHU)",
+    "sent_day": 4,
+    "subject": "RE: AHU delivery",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nPlease disregard my previous email about the AHU delivery date; I will send a confirmed date next week.\n\nOmar\n"
+   }
+  },
+  {
+   "id": "correction:COR-5",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'correction' from tests/fixtures/evidence/correction.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "COR-5",
+    "kind": "email",
+    "sender": "Ana Lind <a.lind@volt-boards.example> (Sales, Volt Boards)",
+    "sent_day": 2,
+    "subject": "Switchboard",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nThe main switchboard will be delivered on 9 March 2027.\n\nAna\n"
+   }
+  },
+  {
+   "id": "incoterm_shift:INC-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'incoterm_shift' from tests/fixtures/evidence/incoterm_shift.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "INC-1",
+    "kind": "email",
+    "sender": "Tom Reed <t.reed@coil-xfmr.example> (Sales, Coil Transformers)",
+    "sent_day": 1,
+    "subject": "Transformer terms",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nThe transformers will be delivered DDP site on 10 March 2027.\n\nTom\n"
+   }
+  },
+  {
+   "id": "incoterm_shift:INC-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'incoterm_shift' from tests/fixtures/evidence/incoterm_shift.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "INC-2",
+    "kind": "email",
+    "sender": "Tom Reed <t.reed@coil-xfmr.example> (Sales, Coil Transformers)",
+    "sent_day": 5,
+    "subject": "RE: Transformer terms",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nPlease note the transformers will be ready EXW on 10 March 2027; transit to site takes 9 days.\n\nTom\n"
+   }
+  },
+  {
+   "id": "iso_week:WK-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'iso_week' from tests/fixtures/evidence/iso_week.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "WK-1",
+    "kind": "email",
+    "sender": "Karl Stein <k.stein@stator-gen.example> (Sales, Stator Generators)",
+    "sent_day": 3,
+    "subject": "Generator delivery",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nThe generators will be delivered to site in CW 12.\n\nKarl\n"
+   }
+  },
+  {
+   "id": "iso_week:WK-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'iso_week' from tests/fixtures/evidence/iso_week.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "WK-2",
+    "kind": "email",
+    "sender": "Karl Stein <k.stein@stator-gen.example> (Sales, Stator Generators)",
+    "sent_day": 3,
+    "subject": "Transformer delivery",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nTransformer shipment is planned for wk 32.\n\nKarl\n"
+   }
+  },
+  {
+   "id": "out_of_order:OOO-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'out_of_order' from tests/fixtures/evidence/out_of_order.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "OOO-1",
+    "kind": "email",
+    "sender": "Lena Frost <l.frost@arctic-chillers.example> (Sales, Arctic Chillers)",
+    "sent_day": 2,
+    "subject": "Chiller delivery",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nCurrent estimate: the chillers arrive on site on 10 March 2027.\n\nLena\n"
+   }
+  },
+  {
+   "id": "out_of_order:OOO-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'out_of_order' from tests/fixtures/evidence/out_of_order.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "OOO-2",
+    "kind": "email",
+    "sender": "Lena Frost <l.frost@arctic-chillers.example> (Sales, Arctic Chillers)",
+    "sent_day": 5,
+    "subject": "RE: Chiller delivery",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nUpdate: the chillers are now expected on site on 17 March 2027.\n\nLena\n"
+   }
+  },
+  {
+   "id": "out_of_order:OOO-3",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'out_of_order' from tests/fixtures/evidence/out_of_order.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "OOO-3",
+    "kind": "email",
+    "sender": "Lena Frost <l.frost@arctic-chillers.example> (Sales, Arctic Chillers)",
+    "sent_day": 9,
+    "subject": "RE: Chiller delivery",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nGood news, we recovered some time. The chillers are now expected on site on 15 March 2027.\n\nLena\n"
+   }
+  },
+  {
+   "id": "quoted_thread:QT-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'quoted_thread' from tests/fixtures/evidence/quoted_thread.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "QT-1",
+    "kind": "email",
+    "sender": "Site Team <site@harbor-gc.example> (general contractor site team)",
+    "sent_day": 6,
+    "subject": "RE: Switchboard delivery",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nAna,\n\nThanks. We now need the switchboard on site by 1 March 2027 at the latest.\n\nOn 4 Jan 2027, Ana Lind <a.lind@volt-boards.example> wrote:\n> The main switchboard will ship 2 March 2027.\n> Delivery on site 5 March 2027.\n"
+   }
+  },
+  {
+   "id": "quoted_thread:QT-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'quoted_thread' from tests/fixtures/evidence/quoted_thread.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "QT-2",
+    "kind": "email",
+    "sender": "Ana Lind <a.lind@volt-boards.example> (Sales, Volt Boards)",
+    "sent_day": 7,
+    "subject": "RE: Switchboard delivery",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nUnderstood. The switchboard is expected on site on 3 March 2027.\n\n-----Original Message-----\nFrom: Site Team <site@harbor-gc.example>\nSent: 10 January 2027\nWe now need the switchboard on site by 1 March 2027 at the latest.\nThe old plan said delivery on site 5 March 2027.\n"
+   }
+  },
+  {
+   "id": "relative_date:REL-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'relative_date' from tests/fixtures/evidence/relative_date.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "REL-1",
+    "kind": "email",
+    "sender": "Ben Ito <b.ito@panelworks.example> (Sales, Panelworks)",
+    "sent_day": 2,
+    "subject": "Distribution panels",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nThe distribution panels will ship in two weeks.\n\nBen\n"
+   }
+  },
+  {
+   "id": "relative_date:REL-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'relative_date' from tests/fixtures/evidence/relative_date.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "REL-2",
+    "kind": "email",
+    "sender": "Ben Ito <b.ito@panelworks.example> (Sales, Panelworks)",
+    "sent_day": 2,
+    "subject": "Cooling tower fans",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nThe cooling tower fans ship next Friday.\n\nBen\n"
+   }
+  },
+  {
+   "id": "relative_date:REL-3",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'relative_date' from tests/fixtures/evidence/relative_date.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "REL-3",
+    "kind": "email",
+    "sender": "Ben Ito <b.ito@panelworks.example> (Sales, Panelworks)",
+    "sent_day": 2,
+    "subject": "Cable drums",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nThe cable drums will be delivered by end of month.\n\nBen\n"
+   }
+  },
+  {
+   "id": "stale_vs_commitment:STL-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'stale_vs_commitment' from tests/fixtures/evidence/stale_vs_commitment.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "STL-1",
+    "kind": "po",
+    "sender": "Karl Stein <k.stein@stator-gen.example> (Sales, Stator Generators)",
+    "sent_day": 1,
+    "subject": "Purchase order acknowledgement PO-77812",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nPO acknowledgement for PO-77812.\n\nWe confirm delivery of the generators on site on 1 March 2027.\n"
+   }
+  },
+  {
+   "id": "stale_vs_commitment:STL-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'stale_vs_commitment' from tests/fixtures/evidence/stale_vs_commitment.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "STL-2",
+    "kind": "email",
+    "sender": "Karl Stein <k.stein@stator-gen.example> (Sales, Stator Generators)",
+    "sent_day": 6,
+    "subject": "Generator status",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHello,\n\nOur current estimate for delivery of the generators on site is 12 March 2027.\n\nKarl\n"
+   }
+  },
+  {
+   "id": "stale_vs_commitment:STL-3",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'stale_vs_commitment' from tests/fixtures/evidence/stale_vs_commitment.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "STL-3",
+    "kind": "email",
+    "sender": "Lena Frost <l.frost@arctic-chillers.example> (Sales, Arctic Chillers)",
+    "sent_day": 2,
+    "subject": "Chiller estimate",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nOur estimate: the chillers arrive on site on 20 February 2027.\n\nLena\n"
+   }
+  },
+  {
+   "id": "stale_vs_commitment:STL-4",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'stale_vs_commitment' from tests/fixtures/evidence/stale_vs_commitment.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "STL-4",
+    "kind": "po",
+    "sender": "Lena Frost <l.frost@arctic-chillers.example> (Sales, Arctic Chillers)",
+    "sent_day": 6,
+    "subject": "Order acknowledgement",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nOrder acknowledgement.\n\nWe confirm delivery of the chillers on site on 1 March 2027.\n"
+   }
+  },
+  {
+   "id": "stale_vs_commitment:STL-5",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'stale_vs_commitment' from tests/fixtures/evidence/stale_vs_commitment.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "STL-5",
+    "kind": "shipping_notice",
+    "sender": "Dispatch <dispatch@stator-gen.example> (Sales, Stator Generators)",
+    "sent_day": 20,
+    "subject": "Shipping notice: generators",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nSHIPPING NOTICE\n\nThe generators were shipped on 22 January 2027 and were delivered on site on 26 January 2027.\n"
+   }
+  },
+  {
+   "id": "status_authority:STA-1",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'status_authority' from tests/fixtures/evidence/status_authority.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "STA-1",
+    "kind": "email",
+    "sender": "Max Bell <m.bell@brightswitch.example> (Sales, Brightswitch)",
+    "sent_day": 4,
+    "subject": "Shop drawings",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nGood news: the switchgear shop drawings are approved.\n\nMax\n"
+   }
+  },
+  {
+   "id": "status_authority:STA-2",
+   "label": "SYNTHETIC evidence-compiler test fixture (SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains))",
+   "applies_to_project": false,
+   "description": "phenomenon 'status_authority' from tests/fixtures/evidence/status_authority.json; written for another synthetic project (day 0 2027-01-04), so it may not change Project Alpha's numbers",
+   "document": {
+    "doc_id": "STA-2",
+    "kind": "email",
+    "sender": "Dana Ruiz, PE <d.ruiz@ridge-eor.example> (Engineer of Record, Ridge Engineering)",
+    "sent_day": 3,
+    "subject": "Shop drawings review",
+    "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nTeam,\n\nThe switchgear shop drawings were returned Revise and Resubmit.\n\nDana\n"
+   }
+  }
+ ],
+ "label": "synthetic: every sample is invented test/demo data"
+}

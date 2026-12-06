@@ -1,0 +1,142 @@
+{
+ "job_store": "replay-chase",
+ "job_id": "job-641ee4fbda",
+ "rows": [
+  {
+   "action_id": "chase:SUB-SWGR-SD",
+   "key": "2a7153c70dc54a8be6059eac3fc0e3e968754d17a2c550dbc54e3dc96e030bde",
+   "to": "submittals@northbridge-switchgear.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
+   "state": "acknowledged",
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  },
+  {
+   "action_id": "chase:SUB-SWGR-CS",
+   "key": "a9880d2c4e9458b3fef83719296937206203af03708d74f875979ba7ddbe9b4f",
+   "to": "submittals@northbridge-switchgear.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
+   "state": "acknowledged",
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  },
+  {
+   "action_id": "chase:SUB-XFMR",
+   "key": "dd5e791e4be404397ad9d32b4ee9e9e4753e46cc6aac833c8ca9e962c9da0a9e",
+   "to": "orders@kestrel-transformers.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)",
+   "state": "acknowledged",
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  },
+  {
+   "action_id": "chase:SUB-BUSWAY",
+   "key": "4991e79cd4287ba37f8fe2c44e9802e54fdda08f502962233cd9e4d24d5d848d",
+   "to": "submittals@corvane-busway.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BUSWAY: Busway (15 days late)",
+   "state": "acknowledged",
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  },
+  {
+   "action_id": "chase:SUB-TRAY",
+   "key": "60fb527c3b663c915aaab87ab6599992736c4ed137390a4eabbe20e04ef28c1c",
+   "to": "docs@linfield-tray.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-TRAY: Cable tray (8 days late)",
+   "state": "acknowledged",
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  },
+  {
+   "action_id": "chase:SUB-LIGHT",
+   "key": "c84a502756b5d1427b92488533266b29b7a984dddd40d9abff12c004a4f0446c",
+   "to": "submittals@brightmoor-lighting.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-LIGHT: Lighting fixtures (11 days late)",
+   "state": "acknowledged",
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  },
+  {
+   "action_id": "chase:SUB-FA",
+   "key": "e5d0af7396af729a514b8cdd54b82ca512a511726329d486ae908258dcfcff03",
+   "to": "projects@sentra-safety.example",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-FA: Fire alarm (20 days late)",
+   "state": "acknowledged",
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "attempts": 1,
+   "result": "delivered",
+   "reason": null
+  }
+ ],
+ "mailbox": [
+  {
+   "action_id": "chase:SUB-SWGR-SD",
+   "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-SD \"480 V switchgear shop drawings\" was due on 2026-11-25 and is now 12 days late.\nIt gates \"Engineer review: 480 V switchgear shop drawings\" (SUB-SWGR-SD-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+   "job_id": "job-641ee4fbda",
+   "key": "2a7153c70dc54a8be6059eac3fc0e3e968754d17a2c550dbc54e3dc96e030bde",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
+   "to": "submittals@northbridge-switchgear.example"
+  },
+  {
+   "action_id": "chase:SUB-SWGR-CS",
+   "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-CS \"Breaker coordination study\" was due on 2026-11-28 and is now 9 days late.\nIt gates \"Engineer review: breaker coordination study\" (SUB-SWGR-CS-REV): that work cannot start until this submittal is approved.\nWe have your message of 2026-12-07 (D-SCENE-CS-REPLY): \"Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (sc...\".\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+   "job_id": "job-641ee4fbda",
+   "key": "a9880d2c4e9458b3fef83719296937206203af03708d74f875979ba7ddbe9b4f",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
+   "to": "submittals@northbridge-switchgear.example"
+  },
+  {
+   "action_id": "chase:SUB-XFMR",
+   "body": "Hello Kestrel Transformers team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-XFMR \"2.5 MVA pad-mount transformer\" was due on 2026-11-27 and is now 10 days late.\nIt gates \"Engineer review: 2.5 MVA pad-mount transformer submittal\" (SUB-XFMR-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+   "job_id": "job-641ee4fbda",
+   "key": "dd5e791e4be404397ad9d32b4ee9e9e4753e46cc6aac833c8ca9e962c9da0a9e",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)",
+   "to": "orders@kestrel-transformers.example"
+  },
+  {
+   "action_id": "chase:SUB-BUSWAY",
+   "body": "Hello Corvane Busway team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-BUSWAY \"Busway\" was due on 2026-11-22 and is now 15 days late.\nIt gates \"Engineer review: busway\" (SUB-BUSWAY-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+   "job_id": "job-641ee4fbda",
+   "key": "4991e79cd4287ba37f8fe2c44e9802e54fdda08f502962233cd9e4d24d5d848d",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BUSWAY: Busway (15 days late)",
+   "to": "submittals@corvane-busway.example"
+  },
+  {
+   "action_id": "chase:SUB-TRAY",
+   "body": "Hello Linfield Tray team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-TRAY \"Cable tray\" was due on 2026-11-29 and is now 8 days late.\nIt gates \"Engineer review: cable tray\" (SUB-TRAY-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+   "job_id": "job-641ee4fbda",
+   "key": "60fb527c3b663c915aaab87ab6599992736c4ed137390a4eabbe20e04ef28c1c",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-TRAY: Cable tray (8 days late)",
+   "to": "docs@linfield-tray.example"
+  },
+  {
+   "action_id": "chase:SUB-LIGHT",
+   "body": "Hello Brightmoor Lighting team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-LIGHT \"Lighting fixtures\" was due on 2026-11-26 and is now 11 days late.\nIt gates \"Engineer review: lighting fixtures\" (SUB-LIGHT-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+   "job_id": "job-641ee4fbda",
+   "key": "c84a502756b5d1427b92488533266b29b7a984dddd40d9abff12c004a4f0446c",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-LIGHT: Lighting fixtures (11 days late)",
+   "to": "submittals@brightmoor-lighting.example"
+  },
+  {
+   "action_id": "chase:SUB-FA",
+   "body": "Hello Sentra Life Safety team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-FA \"Fire alarm\" was due on 2026-11-17 and is now 20 days late.\nIt gates \"Engineer review: fire alarm\" (SUB-FA-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you.",
+   "job_id": "job-641ee4fbda",
+   "key": "e5d0af7396af729a514b8cdd54b82ca512a511726329d486ae908258dcfcff03",
+   "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-FA: Fire alarm (20 days late)",
+   "to": "projects@sentra-safety.example"
+  }
+ ],
+ "note": "simulated mailbox: exactly-once effect via idempotency keys; real email providers differ"
+}
