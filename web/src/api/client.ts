@@ -119,6 +119,12 @@ async function replayPost<T>(path: string, body: unknown): Promise<T> {
   return (await res.json()) as T;
 }
 
+/** Bodies recorded for a POST endpoint in the replay manifest (replay mode only offers these). */
+export async function recordedPosts(path: string): Promise<unknown[]> {
+  const m = await loadManifest();
+  return (m.posts ?? []).filter((p) => p.path === path).map((p) => p.body);
+}
+
 export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
   if (isReplay()) return replayGet<T>(path);
   const res = await fetch(`${API_BASE}${path.replace(/^\/api/, "")}`, {
@@ -163,6 +169,7 @@ export const api = {
   evidencePreview: (document: unknown, s?: AbortSignal) =>
     apiPost<Record<string, unknown>>("/api/evidence/preview", { document }, s),
   compile: (text: string, s?: AbortSignal) => apiPost<Record<string, unknown>>("/api/compile", { text }, s),
+  evidenceSamples: (s?: AbortSignal) => apiGet<{ samples?: unknown[] } | unknown[]>("/api/evidence/samples", s),
   benchmarks: (s?: AbortSignal) => apiGet<Record<string, unknown>>("/api/benchmarks", s),
   jobs: (s?: AbortSignal) => apiGet<Record<string, unknown>>("/api/jobs", s),
   job: (id: string, s?: AbortSignal) => apiGet<Record<string, unknown>>(`/api/jobs/${encodeURIComponent(id)}`, s),

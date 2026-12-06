@@ -14,7 +14,7 @@ export function formatValue(v: number, unit: Unit, digits?: number): string {
     case "usd": {
       if (digits !== undefined)
         return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
-      return Number.isInteger(v) || Math.abs(v) >= 1000 ? usd0.format(v) : usd2.format(v);
+      return Number.isInteger(v) ? usd0.format(v) : usd2.format(v); // cents only when the backend has them
     }
     case "prob":
       return `${(v * 100).toFixed(digits ?? 1)}%`;
@@ -36,5 +36,6 @@ export function formatValue(v: number, unit: Unit, digits?: number): string {
 /** Signed delta, e.g. "+$1,500" or "-3 days". */
 export function formatDelta(v: number, unit: Unit, digits?: number): string {
   const sign = v > 0 ? "+" : v < 0 ? "−" : "±";
+  if (unit === "prob") return `${sign}${(Math.abs(v) * 100).toFixed(digits ?? 1)} pp`; // percentage points
   return `${sign}${formatValue(Math.abs(v), unit, digits)}`;
 }

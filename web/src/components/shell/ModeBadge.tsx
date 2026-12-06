@@ -50,7 +50,7 @@ export function ModeBadge() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Badge variant={replay ? "accent" : "success"} tabIndex={0} data-testid="mode-badge" data-mode={replay ? "replay" : "live"}>
+        <Badge variant={replay ? "accent" : "success"} tabIndex={0} data-testid="mode-badge" data-mode={replay ? "replay" : "live"} className="normal-case tracking-normal">
           <span aria-hidden className={replay ? "size-1.5 rounded-full bg-accent" : "size-1.5 rounded-full bg-success"} />
           {text}
         </Badge>

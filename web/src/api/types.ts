@@ -374,6 +374,7 @@ export interface AskQuestionValue {
   net_value: number;
   gross_value?: number;
   value_if_free_and_instant?: number;
+  ask_alone?: number;
   commit_now?: string[];
   reserve?: string[];
   reservation_cost_usd?: number;
