@@ -1,0 +1,158 @@
+{
+ "project": {
+  "today": 0,
+  "activities": [
+   {
+    "id": "U0",
+    "name": "Uncertain work U0",
+    "release_day": 0,
+    "duration": {
+     "nominal_days": 6,
+     "outcomes": [
+      6,
+      9,
+      12
+     ],
+     "probs": [
+      0.449,
+      0.181,
+      0.37
+     ],
+     "factors": [
+      "FX"
+     ]
+    }
+   },
+   {
+    "id": "U1",
+    "name": "Uncertain work U1",
+    "release_day": 0,
+    "duration": {
+     "nominal_days": 10,
+     "outcomes": [
+      6,
+      10,
+      12
+     ],
+     "probs": [
+      0.095,
+      0.514,
+      0.391
+     ],
+     "factors": []
+    }
+   },
+   {
+    "id": "END",
+    "name": "Energization",
+    "release_day": null,
+    "duration": {
+     "nominal_days": 3
+    }
+   }
+  ],
+  "precedences": [
+   {
+    "before": "U0",
+    "after": "END",
+    "lag_days": 0
+   },
+   {
+    "before": "U1",
+    "after": "END",
+    "lag_days": 0
+   }
+  ],
+  "milestones": [
+   {
+    "id": "M",
+    "name": "Hall energized",
+    "activity": "END",
+    "required_day": 12
+   }
+  ],
+  "levers": [
+   {
+    "id": "L0",
+    "name": "Lever L0",
+    "kind": "shorten",
+    "target": "END",
+    "effect_days": 1,
+    "cost_usd": 8500.0,
+    "valid_until_day": null,
+    "cost_schedule": null,
+    "reservation": {
+     "cost_usd": 1000.0,
+     "hold_days": 1
+    },
+    "excludes": []
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q0",
+    "latent": "U0",
+    "cost_usd": 1300.0,
+    "delay_days": 2,
+    "owner_role": "synthetic",
+    "reliability": [
+     [
+      0.9,
+      0.05,
+      0.05
+     ],
+     [
+      0.05,
+      0.9,
+      0.05
+     ],
+     [
+      0.05,
+      0.05,
+      0.9
+     ]
+    ]
+   },
+   {
+    "id": "Q1",
+    "latent": "U0",
+    "cost_usd": 700.0,
+    "delay_days": 1,
+    "owner_role": "synthetic",
+    "reliability": null
+   }
+  ],
+  "facts": [
+   {
+    "id": "F-FX",
+    "role": "forecast",
+    "authority": "synthetic",
+    "confidence": 1.0,
+    "source": {
+     "doc_id": "SYNTHETIC",
+     "start": 0,
+     "end": 0,
+     "quote": ""
+    },
+    "value": {
+     "kind": "factor",
+     "name": "FX",
+     "p_active": 0.26,
+     "shift": {
+      "U0": 2
+     }
+    }
+   }
+  ],
+  "submittals": []
+ },
+ "milestone": "M",
+ "epochs": [
+  0,
+  1,
+  2
+ ],
+ "delay_cost_per_day": 4000.0,
+ "events": [],
+ "item_id": "c5-dev-0009"
+}

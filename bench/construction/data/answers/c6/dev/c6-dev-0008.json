@@ -1,0 +1,31 @@
+{
+ "track": "c6",
+ "delivered": [],
+ "final_status": {
+  "S1": "revise_resubmit",
+  "S2": "submitted",
+  "S3": "submitted",
+  "S4": "open"
+ },
+ "final_today": 0,
+ "n_approvals": 1,
+ "method": "gen.generator.C6Reference (documented chase-job semantics, no production code)",
+ "tags": [
+  "crash-recovery",
+  "transport-failure",
+  "duplicate-events",
+  "stale-or-revoked-approval",
+  "nothing-to-send"
+ ],
+ "complexity": {
+  "n_activities": 4,
+  "n_precedences": 4,
+  "n_levers": 0,
+  "n_uncertain": 0,
+  "n_questions": 0,
+  "n_documents": 5,
+  "n_submittals": 4,
+  "n_batches": 6,
+  "n_events": 6
+ }
+}

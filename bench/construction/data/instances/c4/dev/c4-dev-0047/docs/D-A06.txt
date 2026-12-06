@@ -1,0 +1,10 @@
+From: Package lead 6 <lead6@example.invalid>
+Subject: A06 Site survey - schedule input
+Sent: project day -6
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A06 (Site survey) will take 12 days (probability 0.48), 22 days (probability 0.27) or 27 days (probability 0.25) once it starts.
+A06 can only start after A01 is finished.
+A06 can only start after A02 is finished.
+

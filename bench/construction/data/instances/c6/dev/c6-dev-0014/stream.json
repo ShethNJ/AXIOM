@@ -1,0 +1,136 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 0
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 1
+  }
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 0
+    },
+    "duplicate_of": 1
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 2
+    }
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 2
+  }
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 4,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 3
+    }
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 4,
+   "transport_fail_calls": [
+    3
+   ]
+  }
+ },
+ {
+  "batch": 5,
+  "events": [
+   {
+    "seq": 5,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 4
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 6,
+  "events": [
+   {
+    "seq": 6,
+    "day": 4,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 4
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 7,
+  "events": [
+   {
+    "seq": 7,
+    "day": 4,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S5",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S5",
+      "sender": "vendor",
+      "text": "Update on S5: we are working on it (message 1)."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ }
+]

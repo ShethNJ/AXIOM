@@ -1,0 +1,32 @@
+{
+ "track": "c5",
+ "first_action_kind": "act-now",
+ "expectimax": 1500.0,
+ "hindsight": 811.0,
+ "greedy_one_step": 1499.9999999999998,
+ "greedy_gap": -2.2737367544323206e-13,
+ "evpi": 689.0,
+ "do_nothing": 14598.0,
+ "expectimax_under_true_model": 1500.0,
+ "true_model": null,
+ "misspecification": null,
+ "n_worlds": 200,
+ "world_seed": 1501040,
+ "stratum_wanted": "act-now",
+ "attempts": 3,
+ "reference": "gen.expectimax.ExpectimaxPolicy (optimal under the agent's model, observations only)",
+ "tags": [
+  "act-now-optimal",
+  "reservation-available"
+ ],
+ "complexity": {
+  "n_activities": 2,
+  "n_precedences": 1,
+  "n_levers": 3,
+  "n_uncertain": 1,
+  "n_questions": 2,
+  "n_documents": 0,
+  "n_epochs": 3,
+  "n_events": 0
+ }
+}

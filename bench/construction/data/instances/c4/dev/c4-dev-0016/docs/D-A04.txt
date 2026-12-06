@@ -1,0 +1,9 @@
+From: Package lead 4 <lead4@example.invalid>
+Subject: A04 Busway install - schedule input
+Sent: project day -4
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A04 (Busway install) will take 17 days (probability 0.67), 21 days (probability 0.15) or 28 days (probability 0.18) once it starts.
+A04 can only start after A02 is finished plus a 4-day waiting period.
+

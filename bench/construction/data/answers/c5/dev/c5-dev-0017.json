@@ -1,0 +1,32 @@
+{
+ "track": "c5",
+ "first_action_kind": "ask",
+ "expectimax": 9155.800000000001,
+ "hindsight": 7710.000000000002,
+ "greedy_one_step": 9155.800000000001,
+ "greedy_gap": 0.0,
+ "evpi": 1445.7999999999993,
+ "do_nothing": 9252.0,
+ "expectimax_under_true_model": 9155.800000000001,
+ "true_model": null,
+ "misspecification": null,
+ "n_worlds": 200,
+ "world_seed": 1501017,
+ "stratum_wanted": "ask",
+ "attempts": 13,
+ "reference": "gen.expectimax.ExpectimaxPolicy (optimal under the agent's model, observations only)",
+ "tags": [
+  "ask-optimal",
+  "reservation-available"
+ ],
+ "complexity": {
+  "n_activities": 3,
+  "n_precedences": 2,
+  "n_levers": 2,
+  "n_uncertain": 2,
+  "n_questions": 2,
+  "n_documents": 0,
+  "n_epochs": 3,
+  "n_events": 0
+ }
+}

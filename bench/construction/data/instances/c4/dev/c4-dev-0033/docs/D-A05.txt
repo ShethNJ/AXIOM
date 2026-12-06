@@ -1,0 +1,9 @@
+From: Package lead 5 <lead5@example.invalid>
+Subject: A05 Commissioning prep - schedule input
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A05 (Commissioning prep) will take 17 days (probability 0.65), 22 days (probability 0.09) or 31 days (probability 0.26) once it starts.
+A05 can only start after A04 is finished.
+
