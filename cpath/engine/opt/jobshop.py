@@ -14,7 +14,8 @@ CP-SAT model:
 "cpsat-jobshop" (hybrid):
 1. Giffler-Thompson rule portfolio (heuristics.run_rules) -> incumbent.
 2. Horizon H: SchedProblem.horizon if given; for makespan, min(that, incumbent makespan) (an optimal schedule
-   is never longer than a feasible one); else the safe bound max(release) + sum(durations) + positive lags
+   is never longer than a feasible one); else the contract's safe bound (model.py, OPT-7: max release + sum of max
+   mode durations + positive min lags + |negative max lags|; positive max lags are added too)
    (every regular objective has a left-justified optimum within it). Recorded in horizon_used.
 3. If the tabu search applies (job chains, makespan, no deadlines / horizon): CP-SAT runs in a background thread
    (max(1, workers - 1) workers; CP-SAT releases the GIL) while the N5 tabu search (heuristics.tabu_search)
@@ -82,9 +83,12 @@ def jobshop_reasons(p: SchedProblem) -> list[str]:
     return out[:20]
 
 
-def _safe_horizon(p: SchedProblem, ins: H.Inst) -> int:
-    lags = sum(max(0, pr.min_lag) + max(0, pr.max_lag or 0) for pr in p.precedences)
-    return max([0] + ins.release) + sum(ins.dur) + lags
+def _safe_horizon(p: SchedProblem) -> int:
+    """Contract bound (model.py, OPT-7): max release + sum of max mode durations + sum of positive min lags +
+    sum of |negative max lags|; positive max lags are added too (harmless: a larger horizon is still valid)."""
+    return (max([0] + [t.release for t in p.tasks]) + sum(max(m.duration for m in t.modes) for t in p.tasks)
+            + sum(max(0, pr.min_lag) for pr in p.precedences)
+            + sum(abs(pr.max_lag) for pr in p.precedences if pr.max_lag is not None))
 
 
 @dataclass
@@ -231,7 +235,7 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
                      + f" ({time.perf_counter() - t0:.3f}s)")
 
     # 2. horizon
-    hz, src = _safe_horizon(p, ins), "safe bound max(release)+sum(durations)+lags"
+    hz, src = _safe_horizon(p), "safe bound (max release + sum of durations + lags, model.py OPT-7)"
     if p.horizon is not None:
         hz, src = p.horizon, "problem horizon"
     if p.objective == "makespan" and inc is not None and inc.objective < hz:

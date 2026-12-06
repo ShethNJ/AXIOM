@@ -437,3 +437,31 @@ def test_fuzz_small_jobshops_with_zero_durations_agree_with_cold_cpsat(seed):
         assert sol.objective >= cold.objective and (sol.bound is None or sol.bound <= cold.objective), e
         if sol.status == "optimal":
             assert sol.objective == cold.objective, e
+
+
+def test_opt7_derived_horizon_meets_contract_and_negative_max_lag_is_refused():
+    # Contract (model.py, OPT-7): a derived horizon >= R + sum(max mode duration) + sum(max(0, min_lag))
+    # + sum(max(0, -max_lag)).
+    tasks = [Task(id="a", modes=[Mode(duration=3, demands={"M": 1})], release=2),
+             Task(id="b", modes=[Mode(duration=2, demands={"M": 1}), Mode(duration=5, demands={"M": 1})]),
+             Task(id="c", modes=[Mode(duration=4, demands={"M": 1})])]
+    prec = [Precedence(before="a", after="b", min_lag=1), Precedence(before="b", after="c", max_lag=-3),
+            Precedence(before="a", after="c", min_lag=-2, max_lag=7)]
+    p = SchedProblem(tasks=tasks, precedences=prec, resources=[Resource(id="M", capacity=1)])
+    formula = 2 + (3 + 5 + 4) + 1 + 3
+    assert J._safe_horizon(p) >= formula
+    # negative max lags (and lags in general) are outside job-shop structure: refused, never coerced
+    for e in ("cpsat-jobshop", "cpsat-jobshop-cold"):
+        sol = D.solve(p, budget_s=1, engine=e, workers=1)
+        assert sol.status == "unsupported" and any("lag" in r for r in sol.unsupported), e
+    for e in ("heuristic", "heuristic-gt", "heuristic-ts"):
+        sol = D.solve(p, budget_s=1, engine=e, workers=1)
+        assert sol.status == "unsupported" and any("max_lag" in r for r in sol.unsupported), e
+
+
+def test_cold_horizon_is_the_contract_bound_for_jobshops():
+    p = jsp([[(0, 3), (1, 2)], [(1, 2), (0, 4)]])
+    for t in p.tasks[:1]:
+        t.release = 4
+    sol = D.solve(p, budget_s=5, engine="cpsat-jobshop-cold", workers=1)
+    assert sol.horizon_used == 4 + 11 and sol.status == "optimal"
