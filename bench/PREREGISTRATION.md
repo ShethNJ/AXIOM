@@ -299,3 +299,27 @@ v1 §7–§8 still apply. Pending, n/a and budget-exhausted rows are never score
 actions in C5, and crashes in C6 that the system does not recover from, count as failures. CIB is synthetic
 and labelled synthetic throughout, and every number in it comes from the generator configs, never from a real
 project.
+
+### Amendment 2 (2026-12-06, after the first held-out runs): known C6 gold defect, disclosed and not fixed
+
+Found while inspecting a `criticalpath-v5` failure on C6 held-out. The C6 gold (`gen.generator.C6Reference`)
+applies a `day_advanced` event even when it moves the day **backwards**. That happens when the generator's
+`duplicate_new_seq` operation re-delivers an old day event after a later one. The production runtime
+(`cpath/runtime/jobs.py`) documents and implements "ignored: time does not move backwards". Six held-out streams
+contain such an event (`c6-heldout-0028`, `-0035`, `-0041`, `-0075`, `-0092`, `-0097`); no dev stream does. Only on
+`c6-heldout-0041` does the defect change the gold delivered set: the gold says S1 and S7 must not be chased, while
+the runtime, with the day held at 5, chases them. The data, seals and scores are **not** changed after the fact.
+The C6 held-out rows are reported as measured, with this item named. A fix (time-monotone day events in the gold,
+`cib-gen-0.3`) needs a new seal and a new held-out run, and it is logged here before that happens.
+
+Infrastructure re-runs (allowed by §2, all attempts kept in `results/runs/`): (a) C5: the first parallel
+launch ran out of memory (OpenBLAS allocation failures). The affected processes wrote no records and were
+re-run with `OPENBLAS_NUM_THREADS=1`. (b) C5 dev `baseline-chase-all` hung after a MemoryError in a reader
+thread and was killed before it wrote any record. Its empty run directory was removed and the run was repeated.
+(c) C6 held-out `criticalpath-v5`: the first run (`20261206T171132Z-...-42c8d5`) recorded `c6-heldout-0034` as a
+failure with `OperationalError: disk I/O error` (SQLite store under memory pressure). It was re-run once
+(`20261206T172051Z-...-f473ba`, 99/100, with the only failure `c6-heldout-0041` above). The report uses the
+latest record per item, and both runs stay committed.
+(d) A driver script that was thought to be stopped went on to start a second sequential C5 held-out run of every
+system. It was killed after 26 `criticalpath-v5` records (`20261206T173608Z-cib-c5-heldout-run-2227f2`), which
+duplicate the complete run `...171415Z-...-f473ba`. That partial run is kept as well.
