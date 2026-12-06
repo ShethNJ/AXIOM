@@ -1,19 +1,298 @@
 {
-  "updated": "2026-12-06T21:00+05:30",
+  "updated": "2026-12-06T21:40+05:30",
   "deadline": "2026-12-06T23:45+05:30 (Devpost Round 1; no extension found)",
-  "freeze": "22:05 handoffs, 22:30 feature freeze, 23:15 submit",
-  "orchestrator": {"model": "claude-opus-5-5", "effort": "high (.claude/settings.json)"},
+  "freeze": "lifted by the user at 21:10; master stays submittable; tags mark verified checkpoints",
+  "orchestrator": {
+    "model": "claude-opus-5-5",
+    "effort": "high (.claude/settings.json)"
+  },
   "inference_keys": "none present -> model baselines pending",
   "tasks": [
-    {"id": "T0", "owner": "H1", "title": "Tier 0 foundation (engine, certificates, recovery, runtime, MCP, UI, demo)", "deps": [], "acceptance": "check.py GREEN, demo-verify 75/75", "status": "done", "commit": "d1f379c"},
-    {"id": "V1", "owner": "wD-risk", "title": "stochastic sampler (CRN), P(on time) P50/P90, chance-constrained recovery, frontier, Risk panel", "deps": ["T0"], "acceptance": "tests/test_risk.py hand cases + exact-enumeration agreement", "status": "running", "commit": null},
-    {"id": "V2", "owner": "wE-voi", "title": "act/ask/reserve/wait one-step policy, rank_questions, dont-chase, Ask/Reserve panels", "deps": ["T0"], "acceptance": "v5 worked example reproduced exactly", "status": "running", "commit": null},
-    {"id": "DATA2", "owner": "wC-data", "title": "Project Alpha uncertainty, questions, freight option with reservation, LD fact", "deps": ["T0"], "acceptance": "DEMO_SPEC nominal numbers unchanged, check GREEN", "status": "running", "commit": null},
-    {"id": "ORACLE", "owner": "wH-oracle", "title": "independent STN/recovery oracle + expectimax reference + cross-check tests", "deps": ["T0"], "acceptance": "agrees with engine on Project Alpha + random networks", "status": "running", "commit": null},
-    {"id": "PUB", "owner": "wJ-public", "title": "public benchmark adapters (TCP, Natural Plan, SCHEDBench) + deterministic runs", "deps": [], "acceptance": "official eval semantics, results saved", "status": "running", "commit": null},
-    {"id": "HARN", "owner": "wK-harness", "title": "multi-model harness, models.yaml, preregistration, report, CIB C1/C3 generator", "deps": [], "acceptance": "dry run records every required field; model runs marked pending", "status": "running", "commit": null},
-    {"id": "DOCS", "owner": "wL-docs", "title": "ARCHITECTURE, CONTRACT, LIMITATIONS, RESEARCH (verified citations), VIDEO_SCRIPT, tasks.py, MCP client example", "deps": ["T0"], "acceptance": "MCP client example calls server over stdio", "status": "running", "commit": null},
-    {"id": "REVIEW", "owner": "next free worker", "title": "independent math/runtime review: failing tests + REVIEW.md", "deps": ["T0"], "acceptance": "findings classified critical/major/minor", "status": "queued", "commit": null},
-    {"id": "INTEG", "owner": "H1", "title": "merge, dispatch routes, demo panels, demo-verify, README, deck, fresh clone", "deps": ["V1", "V2", "DATA2"], "acceptance": "check GREEN on fresh clone", "status": "queued", "commit": null}
+    {
+      "id": "T0",
+      "owner": "H1",
+      "title": "Tier 0 foundation (engine, certificates, recovery, runtime, MCP, UI, demo)",
+      "deps": [],
+      "acceptance": "check.py GREEN, demo-verify 75/75",
+      "status": "done",
+      "commit": "d1f379c"
+    },
+    {
+      "id": "V1",
+      "owner": "wD-risk",
+      "title": "stochastic sampler (CRN), P(on time) P50/P90, chance-constrained recovery, frontier, Risk panel",
+      "deps": [
+        "T0"
+      ],
+      "acceptance": "tests/test_risk.py hand cases + exact-enumeration agreement",
+      "status": "merged",
+      "commit": "1b236ab"
+    },
+    {
+      "id": "V2",
+      "owner": "wE-voi",
+      "title": "act/ask/reserve/wait one-step policy, rank_questions, dont-chase, Ask/Reserve panels",
+      "deps": [
+        "T0"
+      ],
+      "acceptance": "v5 worked example reproduced exactly",
+      "status": "merged",
+      "commit": "bd62acb"
+    },
+    {
+      "id": "DATA2",
+      "owner": "wC-data",
+      "title": "Project Alpha uncertainty, questions, freight option with reservation, LD fact",
+      "deps": [
+        "T0"
+      ],
+      "acceptance": "DEMO_SPEC nominal numbers unchanged, check GREEN",
+      "status": "merged",
+      "commit": "cab50f3"
+    },
+    {
+      "id": "ORACLE",
+      "owner": "wH-oracle",
+      "title": "independent STN/recovery oracle + expectimax reference + cross-check tests",
+      "deps": [
+        "T0"
+      ],
+      "acceptance": "agrees with engine on Project Alpha + random networks",
+      "status": "merged",
+      "commit": "e5990b9"
+    },
+    {
+      "id": "PUB",
+      "owner": "wJ-public",
+      "title": "public benchmark adapters (TCP, Natural Plan, SCHEDBench) + deterministic runs",
+      "deps": [],
+      "acceptance": "official eval semantics, results saved",
+      "status": "merged",
+      "commit": "5211678"
+    },
+    {
+      "id": "HARN",
+      "owner": "wK-harness",
+      "title": "multi-model harness, models.yaml, preregistration, report, CIB C1/C3 generator",
+      "deps": [],
+      "acceptance": "dry run records every required field; model runs marked pending",
+      "status": "merged",
+      "commit": "6351a47"
+    },
+    {
+      "id": "DOCS",
+      "owner": "wL-docs",
+      "title": "ARCHITECTURE, CONTRACT, LIMITATIONS, RESEARCH (verified citations), VIDEO_SCRIPT, tasks.py, MCP client example",
+      "deps": [
+        "T0"
+      ],
+      "acceptance": "MCP client example calls server over stdio",
+      "status": "merged",
+      "commit": "448a41e"
+    },
+    {
+      "id": "REVIEW",
+      "owner": "next free worker",
+      "title": "independent math/runtime review: failing tests + REVIEW.md",
+      "deps": [
+        "T0"
+      ],
+      "acceptance": "findings classified critical/major/minor",
+      "status": "superseded by R",
+      "commit": null
+    },
+    {
+      "id": "INTEG",
+      "owner": "H1",
+      "title": "merge, dispatch routes, demo panels, demo-verify, README, deck, fresh clone",
+      "deps": [
+        "V1",
+        "V2",
+        "DATA2"
+      ],
+      "acceptance": "check GREEN on fresh clone",
+      "status": "queued",
+      "commit": null
+    },
+    {
+      "id": "CONTRACT2",
+      "owner": "H1",
+      "title": "schema v2 (additive)",
+      "deps": [
+        "T0"
+      ],
+      "acceptance": "v1 files load; tests/test_schema_v2.py",
+      "status": "merged",
+      "commit": "69723eb"
+    },
+    {
+      "id": "COMPOSE",
+      "owner": "H1",
+      "title": "composable job modifiers + buffer/delay_cost checkers + dispatch routes",
+      "deps": [
+        "T0"
+      ],
+      "acceptance": "tests/test_compose.py",
+      "status": "merged",
+      "commit": "0d06715"
+    },
+    {
+      "id": "G",
+      "owner": "wG-runtime",
+      "title": "G1 no agent approval (critical F-1), SQLite + transactional outbox, revalidation, monitor, MCP tool set, api, cli",
+      "deps": [
+        "T0"
+      ],
+      "acceptance": "PLAN \u00a74.G G9",
+      "status": "running",
+      "commit": null
+    },
+    {
+      "id": "A",
+      "owner": "wA-engine",
+      "title": "oracle findings F1/F2, \u0394* tight certificate, disconnected cycles, max lags, optimize/counterfactual modules, optimality certificate",
+      "deps": [
+        "ORACLE"
+      ],
+      "acceptance": "xfail findings flip; property tests",
+      "status": "running",
+      "commit": null
+    },
+    {
+      "id": "D2",
+      "owner": "wD-risk",
+      "title": "tensor cache, belief/ESS, piecewise loss, max lag, proven B&B, recompute <2s, demo props 9/12",
+      "deps": [
+        "V1",
+        "DATA2"
+      ],
+      "acceptance": "PLAN \u00a74.D",
+      "status": "running",
+      "commit": null
+    },
+    {
+      "id": "E1",
+      "owner": "wE-voi",
+      "title": "joint belief VOI (replace one-latent approximation), sequential two-step, horizon/sunk/approval latency",
+      "deps": [
+        "V2",
+        "V1",
+        "DATA2"
+      ],
+      "acceptance": "reconcile with exact enumeration + expectimax",
+      "status": "running",
+      "commit": null
+    },
+    {
+      "id": "H2",
+      "owner": "wH-oracle",
+      "title": "C5 simulator, multi-epoch expectimax, exact C4 reference",
+      "deps": [
+        "ORACLE"
+      ],
+      "acceptance": "PLAN \u00a74.H",
+      "status": "running",
+      "commit": null
+    },
+    {
+      "id": "J2",
+      "owner": "wJ-public",
+      "title": "suite registry for harness, RCPSP, DIVA, DynaSchedBench, TCP extraction scorer",
+      "deps": [
+        "PUB",
+        "HARN"
+      ],
+      "acceptance": "PLAN \u00a74.J",
+      "status": "running",
+      "commit": null
+    },
+    {
+      "id": "C",
+      "owner": "wC-evidence",
+      "title": "evidence compiler, dates, threads, authority, truth maintenance, evaluation",
+      "deps": [
+        "CONTRACT2"
+      ],
+      "acceptance": "PLAN \u00a74.C",
+      "status": "running",
+      "commit": null
+    },
+    {
+      "id": "F",
+      "owner": "next free",
+      "title": "V4 verify_alloc, job language v2, specialists, C7",
+      "deps": [
+        "C",
+        "D2",
+        "E1"
+      ],
+      "acceptance": "PLAN \u00a74.F",
+      "status": "queued",
+      "commit": null
+    },
+    {
+      "id": "I",
+      "owner": "next free (wK-harness)",
+      "title": "CIB C1\u2013C8 full + PREREGISTRATION v2",
+      "deps": [
+        "H2",
+        "C"
+      ],
+      "acceptance": "PLAN \u00a74.I",
+      "status": "queued",
+      "commit": null
+    },
+    {
+      "id": "K2",
+      "owner": "next free",
+      "title": "systems, ablations, charts",
+      "deps": [
+        "I"
+      ],
+      "acceptance": "PLAN \u00a74.K",
+      "status": "queued",
+      "commit": null
+    },
+    {
+      "id": "L",
+      "owner": "next free",
+      "title": "web judge mode, video, deck",
+      "deps": [
+        "G",
+        "D2",
+        "E1"
+      ],
+      "acceptance": "PLAN \u00a74.L",
+      "status": "queued",
+      "commit": null
+    },
+    {
+      "id": "R",
+      "owner": "fresh sessions",
+      "title": "math/runtime/science/product reviews",
+      "deps": [
+        "A",
+        "D2",
+        "E1",
+        "G"
+      ],
+      "acceptance": "PLAN \u00a74.R",
+      "status": "queued",
+      "commit": null
+    },
+    {
+      "id": "M",
+      "owner": "next free",
+      "title": "technical report",
+      "deps": [
+        "K2"
+      ],
+      "acceptance": "PLAN \u00a74.M",
+      "status": "queued",
+      "commit": null
+    }
+  ],
+  "release_tags": [
+    "r1-wave1"
   ]
 }

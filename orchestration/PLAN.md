@@ -458,7 +458,7 @@ not conflict with; reviewers never review their own code.
 
 | Act | Moment | Computed by | Verified property |
 | --- | --- | --- | --- |
-| 1 The expensive mistake | recorded real model answer recommends $40k air freight; CriticalPath: gains 0 days, certificate | recover + zero_impact cert | v3 props; act1_cached.json real or the act is shown without a model |
+| 1 Same answer, no proof, no odds | RECORDED 2026-12-06: 3/3 fresh Claude Opus 5.5 samples recommend the certified $13,000 plan and reject the $40k UPS air freight (demo/act1_samples/). Do NOT claim a model mistake. Story: the model's plan is right on the stated numbers, but it gives no certificate and no odds; CriticalPath proves it, shows the $40k option is certified zero-impact, and shows the plan is only ~1 in 3 to land on time under the stated uncertainty | recover + zero_impact cert + risk | agreement computed in the Spend panel and tested (tests/test_ui.py); whether models make the zero-impact mistake at scale = CIB C3 with model baselines (pending keys) |
 | 2 Diagnosis | binding chain with quotes; Δ\*=7; judge clicks verify | diagnose + checker | certificate verifies; quotes exact |
 | 3 Ask before spending | UPS ±large but float +30 → don't chase (no_flip); switchgear question net +$X | voi | props 7, 8 |
 | 4 Preserve the option | freight slot expires before the answer; act / accept risk / ask / reserve+ask table; picks minimum | voi with reservations | prop 10 |

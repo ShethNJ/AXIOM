@@ -10,7 +10,7 @@ from typing import Annotated, Any, Literal, Optional, Union
 
 from pydantic import BaseModel, Field
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # v2 (2026-12-06): additive only; v1 files load unchanged (all new fields default)
 
 # --------------------------------------------------------------------------- evidence
 
@@ -26,11 +26,17 @@ class SourceRef(BaseModel):
 
 class Document(BaseModel):
     doc_id: str
-    kind: Literal["email", "submittal_log", "schedule", "po", "note"]
+    kind: Literal["email", "submittal_log", "schedule", "po", "note",
+                  "contract", "shipping_notice", "quote", "spec_sheet", "inspection_report"]
     sender: str
     sent_day: int
     subject: str = ""
     text: str
+    version: int = 1  # (v2) document revision
+    effective_day: Optional[int] = None  # (v2) day the content is effective (may differ from sent_day)
+    thread_id: Optional[str] = None  # (v2)
+    supersedes: Optional[str] = None  # (v2) doc_id this document corrects / replaces
+    quoted_spans: list[tuple[int, int]] = []  # (v2) [start, end) of quoted earlier messages (not new claims)
 
 
 class Reading(BaseModel):  # (V4) an alternative interpretation of a fact
@@ -47,6 +53,21 @@ class Fact(BaseModel):
     authority: str = ""  # who is entitled to state this (e.g. "vendor", "engineer of record")
     confidence: float = 1.0
     alternatives: list[Reading] = []  # (V4)
+    subject: str = ""  # (v2) e.g. "SWGR.delivery"
+    attribute: str = ""  # (v2) e.g. "date", "status", "lead_time_days"
+    effective_day: Optional[int] = None  # (v2)
+    doc_version: int = 1  # (v2)
+    mandatory_verification: bool = False  # (v2) engineering / legal fact: human-confirmed before consequential use
+    verification: list["VerificationRecord"] = []  # (v2)
+
+
+class VerificationRecord(BaseModel):  # (v2, V4)
+    level: Literal["code", "model", "human", "stakeholder"]
+    verdict: Literal["confirmed", "refuted", "unclear"]
+    by: str = ""  # check name, model id, or role (never a personal name in synthetic data)
+    day: int = 0
+    cost_usd: float = 0.0
+    note: str = ""
 
 
 # --------------------------------------------------------------------------- schedule network
@@ -66,6 +87,16 @@ class Activity(BaseModel):
     duration: Duration
     release_day: Optional[int] = None  # "not before": start >= release_day
     fact_ids: list[str] = []  # facts supporting duration / release
+    resources: dict[str, int] = {}  # (v2) resource -> units used while running
+    windows: list[int] = []  # (v2) booking-window start days: start snaps to the next window start
+    modes: list["Mode"] = []  # (v2) alternative execution modes (V1 refuses: needs_human)
+
+
+class Mode(BaseModel):  # (v2)
+    id: str
+    duration: Duration
+    cost_usd: float = 0.0
+    resources: dict[str, int] = {}
 
 
 class Precedence(BaseModel):
@@ -74,6 +105,7 @@ class Precedence(BaseModel):
     before: str
     after: str
     lag_days: int = 0
+    max_lag_days: Optional[int] = None  # (v2) after.start - before.finish <= max_lag_days
     fact_ids: list[str] = []
 
 
@@ -104,6 +136,21 @@ class Lever(BaseModel):
     cost_schedule: Optional[list[tuple[int, float]]] = None  # (V2) (from_day, cost)
     reservation: Optional[Reservation] = None  # (V2)
     excludes: list[str] = []  # lever ids that cannot be combined with this one
+    fact_ids: list[str] = []
+    prerequisites: list[str] = []  # (v2) lever ids that must also be bought
+    mode_of: Optional[str] = None  # (v2) at most one lever per mode group
+    monotone: bool = True  # (v2) False => enumeration only, never pruned
+    effects: list[tuple[str, int]] = []  # (v2) extra (target activity, days) effects of the same kind
+
+
+class Quote(BaseModel):  # (v2) a vendor quotation (procurement specialist)
+    id: str
+    vendor: str
+    package: str
+    price_usd: float
+    lead_time_days: int
+    valid_until_day: Optional[int] = None
+    attributes: dict[str, Any] = {}
     fact_ids: list[str] = []
 
 
@@ -142,6 +189,8 @@ class ProjectState(BaseModel):
     levers: list[Lever] = []
     submittals: list[Submittal] = []
     questions: list[Question] = []  # (V2)
+    quotes: list[Quote] = []  # (v2)
+    belief_version: int = 0  # (v2) bumped whenever the belief changes; part of the plan hash
 
     def doc(self, doc_id: str) -> Document:
         return next(d for d in self.documents if d.doc_id == doc_id)
@@ -271,6 +320,9 @@ class Envelope(BaseModel):
     reason: Optional[str] = None
     checks: list[Verdict] = []
     usage: list[ModelUsage] = []
+    assumptions: list[str] = []  # (v2) modelling assumptions the result depends on
+    optimality_scope: str = ""  # (v2) e.g. "exact over the 128 subsets of 7 levers valid on day 0"
+    specialist_calls: list[dict] = []  # (v2) conductor log: specialist, input/output hash, latency_ms, model
 
 
 # --------------------------------------------------------------------------- job language (V3 shape)
@@ -329,6 +381,27 @@ class ResourceCapacity(BaseModel):  # (V3)
     windows: list[tuple[int, int]] = []
 
 
+class SpecRequirement(BaseModel):  # (v2)
+    attribute: str
+    op: Literal["==", "<=", ">=", "in"]
+    value: Any
+    unit: str = ""
+    mandatory: bool = True
+
+
+class SpecCompliance(BaseModel):  # (v2) the chosen equipment must meet these requirements
+    type: Literal["spec_compliance"] = "spec_compliance"
+    package: str
+    requirements: list[SpecRequirement] = []
+
+
+class Window(BaseModel):  # (v2) an activity must start inside [earliest, latest]
+    type: Literal["window"] = "window"
+    activity: str
+    earliest: Optional[int] = None
+    latest: Optional[int] = None
+
+
 class Trigger(BaseModel):  # (V3) typed: evaluated by an allowlisted evaluator, never eval()
     type: Literal["trigger"] = "trigger"
     metric: Literal["p_on_time", "float_days", "expected_days_late", "cost_to_target"]
@@ -340,7 +413,7 @@ class Trigger(BaseModel):  # (V3) typed: evaluated by an allowlisted evaluator, 
 Primitive = Annotated[
     Union[
         Deadline, Budget, ContactPolicy, ApprovalRequired, Scope,
-        Probability, DelayCost, Buffer, ResourceCapacity, Trigger,
+        Probability, DelayCost, Buffer, ResourceCapacity, Trigger, SpecCompliance, Window,
     ],
     Field(discriminator="type"),
 ]
@@ -349,10 +422,12 @@ Primitive = Annotated[
 class JobProgram(BaseModel):
     job_id: str
     raw_text: str
-    objective: Literal["min_cost", "min_expected_loss", "max_p_on_time", "diagnose_only", "rank_risks", "chase"]
+    objective: Literal["min_cost", "min_expected_loss", "max_p_on_time", "diagnose_only", "rank_risks", "chase",
+                       "select_quote", "coordinate_windows", "monitor", "composite"]
     constraints: list[Primitive] = []
     confidence: float = 1.0
     compiler: str = "rules"  # "rules" or the model id that compiled it
+    sub_jobs: list["JobProgram"] = []  # (v2) conductor decomposition of a composite job (depth 1)
 
 
 # --------------------------------------------------------------------------- runtime
@@ -388,3 +463,8 @@ class JobState(BaseModel):
     step: int = 0
     plan_hash: str = ""
     data: dict = {}
+
+
+# --------------------------------------------------------------------------- v2 forward references
+for _m in (Fact, Activity, JobProgram, ProjectState):
+    _m.model_rebuild()
