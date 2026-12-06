@@ -1,0 +1,153 @@
+{
+  "_label": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)",
+  "day0": "2027-01-04",
+  "aliases": {
+    "entities": [
+      {
+        "key": "CHLR",
+        "aliases": [
+          "chiller",
+          "chillers"
+        ],
+        "activities": {
+          "fabrication": "CHLR-FAB",
+          "ship": "CHLR-SHIP"
+        }
+      },
+      {
+        "key": "AHU",
+        "aliases": [
+          "AHU",
+          "AHUs",
+          "air handling units"
+        ],
+        "activities": {
+          "ship": "AHU-SHIP"
+        }
+      },
+      {
+        "key": "SWBD",
+        "aliases": [
+          "switchboard",
+          "main switchboard"
+        ],
+        "activities": {
+          "ship": "SWBD-SHIP"
+        }
+      },
+      {
+        "key": "PUMP",
+        "aliases": [
+          "pumps",
+          "pump skid"
+        ],
+        "activities": {
+          "ship": "PUMP-SHIP"
+        }
+      },
+      {
+        "key": "SPARE",
+        "aliases": [
+          "spare pumps"
+        ],
+        "activities": {
+          "ship": "SPARE-SHIP"
+        }
+      },
+      {
+        "key": "PANEL",
+        "aliases": [
+          "panels",
+          "distribution panels"
+        ],
+        "activities": {
+          "ship": "PANEL-SHIP"
+        }
+      },
+      {
+        "key": "FAN",
+        "aliases": [
+          "cooling tower fans",
+          "fans"
+        ],
+        "activities": {
+          "ship": "FAN-SHIP"
+        }
+      },
+      {
+        "key": "DRUM",
+        "aliases": [
+          "cable drums"
+        ],
+        "activities": {
+          "ship": "DRUM-SHIP"
+        }
+      },
+      {
+        "key": "GEN",
+        "aliases": [
+          "generators",
+          "generator"
+        ],
+        "activities": {
+          "ship": "GEN-SHIP"
+        }
+      },
+      {
+        "key": "XFMR",
+        "aliases": [
+          "transformers",
+          "transformer"
+        ],
+        "activities": {
+          "ship": "XFMR-SHIP"
+        }
+      },
+      {
+        "key": "SD",
+        "aliases": [
+          "shop drawings",
+          "switchgear shop drawings"
+        ],
+        "kind": "submittal",
+        "activities": {
+          "review": "SD-REV"
+        },
+        "weight": 3
+      }
+    ]
+  },
+  "sender_roles": {
+    "arctic-chillers.example": "vendor",
+    "breeze-ahu.example": "vendor",
+    "volt-boards.example": "vendor",
+    "acme-pumps.us.example": "vendor",
+    "deccan-pumps.in.example": "vendor",
+    "panelworks.example": "vendor",
+    "stator-gen.example": "vendor",
+    "fastlane-freight.example": "carrier",
+    "coil-xfmr.example": "vendor",
+    "harbor-gc.example": "general contractor",
+    "pune-site.in.example": "general contractor",
+    "ridge-eor.example": "engineer of record",
+    "brightswitch.example": "vendor"
+  },
+  "documents": [
+    {
+      "doc_id": "INC-1",
+      "kind": "email",
+      "sender": "Tom Reed <t.reed@coil-xfmr.example> (Sales, Coil Transformers)",
+      "sent_day": 1,
+      "subject": "Transformer terms",
+      "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nThe transformers will be delivered DDP site on 10 March 2027.\n\nTom\n"
+    },
+    {
+      "doc_id": "INC-2",
+      "kind": "email",
+      "sender": "Tom Reed <t.reed@coil-xfmr.example> (Sales, Coil Transformers)",
+      "sent_day": 5,
+      "subject": "RE: Transformer terms",
+      "text": "SYNTHETIC test fixture for cpath.evidence (invented companies and people, .example domains)\n\nHi,\n\nPlease note the transformers will be ready EXW on 10 March 2027; transit to site takes 9 days.\n\nTom\n"
+    }
+  ]
+}
