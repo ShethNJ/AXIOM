@@ -6,7 +6,7 @@
 import { test as base, expect, type APIRequestContext } from "@playwright/test";
 import { spawn, type ChildProcess } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import os from "node:os";
 import path from "node:path";
@@ -85,6 +85,14 @@ async function startBackend(): Promise<{ backend: Backend; stop: () => void }> {
     await new Promise((r) => setTimeout(r, 250));
   }
   const stop = () => {
+    // keep the server output for diagnosis, secrets redacted (var/ is gitignored)
+    try {
+      const dir = path.join(REPO, "var", "e2e");
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(path.join(dir, `server-${port}.log`), log(), "utf-8");
+    } catch {
+      /* diagnostics only */
+    }
     proc.kill();
     rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   };
@@ -124,11 +132,19 @@ export async function createChaseJob(api: APIRequestContext, jobId: string): Pro
   return { jobId: id, planHash: d.pending_approval.plan_hash as string };
 }
 
-/** Set-up only: approve through the CLI's human channel (X-Human-Token), not through the page under test. */
+/** Set-up only: record an approval through the CLI's human channel (X-Human-Token), not through the page. */
 export async function approveViaCliChannel(api: APIRequestContext, backend: Backend, jobId: string, planHash: string) {
   const r = await api.post(`/api/jobs/${jobId}/approve`, {
     data: { plan_hash: planHash, approved_by: "e2e set-up (CLI channel)" },
     headers: { "X-Human-Token": backend.cliHumanToken },
   });
   expect(r.status(), await r.text()).toBe(200);
+  expect((await r.json()).dispatch).toBe("pending");
+}
+
+/** Set-up only: the dispatch step (POST /api/jobs/{id}/advance) through the CLI's human channel. */
+export async function advanceViaCliChannel(api: APIRequestContext, backend: Backend, jobId: string) {
+  const r = await api.post(`/api/jobs/${jobId}/advance`, { data: {}, headers: { "X-Human-Token": backend.cliHumanToken } });
+  expect(r.status(), await r.text()).toBe(200);
+  return r.json();
 }

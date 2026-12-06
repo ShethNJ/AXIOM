@@ -7,7 +7,7 @@
  * precondition (a chase job) through the API, so one missing page does not hide the others.
  */
 import type { Page, Response } from "@playwright/test";
-import { CHASE, approveViaCliChannel, createChaseJob, expect, test } from "./fixtures";
+import { CHASE, advanceViaCliChannel, approveViaCliChannel, createChaseJob, expect, test } from "./fixtures";
 
 const nav = (page: Page) => page.getByRole("navigation", { name: "Primary" });
 
@@ -86,11 +86,15 @@ test.describe("journey (live)", () => {
     const doc = project.documents.find((d: { doc_id: string }) => d.doc_id === src.doc_id);
     await page.goto("/");
     await go(page, /Evidence Explorer/, /\/evidence$/);
-    // open the document (by id or subject) if the page lists documents
-    const opener = page.getByRole("button", { name: new RegExp(`${src.doc_id}|${escapeRe(doc.subject)}`) })
-      .or(page.getByRole("tab", { name: new RegExp(`${src.doc_id}|${escapeRe(doc.subject)}`) }))
-      .or(page.getByRole("link", { name: new RegExp(`${src.doc_id}|${escapeRe(doc.subject)}`) }));
-    if (await opener.count()) await opener.first().click();
+    // open the cited document from the page's document list (by id or subject)
+    const name = new RegExp(`${escapeRe(src.doc_id)}|${escapeRe(doc.subject)}`);
+    const opener = page
+      .getByRole("button", { name })
+      .or(page.getByRole("tab", { name }))
+      .or(page.getByRole("link", { name }))
+      .first();
+    await expect(opener, `a control that opens ${src.doc_id}`).toBeVisible();
+    await opener.click();
     const mark = page.locator("mark", { hasText: src.quote.slice(0, 40) });
     await expect(mark.first(), "the quoted span is highlighted").toBeVisible();
     await mark.first().click();
@@ -118,7 +122,7 @@ test.describe("journey (live)", () => {
     await expect(page.getByText(/changed|diff/i).first()).toBeVisible();
   });
 
-  test("5. Activity: log in with the token, wrong prefix rejected, correct prefix approves", async ({ page, api, backend }) => {
+  test("5. Activity: log in with the token, wrong prefix rejected, correct prefix approves, dispatch sends", async ({ page, api, backend }) => {
     const { jobId, planHash } = await createChaseJob(api, uid("e2e-ap"));
     await openJob(page, jobId);
     await page.getByLabel(/login token|one-time token|token/i).fill(backend.loginToken);
@@ -152,25 +156,56 @@ test.describe("journey (live)", () => {
     const ok = await resp;
     expect(ok.status(), await ok.text()).toBe(200);
     expect((await ok.json()).channel).toBe("web");
-    await expect(page.getByText(/approved/i).first()).toBeVisible();
-    expect((await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox.length).toBeGreaterThan(0);
+    // approving records; nothing is sent until the human dispatches
+    await expect(page.getByText(/approved, waiting to dispatch|awaiting dispatch/i).first()).toBeVisible();
+    expect((await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox).toHaveLength(0);
+    const nActions = (await (await api.get(`/api/jobs/${jobId}`)).json()).pending_approval.actions.length;
+    const adv = page.waitForResponse(isPost(/\/(advance|dispatch)$/));
+    await page.getByRole("button", { name: /dispatch|advance/i }).first().click();
+    const a = await adv;
+    expect(a.status(), await a.text()).toBe(200);
+    expect((await a.json()).dispatched).toBe(nActions);
+    const mb = (await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox;
+    expect(mb).toHaveLength(nActions);
   });
 
-  test("6. New evidence through the job events API replans and invalidates the old approval", async ({ page, api, backend }) => {
+  test("6. Evidence after approval: dispatch sends nothing, old approval invalidated; re-approve, dispatch once", async ({ page, api, backend }) => {
     const { jobId, planHash } = await createChaseJob(api, uid("e2e-ev"));
-    await approveViaCliChannel(api, backend, jobId, planHash); // set-up: an approved plan
+    await approveViaCliChannel(api, backend, jobId, planHash); // set-up: a recorded approval, nothing sent yet
     const samples = (await (await api.get("/api/evidence/samples")).json()).samples;
     const doc = samples.find((s: { applies_to_project: boolean; document: unknown }) => s.applies_to_project && s.document).document;
     const r = await api.post(`/api/jobs/${jobId}/events`, { data: { kind: "email_received", payload: { document: doc } } });
     expect(r.ok(), await r.text()).toBeTruthy();
     const out = await r.json();
-    expect.soft(out.replanned, "the plan changes after the vendor email").toBe(true);
-    expect
-      .soft(out.invalidated_approvals.map((a: { plan_hash: string }) => a.plan_hash), "the old approval is invalidated")
-      .toContain(planHash);
+    expect(out.replanned, "the plan changes after the vendor email").toBe(true);
+    expect(out.invalidated_approvals.map((a: { plan_hash: string }) => a.plan_hash), "the old approval is invalidated").toContain(planHash);
+    const newHash = out.plan_hash_after as string;
+    const first = await advanceViaCliChannel(api, backend, jobId);
+    expect(first.dispatched, "dispatch after the change sends nothing").toBe(0);
+    expect((await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox).toHaveLength(0);
+    // the page shows the invalidated approval (old hash) and the new plan awaiting approval
     await openJob(page, jobId);
     const table = page.getByRole("table", { name: /invalidated/i });
     await expect(table.getByRole("row").filter({ hasText: planHash.slice(0, 8) }), "Activity lists the invalidated approval").toBeVisible();
+    await expect(page.getByRole("main").getByText(newHash.slice(0, 8)).first(), "the new plan is pending").toBeVisible();
+    // the old prefix can no longer approve
+    const stale = await api.post(`/api/jobs/${jobId}/approve`, {
+      data: { plan_hash: planHash.slice(0, 8), approved_by: "e2e set-up (CLI channel)" },
+      headers: { "X-Human-Token": backend.cliHumanToken },
+    });
+    expect(stale.status()).toBe(409);
+    // re-approve the new plan, dispatch: every action once
+    const nActions = (await (await api.get(`/api/jobs/${jobId}`)).json()).pending_approval.actions.length;
+    await approveViaCliChannel(api, backend, jobId, newHash);
+    const second = await advanceViaCliChannel(api, backend, jobId);
+    expect(second.dispatched).toBe(nActions);
+    expect(second.duplicate_messages).toBe(0);
+    const mb = (await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox as { key: string }[];
+    expect(mb).toHaveLength(nActions);
+    expect(new Set(mb.map((m) => m.key)).size).toBe(mb.length);
+    const rs = await (await api.post(`/api/jobs/${jobId}/restart`, { data: {}, timeout: 120_000 })).json();
+    expect(rs.duplicate_messages, "restart after the re-approved dispatch").toBe(0);
+    expect(rs.mailbox_messages).toBe(nActions);
   });
 
   test("6b. New evidence BEFORE approval replans: the page asks for the new hash, the old prefix is refused", async ({ page, api }) => {
@@ -193,6 +228,7 @@ test.describe("journey (live)", () => {
   test("7. Restart the job: resumed, no duplicate delivery", async ({ page, api, backend }) => {
     const { jobId, planHash } = await createChaseJob(api, uid("e2e-rs"));
     await approveViaCliChannel(api, backend, jobId, planHash);
+    await advanceViaCliChannel(api, backend, jobId);
     const sent = (await (await api.get(`/api/jobs/${jobId}/outbox`)).json()).mailbox.length;
     expect(sent).toBeGreaterThan(0);
     await openJob(page, jobId);

@@ -1,9 +1,8 @@
 """API contract v1 (orchestration/UI_BRIEF.md) as the web UI relies on it. Owner: wUI-test (independent of wG).
 
 FastAPI TestClient against cpath.api.create_app. Every job store lives in a temp CPATH_JOBS_DIR; the one-time
-login token is generated here and never printed. Every v1 endpoint is implemented (w/runtime ae9a3fc and later), so
-nothing is xfail as "pending wG contract v1"; a known defect is xfail(strict=True) "DEFECT ...", so it turns red
-the moment it is fixed and the marker must then be removed.
+login token is generated here and never printed. Every v1 endpoint is implemented (w/runtime fb13d8c and later:
+approve RECORDS, POST /api/jobs/{id}/advance dispatches), so nothing is xfail as "pending wG contract v1".
 """
 from __future__ import annotations
 
@@ -78,13 +77,11 @@ def test_meta_shape(live):
     assert m["mode"] == "live" and m["api_version"] == "v1" and m["commit"] not in ("", "unknown")
     assert "recorded_at" in m and m["recorded_at"] is None  # live answers are never labelled as recorded
     assert m["human_login_available"] is True
-    assert m.get("login_token_consumed") in (None, False)
+    assert m["login_token_consumed"] is False
     _login(c, tok)
     after = c.get("/api/meta").json()
-    if "login_token_consumed" in after:  # agreed v1 semantics (H1, 2026-12-06): login stays available, token used
-        assert after["login_token_consumed"] is True and after["human_login_available"] is True
-    else:  # ae9a3fc semantics: the one-time token is gone
-        assert after["human_login_available"] is False
+    # v1 semantics (fb13d8c): the server still offers human login; the one-time token has been used
+    assert after["login_token_consumed"] is True and after["human_login_available"] is True
 
 
 def test_meta_in_replay_mode_says_replay(replay):
@@ -236,7 +233,11 @@ def test_session_login_is_one_time_and_sets_an_httponly_strict_cookie(live):
     assert c2.post("/api/session", json={"token": tok}).status_code == 401  # used once
 
 
-def test_approve_boundary_401_403_409_then_web_approval(live):
+def _mailbox(c: TestClient, jid: str) -> list:
+    return c.get(f"/api/jobs/{jid}/outbox").json()["mailbox"]
+
+
+def test_approve_boundary_401_403_409_then_staged_web_approval(live):
     c, tok = live
     jid, h = _chase_job(c)
     url = f"/api/jobs/{jid}/approve"
@@ -254,21 +255,57 @@ def test_approve_boundary_401_403_409_then_web_approval(live):
         r = c.post(url, json=bad, headers=hdr)
         assert r.status_code == 409, (bad, r.status_code, r.text)
         assert r.json()["detail"]["current_plan_hash"] == h
-    assert c.get(f"/api/jobs/{jid}/outbox").json()["mailbox"] == []  # nothing sent by refused attempts
+    assert _mailbox(c, jid) == []  # nothing sent by refused attempts
     r = c.post(url, json=good, headers=hdr)
     assert r.status_code == 200, r.text
     out = r.json()
     assert out["approved"] is True and out["channel"] == "web" and out["simulated_human"] is False
-    assert out["plan_hash"] == h
-    assert len(c.get(f"/api/jobs/{jid}/outbox").json()["mailbox"]) > 0
-    # nothing pending any more -> 409
-    assert c.post(url, json=good, headers=hdr).status_code == 409
-    # logout ends the session
+    assert out["plan_hash"] == h and out["dispatch"] == "pending"
+    # approve RECORDS only: nothing is sent until the dispatch step
+    assert _mailbox(c, jid) == []
+    d = c.get(f"/api/jobs/{jid}").json()
+    assert d["dispatch"] == "pending" and d["approved_awaiting_dispatch"]
+    assert c.post(url, json=good, headers=hdr).status_code == 409  # already approved, awaiting dispatch
+
+
+def test_advance_is_a_human_step_and_dispatches_once(live):
+    c, tok = live
+    jid, h = _chase_job(c)
+    n_actions = len(c.get(f"/api/jobs/{jid}").json()["pending_approval"]["actions"])
+    adv = f"/api/jobs/{jid}/advance"
+    assert c.post(adv, json={}).status_code == 401  # no session
+    csrf = _login(c, tok)
+    assert c.post(adv, json={}).status_code == 403  # no CSRF
+    assert c.post(adv, json={}, headers={"X-CSRF": "nope"}).status_code == 403
+    hdr = {"X-CSRF": csrf}
+    # advancing with nothing approved sends nothing
+    out = c.post(adv, json={}, headers=hdr).json()
+    assert out["dispatched"] == 0 and out["awaiting_approval"] is True and _mailbox(c, jid) == []
+    assert c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]}, headers=hdr).status_code == 200
+    out = c.post(adv, json={"plan_hash_prefix": h[:8]}, headers=hdr).json()
+    assert out["plan_matches_expected"] is True
+    assert out["dispatched"] == n_actions and out["duplicate_messages"] == 0 and out["status"] == "done", out
+    assert [a["plan_hash"] for a in out["approvals_consumed"]] == [h]
+    assert len(_mailbox(c, jid)) == n_actions
+    # advancing again is idempotent: no second delivery
+    again = c.post(adv, json={}, headers=hdr).json()
+    assert again["dispatched"] == 0 and len(_mailbox(c, jid)) == n_actions
+    assert c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]}, headers=hdr).status_code == 409
+    # logout ends the session for both human steps
     assert c.delete("/api/session").json()["authenticated"] is False
-    assert c.post(url, json=good, headers=hdr).status_code == 401
+    assert c.post(adv, json={}, headers=hdr).status_code == 401
+    assert c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]}, headers=hdr).status_code == 401
 
 
-def test_replay_mode_cannot_approve(replay):
+def test_logout_cookie_deletion_keeps_the_flags(live):
+    c, tok = live
+    _login(c, tok)
+    sc = c.delete("/api/session").headers.get("set-cookie", "").lower()
+    assert sc.startswith(f"{COOKIE}=") and "max-age=0" in sc
+    assert "httponly" in sc and "samesite=strict" in sc
+
+
+def test_replay_mode_cannot_approve_or_dispatch(replay):
     c, tok = replay
     # the job store is shared on disk; create the job through a live app on the same CPATH_JOBS_DIR
     lc = TestClient(api.create_app(mode="live", serve_ui=False))
@@ -276,7 +313,9 @@ def test_replay_mode_cannot_approve(replay):
     csrf = _login(c, tok)
     r = c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]}, headers={"X-CSRF": csrf})
     assert r.status_code == 403
+    assert c.post(f"/api/jobs/{jid}/advance", json={}, headers={"X-CSRF": csrf}).status_code == 403
     assert lc.get(f"/api/jobs/{jid}").json()["status"] == "waiting_approval"
+    assert _mailbox(lc, jid) == []
 
 
 def test_events_api_refuses_an_approval_event(live):
@@ -286,7 +325,7 @@ def test_events_api_refuses_an_approval_event(live):
                json={"kind": "approval_given", "payload": {"action_id": "*", "plan_hash": h, "approved_by": "x"}})
     assert 400 <= r.status_code < 500
     assert c.get(f"/api/jobs/{jid}").json()["status"] == "waiting_approval"
-    assert c.get(f"/api/jobs/{jid}/outbox").json()["mailbox"] == []
+    assert _mailbox(c, jid) == []
 
 
 def test_cors_allows_only_the_vite_dev_origin(live):
@@ -324,7 +363,10 @@ def test_secrets_never_echoed_except_in_set_cookie(live, jobs_env):
         rec(c.get(path))
     rec(c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": "zzzzzzzz"}, headers={"X-CSRF": csrf}))
     rec(c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]}, headers={"X-CSRF": csrf}))
+    rec(c.get(f"/api/jobs/{jid}"))
+    rec(c.post(f"/api/jobs/{jid}/advance", json={}, headers={"X-CSRF": csrf}))
     rec(c.get(f"/api/jobs/{jid}/events"))
+    rec(c.get(f"/api/jobs/{jid}/outbox"))
     rec(c.post(f"/api/jobs/{jid}/restart", json={}))
     rec(c.post("/api/session", json={"token": tok}))
     rec(c.delete("/api/session"))
@@ -359,29 +401,44 @@ def test_evidence_before_approval_replans_and_the_old_prefix_is_refused(live):
     assert r.status_code == 409 and r.json()["detail"]["current_plan_hash"] == out["plan_hash_after"]
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "DEFECT (journey step 6): POST /api/jobs/{id}/approve resumes the job synchronously and sends every email, "
-    "so there is never an approved-but-unsent plan; evidence injected after approval cannot invalidate it "
-    "(replanned False, invalidated_approvals []). Contract: 'approvals invalidated if the plan hash changes'."))
-def test_evidence_after_approval_replans_and_invalidates_the_old_approval(live):
+def test_evidence_after_approval_invalidates_it_before_dispatch_then_reapproval_sends_once(live):
+    """Journey step 6 (D1 fix): approve -> evidence -> advance sends nothing and the old approval is invalidated
+    -> re-approve the NEW prefix (old prefix 409) -> advance sends every action once -> restart: no duplicate."""
     c, tok = live
     jid, h = _chase_job(c)
-    csrf = _login(c, tok)
-    assert c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]},
-                  headers={"X-CSRF": csrf}).status_code == 200
-    out = c.post(f"/api/jobs/{jid}/events", json=_scene_email(c)).json()
-    assert out["replanned"] is True
-    assert any(a["plan_hash"] == h for a in out["invalidated_approvals"])
-    assert c.get(f"/api/jobs/{jid}").json()["invalidated_approvals"]
+    hdr = {"X-CSRF": _login(c, tok)}
+    assert c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]}, headers=hdr).status_code == 200
+    ev = c.post(f"/api/jobs/{jid}/events", json=_scene_email(c)).json()
+    assert ev["replanned"] is True and ev["plan_hash_after"] != h
+    assert [a["plan_hash"] for a in ev["invalidated_approvals"]] == [h]
+    h2 = ev["plan_hash_after"]
+    out = c.post(f"/api/jobs/{jid}/advance", json={"plan_hash_prefix": h[:8]}, headers=hdr).json()
+    assert out["dispatched"] == 0 and out["awaiting_approval"] is True and out["plan_matches_expected"] is False
+    assert _mailbox(c, jid) == []
+    d = c.get(f"/api/jobs/{jid}").json()
+    inv = d["invalidated_approvals"]
+    assert [a["plan_hash"] for a in inv] == [h] and inv[0]["reason"] and inv[0]["channel"] == "web"
+    assert d["pending_approval"]["plan_hash"] == h2 and not d["approved_awaiting_dispatch"]
+    # the old prefix can no longer approve; the new one can
+    assert c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]}, headers=hdr).status_code == 409
+    n_actions = len(d["pending_approval"]["actions"])
+    assert c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h2[:8]}, headers=hdr).status_code == 200
+    out = c.post(f"/api/jobs/{jid}/advance", json={}, headers=hdr).json()
+    assert out["dispatched"] == n_actions and out["duplicate_messages"] == 0 and out["status"] == "done", out
+    mb = _mailbox(c, jid)
+    assert len(mb) == n_actions and len({m["key"] for m in mb}) == len(mb)
+    # and a kill-and-restart of this job delivers nothing twice
+    rs = c.post(f"/api/jobs/{jid}/restart", json={}).json()
+    assert rs["duplicate_messages"] == 0 and rs["faithful"] is True and rs["mailbox_messages"] == n_actions, rs
 
 
-def test_restart_after_approval_has_no_duplicate_delivery(live):
+def test_restart_after_dispatch_has_no_duplicate_delivery(live):
     c, tok = live
     jid, h = _chase_job(c)
-    csrf = _login(c, tok)
-    assert c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]},
-                  headers={"X-CSRF": csrf}).status_code == 200
-    sent = len(c.get(f"/api/jobs/{jid}/outbox").json()["mailbox"])
+    hdr = {"X-CSRF": _login(c, tok)}
+    assert c.post(f"/api/jobs/{jid}/approve", json={"plan_hash_prefix": h[:8]}, headers=hdr).status_code == 200
+    assert c.post(f"/api/jobs/{jid}/advance", json={}, headers=hdr).json()["dispatched"] > 0
+    sent = len(_mailbox(c, jid))
     for mode in ("after", "before"):
         r = c.post(f"/api/jobs/{jid}/restart", json={"mode": mode})
         assert r.status_code == 200, r.text
@@ -389,7 +446,7 @@ def test_restart_after_approval_has_no_duplicate_delivery(live):
         assert out["killed"] is True and out["duplicate_messages"] == 0 and out["faithful"] is True, out
         assert out["mailbox_messages"] == sent
     # the simulation runs on a scratch copy: the real job's outbox is unchanged
-    assert len(c.get(f"/api/jobs/{jid}/outbox").json()["mailbox"]) == sent
+    assert len(_mailbox(c, jid)) == sent
     assert c.post(f"/api/jobs/{jid}/restart", json={"mode": "sideways"}).status_code == 422
 
 
