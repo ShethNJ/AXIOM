@@ -12,7 +12,11 @@ API contract v1 (orchestration/UI_BRIEF.md), prefix /api, OpenAPI schema at /api
   GET  /api/jobs/{id}/actions /api/jobs/{id}/outbox   POST /api/jobs/{id}/restart (kill-and-restart, subprocess)
   GET|POST|DELETE /api/session   human session (one-time login token -> HttpOnly cookie + CSRF token)
   POST /api/jobs/{id}/approve    HUMAN approval: session cookie + X-CSRF + plan_hash_prefix (first 8 chars);
-                                 or X-Human-Token (the CLI's channel). Refused in replay mode.
+                                 or X-Human-Token (the CLI's channel). Refused in replay mode. RECORDS the
+                                 approval (bound to the plan hash) and sends nothing: {"dispatch": "pending"}
+  POST /api/jobs/{id}/advance    the dispatch step (same human auth): approvals are revalidated against the
+                                 current plan hash right before sending; evidence that arrived after the
+                                 approval re-plans and invalidates it, and nothing is sent
   GET  /api/benchmarks /api/limitations   recorded results and docs as committed (nothing recomputed)
   POST /api/verify_certificate   read-only re-check of any certificate (verify_any; job-aware with job_id)
   GET  /                         web/dist (the built UI) when present
@@ -63,7 +67,8 @@ class MetaOut(BaseModel):
     day0_date: str
     recorded_at: Optional[str] = None
     api_version: str = "v1"
-    human_login_available: bool = False
+    human_login_available: bool = False  # this server issued a one-time human login token at start
+    login_token_consumed: bool = False  # ...and it has been used (GET /api/session says if YOU are logged in)
 
 
 class ScheduleOut(_Open):
@@ -191,6 +196,8 @@ class JobDetail(_Open):
     pending_approval: Optional[PendingApproval] = None
     invalidated_approvals: list[dict[str, Any]] = []
     rejected_approvals: list[dict[str, Any]] = []
+    approved_awaiting_dispatch: list[dict[str, Any]] = []
+    dispatch: Optional[str] = None
     updated_at: Optional[str] = None
 
 
@@ -294,6 +301,30 @@ class ApproveOut(_Open):
     channel: str
     simulated_human: bool
     event_seq: int
+    dispatch: Optional[str] = None  # "pending": recorded, nothing sent until POST /api/jobs/{id}/advance
+
+
+class AdvanceIn(BaseModel):
+    plan_hash_prefix: Optional[str] = Field(default=None, description=(
+        "optional, informational: the plan the caller believes it is dispatching (first 8+ chars). The "
+        "runtime decides from the CURRENT plan hash either way; the response says whether they match"))
+
+
+class AdvanceOut(_Open):
+    job_id: str
+    status: str
+    step: int
+    plan_hash_before: Optional[str]
+    plan_hash_after: Optional[str]
+    approvals_consumed: list[dict[str, Any]]
+    dispatched: int
+    mailbox_messages: int
+    duplicate_messages: int
+    invalidated_approvals: list[dict[str, Any]]
+    awaiting_approval: bool
+    expected_plan_hash_prefix: Optional[str] = None
+    plan_matches_expected: Optional[bool] = None
+    envelope: Envelope
 
 
 class BenchmarksOut(_Open):
@@ -482,6 +513,20 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
                        allow_headers=["Content-Type", "X-CSRF", "X-Human-Token"])
     sessions: HumanSessions = app.state.sessions
 
+    def _human(request: Request, x_csrf: Optional[str], x_human_token: Optional[str]) -> tuple[str, str]:
+        """-> (channel, default approver) for a human request, or 401/403."""
+        if x_human_token is not None:  # the CLI's channel
+            if not human.check_token(x_human_token):
+                raise HTTPException(status_code=403, detail="wrong human token")
+            return "api", "human (X-Human-Token)"
+        state = sessions.check(request.cookies.get(COOKIE), x_csrf)
+        if state == "no_session":
+            raise HTTPException(status_code=401, detail="no human session: log in with the token printed by "
+                                                        "`python -m cpath.cli serve`")
+        if state == "bad_csrf":
+            raise HTTPException(status_code=403, detail="missing or wrong X-CSRF header")
+        return "web", "human (web session)"
+
     # ------------------------------------------------------------------ project / analyzers
     @app.get("/api/meta", response_model=MetaOut)
     def meta(project_path: str = Query(default="")) -> dict:
@@ -490,7 +535,8 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
         s = _call(service.load_state, project_path)
         return {"mode": app.state.mode, "commit": git_commit(), "schema_version": SCHEMA_VERSION,
                 "project_id": s.project_id, "project_name": s.name, "today": s.today, "day0_date": s.day0_date,
-                "human_login_available": sessions.login_available}
+                "human_login_available": sessions.issued,
+                "login_token_consumed": sessions.login_token_consumed}
 
     @app.get("/api/project")
     def project_v1(project_path: str = Query(default="")) -> dict:
@@ -599,7 +645,7 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
     @app.delete("/api/session", response_model=SessionOut)
     def session_logout(request: Request, response: Response) -> dict:
         sessions.logout(request.cookies.get(COOKIE))
-        response.delete_cookie(COOKIE, path="/")
+        response.delete_cookie(COOKIE, path="/", httponly=True, samesite="strict", secure=False)
         return {"authenticated": False}
 
     @app.post("/api/jobs/{job_id}/approve", response_model=ApproveOut)
@@ -608,20 +654,9 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
                    x_human_token: Optional[str] = Header(default=None)) -> dict:
         if app.state.mode == "replay":
             raise HTTPException(status_code=403, detail="replay mode cannot approve")
-        if x_human_token is not None:  # the CLI's channel
-            if not human.check_token(x_human_token):
-                raise HTTPException(status_code=403, detail="wrong human token")
-            channel, given = "api", body.plan_hash or body.plan_hash_prefix
-            who = body.approved_by or "human (X-Human-Token)"
-        else:
-            state = sessions.check(request.cookies.get(COOKIE), x_csrf)
-            if state == "no_session":
-                raise HTTPException(status_code=401, detail="no human session: log in with the token printed by "
-                                                            "`python -m cpath.cli serve`")
-            if state == "bad_csrf":
-                raise HTTPException(status_code=403, detail="missing or wrong X-CSRF header")
-            channel, given = "web", body.plan_hash_prefix
-            who = body.approved_by or "human (web session)"
+        channel, who = _human(request, x_csrf, x_human_token)
+        given = (body.plan_hash or body.plan_hash_prefix) if channel == "api" else body.plan_hash_prefix
+        who = body.approved_by or who
         pending = _call(service.pending_approval, job_id)
         current = pending["plan_hash"]
         if not given or len(given.strip()) < 8 or human.resolve_hash(given, current) is None:
@@ -631,10 +666,31 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
         if not pending["actions"]:
             raise HTTPException(status_code=409, detail={"reason": "nothing awaits approval",
                                                          "current_plan_hash": current})
-        with _COMPUTE:
-            out = _call(human.grant_approval, job_id, current, who, channel, action_id=body.action_id)
+        if any(a["plan_hash"] == current for a in service.staged_approvals(job_id)):
+            raise HTTPException(status_code=409, detail={
+                "reason": "this plan is already approved and awaits dispatch: POST /api/jobs/{id}/advance",
+                "current_plan_hash": current})
+        with _COMPUTE:  # record only: nothing is sent until the explicit advance step
+            out = _call(human.stage_approval, job_id, current, who, channel, action_id=body.action_id)
         if not out["approved"]:
             raise HTTPException(status_code=409, detail=out)
+        return {**out, "dispatch": "pending"}
+
+    @app.post("/api/jobs/{job_id}/advance", response_model=AdvanceOut)
+    def advance(job_id: str, request: Request, body: AdvanceIn = Body(default_factory=AdvanceIn),
+                x_csrf: Optional[str] = Header(default=None),
+                x_human_token: Optional[str] = Header(default=None)) -> dict:
+        """The dispatch step. Every recorded approval is revalidated against the CURRENT plan hash immediately
+        before sending; an approval of a plan that has since changed is invalidated and nothing is sent for it.
+        Human session (+X-CSRF) or X-Human-Token; refused in replay mode."""
+        if app.state.mode == "replay":
+            raise HTTPException(status_code=403, detail="replay mode cannot dispatch")
+        _human(request, x_csrf, x_human_token)
+        out = _compute(service.advance, job_id)
+        if body.plan_hash_prefix:
+            p = body.plan_hash_prefix.strip()
+            out["expected_plan_hash_prefix"] = p
+            out["plan_matches_expected"] = bool(out["plan_hash_before"]) and len(p) >= 8                 and str(out["plan_hash_before"]).startswith(p)
         return out
 
     # ------------------------------------------------------------------ records

@@ -74,12 +74,71 @@ def test_approve_requires_session_csrf_and_plan_hash_prefix(env):
     assert client.get("/api/jobs/j-chase/outbox").json()["mailbox"] == []  # nothing sent so far
     r = client.post(url, json={"plan_hash_prefix": h[:8]}, headers={"X-CSRF": csrf})
     assert r.status_code == 200, r.text
-    assert r.json()["approved"] is True and r.json()["channel"] == "web"
-    assert len(client.get("/api/jobs/j-chase/outbox").json()["mailbox"]) == 7
-    # nothing is pending any more -> a second approval is refused
+    assert r.json()["approved"] is True and r.json()["channel"] == "web" and r.json()["dispatch"] == "pending"
+    assert client.get("/api/jobs/j-chase/outbox").json()["mailbox"] == []  # recorded, not dispatched
+    # already approved, awaiting dispatch -> a second approval is refused
     assert client.post(url, json={"plan_hash_prefix": h[:8]}, headers={"X-CSRF": csrf}).status_code == 409
+    adv = "/api/jobs/j-chase/advance"
+    assert client.post(adv).status_code == 403  # the dispatch step needs the same human auth
+    assert TestClient(client.app).post(adv, headers={"X-CSRF": csrf}).status_code == 401
+    r = client.post(adv, headers={"X-CSRF": csrf})
+    assert r.status_code == 200, r.text
+    assert r.json()["dispatched"] == 7 and r.json()["duplicate_messages"] == 0 and r.json()["status"] == "done"
+    assert len(client.get("/api/jobs/j-chase/outbox").json()["mailbox"]) == 7
+    # nothing is pending any more -> approving again is refused; advancing again sends nothing
+    assert client.post(url, json={"plan_hash_prefix": h[:8]}, headers={"X-CSRF": csrf}).status_code == 409
+    assert client.post(adv, headers={"X-CSRF": csrf}).json()["dispatched"] == 0
     client.delete("/api/session")
     assert client.post(url, json={"plan_hash_prefix": h[:8]}, headers={"X-CSRF": csrf}).status_code == 401
+
+
+def test_d1_evidence_between_approve_and_advance_invalidates_and_sends_nothing(env):
+    """Approve records; new evidence before the dispatch step re-plans and invalidates that approval; advance
+    sends nothing; a fresh approval of the NEW plan + advance sends each message once."""
+    _, client = env
+    h1 = _chase(client)
+    csrf = _login(client)
+    hdr = {"X-CSRF": csrf}
+    r = client.post("/api/jobs/j-chase/approve", json={"plan_hash_prefix": h1[:8]}, headers=hdr)
+    assert r.status_code == 200 and r.json()["dispatch"] == "pending"
+    d = client.get("/api/jobs/j-chase").json()
+    assert d["dispatch"] == "pending" and d["approved_awaiting_dispatch"][0]["plan_hash"] == h1
+    email = client.get("/api/evidence/samples").json()["samples"][0]["document"]
+    r = client.post("/api/jobs/j-chase/events",
+                    json={"kind": "email_received", "payload": {"document": email, "submittal_id": "SUB-SWGR-CS"}})
+    ev = r.json()
+    assert ev["replanned"] is True and ev["plan_hash_before"] == h1 and ev["plan_hash_after"] != h1
+    assert [a["plan_hash"] for a in ev["invalidated_approvals"]] == [h1]
+    assert "plan changed" in ev["invalidated_approvals"][0]["reason"]
+    assert client.get("/api/jobs/j-chase/outbox").json()["mailbox"] == []
+    a1 = client.post("/api/jobs/j-chase/advance", headers=hdr).json()
+    assert a1["dispatched"] == 0 and a1["mailbox_messages"] == 0 and a1["awaiting_approval"] is True
+    d = client.get("/api/jobs/j-chase").json()
+    assert d["dispatch"] is None and d["pending_approval"]["plan_hash"] == ev["plan_hash_after"]
+    assert h1 in [x["plan_hash"] for x in d["invalidated_approvals"]]
+    # the old prefix no longer approves anything
+    assert client.post("/api/jobs/j-chase/approve", json={"plan_hash_prefix": h1[:8]}, headers=hdr).status_code == 409
+    h2 = ev["plan_hash_after"]
+    assert client.post("/api/jobs/j-chase/approve", json={"plan_hash_prefix": h2[:8]}, headers=hdr).status_code == 200
+    a2 = client.post("/api/jobs/j-chase/advance", headers=hdr).json()
+    assert a2["dispatched"] == 7 and a2["duplicate_messages"] == 0 and a2["status"] == "done"
+    keys = [m["key"] for m in client.get("/api/jobs/j-chase/outbox").json()["mailbox"]]
+    assert len(keys) == len(set(keys)) == 7
+
+
+def test_meta_login_flags_and_logout_cookie_flags(env):
+    _, client = env
+    m = client.get("/api/meta").json()
+    assert m["human_login_available"] is True and m["login_token_consumed"] is False
+    _login(client)
+    m = client.get("/api/meta").json()
+    assert m["human_login_available"] is True and m["login_token_consumed"] is True
+    assert client.get("/api/session").json()["authenticated"] is True
+    sc = client.delete("/api/session").headers["set-cookie"]
+    assert sc.startswith(f"{COOKIE}=") and "HttpOnly" in sc and "samesite=strict" in sc.lower() and "Path=/" in sc
+    assert "Max-Age=0" in sc
+    m = TestClient(api.create_app(mode="live")).get("/api/meta").json()
+    assert m["human_login_available"] is False and m["login_token_consumed"] is False
 
 
 def test_replay_mode_refuses_to_approve(env, monkeypatch):
@@ -93,6 +152,7 @@ def test_replay_mode_refuses_to_approve(env, monkeypatch):
     r = replay.post("/api/jobs/j-chase/approve", json={"plan_hash": h},
                     headers={"X-Human-Token": human.read_token()})
     assert r.status_code == 403
+    assert replay.post("/api/jobs/j-chase/advance", headers={"X-CSRF": csrf}).status_code == 403
     assert live.get("/api/jobs/j-chase/outbox").json()["mailbox"] == []
 
 
@@ -103,7 +163,10 @@ def test_no_endpoint_and_no_mcp_tool_returns_a_token(env):
     sid = client.cookies.get(COOKIE)
     assert client.post("/api/jobs/j-chase/approve", json={"plan_hash_prefix": h[:8]},
                        headers={"X-CSRF": csrf}).status_code == 200
+    staged = client.get("/api/jobs/j-chase").text  # an approval recorded but not yet dispatched
+    assert client.post("/api/jobs/j-chase/advance", headers={"X-CSRF": csrf}).status_code == 200
     secrets_ = [token, LOGIN, sid, hashlib.sha256(LOGIN.encode()).hexdigest()]
+    assert '"sig"' not in staged and not any(x in staged for x in secrets_ + [csrf])
     gets = ["/api/meta", "/api/project", "/api/schedule", "/api/card", "/api/analyzers", "/api/envelopes/risk",
             "/api/evidence/samples", "/api/benchmarks", "/api/limitations", "/api/session", "/api/jobs",
             "/api/openapi.json", "/api/jobs/j-chase", "/api/jobs/j-chase/events", "/api/jobs/j-chase/actions",
@@ -194,6 +257,7 @@ def test_restart_simulation_kills_and_resumes_faithfully(env):
     token, client = env
     h = _chase(client)
     client.post("/api/jobs/j-chase/approve", json={"plan_hash": h}, headers={"X-Human-Token": token})
+    assert client.post("/api/jobs/j-chase/advance", headers={"X-Human-Token": token}).json()["dispatched"] == 7
     r = client.post("/api/jobs/j-chase/restart", json={})
     assert r.status_code == 200, r.text
     d = r.json()
@@ -313,3 +377,32 @@ def test_verify_certificate_is_job_aware(env, monkeypatch):
     client.post("/api/verify_certificate", json={"certificate": opt})
     assert [getattr(j, "objective", None) for j in seen] == ["min_cost", "min_cost", None]
     assert seen[0].constraints and seen[0].constraints == seen[1].constraints
+
+
+def test_verify_certificate_job_aware_end_to_end(env):
+    """A job stating its own deadline (day 90, not the contract's 95) changes the verdicts both ways."""
+    from cpath import mcp_server
+
+    _, client = env
+    text = "Recover Hall 2 energization by day 90 at minimum cost"
+    prog = client.post("/api/compile", json={"text": text}).json()["program"]
+    assert {"type": "deadline", "milestone": "ENERGIZE-H2", "day": 90} in prog["constraints"]
+    client.post("/api/jobs", json={"text": text, "job_id": "r90"})
+    diag = client.get("/api/envelopes/diagnose").json()["result"]["milestones"][0]["certificate"]
+    opt = client.get("/api/jobs/r90").json()["envelope"]["result"]["optimality"]
+    assert opt["deadlines"] == {"ENERGIZE-H2": 90}
+
+    def v(cert, job_id=None):
+        body = {"certificate": cert, **({"job_id": job_id} if job_id else {})}
+        return client.post("/api/verify_certificate", json=body).json()
+
+    # the diagnose certificate is built on the contract day 95: valid for the project, not for this job
+    assert v(diag)["passed"] is True
+    d = v(diag, "r90")
+    assert d["passed"] is False and d["job_aware"] is True and "[90]" in d["detail"], d
+    # the job's own optimality certificate uses day 90: valid only when the job is supplied
+    d = v(opt)
+    assert d["passed"] is False and "required day 95" in d["detail"], d
+    assert v(opt, "r90")["passed"] is True
+    assert mcp_server.verify_certificate(json.dumps(opt), job_id="r90")["passed"] is True
+    assert mcp_server.verify_certificate(json.dumps(opt))["passed"] is False

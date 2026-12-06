@@ -1,0 +1,329 @@
+{
+ "job_id": "replay-chase",
+ "status": "waiting_approval",
+ "step": 5,
+ "plan_hash_before": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+ "plan_hash_after": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+ "approvals_consumed": [],
+ "dispatched": 0,
+ "mailbox_messages": 0,
+ "duplicate_messages": 0,
+ "invalidated_approvals": [],
+ "awaiting_approval": true,
+ "expected_plan_hash_prefix": "9d39a9f8",
+ "plan_matches_expected": false,
+ "envelope": {
+  "run_id": "69ab0c415361",
+  "analyzer": "job:chase",
+  "result": {
+   "job_id": "job-641ee4fbda",
+   "objective": "chase",
+   "policy": {
+    "type": "contact_policy",
+    "rule": "all_overdue",
+    "overdue_days": 7
+   },
+   "today": 0,
+   "status": "waiting_approval",
+   "plan_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+   "chased": [
+    {
+     "id": "SUB-SWGR-SD",
+     "vendor": "Northbridge Switchgear",
+     "to": "submittals@northbridge-switchgear.example",
+     "action_id": "chase:SUB-SWGR-SD",
+     "days_late": 12,
+     "gates": "SUB-SWGR-SD-REV",
+     "float": -7,
+     "at_risk": true,
+     "reason": "gates SUB-SWGR-SD-REV with total float -7 days (<= 5): a further slip here moves a required milestone",
+     "sent": false,
+     "approval": null,
+     "sent_plan_hash": null,
+     "log_status": "open",
+     "replies": []
+    },
+    {
+     "id": "SUB-SWGR-CS",
+     "vendor": "Northbridge Switchgear",
+     "to": "submittals@northbridge-switchgear.example",
+     "action_id": "chase:SUB-SWGR-CS",
+     "days_late": 9,
+     "gates": "SUB-SWGR-CS-REV",
+     "float": -4,
+     "at_risk": true,
+     "reason": "gates SUB-SWGR-CS-REV with total float -4 days (<= 5): a further slip here moves a required milestone",
+     "sent": false,
+     "approval": null,
+     "sent_plan_hash": null,
+     "log_status": "open",
+     "replies": []
+    },
+    {
+     "id": "SUB-XFMR",
+     "vendor": "Kestrel Transformers",
+     "to": "orders@kestrel-transformers.example",
+     "action_id": "chase:SUB-XFMR",
+     "days_late": 10,
+     "gates": "SUB-XFMR-REV",
+     "float": 3,
+     "at_risk": true,
+     "reason": "gates SUB-XFMR-REV with total float +3 days (<= 5): a further slip here moves a required milestone",
+     "sent": false,
+     "approval": null,
+     "sent_plan_hash": null,
+     "log_status": "open",
+     "replies": []
+    },
+    {
+     "id": "SUB-BUSWAY",
+     "vendor": "Corvane Busway",
+     "to": "submittals@corvane-busway.example",
+     "action_id": "chase:SUB-BUSWAY",
+     "days_late": 15,
+     "gates": "SUB-BUSWAY-REV",
+     "float": 52,
+     "at_risk": false,
+     "reason": "gates SUB-BUSWAY-REV with total float +52 days (> 5): chasing it cannot change the plan",
+     "sent": false,
+     "approval": null,
+     "sent_plan_hash": null,
+     "log_status": "open",
+     "replies": []
+    },
+    {
+     "id": "SUB-TRAY",
+     "vendor": "Linfield Tray",
+     "to": "docs@linfield-tray.example",
+     "action_id": "chase:SUB-TRAY",
+     "days_late": 8,
+     "gates": "SUB-TRAY-REV",
+     "float": 68,
+     "at_risk": false,
+     "reason": "gates SUB-TRAY-REV with total float +68 days (> 5): chasing it cannot change the plan",
+     "sent": false,
+     "approval": null,
+     "sent_plan_hash": null,
+     "log_status": "open",
+     "replies": []
+    },
+    {
+     "id": "SUB-LIGHT",
+     "vendor": "Brightmoor Lighting",
+     "to": "submittals@brightmoor-lighting.example",
+     "action_id": "chase:SUB-LIGHT",
+     "days_late": 11,
+     "gates": "SUB-LIGHT-REV",
+     "float": 73,
+     "at_risk": false,
+     "reason": "gates SUB-LIGHT-REV with total float +73 days (> 5): chasing it cannot change the plan",
+     "sent": false,
+     "approval": null,
+     "sent_plan_hash": null,
+     "log_status": "open",
+     "replies": []
+    },
+    {
+     "id": "SUB-FA",
+     "vendor": "Sentra Life Safety",
+     "to": "projects@sentra-safety.example",
+     "action_id": "chase:SUB-FA",
+     "days_late": 20,
+     "gates": "SUB-FA-REV",
+     "float": 71,
+     "at_risk": false,
+     "reason": "gates SUB-FA-REV with total float +71 days (> 5): chasing it cannot change the plan",
+     "sent": false,
+     "approval": null,
+     "sent_plan_hash": null,
+     "log_status": "open",
+     "replies": []
+    }
+   ],
+   "skipped": [
+    {
+     "id": "SUB-UPS",
+     "reason": "status is approved: nothing to chase"
+    },
+    {
+     "id": "SUB-BMS",
+     "reason": "4 days late, not more than 7"
+    },
+    {
+     "id": "SUB-GEN",
+     "reason": "3 days late, not more than 7"
+    }
+   ],
+   "at_risk_count": 3,
+   "contacts_made": 0,
+   "awaiting_approval": [
+    "chase:SUB-SWGR-SD",
+    "chase:SUB-SWGR-CS",
+    "chase:SUB-XFMR",
+    "chase:SUB-BUSWAY",
+    "chase:SUB-TRAY",
+    "chase:SUB-LIGHT",
+    "chase:SUB-FA"
+   ],
+   "undelivered": [],
+   "drafts": [
+    {
+     "action_id": "chase:SUB-SWGR-SD",
+     "to": "submittals@northbridge-switchgear.example",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
+     "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-SD \"480 V switchgear shop drawings\" was due on 2026-11-25 and is now 12 days late.\nIt gates \"Engineer review: 480 V switchgear shop drawings\" (SUB-SWGR-SD-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
+    },
+    {
+     "action_id": "chase:SUB-SWGR-CS",
+     "to": "submittals@northbridge-switchgear.example",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
+     "body": "Hello Northbridge Switchgear team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-SWGR-CS \"Breaker coordination study\" was due on 2026-11-28 and is now 9 days late.\nIt gates \"Engineer review: breaker coordination study\" (SUB-SWGR-CS-REV): that work cannot start until this submittal is approved.\nWe have your message of 2026-12-07 (D-SCENE-CS-REPLY): \"Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (sc...\".\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
+    },
+    {
+     "action_id": "chase:SUB-XFMR",
+     "to": "orders@kestrel-transformers.example",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)",
+     "body": "Hello Kestrel Transformers team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-XFMR \"2.5 MVA pad-mount transformer\" was due on 2026-11-27 and is now 10 days late.\nIt gates \"Engineer review: 2.5 MVA pad-mount transformer submittal\" (SUB-XFMR-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
+    },
+    {
+     "action_id": "chase:SUB-BUSWAY",
+     "to": "submittals@corvane-busway.example",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BUSWAY: Busway (15 days late)",
+     "body": "Hello Corvane Busway team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-BUSWAY \"Busway\" was due on 2026-11-22 and is now 15 days late.\nIt gates \"Engineer review: busway\" (SUB-BUSWAY-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
+    },
+    {
+     "action_id": "chase:SUB-TRAY",
+     "to": "docs@linfield-tray.example",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-TRAY: Cable tray (8 days late)",
+     "body": "Hello Linfield Tray team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-TRAY \"Cable tray\" was due on 2026-11-29 and is now 8 days late.\nIt gates \"Engineer review: cable tray\" (SUB-TRAY-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
+    },
+    {
+     "action_id": "chase:SUB-LIGHT",
+     "to": "submittals@brightmoor-lighting.example",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-LIGHT: Lighting fixtures (11 days late)",
+     "body": "Hello Brightmoor Lighting team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-LIGHT \"Lighting fixtures\" was due on 2026-11-26 and is now 11 days late.\nIt gates \"Engineer review: lighting fixtures\" (SUB-LIGHT-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
+    },
+    {
+     "action_id": "chase:SUB-FA",
+     "to": "projects@sentra-safety.example",
+     "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-FA: Fire alarm (20 days late)",
+     "body": "Hello Sentra Life Safety team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-FA \"Fire alarm\" was due on 2026-11-17 and is now 20 days late.\nIt gates \"Engineer review: fire alarm\" (SUB-FA-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
+    }
+   ],
+   "invalidated_approvals": [],
+   "rejected_approvals": [],
+   "signed_approvals_only": true,
+   "plan_diff": {
+    "from_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+    "to_hash": "a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41",
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "action_id": "chase:SUB-SWGR-CS",
+      "fields": [
+       "body"
+      ],
+      "body_diff": [
+       "--- chase:SUB-SWGR-CS (old)",
+       "+++ chase:SUB-SWGR-CS (new)",
+       "@@ -4,0 +5 @@",
+       "+We have your message of 2026-12-07 (D-SCENE-CS-REPLY): \"Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (sc...\"."
+      ]
+     }
+    ]
+   },
+   "cancelled_intents": [],
+   "obsolete_actions": [],
+   "uncertain_actions": [],
+   "reconciliation": [],
+   "duplicates_ignored": [],
+   "out_of_order": [],
+   "monitor": [],
+   "submittal_log": {
+    "SUB-SWGR-SD": {
+     "status": "open",
+     "messages": [],
+     "replies": []
+    },
+    "SUB-SWGR-CS": {
+     "status": "open",
+     "messages": [
+      {
+       "day": 0,
+       "doc_id": "D-SCENE-CS-REPLY",
+       "excerpt": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (sc..."
+      }
+     ],
+     "replies": []
+    },
+    "SUB-XFMR": {
+     "status": "open",
+     "messages": [],
+     "replies": []
+    },
+    "SUB-UPS": {
+     "status": "approved",
+     "messages": [],
+     "replies": []
+    },
+    "SUB-BUSWAY": {
+     "status": "open",
+     "messages": [],
+     "replies": []
+    },
+    "SUB-TRAY": {
+     "status": "open",
+     "messages": [],
+     "replies": []
+    },
+    "SUB-LIGHT": {
+     "status": "open",
+     "messages": [],
+     "replies": []
+    },
+    "SUB-FA": {
+     "status": "open",
+     "messages": [],
+     "replies": []
+    },
+    "SUB-BMS": {
+     "status": "open",
+     "messages": [],
+     "replies": []
+    },
+    "SUB-GEN": {
+     "status": "open",
+     "messages": [],
+     "replies": []
+    }
+   },
+   "tool_failures": 0,
+   "retries": [],
+   "floats_error": null,
+   "recommendation": "4 of the 7 chases cannot change the plan (float > 5 days); next time consider contact_policy=voi_positive_only. Recommendation only: the explicit instruction (chase all) was followed.",
+   "summary": "7 submittals more than 7 days late; 0 chase emails sent, 7 awaiting approval. 3 put the schedule at risk: SUB-SWGR-SD (float -7), SUB-SWGR-CS (float -4), SUB-XFMR (float +3).",
+   "job_store": "replay-chase"
+  },
+  "sources": [],
+  "confidence": 1.0,
+  "needs_human": true,
+  "reason": "approval required: send 7 chase email(s); approve plan_hash a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41 a human approves with `python -m cpath.cli approve <job_store> a1efb92a8b1928cb5bf1e00222f77ea5403a305ed754af57b55d7f93362a2f41`",
+  "checks": [
+   {
+    "check": "contact_policy",
+    "passed": true,
+    "detail": "0 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)"
+   },
+   {
+    "check": "approval_required",
+    "passed": true,
+    "detail": "all 0 sent message(s) had an approval bound to their plan hash"
+   }
+  ],
+  "usage": [],
+  "assumptions": [],
+  "optimality_scope": "",
+  "specialist_calls": []
+ }
+}

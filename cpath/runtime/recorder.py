@@ -23,11 +23,17 @@ The fixed scenario set (SCENARIOS below):
                         the replay-recover job's optimality certificate with job_id (job-aware)
   job story "replay-chase" (the demo's chase job, mirroring the demo's "days" scene):
         POST /api/jobs {text, job_id}                 -> plan drafted, waiting for human approval, nothing sent
-        (a SIMULATED human approves that plan in-process, channel "cli:simulated"; the approval endpoint is
-         never called or recorded)
-        POST /api/jobs/replay-chase/events  the scene email arrives BEFORE anything is sent -> replan, the
-                                            simulated approval is invalidated
-        (the simulated human approves the NEW plan in-process -> the approved emails are sent once)
+        (a SIMULATED human approves that plan through the same staging path as POST .../approve -
+         human.stage_approval, channel "cli:simulated": recorded, bound to the plan hash, NOT dispatched;
+         the approve endpoint itself is never recorded)
+        POST /api/jobs/replay-chase/events  the scene email arrives between approval and dispatch -> replan,
+                                            the staged approval is invalidated (reported with its reason)
+        POST /api/jobs/replay-chase/advance {"plan_hash_prefix": <old plan, 8 chars>}  the dispatch step:
+                                            nothing is sent, the job awaits approval of the NEW plan
+        (the simulated human approves the NEW plan, staged the same way)
+        POST /api/jobs/replay-chase/advance {"plan_hash_prefix": <new plan, 8 chars>}  dispatch: each approved
+                                            email sent once (0 duplicates)
+        (the two advance calls are told apart by their bodies, as the replay client matches POSTs on the body)
         POST /api/jobs/replay-chase/restart {}        kill-and-restart simulation (subprocesses, scratch copy)
   job "replay-recover": POST /api/jobs {text: the recover request, job_id}
   then GET /api/jobs, and for each job: detail, events, actions, outbox (final state).
@@ -101,8 +107,9 @@ class _Recorder:
                              "status": r.status_code, "description": description})
         return data
 
-    def post(self, path: str, body: dict, label: str, description: str, expect: int = 200) -> Any:
-        r = self.client.post(path, json=body)
+    def post(self, path: str, body: dict, label: str, description: str, expect: int = 200,
+             headers: Optional[dict] = None) -> Any:
+        r = self.client.post(path, json=body, headers=headers or {})  # headers (auth) are never recorded
         if r.status_code != expect:
             raise RuntimeError(f"recording POST {path} ({label}) failed: {r.status_code} {r.text[:300]}")
         data = r.json()
@@ -153,7 +160,7 @@ def record(out: Path, restart: bool = True, now: Optional[str] = None) -> dict:
 
         def as_replay(meta: dict) -> dict:
             return {**meta, "mode": "replay", "recorded_at": recorded_at, "commit": commit,
-                    "human_login_available": False}
+                    "human_login_available": False, "login_token_consumed": False}
 
         rec.get("/api/meta", "meta", "API metadata (rewritten: mode replay, recorded_at)", transform=as_replay)
         for p, d in [("/api/project", "the project state (synthetic Project Alpha)"),
@@ -188,18 +195,28 @@ def record(out: Path, restart: bool = True, now: Optional[str] = None) -> dict:
         h1 = (client.get(f"/api/jobs/{CHASE_JOB}").json().get("pending_approval") or {}).get("plan_hash")
         if not h1:
             raise RuntimeError("the chase job is not waiting for approval; cannot record the replan story")
-        g = human.grant_approval(CHASE_JOB, h1, SIMULATED_APPROVER, "cli:simulated", run=False)
+        g = human.stage_approval(CHASE_JOB, h1, SIMULATED_APPROVER, "cli:simulated")
         if not g.get("approved"):
             raise RuntimeError(f"simulated approval failed: {g}")
         rec.post(f"/api/jobs/{CHASE_JOB}/events",
                  {"kind": "email_received", "payload": {"document": doc, "submittal_id": SCENE_SUBMITTAL}},
-                 "scene_email", "after a SIMULATED human approved the plan, and before anything was sent, the "
+                 "scene_email", "after a SIMULATED human approved the plan, and before the dispatch step, the "
                                 "vendor's scripted synthetic email arrives: replan, that approval is invalidated")
+        auth = {"X-Human-Token": human.ensure_token()}  # temp token, deleted afterwards; headers are not recorded
+        a1 = rec.post(f"/api/jobs/{CHASE_JOB}/advance", {"plan_hash_prefix": h1[:8]}, "advance_stale",
+                      "the dispatch step after the evidence: the old approval is void, nothing is sent",
+                      headers=auth)
+        if a1.get("dispatched"):
+            raise RuntimeError(f"a stale approval dispatched messages: {a1}")
         h2 = (client.get(f"/api/jobs/{CHASE_JOB}").json().get("pending_approval") or {}).get("plan_hash")
-        if h2 and h2 != h1:
-            g2 = human.grant_approval(CHASE_JOB, h2, SIMULATED_APPROVER, "cli:simulated", run=True)
-            if not g2.get("approved"):
-                raise RuntimeError(f"simulated approval of the new plan failed: {g2}")
+        if not h2 or h2 == h1:
+            raise RuntimeError("the scene email did not change the plan; cannot record the replan story")
+        g2 = human.stage_approval(CHASE_JOB, h2, SIMULATED_APPROVER, "cli:simulated")
+        if not g2.get("approved"):
+            raise RuntimeError(f"simulated approval of the new plan failed: {g2}")
+        rec.post(f"/api/jobs/{CHASE_JOB}/advance", {"plan_hash_prefix": h2[:8]}, "advance_approved",
+                 "the dispatch step after the NEW plan was approved: each approved email is sent once",
+                 headers=auth)
         if restart:
             rec.post(f"/api/jobs/{CHASE_JOB}/restart", {}, "restart",
                      "kill-and-restart simulation of the finished chase job (subprocesses, scratch copy)")
@@ -227,8 +244,10 @@ def record(out: Path, restart: bool = True, now: Optional[str] = None) -> dict:
                     "posts": [{k: p[k] for k in ("path", "body", "file")} for p in rec.posts]}
         index = {"meta": meta, "mapping": MAPPING,
                  "simulated_approvals": ("the chase job's approvals in these fixtures were given in-process by a "
-                                         "SIMULATED human (channel cli:simulated), as in the demo; the approval "
-                                         "endpoint is never called in replay and replay mode refuses to approve"),
+                                         "SIMULATED human (channel cli:simulated), as in the demo, through the same "
+                                         "staging path as POST /api/jobs/{id}/approve (record now, dispatch on "
+                                         "POST /api/jobs/{id}/advance); the approve endpoint is never recorded "
+                                         "and replay mode refuses to approve or advance"),
                  "never_recorded": ["/api/session", "/api/jobs/{id}/approve", "tokens", "cookies", "CSRF values",
                                     "approval signatures"],
                  "entries": rec.entries}
