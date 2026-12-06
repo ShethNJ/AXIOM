@@ -1,0 +1,86 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S5",
+     "new_status": "open",
+     "document": {
+      "doc_id": "R-1",
+      "subject": "Re: S5",
+      "sender": "vendor",
+      "text": "S5 status is now open."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 1
+    }
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 4,
+   "transport_fail_calls": [
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 2
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 2
+    },
+    "duplicate_of": 3
+   }
+  ],
+  "faults": {
+   "crash_after_step": 1
+  }
+ }
+]

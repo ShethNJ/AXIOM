@@ -1,0 +1,9 @@
+From: Package lead 4 <lead4@example.invalid>
+Subject: A04 Battery racks - schedule input
+Sent: project day -4
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A04 (Battery racks) will take 7 days (probability 0.69), 9 days (probability 0.14) or 19 days (probability 0.17) once it starts.
+A04 can only start after A03 is finished.
+

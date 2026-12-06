@@ -1,0 +1,7 @@
+{
+ "job_store": "replay-recover",
+ "job_id": "job-6355e436eb",
+ "rows": [],
+ "mailbox": [],
+ "note": "simulated mailbox: exactly-once effect via idempotency keys; real email providers differ"
+}

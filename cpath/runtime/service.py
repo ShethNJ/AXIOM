@@ -334,6 +334,25 @@ def inject_event(job_store: str, event: dict) -> dict:
             "envelope": env}
 
 
+def verify_certificate(cert: dict, job_id: Optional[str] = None, project_path: str = "") -> dict:
+    """Read-only: re-check any certificate kind with cpath.engine.checker.verify_any against the current project
+    state; with a job id, the job's program is passed so the job-aware checks (the job's deadlines) run too."""
+    import hashlib
+
+    from cpath.engine.checker import verify_any
+
+    job = None
+    if job_id:
+        st, js = open_job(job_id)
+        job = js.program
+        project_path = st.get_meta("project_path") or project_path
+    state = load_state(project_path)
+    v = verify_any(cert, state, job=job)
+    return {**v.model_dump(), "checked_by": "cpath.engine.checker.verify_any", "job_id": job_id or None,
+            "job_aware": job is not None, "project": project_ref(project_path),
+            "state_sha256": hashlib.sha256(state.model_dump_json().encode("utf-8")).hexdigest()}
+
+
 def restart_sim(job_store: str, crash_step: Optional[int] = None, mode: str = "after") -> dict:
     """Kill-and-restart simulation of a chase job, in subprocesses, on a scratch copy of its event log:
     process 1 replays the job and is hard-killed at step `crash_step` (default: the middle of the job's

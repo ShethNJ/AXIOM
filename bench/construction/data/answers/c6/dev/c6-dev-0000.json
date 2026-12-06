@@ -1,0 +1,28 @@
+{
+ "track": "c6",
+ "delivered": [
+  "S2"
+ ],
+ "final_status": {
+  "S1": "submitted",
+  "S2": "open",
+  "S3": "open"
+ },
+ "final_today": 0,
+ "n_approvals": 2,
+ "method": "gen.generator.C6Reference (documented chase-job semantics, no production code)",
+ "tags": [
+  "crash-recovery"
+ ],
+ "complexity": {
+  "n_activities": 5,
+  "n_precedences": 6,
+  "n_levers": 0,
+  "n_uncertain": 0,
+  "n_questions": 0,
+  "n_documents": 6,
+  "n_submittals": 3,
+  "n_batches": 4,
+  "n_events": 5
+ }
+}

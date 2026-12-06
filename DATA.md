@@ -67,3 +67,31 @@ python -m pytest tests/test_demo_data.py
 ## Benchmarks
 
 Public benchmarks and the custom ConstructionIntervene-Bench will be documented in `bench/`, with the protocol committed before any final run. Their data sources will be listed there, with links and licences.
+
+## ConstructionIntervene-Bench (CIB): synthetic, generated
+
+All CIB data is **synthetic**. Every number comes from `gen/generator.py` (`cib-gen-0.2`) and the seeded
+configurations in `gen/configs/dev.yaml` and `gen/configs/heldout.yaml`. No real project, company, person or price
+is used. The generator imports nothing from `cpath`. Ground truth comes only from `gen/`: brute-force enumeration
+(C1, C3), exact enumeration in `gen.oracle` (C4), `gen.expectimax` plus `gen.simulator` (C5), and the independent
+`C6Reference` (C6).
+
+| Track | Dev (committed) | Held-out (sealed, regenerated on demand) |
+| --- | --- | --- |
+| C1 temporal diagnosis | 50, `bench/construction/data/` | 200, `var/cib_heldout/` |
+| C3 deterministic recovery | 50 | 200 |
+| C4 risk-aware recovery | 50 | 150 |
+| C5 information acquisition | 50 | 150 |
+| C6 execution resilience | 30 streams | 100 streams |
+| C2, C7, C8 | pending | pending |
+
+Layout: `instances/<track>/<split>/<item>/` holds what a system may read (`docs/*.txt` and `question.txt` for text
+agents; `project.json`, `instance.json`, `program.json` and `stream.json` for structured input).
+`answers/<track>/<split>/<item>.json` is the hidden answer, kept in a separate tree that no system or prompt ever
+reads. `manifest_<track>_<split>.json` records seeds, config, case-mix tags and per-file sha256. Held-out
+instances are not committed. Their seals are `bench/construction/data/sealed_manifest_<track>_heldout.json`, and
+the suite refuses to run on held-out data that does not match its seal. The protocol, seeds, hashes and case mix
+are in `bench/PREREGISTRATION.md` (v2, Amendment 1).
+
+Rebuild: `python -m gen.generator --track all --split dev` (committed data) or `--split heldout` (into
+`var/cib_heldout`). Tests: `python -m pytest tests/test_cib.py`.

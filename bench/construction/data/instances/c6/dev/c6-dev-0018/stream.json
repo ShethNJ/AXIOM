@@ -1,0 +1,177 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S3",
+     "new_status": "revise_resubmit",
+     "document": {
+      "doc_id": "R-1",
+      "subject": "Re: S3",
+      "sender": "vendor",
+      "text": "S3 status is now revise_resubmit."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 2
+  }
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 1
+    }
+   },
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S2",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S2",
+      "sender": "vendor",
+      "text": "Update on S2: we are working on it (message 1)."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 2
+  }
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 4,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S2",
+     "document": {
+      "doc_id": "M-2",
+      "subject": "Re: S2",
+      "sender": "vendor",
+      "text": "Update on S2: we are working on it (message 2)."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    1
+   ]
+  }
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 5,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S4",
+     "new_status": "submitted",
+     "document": {
+      "doc_id": "R-5",
+      "subject": "Re: S4",
+      "sender": "vendor",
+      "text": "S4 status is now submitted."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 5,
+  "events": [
+   {
+    "seq": 6,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver",
+     "plan_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 6,
+  "events": [
+   {
+    "seq": 7,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 5
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 1
+  }
+ },
+ {
+  "batch": 7,
+  "events": [
+   {
+    "seq": 8,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 6
+    }
+   },
+   {
+    "seq": 9,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S2",
+     "document": {
+      "doc_id": "M-3",
+      "subject": "Re: S2",
+      "sender": "vendor",
+      "text": "Update on S2: we are working on it (message 3)."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    1,
+    3
+   ]
+  }
+ }
+]

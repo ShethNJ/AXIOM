@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest time Sarah and Mike can complete all project tasks is **2012-02-01 13:00 GMT**.\n\n### Breakdown\n\n1. **Tasks & Dependencies (Total = 7 hours)**\n   - **Define Battery Thresholds and Logic:** 1 hour (no prerequisites)\n   - **Select Core Components:** 3 hours (depends on *Define Battery Thresholds and Logic*)\n   - **Draft Detailed Schematic:** 3 hours (depends on *Define Battery Thresholds and Logic*)\n\n2. **Working Hours in GMT (on February 1, 2012 — Standard Time)**\n   - **Mike (MST = GMT−7):** Works 10:00–18:00 MST (lunch 15:00–16:00 MST), which is **17:00–01:00 GMT** (lunch 22:00–23:00 GMT).\n     - Because `2012-02-01 00:00 GMT` is `2012-01-31 17:00 MST` (5:00 PM MST), Mike is available immediately from **00:00–01:00 GMT** (1 hour).\n     - Constraint: 2-hour break between different major tasks.\n   - **Sarah (EET = GMT+2):** Works 08:00–16:00 EET (lunch 12:00–13:00 EET), which is **06:00–10:00 GMT** (4 hours) and **11:00–14:00 GMT** (3 hours), with lunch from **10:00–11:00 GMT**.\n     - Constraint: Up to 4 consecutive hours of focus, followed by at least a 1-hour break.\n\n3. **Optimal Schedule (all times on 2012-02-01, GMT)**\n   - **00:00–01:00 GMT (Mike):** Completes *Define Battery Thresholds and Logic* (1 hour). Both remaining tasks are now unblocked.\n   - **06:00–09:00 GMT (Sarah):** Completes *Select Core Components* (3 hours).\n   - **09:00–10:00 GMT (Sarah):** Works on *Draft Detailed Schematic* (1 of 3 hours). She has now worked 4 consecutive hours (06:00–10:00 GMT).\n   - **10:00–11:00 GMT (Sarah):** Lunch break (1 hour), which also satisfies her required 1-hour break after 4 consecutive hours of focus.\n   - **11:00–13:00 GMT (Sarah):** Resumes and finishes *Draft Detailed Schematic* (remaining 2 hours).\n\nSince there are only 7 total available worker-hours between `00:00 GMT` and `13:00 GMT` (1 hour from Mike + 6 hours from Sarah) and 7 hours of project work are required, **2012-02-01 13:00 GMT** is the earliest possible completion time.\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2012-02-01 14:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

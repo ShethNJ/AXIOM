@@ -1,0 +1,96 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 0
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S1",
+     "new_status": "open",
+     "document": {
+      "doc_id": "R-2",
+      "subject": "Re: S1",
+      "sender": "vendor",
+      "text": "S1 status is now open."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver",
+     "plan_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 1,
+   "transport_fail_calls": [
+    1,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 4,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver",
+     "plan_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 5,
+  "events": [
+   {
+    "seq": 5,
+    "day": 3,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 3
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 2
+  }
+ }
+]

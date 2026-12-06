@@ -1,0 +1,8 @@
+From: Risk manager <risk@example.invalid>
+Subject: Shared schedule risks
+Sent: project day -3
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Risk R1 (probability 0.19): if it occurs, A02 takes 2 more days, A04 takes 6 more days.
+

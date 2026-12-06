@@ -1,0 +1,119 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 0
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 4
+  }
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 1
+    }
+   },
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "approval_revoked",
+    "payload": {
+     "action_id": "*"
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    2,
+    4
+   ]
+  }
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 4,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 2
+    }
+   },
+   {
+    "seq": 5,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S4",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S4",
+      "sender": "vendor",
+      "text": "Update on S4: we are working on it (message 1)."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 3
+  }
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 6,
+    "day": 0,
+    "kind": "approval_revoked",
+    "payload": {
+     "action_id": "*"
+    },
+    "duplicate_of": 3
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "batch": 5,
+  "events": [
+   {
+    "seq": 7,
+    "day": 0,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 0
+    },
+    "duplicate_of": 1
+   }
+  ],
+  "faults": {}
+ }
+]

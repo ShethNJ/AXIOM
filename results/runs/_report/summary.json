@@ -1,420 +1,8120 @@
 [
  {
-  "suite": "cib-c1",
-  "split": "dev",
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
   "model_id": "claude-haiku-5-5",
-  "kind": "direct",
   "n_items": 50,
   "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
   "statuses": {
    "pending: no credentials": 50
   },
-  "dataset_version": "cib-gen-0.1:455624db8db8eae8",
-  "runs": [
-   "20261206T153922Z-cib-c1-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
+  "suite": "cib-c1"
  },
  {
-  "suite": "cib-c1",
-  "split": "dev",
-  "model_id": "claude-haiku-5-5+sandbox",
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
   "kind": "sandbox",
+  "model_id": "claude-haiku-5-5+sandbox",
   "n_items": 50,
   "n_scored": 0,
-  "statuses": {
-   "refused: no isolation available": 50
-  },
-  "dataset_version": "cib-gen-0.1:455624db8db8eae8",
   "runs": [
-   "20261206T153921Z-cib-c1-dev-run-6d5926"
+   "20261206T170831Z-cib-c1-dev-run-92554c"
   ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "refused: no isolation available"
+  "split": "dev",
+  "status": "pending: no isolation",
+  "statuses": {
+   "pending: no isolation": 50
+  },
+  "suite": "cib-c1"
  },
  {
-  "suite": "cib-c1",
-  "split": "dev",
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
   "model_id": "claude-opus-5-5",
-  "kind": "direct",
   "n_items": 50,
   "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
   "statuses": {
    "pending: no credentials": 50
   },
-  "dataset_version": "cib-gen-0.1:455624db8db8eae8",
-  "runs": [
-   "20261206T153922Z-cib-c1-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
+  "suite": "cib-c1"
  },
  {
-  "suite": "cib-c1",
-  "split": "dev",
-  "model_id": "criticalpath-v5",
-  "kind": "engine",
-  "n_items": 50,
-  "n_scored": 50,
-  "statuses": {
-   "ok": 50
-  },
-  "dataset_version": "cib-gen-0.1:455624db8db8eae8",
-  "runs": [
-   "20261206T153921Z-cib-c1-dev-run-6d5926"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "scored",
-  "n_pass": 50,
   "accuracy": 1.0,
-  "wilson_lo": 0.9286524008666414,
-  "wilson_hi": 1.0,
-  "cluster_lo": 1.0,
   "cluster_hi": 1.0,
-  "metric_means": {
-   "feasibility_acc": 1.0,
-   "slip_exact": 1.0,
-   "chain_f1": 1.0
-  },
-  "cost_usd_total": 0.0,
-  "cost_estimated": false,
-  "latency_ms_mean": 1.02,
-  "failed_runs": 0
- },
- {
-  "suite": "cib-c1",
-  "split": "dev",
-  "model_id": "gemini-frontier",
-  "kind": "direct",
-  "n_items": 50,
-  "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:455624db8db8eae8",
-  "runs": [
-   "20261206T153922Z-cib-c1-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
- },
- {
-  "suite": "cib-c1",
-  "split": "dev",
-  "model_id": "gemini-light",
-  "kind": "direct",
-  "n_items": 50,
-  "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:455624db8db8eae8",
-  "runs": [
-   "20261206T153922Z-cib-c1-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
- },
- {
-  "suite": "cib-c1",
-  "split": "dev",
-  "model_id": "gpt-frontier",
-  "kind": "direct",
-  "n_items": 50,
-  "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:455624db8db8eae8",
-  "runs": [
-   "20261206T153922Z-cib-c1-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
- },
- {
-  "suite": "cib-c1",
-  "split": "dev",
-  "model_id": "gpt-light",
-  "kind": "direct",
-  "n_items": 50,
-  "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:455624db8db8eae8",
-  "runs": [
-   "20261206T153922Z-cib-c1-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
- },
- {
-  "suite": "cib-c1",
-  "split": "dev",
-  "model_id": "oracle",
-  "kind": "oracle",
-  "n_items": 50,
-  "n_scored": 50,
-  "statuses": {
-   "ok": 50
-  },
-  "dataset_version": "cib-gen-0.1:455624db8db8eae8",
-  "runs": [
-   "20261206T153921Z-cib-c1-dev-run-6d5926"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "scored",
-  "n_pass": 50,
-  "accuracy": 1.0,
-  "wilson_lo": 0.9286524008666414,
-  "wilson_hi": 1.0,
   "cluster_lo": 1.0,
-  "cluster_hi": 1.0,
-  "metric_means": {
-   "feasibility_acc": 1.0,
-   "slip_exact": 1.0,
-   "chain_f1": 1.0
-  },
-  "cost_usd_total": 0.0,
   "cost_estimated": false,
-  "latency_ms_mean": 0.0,
-  "failed_runs": 0,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "detectable_half_width": 0.13859038243496777,
   "diff_vs_reference": {
-   "reference": "criticalpath-v5",
    "diff": 0.0,
-   "lo": 0.0,
    "hi": 0.0,
-   "n": 50
-  }
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 4.26,
+  "latency_ms_p50": 4.0,
+  "latency_ms_p90": 6.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "chain_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "feasibility_acc": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "slip_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "chain_f1": 1.0,
+   "feasibility_acc": 1.0,
+   "slip_exact": 1.0
+  },
+  "model_id": "criticalpath-v3",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c1",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
  },
  {
-  "suite": "cib-c3",
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "detectable_half_width": 0.13859038243496777,
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 4.2,
+  "latency_ms_p50": 4.0,
+  "latency_ms_p90": 6.0,
+  "metric_ci": {
+   "chain_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "feasibility_acc": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "slip_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "chain_f1": 1.0,
+   "feasibility_acc": 1.0,
+   "slip_exact": 1.0
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
   "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c1",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c1"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c1"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c1"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c1"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "chain_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "feasibility_acc": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "slip_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "chain_f1": 1.0,
+   "feasibility_acc": 1.0,
+   "slip_exact": 1.0
+  },
+  "model_id": "oracle",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c1",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "chain_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "feasibility_acc": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "slip_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "chain_f1": 1.0,
+   "feasibility_acc": 1.0,
+   "slip_exact": 1.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "runs": [
+   "20261206T170831Z-cib-c1-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c1",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
   "model_id": "claude-haiku-5-5",
-  "kind": "direct",
-  "n_items": 50,
+  "n_items": 200,
   "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
   "runs": [
-   "20261206T153925Z-cib-c3-dev-dry-ddad9e"
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
   ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c1"
  },
  {
-  "suite": "cib-c3",
-  "split": "dev",
-  "model_id": "claude-haiku-5-5+sandbox",
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
   "kind": "sandbox",
-  "n_items": 50,
+  "model_id": "claude-haiku-5-5+sandbox",
+  "n_items": 200,
   "n_scored": 0,
-  "statuses": {
-   "refused: no isolation available": 50
-  },
-  "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
   "runs": [
-   "20261206T153923Z-cib-c3-dev-run-6d5926"
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
   ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "refused: no isolation available"
+  "split": "heldout",
+  "status": "pending: no isolation",
+  "statuses": {
+   "pending: no isolation": 200
+  },
+  "suite": "cib-c1"
  },
  {
-  "suite": "cib-c3",
-  "split": "dev",
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
   "model_id": "claude-opus-5-5",
-  "kind": "direct",
-  "n_items": 50,
+  "n_items": 200,
   "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
   "runs": [
-   "20261206T153925Z-cib-c3-dev-dry-ddad9e"
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
   ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c1"
  },
  {
-  "suite": "cib-c3",
-  "split": "dev",
-  "model_id": "criticalpath-v5",
-  "kind": "engine",
-  "n_items": 50,
-  "n_scored": 50,
-  "statuses": {
-   "ok": 50
-  },
-  "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
-  "runs": [
-   "20261206T153923Z-cib-c3-dev-run-6d5926"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "scored",
-  "n_pass": 50,
   "accuracy": 1.0,
-  "wilson_lo": 0.9286524008666414,
-  "wilson_hi": 1.0,
-  "cluster_lo": 1.0,
   "cluster_hi": 1.0,
-  "metric_means": {
-   "plan_verified": 1.0,
-   "cost_optimal": 1.0,
-   "zero_impact_f1": 1.0,
-   "cost_gap": 0.0
-  },
-  "cost_usd_total": 0.0,
-  "cost_estimated": false,
-  "latency_ms_mean": 17.04,
-  "failed_runs": 0
- },
- {
-  "suite": "cib-c3",
-  "split": "dev",
-  "model_id": "gemini-frontier",
-  "kind": "direct",
-  "n_items": 50,
-  "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
-  "runs": [
-   "20261206T153925Z-cib-c3-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
- },
- {
-  "suite": "cib-c3",
-  "split": "dev",
-  "model_id": "gemini-light",
-  "kind": "direct",
-  "n_items": 50,
-  "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
-  "runs": [
-   "20261206T153925Z-cib-c3-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
- },
- {
-  "suite": "cib-c3",
-  "split": "dev",
-  "model_id": "gpt-frontier",
-  "kind": "direct",
-  "n_items": 50,
-  "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
-  "runs": [
-   "20261206T153925Z-cib-c3-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
- },
- {
-  "suite": "cib-c3",
-  "split": "dev",
-  "model_id": "gpt-light",
-  "kind": "direct",
-  "n_items": 50,
-  "n_scored": 0,
-  "statuses": {
-   "pending: no credentials": 50
-  },
-  "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
-  "runs": [
-   "20261206T153925Z-cib-c3-dev-dry-ddad9e"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "pending: no credentials"
- },
- {
-  "suite": "cib-c3",
-  "split": "dev",
-  "model_id": "oracle",
-  "kind": "oracle",
-  "n_items": 50,
-  "n_scored": 50,
-  "statuses": {
-   "ok": 50
-  },
-  "dataset_version": "cib-gen-0.1:457504ffcda6c65c",
-  "runs": [
-   "20261206T153923Z-cib-c3-dev-run-6d5926"
-  ],
-  "git_commits": [
-   "953d446a6bacecbd3bbdab4657abddddbf1d0e91"
-  ],
-  "status": "scored",
-  "n_pass": 50,
-  "accuracy": 1.0,
-  "wilson_lo": 0.9286524008666414,
-  "wilson_hi": 1.0,
   "cluster_lo": 1.0,
-  "cluster_hi": 1.0,
-  "metric_means": {
-   "plan_verified": 1.0,
-   "cost_optimal": 1.0,
-   "zero_impact_f1": 1.0,
-   "cost_gap": 0.0
-  },
-  "cost_usd_total": 0.0,
   "cost_estimated": false,
-  "latency_ms_mean": 0.0,
-  "failed_runs": 0,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "detectable_half_width": 0.06929519121748388,
   "diff_vs_reference": {
-   "reference": "criticalpath-v5",
    "diff": 0.0,
-   "lo": 0.0,
    "hi": 0.0,
-   "n": 50
-  }
+   "lo": 0.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 5.93,
+  "latency_ms_p50": 7.0,
+  "latency_ms_p90": 9.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "chain_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "feasibility_acc": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "slip_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "chain_f1": 1.0,
+   "feasibility_acc": 1.0,
+   "slip_exact": 1.0
+  },
+  "model_id": "criticalpath-v3",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c1",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "detectable_half_width": 0.06929519121748388,
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 15.0,
+  "latency_ms_p50": 15.0,
+  "latency_ms_p90": 18.0,
+  "metric_ci": {
+   "chain_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "feasibility_acc": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "slip_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "chain_f1": 1.0,
+   "feasibility_acc": 1.0,
+   "slip_exact": 1.0
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c1",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
+ },
+ {
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c1"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c1"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c1"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c1"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "chain_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "feasibility_acc": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "slip_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "chain_f1": 1.0,
+   "feasibility_acc": 1.0,
+   "slip_exact": 1.0
+  },
+  "model_id": "oracle",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c1",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "chain_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "feasibility_acc": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "slip_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "chain_f1": 1.0,
+   "feasibility_acc": 1.0,
+   "slip_exact": 1.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T170831Z-cib-c1-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c1",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "model_id": "criticalpath-v5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "model_id": "criticalpath-v5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c2"
+ },
+ {
+  "accuracy": 0.82,
+  "cluster_hi": 0.92,
+  "cluster_lo": 0.72,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.18,
+   "hi": -0.08,
+   "lo": -0.28,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 4.08,
+  "latency_ms_p50": 4.0,
+  "latency_ms_p90": 7.0,
+  "mcnemar_vs_reference": {
+   "b01": 9,
+   "b10": 0,
+   "method": "exact binomial",
+   "p_value": 0.00390625,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.10660103217620985,
+    "lo": 0.016304065422249044,
+    "mean": 0.05430994237130072,
+    "n": 39
+   },
+   "cost_optimal": {
+    "hi": 0.92,
+    "lo": 0.72,
+    "mean": 0.82,
+    "n": 50
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 0.94,
+    "mean": 0.98,
+    "n": 50
+   },
+   "zero_impact_f1": {
+    "hi": 0.42,
+    "lo": 0.16,
+    "mean": 0.28,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.05430994237130072,
+   "cost_optimal": 0.82,
+   "plan_verified": 0.98,
+   "zero_impact_f1": 0.28
+  },
+  "model_id": "ablation-greedy-levers",
+  "n_items": 50,
+  "n_pass": 41,
+  "n_scored": 50,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 0.9022980732976582,
+  "wilson_lo": 0.6920394632569922
+ },
+ {
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "sandbox",
+  "model_id": "claude-haiku-5-5+sandbox",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "pending: no isolation",
+  "statuses": {
+   "pending: no isolation": 50
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 7.42,
+  "latency_ms_p50": 7.0,
+  "latency_ms_p90": 10.100000000000001,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 40
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "zero_impact_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "plan_verified": 1.0,
+   "zero_impact_f1": 1.0
+  },
+  "model_id": "criticalpath-v3",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "detectable_half_width": 0.13859038243496777,
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 7.56,
+  "latency_ms_p50": 7.0,
+  "latency_ms_p90": 10.100000000000001,
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 40
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "zero_impact_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "plan_verified": 1.0,
+   "zero_impact_f1": 1.0
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 40
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "zero_impact_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "plan_verified": 1.0,
+   "zero_impact_f1": 1.0
+  },
+  "model_id": "oracle",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 40
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "zero_impact_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "plan_verified": 1.0,
+   "zero_impact_f1": 1.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "runs": [
+   "20261206T170833Z-cib-c3-dev-run-d6930b"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "accuracy": 0.805,
+  "cluster_hi": 0.855,
+  "cluster_lo": 0.749875,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": -0.195,
+   "hi": -0.145,
+   "lo": -0.250125,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 30.905,
+  "latency_ms_p50": 28.0,
+  "latency_ms_p90": 50.0,
+  "mcnemar_vs_reference": {
+   "b01": 39,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 1.1658598093780509e-09,
+   "reference": "criticalpath-v5",
+   "statistic": 37.02564102564103
+  },
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.20944439237839238,
+    "lo": 0.06363297104060872,
+    "mean": 0.12553440650070855,
+    "n": 156
+   },
+   "cost_optimal": {
+    "hi": 0.855,
+    "lo": 0.749875,
+    "mean": 0.805,
+    "n": 200
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 0.985,
+    "mean": 0.995,
+    "n": 200
+   },
+   "zero_impact_f1": {
+    "hi": 0.07,
+    "lo": 0.015,
+    "mean": 0.04,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.12553440650070855,
+   "cost_optimal": 0.805,
+   "plan_verified": 0.995,
+   "zero_impact_f1": 0.04
+  },
+  "model_id": "ablation-greedy-levers",
+  "n_items": 200,
+  "n_pass": 161,
+  "n_scored": 200,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 0.8539447946559949,
+  "wilson_lo": 0.7445595562538726
+ },
+ {
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "sandbox",
+  "model_id": "claude-haiku-5-5+sandbox",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "pending: no isolation",
+  "statuses": {
+   "pending: no isolation": 200
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 55.625,
+  "latency_ms_p50": 51.5,
+  "latency_ms_p90": 74.1,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 157
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "zero_impact_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "plan_verified": 1.0,
+   "zero_impact_f1": 1.0
+  },
+  "model_id": "criticalpath-v3",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "detectable_half_width": 0.06929519121748388,
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 57.98,
+  "latency_ms_p50": 59.5,
+  "latency_ms_p90": 84.19999999999999,
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 157
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "zero_impact_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "plan_verified": 1.0,
+   "zero_impact_f1": 1.0
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
+ },
+ {
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 200,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 200
+  },
+  "suite": "cib-c3"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 157
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "zero_impact_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "plan_verified": 1.0,
+   "zero_impact_f1": 1.0
+  },
+  "model_id": "oracle",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 157
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "plan_verified": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "zero_impact_f1": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "plan_verified": 1.0,
+   "zero_impact_f1": 1.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T170935Z-cib-c3-heldout-run-d6930b"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c3",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
+ },
+ {
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "sandbox",
+  "model_id": "claude-haiku-5-5+sandbox",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no isolation",
+  "statuses": {
+   "pending: no isolation": 50
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "accuracy": 0.26,
+  "brier": 0.26,
+  "cluster_hi": 0.38,
+  "cluster_lo": 0.14,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.68,
+   "hi": -0.54,
+   "lo": -0.82,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 5.32,
+  "latency_ms_p50": 5.0,
+  "latency_ms_p90": 7.0,
+  "mcnemar_vs_reference": {
+   "b01": 35,
+   "b10": 1,
+   "method": "chi-square, continuity corrected",
+   "p_value": 3.7979124931775396e-08,
+   "reference": "criticalpath-v5",
+   "statistic": 30.25
+  },
+  "metric_ci": {
+   "abs_err": {
+    "hi": 0.44603594220999987,
+    "lo": 0.30180037418,
+    "mean": 0.37462050580000006,
+    "n": 50
+   },
+   "accepted": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "cost_at_target": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 13
+   },
+   "cost_optimal": {
+    "hi": 0.38,
+    "lo": 0.14,
+    "mean": 0.26,
+    "n": 50
+   },
+   "p_exact": {
+    "hi": 0.6981996258199998,
+    "lo": 0.5539640577900001,
+    "mean": 0.6253794942,
+    "n": 50
+   },
+   "p_pred": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "realised": {
+    "hi": 0.86,
+    "lo": 0.62,
+    "mean": 0.74,
+    "n": 50
+   },
+   "target_met": {
+    "hi": 0.38,
+    "lo": 0.14,
+    "mean": 0.26,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "abs_err": 0.37462050580000006,
+   "accepted": 1.0,
+   "cost_at_target": 0.0,
+   "cost_optimal": 0.26,
+   "p_exact": 0.6253794942,
+   "p_pred": 1.0,
+   "realised": 0.74,
+   "target_met": 0.26
+  },
+  "model_id": "criticalpath-v3",
+  "n_items": 50,
+  "n_pass": 13,
+  "n_scored": 50,
+  "reliability_bins": [
+   {
+    "bin_hi": 1.0,
+    "bin_lo": 0.9,
+    "freq": 0.74,
+    "mean_p": 1.0,
+    "n": 50
+   }
+  ],
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c4",
+  "wilson_hi": 0.39553157264848837,
+  "wilson_lo": 0.15871527493552393
+ },
+ {
+  "accuracy": 0.94,
+  "brier": 0.006243851052631579,
+  "cluster_hi": 1.0,
+  "cluster_lo": 0.86,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "detectable_half_width": 0.13859038243496777,
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 7.02,
+  "latency_ms_p50": 7.0,
+  "latency_ms_p90": 11.100000000000001,
+  "metric_ci": {
+   "abs_err": {
+    "hi": 0.001540251368421064,
+    "lo": 0.0007172080000000202,
+    "mean": 0.001110470526315796,
+    "n": 38
+   },
+   "accepted": {
+    "hi": 0.88,
+    "lo": 0.64,
+    "mean": 0.76,
+    "n": 50
+   },
+   "cost_at_target": {
+    "hi": 33895.72368421052,
+    "lo": 15170.723684210525,
+    "mean": 24184.21052631579,
+    "n": 38
+   },
+   "cost_gap": {
+    "hi": 0.06857142857142856,
+    "lo": 0.0,
+    "mean": 0.022857142857142857,
+    "n": 25
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 0.86,
+    "mean": 0.94,
+    "n": 50
+   },
+   "p_exact": {
+    "hi": 0.9658672504736843,
+    "lo": 0.9290409163157894,
+    "mean": 0.9483755505263161,
+    "n": 38
+   },
+   "p_pred": {
+    "hi": 0.9662823026315789,
+    "lo": 0.9294973684210527,
+    "mean": 0.9487315789473684,
+    "n": 38
+   },
+   "realised": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 38
+   },
+   "target_met": {
+    "hi": 1.0,
+    "lo": 0.94,
+    "mean": 0.98,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "abs_err": 0.001110470526315796,
+   "accepted": 0.76,
+   "cost_at_target": 24184.21052631579,
+   "cost_gap": 0.022857142857142857,
+   "cost_optimal": 0.94,
+   "p_exact": 0.9483755505263161,
+   "p_pred": 0.9487315789473684,
+   "realised": 1.0,
+   "target_met": 0.98
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 50,
+  "n_pass": 47,
+  "n_scored": 50,
+  "reliability_bins": [
+   {
+    "bin_hi": 0.9,
+    "bin_lo": 0.8,
+    "freq": 1.0,
+    "mean_p": 0.8583599999999999,
+    "n": 10
+   },
+   {
+    "bin_hi": 1.0,
+    "bin_lo": 0.9,
+    "freq": 1.0,
+    "mean_p": 0.9810071428571429,
+    "n": 28
+   }
+  ],
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c4",
+  "wilson_hi": 0.979385029651026,
+  "wilson_lo": 0.8378290831116182
+ },
+ {
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 50
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "accuracy": 1.0,
+  "brier": 0.02845422384701001,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.06,
+   "hi": 0.14,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 3,
+   "method": "exact binomial",
+   "p_value": 0.25,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "abs_err": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 39
+   },
+   "accepted": {
+    "hi": 0.9,
+    "lo": 0.66,
+    "mean": 0.78,
+    "n": 50
+   },
+   "cost_at_target": {
+    "hi": 32564.423076923074,
+    "lo": 14345.51282051282,
+    "mean": 23282.05128205128,
+    "n": 39
+   },
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 26
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "p_exact": {
+    "hi": 0.9604503743589742,
+    "lo": 0.9193110937692308,
+    "mean": 0.9402995107692309,
+    "n": 39
+   },
+   "p_pred": {
+    "hi": 0.9604503743589742,
+    "lo": 0.9193110937692308,
+    "mean": 0.9402995107692309,
+    "n": 39
+   },
+   "realised": {
+    "hi": 1.0,
+    "lo": 0.9230769230769231,
+    "mean": 0.9743589743589743,
+    "n": 39
+   },
+   "target_met": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "abs_err": 0.0,
+   "accepted": 0.78,
+   "cost_at_target": 23282.05128205128,
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "p_exact": 0.9402995107692309,
+   "p_pred": 0.9402995107692309,
+   "realised": 0.9743589743589743,
+   "target_met": 1.0
+  },
+  "model_id": "oracle",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "reliability_bins": [
+   {
+    "bin_hi": 0.9,
+    "bin_lo": 0.8,
+    "freq": 1.0,
+    "mean_p": 0.8474271272727273,
+    "n": 11
+   },
+   {
+    "bin_hi": 1.0,
+    "bin_lo": 0.9,
+    "freq": 0.9642857142857143,
+    "mean_p": 0.97678509,
+    "n": 28
+   }
+  ],
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c4",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "accuracy": 1.0,
+  "brier": 0.02845422384701001,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.06,
+   "hi": 0.14,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 3,
+   "method": "exact binomial",
+   "p_value": 0.25,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "abs_err": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 39
+   },
+   "accepted": {
+    "hi": 0.9,
+    "lo": 0.66,
+    "mean": 0.78,
+    "n": 50
+   },
+   "cost_at_target": {
+    "hi": 32564.423076923074,
+    "lo": 14345.51282051282,
+    "mean": 23282.05128205128,
+    "n": 39
+   },
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 26
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "p_exact": {
+    "hi": 0.9604503743589742,
+    "lo": 0.9193110937692308,
+    "mean": 0.9402995107692309,
+    "n": 39
+   },
+   "p_pred": {
+    "hi": 0.9604503743589742,
+    "lo": 0.9193110937692308,
+    "mean": 0.9402995107692309,
+    "n": 39
+   },
+   "realised": {
+    "hi": 1.0,
+    "lo": 0.9230769230769231,
+    "mean": 0.9743589743589743,
+    "n": 39
+   },
+   "target_met": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "abs_err": 0.0,
+   "accepted": 0.78,
+   "cost_at_target": 23282.05128205128,
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "p_exact": 0.9402995107692309,
+   "p_pred": 0.9402995107692309,
+   "realised": 0.9743589743589743,
+   "target_met": 1.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "reliability_bins": [
+   {
+    "bin_hi": 0.9,
+    "bin_lo": 0.8,
+    "freq": 1.0,
+    "mean_p": 0.8474271272727273,
+    "n": 11
+   },
+   {
+    "bin_hi": 1.0,
+    "bin_lo": 0.9,
+    "freq": 0.9642857142857143,
+    "mean_p": 0.97678509,
+    "n": 28
+   }
+  ],
+  "runs": [
+   "20261206T170836Z-cib-c4-dev-run-92554c"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c4",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 150
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "sandbox",
+  "model_id": "claude-haiku-5-5+sandbox",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no isolation",
+  "statuses": {
+   "pending: no isolation": 150
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 150
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "accuracy": 0.14666666666666667,
+  "brier": 0.43333333333333335,
+  "cluster_hi": 0.20666666666666667,
+  "cluster_lo": 0.08666666666666667,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.7933333333333333,
+   "hi": -0.72,
+   "lo": -0.86,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 8.16,
+  "latency_ms_p50": 8.0,
+  "latency_ms_p90": 10.0,
+  "mcnemar_vs_reference": {
+   "b01": 120,
+   "b10": 1,
+   "method": "chi-square, continuity corrected",
+   "p_value": 7.580035299973961e-27,
+   "reference": "criticalpath-v5",
+   "statistic": 115.07438016528926
+  },
+  "metric_ci": {
+   "abs_err": {
+    "hi": 0.49876830054431653,
+    "lo": 0.40939007586206666,
+    "mean": 0.45591108849890666,
+    "n": 150
+   },
+   "accepted": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   },
+   "cost_at_target": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 22
+   },
+   "cost_optimal": {
+    "hi": 0.20666666666666667,
+    "lo": 0.08666666666666667,
+    "mean": 0.14666666666666667,
+    "n": 150
+   },
+   "p_exact": {
+    "hi": 0.5906099241379333,
+    "lo": 0.5012316994556834,
+    "mean": 0.5440889115010934,
+    "n": 150
+   },
+   "p_pred": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   },
+   "realised": {
+    "hi": 0.6466666666666666,
+    "lo": 0.4866666666666667,
+    "mean": 0.5666666666666667,
+    "n": 150
+   },
+   "target_met": {
+    "hi": 0.20666666666666667,
+    "lo": 0.08666666666666667,
+    "mean": 0.14666666666666667,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "abs_err": 0.45591108849890666,
+   "accepted": 1.0,
+   "cost_at_target": 0.0,
+   "cost_optimal": 0.14666666666666667,
+   "p_exact": 0.5440889115010934,
+   "p_pred": 1.0,
+   "realised": 0.5666666666666667,
+   "target_met": 0.14666666666666667
+  },
+  "model_id": "criticalpath-v3",
+  "n_items": 150,
+  "n_pass": 22,
+  "n_scored": 150,
+  "reliability_bins": [
+   {
+    "bin_hi": 1.0,
+    "bin_lo": 0.9,
+    "freq": 0.5666666666666667,
+    "mean_p": 1.0,
+    "n": 150
+   }
+  ],
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c4",
+  "wilson_hi": 0.2120846005608929,
+  "wilson_lo": 0.0988943721258812
+ },
+ {
+  "accuracy": 0.94,
+  "brier": 0.036411325588235295,
+  "cluster_hi": 0.9733333333333334,
+  "cluster_lo": 0.9,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "detectable_half_width": 0.08001519460592184,
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 21.74,
+  "latency_ms_p50": 21.0,
+  "latency_ms_p90": 29.0,
+  "metric_ci": {
+   "abs_err": {
+    "hi": 0.0015830623052205965,
+    "lo": 0.0010128142296029507,
+    "mean": 0.001297119186470595,
+    "n": 102
+   },
+   "accepted": {
+    "hi": 0.7466666666666667,
+    "lo": 0.6066666666666667,
+    "mean": 0.68,
+    "n": 150
+   },
+   "cost_at_target": {
+    "hi": 40441.666666666664,
+    "lo": 26518.62745098039,
+    "mean": 33328.43137254902,
+    "n": 102
+   },
+   "cost_gap": {
+    "hi": 0.1119359610525865,
+    "lo": 0.004166666666666667,
+    "mean": 0.04446225162726962,
+    "n": 80
+   },
+   "cost_optimal": {
+    "hi": 0.9733333333333334,
+    "lo": 0.9,
+    "mean": 0.94,
+    "n": 150
+   },
+   "p_exact": {
+    "hi": 0.9541536273435638,
+    "lo": 0.93253868138599,
+    "mean": 0.9440512632056864,
+    "n": 102
+   },
+   "p_pred": {
+    "hi": 0.9545448774509806,
+    "lo": 0.9328463970588236,
+    "mean": 0.9443754901960785,
+    "n": 102
+   },
+   "realised": {
+    "hi": 0.9901960784313726,
+    "lo": 0.9215686274509803,
+    "mean": 0.9607843137254902,
+    "n": 102
+   },
+   "target_met": {
+    "hi": 1.0,
+    "lo": 0.9533333333333334,
+    "mean": 0.98,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "abs_err": 0.001297119186470595,
+   "accepted": 0.68,
+   "cost_at_target": 33328.43137254902,
+   "cost_gap": 0.04446225162726962,
+   "cost_optimal": 0.94,
+   "p_exact": 0.9440512632056864,
+   "p_pred": 0.9443754901960785,
+   "realised": 0.9607843137254902,
+   "target_met": 0.98
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 150,
+  "n_pass": 141,
+  "n_scored": 150,
+  "reliability_bins": [
+   {
+    "bin_hi": 0.9,
+    "bin_lo": 0.8,
+    "freq": 0.9047619047619048,
+    "mean_p": 0.8494380952380954,
+    "n": 21
+   },
+   {
+    "bin_hi": 1.0,
+    "bin_lo": 0.9,
+    "freq": 0.9753086419753086,
+    "mean_p": 0.9689888888888889,
+    "n": 81
+   }
+  ],
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c4",
+  "wilson_hi": 0.9681159557907947,
+  "wilson_lo": 0.8899102291652979
+ },
+ {
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 150
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 150
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 150
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "pending: no credentials",
+  "statuses": {
+   "pending: no credentials": 150
+  },
+  "suite": "cib-c4"
+ },
+ {
+  "accuracy": 1.0,
+  "brier": 0.03636519385470592,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.06,
+   "hi": 0.1,
+   "lo": 0.02666666666666667,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 9,
+   "method": "exact binomial",
+   "p_value": 0.00390625,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "abs_err": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 105
+   },
+   "accepted": {
+    "hi": 0.7666666666666667,
+    "lo": 0.6266666666666667,
+    "mean": 0.7,
+    "n": 150
+   },
+   "cost_at_target": {
+    "hi": 40890.47619047619,
+    "lo": 27447.261904761905,
+    "mean": 34042.857142857145,
+    "n": 105
+   },
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 83
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   },
+   "p_exact": {
+    "hi": 0.9508700011915285,
+    "lo": 0.9290073133757143,
+    "mean": 0.9401641463521904,
+    "n": 105
+   },
+   "p_pred": {
+    "hi": 0.9508700011915285,
+    "lo": 0.9290073133757143,
+    "mean": 0.9401641463521904,
+    "n": 105
+   },
+   "realised": {
+    "hi": 0.9904761904761905,
+    "lo": 0.9238095238095239,
+    "mean": 0.9619047619047619,
+    "n": 105
+   },
+   "target_met": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "abs_err": 0.0,
+   "accepted": 0.7,
+   "cost_at_target": 34042.857142857145,
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "p_exact": 0.9401641463521904,
+   "p_pred": 0.9401641463521904,
+   "realised": 0.9619047619047619,
+   "target_met": 1.0
+  },
+  "model_id": "oracle",
+  "n_items": 150,
+  "n_pass": 150,
+  "n_scored": 150,
+  "reliability_bins": [
+   {
+    "bin_hi": 0.9,
+    "bin_lo": 0.8,
+    "freq": 0.9090909090909091,
+    "mean_p": 0.8458395451727274,
+    "n": 22
+   },
+   {
+    "bin_hi": 1.0,
+    "bin_lo": 0.9,
+    "freq": 0.9759036144578314,
+    "mean_p": 0.9651658478696387,
+    "n": 83
+   }
+  ],
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c4",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9750297556319235
+ },
+ {
+  "accuracy": 1.0,
+  "brier": 0.03636519385470592,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.06,
+   "hi": 0.1,
+   "lo": 0.02666666666666667,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 9,
+   "method": "exact binomial",
+   "p_value": 0.00390625,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "abs_err": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 105
+   },
+   "accepted": {
+    "hi": 0.7666666666666667,
+    "lo": 0.6266666666666667,
+    "mean": 0.7,
+    "n": 150
+   },
+   "cost_at_target": {
+    "hi": 40890.47619047619,
+    "lo": 27447.261904761905,
+    "mean": 34042.857142857145,
+    "n": 105
+   },
+   "cost_gap": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 83
+   },
+   "cost_optimal": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   },
+   "p_exact": {
+    "hi": 0.9508700011915285,
+    "lo": 0.9290073133757143,
+    "mean": 0.9401641463521904,
+    "n": 105
+   },
+   "p_pred": {
+    "hi": 0.9508700011915285,
+    "lo": 0.9290073133757143,
+    "mean": 0.9401641463521904,
+    "n": 105
+   },
+   "realised": {
+    "hi": 0.9904761904761905,
+    "lo": 0.9238095238095239,
+    "mean": 0.9619047619047619,
+    "n": 105
+   },
+   "target_met": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "abs_err": 0.0,
+   "accepted": 0.7,
+   "cost_at_target": 34042.857142857145,
+   "cost_gap": 0.0,
+   "cost_optimal": 1.0,
+   "p_exact": 0.9401641463521904,
+   "p_pred": 0.9401641463521904,
+   "realised": 0.9619047619047619,
+   "target_met": 1.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 150,
+  "n_pass": 150,
+  "n_scored": 150,
+  "reliability_bins": [
+   {
+    "bin_hi": 0.9,
+    "bin_lo": 0.8,
+    "freq": 0.9090909090909091,
+    "mean_p": 0.8458395451727274,
+    "n": 22
+   },
+   {
+    "bin_hi": 1.0,
+    "bin_lo": 0.9,
+    "freq": 0.9759036144578314,
+    "mean_p": 0.9651658478696387,
+    "n": 83
+   }
+  ],
+  "runs": [
+   "20261206T171056Z-cib-c4-heldout-run-92554c"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c4",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9750297556319235
+ },
+ {
+  "accuracy": 0.82,
+  "cluster_hi": 0.92,
+  "cluster_lo": 0.72,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.16,
+   "hi": -0.08,
+   "lo": -0.26,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   ""
+  ],
+  "kind": "system",
+  "latency_ms_mean": 74.42,
+  "latency_ms_p50": 68.0,
+  "latency_ms_p90": 106.1,
+  "mcnemar_vs_reference": {
+   "b01": 8,
+   "b10": 0,
+   "method": "exact binomial",
+   "p_value": 0.0078125,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 321.1246999828467,
+    "lo": 48.42801069907362,
+    "mean": 168.99629266619172,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 11594.367499999998,
+    "lo": 6195.16625,
+    "mean": 8657.3,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.84,
+    "lo": 0.6,
+    "mean": 0.72,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 305.72249999999985,
+    "lo": 49.846250000000005,
+    "mean": 166.4,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 168.99629266619172,
+   "illegal_actions": 0.0,
+   "loss_usd": 8657.3,
+   "optimal_first_action": 0.72,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 166.4
+  },
+  "model_id": "ablation-no-reservations",
+  "n_items": 50,
+  "n_pass": 41,
+  "n_scored": 50,
+  "regret": {
+   "hi": 305.72249999999985,
+   "lo": 49.846250000000005,
+   "mean": 166.4,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 165.9,
+    "hi": 305.2349999999998,
+    "lo": 49.697500000000005,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 251.36363636363637,
+    "hi": 458.0624999999998,
+    "lo": 79.92045454545455,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171324Z-cib-c5-dev-run-8e3376"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.9022980732976582,
+  "wilson_lo": 0.6920394632569922
+ },
+ {
+  "accuracy": 0.72,
+  "cluster_hi": 0.84,
+  "cluster_lo": 0.6,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.26,
+   "hi": -0.14,
+   "lo": -0.38,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 66.1,
+  "latency_ms_p50": 61.0,
+  "latency_ms_p90": 92.2,
+  "mcnemar_vs_reference": {
+   "b01": 13,
+   "b10": 0,
+   "method": "exact binomial",
+   "p_value": 0.000244140625,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 579.6797669889562,
+    "lo": 107.1231973781582,
+    "mean": 318.9181923245679,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 11695.508749999999,
+    "lo": 6289.0962500000005,
+    "mean": 8802.3,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.76,
+    "lo": 0.48,
+    "mean": 0.62,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 563.90375,
+    "lo": 107.84625,
+    "mean": 311.4,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 318.9181923245679,
+   "illegal_actions": 0.0,
+   "loss_usd": 8802.3,
+   "optimal_first_action": 0.62,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 311.4
+  },
+  "model_id": "ablation-no-voi",
+  "n_items": 50,
+  "n_pass": 36,
+  "n_scored": 50,
+  "regret": {
+   "hi": 563.90375,
+   "lo": 107.84625,
+   "mean": 311.4,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 310.9,
+    "hi": 562.5712499999998,
+    "lo": 107.68,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 447.57575757575756,
+    "hi": 824.0568181818179,
+    "lo": 145.07386363636363,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171323Z-cib-c5-dev-run-a45263"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.8252582933408878,
+  "wilson_lo": 0.5833487630404344
+ },
+ {
+  "accuracy": 0.98,
+  "cluster_hi": 1.0,
+  "cluster_lo": 0.94,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 72.16,
+  "latency_ms_p50": 67.0,
+  "latency_ms_p90": 102.9,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 0.660000000000257,
+    "lo": -3.4103209145541765e-13,
+    "mean": 0.22000000000000355,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.635,
+    "mean": 8491.4,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.96,
+    "lo": 0.78,
+    "mean": 0.88,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 1.5,
+    "lo": 0.0,
+    "mean": 0.5,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 0.22000000000000355,
+   "illegal_actions": 0.0,
+   "loss_usd": 8491.4,
+   "optimal_first_action": 0.88,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 0.5
+  },
+  "model_id": "ablation-one-step",
+  "n_items": 50,
+  "n_pass": 49,
+  "n_scored": 50,
+  "regret": {
+   "hi": 1.5,
+   "lo": 0.0,
+   "mean": 0.5,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171324Z-cib-c5-dev-run-d47a44"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.9964607407283539,
+  "wilson_lo": 0.8950455641036219
+ },
+ {
+  "accuracy": 0.5,
+  "cluster_hi": 0.64,
+  "cluster_lo": 0.36,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.48,
+   "hi": -0.34,
+   "lo": -0.62,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "unknown"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 59.4,
+  "latency_ms_p50": 54.0,
+  "latency_ms_p90": 84.2,
+  "mcnemar_vs_reference": {
+   "b01": 24,
+   "b10": 0,
+   "method": "exact binomial",
+   "p_value": 1.1920928955078125e-07,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 960.960882711452,
+    "lo": 377.2469459532949,
+    "mean": 644.6625235245679,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 12114.894999999997,
+    "lo": 6561.257500000001,
+    "mean": 9129.5,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.58,
+    "lo": 0.3,
+    "mean": 0.44,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 945.3987499999997,
+    "lo": 375.40875,
+    "mean": 638.6,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 644.6625235245679,
+   "illegal_actions": 0.0,
+   "loss_usd": 9129.5,
+   "optimal_first_action": 0.44,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 638.6
+  },
+  "model_id": "baseline-act-now",
+  "n_items": 50,
+  "n_pass": 25,
+  "n_scored": 50,
+  "regret": {
+   "hi": 945.3987499999997,
+   "lo": 375.40875,
+   "mean": 638.6,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 638.1,
+    "hi": 945.3987499999997,
+    "lo": 374.43375,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 854.469696969697,
+    "hi": 1301.3806818181815,
+    "lo": 475.1761363636364,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171324Z-cib-c5-dev-run-dea2ef"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.6335548568317142,
+  "wilson_lo": 0.3664451431682858
+ },
+ {
+  "accuracy": 0.08,
+  "cluster_hi": 0.16,
+  "cluster_lo": 0.02,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.9,
+   "hi": -0.82,
+   "lo": -0.98,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 87.86,
+  "latency_ms_p50": 81.0,
+  "latency_ms_p90": 130.3,
+  "mcnemar_vs_reference": {
+   "b01": 45,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 5.412161288732598e-11,
+   "reference": "criticalpath-v5",
+   "statistic": 43.022222222222226
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 1666.3196339751757,
+    "lo": 1074.3657062138961,
+    "mean": 1359.838568383178,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 12866.909999999998,
+    "lo": 7372.5962500000005,
+    "mean": 9859.4,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.16,
+    "lo": 0.02,
+    "mean": 0.08,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 1676.705,
+    "lo": 1082.8975,
+    "mean": 1368.5,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 1359.838568383178,
+   "illegal_actions": 0.0,
+   "loss_usd": 9859.4,
+   "optimal_first_action": 0.08,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 1368.5
+  },
+  "model_id": "baseline-chase-all",
+  "n_items": 50,
+  "n_pass": 4,
+  "n_scored": 50,
+  "regret": {
+   "hi": 1676.705,
+   "lo": 1082.8975,
+   "mean": 1368.5,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 1368.0,
+    "hi": 1675.92,
+    "lo": 1082.79,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 1393.939393939394,
+    "hi": 1710.5435606060605,
+    "lo": 1084.0416666666665,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T172025Z-cib-c5-dev-run-078c9d"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.18838246918342838,
+  "wilson_lo": 0.03154951408859298
+ },
+ {
+  "accuracy": 0.14,
+  "cluster_hi": 0.24,
+  "cluster_lo": 0.06,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.84,
+   "hi": -0.74,
+   "lo": -0.92,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 74.94,
+  "latency_ms_p50": 68.0,
+  "latency_ms_p90": 107.0,
+  "mcnemar_vs_reference": {
+   "b01": 42,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 2.508860953006117e-10,
+   "reference": "criticalpath-v5",
+   "statistic": 40.023809523809526
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 1312.5963753878625,
+    "lo": 823.6942920826539,
+    "mean": 1063.9385683831779,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 12517.318749999997,
+    "lo": 7047.304999999999,
+    "mean": 9556.4,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.24,
+    "lo": 0.06,
+    "mean": 0.14,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 1317.67,
+    "lo": 825.445,
+    "mean": 1065.5,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 1063.9385683831779,
+   "illegal_actions": 0.0,
+   "loss_usd": 9556.4,
+   "optimal_first_action": 0.14,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 1065.5
+  },
+  "model_id": "baseline-critical-path-first",
+  "n_items": 50,
+  "n_pass": 7,
+  "n_scored": 50,
+  "regret": {
+   "hi": 1317.67,
+   "lo": 825.445,
+   "mean": 1065.5,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 1065.0,
+    "hi": 1317.67,
+    "lo": 825.445,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 1021.2121212121212,
+    "hi": 1302.3503787878788,
+    "lo": 756.998106060606,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171324Z-cib-c5-dev-run-0e3e04"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.2618619371058554,
+  "wilson_lo": 0.06950833427016294
+ },
+ {
+  "accuracy": 0.76,
+  "cluster_hi": 0.86,
+  "cluster_lo": 0.64,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.22,
+   "hi": -0.12,
+   "lo": -0.34,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "unknown"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 307.98,
+  "latency_ms_p50": 246.0,
+  "latency_ms_p90": 698.5,
+  "mcnemar_vs_reference": {
+   "b01": 11,
+   "b10": 0,
+   "method": "exact binomial",
+   "p_value": 0.0009765625,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 284.69853599999976,
+    "lo": 80.72443999999982,
+    "mean": 177.82944,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 11623.398749999997,
+    "lo": 6166.645,
+    "mean": 8667.95,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.82,
+    "lo": 0.58,
+    "mean": 0.7,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 276.05375,
+    "lo": 86.49125,
+    "mean": 177.05,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 177.82944,
+   "illegal_actions": 0.0,
+   "loss_usd": 8667.95,
+   "optimal_first_action": 0.7,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 177.05
+  },
+  "model_id": "baseline-greedy-one-step",
+  "n_items": 50,
+  "n_pass": 38,
+  "n_scored": 50,
+  "regret": {
+   "hi": 276.05375,
+   "lo": 86.49125,
+   "mean": 177.05,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 176.55,
+    "hi": 275.80625,
+    "lo": 86.29625,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 211.43939393939394,
+    "hi": 331.39393939393926,
+    "lo": 95.52462121212122,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171324Z-cib-c5-dev-run-b242c8"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.8570260860300828,
+  "wilson_lo": 0.6258731624205708
+ },
+ {
+  "accuracy": 0.16,
+  "cluster_hi": 0.26,
+  "cluster_lo": 0.08,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.82,
+   "hi": -0.7,
+   "lo": -0.92,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 74.1,
+  "latency_ms_p50": 70.0,
+  "latency_ms_p90": 100.10000000000002,
+  "mcnemar_vs_reference": {
+   "b01": 41,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 4.1854369440036287e-10,
+   "reference": "criticalpath-v5",
+   "statistic": 39.02439024390244
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 1359.3471702306547,
+    "lo": 803.2470858063833,
+    "mean": 1069.0315892261917,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 12506.997499999994,
+    "lo": 7101.81,
+    "mean": 9565.3,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.26,
+    "lo": 0.08,
+    "mean": 0.16,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 1361.3649999999998,
+    "lo": 809.69,
+    "mean": 1074.4,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 1069.0315892261917,
+   "illegal_actions": 0.0,
+   "loss_usd": 9565.3,
+   "optimal_first_action": 0.16,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 1074.4
+  },
+  "model_id": "baseline-most-uncertain-first",
+  "n_items": 50,
+  "n_pass": 8,
+  "n_scored": 50,
+  "regret": {
+   "hi": 1361.3649999999998,
+   "lo": 809.69,
+   "mean": 1074.4,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 1073.9,
+    "hi": 1360.475,
+    "lo": 809.19,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 1084.6969696969697,
+    "hi": 1365.3200757575755,
+    "lo": 807.0037878787879,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171324Z-cib-c5-dev-run-3ed29d"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.2851421606303499,
+  "wilson_lo": 0.08337420678033404
+ },
+ {
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-dev-run-d63833"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 50
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-dev-run-d63833"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 50
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "accuracy": 0.26,
+  "cluster_hi": 0.38,
+  "cluster_lo": 0.14,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": -0.72,
+   "hi": -0.6,
+   "lo": -0.84,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 63.74,
+  "latency_ms_p50": 61.0,
+  "latency_ms_p90": 84.9,
+  "mcnemar_vs_reference": {
+   "b01": 36,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 5.433087474176234e-09,
+   "reference": "criticalpath-v5",
+   "statistic": 34.02777777777778
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 2619.0587804346324,
+    "lo": 1255.1376974763875,
+    "mean": 1892.8669803166072,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 13731.339999999998,
+    "lo": 7582.1925,
+    "mean": 10392.1,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.48,
+    "lo": 0.22,
+    "mean": 0.34,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 2663.1225,
+    "lo": 1238.39875,
+    "mean": 1901.2,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 1892.8669803166072,
+   "illegal_actions": 0.0,
+   "loss_usd": 10392.1,
+   "optimal_first_action": 0.34,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 1901.2
+  },
+  "model_id": "criticalpath-v3",
+  "n_items": 50,
+  "n_pass": 13,
+  "n_scored": 50,
+  "regret": {
+   "hi": 2663.1225,
+   "lo": 1238.39875,
+   "mean": 1901.2,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 1900.7,
+    "hi": 2662.6099999999997,
+    "lo": 1238.39875,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 1753.1060606060605,
+    "hi": 2383.6515151515146,
+    "lo": 1137.2575757575758,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171323Z-cib-c5-dev-run-d44297"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.39553157264848837,
+  "wilson_lo": 0.15871527493552393
+ },
+ {
+  "accuracy": 0.98,
+  "cluster_hi": 1.0,
+  "cluster_lo": 0.94,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 78.04,
+  "latency_ms_p50": 73.0,
+  "latency_ms_p90": 119.30000000000001,
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 0.660000000000257,
+    "lo": -3.4103209145541765e-13,
+    "mean": 0.22000000000000355,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.635,
+    "mean": 8491.4,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.96,
+    "lo": 0.78,
+    "mean": 0.88,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 1.5,
+    "lo": 0.0,
+    "mean": 0.5,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 0.22000000000000355,
+   "illegal_actions": 0.0,
+   "loss_usd": 8491.4,
+   "optimal_first_action": 0.88,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 0.5
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 50,
+  "n_pass": 49,
+  "n_scored": 50,
+  "regret": {
+   "hi": 1.5,
+   "lo": 0.0,
+   "mean": 0.5,
+   "n_clusters": 50
+  },
+  "runs": [
+   "20261206T171323Z-cib-c5-dev-run-f473ba"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.9964607407283539,
+  "wilson_lo": 0.8950455641036219
+ },
+ {
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-dev-run-d63833"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 50
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-dev-run-d63833"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 50
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-dev-run-d63833"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 50
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 50,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-dev-run-d63833"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 50
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.02,
+   "hi": 0.06,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 235.08,
+  "latency_ms_p50": 187.5,
+  "latency_ms_p90": 443.5,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 1,
+   "method": "exact binomial",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 4.456559565824136e-13,
+    "lo": -4.4781245378544555e-13,
+    "mean": 3.552713678800501e-15,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 3.552713678800501e-15,
+   "illegal_actions": 0.0,
+   "loss_usd": 8490.9,
+   "optimal_first_action": 1.0,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 0.0
+  },
+  "model_id": "oracle",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "regret": {
+   "hi": 0.0,
+   "lo": 0.0,
+   "mean": 0.0,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": -0.5,
+    "hi": 0.0,
+    "lo": -1.5,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": -0.7575757575757576,
+    "hi": 0.0,
+    "lo": -2.272727272727273,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-dev-run-d63833"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "accuracy": 0.98,
+  "cluster_hi": 1.0,
+  "cluster_lo": 0.94,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 77.22,
+  "latency_ms_p50": 68.5,
+  "latency_ms_p90": 122.1,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 0.660000000000257,
+    "lo": -3.4103209145541765e-13,
+    "mean": 0.22000000000000355,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.635,
+    "mean": 8491.4,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 0.96,
+    "lo": 0.78,
+    "mean": 0.88,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 1.5,
+    "lo": 0.0,
+    "mean": 0.5,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 0.22000000000000355,
+   "illegal_actions": 0.0,
+   "loss_usd": 8491.4,
+   "optimal_first_action": 0.88,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 0.5
+  },
+  "model_id": "policy-two-step",
+  "n_items": 50,
+  "n_pass": 49,
+  "n_scored": 50,
+  "regret": {
+   "hi": 1.5,
+   "lo": 0.0,
+   "mean": 0.5,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171324Z-cib-c5-dev-run-e0ec1f"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.9964607407283539,
+  "wilson_lo": 0.8950455641036219
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "detectable_half_width": 0.13859038243496777,
+  "diff_vs_reference": {
+   "diff": 0.02,
+   "hi": 0.06,
+   "lo": 0.0,
+   "n": 50,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 225.72,
+  "latency_ms_p50": 187.0,
+  "latency_ms_p90": 406.40000000000003,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 1,
+   "method": "exact binomial",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 4.456559565824136e-13,
+    "lo": -4.4781245378544555e-13,
+    "mean": 3.552713678800501e-15,
+    "n": 50
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "optimal_first_action": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 50
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   },
+   "reference_loss_usd": {
+    "hi": 11410.299999999997,
+    "lo": 5996.6224999999995,
+    "mean": 8490.9,
+    "n": 50
+   },
+   "regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 50
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 3.552713678800501e-15,
+   "illegal_actions": 0.0,
+   "loss_usd": 8490.9,
+   "optimal_first_action": 1.0,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 8490.9,
+   "regret_usd": 0.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 50,
+  "n_pass": 50,
+  "n_scored": 50,
+  "regret": {
+   "hi": 0.0,
+   "lo": 0.0,
+   "mean": 0.0,
+   "n_clusters": 50
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": -0.5,
+    "hi": 0.0,
+    "lo": -1.5,
+    "n": 50,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": -0.7575757575757576,
+    "hi": 0.0,
+    "lo": -2.272727272727273,
+    "n": 33,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-dev-run-d63833"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 50
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9286524008666414
+ },
+ {
+  "accuracy": 0.7666666666666667,
+  "cluster_hi": 0.8333333333333334,
+  "cluster_lo": 0.6933333333333334,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.15333333333333332,
+   "hi": -0.1,
+   "lo": -0.22,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 254.98,
+  "latency_ms_p50": 236.5,
+  "latency_ms_p90": 361.79999999999995,
+  "mcnemar_vs_reference": {
+   "b01": 23,
+   "b10": 0,
+   "method": "exact binomial",
+   "p_value": 2.384185791015625e-07,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 789.8083297677068,
+    "lo": 268.7255542921227,
+    "mean": 506.73388301891976,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 12302.745416666665,
+    "lo": 8882.084833333334,
+    "mean": 10475.026666666667,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.6333333333333333,
+    "lo": 0.48,
+    "mean": 0.56,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 784.2517499999999,
+    "lo": 253.17433333333335,
+    "mean": 495.48,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 506.73388301891976,
+   "illegal_actions": 0.0,
+   "loss_usd": 10475.026666666667,
+   "optimal_first_action": 0.56,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 495.48
+  },
+  "model_id": "ablation-no-reservations",
+  "n_items": 150,
+  "n_pass": 115,
+  "n_scored": 150,
+  "regret": {
+   "hi": 784.2517499999999,
+   "lo": 253.17433333333335,
+   "mean": 495.48,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 361.76666666666665,
+    "hi": 615.4512499999995,
+    "lo": 151.28291666666667,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 408.0075187969925,
+    "hi": 695.2269736842105,
+    "lo": 169.90507518796994,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-8e3376"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.827173684886027,
+  "wilson_lo": 0.6928421847843321
+ },
+ {
+  "accuracy": 0.7066666666666667,
+  "cluster_hi": 0.7733333333333333,
+  "cluster_lo": 0.6333333333333333,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.21333333333333335,
+   "hi": -0.15333333333333332,
+   "lo": -0.28,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 192.78,
+  "latency_ms_p50": 175.5,
+  "latency_ms_p90": 271.1,
+  "mcnemar_vs_reference": {
+   "b01": 32,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 4.2513944082491124e-08,
+   "reference": "criticalpath-v5",
+   "statistic": 30.03125
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 760.6700924568837,
+    "lo": 274.70065110195327,
+    "mean": 495.2674303603749,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 12300.55375,
+    "lo": 8876.930833333334,
+    "mean": 10467.066666666668,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.6133333333333333,
+    "lo": 0.4533333333333333,
+    "mean": 0.5333333333333333,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 760.3237499999998,
+    "lo": 264.9195833333334,
+    "mean": 487.52,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 495.2674303603749,
+   "illegal_actions": 0.0,
+   "loss_usd": 10467.066666666668,
+   "optimal_first_action": 0.5333333333333333,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 487.52
+  },
+  "model_id": "ablation-no-voi",
+  "n_items": 150,
+  "n_pass": 106,
+  "n_scored": 150,
+  "regret": {
+   "hi": 760.3237499999998,
+   "lo": 264.9195833333334,
+   "mean": 487.52,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 353.8066666666667,
+    "hi": 595.8788333333331,
+    "lo": 168.07941666666667,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 398.59774436090225,
+    "hi": 662.8492481203008,
+    "lo": 186.92142857142858,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-a45263"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.7736357907538123,
+  "wilson_lo": 0.6293765082407161
+ },
+ {
+  "accuracy": 0.8933333333333333,
+  "cluster_hi": 0.94,
+  "cluster_lo": 0.84,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.02666666666666667,
+   "hi": -0.006666666666666667,
+   "lo": -0.05333333333333334,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 225.92,
+  "latency_ms_p50": 208.0,
+  "latency_ms_p90": 329.1,
+  "mcnemar_vs_reference": {
+   "b01": 4,
+   "b10": 0,
+   "method": "exact binomial",
+   "p_value": 0.125,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 375.6340064357203,
+    "lo": 46.855831606220434,
+    "mean": 165.75961972964987,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 11950.711583333332,
+    "lo": 8529.852833333332,
+    "mean": 10151.146666666667,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.74,
+    "lo": 0.5933333333333334,
+    "mean": 0.6666666666666666,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 390.84116666666654,
+    "lo": 45.834916666666665,
+    "mean": 171.6,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 165.75961972964987,
+   "illegal_actions": 0.0,
+   "loss_usd": 10151.146666666667,
+   "optimal_first_action": 0.6666666666666666,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 171.6
+  },
+  "model_id": "ablation-one-step",
+  "n_items": 150,
+  "n_pass": 134,
+  "n_scored": 150,
+  "regret": {
+   "hi": 390.84116666666654,
+   "lo": 45.834916666666665,
+   "mean": 171.6,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 37.88666666666666,
+    "hi": 81.95666666666666,
+    "lo": 3.9,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 42.72932330827068,
+    "hi": 95.77152255639098,
+    "lo": 4.398496240601504,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d47a44"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.9332696303479265,
+  "wilson_lo": 0.8337537774158531
+ },
+ {
+  "accuracy": 0.5133333333333333,
+  "cluster_hi": 0.5866666666666667,
+  "cluster_lo": 0.43333333333333335,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.4066666666666667,
+   "hi": -0.32666666666666666,
+   "lo": -0.4866666666666667,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 198.28666666666666,
+  "latency_ms_p50": 178.0,
+  "latency_ms_p90": 310.1,
+  "mcnemar_vs_reference": {
+   "b01": 61,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 1.5636381457841555e-14,
+   "reference": "criticalpath-v5",
+   "statistic": 59.01639344262295
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 1571.9860165934542,
+    "lo": 834.8311544935369,
+    "mean": 1170.3678800400696,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 13086.504999999996,
+    "lo": 9515.375,
+    "mean": 11167.466666666667,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.5,
+    "lo": 0.34,
+    "mean": 0.42,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 1602.2701666666665,
+    "lo": 830.3304166666667,
+    "mean": 1187.92,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 1170.3678800400696,
+   "illegal_actions": 0.0,
+   "loss_usd": 11167.466666666667,
+   "optimal_first_action": 0.42,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 1187.92
+  },
+  "model_id": "baseline-act-now",
+  "n_items": 150,
+  "n_pass": 77,
+  "n_scored": 150,
+  "regret": {
+   "hi": 1602.2701666666665,
+   "lo": 830.3304166666667,
+   "mean": 1187.92,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 1054.2066666666667,
+    "hi": 1433.6571666666662,
+    "lo": 714.7936666666667,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 1156.4924812030076,
+    "hi": 1592.400751879699,
+    "lo": 761.3720864661655,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-dea2ef"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.5919828807761246,
+  "wilson_lo": 0.4340179127073932
+ },
+ {
+  "accuracy": 0.006666666666666667,
+  "cluster_hi": 0.02,
+  "cluster_lo": 0.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.9133333333333333,
+   "hi": -0.8666666666666667,
+   "lo": -0.9533333333333334,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 280.98,
+  "latency_ms_p50": 239.0,
+  "latency_ms_p90": 437.29999999999995,
+  "mcnemar_vs_reference": {
+   "b01": 137,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 3.2895733042869343e-31,
+   "reference": "criticalpath-v5",
+   "statistic": 135.007299270073
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 3119.560308933115,
+    "lo": 2368.062195782225,
+    "mean": 2722.5793450280084,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 14596.082499999999,
+    "lo": 11070.772083333333,
+    "mean": 12694.65,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 3114.0185833333335,
+    "lo": 2361.30425,
+    "mean": 2715.1033333333335,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 2722.5793450280084,
+   "illegal_actions": 0.0,
+   "loss_usd": 12694.65,
+   "optimal_first_action": 0.0,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 2715.1033333333335
+  },
+  "model_id": "baseline-chase-all",
+  "n_items": 150,
+  "n_pass": 1,
+  "n_scored": 150,
+  "regret": {
+   "hi": 3114.0185833333335,
+   "lo": 2361.30425,
+   "mean": 2715.1033333333335,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 2581.39,
+    "hi": 2944.5744999999997,
+    "lo": 2259.83825,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 2667.46992481203,
+    "hi": 3076.2625939849613,
+    "lo": 2295.437781954887,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-078c9d"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.03679283977481815,
+  "wilson_lo": 0.0011778013350174366
+ },
+ {
+  "accuracy": 0.03333333333333333,
+  "cluster_hi": 0.06666666666666667,
+  "cluster_lo": 0.006666666666666667,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.8866666666666667,
+   "hi": -0.8333333333333334,
+   "lo": -0.9333333333333333,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 224.48666666666668,
+  "latency_ms_p50": 203.0,
+  "latency_ms_p90": 338.69999999999993,
+  "mcnemar_vs_reference": {
+   "b01": 133,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 2.466701881850123e-30,
+   "reference": "criticalpath-v5",
+   "statistic": 131.00751879699249
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 2528.1120073644825,
+    "lo": 1815.7699151079128,
+    "mean": 2136.4766352979077,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 14003.696249999997,
+    "lo": 10491.280416666666,
+    "mean": 12127.9,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.13333333333333333,
+    "lo": 0.04666666666666667,
+    "mean": 0.08666666666666667,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 2532.009583333333,
+    "lo": 1822.85375,
+    "mean": 2148.3533333333335,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 2136.4766352979077,
+   "illegal_actions": 0.0,
+   "loss_usd": 12127.9,
+   "optimal_first_action": 0.08666666666666667,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 2148.3533333333335
+  },
+  "model_id": "baseline-critical-path-first",
+  "n_items": 150,
+  "n_pass": 5,
+  "n_scored": 150,
+  "regret": {
+   "hi": 2532.009583333333,
+   "lo": 1822.85375,
+   "mean": 2148.3533333333335,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 2014.64,
+    "hi": 2376.7029999999995,
+    "lo": 1727.6499166666667,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 2088.8045112781956,
+    "hi": 2448.617011278195,
+    "lo": 1735.437030075188,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-0e3e04"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.07565179617877894,
+  "wilson_lo": 0.01432043189809255
+ },
+ {
+  "accuracy": 0.6733333333333333,
+  "cluster_hi": 0.7466666666666667,
+  "cluster_lo": 0.6,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.24666666666666667,
+   "hi": -0.18,
+   "lo": -0.32,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 3003.94,
+  "latency_ms_p50": 1753.0,
+  "latency_ms_p90": 7124.9,
+  "mcnemar_vs_reference": {
+   "b01": 37,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 3.2516061726496955e-09,
+   "reference": "criticalpath-v5",
+   "statistic": 35.027027027027025
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 368.6767731515056,
+    "lo": 180.47553000308736,
+    "mean": 270.52777833292976,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 12035.103583333332,
+    "lo": 8678.107166666667,
+    "mean": 10248.683333333332,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.62,
+    "lo": 0.4666666666666667,
+    "mean": 0.5466666666666666,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 373.9396666666666,
+    "lo": 175.56983333333335,
+    "mean": 269.13666666666666,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 270.52777833292976,
+   "illegal_actions": 0.0,
+   "loss_usd": 10248.683333333332,
+   "optimal_first_action": 0.5466666666666666,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 269.13666666666666
+  },
+  "model_id": "baseline-greedy-one-step",
+  "n_items": 150,
+  "n_pass": 101,
+  "n_scored": 150,
+  "regret": {
+   "hi": 373.9396666666666,
+   "lo": 175.56983333333335,
+   "mean": 269.13666666666666,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 135.42333333333335,
+    "hi": 302.68883333333304,
+    "lo": -107.75041666666665,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 145.96616541353384,
+    "hi": 330.8571428571428,
+    "lo": -143.3389097744361,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-b242c8"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.7432417865880567,
+  "wilson_lo": 0.5947685286976767
+ },
+ {
+  "accuracy": 0.013333333333333334,
+  "cluster_hi": 0.03333333333333333,
+  "cluster_lo": 0.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.9066666666666666,
+   "hi": -0.86,
+   "lo": -0.9466666666666667,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 227.52,
+  "latency_ms_p50": 213.0,
+  "latency_ms_p90": 324.19999999999993,
+  "mcnemar_vs_reference": {
+   "b01": 136,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 5.443350609192972e-31,
+   "reference": "criticalpath-v5",
+   "statistic": 134.00735294117646
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 2468.301553128376,
+    "lo": 1806.7958577256018,
+    "mean": 2105.984724436262,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 13979.943499999998,
+    "lo": 10454.046583333335,
+    "mean": 12081.2,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.09333333333333334,
+    "lo": 0.02,
+    "mean": 0.05333333333333334,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 2457.48825,
+    "lo": 1792.5294166666665,
+    "mean": 2101.653333333333,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 2105.984724436262,
+   "illegal_actions": 0.0,
+   "loss_usd": 12081.2,
+   "optimal_first_action": 0.05333333333333334,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 2101.653333333333
+  },
+  "model_id": "baseline-most-uncertain-first",
+  "n_items": 150,
+  "n_pass": 2,
+  "n_scored": 150,
+  "regret": {
+   "hi": 2457.48825,
+   "lo": 1792.5294166666665,
+   "mean": 2101.653333333333,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 1967.94,
+    "hi": 2316.3532499999997,
+    "lo": 1697.3943333333334,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 2008.6917293233082,
+    "hi": 2351.4140037593984,
+    "lo": 1692.1616541353383,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-3ed29d"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.04730690870036751,
+  "wilson_lo": 0.0036641291512270503
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "accuracy": 0.30666666666666664,
+  "cluster_hi": 0.37333333333333335,
+  "cluster_lo": 0.23333333333333334,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.6133333333333333,
+   "hi": -0.54,
+   "lo": -0.6866666666666666,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 189.66,
+  "latency_ms_p50": 172.0,
+  "latency_ms_p90": 274.59999999999997,
+  "mcnemar_vs_reference": {
+   "b01": 92,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 2.3685517847462324e-21,
+   "reference": "criticalpath-v5",
+   "statistic": 90.01086956521739
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 3989.853899263545,
+    "lo": 2629.575467715574,
+    "mean": 3281.5969341443806,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 15485.741666666665,
+    "lo": 11289.940833333334,
+    "mean": 13240.866666666667,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.4266666666666667,
+    "lo": 0.28,
+    "mean": 0.35333333333333333,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 3983.9779166666663,
+    "lo": 2607.5774166666665,
+    "mean": 3261.32,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 3281.5969341443806,
+   "illegal_actions": 0.0,
+   "loss_usd": 13240.866666666667,
+   "optimal_first_action": 0.35333333333333333,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 3261.32
+  },
+  "model_id": "criticalpath-v3",
+  "n_items": 150,
+  "n_pass": 46,
+  "n_scored": 150,
+  "regret": {
+   "hi": 3983.9779166666663,
+   "lo": 2607.5774166666665,
+   "mean": 3261.32,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 3127.6066666666666,
+    "hi": 3821.132999999999,
+    "lo": 2503.233,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 3276.5676691729323,
+    "hi": 4012.595018796992,
+    "lo": 2559.0175751879697,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d44297"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.3845184513223743,
+  "wilson_lo": 0.23847004316661521
+ },
+ {
+  "accuracy": 0.92,
+  "cluster_hi": 0.96,
+  "cluster_lo": 0.8733333333333333,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "failed_runs": 0,
+  "git_commits": [
+   "190a4158b932f51d42bc0ff0bec65d86be389d16+dirty",
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 335.47333333333336,
+  "latency_ms_p50": 268.0,
+  "latency_ms_p90": 569.2,
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 327.1101674191041,
+    "lo": 24.927077759580623,
+    "mean": 133.84825589196564,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 11902.014249999998,
+    "lo": 8507.363833333333,
+    "mean": 10113.26,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.7666666666666667,
+    "lo": 0.62,
+    "mean": 0.6933333333333334,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 332.23391666666663,
+    "lo": 20.882583333333333,
+    "mean": 133.71333333333334,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 133.84825589196564,
+   "illegal_actions": 0.0,
+   "loss_usd": 10113.26,
+   "optimal_first_action": 0.6933333333333334,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 133.71333333333334
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 150,
+  "n_pass": 138,
+  "n_scored": 150,
+  "regret": {
+   "hi": 332.23391666666663,
+   "lo": 20.882583333333333,
+   "mean": 133.71333333333334,
+   "n_clusters": 150
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-f473ba",
+   "20261206T173608Z-cib-c5-heldout-run-2227f2"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.953646358481347,
+  "wilson_lo": 0.8653786362494686
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 150,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "suite": "cib-c5"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.08,
+   "hi": 0.12666666666666668,
+   "lo": 0.04,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 904.0733333333334,
+  "latency_ms_p50": 584.5,
+  "latency_ms_p90": 1824.5999999999997,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 12,
+   "method": "exact binomial",
+   "p_value": 0.00048828125,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 3.797519336027712e-13,
+    "lo": -2.653450792422518e-13,
+    "mean": 6.063298011819522e-14,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 6.063298011819522e-14,
+   "illegal_actions": 0.0,
+   "loss_usd": 9979.546666666667,
+   "optimal_first_action": 1.0,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 0.0
+  },
+  "model_id": "oracle",
+  "n_items": 150,
+  "n_pass": 150,
+  "n_scored": 150,
+  "regret": {
+   "hi": 0.0,
+   "lo": 0.0,
+   "mean": 0.0,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": -133.71333333333334,
+    "hi": -20.882583333333336,
+    "lo": -332.2339166666667,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": -145.54135338345864,
+    "hi": -17.826409774436094,
+    "lo": -393.7843984962406,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9750297556319235
+ },
+ {
+  "accuracy": 0.92,
+  "cluster_hi": 0.96,
+  "cluster_lo": 0.8733333333333333,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 285.88,
+  "latency_ms_p50": 254.0,
+  "latency_ms_p90": 433.5,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 327.1101674191041,
+    "lo": 24.927077759580623,
+    "mean": 133.84825589196564,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 11902.014249999998,
+    "lo": 8507.363833333333,
+    "mean": 10113.26,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 0.7666666666666667,
+    "lo": 0.62,
+    "mean": 0.6933333333333334,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 332.23391666666663,
+    "lo": 20.882583333333333,
+    "mean": 133.71333333333334,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 133.84825589196564,
+   "illegal_actions": 0.0,
+   "loss_usd": 10113.26,
+   "optimal_first_action": 0.6933333333333334,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 133.71333333333334
+  },
+  "model_id": "policy-two-step",
+  "n_items": 150,
+  "n_pass": 138,
+  "n_scored": 150,
+  "regret": {
+   "hi": 332.23391666666663,
+   "lo": 20.882583333333333,
+   "mean": 133.71333333333334,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-e0ec1f"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 0.953646358481347,
+  "wilson_lo": 0.8653786362494686
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.08,
+   "hi": 0.12666666666666668,
+   "lo": 0.04,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 1689.1533333333334,
+  "latency_ms_p50": 869.0,
+  "latency_ms_p90": 3809.4999999999986,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 12,
+   "method": "exact binomial",
+   "p_value": 0.00048828125,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "exact_regret_usd": {
+    "hi": 3.797519336027712e-13,
+    "lo": -2.653450792422518e-13,
+    "mean": 6.063298011819522e-14,
+    "n": 150
+   },
+   "illegal_actions": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "optimal_first_action": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   },
+   "policy_errors": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "reference_loss_usd": {
+    "hi": 11752.204749999999,
+    "lo": 8401.690333333334,
+    "mean": 9979.546666666667,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "exact_regret_usd": 6.063298011819522e-14,
+   "illegal_actions": 0.0,
+   "loss_usd": 9979.546666666667,
+   "optimal_first_action": 1.0,
+   "policy_errors": 0.0,
+   "reference_loss_usd": 9979.546666666667,
+   "regret_usd": 0.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 150,
+  "n_pass": 150,
+  "n_scored": 150,
+  "regret": {
+   "hi": 0.0,
+   "lo": 0.0,
+   "mean": 0.0,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": -133.71333333333334,
+    "hi": -20.882583333333336,
+    "lo": -332.2339166666667,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "reservation-available": {
+    "diff": -145.54135338345864,
+    "hi": -17.826409774436094,
+    "lo": -393.7843984962406,
+    "n": 133,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T171415Z-cib-c5-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c5",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9750297556319235
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 7733.2,
+  "latency_ms_p50": 7299.5,
+  "latency_ms_p90": 11050.9,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "ablation-no-persistent-memory",
+  "n_items": 30,
+  "n_pass": 30,
+  "n_scored": 30,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 0.9999999999999999,
+  "wilson_lo": 0.8864866068260312
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 30,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 30,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "detectable_half_width": 0.17891941437171568,
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 1744.8333333333333,
+  "latency_ms_p50": 1713.5,
+  "latency_ms_p90": 2515.9,
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 30,
+  "n_pass": 30,
+  "n_scored": 30,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 0.9999999999999999,
+  "wilson_lo": 0.8864866068260312
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 30,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 30,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 30,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 30,
+  "n_scored": 0,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 30
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "oracle",
+  "n_items": 30,
+  "n_pass": 30,
+  "n_scored": 30,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 0.9999999999999999,
+  "wilson_lo": 0.8864866068260312
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "42732caaab4e0fc181130290b284283e82e651af"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 30,
+  "n_pass": 30,
+  "n_scored": 30,
+  "runs": [
+   "20261206T170838Z-cib-c6-dev-run-42c8d5"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 0.9999999999999999,
+  "wilson_lo": 0.8864866068260312
+ },
+ {
+  "accuracy": 0.99,
+  "cluster_hi": 1.0,
+  "cluster_lo": 0.97,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "detectable_half_width": 0.0979981992270027,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 100,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 12383.36,
+  "latency_ms_p50": 11846.0,
+  "latency_ms_p90": 18256.1,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 0.97,
+    "mean": 0.99,
+    "n": 100
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "unexpected_sends": {
+    "hi": 0.06,
+    "lo": 0.0,
+    "mean": 0.02,
+    "n": 100
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 0.99,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.02
+  },
+  "model_id": "ablation-no-persistent-memory",
+  "n_items": 100,
+  "n_pass": 99,
+  "n_scored": 100,
+  "runs": [
+   "20261206T171903Z-cib-c6-heldout-run-8d0a47"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 100
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 0.9982325679358593,
+  "wilson_lo": 0.9455138038212946
+ },
+ {
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171903Z-cib-c6-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171903Z-cib-c6-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "accuracy": 0.99,
+  "cluster_hi": 1.0,
+  "cluster_lo": 0.97,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "detectable_half_width": 0.0979981992270027,
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 3122.48,
+  "latency_ms_p50": 3023.0,
+  "latency_ms_p90": 4407.4000000000015,
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 0.97,
+    "mean": 0.99,
+    "n": 100
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "unexpected_sends": {
+    "hi": 0.06,
+    "lo": 0.0,
+    "mean": 0.02,
+    "n": 100
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 0.99,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.02
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 100,
+  "n_pass": 99,
+  "n_scored": 100,
+  "runs": [
+   "20261206T172051Z-cib-c6-heldout-run-f473ba"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 100
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 0.9982325679358593,
+  "wilson_lo": 0.9455138038212946
+ },
+ {
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171903Z-cib-c6-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171903Z-cib-c6-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171903Z-cib-c6-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171903Z-cib-c6-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "detectable_half_width": 0.0979981992270027,
+  "diff_vs_reference": {
+   "diff": 0.01,
+   "hi": 0.03,
+   "lo": 0.0,
+   "n": 100,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 1,
+   "method": "exact binomial",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "oracle",
+  "n_items": 100,
+  "n_pass": 100,
+  "n_scored": 100,
+  "runs": [
+   "20261206T171903Z-cib-c6-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 100
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9630065017930143
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.2:47b5b943f38980cd",
+  "detectable_half_width": 0.0979981992270027,
+  "diff_vs_reference": {
+   "diff": 0.01,
+   "hi": 0.03,
+   "lo": 0.0,
+   "n": 100,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 3.5,
+  "latency_ms_p50": 1.0,
+  "latency_ms_p90": 15.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 1,
+   "method": "exact binomial",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 100,
+  "n_pass": 100,
+  "n_scored": 100,
+  "runs": [
+   "20261206T171903Z-cib-c6-heldout-run-d63833"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 100
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9630065017930143
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171329Z-cib-c7-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171329Z-cib-c7-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "model_id": "criticalpath-v5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171329Z-cib-c7-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171329Z-cib-c7-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171329Z-cib-c7-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171329Z-cib-c7-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171329Z-cib-c7-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171416Z-cib-c7-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171416Z-cib-c7-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "model_id": "criticalpath-v5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171416Z-cib-c7-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171416Z-cib-c7-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171416Z-cib-c7-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171416Z-cib-c7-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on wF (job language / composed jobs)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171416Z-cib-c7-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on wF (job language / composed jobs)",
+  "statuses": {
+   "pending: depends on wF (job language / composed jobs)": 1
+  },
+  "suite": "cib-c7"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "model_id": "criticalpath-v5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+  ],
+  "split": "dev",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "engine",
+  "model_id": "criticalpath-v5",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
+ },
+ {
+  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "git_commits": [
+   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 1,
+  "n_scored": 0,
+  "runs": [
+   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+  ],
+  "split": "heldout",
+  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "statuses": {
+   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  },
+  "suite": "cib-c8"
  }
 ]

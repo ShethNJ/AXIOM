@@ -1,0 +1,1494 @@
+{
+ "generator_version": "cib-gen-0.2",
+ "track": "c4",
+ "split": "dev",
+ "n": 50,
+ "config": {
+  "seed_base": 1000,
+  "track_offset": 1000000,
+  "n_acts": [
+   5,
+   7
+  ],
+  "p_two_preds": 0.3,
+  "n_uncertain": [
+   2,
+   3
+  ],
+  "n_outcomes": [
+   2,
+   3
+  ],
+  "n_factors": [
+   0,
+   1
+  ],
+  "n_levers": [
+   3,
+   5
+  ],
+  "targets": [
+   0.8,
+   0.9
+  ],
+  "required_offset": [
+   2,
+   16
+  ],
+  "phrasing": "A"
+ },
+ "seeds": [
+  1001000,
+  1001001,
+  1001002,
+  1001003,
+  1001004,
+  1001005,
+  1001006,
+  1001007,
+  1001008,
+  1001009,
+  1001010,
+  1001011,
+  1001012,
+  1001013,
+  1001014,
+  1001015,
+  1001016,
+  1001017,
+  1001018,
+  1001019,
+  1001020,
+  1001021,
+  1001022,
+  1001023,
+  1001024,
+  1001025,
+  1001026,
+  1001027,
+  1001028,
+  1001029,
+  1001030,
+  1001031,
+  1001032,
+  1001033,
+  1001034,
+  1001035,
+  1001036,
+  1001037,
+  1001038,
+  1001039,
+  1001040,
+  1001041,
+  1001042,
+  1001043,
+  1001044,
+  1001045,
+  1001046,
+  1001047,
+  1001048,
+  1001049
+ ],
+ "dataset_sha256": "bd8f43f89e09a6f5b65178b68d28b928f6379e9ca7f270b7a669bbc08f95d1b1",
+ "case_mix": {
+  "deterministic-plan-insufficient": 37,
+  "multi-lever-optimum": 12,
+  "no-feasible-recovery": 11,
+  "no-intervention-needed": 13,
+  "target-reachable": 39
+ },
+ "items": [
+  {
+   "item_id": "c4-dev-0000",
+   "seed": 1001000,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 8,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 10
+   }
+  },
+  {
+   "item_id": "c4-dev-0001",
+   "seed": 1001001,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 7,
+    "n_levers": 5,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 10
+   }
+  },
+  {
+   "item_id": "c4-dev-0002",
+   "seed": 1001002,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 4,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0003",
+   "seed": 1001003,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 8,
+    "n_levers": 5,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0004",
+   "seed": 1001004,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 5,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0005",
+   "seed": 1001005,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 7
+   }
+  },
+  {
+   "item_id": "c4-dev-0006",
+   "seed": 1001006,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0007",
+   "seed": 1001007,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 8,
+    "n_levers": 4,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0008",
+   "seed": 1001008,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 5,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0009",
+   "seed": 1001009,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 7,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 10
+   }
+  },
+  {
+   "item_id": "c4-dev-0010",
+   "seed": 1001010,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0011",
+   "seed": 1001011,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 7
+   }
+  },
+  {
+   "item_id": "c4-dev-0012",
+   "seed": 1001012,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0013",
+   "seed": 1001013,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0014",
+   "seed": 1001014,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0015",
+   "seed": 1001015,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 5,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 7
+   }
+  },
+  {
+   "item_id": "c4-dev-0016",
+   "seed": 1001016,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 4,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0017",
+   "seed": 1001017,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0018",
+   "seed": 1001018,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 9,
+    "n_levers": 5,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0019",
+   "seed": 1001019,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 4,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0020",
+   "seed": 1001020,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 4,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0021",
+   "seed": 1001021,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 7,
+    "n_levers": 4,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0022",
+   "seed": 1001022,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 5,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0023",
+   "seed": 1001023,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0024",
+   "seed": 1001024,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0025",
+   "seed": 1001025,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 7
+   }
+  },
+  {
+   "item_id": "c4-dev-0026",
+   "seed": 1001026,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0027",
+   "seed": 1001027,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 7
+   }
+  },
+  {
+   "item_id": "c4-dev-0028",
+   "seed": 1001028,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 8,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 10
+   }
+  },
+  {
+   "item_id": "c4-dev-0029",
+   "seed": 1001029,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 8,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 10
+   }
+  },
+  {
+   "item_id": "c4-dev-0030",
+   "seed": 1001030,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 9,
+    "n_levers": 5,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 10
+   }
+  },
+  {
+   "item_id": "c4-dev-0031",
+   "seed": 1001031,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 5,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0032",
+   "seed": 1001032,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0033",
+   "seed": 1001033,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 9,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 10
+   }
+  },
+  {
+   "item_id": "c4-dev-0034",
+   "seed": 1001034,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 9,
+    "n_levers": 4,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 10
+   }
+  },
+  {
+   "item_id": "c4-dev-0035",
+   "seed": 1001035,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 7
+   }
+  },
+  {
+   "item_id": "c4-dev-0036",
+   "seed": 1001036,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 5,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 7
+   }
+  },
+  {
+   "item_id": "c4-dev-0037",
+   "seed": 1001037,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 8,
+    "n_levers": 4,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 10
+   }
+  },
+  {
+   "item_id": "c4-dev-0038",
+   "seed": 1001038,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient",
+    "multi-lever-optimum"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0039",
+   "seed": 1001039,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0040",
+   "seed": 1001040,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 8,
+    "n_levers": 5,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0041",
+   "seed": 1001041,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 4,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0042",
+   "seed": 1001042,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 5,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0043",
+   "seed": 1001043,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 7,
+    "n_levers": 5,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0044",
+   "seed": 1001044,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 8,
+    "n_levers": 4,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0045",
+   "seed": 1001045,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 6,
+    "n_levers": 3,
+    "n_uncertain": 3,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  },
+  {
+   "item_id": "c4-dev-0046",
+   "seed": 1001046,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 8,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0047",
+   "seed": 1001047,
+   "tags": [
+    "target-reachable",
+    "no-intervention-needed"
+   ],
+   "complexity": {
+    "n_activities": 7,
+    "n_precedences": 9,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0048",
+   "seed": 1001048,
+   "tags": [
+    "target-reachable",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 6,
+    "n_precedences": 6,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 9
+   }
+  },
+  {
+   "item_id": "c4-dev-0049",
+   "seed": 1001049,
+   "tags": [
+    "no-feasible-recovery",
+    "deterministic-plan-insufficient"
+   ],
+   "complexity": {
+    "n_activities": 5,
+    "n_precedences": 5,
+    "n_levers": 3,
+    "n_uncertain": 2,
+    "n_questions": 0,
+    "n_documents": 8
+   }
+  }
+ ],
+ "files": {
+  "instances/c4/dev/c4-dev-0000/project.json": "c70804334c0bef8a76b464348a148cedc9616e9fea63aa7a353321f54263252e",
+  "instances/c4/dev/c4-dev-0000/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0000/docs/D-OWNER.txt": "6fb1a2233a63474ad081f62034ddb670fa00f53fbaac5485d864d5f91b3fdba1",
+  "instances/c4/dev/c4-dev-0000/docs/D-A01.txt": "005ea71ad614dc2e97d7bb63e83888901b7118c359a6e8e12e29f6eee69883e4",
+  "instances/c4/dev/c4-dev-0000/docs/D-A02.txt": "97f483b170216e1f82eaf9377b67bade289c23c4d2498c50d3a882f5987b247c",
+  "instances/c4/dev/c4-dev-0000/docs/D-A03.txt": "9a22ca875f2bf364d59665d733e8ff07cdd5217812d1fe8a8cd1cd3acaf8d5fb",
+  "instances/c4/dev/c4-dev-0000/docs/D-A04.txt": "47cddf50e0c38df76323f38df63f415303842e5abb1fdf9a966523b6d47a0e5c",
+  "instances/c4/dev/c4-dev-0000/docs/D-A05.txt": "7db68f96fa30c831bea9345719f58434d64431f3b61e0fde45406ece486d56f0",
+  "instances/c4/dev/c4-dev-0000/docs/D-A06.txt": "17474c807f1940423b41d0e60bb2fa2d57f07e8fdb580628b5a2d52e6f1735da",
+  "instances/c4/dev/c4-dev-0000/docs/D-A07.txt": "3cdd362733e44351377495e9bec6c9ad044f0275bb1865e64051f138f94ddc04",
+  "instances/c4/dev/c4-dev-0000/docs/D-RISK.txt": "f0a66100b10e3cc22fe778a0cd1166cc2019156987c67846386dd7a128b3d700",
+  "instances/c4/dev/c4-dev-0000/docs/D-OPTIONS.txt": "a2399fb3f752a23f0170e2c878ca6bac6577fb3dff1633e5a250adc24f1e10a8",
+  "answers/c4/dev/c4-dev-0000.json": "c1b4a24198996d79756a6ab49a042ed48f005f827b11db36882f3539157cee40",
+  "instances/c4/dev/c4-dev-0001/project.json": "dcbc35d69568b48e9620f663a3140e24477bdfc139f543a48f9bc698421df963",
+  "instances/c4/dev/c4-dev-0001/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0001/docs/D-OWNER.txt": "58a43cabfaa5a61a7120f23cc3aea38321a7e9cdc4f3a3c2d93eb7ee24a21289",
+  "instances/c4/dev/c4-dev-0001/docs/D-A01.txt": "6c9ecce301ebb483b6d6a025e908514f7a13b7b93cfed776cc49b0612674ad2c",
+  "instances/c4/dev/c4-dev-0001/docs/D-A02.txt": "ff863ff8b80c14a8340eb0fd2fe8e94f11d3546e03842bb4b18d42474dfdc5e7",
+  "instances/c4/dev/c4-dev-0001/docs/D-A03.txt": "109a62b274f24eb0ffbb3d35ce23438f9d47a7b38578a58697c99eeaf55073ce",
+  "instances/c4/dev/c4-dev-0001/docs/D-A04.txt": "046c5ac3023fe943bb9e668ee2f8ac142c1f5cd9e8ebb257d74ebfbcc3629c49",
+  "instances/c4/dev/c4-dev-0001/docs/D-A05.txt": "6ecf05c3a3c28d96ca8ce03324820b59b7d5e18992c97e2afbea33468be44e3e",
+  "instances/c4/dev/c4-dev-0001/docs/D-A06.txt": "5e20529ba57445d4811d31411bdde1ffe2687c18dea813d29e26d8738f153ceb",
+  "instances/c4/dev/c4-dev-0001/docs/D-A07.txt": "27f43f675a5e475717054279aefe3a7af021990254d7bc7b3a11fbc8e0f040a3",
+  "instances/c4/dev/c4-dev-0001/docs/D-RISK.txt": "34b006dcd9414104e2d6cde81e9331699233cca534ada5207ff6d8b60f687701",
+  "instances/c4/dev/c4-dev-0001/docs/D-OPTIONS.txt": "a54eec9f523ff9737cc6ef409fc0e87fce8d58103febb5601cd132a7393fd29a",
+  "answers/c4/dev/c4-dev-0001.json": "6fbede6852275591146c053bac9d3f19b9e685a28f3ee9bce9ff95cd30f0d868",
+  "instances/c4/dev/c4-dev-0002/project.json": "71ee990a9f4f8da9973f24f5cc229d7b2f5d8f113bd7edb40c812e475b0cd84a",
+  "instances/c4/dev/c4-dev-0002/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0002/docs/D-OWNER.txt": "6fbde38e6e1c7bb4451614d873ffaa0b7275c5ec7aa514e8394df49f1f4858ad",
+  "instances/c4/dev/c4-dev-0002/docs/D-A01.txt": "ebda277276b9b95305e1d7acdf786eed3fe13efb68b9a64118bcba8d1e2db000",
+  "instances/c4/dev/c4-dev-0002/docs/D-A02.txt": "e6199b5187430c89f508314859960bb663e4f64fcf9630337e483391c74fec08",
+  "instances/c4/dev/c4-dev-0002/docs/D-A03.txt": "d64270b83c72b20ef88c7b478fd2a2522461c6330e3ae7a08b1d827bd3eeab25",
+  "instances/c4/dev/c4-dev-0002/docs/D-A04.txt": "2369af2c297acca82dd23dde3c6b9938c32224a3bc1461fa2f3d49e9d682c283",
+  "instances/c4/dev/c4-dev-0002/docs/D-A05.txt": "8a1a04b36704198b1d0197eb5ccd122b951061c919f014c48ff83d617941e8ae",
+  "instances/c4/dev/c4-dev-0002/docs/D-RISK.txt": "a5a44f20242082ffce9d17e9498e8a596da4e9e14a2c3bdf5fe779aca2474b63",
+  "instances/c4/dev/c4-dev-0002/docs/D-OPTIONS.txt": "287c7c763e34444224262eb00766473bbbffa7cac2721deeb55c0b3f61f2e395",
+  "answers/c4/dev/c4-dev-0002.json": "6fae152cae586b2be5a53308a700f8a419272cb5c738bb6ec1560f1fc5db49e6",
+  "instances/c4/dev/c4-dev-0003/project.json": "fcbd170a66a0da39806ad82e5f94a0d2f2b979c7f2d97bd46b07f08762f1671b",
+  "instances/c4/dev/c4-dev-0003/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0003/docs/D-OWNER.txt": "6d80c37574aa94ad00c45b8ba3b26fd4a906f00ba1f0509b116a48ff997dfd39",
+  "instances/c4/dev/c4-dev-0003/docs/D-A01.txt": "76ebf11d02fcfdb89b909720c9cd68bfb93728f71a2a91f74fac50cf7a068776",
+  "instances/c4/dev/c4-dev-0003/docs/D-A02.txt": "08cb4f8e752c8265baa3789a6236420d5da7313e4e23eb63a7b87a562dc10f9c",
+  "instances/c4/dev/c4-dev-0003/docs/D-A03.txt": "e15589dc411a6748059146d4629060c8ae26cf074087941760bf7968271345e4",
+  "instances/c4/dev/c4-dev-0003/docs/D-A04.txt": "c94ba033cfed838b7d79b137bb5184f768a2cf74f457d5a6c95264687c9a8c7e",
+  "instances/c4/dev/c4-dev-0003/docs/D-A05.txt": "b6078b01e03131698988748d3522e7e85abb30a6dc329b12006389f154723a24",
+  "instances/c4/dev/c4-dev-0003/docs/D-A06.txt": "bb8b5abc2210c606a32f8bb421ee3a540d6ac5e9172008501867108dd457c2c2",
+  "instances/c4/dev/c4-dev-0003/docs/D-A07.txt": "21ceeed251671d131aabff5cfd229aae5d203f9f593fae3bef72c89084a1be44",
+  "instances/c4/dev/c4-dev-0003/docs/D-OPTIONS.txt": "1ea0c7ccf6a18667efa6bbe2b74ca48e9c56e0d41ec5725261309c6eb3c951f7",
+  "answers/c4/dev/c4-dev-0003.json": "997d089331d1f3a65fb14e81da5e4c60f2fd2fa04c7dd267b0ca76b2593382e2",
+  "instances/c4/dev/c4-dev-0004/project.json": "328b242835561d49d1fa361bf6e8562724dfbf6a900ff652bf866bc6b1fb1dca",
+  "instances/c4/dev/c4-dev-0004/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0004/docs/D-OWNER.txt": "a78a71a39b61ca69acceb88b3ff158b469cf0f365bcf076fc3bdd65ef54e5991",
+  "instances/c4/dev/c4-dev-0004/docs/D-A01.txt": "e577cc5e238c203e706cf71f00bb57356053ad73520bdefd6c7d89a32a94b5cc",
+  "instances/c4/dev/c4-dev-0004/docs/D-A02.txt": "e3476fde08ada1ae88cd990b6c8e40b2168d342efe8fcf39c46459dc9e1a3be3",
+  "instances/c4/dev/c4-dev-0004/docs/D-A03.txt": "0eb258bcf5be23efdf41de4a7c152dad18424748065c2b79332178f6cef13d29",
+  "instances/c4/dev/c4-dev-0004/docs/D-A04.txt": "373b7a2387dc26654161c9ada4514dc4f01795381dfc029a1af23719a0a6a536",
+  "instances/c4/dev/c4-dev-0004/docs/D-A05.txt": "7f7a9f17dbd87db37ecf05e20cf0b684b124c07243d1164307161c5efefcfacb",
+  "instances/c4/dev/c4-dev-0004/docs/D-A06.txt": "82060b5828362ba028768f388269c343fb28787fce98952cce091b1f40ca1692",
+  "instances/c4/dev/c4-dev-0004/docs/D-RISK.txt": "54024a5d059ac86662897cc821abbe94738a6c16faa19ccd644650d6c07a0190",
+  "instances/c4/dev/c4-dev-0004/docs/D-OPTIONS.txt": "57807428a40e21101912a84e063d310f67411b8156ce5016ca59e70b797328b7",
+  "answers/c4/dev/c4-dev-0004.json": "57629674d0ce7dfd9d554f29261738686f24c61b1b43a57254c12d9585e28a21",
+  "instances/c4/dev/c4-dev-0005/project.json": "f8f40550d12625a6a568e947f986e970a00f6dff74f9048c02ea3ed57ed52dbf",
+  "instances/c4/dev/c4-dev-0005/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0005/docs/D-OWNER.txt": "6d3c6fb1a62d0a85d34c150b9e79a2d69d09702b0fef50db07d93e1e27b9cbeb",
+  "instances/c4/dev/c4-dev-0005/docs/D-A01.txt": "171920b0eb4fd508c36a9e164a41d081f49e8db3c70c38c6e53656d84195f8e8",
+  "instances/c4/dev/c4-dev-0005/docs/D-A02.txt": "38a086e86335e42d3d5542cb8d0c26fc785b62dd4e01839a955da0ab38036de8",
+  "instances/c4/dev/c4-dev-0005/docs/D-A03.txt": "195c0ffc93376ae34105a8dcb486f6335a22562f654978eada7b3b4be4e6654c",
+  "instances/c4/dev/c4-dev-0005/docs/D-A04.txt": "93bec48b0b2bee27cfd6a63cd79c5b528c74ec2efdff853a044361a6d4034754",
+  "instances/c4/dev/c4-dev-0005/docs/D-A05.txt": "593ea43d0664b013ab5bfb74ebb7631bde5966dd8dd41cfb8c94beee77a7afe5",
+  "instances/c4/dev/c4-dev-0005/docs/D-OPTIONS.txt": "7c38a580dea7a243973852c7c35d24644a7c7687abdee3a23611767ecc1a91e5",
+  "answers/c4/dev/c4-dev-0005.json": "cadcd27cc88c227efe5f3953ea7621f66cd1c1fb74476538ec236e6b6d7e0990",
+  "instances/c4/dev/c4-dev-0006/project.json": "4c481286dea958742ab006a49d9ddb3caecb4b802940ef97d47bb6c4ad752b61",
+  "instances/c4/dev/c4-dev-0006/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0006/docs/D-OWNER.txt": "92dfec86c01395c89667ad6efaa9f4371a24165f393cd24a970c0a7bfe0d4f10",
+  "instances/c4/dev/c4-dev-0006/docs/D-A01.txt": "9ac870c751d74e4b3dda91d006ce9d6475e0fd19c7222d8af93cddc75fbaeb4b",
+  "instances/c4/dev/c4-dev-0006/docs/D-A02.txt": "bb044a39c8b25831c13c3310a543aadb7e630c0683b40b0e309d32132dc4e455",
+  "instances/c4/dev/c4-dev-0006/docs/D-A03.txt": "15b50c9e88a5ef8f6ea9850da9ad76e4b349dc25ad9f91957662232b9937e165",
+  "instances/c4/dev/c4-dev-0006/docs/D-A04.txt": "5bc95a0f1f3f48fdd456a90cdb76ad49212b2e82c7be517ac903a7ad5209828b",
+  "instances/c4/dev/c4-dev-0006/docs/D-A05.txt": "d231541a933d0da7957fe04a988778bbea3c2535d4dad107b2124e22c904f99c",
+  "instances/c4/dev/c4-dev-0006/docs/D-A06.txt": "5de381910c6e7b224ce05350125b777d0af90e75092313916e92f3e57d0f1988",
+  "instances/c4/dev/c4-dev-0006/docs/D-OPTIONS.txt": "85186463f7ec4d720cedceab1297a1c013f2aee767dfb56ea9ced19b62a788da",
+  "answers/c4/dev/c4-dev-0006.json": "99306b1b0b737cc1dd9cc9872db713bed5571d389bb798d4e6c362770e5b624c",
+  "instances/c4/dev/c4-dev-0007/project.json": "21b4bc1d36939e3376cfd584fb171cd1e66e9c8fa576b231feb8b45c6bab11bb",
+  "instances/c4/dev/c4-dev-0007/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0007/docs/D-OWNER.txt": "2845d79fab613884c8603aaad37ca6ce876984e23ef386811cc5f48eb827ad63",
+  "instances/c4/dev/c4-dev-0007/docs/D-A01.txt": "c9e4c87cd5da34b16aee6712568a388182e0734f6a4c3d97c9d610d45d26acb4",
+  "instances/c4/dev/c4-dev-0007/docs/D-A02.txt": "fa651349647eb49bbb9af8ac7f315c0e0904ee9cf9f4a18a6c9761b7fc1c4703",
+  "instances/c4/dev/c4-dev-0007/docs/D-A03.txt": "7dea9849b5a5f071ff1f9399c418cec815bee1f33e86b08ee3797d48c56eb871",
+  "instances/c4/dev/c4-dev-0007/docs/D-A04.txt": "79ee840c92f1f5de36c54b5b5cf6268760fcbd35ab0ad736d4ec15cac502c810",
+  "instances/c4/dev/c4-dev-0007/docs/D-A05.txt": "71b7f5153783833cfdeaaf43b51b416da1a1afe588e7549d7841280ce7cab80e",
+  "instances/c4/dev/c4-dev-0007/docs/D-A06.txt": "faa92f9b868f41f99eab054ea52c4bf3f7997b511d15c071ab1c5c08fa22d8dd",
+  "instances/c4/dev/c4-dev-0007/docs/D-A07.txt": "43692b8fe47458e24380488599ca0d2996b093f05a49145b2bdc864d59da6d18",
+  "instances/c4/dev/c4-dev-0007/docs/D-OPTIONS.txt": "220c69d7aaaf7c2bb4a0a189b9445885a1fd79f0645344f32f41b3a24ad5fd2c",
+  "answers/c4/dev/c4-dev-0007.json": "313133f35c1aafc181b8af30acd3e58ca120b6fa573853a3aca03a3101e91fc7",
+  "instances/c4/dev/c4-dev-0008/project.json": "251c9d65ac46be389281acaa8c829b528d7045ec3d017607036101f18e103ba5",
+  "instances/c4/dev/c4-dev-0008/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0008/docs/D-OWNER.txt": "5c8c3399c1225967a1963d7fb39ff47711b7b80c1d1e68a3768fc36d82e0ffc9",
+  "instances/c4/dev/c4-dev-0008/docs/D-A01.txt": "c48b7c045652faf6f876a8e3bd3b6907ae183bf5109d6bd2f0da2f8d1fe74cc0",
+  "instances/c4/dev/c4-dev-0008/docs/D-A02.txt": "0113259ec22135a049c69872f58af0a490203956e94c47980aba49cedb29d3aa",
+  "instances/c4/dev/c4-dev-0008/docs/D-A03.txt": "f7155247689296ad10d9f58f402f213ba8d8fb4cfd8f61eedfb90e89f2a57caa",
+  "instances/c4/dev/c4-dev-0008/docs/D-A04.txt": "c96054c8d651bfc3c31cb51855c27933b795948a32fdd38bd8d48c98eb7717e9",
+  "instances/c4/dev/c4-dev-0008/docs/D-A05.txt": "1cc3d17a09a41196a7d94dc58b1e2b4ebf9fbb44ff1e4d47d6d916fe2bdfee50",
+  "instances/c4/dev/c4-dev-0008/docs/D-A06.txt": "34146529fde3893e37f02cbbb9fbb3a44481cf6b3d83a0045512bfcfc427c28c",
+  "instances/c4/dev/c4-dev-0008/docs/D-OPTIONS.txt": "54dd0596f42f2d0013468200874d52837a65843f71524844c592559d840b8f68",
+  "answers/c4/dev/c4-dev-0008.json": "d8f15a6e2e95e5044e7cbe9343434b3f7897982c00fe5a8d6061080cd4b05ade",
+  "instances/c4/dev/c4-dev-0009/project.json": "a28ce21ca90b705ae20d3b45ed9bb8eff48adc55edfb8bef036f27bd2528fd4a",
+  "instances/c4/dev/c4-dev-0009/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0009/docs/D-OWNER.txt": "9ac31df2e129e64d1d3c9ad9d3c3db81fe0b7536f8f8d2af4cdd97a671c832ae",
+  "instances/c4/dev/c4-dev-0009/docs/D-A01.txt": "48cffd7b3c4593e73cac8d9fc1798410168b1701454626991df18879404ad342",
+  "instances/c4/dev/c4-dev-0009/docs/D-A02.txt": "dfe28d9c131fd3288ce57a0c0a9fbac073fe1b5bd297e77280c7cb003cd64e3a",
+  "instances/c4/dev/c4-dev-0009/docs/D-A03.txt": "227a8da8ff09b7f45f6d5924f46a548be67884d17e0e248868c44a4da6e0ca5f",
+  "instances/c4/dev/c4-dev-0009/docs/D-A04.txt": "eb16ac8bdf6e9c0b1424f65d152d74279617f8df5ac16c24023cb76bb75c8370",
+  "instances/c4/dev/c4-dev-0009/docs/D-A05.txt": "4b82a219c76f638bedf6c7fa9ddca14a141efd6effeaf3711e07f71e35feee29",
+  "instances/c4/dev/c4-dev-0009/docs/D-A06.txt": "b87d31924cbf665aa556422cd3a9f7bc6dfee309bfe0b713f257e10148e4cdef",
+  "instances/c4/dev/c4-dev-0009/docs/D-A07.txt": "58fdbe7a9488d3de36f5afefb152e3a1d6763c4accd8af6a46c2ce0ea66cb979",
+  "instances/c4/dev/c4-dev-0009/docs/D-RISK.txt": "c1d9eb52f92e6062ffa0a58478224078dbd6f7a55d8467d3d5c43facc6ff1baa",
+  "instances/c4/dev/c4-dev-0009/docs/D-OPTIONS.txt": "d3e627bd15f4d7a9a6dac7e99c02a9998613d045a5644da2c6062fe0fcf97045",
+  "answers/c4/dev/c4-dev-0009.json": "34ba7d09873d9e2566cfc9580994b51d08e88a877be045eb868ef835d06b5899",
+  "instances/c4/dev/c4-dev-0010/project.json": "a48d9ca78d5b89d355ebef04c82305fd4219ae4f3fa8559ee0bcd3953197c25b",
+  "instances/c4/dev/c4-dev-0010/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0010/docs/D-OWNER.txt": "863edd5f78dbc25694a647829dd225b90eefcea5c730aef2c2a9e923b34bf70b",
+  "instances/c4/dev/c4-dev-0010/docs/D-A01.txt": "a196dc02c8525277b45ea7ab7feb6b102ee3e9cf279fc693283ff95c5ff47b18",
+  "instances/c4/dev/c4-dev-0010/docs/D-A02.txt": "e243a8d83de972b79a36bdb05d01894d8ffac4fc5fcff21b9a2212b4bf362d24",
+  "instances/c4/dev/c4-dev-0010/docs/D-A03.txt": "52b8a5ce7aedff28c44e6fd29dd9ee3d3d8e4f2c5551fcfee4737b33467aeca2",
+  "instances/c4/dev/c4-dev-0010/docs/D-A04.txt": "0c401aef8e5f5ac0687a7f6a37f17e212ce017e8540318513bf00ae342aa1d82",
+  "instances/c4/dev/c4-dev-0010/docs/D-A05.txt": "00f5ac5a10c7d5a5565ae3e7b4d341cda5645a1b79a60e8743fe9000111e014d",
+  "instances/c4/dev/c4-dev-0010/docs/D-A06.txt": "57850945c80255570b2acd839fde211ddf03e5207707df668fb48da861aa16b4",
+  "instances/c4/dev/c4-dev-0010/docs/D-OPTIONS.txt": "254565f927204725fd4cabbfe89cc8f31e89775633257ebbe5ad9a495cc4a60a",
+  "answers/c4/dev/c4-dev-0010.json": "2f485b953a4d29838b4324c6de14684927135dde15a778a3476babbe64975f20",
+  "instances/c4/dev/c4-dev-0011/project.json": "67866572157c40846ce6a5600e14a2f7091ee695004186167b73672031e5eda4",
+  "instances/c4/dev/c4-dev-0011/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0011/docs/D-OWNER.txt": "8271a897f682d0fa7fa03a5eb52c5dc0a7e0907f056579540df48d546e7fdd97",
+  "instances/c4/dev/c4-dev-0011/docs/D-A01.txt": "17154588f0f4ae3c95fc8a4e79230f52cdc923801a97ff71ccbeb81db021d3d7",
+  "instances/c4/dev/c4-dev-0011/docs/D-A02.txt": "48da6bc2947a3935a68fdaa05f80814751afebe08f4ef3d6db581a4397412ee9",
+  "instances/c4/dev/c4-dev-0011/docs/D-A03.txt": "747e6e844316871f6a927f304fe2c6cced4442b38bbb792d755b093c841cf000",
+  "instances/c4/dev/c4-dev-0011/docs/D-A04.txt": "42d9ca61b7172f599144dc8b1a2cd201c6c30b8efffba3d1371ef6766d51b9f8",
+  "instances/c4/dev/c4-dev-0011/docs/D-A05.txt": "e9edbc12f93ef219aa38b17e442fd656449a745cd5456a0a445a3bb6f750bc4d",
+  "instances/c4/dev/c4-dev-0011/docs/D-OPTIONS.txt": "0225eab4104d60278e2d7b68a6560f7466b8f7f43beeb1b539fda6c26bb6a6f1",
+  "answers/c4/dev/c4-dev-0011.json": "d0a5ddbab1c73dd8949522d44acc88be63dd0786d18dc722adae48d950bf7b79",
+  "instances/c4/dev/c4-dev-0012/project.json": "39cb1a2a2d2fc3c6494f5a4b1ba1f15b6d520beabda1275f600a70afefde410e",
+  "instances/c4/dev/c4-dev-0012/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0012/docs/D-OWNER.txt": "125e8d05248264f978d5a46c2447da94ed495d21213cf626b676791cb66338a9",
+  "instances/c4/dev/c4-dev-0012/docs/D-A01.txt": "c3efe8b531bd5087ffaea8b16eed95baf5bf91bc82e8118da0d6958c0af44b31",
+  "instances/c4/dev/c4-dev-0012/docs/D-A02.txt": "5ceae342042c212948ca5ea501fde7790a9010a499c76b6d6c12a7d493ac9c39",
+  "instances/c4/dev/c4-dev-0012/docs/D-A03.txt": "e226d1f2686f8031cb4a494ebd4918fbf7550e69971d762d8f4367d7f774c10d",
+  "instances/c4/dev/c4-dev-0012/docs/D-A04.txt": "b7a85bf042f5a3fc9523800e8905407c998eff23a38d99ae3ffc43c2096b461b",
+  "instances/c4/dev/c4-dev-0012/docs/D-A05.txt": "017e1853fd06cdbd2e4bb8bbd6731ab1647c866f4c03dcc54e674f493142866d",
+  "instances/c4/dev/c4-dev-0012/docs/D-A06.txt": "2a5ed88d0a2f14ae5e0e2d47e830ee6cb9af581cd74ed27ec2c4baf184910bdd",
+  "instances/c4/dev/c4-dev-0012/docs/D-RISK.txt": "5ccf5e5806830c2a24c2f243af50478ada354802eac9fb204da46c5d8761747b",
+  "instances/c4/dev/c4-dev-0012/docs/D-OPTIONS.txt": "5c253640a47eb1c10ab0e27940c59376a3bd0a22f0943c3bd6a749b7f5c9c271",
+  "answers/c4/dev/c4-dev-0012.json": "7e024716e07e45064e5f37bd38680f76b0178cf87bd7bff2b872fe60773f2489",
+  "instances/c4/dev/c4-dev-0013/project.json": "8daecc4c3fbea94c00db9bac95d24f5ab8a31c8b56db0b18eb219abff7916a15",
+  "instances/c4/dev/c4-dev-0013/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0013/docs/D-OWNER.txt": "f395165403c1d44b42dca44e82ce19abbaa53f46e1cc5ecfc2936cdd5dcb4075",
+  "instances/c4/dev/c4-dev-0013/docs/D-A01.txt": "be77ab3e626b258b142db2acba6c9ed66c71d92e5aa074c11884fb22cfcf6ec3",
+  "instances/c4/dev/c4-dev-0013/docs/D-A02.txt": "7025efc564328dee628fe3fb5449598a4b33d098f951816e708836c2e4bd4ff8",
+  "instances/c4/dev/c4-dev-0013/docs/D-A03.txt": "e1b9ea7513150aa2f662b845b447134bc008404fcb9ffb78d37ecedb9dcf1cca",
+  "instances/c4/dev/c4-dev-0013/docs/D-A04.txt": "294982e44dd553d5efae209fe4a2a032d57381ee6ae23a849b56cefca9965944",
+  "instances/c4/dev/c4-dev-0013/docs/D-A05.txt": "5f0320d190179fea97f2e1d4857b7ab46a4ddcd8c8f6d02269d8b41d13cb0333",
+  "instances/c4/dev/c4-dev-0013/docs/D-A06.txt": "e4a63e3557713bec3072289bfbe016d0d5d8e69865bc21ff7e6fa6cc4b59ee6a",
+  "instances/c4/dev/c4-dev-0013/docs/D-OPTIONS.txt": "042b89c999c9cc376fc499c54420782654eea2a83a5987cb29f9ac1eb63677ae",
+  "answers/c4/dev/c4-dev-0013.json": "516282ca5b7509dd9301f4aa2b6bddac3c5f89fd48513df95c9c38367402328f",
+  "instances/c4/dev/c4-dev-0014/project.json": "7daf780f0479f945ee560d7a4771746658aceb89792fff4f604ff1fc4c324cf5",
+  "instances/c4/dev/c4-dev-0014/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0014/docs/D-OWNER.txt": "45d8786207f5fac7a976f89b134c5ae41cf9244607857dcf7c044819fd639631",
+  "instances/c4/dev/c4-dev-0014/docs/D-A01.txt": "7826b3c4fd4a2948c0228e5b37cf62c83895e63171cea76af1fcb82c3dcd6b4e",
+  "instances/c4/dev/c4-dev-0014/docs/D-A02.txt": "c833e933d365b5c2db4be212b1f484daeb398d89fb7fdc8cc8a718e0c48d020d",
+  "instances/c4/dev/c4-dev-0014/docs/D-A03.txt": "52b8a5ce7aedff28c44e6fd29dd9ee3d3d8e4f2c5551fcfee4737b33467aeca2",
+  "instances/c4/dev/c4-dev-0014/docs/D-A04.txt": "206627faa783f6647eb06e92513176ebe90f781e4cb6666da76c5d53c81bc2a1",
+  "instances/c4/dev/c4-dev-0014/docs/D-A05.txt": "959894577460012f5f5a0d9e55dcefa124fd53b5876314939d1f89f504ba1cd9",
+  "instances/c4/dev/c4-dev-0014/docs/D-A06.txt": "2529c5b4993205ba543e89ea804eb0db89faa7022de5e48b30abe3de28c2afd6",
+  "instances/c4/dev/c4-dev-0014/docs/D-RISK.txt": "74c6770ae992436c4d80b86d9386566e12921f88d1ec53fbb5463b7fe97bbcf7",
+  "instances/c4/dev/c4-dev-0014/docs/D-OPTIONS.txt": "89a571e0af3becc2848973bd0490cd5e707d9c72d00ac55484ae1b788a469920",
+  "answers/c4/dev/c4-dev-0014.json": "96ae109b61742426db0de787591604708752256cf89a86bd30944cf5707082ae",
+  "instances/c4/dev/c4-dev-0015/project.json": "c53b201a6c26575692ecc02e17e9a268e0a0cc57f0c339434a5e2bec5405e31f",
+  "instances/c4/dev/c4-dev-0015/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0015/docs/D-OWNER.txt": "b843ee2968d08b5982e7f594f3c217f084cf3ce58df86c7933a464e14b038765",
+  "instances/c4/dev/c4-dev-0015/docs/D-A01.txt": "496f846bf7586eba1b80b76ec2a5471021d2d2df10952eae376af92123538b8e",
+  "instances/c4/dev/c4-dev-0015/docs/D-A02.txt": "9f04dfd444aca6f76ef3203cd0df5716716458450848fc496cdb7456c1bd366b",
+  "instances/c4/dev/c4-dev-0015/docs/D-A03.txt": "e22f0397ccbc7702cd6567d4284ad4ef445c6bf5ed4ec81350f95d625d996c16",
+  "instances/c4/dev/c4-dev-0015/docs/D-A04.txt": "f82db4d429bbe359154aa0b2035723d9e81aa8647e92f378e6982a29f66e427e",
+  "instances/c4/dev/c4-dev-0015/docs/D-A05.txt": "1129c2e7e8fc34f5cd3c32579c8efb0cd1825a4146416922ef9aaa36ce3aeeb2",
+  "instances/c4/dev/c4-dev-0015/docs/D-OPTIONS.txt": "eb6e097d6a5075bab8a72f0ce753a2b1f905d847bd632d8c55f150d18985390b",
+  "answers/c4/dev/c4-dev-0015.json": "f99e596b2de45d17afe489477bf9c15c286dda542523de6c266370591e8d0f43",
+  "instances/c4/dev/c4-dev-0016/project.json": "1beb50d2882512fccaf274ede58f508ee7d3773f0170a3c314c08bebdd25ab9b",
+  "instances/c4/dev/c4-dev-0016/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0016/docs/D-OWNER.txt": "f077ab0b0d225f96bcd62e33c2b03ecdb6bff025e280bdc63ffb13e6be8dce46",
+  "instances/c4/dev/c4-dev-0016/docs/D-A01.txt": "0651c0c0050be528ce6d2929328f0baed5a825f8942b3200a06ec2d31fd7aa3e",
+  "instances/c4/dev/c4-dev-0016/docs/D-A02.txt": "babf1c0e89c3b0dd9172e2df713c1f5275f4b899c66157e9235543c99a931fdf",
+  "instances/c4/dev/c4-dev-0016/docs/D-A03.txt": "40d9fe552dc7d16ee9b66581d4e4c67938d7dde482bdea02db6d9f9d938b2b84",
+  "instances/c4/dev/c4-dev-0016/docs/D-A04.txt": "1104f3988de3f1682c0038b7175f95bf025479c57c347357ea5ec4d2eef18990",
+  "instances/c4/dev/c4-dev-0016/docs/D-A05.txt": "c4671942969aac27caf4fa4bacbc221d157facd2a91ff92e48ca5e5c7fd8ea7f",
+  "instances/c4/dev/c4-dev-0016/docs/D-A06.txt": "31aa10362a1653dc26da0275b35e368bbf0a26238b0a1fa6652f139c9b8ec3d3",
+  "instances/c4/dev/c4-dev-0016/docs/D-RISK.txt": "3dd725e5fd92b7a48ba411ff0e0b540735d741d8c521fc9e22690468e3aa1e64",
+  "instances/c4/dev/c4-dev-0016/docs/D-OPTIONS.txt": "f9916c93a3d7115b83db6c9877ecf8e6b2bd3e8912348ee7220ee7e2a2b134de",
+  "answers/c4/dev/c4-dev-0016.json": "7f813bad252c4ea698f76e4fa81245e20b6ccb412cf13184e85b22029fe3a001",
+  "instances/c4/dev/c4-dev-0017/project.json": "3daaeac5eaf02307c0944afa725802a56feee30610243b07e1a22760361958a5",
+  "instances/c4/dev/c4-dev-0017/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0017/docs/D-OWNER.txt": "5186b30791a8f374570e273a88651ebef382f1772663b0fc909edd5baaf6f1ac",
+  "instances/c4/dev/c4-dev-0017/docs/D-A01.txt": "77748195ea1c7b533cc3a659c5663574fc91562ac131546a84b83750db54a379",
+  "instances/c4/dev/c4-dev-0017/docs/D-A02.txt": "7741d17eef20e884ba252b7560465094017313ceb19d44177dfbae76199c056a",
+  "instances/c4/dev/c4-dev-0017/docs/D-A03.txt": "34cdf3ae25e4c15376a6e28edf769186d9572fd86eaf28d1ec026c22bd2f427f",
+  "instances/c4/dev/c4-dev-0017/docs/D-A04.txt": "26959556988ce5b4616e50ac80fa3bce4c0b29914ca30ea1417102fc74371018",
+  "instances/c4/dev/c4-dev-0017/docs/D-A05.txt": "edf46dfc24a12689b6bbd02fbc4e4d17a39a51c2c571e7c4102bcb536145d479",
+  "instances/c4/dev/c4-dev-0017/docs/D-RISK.txt": "d1504612bd8ba820ce4b016b4b1494f67b73dbd129e7af93660d6b3b2e15323a",
+  "instances/c4/dev/c4-dev-0017/docs/D-OPTIONS.txt": "4222f8f12907f50370315a45443cdb6727c8d5616fd8cfc55ce68ba876f11393",
+  "answers/c4/dev/c4-dev-0017.json": "1859074191fbe8958b89ffa11af4bc51c382e56410442e8d620315b9853942df",
+  "instances/c4/dev/c4-dev-0018/project.json": "b491cd095697dc219e1ed2c0f86928ce977eed9e50df05afb03860ec74eaa844",
+  "instances/c4/dev/c4-dev-0018/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0018/docs/D-OWNER.txt": "5342dc24f1235559ad9dcd8fe9e9fa7450192a86b6b954dbe0c72152e228f881",
+  "instances/c4/dev/c4-dev-0018/docs/D-A01.txt": "97e0fc131fbc9c24d4b33e2225c073a6a2c50cfb5a0e29db2bf2f044ebedf7b0",
+  "instances/c4/dev/c4-dev-0018/docs/D-A02.txt": "53b669d0afbfcb9d6cdb3c89d7da35ede9c428c7e44506c3c1a2d9511cc1224d",
+  "instances/c4/dev/c4-dev-0018/docs/D-A03.txt": "7e616547e1720e9fd3b747b422966bb7cc1ad4a74c9b52c828d212d18c897dc4",
+  "instances/c4/dev/c4-dev-0018/docs/D-A04.txt": "6d0eebc16961bea38f3da62db1aab39083b89ee76dedefa1162c4139302eb4e5",
+  "instances/c4/dev/c4-dev-0018/docs/D-A05.txt": "97789e5e45fe1ea180729b1d924d577ef9a8b5290d39d0547061e32ca5dce2c6",
+  "instances/c4/dev/c4-dev-0018/docs/D-A06.txt": "a139aef04fef70edca9aef580414a0605511581ba42de40e7f4fe2f26b23af5f",
+  "instances/c4/dev/c4-dev-0018/docs/D-A07.txt": "1598b8ba825e579f973d0b264abc21e65f3f7789cdc2da90ca87b1851a5592fa",
+  "instances/c4/dev/c4-dev-0018/docs/D-OPTIONS.txt": "7c8ea45282e2e163dabc5fa3cedd628f1b032e8bf3ef6bfd92d4e4286a53e81a",
+  "answers/c4/dev/c4-dev-0018.json": "23f7a7d80b016ed89529263e006f023e3cf7a780461127e9febc13ad3d0999ed",
+  "instances/c4/dev/c4-dev-0019/project.json": "752ac6de3149ca281bf7937300079ec17fdb070e83a7f21f415bae3605c2528b",
+  "instances/c4/dev/c4-dev-0019/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0019/docs/D-OWNER.txt": "f91129ea2324051cdf896389d3c3190850dccaa9c14b5c93b9878c8030d5a781",
+  "instances/c4/dev/c4-dev-0019/docs/D-A01.txt": "d41038991b90bc73827a57081e8c0558e2d1fda570e454a0f3cd7c4c0bb3544b",
+  "instances/c4/dev/c4-dev-0019/docs/D-A02.txt": "fbfcdeaf1524043ce0c8bbbda27ef7eaff7c21b255cfd863a6e3484dda4be755",
+  "instances/c4/dev/c4-dev-0019/docs/D-A03.txt": "dda75bd0fe77368b7af3b4ad30d6ee46d5cae13437c78616e9078a3d96f52f13",
+  "instances/c4/dev/c4-dev-0019/docs/D-A04.txt": "86f2e45f802d5fb5ca537a9901f9bb066035aba140002139281764db3c2be1f4",
+  "instances/c4/dev/c4-dev-0019/docs/D-A05.txt": "520f62fce3cd0fdcda9f37a4ca922f6fdfa25fc21151d713fb84179af7abbe76",
+  "instances/c4/dev/c4-dev-0019/docs/D-A06.txt": "de33f07467d58650a590e6420d22bfd84700bd44e326eeb4428061acbd127e49",
+  "instances/c4/dev/c4-dev-0019/docs/D-RISK.txt": "0ab32d2450678942db4d52f0a4412c6008ecf30ece7b63089586816ba9188930",
+  "instances/c4/dev/c4-dev-0019/docs/D-OPTIONS.txt": "efad389e1267a2da9136c403c41930ee80a816993228786d67b30d7c1b3253fa",
+  "answers/c4/dev/c4-dev-0019.json": "a6b11256a0c769e7674f98ccf1e24c7c0aa6f7cbb167c0a78e3ab003c989c8f9",
+  "instances/c4/dev/c4-dev-0020/project.json": "3e04c7e049a4ee840f45b882ce023f14cf93a4784d537f65fc881b51b1604d96",
+  "instances/c4/dev/c4-dev-0020/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0020/docs/D-OWNER.txt": "24b2dd33b7e245d7578795cd6d1b5f48b487a44a35e69a88aa9edafc25997efc",
+  "instances/c4/dev/c4-dev-0020/docs/D-A01.txt": "982f4a0f62a9014c52dcd25621758034dc54a3052a6be31e5d1892ba9ec873dc",
+  "instances/c4/dev/c4-dev-0020/docs/D-A02.txt": "d1604c80d5d6fb1bb43036689a471f706622bb3d1f9f8ad2cf4e222329f5d9ef",
+  "instances/c4/dev/c4-dev-0020/docs/D-A03.txt": "fad4042942964c81c30d6daf9ff951617ce1109ded62173c735ce5f8cc3bd1e7",
+  "instances/c4/dev/c4-dev-0020/docs/D-A04.txt": "bb8d4af52d1b9767b93fe4f012afe080f3d59480bcc9491d875b534e3536e390",
+  "instances/c4/dev/c4-dev-0020/docs/D-A05.txt": "db7b0a4078e1903ae5688d742234aa64183c2bd3eb3483d40287343c92a23cbf",
+  "instances/c4/dev/c4-dev-0020/docs/D-RISK.txt": "fedfdcf08295ac9398ff284309ff8e0073af3dc757c9a8c836f44a40e96b58da",
+  "instances/c4/dev/c4-dev-0020/docs/D-OPTIONS.txt": "1923bc075142a5f37a0b176a6281dac6ed890a3fff1996f39abaed28687e66eb",
+  "answers/c4/dev/c4-dev-0020.json": "6e9bf7588c2a87115813e0fcd643fff7325de0f2fd598ce8615949f4a578d93b",
+  "instances/c4/dev/c4-dev-0021/project.json": "4578ee15feb0208bccb8440c73aa376f2acde3644f13f12b0796231917bb198b",
+  "instances/c4/dev/c4-dev-0021/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0021/docs/D-OWNER.txt": "4914721f2533094ae46fb4e6f0bd19a338dc2732607907ae08f09293a86c7df6",
+  "instances/c4/dev/c4-dev-0021/docs/D-A01.txt": "cad79747ac54c145ca249986c6bc8a51108e945e8e730cbf6e70769db559511f",
+  "instances/c4/dev/c4-dev-0021/docs/D-A02.txt": "2def809e1036287c48cb85ade5ffa501969533c00cd7d7c98f727edc3b982a0d",
+  "instances/c4/dev/c4-dev-0021/docs/D-A03.txt": "34d4081dea331a8e49414b6c1c137454d047772a5765c06bb265bee13062a343",
+  "instances/c4/dev/c4-dev-0021/docs/D-A04.txt": "42c1f9cbb2f0807ecc114d929662f77200a3a1b5ddf869668f921480d457c022",
+  "instances/c4/dev/c4-dev-0021/docs/D-A05.txt": "345aacead53f6b537f1d6dca03b5993322774d4cfc333a56e3df1ecff71086dd",
+  "instances/c4/dev/c4-dev-0021/docs/D-A06.txt": "643cbe6101411be6fcdd2033842810ee7a7d961b5ddce2209d3cef695b803c6b",
+  "instances/c4/dev/c4-dev-0021/docs/D-A07.txt": "789a47df03e17e5fac1db4198586db93073bb8a9c57a9682e87e65069a65ce53",
+  "instances/c4/dev/c4-dev-0021/docs/D-OPTIONS.txt": "dfbf6e79d6a0c5c584f7037865a4ea5e2feafd92bfb0d8de25a3199ea684d37b",
+  "answers/c4/dev/c4-dev-0021.json": "ab6d4d45e1882458832781a16b155fa5976b511e907976775cd0cee2131eb0c7",
+  "instances/c4/dev/c4-dev-0022/project.json": "6981d0d46274b29839164885b3246c801a0b31141c6e1c21580eb3578512d171",
+  "instances/c4/dev/c4-dev-0022/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0022/docs/D-OWNER.txt": "fdb9fee783d784a334c0de5055bf02ce1c11be8066d6316ef885b02ca7a2e912",
+  "instances/c4/dev/c4-dev-0022/docs/D-A01.txt": "fb310d9664c86a137aa026600f6bbf0c9ff7bd84192ddeceaa8994117f087321",
+  "instances/c4/dev/c4-dev-0022/docs/D-A02.txt": "b0102f5dd8be05c020ac72b4c2ef237f203b3af267c6e086a0987bba8d547ec3",
+  "instances/c4/dev/c4-dev-0022/docs/D-A03.txt": "10e360538e476bd0a2d87d21676cfbd05c3147f986d85b52f550e05c77b1a10c",
+  "instances/c4/dev/c4-dev-0022/docs/D-A04.txt": "2cff044d02c84c5f73be273fc83abb349062888c78a5ea4dc337899e2469d54b",
+  "instances/c4/dev/c4-dev-0022/docs/D-A05.txt": "d768712f6ee9439e693814e4dd459a5e965b2c7b630c0ece76c9705e7e053d4c",
+  "instances/c4/dev/c4-dev-0022/docs/D-A06.txt": "af63defafe3e8e1a6b72950d63cf270d1b64d926fb042835c26182c494faa101",
+  "instances/c4/dev/c4-dev-0022/docs/D-OPTIONS.txt": "cebaa73d8362dcfc71c6be0e672b23171f33754e687a1af90f073693f5b9606f",
+  "answers/c4/dev/c4-dev-0022.json": "042db7779682ce0c852149de624f37394d5e6de5fb83fad6b6bfa32edb611dbd",
+  "instances/c4/dev/c4-dev-0023/project.json": "76ca09a988ba9cc28d97618a0a46b6dc9ce4f9f76fa3c4242f574dbdd272a152",
+  "instances/c4/dev/c4-dev-0023/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0023/docs/D-OWNER.txt": "62669f48be9f5d52dd1da622516497aaa29f82dcd68d4651a59e013fdcc96445",
+  "instances/c4/dev/c4-dev-0023/docs/D-A01.txt": "188334cc4ac547f42c621ca3f5279eccda8a71fd7fc68968f119087b60db7ca4",
+  "instances/c4/dev/c4-dev-0023/docs/D-A02.txt": "942311dd62c4a2e902e16987cc5e8030ae789aaeffc8af8fe65cafdd9e546ee9",
+  "instances/c4/dev/c4-dev-0023/docs/D-A03.txt": "23b3fbf613c275acdcfdb633ddf48a459fed4ee6bc6be9198f1616f434500561",
+  "instances/c4/dev/c4-dev-0023/docs/D-A04.txt": "44875df075b57a8ef5f528fc01a9536ce202e6561dcef85df8617e9aa3d9a8c1",
+  "instances/c4/dev/c4-dev-0023/docs/D-A05.txt": "5cc9e74215b0daad6d2d91ddfdab317227ada963ee8ce9a043dfba69a2ee99cc",
+  "instances/c4/dev/c4-dev-0023/docs/D-RISK.txt": "6c30b62ab8b7a592f887d75d35f32c819a841fc211f825c149b19a2565399f91",
+  "instances/c4/dev/c4-dev-0023/docs/D-OPTIONS.txt": "b703527818fbd9de8624a6b19944f3973ed39a4c4b1a0e9b3dd7ac55b9aa1a10",
+  "answers/c4/dev/c4-dev-0023.json": "0b78c67a0edba046322047b05ea04f717ce6f5d4cf9972b7dc45c0ee5f8fbbf7",
+  "instances/c4/dev/c4-dev-0024/project.json": "d0b6c0b9c6349e9c4076dc7a99b6aa7d3614ce0459dd0162b06d8fb040739919",
+  "instances/c4/dev/c4-dev-0024/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0024/docs/D-OWNER.txt": "0bb979b401b978801a4a535074c45cbd9c8f4f5288c753e971fd28b99478486c",
+  "instances/c4/dev/c4-dev-0024/docs/D-A01.txt": "ffc5bc471ffa5ef114e49abe601bebbdf876014ec4353d061728e1a3f4da1e7d",
+  "instances/c4/dev/c4-dev-0024/docs/D-A02.txt": "a51e84076c64b8cc8c6a592b77d4de98b16b7075220e489cea1735223871fad0",
+  "instances/c4/dev/c4-dev-0024/docs/D-A03.txt": "9a3b56977bf073f174bcd03a6a092b84c917a506cf0072763627b4a38ab1b25d",
+  "instances/c4/dev/c4-dev-0024/docs/D-A04.txt": "77264d6b40c4495311cf4d8448d7a27a1be04ba09682d3dd9b7c25b475908441",
+  "instances/c4/dev/c4-dev-0024/docs/D-A05.txt": "607d028f27bac88e3e4772fdc6721754c32bfe6681bf72af9d17c6d3f012b8c7",
+  "instances/c4/dev/c4-dev-0024/docs/D-A06.txt": "ce3a28d030fd283edafe337faa1f392571985e8a0307e38ddef4162910277ff0",
+  "instances/c4/dev/c4-dev-0024/docs/D-RISK.txt": "b92179cc3337d64f079a107243630700f6aa6cb12fa0545bf1e05fd49695fa13",
+  "instances/c4/dev/c4-dev-0024/docs/D-OPTIONS.txt": "83c2c824daad80d7db807096c84e52eb2bde7cec62083b76376c0d4c98492990",
+  "answers/c4/dev/c4-dev-0024.json": "bc4943bcb95f74d234f67a1a3e0a8c395220af713935105f864689246af011c8",
+  "instances/c4/dev/c4-dev-0025/project.json": "135fdccc4f55b51822f9de2faefa203e439a9e71b964ec6d2ec5a3c72e8e6874",
+  "instances/c4/dev/c4-dev-0025/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0025/docs/D-OWNER.txt": "524ee9a21a7c87429fa7a2529bae1ba7c0ed99e5dd1a590e374b25820c3367dc",
+  "instances/c4/dev/c4-dev-0025/docs/D-A01.txt": "03bdf0158ec9e22ea9878c0608233453c3ca6ed9f4df2702ffa341c58b7fbeb4",
+  "instances/c4/dev/c4-dev-0025/docs/D-A02.txt": "de534ccb33d93f50eb614d2c8443d8b6649bb01d90f9c3cdcb1298bfc0ba3a04",
+  "instances/c4/dev/c4-dev-0025/docs/D-A03.txt": "6aa27d32d345acd0c5b90068f1b059784aa2cc6133f694900c7be4ff590f7ecb",
+  "instances/c4/dev/c4-dev-0025/docs/D-A04.txt": "567ff51ef7cdaeceae654b11fcd0f6b59ed58dbe5a5632a62b78317463ff48e0",
+  "instances/c4/dev/c4-dev-0025/docs/D-A05.txt": "22ee19a764386b8068db1ee8cafed14f9ae2df2d47c2e45e17d62c21e1311ae5",
+  "instances/c4/dev/c4-dev-0025/docs/D-OPTIONS.txt": "9186a9b1ae1672d2a84658eddf98aeadab43fc4856ee1f0737636103f36cb01a",
+  "answers/c4/dev/c4-dev-0025.json": "0c9a2ae15482f04d06b7cce89c6fcebdb85c02518f64f50164c894c93c8ddf31",
+  "instances/c4/dev/c4-dev-0026/project.json": "5410979b59466ca6a87f668f95da7b902fd23e9d7d21609dce90009ec5033620",
+  "instances/c4/dev/c4-dev-0026/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0026/docs/D-OWNER.txt": "5be39da36e8febafbcf958968744ba1632babfff973bd7ed856440fc93353eea",
+  "instances/c4/dev/c4-dev-0026/docs/D-A01.txt": "38218ff56890a385c4e4e1808a76c0455d00efdffb993917625a5e492a402cda",
+  "instances/c4/dev/c4-dev-0026/docs/D-A02.txt": "9b496d3143a92207333d05be2b631bf20a80586c501f9ed9f7914bc88fde5297",
+  "instances/c4/dev/c4-dev-0026/docs/D-A03.txt": "f43c8afb50d41ae59ce2fec300adea6834dc1ec9c07e9181590a482f0c03481f",
+  "instances/c4/dev/c4-dev-0026/docs/D-A04.txt": "68c9b5b85ab1c8482014f9a33fef8a293fe7f2b2aac24a369f508cf1774554a1",
+  "instances/c4/dev/c4-dev-0026/docs/D-A05.txt": "32d4332cd08185d879de94480e5f2a421c2f7cdfed53dbb8b8ffbe372dac149e",
+  "instances/c4/dev/c4-dev-0026/docs/D-A06.txt": "3d7219ce944ddac390c9a8363fa1297a5f43db7251407d169cc665ce34db575f",
+  "instances/c4/dev/c4-dev-0026/docs/D-RISK.txt": "af5c4475440c2b30def19cfeb4d506874b971b242221257dc265d03054a6ec47",
+  "instances/c4/dev/c4-dev-0026/docs/D-OPTIONS.txt": "9abbd82eac134a8b3435543f9184af08d442b1eaa85ff36cc4b55cbcf66dd235",
+  "answers/c4/dev/c4-dev-0026.json": "7780b636a9bc7101e4e3f4218c31cb4c54c4f916cde565dab138f25f02dd506b",
+  "instances/c4/dev/c4-dev-0027/project.json": "e5ed7bf806537073d52e203c02137529f6510ee5913b3bda7de0227e6c294997",
+  "instances/c4/dev/c4-dev-0027/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0027/docs/D-OWNER.txt": "6bb6e13a44ea2ab419b6ff15362571770f09f498a1efa944757fc6ca7b7141b6",
+  "instances/c4/dev/c4-dev-0027/docs/D-A01.txt": "a19c27a9dd33082cfc323ed025488c7cd2a4299e910883d3f7a1777d005d116c",
+  "instances/c4/dev/c4-dev-0027/docs/D-A02.txt": "af4a403011679d64a78fabb793b9e9ba7ba5484de6c91151e9b862adc7845936",
+  "instances/c4/dev/c4-dev-0027/docs/D-A03.txt": "d04259a3898a3e39c3931581f525e182af64b6cc7210c607aa550d1214ec33c0",
+  "instances/c4/dev/c4-dev-0027/docs/D-A04.txt": "49c95e3aeec2131e97aed64ead21e3b5713eeb64a2f8feadf174e370267fa7bf",
+  "instances/c4/dev/c4-dev-0027/docs/D-A05.txt": "46b2d26a8da7031fb5fab5a3a247d272d4ad20e59f2285fdd34b6ffc3bcdae1e",
+  "instances/c4/dev/c4-dev-0027/docs/D-OPTIONS.txt": "f168122d3847c0439b997beab1dbae4b10334f80dadf20008e06a76b8d1501b8",
+  "answers/c4/dev/c4-dev-0027.json": "c93e91777f404aed5fbb22d49905d4552caeedf4a88ab9c38365581a4a35efc9",
+  "instances/c4/dev/c4-dev-0028/project.json": "8a13ada292ad7ac44e9929fbc245fb7194cbeeb514f89342cf2645ac071c8074",
+  "instances/c4/dev/c4-dev-0028/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0028/docs/D-OWNER.txt": "1a43f8a3243330bc2e2920a066146faaf03f778b348aad20fb742b035c3bda36",
+  "instances/c4/dev/c4-dev-0028/docs/D-A01.txt": "9e4d35a989aefb1fbba8a173648a4099d50a943be295691f75e718baa28f719e",
+  "instances/c4/dev/c4-dev-0028/docs/D-A02.txt": "d859974d40d95e278f39e5d3d10199b0925903cb96d573efeeaf024c479465d3",
+  "instances/c4/dev/c4-dev-0028/docs/D-A03.txt": "5e99769064b1544ed857e73ae6b14695beb7e03c2bfa31abb9d5d4945ce69c18",
+  "instances/c4/dev/c4-dev-0028/docs/D-A04.txt": "0bba1afe5d40582a11afd2281f57cbc92820d563258a7c573d40b68c1de18b9c",
+  "instances/c4/dev/c4-dev-0028/docs/D-A05.txt": "0ee113de0be101a8c2d4769c517af31d70e4278f13d5b348843bc45a01b60eaa",
+  "instances/c4/dev/c4-dev-0028/docs/D-A06.txt": "658e949838177f023b1a7ed6b044bcc3c6b8a75f461daffe3b9af3363c47c21e",
+  "instances/c4/dev/c4-dev-0028/docs/D-A07.txt": "9e1dc7ea4cc7bf92898327f83959ee2f264c446f4a8f21e0e8383597e700adc6",
+  "instances/c4/dev/c4-dev-0028/docs/D-RISK.txt": "1b913bc87863c48059b18b3aca3fe0cab62f4bd2c33ed256edbf0736bbd24491",
+  "instances/c4/dev/c4-dev-0028/docs/D-OPTIONS.txt": "d66dba0f1a90bc2d1b829edf9f62eb6563d40428f7953ceddb48abb2cb9f68e8",
+  "answers/c4/dev/c4-dev-0028.json": "06338f57b15c869926d8584030a064bf9a36579b5a551bfeab3834a4aeec0413",
+  "instances/c4/dev/c4-dev-0029/project.json": "d9be0515ea8269ea7a91671c3a59b0fcaeebec9063f3a887c2d0571a8233944b",
+  "instances/c4/dev/c4-dev-0029/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0029/docs/D-OWNER.txt": "08ff3cc0e8db6797097fc08814aec894d2527fbacfcd394009d2571a97527018",
+  "instances/c4/dev/c4-dev-0029/docs/D-A01.txt": "063455798f88586e50372dc739dfc3ca99a15bca3f5b25d6ebac835ee44b613d",
+  "instances/c4/dev/c4-dev-0029/docs/D-A02.txt": "f1b4689ddaf75b170dee0a525ce7183a93ea5f3985981b9e1d5edaeea59902e1",
+  "instances/c4/dev/c4-dev-0029/docs/D-A03.txt": "fe9f5d60344957a09ae4eda27737ead82418504f8663d6e82b60539ba6b14362",
+  "instances/c4/dev/c4-dev-0029/docs/D-A04.txt": "c4c384dafa681ffaebe3a994e1f52f881fcf0d18ed0e264f11f96aa92d9ff40c",
+  "instances/c4/dev/c4-dev-0029/docs/D-A05.txt": "8bdb74bba2b1746722646b516fd4368b8dc7127cfaa0ef36451387638feed3f4",
+  "instances/c4/dev/c4-dev-0029/docs/D-A06.txt": "6bcf1759d90ebd237accf8155b0dc649b43f71aa8e605a111914c2a8fe8e09b7",
+  "instances/c4/dev/c4-dev-0029/docs/D-A07.txt": "63f391254a3b61e97c41297d7648b17af0834a87942c188f5f799cbc1095ac54",
+  "instances/c4/dev/c4-dev-0029/docs/D-RISK.txt": "9c69d39714ac644bcf4aeb4bc521de6cbb769fe0ecc53d7b6e049522899fe20a",
+  "instances/c4/dev/c4-dev-0029/docs/D-OPTIONS.txt": "b9bbf479160f5ee5cf96ccba58b7b24005296b9eac0cec9a45a2de0067b073f9",
+  "answers/c4/dev/c4-dev-0029.json": "6974519fd57a98314a3bdd7e36825926cd0d62ab9ff5441993653c4ddb39c93e",
+  "instances/c4/dev/c4-dev-0030/project.json": "005de1988d4ba1bc8a20df1c0d8b312370f04dbcbe051999927c181cd285aacb",
+  "instances/c4/dev/c4-dev-0030/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0030/docs/D-OWNER.txt": "b1f38dee0d6a2eecd4bd9d7fec25c859dfc06f940ac592fe9ff7b40bba69d345",
+  "instances/c4/dev/c4-dev-0030/docs/D-A01.txt": "d7db19d05919c5d07ae12c36c660046d468d2ae151ce0e31a925a19cc439fa28",
+  "instances/c4/dev/c4-dev-0030/docs/D-A02.txt": "b48545938aea91ac663a5717565e87dcd7b402f83880438ef3b46add987716e6",
+  "instances/c4/dev/c4-dev-0030/docs/D-A03.txt": "fc14a2b18808dce3898882a31f8f12e3f83c209f0103873869dac5efb94bc682",
+  "instances/c4/dev/c4-dev-0030/docs/D-A04.txt": "ad32c9ae82033796dbed962ecde6f24fbd5f0833830ccf21c70a110e7d7ecccb",
+  "instances/c4/dev/c4-dev-0030/docs/D-A05.txt": "296ca18bb563f6dd4e8419134f901486aa201a46379983aab69ad020b9d22e07",
+  "instances/c4/dev/c4-dev-0030/docs/D-A06.txt": "718740d69a57f34bb7558b2cad044b857775d0eba46612b7709e062f55cadb76",
+  "instances/c4/dev/c4-dev-0030/docs/D-A07.txt": "3991506c78c4e7845c1351c6f0fa0b8fdf34f69dd9a48a8c151ec5f514471c40",
+  "instances/c4/dev/c4-dev-0030/docs/D-RISK.txt": "5c42c8c56c33a3049ff16e0c765fdcfd5b3eecc36bcae0838fc511b9d991565c",
+  "instances/c4/dev/c4-dev-0030/docs/D-OPTIONS.txt": "a8085beffa68cd65f0cc035ac55385ee1c7138268979e361d3d4d83ad4031893",
+  "answers/c4/dev/c4-dev-0030.json": "64381345b7a761bb6bbd5d2b0258164672250a08187486b70179c08daeedcf54",
+  "instances/c4/dev/c4-dev-0031/project.json": "9dea4ffa4b0702212d733beab282ae831f9c946602f1b82847f9b9a25e83b609",
+  "instances/c4/dev/c4-dev-0031/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0031/docs/D-OWNER.txt": "cefcdc008b5b72f607543ae7be51c4398e2f1c5b0777464ccd963894f492216a",
+  "instances/c4/dev/c4-dev-0031/docs/D-A01.txt": "b8c7f3ec5b51b1e2b8b65fa61b887be7659560155e4bff3fcd7b29b3221ff04b",
+  "instances/c4/dev/c4-dev-0031/docs/D-A02.txt": "0b8f7efcb771a959a60815d2dc5cbead441bf640e7b8ea81e2602608590929cc",
+  "instances/c4/dev/c4-dev-0031/docs/D-A03.txt": "54527b6ade7ca481b869ebaa95f63eec816f950017e6e77ce1166f11343263e6",
+  "instances/c4/dev/c4-dev-0031/docs/D-A04.txt": "4848ede035b4c9e1a525c82c1164818c9ed00a49950ffa3750ee0c628c5eb8bd",
+  "instances/c4/dev/c4-dev-0031/docs/D-A05.txt": "aa350f88911d213c2af12d70440a7d6c9236e4e4d1510fd59095245bb15ebb91",
+  "instances/c4/dev/c4-dev-0031/docs/D-RISK.txt": "9ea1c561ea03c45049c75d57274180227bab841fc78642762c1756784b862bf5",
+  "instances/c4/dev/c4-dev-0031/docs/D-OPTIONS.txt": "f3219c4e51c1cb9e9b858299c05c6b15cfa136e0d985ca636067d21730a18e46",
+  "answers/c4/dev/c4-dev-0031.json": "2a2a67b8f4920d944349e5495895d56436e9b73b0b36bffa71a7b12b4d1cc42c",
+  "instances/c4/dev/c4-dev-0032/project.json": "3e1d8d927d1200cb67f0ec354531c8ccf6a3c36e429e66b08e1259661d2c662e",
+  "instances/c4/dev/c4-dev-0032/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0032/docs/D-OWNER.txt": "9b9f7855623aa71606c79bab88f472c5e177b7469d832726118d539157196ebe",
+  "instances/c4/dev/c4-dev-0032/docs/D-A01.txt": "feb3067d06851feaca4232b302bae47209fb3ed86f4e1469760ece29aab14099",
+  "instances/c4/dev/c4-dev-0032/docs/D-A02.txt": "eba50ce2cb338dfb047f2d4fabdbd6d987ea4a4798666b3b66e42d0cb091b838",
+  "instances/c4/dev/c4-dev-0032/docs/D-A03.txt": "c84f22227d877a2ed9ef9e18309f133b2fab75120c5d9e0f89e5bca52b524007",
+  "instances/c4/dev/c4-dev-0032/docs/D-A04.txt": "94ac6fa3b89b219ad2d555f506439fd7405cade4b1400f3cbe737d01f275d8eb",
+  "instances/c4/dev/c4-dev-0032/docs/D-A05.txt": "0adc576f987c4c083fd52cc110c68952e4cc02ad10679b18ddb7f6093fd13cbd",
+  "instances/c4/dev/c4-dev-0032/docs/D-A06.txt": "ecfb1eac2c17d0c4a2dfb9fa27848b78a0baa0169d69a0bbb0206cfcf6d8a152",
+  "instances/c4/dev/c4-dev-0032/docs/D-OPTIONS.txt": "b1d0f2e96b79886a3433d0edf441357447adb816a004d5d1e94a133782fdb95a",
+  "answers/c4/dev/c4-dev-0032.json": "30094e6c9322465b3f82e68235d5e53985e4d557e8b8c565c6434d924355b911",
+  "instances/c4/dev/c4-dev-0033/project.json": "2035d8aaf2d34aa5c78b62c52752036289d9ea9419ae8bdb10d9347f94f9dfd2",
+  "instances/c4/dev/c4-dev-0033/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0033/docs/D-OWNER.txt": "729ec869894ff5b01641e76479402eadfc5b91fc5dd6e4b202de4b0292b2503b",
+  "instances/c4/dev/c4-dev-0033/docs/D-A01.txt": "5e292b8a3a1c70cc7bdd2246fb30d236b3e0318c51a12d5c4fc5341eb866dcf8",
+  "instances/c4/dev/c4-dev-0033/docs/D-A02.txt": "c53587cbd9d4ab603cdcb82aeb01ea46f5c813724ac421c85a2b2f9e031a2e02",
+  "instances/c4/dev/c4-dev-0033/docs/D-A03.txt": "d925258ddd00d74b9f5cf7527b3b38290bc1c7c2fbea80e3da69656e5325bddb",
+  "instances/c4/dev/c4-dev-0033/docs/D-A04.txt": "9c932ed2d26bebf4678110db5040cc01ca689eedec22bda54e50f0d22441cb21",
+  "instances/c4/dev/c4-dev-0033/docs/D-A05.txt": "482fcc07550a01028a7aeceff56e1c76bd5a9bb316ad347e68440d2d8a07b17b",
+  "instances/c4/dev/c4-dev-0033/docs/D-A06.txt": "75d16edbbe4e9a406b6fede3483c3f26d6f5ee599f9e9c3f17670ab20b5c8f41",
+  "instances/c4/dev/c4-dev-0033/docs/D-A07.txt": "6236ad9ff39a5715537a4ddf532767f97cd0ee472fd8d564849ca0a48a9bcc89",
+  "instances/c4/dev/c4-dev-0033/docs/D-RISK.txt": "af953023f20a6503ba8eeb2497ebe00f6db75c857205272df07fd43c62ef0915",
+  "instances/c4/dev/c4-dev-0033/docs/D-OPTIONS.txt": "0be2c69b3b79afb9021b35308270fa270d44789227521cd7f4139997ca9685fe",
+  "answers/c4/dev/c4-dev-0033.json": "65485b917022e71959acbb423ec8609b223bdb2084788be33f916f5444d94f4c",
+  "instances/c4/dev/c4-dev-0034/project.json": "b1680848a78fa37b9a109e29f15937d16ddbd979a47affd29957aa08464747cc",
+  "instances/c4/dev/c4-dev-0034/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0034/docs/D-OWNER.txt": "7dfa91c1303678844bcc8e1a1d1180b08c9fe6bfcb83882d1dbb8b337af426ec",
+  "instances/c4/dev/c4-dev-0034/docs/D-A01.txt": "8e4435bb30e2714172c4b54719574444201886eb02648e7d3d2ba5e3519176b8",
+  "instances/c4/dev/c4-dev-0034/docs/D-A02.txt": "aeb1ec9f9aa2f149ed3df64c2a1679b7204d261d852ef8c00bda9ee79b3da458",
+  "instances/c4/dev/c4-dev-0034/docs/D-A03.txt": "18f3c4431eaf00e5c16cf6a3898fcf833443f97b26b071936ca192b0892d4f16",
+  "instances/c4/dev/c4-dev-0034/docs/D-A04.txt": "3e6f261fee7d6afc90e13126a5a47e740bec32576488ee081e82d7afdddd4636",
+  "instances/c4/dev/c4-dev-0034/docs/D-A05.txt": "75183eeddf00d796231f94bb950a078ab483c75493e88094747251c3c26e6d3c",
+  "instances/c4/dev/c4-dev-0034/docs/D-A06.txt": "284d5ee4b46d93d2f43e73e0b9f3b230ae0aec94bf8f4a680738d7cb29630589",
+  "instances/c4/dev/c4-dev-0034/docs/D-A07.txt": "800e55035e99713d2cfe9a22bb022620154ead2bc407d9aa42be13c8b33330d6",
+  "instances/c4/dev/c4-dev-0034/docs/D-RISK.txt": "3e91d0d80727acfc6ce77a634c227336276e39d78b45433a7180721b24bd6717",
+  "instances/c4/dev/c4-dev-0034/docs/D-OPTIONS.txt": "19053eeddd3bbd04c82c78a45c3933d39bfd0e564e33c0045e4deb8c27114eef",
+  "answers/c4/dev/c4-dev-0034.json": "f4bdf85b4c2c00a7870fe78ef6d821f236699366ed8de0128010adedc0634c31",
+  "instances/c4/dev/c4-dev-0035/project.json": "ff551bc2724909857a77b9442ad597a774ee3b224cf8065b8fdeb042a437405d",
+  "instances/c4/dev/c4-dev-0035/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0035/docs/D-OWNER.txt": "e98b95887855b92118b733b68b7aa2594a74bbae9aaec18a29852f9c84c11dc7",
+  "instances/c4/dev/c4-dev-0035/docs/D-A01.txt": "85708e7b41f2b9ed7abbfb839a1652ccce43e60ad025a3c4ea6d9d9b42a25205",
+  "instances/c4/dev/c4-dev-0035/docs/D-A02.txt": "c03c9ba29efe362055d8c6f2cfe58589a95e20592d82df35f6b71834cdc23be4",
+  "instances/c4/dev/c4-dev-0035/docs/D-A03.txt": "74475cc7dd2cdd57629b8e967a92e1cc83b266b564898a2f3d4f6307ddaac5d5",
+  "instances/c4/dev/c4-dev-0035/docs/D-A04.txt": "b8a747133ca10c8baba664f9a1db2904d353819a0d12c9a93edb2e1dcbb52a03",
+  "instances/c4/dev/c4-dev-0035/docs/D-A05.txt": "412153b4a87cc75c0c4f871249578b9a849612a1b15a59cb20618938cbc251f4",
+  "instances/c4/dev/c4-dev-0035/docs/D-OPTIONS.txt": "5361d94d19e7596a2ccf131bf643123c0976d3002593a5e5adc9c34b490a8d81",
+  "answers/c4/dev/c4-dev-0035.json": "8817b46d329c5c9008df0721beb26e0ca38248ed094527e70720cf50e6820b4f",
+  "instances/c4/dev/c4-dev-0036/project.json": "b3a5bbf282e7bffa67aa8c67305b3452fbdcdcae80d82724aa209d4390bb01cf",
+  "instances/c4/dev/c4-dev-0036/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0036/docs/D-OWNER.txt": "4d34ce8c2a5b459a5c5ff064f87b4bf53ce6f590984c575307a7251a9bf3b3bc",
+  "instances/c4/dev/c4-dev-0036/docs/D-A01.txt": "84a566fbcca1c014177dadddf5dd2f6c25426703612d3bb92ca0d3c49301ee48",
+  "instances/c4/dev/c4-dev-0036/docs/D-A02.txt": "5233338e5c582760939f8071a85ec548f422b5550ef1836b1d5e5b586f5e0a91",
+  "instances/c4/dev/c4-dev-0036/docs/D-A03.txt": "8cfee325aefafdd45a01e5f79fa09d47db3dabe094ca3e7ef423f6990bb0e60a",
+  "instances/c4/dev/c4-dev-0036/docs/D-A04.txt": "f49f029b227b0c5298dc64e2ed0f350406bcc3558b78ce89a27e376b3c4b331e",
+  "instances/c4/dev/c4-dev-0036/docs/D-A05.txt": "b91f6414e029313b253701c3697c501cd8ea305005590a15af74ceecae2d5b00",
+  "instances/c4/dev/c4-dev-0036/docs/D-OPTIONS.txt": "c5957bbebbef1584cf833fb3b2838fb8c0aeeb84296f952cc5198de5ec79f1ff",
+  "answers/c4/dev/c4-dev-0036.json": "8a594b9ab5ab95fdaea746ac220994c2d06536f4cd104e4e1b5993a300c6555f",
+  "instances/c4/dev/c4-dev-0037/project.json": "67a89ee623b973fe79e9c7445e09ac8ad189c1463881e8deed923068d2541681",
+  "instances/c4/dev/c4-dev-0037/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0037/docs/D-OWNER.txt": "6417d6a77d7ca4d6f3c03a3134dcada4629d4969244996644ed04ead6c11551e",
+  "instances/c4/dev/c4-dev-0037/docs/D-A01.txt": "a06f93178b9729247566f03fe1bf8f09d64965f928bd361c9371caad82ef2b48",
+  "instances/c4/dev/c4-dev-0037/docs/D-A02.txt": "f64b0ee05295005b0e43162a22cb625b9f3c2739928bda2b021ebf4da0562bf4",
+  "instances/c4/dev/c4-dev-0037/docs/D-A03.txt": "096475a608b99cf3a5460a67737cad8e37e469f53a12cbe844eccb92950fb62c",
+  "instances/c4/dev/c4-dev-0037/docs/D-A04.txt": "eb722b9562c4d031ed4d61e3e1a81f5a1fac8bfa117e788729cc9cf0ac7c9e37",
+  "instances/c4/dev/c4-dev-0037/docs/D-A05.txt": "cd3eb2120a0e741974e0c04fc8afb4530ab5db8977fd1d5d826855308517e59e",
+  "instances/c4/dev/c4-dev-0037/docs/D-A06.txt": "1a3905e740d444cfcd852b547f40b1f1a3333677da468970e3b46bcb446ffe2c",
+  "instances/c4/dev/c4-dev-0037/docs/D-A07.txt": "8da89fb50b9315848bafdbc086b9ceb666f81adf970cd0f38c74b6ec730f6d5b",
+  "instances/c4/dev/c4-dev-0037/docs/D-RISK.txt": "9222fb70b766fdd418d89cdfe874ca0115c7a1d3cd7920ca2f1185fb566ca3e6",
+  "instances/c4/dev/c4-dev-0037/docs/D-OPTIONS.txt": "eb95c6bd5d505e53c27bc03aab9837601e16e25306106bab87efca5e039709d1",
+  "answers/c4/dev/c4-dev-0037.json": "9a87dcf3265b9a000f1aa8e8941b7c814314e73de10cb406f258572f413fff97",
+  "instances/c4/dev/c4-dev-0038/project.json": "45d966ef5f7b3957267b36e4bf39f158074b2bb52d98980b05d17308eea4562b",
+  "instances/c4/dev/c4-dev-0038/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0038/docs/D-OWNER.txt": "1961de0b4dfe3610250cd2d7066f42d4ae72c8fc9aa619d35c1963cafcb85b37",
+  "instances/c4/dev/c4-dev-0038/docs/D-A01.txt": "9e68156d2c920a2851042b78efbad12fe81cc22f0b43b65115e48d1edbd3f87b",
+  "instances/c4/dev/c4-dev-0038/docs/D-A02.txt": "5189a9a008f627375fcb8983e2c05a5f0588e35a715857dbbbe156b048eea4d8",
+  "instances/c4/dev/c4-dev-0038/docs/D-A03.txt": "e6d880774b1c55842b0efb747384dc593527d841fc0afa0b8008b1d28edabfab",
+  "instances/c4/dev/c4-dev-0038/docs/D-A04.txt": "e8a6a2e8f759e211cd64be0feb37e3042da1cfecd09790defd58d7c7bf24542d",
+  "instances/c4/dev/c4-dev-0038/docs/D-A05.txt": "e7f5fbdee23aa6947c8da3ef76260dbd070b307c42bfa00dc569f911988eb94b",
+  "instances/c4/dev/c4-dev-0038/docs/D-RISK.txt": "5fdec12800f2da2f0f9ed7fb769fb97292b96060140854113fd7b5a78cf72283",
+  "instances/c4/dev/c4-dev-0038/docs/D-OPTIONS.txt": "763b3e6c7859f005d486bdcd524c78ef1ba42779f1ff761f265d7c7221b7941f",
+  "answers/c4/dev/c4-dev-0038.json": "02a938e82f501e68b41d86358729940b5b6de565d8676b08e3d9838b89da60f0",
+  "instances/c4/dev/c4-dev-0039/project.json": "1170452762efc411aab3a7ac17233e34a067851898cee25e6d15f6071fb53097",
+  "instances/c4/dev/c4-dev-0039/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0039/docs/D-OWNER.txt": "ec8ef46084b8e35e6ead0ee69abfcfe779452b19046d04fba924d22db7edbcf4",
+  "instances/c4/dev/c4-dev-0039/docs/D-A01.txt": "03828b48bb54d031d1d68eeaa72997424346601ce99f290de2fd011dc9994d20",
+  "instances/c4/dev/c4-dev-0039/docs/D-A02.txt": "993f1e08c2ee2275111091eda7aa5718bb44eed40a0e007782a9ac69dd8213c4",
+  "instances/c4/dev/c4-dev-0039/docs/D-A03.txt": "ba40278ac887aa314f099baf52e0168eae3c23d4c317dd892748a2dd84c6e373",
+  "instances/c4/dev/c4-dev-0039/docs/D-A04.txt": "2dae555180393b9c7f8c12eaa5a741b821952d85f711a1e850322df606af31ed",
+  "instances/c4/dev/c4-dev-0039/docs/D-A05.txt": "1840167b4f3452b136415568f76e424fe260dbe07840cfc61f6bb6c0061ac8cd",
+  "instances/c4/dev/c4-dev-0039/docs/D-A06.txt": "f8b9430a50ac672d80dd2e8a7dcbbab856b6da08ac8cc02a3c84bf0f89d58490",
+  "instances/c4/dev/c4-dev-0039/docs/D-RISK.txt": "741bebe3ae340010b70de8e4ec3fc63c6a76f1f09ac72dc2ca39f2a673259b1a",
+  "instances/c4/dev/c4-dev-0039/docs/D-OPTIONS.txt": "602408d7f49dd3df01c46916d9e50a9cf2aa7da0cfe75c9c9763c369d9ac8112",
+  "answers/c4/dev/c4-dev-0039.json": "f57254b8c32b1afa8e5c6c5c66154eb7745ae6f05e8014915937211d8f6a89b4",
+  "instances/c4/dev/c4-dev-0040/project.json": "df354eecf194fd06d42c3de09f4ccd76420a54b410b0415393951dc826c0d445",
+  "instances/c4/dev/c4-dev-0040/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0040/docs/D-OWNER.txt": "6a0f776cdb56fd0f04232383a59fe7ccf209fb18c8b5d7a35d1292e0a80a12db",
+  "instances/c4/dev/c4-dev-0040/docs/D-A01.txt": "b732c3ef0c4dc8ac52d36126beb95d0639d5b5016466ad180674da7cc7c787ed",
+  "instances/c4/dev/c4-dev-0040/docs/D-A02.txt": "7b0924774efa74c0a8db25613981834ee0fc6574ab91dd5b04bf05f4875abbd6",
+  "instances/c4/dev/c4-dev-0040/docs/D-A03.txt": "d925258ddd00d74b9f5cf7527b3b38290bc1c7c2fbea80e3da69656e5325bddb",
+  "instances/c4/dev/c4-dev-0040/docs/D-A04.txt": "7e5d22b36f931796f469e468c19afbfb028b6c237fe7ff4187adbd21a147b381",
+  "instances/c4/dev/c4-dev-0040/docs/D-A05.txt": "154c753bb7cc3888c2c9537097a87cf2780be8550c6bb1feefa9ab03eebf91be",
+  "instances/c4/dev/c4-dev-0040/docs/D-A06.txt": "77b7805bd4d9054298a45722db68127a59b4fa14e1b0315c37a81dbf59e385a9",
+  "instances/c4/dev/c4-dev-0040/docs/D-RISK.txt": "384c4dd97c9b99a43a9d13cf3cf71405ebcadf11fda6df117b7312815a280761",
+  "instances/c4/dev/c4-dev-0040/docs/D-OPTIONS.txt": "58dcdd7ca1716e8b9f7824c2a091d1e9acf98c106611b0f9645b7ac2f6c75107",
+  "answers/c4/dev/c4-dev-0040.json": "26a618bce7ab1b1a4d84715c608d19411cece72a865f95acc86eafdd6517e40c",
+  "instances/c4/dev/c4-dev-0041/project.json": "46b736afdd16981316cdfd23463d0b2e42a225a333c6fe2cc0aaa422507c6f47",
+  "instances/c4/dev/c4-dev-0041/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0041/docs/D-OWNER.txt": "0b17315aa3b932b85dee981dd1e8252e78e5f57d2de31f05285bfdf2d418b8cf",
+  "instances/c4/dev/c4-dev-0041/docs/D-A01.txt": "634b3b03812098d68c8a45d14c3d19fa2a39e330d283c3ace6cae0af5ae421e2",
+  "instances/c4/dev/c4-dev-0041/docs/D-A02.txt": "a3c2cbe51ed4943a837d8daae71ab6be3d52ab0ad0cb8873431df987d89683ca",
+  "instances/c4/dev/c4-dev-0041/docs/D-A03.txt": "fce3693ac210ace8bd308dd061e3cf1fb5188fcedcb5f5c1ba2d9fb572398c9d",
+  "instances/c4/dev/c4-dev-0041/docs/D-A04.txt": "27593b977a2e288d753323a2cc490d98c715a5089fee517092f9dcbbca698f41",
+  "instances/c4/dev/c4-dev-0041/docs/D-A05.txt": "b10102c389b3c622cecb660cfa02413a175016f943e05e72c8191f0ae4224bc9",
+  "instances/c4/dev/c4-dev-0041/docs/D-RISK.txt": "01f34a67047c414e9bc3dc125333119de62f370799c2657f83a04ef21672ed34",
+  "instances/c4/dev/c4-dev-0041/docs/D-OPTIONS.txt": "3581f05367bf362da50a2112c86b369241dfa61558a7deaaef99f38ef6f0a360",
+  "answers/c4/dev/c4-dev-0041.json": "91c7a3ada38da2dd75fc4e5c64873f59df3182ccf6c14653f7fa400e97405a48",
+  "instances/c4/dev/c4-dev-0042/project.json": "dd6892265fbac0061ad0e2eefd9bc79efaf6a680880043a6ecbfb72d68e85815",
+  "instances/c4/dev/c4-dev-0042/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0042/docs/D-OWNER.txt": "fdb9fee783d784a334c0de5055bf02ce1c11be8066d6316ef885b02ca7a2e912",
+  "instances/c4/dev/c4-dev-0042/docs/D-A01.txt": "500bf0aeca661975811124bdd7a80d9a6b9a259254484e3ecae2a188c9c0b22e",
+  "instances/c4/dev/c4-dev-0042/docs/D-A02.txt": "77194b42241bd68a7ebb6fba1274b7b5b626ba47405c9b47a5e633eec938a5e0",
+  "instances/c4/dev/c4-dev-0042/docs/D-A03.txt": "911db3c1289729cd4e2f2014bbb59e02b694d22731857dd226ee90c5bef9b143",
+  "instances/c4/dev/c4-dev-0042/docs/D-A04.txt": "71a17f326dc569670f3a8023cf3500e92b02ef7221ded163fdfafda9f7424677",
+  "instances/c4/dev/c4-dev-0042/docs/D-A05.txt": "a957df4b88f2bcda33ed5475d67219e81ada3b7b3ba1bce374d0dba831505d1d",
+  "instances/c4/dev/c4-dev-0042/docs/D-A06.txt": "2a6efb3a3aedc208fc8d80058316262ae4f512985b9995d705e93ef604c6defc",
+  "instances/c4/dev/c4-dev-0042/docs/D-OPTIONS.txt": "0a744216db93556e579521256c41b312176eae3787dfea45b07cd52083beba1a",
+  "answers/c4/dev/c4-dev-0042.json": "7538d7fc22cccd424dc496190c9214df48d0df39d7f08fa4a9ed5f94ab1d00b6",
+  "instances/c4/dev/c4-dev-0043/project.json": "e5fbb9d68bd2701a7be4d5a449e8ea232cb4796a2bd5ee49123e4af95c400043",
+  "instances/c4/dev/c4-dev-0043/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0043/docs/D-OWNER.txt": "64ab4c8b91e7aa8b1aa0193e0faf808368f1e70a51f26fe61514a469b87c8a43",
+  "instances/c4/dev/c4-dev-0043/docs/D-A01.txt": "435918177f90d8a97d199d14c754d915d1236f42cde01bc620eb6be89f6ca407",
+  "instances/c4/dev/c4-dev-0043/docs/D-A02.txt": "550391404eea7423e35313582b8f351a01e72c10436f52ddf344484635f368c5",
+  "instances/c4/dev/c4-dev-0043/docs/D-A03.txt": "eb4fe2d90f29427cf732e64ecb1b8082e8a7b912e5dc1d85930cbad4159b3cca",
+  "instances/c4/dev/c4-dev-0043/docs/D-A04.txt": "792e338570a63ceaf5a3cac1ef7564c7ef9c54b04835cc2724bf552a47109e2d",
+  "instances/c4/dev/c4-dev-0043/docs/D-A05.txt": "913b7cef3c623ac99c707a9c55b8b3d082a34e760fe8ed65e0f5ab8fcc725d46",
+  "instances/c4/dev/c4-dev-0043/docs/D-A06.txt": "97b8dec153d9bfd56a94014ba9417f776d9ec128bd685f4ceff16b6307aae5db",
+  "instances/c4/dev/c4-dev-0043/docs/D-OPTIONS.txt": "65a88965e946f4914d0cb50cf15ea411fdd18184408372cd7463379bad1de94b",
+  "answers/c4/dev/c4-dev-0043.json": "a4cd009af88e52cf2b7c3484f1d23a10ce50f96e3d66fa96c82ed4281d767205",
+  "instances/c4/dev/c4-dev-0044/project.json": "0b7d2b43d80518ae81d7b6c32e97cbfe4485d8f966fa644121152d29e5e58fc9",
+  "instances/c4/dev/c4-dev-0044/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0044/docs/D-OWNER.txt": "c0f167b1030724f60fbab82d6ee72c726109d71f337c1465e200627b2fdf6b77",
+  "instances/c4/dev/c4-dev-0044/docs/D-A01.txt": "3c56c80c2782f09f77387d539ed5ca36f1b6b958ae5713aec2a6cd1e4f3f5b63",
+  "instances/c4/dev/c4-dev-0044/docs/D-A02.txt": "a4682a8368f3c441fd37c901361e826aa002c442e8c4f6213aa857d80e906b97",
+  "instances/c4/dev/c4-dev-0044/docs/D-A03.txt": "22ee0983e24911ca2893dc37bbbb08770bed0d623f311bc0c6aaa61eb1fcba04",
+  "instances/c4/dev/c4-dev-0044/docs/D-A04.txt": "0ee8cd3718ebe28b121f002d00c66e6dbdd8415680c71c8e9d72cab8c69544a2",
+  "instances/c4/dev/c4-dev-0044/docs/D-A05.txt": "610bda5eae8dce1ad19f50f2d75c67502edfd7a8926c8f4069012d26b384f791",
+  "instances/c4/dev/c4-dev-0044/docs/D-A06.txt": "eb58faee39b72cbedcc0fa47c45a28801a8e86ca01b962fd7895374ad9aa40a2",
+  "instances/c4/dev/c4-dev-0044/docs/D-A07.txt": "4c11504b026b30a3f2474fbe1c8f0e78a485d602731c522ed03c422135b1909a",
+  "instances/c4/dev/c4-dev-0044/docs/D-OPTIONS.txt": "37a58ffbd8b9f9a560b3129ef4100181bdb3b33e08026f2e9ad56048514d4cf0",
+  "answers/c4/dev/c4-dev-0044.json": "df233f361ba180db17093cb2d8c933d6744ea2fbcbc94ef903a3861fd912e6a4",
+  "instances/c4/dev/c4-dev-0045/project.json": "651801f798862a23edecc7c54d61f4522ce3e0f6f306eaaf2360fc0834a18389",
+  "instances/c4/dev/c4-dev-0045/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0045/docs/D-OWNER.txt": "fda943fa25cff29895a0493469db689a9ed0847cdbd38597eea7ba25b124dada",
+  "instances/c4/dev/c4-dev-0045/docs/D-A01.txt": "36f828a4ce9960125ad50cb27d716770ed586e0e40a00a1986862d6daeb05baa",
+  "instances/c4/dev/c4-dev-0045/docs/D-A02.txt": "98a395019fef0e49665ab397546536c37dca5eeffbee46f775ee162a3bc75751",
+  "instances/c4/dev/c4-dev-0045/docs/D-A03.txt": "13fec9a99d3d9e6d70313eac463981a2996732f8bbb41a60c776841063265d33",
+  "instances/c4/dev/c4-dev-0045/docs/D-A04.txt": "d2a0a210a184361040a6c1ed34824c072f737cdcab4db5ee547ccea5d08e7c79",
+  "instances/c4/dev/c4-dev-0045/docs/D-A05.txt": "d13e0bf88895c8912992230eec10030c29a525739898d4b5a5a22fe5698a9a6c",
+  "instances/c4/dev/c4-dev-0045/docs/D-RISK.txt": "8388faea8b1fcc8292000c129c2fced76ec872f286f05bfe516b13355d016db1",
+  "instances/c4/dev/c4-dev-0045/docs/D-OPTIONS.txt": "3463761a254c1ef749999bb05529173cc6e56f52cdd961210b58e709ce07f1bd",
+  "answers/c4/dev/c4-dev-0045.json": "99dc5be51003baed160a81954b1cf331b1061f3170efd0747944d4882a9dd641",
+  "instances/c4/dev/c4-dev-0046/project.json": "8be9e3e45a5110c1d5c1aae7693e4fcffd117dee576a5d2f23a0d3c1236dec71",
+  "instances/c4/dev/c4-dev-0046/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0046/docs/D-OWNER.txt": "08ff3cc0e8db6797097fc08814aec894d2527fbacfcd394009d2571a97527018",
+  "instances/c4/dev/c4-dev-0046/docs/D-A01.txt": "db5f76a5bb4ee10249188cb9024e005607b2a1dfc8e73afdd2a886ff69aa8083",
+  "instances/c4/dev/c4-dev-0046/docs/D-A02.txt": "e9905211f157d10a3aa098168101367a23c122e16cfabe4b470a3c3ca8d39151",
+  "instances/c4/dev/c4-dev-0046/docs/D-A03.txt": "5faed6fca1db53cf6833f5accd0aa979429f4403647daf24711ecdef2a75fa20",
+  "instances/c4/dev/c4-dev-0046/docs/D-A04.txt": "b9b60e7cc43d5fcce180f822c85161d664ea19a74d0076f6111de82d59e6e15f",
+  "instances/c4/dev/c4-dev-0046/docs/D-A05.txt": "23b238861ff88268b41b3dde40933389261c536d2f3fad21bf43db5789531de9",
+  "instances/c4/dev/c4-dev-0046/docs/D-A06.txt": "1323882c1e730dea22605c0583bf601296fe6a954aa2e01619703eacc6cc7592",
+  "instances/c4/dev/c4-dev-0046/docs/D-A07.txt": "c9f6427ba3fd5b92058e672b2d09d7a0a5e584a42414aac980fe1f58369e3034",
+  "instances/c4/dev/c4-dev-0046/docs/D-OPTIONS.txt": "9f21c9319f19de84eeecd22976b6e968cbb508e776b3fe44e435f5fe665ca909",
+  "answers/c4/dev/c4-dev-0046.json": "70a44f7e16442cfc16fd30fe973564f56e74e0a56a1844db94b18f08f3f61659",
+  "instances/c4/dev/c4-dev-0047/project.json": "09b6f7f93308474a3a493bc0bc8f8350692e1f8d0e15b0fd4cc79981cd85631b",
+  "instances/c4/dev/c4-dev-0047/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0047/docs/D-OWNER.txt": "50e740c3fa0beeb4f4867e51839572f559aa78907c4f05754e0d50047cd6aa67",
+  "instances/c4/dev/c4-dev-0047/docs/D-A01.txt": "8c077b57e8d186b049bf1b1b69c309ca2888efb7e19d2399fac07b6b74b1557e",
+  "instances/c4/dev/c4-dev-0047/docs/D-A02.txt": "56b586c692e35f2d260ed014002a973ca6c9604ff1fdf1c5448c9d69516202e8",
+  "instances/c4/dev/c4-dev-0047/docs/D-A03.txt": "6620d4ec4b89216923df29372988495732d0e21aab0217e969ee6e1ee264f52e",
+  "instances/c4/dev/c4-dev-0047/docs/D-A04.txt": "93818c03fee8efdf1fa8b1c9f7ec03d68d058d18f91b8e946412fc761a76b4dc",
+  "instances/c4/dev/c4-dev-0047/docs/D-A05.txt": "63a743bd16d0eb371a57a69cb48d6321222c53286c5b0fe54134e45ced1afe07",
+  "instances/c4/dev/c4-dev-0047/docs/D-A06.txt": "b31711ea1ba9d78cd051106f11dc3c8700367c466d67341d578d12ad2abe512d",
+  "instances/c4/dev/c4-dev-0047/docs/D-A07.txt": "513e54959d9c5a66d26f695397d00c7e468c397ecf660e1ad0624768971cdf0f",
+  "instances/c4/dev/c4-dev-0047/docs/D-OPTIONS.txt": "2ee5b21e2dbd0d9794291fabdffa238dad1ca507078905e96b5713ad32f36635",
+  "answers/c4/dev/c4-dev-0047.json": "f41ead7e962afe81a560850436c546ae5efd711f399516c369ceee35ef44f49a",
+  "instances/c4/dev/c4-dev-0048/project.json": "98fe9362e96023a7a3e2a378c8a2b79fa11e6fb9010cbfc04ec6344d88feeba9",
+  "instances/c4/dev/c4-dev-0048/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0048/docs/D-OWNER.txt": "4345a91c3a003e561650bfe5ea21a9f3fd1758107eb4f8fc0e865b332e9c9671",
+  "instances/c4/dev/c4-dev-0048/docs/D-A01.txt": "4545154f21e54bc365dd944929b9f1e87eab6d24632d8ecb3e421d44fb3191c7",
+  "instances/c4/dev/c4-dev-0048/docs/D-A02.txt": "eab5f3c2894726a46a9d0f3bba4bc6aa767d65a181c510eb6cf9a2524df9b8f0",
+  "instances/c4/dev/c4-dev-0048/docs/D-A03.txt": "ba62248f3a5d562e58229d69db86032f745738e94eb3771f71cf597dc487aa77",
+  "instances/c4/dev/c4-dev-0048/docs/D-A04.txt": "aa39907cc1195290507980ce384a68d8f17949e415223e1beeec7dfa474e6670",
+  "instances/c4/dev/c4-dev-0048/docs/D-A05.txt": "eeca8ac00d7ad17f20b55d8bd870a7569e1e16685bfec63fc6229f110b5671c6",
+  "instances/c4/dev/c4-dev-0048/docs/D-A06.txt": "92ee01128dde929b37419052a165361300cab50b0e884648ac83a4561788a1b7",
+  "instances/c4/dev/c4-dev-0048/docs/D-RISK.txt": "db8362b836f9a1b4d1093e183df27cb0d52c55d67ed7d71aa091635b5e35d7ea",
+  "instances/c4/dev/c4-dev-0048/docs/D-OPTIONS.txt": "854f440ba5b83e80d1aafb9356247ecba029d105c0b28a4d6cecede63760e8c8",
+  "answers/c4/dev/c4-dev-0048.json": "3215befa4b21cfe7a66073d44638dd137e1265729cbb5c765e13b13ab083e6ee",
+  "instances/c4/dev/c4-dev-0049/project.json": "c58d6d50d14e0a1a41cf9dcc79787adb5b2737412d336eb89c5392a3d0eeabfe",
+  "instances/c4/dev/c4-dev-0049/question.txt": "d2006f7644472b567e7fa3306660d4c87e40a6b0bde3ecff0a7341d1b5d60e3a",
+  "instances/c4/dev/c4-dev-0049/docs/D-OWNER.txt": "d6b81fcce2dbbb5f5f2486f812cc914bb7fef70a22c475103173a5ef76ad6b10",
+  "instances/c4/dev/c4-dev-0049/docs/D-A01.txt": "1a0f3bfe19851072f84f87da91dc18d275503df7bae75edc2c5db9d9c3ae4a59",
+  "instances/c4/dev/c4-dev-0049/docs/D-A02.txt": "4505b7519f7923680b107c9a41e3f5a2f7c2f8ee5f4105dc7ba5c7913af7ad0a",
+  "instances/c4/dev/c4-dev-0049/docs/D-A03.txt": "f3e4a2af8cc288190c0d6870997cbc9ba294371332b90083095b6642cf85092a",
+  "instances/c4/dev/c4-dev-0049/docs/D-A04.txt": "4c02d5a00f5ba0b0350a236303d42e3e694ebb1cc78c5f3c7044d79255d3f092",
+  "instances/c4/dev/c4-dev-0049/docs/D-A05.txt": "196488afc8a68af4514c425ae703d27d012180aa340ea72b7a687553fce5860d",
+  "instances/c4/dev/c4-dev-0049/docs/D-RISK.txt": "dc183cb77b7b387e5731e0d0062a6fe8d49733c00a8f7e474bc735c535f22318",
+  "instances/c4/dev/c4-dev-0049/docs/D-OPTIONS.txt": "4485ab596f30c2e0311b286e8a104ddfff2a7e8e73e119539fa96a588b005d91",
+  "answers/c4/dev/c4-dev-0049.json": "5f270dc284ab79fb9518d810896f8ac731dc001c671e820c7b44c02ea61bcc66"
+ }
+}

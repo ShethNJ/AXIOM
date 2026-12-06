@@ -1,0 +1,10 @@
+From: Package lead 5 <lead5@example.invalid>
+Subject: A05 UPS install - schedule input
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A05 (UPS install) will take 6 days (probability 0.43) or 13 days (probability 0.57) once it starts.
+A05 can only start after A04 is finished.
+A05 can only start after A03 is finished.
+

@@ -1,0 +1,9 @@
+From: Package lead 5 <lead5@example.invalid>
+Subject: A05 Cable tray - schedule input
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A05 (Cable tray) will take 30 days (probability 0.46) or 33 days (probability 0.54) once it starts.
+A05 can only start after A04 is finished.
+
