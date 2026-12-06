@@ -102,10 +102,9 @@ def derive_horizon(p: SchedProblem) -> int:
     return rel + dur + lags + mlags
 
 
-def makespan_lower_bound(p: SchedProblem) -> Optional[int]:
-    """max(longest release + min-lag path on shortest possible durations, max over resources of
-    ceil(sum of each task's smallest possible energy / capacity)): valid for any feasible schedule. None if
-    the precedence graph has a cycle."""
+def earliest_finishes(p: SchedProblem) -> Optional[dict[str, int]]:
+    """Resource-free earliest finish of every task (releases, min lags, shortest possible mode): a lower bound on
+    its finish in ANY feasible schedule. None if the precedence graph has a cycle."""
     bad = impossible_modes(p)
     tasks = {t.id: t for t in p.tasks}
     ok = {i: [m for k, m in enumerate(t.modes) if k not in bad.get(i, [])] or t.modes for i, t in tasks.items()}
@@ -127,12 +126,42 @@ def makespan_lower_bound(p: SchedProblem) -> Optional[int]:
                 ready.append(pr.after)
     if n != len(tasks):
         return None
-    lb = max([es[i] + dmin[i] for i in tasks] + [0])
+    return {i: es[i] + dmin[i] for i in tasks}
+
+
+def makespan_lower_bound(p: SchedProblem) -> Optional[int]:
+    """max(longest release + min-lag path on shortest possible durations, max over resources of
+    ceil(sum of each task's smallest possible energy / capacity)): valid for any feasible schedule. None if
+    the precedence graph has a cycle."""
+    ef = earliest_finishes(p)
+    if ef is None:
+        return None
+    bad = impossible_modes(p)
+    ok = {t.id: [m for k, m in enumerate(t.modes) if k not in bad.get(t.id, [])] or t.modes for t in p.tasks}
+    lb = max(list(ef.values()) + [0])
     for r in p.resources:
-        energy = sum(min(m.duration * m.demands.get(r.id, 0) for m in ok[i]) for i in tasks)
+        energy = sum(min(m.duration * m.demands.get(r.id, 0) for m in ms) for ms in ok.values())
         if energy and r.capacity > 0:
             lb = max(lb, -(-energy // r.capacity))
     return lb
+
+
+def lower_bound(p: SchedProblem) -> Optional[int]:
+    """A sound lower bound on the objective of any feasible schedule, derived without search (None if none):
+    makespan as above; max_lateness: max over due tasks of (earliest finish - due) (0 if no task has a due: the
+    objective is then identically 0); sum_finish: sum of weight * earliest finish (0 if no weights)."""
+    if p.objective == "makespan":
+        return makespan_lower_bound(p)
+    ef = earliest_finishes(p)
+    if p.objective == "max_lateness":
+        due = [t for t in p.tasks if t.due is not None]
+        if not due:
+            return 0
+        return None if ef is None else max(ef[t.id] - t.due for t in due)
+    w = [t for t in p.tasks if t.weight > 0]
+    if not w:
+        return 0
+    return None if ef is None else sum(t.weight * ef[t.id] for t in w)
 
 
 # ----------------------------------------------------------------------------------------- serial SGS
@@ -346,14 +375,18 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
     notes.append(f"CP-SAT {solver.StatusName(code)}: wall {solver.wall_time:.3f}s, "
                  f"deterministic time {solver.deterministic_time:.3f}")
 
-    simple = makespan_lower_bound(p) if p.objective == "makespan" else None
+    simple = lower_bound(p)
 
-    def bound() -> Optional[int]:
-        if obj_var is None:
-            return 0
-        b = solver.BestObjectiveBound()
-        out = None if b is None or math.isinf(b) or math.isnan(b) else int(math.ceil(b - 1e-6))
-        if simple is not None:  # the precedence / energy bound, when CP-SAT has not proved more
+    def bound(cpsat_has_bound: bool) -> Optional[int]:
+        """CP-SAT's best bound only after a solve that produced a solution (FEASIBLE: the bound is then proved;
+        after UNKNOWN the field is an unset default, e.g. 0, and is ignored), combined with the sound
+        search-free bound. Never a default."""
+        out = None
+        if cpsat_has_bound and obj_var is not None:
+            b = solver.BestObjectiveBound()
+            if b is not None and not math.isinf(b) and not math.isnan(b):
+                out = int(math.ceil(b - 1e-6))
+        if simple is not None:
             out = simple if out is None else max(out, simple)
         return out
 
@@ -376,7 +409,7 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
     if code == cp_model.FEASIBLE:
         st, md = extract()
         obj = int(round(solver.ObjectiveValue())) if obj_var is not None else 0
-        return _sol("feasible", starts=st, modes=md, objective=obj, bound=bound(),
+        return _sol("feasible", starts=st, modes=md, objective=obj, bound=bound(True),
                     notes=notes + [f"time limit {budget_s}s reached: best schedule found, optimality not proved"],
                     **common)
     if code == cp_model.INFEASIBLE:
@@ -392,12 +425,12 @@ def solve(p: SchedProblem, budget_s: float = 10.0, workers: int = 8, seed: int =
         st, md = sgs
         ok, detail, obj = dispatch.check(p, SchedSolution(status="feasible", starts=st, modes=md))
         if ok and sgs_ok:
-            return _sol("feasible", starts=st, modes=md, objective=obj, bound=bound(),
+            return _sol("feasible", starts=st, modes=md, objective=obj, bound=bound(False),
                         notes=notes + [f"CP-SAT found no schedule within {budget_s}s; returning the {WARM_START} "
                                        "warm-start schedule (checked), optimality not proved"],
                         **{**common, "first_solution_s": sgs_s, "fallback": WARM_START})
         notes.append(f"{WARM_START} schedule violates a constraint ({detail if not ok else sgs_why}); not returned")
-    return _sol("unknown", bound=bound(), notes=notes + [f"no schedule found and no proof within {budget_s}s"],
+    return _sol("unknown", bound=bound(False), notes=notes + [f"no schedule found and no proof within {budget_s}s"],
                 **common)
 
 

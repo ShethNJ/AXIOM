@@ -259,3 +259,41 @@ def test_given_horizon_is_respected():
 def test_empty_problem():
     sol = _solve(SchedProblem(tasks=[]))
     assert sol.status == "optimal" and sol.objective == 0
+
+
+@pytest.mark.parametrize("engine", ["cpsat-rcpsp", "cpsat-rcpsp-cold"])
+@pytest.mark.parametrize("budget", [0.0, 0.001])
+def test_bound_is_never_a_default_zero(engine, budget):
+    """OPT-3 (wOPT-D): with no proof, the bound is CP-SAT's proved bound or a sound derived one - never 0 by
+    default (lateness can be negative)."""
+    p = SchedProblem(tasks=[_t("a", (1, {}), due=5)], objective="max_lateness")
+    sol = D.solve(p, budget_s=budget, engine=engine, workers=W)
+    assert sol.bound is None or sol.bound <= -4
+    if sol.objective is not None:
+        assert sol.objective == -4 and sol.bound <= sol.objective
+    assert rcpsp.lower_bound(p) == -4
+    # every objective, on an instance CP-SAT cannot finish in that budget
+    for obj in ("makespan", "max_lateness", "sum_finish"):
+        q = _random_rcpsp(n=80, seed=11).model_copy(deep=True)
+        q.objective = obj
+        for k, t in enumerate(q.tasks):
+            t.due, t.weight = 40 + 3 * k, 1 + k % 3
+        sol = D.solve(q, budget_s=budget, engine=engine, workers=W)
+        lb = rcpsp.lower_bound(q)
+        if sol.status == "optimal":
+            assert sol.bound == sol.objective
+        elif sol.bound is not None:
+            assert lb <= sol.bound and (sol.objective is None or sol.bound <= sol.objective), (obj, sol)
+        if sol.status in ("feasible", "unknown"):
+            assert sol.bound is not None and sol.bound >= lb  # the sound derived bound is always available here
+
+
+def test_lower_bound_per_objective_by_hand():
+    # a(2) -> b(3), b released at 4: earliest finishes a 2, b 7
+    p = SchedProblem(tasks=[_t("a", (2, {}), due=1, weight=2), _t("b", (3, {}), release=4, due=10, weight=1)],
+                     precedences=[Precedence(before="a", after="b")])
+    assert rcpsp.lower_bound(p) == 7
+    p.objective = "max_lateness"
+    assert rcpsp.lower_bound(p) == max(2 - 1, 7 - 10) == 1  # max, not min
+    p.objective = "sum_finish"
+    assert rcpsp.lower_bound(p) == 2 * 2 + 7
