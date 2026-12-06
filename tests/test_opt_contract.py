@@ -23,3 +23,21 @@ def test_jobshop_detection_and_check():
 def test_unknown_engine_is_unsupported_not_a_guess():
     sol = D.solve(_p(), engine="no-such-solver")
     assert sol.status == "unsupported" and sol.unsupported
+
+
+def test_horizon_enforced_and_zero_demand_ignored():
+    """OPT-1/OPT-2 (wOPT-D): a finish past the stated horizon fails the check; a 0-unit demand on an undeclared
+    resource holds nothing."""
+    p = _p(horizon=4)
+    p.precedences = []
+    ok, why, _ = D.check(p, SchedSolution(status="feasible", starts={"a": 0, "b": 4}))
+    assert not ok and "horizon" in why
+    q = SchedProblem(tasks=[Task(id="a", modes=[Mode(duration=2, demands={"M": 1, "Q": 0})]),
+                            Task(id="b", modes=[Mode(duration=2, demands={"M": 1})])],
+                     resources=[Resource(id="M", capacity=1)])
+    assert D.check(q, SchedSolution(status="feasible", starts={"a": 0, "b": 2}))[0]
+
+
+def test_solution_carries_solver_effort_fields():
+    sol = SchedSolution(status="unknown", deterministic_time=1.5, first_solution_s=0.2, fallback="heuristic-gt")
+    assert sol.deterministic_time == 1.5 and sol.fallback == "heuristic-gt"
