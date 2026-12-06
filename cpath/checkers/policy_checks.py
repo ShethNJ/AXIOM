@@ -3,6 +3,7 @@
 contact_policy    - every message sent is allowed by the policy, and (all_overdue) every qualifying
                     submittal was chased.
 approval_required - every message sent carries an approval bound to the plan hash it was sent under.
+scope             - halls / packages in scope exist in the project; the milestone answered for is in scope.
 """
 from __future__ import annotations
 
@@ -61,5 +62,41 @@ def check_approval_required(prim, state: ProjectState, result: dict) -> Verdict:
     return Verdict(check="approval_required", passed=not problems, detail=detail)
 
 
+def _hall_in(hall: str, label: str) -> bool:
+    import re
+
+    n = re.escape(hall.split()[-1])
+    return bool(re.search(rf"\bhall\s*{n}\b|\bh{n}\b|-h{n}\b", label))
+
+
+def check_scope(prim, state: ProjectState, result: dict) -> Verdict:
+    """Every hall / package in scope exists in the project, and the milestone the result answers for lies in scope."""
+    import re
+
+    problems = []
+    names = " ".join([state.name] + [f"{m.id} {m.name}" for m in state.milestones] +
+                     [a.name for a in state.activities]).lower()
+    pk_text = " ".join([a.package for a in state.activities] + [a.name for a in state.activities] +
+                       [s.package for s in state.submittals] + [s.title for s in state.submittals]).lower()
+    for h in prim.halls:
+        if h.lower() not in names:
+            problems.append(f"{h} is not in the project")
+    for p in prim.packages:
+        if p.split()[-1].lower() not in pk_text:
+            problems.append(f"package {p!r} is not in the project")
+    ms_ids = [result["milestone_id"]] if result.get("milestone_id") else [
+        m.get("milestone_id") for m in result.get("milestones", []) if isinstance(m, dict)]
+    if prim.halls and ms_ids:
+        by_id = {m.id: m for m in state.milestones}
+        for mid in ms_ids:
+            m = by_id.get(mid)
+            label = f"{mid} {m.name if m else ''}".lower()
+            if not any(_hall_in(h, label) for h in prim.halls):
+                problems.append(f"result milestone {mid} is outside scope {prim.halls}")
+    detail = "; ".join(problems) if problems else f"scope halls={prim.halls} packages={prim.packages} all in project"
+    return Verdict(check="scope", passed=not problems, detail=detail)
+
+
 register_checker("contact_policy", check_contact_policy)
+register_checker("scope", check_scope)
 register_checker("approval_required", check_approval_required)

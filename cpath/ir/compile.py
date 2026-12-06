@@ -3,6 +3,7 @@
 Understood tonight (Kaya's three example jobs and close paraphrases):
   (a) "Chase every submittal more than a week late"         -> objective "chase"
   (b) "Get the 480 V switchgear package ordered by <date> within budget $50k" -> objective "min_cost"
+  (b2) "Find the cheapest way to get Hall 2 energized on time [within $15k]" -> "min_cost" on the milestone
   (c) "What is late?" / "Why is Hall 2 late?"                 -> objective "diagnose_only"
 Anything else, or a recognised job with a missing / unparseable required value, raises NeedsHuman(reason).
 """
@@ -97,6 +98,52 @@ def _package(t: str) -> Optional[tuple[str, str]]:
     return None
 
 
+_RECOVERY = [
+    r"\b(cheapest|least expensive|lowest[- ]cost|cheaper)\b",
+    r"\brecover(y|ing)?\b",
+    r"\bfix\b",
+    r"\b(get|got|bring|put|pull)\b.*\bback\b.*\b(on )?(schedule|track|date)\b",
+    r"\bback on (schedule|track)\b",
+    r"\bcatch up\b",
+    r"\b(get|make|have)\b.*\b(on time|by the (required |due )?date)\b",
+    r"\b(meet|hit|make|save|keep)\b.*\b(date|deadline|milestone)\b",
+]
+
+
+def _is_recovery(t: str) -> bool:
+    return any(re.search(p, t) for p in _RECOVERY)
+
+
+def _mentions_budget(t: str) -> bool:
+    return bool(re.search(r"\b(budget|under|within|no more than|max(imum)?|cap|spend(ing)? (at most|up to))\b", t)
+                or "$" in t or re.search(r"\b(usd|dollars)\b", t))
+
+
+def _resolve_milestone(t: str, state: Optional[ProjectState]) -> tuple[str, int]:
+    """Milestone named by the text (hall number / energization words). Ambiguous or absent -> NeedsHuman."""
+    halls = set(re.findall(r"\bhall\s*(\d+)\b", t))
+    energize = bool(re.search(r"\benergi[sz]\w*\b", t))
+    if not halls and not energize:
+        raise NeedsHuman("recovery job: which milestone? name it (e.g. 'Hall 2 energization')")
+    if state is None:
+        if halls == {"2"} and energize:
+            return "ENERGIZE-H2", 95  # DEMO_SPEC default when no project is given
+        raise NeedsHuman("recovery job: no project given to resolve the milestone; say 'Hall 2 energization' "
+                         "or pass the project")
+    cands = []
+    for m in state.milestones:
+        label = f"{m.id} {m.name}".lower()
+        ok_hall = all(re.search(rf"\bhall\s*{h}\b", label) or re.search(rf"\bh{h}\b", label) for h in halls)
+        ok_en = (not energize) or bool(re.search(r"energi[sz]", label))
+        if ok_hall and ok_en:
+            cands.append(m)
+    if len(cands) != 1:
+        known = ", ".join(f"{m.id} ({m.name})" for m in state.milestones) or "none"
+        what = "no" if not cands else "more than one"
+        raise NeedsHuman(f"recovery job: {what} project milestone matches the text; known milestones: {known}")
+    return cands[0].id, cands[0].required_day
+
+
 # --------------------------------------------------------------------------- compiler
 
 
@@ -138,6 +185,20 @@ def compile(text: str, state: Optional[ProjectState] = None) -> JobProgram:  # n
         cons += [Scope(packages=[m.group(0).strip() if m else pkg[0]]), ApprovalRequired(action_kind="place_order")]
         prog = JobProgram(job_id=jid, raw_text=text, objective="min_cost", compiler="rules", constraints=cons)
 
+    # (b2) recover a milestone (cheapest certified recovery), optionally within a budget
+    elif _is_recovery(t):
+        milestone, day = _resolve_milestone(t, state)
+        cons = [Deadline(milestone=milestone, day=day)]
+        if _mentions_budget(t):
+            usd = parse_usd(t)
+            if usd is None:
+                raise NeedsHuman("recovery job: a budget is mentioned but no amount I can read (e.g. '$15,000')")
+            cons.append(Budget(max_usd=usd))
+        halls = sorted({f"Hall {h}" for h in re.findall(r"\bhall\s*(\d+)\b", t)})
+        if halls:
+            cons.append(Scope(halls=halls))
+        prog = JobProgram(job_id=jid, raw_text=text, objective="min_cost", compiler="rules", constraints=cons)
+
     # (c) diagnose
     elif re.search(r"\b(why|what('s| is)?|which|diagnose|status|late|behind|slip(ping)?|critical path|on track)\b", t) and \
             re.search(r"\b(late|behind|slip|slipping|delay(ed)?|diagnose|critical|on track|status|energi[sz]\w*)\b", t):
@@ -146,7 +207,8 @@ def compile(text: str, state: Optional[ProjectState] = None) -> JobProgram:  # n
         prog = JobProgram(job_id=jid, raw_text=text, objective="diagnose_only", compiler="rules", constraints=cons)
     else:
         raise NeedsHuman("job not understood by the rule compiler: supported jobs are chasing overdue submittals, "
-                         "ordering a package by a date within a budget, and diagnosing what is late")
+                         "ordering a package by a date within a budget, recovering a milestone (cheapest way to finish on time), "
+                         "and diagnosing what is late")
 
     if state is not None:
         problems = typecheck(prog, state)

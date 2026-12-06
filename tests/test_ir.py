@@ -96,3 +96,66 @@ def test_typecheck_against_state():
     assert env.needs_human and "Hall 7" in env.reason
     env = compile_or_needs_human("Order the generator by 2027-02-01 under $10k", s)
     assert env.needs_human and "GEN-ORDER" in env.reason
+
+
+# --------------------------------------------------------------------------- recovery (min_cost on a milestone)
+
+
+@pytest.mark.parametrize("text,budget", [
+    ("Find the cheapest way to get Hall 2 energized on time", None),
+    ("Recover Hall 2 energization for under $15,000", 15_000),
+    ("What's the cheapest fix to hit the Hall 2 date within budget $20k", 20_000),
+    ("How do we get back on schedule for Hall 2?", None),
+    ("Find the cheapest way to get Hall 2 energized on time within budget $15,000", 15_000),
+])
+def test_recovery_with_state(text, budget):
+    p = compile(text, _state())
+    assert p.objective == "min_cost"
+    dl = next(c for c in p.constraints if isinstance(c, Deadline))
+    assert (dl.milestone, dl.day) == ("ENERGIZE-H2", 95)
+    b = [c.max_usd for c in p.constraints if isinstance(c, Budget)]
+    assert b == ([] if budget is None else [budget])
+    assert Scope(halls=["Hall 2"]) in p.constraints
+
+
+def test_recovery_without_state_only_when_hall2_energization_named():
+    p = compile("Find the cheapest way to get Hall 2 energized on time")
+    dl = next(c for c in p.constraints if isinstance(c, Deadline))
+    assert (dl.milestone, dl.day) == ("ENERGIZE-H2", 95)
+    with pytest.raises(NeedsHuman, match="milestone"):
+        compile("How do we get back on schedule for Hall 2?")
+
+
+@pytest.mark.parametrize("text,match", [
+    ("Find the cheapest way to finish on time", "which milestone"),
+    ("Recover Hall 2 energization within budget", "no amount"),
+    ("Recover Hall 7 for under $5k", "no project milestone"),
+])
+def test_recovery_missing_or_ambiguous_needs_human(text, match):
+    with pytest.raises(NeedsHuman, match=match):
+        compile(text, _state())
+
+
+def test_recovery_two_matching_milestones_needs_human():
+    s = _state()
+    s.milestones.append(Milestone(id="ENERGIZE-H2-B", name="Hall 2 energization (phase B)", activity="ENERGIZE-H2",
+                                  required_day=120))
+    with pytest.raises(NeedsHuman, match="more than one"):
+        compile("Recover Hall 2 energization for under $15,000", s)
+
+
+@pytest.mark.parametrize("text", ["What's driving the Hall 2 delay?", "Which item is making Hall 2 late?",
+                                  "Why is Hall 2 behind?"])
+def test_more_diagnose_phrasings(text):
+    p = compile(text, _state())
+    assert p.objective == "diagnose_only" and p.constraints == [Scope(halls=["Hall 2"])]
+
+
+def test_scope_checker():
+    from cpath.checkers.policy_checks import check_scope
+
+    s = _state()
+    assert check_scope(Scope(halls=["Hall 2"]), s, {"milestone_id": "ENERGIZE-H2"}).passed
+    assert check_scope(Scope(halls=["Hall 2"]), s, {"milestones": [{"milestone_id": "ENERGIZE-H2"}]}).passed
+    assert not check_scope(Scope(halls=["Hall 3"]), s, {"milestone_id": "ENERGIZE-H2"}).passed
+    assert check_scope(Scope(packages=["480 v switchgear"]), s, {}).passed
