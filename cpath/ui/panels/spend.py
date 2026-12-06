@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from typing import Optional
 
 from cpath import registry
 from cpath.project import ROOT
@@ -24,7 +25,16 @@ def load_act1() -> dict | None:
     return d
 
 
-def _act1_html() -> str:
+def act1_agreement(d: dict, best_ids: set[str]) -> Optional[bool]:
+    """Does the recorded answer recommend exactly the certified cheapest plan? Computed, never asserted by hand.
+    None when the recording does not list its recommended options."""
+    opts, mapping = d.get("recommended_options"), d.get("option_levers") or {}
+    if not opts or not best_ids:
+        return None
+    return {mapping.get(str(o)) for o in opts} == set(best_ids)
+
+
+def _act1_html(best_ids: set[str]) -> str:
     d = load_act1()
     if not d:
         return ""
@@ -34,8 +44,21 @@ def _act1_html() -> str:
         quote = quote[:400].rstrip() + "…"
     model = g(d, "model", "model_name", default="unknown model")
     when = g(d, "date", "captured", "captured_on", default="undated")
-    return (f'<div class="act1"><div class="act1-l">A general model recommended:</div>'
-            f'<blockquote class="q">“{esc(quote)}”<cite>{esc(model)}, {esc(when)}</cite></blockquote></div>')
+    agree = act1_agreement(d, best_ids)
+    verdict = ""
+    if agree is not None:
+        verdict = (f'<div class="small strong {"green" if agree else "red"}">'
+                   + num("spend.act1.agrees_with_certified_plan", agree,
+                         "Same lever set as the certified cheapest plan below. What the answer cannot give: a "
+                         "checkable certificate, and how likely this plan is to land on time (see Risk)."
+                         if agree else "Differs from the certified cheapest plan below.")
+                   + "</div>")
+    summary = f'<div class="small">{esc(d["summary"])}</div>' if d.get("summary") else ""
+    method = d.get("method_file") or d.get("prompt_file") or ""
+    return (f'<div class="act1"><div class="act1-l">Recorded general-model answer (verbatim'
+            f'{"; method: " + esc(method) if method else ""}):</div>'
+            f'<blockquote class="q">“{esc(quote)}”<cite>{esc(model)}, {esc(when)}</cite></blockquote>'
+            f'{verdict}{summary}</div>')
 
 
 def render(env: Envelope, state: ProjectState) -> str:
@@ -101,7 +124,7 @@ def render(env: Envelope, state: ProjectState) -> str:
     else:
         plan = (f'<div class="plan red">No certified recovery: '
                 f'{esc(r.get("infeasible_reason") or "no plan meets the required date")}</div>')
-    return panel("Spend", "which fix is worth paying for", _act1_html() + tbl + plan,
+    return panel("Spend", "which fix is worth paying for", _act1_html(best_ids) + tbl + plan,
                  subtitle="Each lever is re-solved on the full network; days gained = old earliest finish − new.")
 
 

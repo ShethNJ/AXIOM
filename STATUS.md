@@ -16,3 +16,13 @@
 21:00 H1 spawned 7 Opus 5.5 HIGH workers in worktrees C:/dev/wt/{risk,voi,data,oracle,public,harness,docs} (branches w/<name>), handoff by 22:05.
 21:05 H1 dispatch: routes max_p_on_time/min_expected_loss -> analyzer 'risk', rank_risks -> 'ask' (needs_human if not installed).
 RECOVERY: if this session dies: `git worktree list`; for each w/<name> branch with commits, run check.py in its worktree, then `git merge --no-ff w/<name>` into master in the order data, risk, voi, oracle, harness, public, docs; run check.py after each; resolve STATUS.md conflicts by keeping both.
+21:10 H1 user lifted the time limit -> orchestration/PLAN.md (full-scope plan) written and committed (c0a9695).
+21:20 H1 merged wave 1: w/risk, w/voi, w/data, w/docs, w/oracle, w/harness, w/public; CHECK GREEN 174 passed + 4 strict-xfail oracle findings; demo-verify 77/77; tag r1-wave1.
+21:20 H1 measured on Alpha: risk det plan P=0.320 (exact 0.325), cheapest LCB>=0.90 plan $59,500 LCB 0.944 (exact 0.9446) = wC-data's enumeration. ask: decision reserve+ask Q-XFMR-WITNESS (matches) but $ values differ from exact joint enumeration (one-latent approximation) -> E1.
+21:35 H1 contract v2 (69723eb), demo project regenerated (schema_version 2, content unchanged); CHECK GREEN 178 passed.
+21:40 Wave 2 running: wD-risk D2, wE-voi E1, wH-oracle H2, wJ-public J2, wG-runtime G (F-1 critical first), wA-engine A/B (oracle F1/F2), wC-evidence C.
+21:55 H1 act 1 recorded (user request, run in subagents): 3 fresh Claude Opus 5.5 subagents, sample 1 pre-committed for display; 3/3 recommended the certified $13,000 plan (options 4+5+6) and rejected the $40k UPS air freight. Saved verbatim in demo/act1_samples/ with METHOD.md (deviation: Claude Code harness prompt present + one no-tools guard line). act1_cached.json RECORDED. Spend panel now says "Recorded general-model answer" and COMPUTES agreement with the certified plan (tested). Act 1 story changed: no model mistake is claimed; value = certificate + odds (risk) + 90% plan. VIDEO_SCRIPT/deck act 1 must be updated accordingly (docs/L).
+22:05 H1 merged w/voi wave 2 (225af96): joint-belief VOI = wC-data enumeration to the cent + expectimax optimum $48,620.09 on Alpha.
+22:05 H1 w/oracle wave 2 merge ROLLED BACK (own merge, reset --keep): public_view shortened nominal but not outcomes -> voi rejects; F3 (voi ignores un-asked latents) already FIXED by voi wave 2 (strict XPASS). Sent back to wH.
+22:05 H1 w/risk wave 2 merge ROLLED BACK: factor_facts shape change broke voi (KeyError 'shift'). Sent back to wD with compat instructions. Property 12 via judge mode (target 0.91 -> $66,000 plan not accepted), no data change.
+22:05 H1 BRIEF: merge master + full check.py before every handoff. check.py creates var/ (fresh clone fix).

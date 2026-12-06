@@ -259,8 +259,9 @@ Wave 2:
 - E5 CHASE integration in the runtime (→G): `ContactPolicy(all_overdue)` is obeyed; the report adds
   per-contact "could change the plan: yes/no (net value $x)", and recommends voi_positive_only with
   the contacts it would have avoided. Never overrides.
-Acceptance: worked example exact; agrees with gen/expectimax on 100 small random instances where
-one-step is provably optimal (single question) and reports the regret elsewhere; demo properties 7, 8, 10.
+Acceptance: worked example exact; agrees with gen/expectimax on small random single-question instances
+WITHOUT free scheduled updates (with free updates, reserve-and-wait can beat one-step: wH found a $400 case in
+1/100) and reports the regret elsewhere (incl. the greedy trap, gap $1,300); demo properties 7, 8, 10.
 
 ### F. Decision-critical verification, job language, specialists — files: cpath/engine/verify_alloc.py, cpath/ir/{compile,llm_compile,evaluate}.py, cpath/specialists/{procurement,compliance,logistics,monitor}.py, cpath/checkers/{spec_checks,window_checks}.py, tests/test_verify_alloc.py, tests/test_ir_compose.py, tests/test_specialists.py
 
@@ -458,11 +459,11 @@ not conflict with; reviewers never review their own code.
 
 | Act | Moment | Computed by | Verified property |
 | --- | --- | --- | --- |
-| 1 The expensive mistake | recorded real model answer recommends $40k air freight; CriticalPath: gains 0 days, certificate | recover + zero_impact cert | v3 props; act1_cached.json real or the act is shown without a model |
+| 1 Same answer, no proof, no odds | RECORDED 2026-12-06: 3/3 fresh Claude Opus 5.5 samples recommend the certified $13,000 plan and reject the $40k UPS air freight (demo/act1_samples/). Do NOT claim a model mistake. Story: the model's plan is right on the stated numbers, but it gives no certificate and no odds; CriticalPath proves it, shows the $40k option is certified zero-impact, and shows the plan is only ~1 in 3 to land on time under the stated uncertainty | recover + zero_impact cert + risk | agreement computed in the Spend panel and tested (tests/test_ui.py); whether models make the zero-impact mistake at scale = CIB C3 with model baselines (pending keys) |
 | 2 Diagnosis | binding chain with quotes; Δ\*=7; judge clicks verify | diagnose + checker | certificate verifies; quotes exact |
 | 3 Ask before spending | UPS ±large but float +30 → don't chase (no_flip); switchgear question net +$X | voi | props 7, 8 |
 | 4 Preserve the option | freight slot expires before the answer; act / accept risk / ask / reserve+ask table; picks minimum | voi with reservations | prop 10 |
-| 5 Risk-aware recovery | after the answer: deterministic plan P% vs cheapest LCB ≥ 90% plan; frontier; "not accepted" row | risk (belief update) | props 9, 12 |
+| 5 Risk-aware recovery | deterministic plan 32% vs cheapest LCB ≥ 90% plan ($59,500); frontier; judge moves target to 91% → the $66,000 plan is shown "not accepted" (LCB < target) — no data change | risk (belief update, recompute) | props 9, 12 (12 via judge mode) |
 | 6 Decision-critical verification | "03/04" email: decision-critical → verified; 41 others skipped | verify_alloc | prop 11 |
 | 7 Autonomous execution | plan changes → approval invalidated → new approval → kill → restart → no duplicate | runtime | days scene + crash sweep |
 | 8 Evidence | public benchmarks, CIB regret, ablations, cost/latency — committed runs only | report | every number has a run id |
