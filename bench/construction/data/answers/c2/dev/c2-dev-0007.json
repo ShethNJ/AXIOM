@@ -1,0 +1,43 @@
+{
+ "track": "c2",
+ "facts": {
+  "CT.delivery": {
+   "best_estimate": "2027-03-14",
+   "basis": "forecast",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "update"
+  },
+  "FAP.delivery": {
+   "best_estimate": null,
+   "basis": "none",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "disregard"
+  },
+  "CHLR.delivery": {
+   "best_estimate": "2027-03-07",
+   "basis": "forecast",
+   "contractual": null,
+   "conflict": false,
+   "scenario": "update"
+  },
+  "ATS.delivery": {
+   "best_estimate": null,
+   "basis": "conflict",
+   "contractual": null,
+   "conflict": true,
+   "scenario": "conflict"
+  }
+ },
+ "method": "gen.c2 hidden draws (the generator wrote the documents from these values)",
+ "tags": [
+  "scenario:conflict",
+  "scenario:disregard",
+  "scenario:update"
+ ],
+ "complexity": {
+  "n_documents": 9,
+  "n_packages": 4
+ }
+}

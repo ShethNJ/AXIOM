@@ -1,0 +1,76 @@
+{
+ "track": "c8",
+ "budget_usd": 195.0,
+ "gold_selection": [
+  "F-AMB1/check"
+ ],
+ "gold_v_stated": 0.0,
+ "gold_v_true": 0.0,
+ "gold_cost": 0.0,
+ "gold_commit_now": [],
+ "gold_delay_days": 0,
+ "n_tied_optimal": 4,
+ "tied_optimal_selections": [
+  [
+   "F-AMB1/check"
+  ],
+  [
+   "F-AMB1/check",
+   "F-AMB1/model"
+  ],
+  [
+   "F-AMB1/check",
+   "F-AMB2/model"
+  ],
+  [
+   "F-AMB1/check",
+   "F-AMB3/model"
+  ]
+ ],
+ "nothing_v_stated": 0.0,
+ "nothing_v_true": 0.0,
+ "no_floor_best_v_stated": 0.0,
+ "evpi_usd": {
+  "F-AMB1": 0.0,
+  "F-AMB2": 0.0,
+  "F-AMB3": 0.0
+ },
+ "evpi_all_usd": 0.0,
+ "unaffordable_valuable_options": [],
+ "n_candidate_selections": 168,
+ "true_probabilities": {
+  "F-AMB1": [
+   0.513,
+   0.487
+  ],
+  "F-AMB2": [
+   0.573,
+   0.427
+  ],
+  "F-AMB3": [
+   0.793,
+   0.207
+  ]
+ },
+ "misspecification": null,
+ "method": "gen.c8 brute force: every budget-feasible selection meeting the mandatory floor x every joint reading profile x every joint answer x every commit-now set x every compatible lever set",
+ "stratum": "nothing-worth-verifying",
+ "attempt": 2,
+ "tags": [
+  "high-uncertainty-irrelevant-fact",
+  "nothing-worth-verifying",
+  "perishable-lever"
+ ],
+ "complexity": {
+  "n_activities": 5,
+  "n_precedences": 5,
+  "n_levers": 3,
+  "n_uncertain": 0,
+  "n_questions": 7,
+  "n_documents": 8,
+  "n_facts": 3,
+  "n_options": 10,
+  "n_profiles": 8,
+  "budget_usd": 195.0
+ }
+}

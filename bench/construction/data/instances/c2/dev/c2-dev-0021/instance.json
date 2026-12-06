@@ -1,0 +1,67 @@
+{
+ "day0": "2027-01-04",
+ "aliases": {
+  "entities": [
+   {
+    "key": "PUMP",
+    "aliases": [
+     "pump skid",
+     "pump skids"
+    ],
+    "activities": {
+     "delivery": "PUMP-DEL"
+    }
+   },
+   {
+    "key": "CT",
+    "aliases": [
+     "cooling tower",
+     "cooling towers"
+    ],
+    "activities": {
+     "delivery": "CT-DEL"
+    }
+   },
+   {
+    "key": "AHU",
+    "aliases": [
+     "AHU",
+     "AHUs",
+     "air handling units"
+    ],
+    "activities": {
+     "delivery": "AHU-DEL"
+    }
+   },
+   {
+    "key": "UPS",
+    "aliases": [
+     "UPS modules",
+     "UPS"
+    ],
+    "activities": {
+     "delivery": "UPS-DEL"
+    }
+   },
+   {
+    "key": "SWBD",
+    "aliases": [
+     "switchboard",
+     "main switchboard"
+    ],
+    "activities": {
+     "delivery": "SWBD-DEL"
+    }
+   }
+  ]
+ },
+ "sender_roles": {
+  "harbor-gc.example": "general contractor",
+  "fastlane-freight.example": "carrier",
+  "ironbay-pump.example": "vendor",
+  "dunmore-ct.example": "vendor",
+  "harlow-ahu.example": "vendor",
+  "brightmoor-ups.example": "vendor",
+  "eastvale-swbd.example": "vendor"
+ }
+}

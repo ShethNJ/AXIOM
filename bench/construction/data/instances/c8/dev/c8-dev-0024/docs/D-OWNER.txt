@@ -1,0 +1,9 @@
+From: Owner's representative <owner@example.invalid>
+Subject: Milestone date
+Sent: project day -10
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Milestone M1 (Hall energized) is reached when A04 finishes and must be reached by project day 97.
+
+Delay to milestone M1 costs $440 per day late.

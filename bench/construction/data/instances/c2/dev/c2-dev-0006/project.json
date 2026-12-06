@@ -1,0 +1,106 @@
+{
+ "schema_version": 1,
+ "project_id": "c2-dev-0006",
+ "name": "CIB c2-dev-0006 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "M01",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-swbd.example> (Sales, Ironbay Main Switchboard)",
+   "sent_day": -9,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the main switchboard on site on 19 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M02",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-ahu.example> (Sales, Eastvale Ahus)",
+   "sent_day": -20,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the AHUs arrive on site on 3 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M03",
+   "kind": "email",
+   "sender": "Sales Desk <sales@fernhill-ups.example> (Sales, Fernhill Ups Modules)",
+   "sent_day": -4,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the UPS modules on site on 22 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M04",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-fap.example> (Sales, Dunmore Fire Alarm Panels)",
+   "sent_day": -14,
+   "subject": "Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the fire alarm panels arrive on site on 27 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M05",
+   "kind": "email",
+   "sender": "Sales Desk <sales@juniper-xfmr.example> (Sales, Juniper Transformers)",
+   "sent_day": -3,
+   "subject": "Order acknowledgement.",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOrder acknowledgement.\n\nWe confirm delivery of the transformers on site on 13 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M06",
+   "kind": "email",
+   "sender": "Sales Desk <sales@juniper-xfmr.example> (Sales, Juniper Transformers)",
+   "sent_day": -11,
+   "subject": "Transformers delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the transformers arrive on site on 4 April 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M07",
+   "kind": "email",
+   "sender": "Sales Desk <sales@dunmore-fap.example> (Sales, Dunmore Fire Alarm Panels)",
+   "sent_day": -11,
+   "subject": "Fire Alarm Panels delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the fire alarm panels delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M08",
+   "kind": "email",
+   "sender": "Sales Desk <sales@fernhill-ups.example> (Sales, Fernhill Ups Modules)",
+   "sent_day": -19,
+   "subject": "Ups Modules delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nCurrent estimate: the UPS modules arrive on site on 14 March 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M09",
+   "kind": "email",
+   "sender": "Sales Desk <sales@ironbay-swbd.example> (Sales, Ironbay Main Switchboard)",
+   "sent_day": -3,
+   "subject": "Main Switchboard delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nUpdate: the main switchboard are now expected on site on 27 February 2027.\n",
+   "quoted_spans": []
+  },
+  {
+   "doc_id": "M10",
+   "kind": "email",
+   "sender": "Sales Desk <sales@eastvale-ahu.example> (Sales, Eastvale Ahus)",
+   "sent_day": -11,
+   "subject": "Ahus delivery",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nPlease disregard my previous email about the AHUs delivery date; I will send a confirmed date next week.\n",
+   "quoted_spans": []
+  }
+ ],
+ "facts": [],
+ "activities": [],
+ "precedences": [],
+ "milestones": [],
+ "levers": [],
+ "submittals": [],
+ "questions": []
+}

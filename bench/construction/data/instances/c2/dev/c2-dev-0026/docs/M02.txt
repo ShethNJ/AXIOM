@@ -1,0 +1,7 @@
+From: Sales Desk <sales@brightmoor-chlr.example> (Sales, Brightmoor Chillers)
+Subject: Chillers delivery
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Current estimate: the chillers arrive on site on 23 April 2027.

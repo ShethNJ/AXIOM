@@ -1,0 +1,568 @@
+{
+ "schema_version": 1,
+ "project_id": "c8-dev-0008",
+ "name": "CIB c8-dev-0008 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A04 finishes and must be reached by project day 45.\n\nDelay to milestone M1 costs $540 per day late.\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 Commissioning prep - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (Commissioning prep) will take 11 days once it starts.\nA01 (Commissioning prep) cannot start before project day 1.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Generator set - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Generator set) will take 14 days once it starts.\nA02 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 Load bank test - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (Load bank test) will take 23 days once it starts.\nA03 can only start after A01 is finished plus a 1-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (Energization) will take 11 days once it starts.\nA04 can only start after A02 is finished.\nA04 can only start after A03 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-OPTIONS",
+   "kind": "email",
+   "sender": "Recovery coordinator <recovery@example.invalid>",
+   "sent_day": -1,
+   "subject": "Recovery options",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOption O1: we can shorten A04 by 5 days for $2,600.0.\nOption O2: we can move the stated earliest start day of A01 1 days earlier for $750.0.\nOption O3: we can move the stated earliest start day of A01 1 days earlier for $750.0.\n\nOption O2 must be ordered today; it cannot be ordered after project day 0 (it would execute on day 1).\n"
+  },
+  {
+   "doc_id": "D-AMBIG",
+   "kind": "email",
+   "sender": "Document control <control@example.invalid>",
+   "sent_day": 0,
+   "subject": "Items that can be read more than one way",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nThe engineering review status gating A04 (Energization) is unclear: approved means 11 days; approved as noted (rework) means 15 days.\nA01 (Commissioning prep) delivery is written as an ambiguous date; it reads as 2027-01-05 (project day 1) or 2027-01-14 (project day 10).\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 11,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 140,
+    "quote": "A01 (Commissioning prep) will take 11 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-rel",
+   "value": 1,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 141,
+    "end": 200,
+    "quote": "A01 (Commissioning prep) cannot start before project day 1."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": 14,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 135,
+    "quote": "A02 (Generator set) will take 14 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 136,
+    "end": 177,
+    "quote": "A02 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": 23,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 136,
+    "quote": "A03 (Load bank test) will take 23 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 1
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 137,
+    "end": 206,
+    "quote": "A03 can only start after A01 is finished plus a 1-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": 11,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 134,
+    "quote": "A04 (Energization) will take 11 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A04",
+   "value": {
+    "before": "A02",
+    "after": "A04",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 135,
+    "end": 176,
+    "quote": "A04 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A04",
+   "value": {
+    "before": "A03",
+    "after": "A04",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 177,
+    "end": 218,
+    "quote": "A04 can only start after A03 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 45,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 179,
+    "quote": "Milestone M1 (Hall energized) is reached when A04 finishes and must be reached by project day 45."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O1",
+   "value": {
+    "kind": "shorten",
+    "target": "A04",
+    "effect_days": 5,
+    "cost_usd": 2600.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 82,
+    "end": 135,
+    "quote": "Option O1: we can shorten A04 by 5 days for $2,600.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O2",
+   "value": {
+    "kind": "advance_release",
+    "target": "A01",
+    "effect_days": 1,
+    "cost_usd": 750.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 136,
+    "end": 222,
+    "quote": "Option O2: we can move the stated earliest start day of A01 1 days earlier for $750.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O3",
+   "value": {
+    "kind": "advance_release",
+    "target": "A01",
+    "effect_days": 1,
+    "cost_usd": 750.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 223,
+    "end": 309,
+    "quote": "Option O3: we can move the stated earliest start day of A01 1 days earlier for $750.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-DELAY",
+   "value": {
+    "kind": "delay_cost",
+    "milestone": "M1",
+    "usd_per_day": 540.0
+   },
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 181,
+    "end": 227,
+    "quote": "Delay to milestone M1 costs $540 per day late."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O2-valid",
+   "value": {
+    "lever": "O2",
+    "valid_until_day": 1
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 311,
+    "end": 413,
+    "quote": "Option O2 must be ordered today; it cannot be ordered after project day 0 (it would execute on day 1)."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-AMB1",
+   "value": {
+    "status": "approved",
+    "duration_days": 11
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 82,
+    "end": 215,
+    "quote": "The engineering review status gating A04 (Energization) is unclear: approved means 11 days; approved as noted (rework) means 15 days."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.616,
+   "alternatives": [
+    {
+     "value": {
+      "status": "approved",
+      "duration_days": 11
+     },
+     "probability": 0.616,
+     "note": "approved"
+    },
+    {
+     "value": {
+      "status": "approved as noted (rework)",
+      "duration_days": 15
+     },
+     "probability": 0.384,
+     "note": "approved as noted (rework)"
+    }
+   ],
+   "subject": "A04.status",
+   "attribute": "status",
+   "mandatory_verification": false
+  },
+  {
+   "id": "F-AMB2",
+   "value": {
+    "release_day": 1,
+    "date": "2027-01-05"
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 216,
+    "end": 353,
+    "quote": "A01 (Commissioning prep) delivery is written as an ambiguous date; it reads as 2027-01-05 (project day 1) or 2027-01-14 (project day 10)."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.846,
+   "alternatives": [
+    {
+     "value": {
+      "release_day": 1,
+      "date": "2027-01-05"
+     },
+     "probability": 0.846,
+     "note": "2027-01-05"
+    },
+    {
+     "value": {
+      "release_day": 10,
+      "date": "2027-01-14"
+     },
+     "probability": 0.154,
+     "note": "2027-01-14"
+    }
+   ],
+   "subject": "A01.delivery",
+   "attribute": "date",
+   "mandatory_verification": false
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "Commissioning prep",
+   "package": "",
+   "duration": {
+    "nominal_days": 11
+   },
+   "release_day": 1,
+   "fact_ids": [
+    "F-A01-dur",
+    "F-A01-rel",
+    "F-AMB2"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Generator set",
+   "package": "",
+   "duration": {
+    "nominal_days": 14
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A02-dur"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "Load bank test",
+   "package": "",
+   "duration": {
+    "nominal_days": 23
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A03-dur"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 11
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A04-dur",
+    "F-AMB1"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 1,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A04",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A04"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A04",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A03-A04"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A04",
+   "required_day": 45,
+   "fact_ids": [
+    "F-M1"
+   ]
+  }
+ ],
+ "levers": [
+  {
+   "id": "O1",
+   "name": "shorten A04 by 5 d",
+   "kind": "shorten",
+   "target": "A04",
+   "effect_days": 5,
+   "cost_usd": 2600.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O1"
+   ]
+  },
+  {
+   "id": "O2",
+   "name": "advance_release A01 by 1 d",
+   "kind": "advance_release",
+   "target": "A01",
+   "effect_days": 1,
+   "cost_usd": 750.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O2"
+   ],
+   "valid_until_day": 1
+  },
+  {
+   "id": "O3",
+   "name": "advance_release A01 by 1 d",
+   "kind": "advance_release",
+   "target": "A01",
+   "effect_days": 1,
+   "cost_usd": 750.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O3"
+   ]
+  }
+ ],
+ "submittals": [],
+ "questions": [
+  {
+   "id": "Q-F-AMB1-human",
+   "latent": "F-AMB1",
+   "cost_usd": 75.0,
+   "delay_days": 1,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.969,
+     0.031000000000000028
+    ],
+    [
+     0.031000000000000028,
+     0.969
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB1-stakeholder",
+   "latent": "F-AMB1",
+   "cost_usd": 20.0,
+   "delay_days": 2,
+   "owner_role": "engineer of record",
+   "reliability": [
+    [
+     0.884,
+     0.11599999999999999
+    ],
+    [
+     0.11599999999999999,
+     0.884
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB2-human",
+   "latent": "F-AMB2",
+   "cost_usd": 165.0,
+   "delay_days": 0,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.957,
+     0.04300000000000004
+    ],
+    [
+     0.04300000000000004,
+     0.957
+    ]
+   ]
+  }
+ ]
+}

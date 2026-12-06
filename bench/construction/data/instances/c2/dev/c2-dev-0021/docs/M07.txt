@@ -1,0 +1,7 @@
+From: Sales Desk <sales@harlow-ahu.example> (Sales, Harlow Ahus)
+Subject: Ahus delivery
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Update: the AHUs are now expected on site on 27 March 2027.

@@ -1,0 +1,9 @@
+From: Sales Desk <sales@glenrock-pump.example> (Sales, Glenrock Pump Skids)
+Subject: Order acknowledgement.
+Sent: project day -2
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Order acknowledgement.
+
+We confirm delivery of the pump skids on site on 2 May 2027.

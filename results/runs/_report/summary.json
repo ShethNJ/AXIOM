@@ -812,270 +812,1104 @@
   "wilson_lo": 0.9811546736227335
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "accuracy": 0.0,
+  "cluster_hi": 0.0,
+  "cluster_lo": 0.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": -1.0,
+   "hi": -1.0,
+   "lo": -1.0,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 1.3333333333333333,
+  "latency_ms_p50": 1.0,
+  "latency_ms_p90": 2.0,
+  "mcnemar_vs_reference": {
+   "b01": 30,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 1.1924366854416797e-07,
+   "reference": "criticalpath-v5",
+   "statistic": 28.033333333333335
+  },
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 0.7089027777777777,
+    "lo": 0.5110972222222223,
+    "mean": 0.6122222222222222,
+    "n": 30
+   },
+   "conflict_exact": {
+    "hi": 0.7666666666666667,
+    "lo": 0.43333333333333335,
+    "mean": 0.6,
+    "n": 30
+   },
+   "conflict_recall": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 12
+   },
+   "contractual_accuracy": {
+    "hi": 0.8038888888888889,
+    "lo": 0.613875,
+    "mean": 0.7094444444444445,
+    "n": 30
+   },
+   "fact_accuracy": {
+    "hi": 0.7019444444444446,
+    "lo": 0.6174861111111112,
+    "mean": 0.6608333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 0.6122222222222222,
+   "conflict_exact": 0.6,
+   "conflict_recall": 0.0,
+   "contractual_accuracy": 0.7094444444444445,
+   "fact_accuracy": 0.6608333333333333
+  },
+  "model_id": "baseline-latest-mention",
+  "n_items": 30,
+  "n_pass": 0,
+  "n_scored": 30,
+  "runs": [
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c2",
+  "wilson_hi": 0.11351339317396876,
+  "wilson_lo": 0.0
+ },
+ {
+  "accuracy": 0.03333333333333333,
+  "cluster_hi": 0.1,
+  "cluster_lo": 0.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": -0.9666666666666667,
+   "hi": -0.9,
+   "lo": -1.0,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 1.0666666666666667,
+  "latency_ms_p50": 1.0,
+  "latency_ms_p90": 2.0,
+  "mcnemar_vs_reference": {
+   "b01": 29,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 1.9985815081381854e-07,
+   "reference": "criticalpath-v5",
+   "statistic": 27.03448275862069
+  },
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 0.8188888888888889,
+    "lo": 0.6616527777777779,
+    "mean": 0.7400000000000002,
+    "n": 30
+   },
+   "conflict_exact": {
+    "hi": 0.7666666666666667,
+    "lo": 0.43333333333333335,
+    "mean": 0.6,
+    "n": 30
+   },
+   "conflict_recall": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 12
+   },
+   "contractual_accuracy": {
+    "hi": 0.8038888888888889,
+    "lo": 0.613875,
+    "mean": 0.7094444444444445,
+    "n": 30
+   },
+   "fact_accuracy": {
+    "hi": 0.7675,
+    "lo": 0.6819444444444446,
+    "mean": 0.7247222222222224,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 0.7400000000000002,
+   "conflict_exact": 0.6,
+   "conflict_recall": 0.0,
+   "contractual_accuracy": 0.7094444444444445,
+   "fact_accuracy": 0.7247222222222224
+  },
+  "model_id": "baseline-latest-unquoted",
+  "n_items": 30,
+  "n_pass": 1,
+  "n_scored": 30,
+  "runs": [
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c2",
+  "wilson_hi": 0.16670390991409173,
+  "wilson_lo": 0.005908590381612455
+ },
+ {
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
+  "git_commits": [
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "claude-haiku-5-5",
-  "n_items": 1,
+  "n_items": 30,
   "n_scored": 0,
   "runs": [
-   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
   ],
   "split": "dev",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 30
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "claude-opus-5-5",
-  "n_items": 1,
+  "n_items": 30,
   "n_scored": 0,
   "runs": [
-   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
   ],
   "split": "dev",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 30
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
+  "detectable_half_width": 0.17891941437171568,
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "engine",
+  "latency_ms_mean": 18.166666666666668,
+  "latency_ms_p50": 16.0,
+  "latency_ms_p90": 26.1,
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "conflict_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "conflict_precision": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 12
+   },
+   "conflict_recall": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 12
+   },
+   "contractual_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "fact_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 1.0,
+   "conflict_exact": 1.0,
+   "conflict_precision": 1.0,
+   "conflict_recall": 1.0,
+   "contractual_accuracy": 1.0,
+   "fact_accuracy": 1.0
+  },
   "model_id": "criticalpath-v5",
-  "n_items": 1,
-  "n_scored": 0,
+  "n_items": 30,
+  "n_pass": 30,
+  "n_scored": 30,
   "runs": [
-   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
   ],
   "split": "dev",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "ok": 30
   },
-  "suite": "cib-c2"
+  "suite": "cib-c2",
+  "wilson_hi": 0.9999999999999999,
+  "wilson_lo": 0.8864866068260312
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "gemini-frontier",
-  "n_items": 1,
+  "n_items": 30,
   "n_scored": 0,
   "runs": [
-   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
   ],
   "split": "dev",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 30
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "gemini-light",
-  "n_items": 1,
+  "n_items": 30,
   "n_scored": 0,
   "runs": [
-   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
   ],
   "split": "dev",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 30
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "gpt-frontier",
-  "n_items": 1,
+  "n_items": 30,
   "n_scored": 0,
   "runs": [
-   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
   ],
   "split": "dev",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 30
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "gpt-light",
-  "n_items": 1,
+  "n_items": 30,
   "n_scored": 0,
   "runs": [
-   "20261206T171327Z-cib-c2-dev-run-e1c5be"
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
   ],
   "split": "dev",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 30
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "conflict_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "conflict_precision": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 12
+   },
+   "conflict_recall": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 12
+   },
+   "contractual_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "fact_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 1.0,
+   "conflict_exact": 1.0,
+   "conflict_precision": 1.0,
+   "conflict_recall": 1.0,
+   "contractual_accuracy": 1.0,
+   "fact_accuracy": 1.0
+  },
+  "model_id": "oracle",
+  "n_items": 30,
+  "n_pass": 30,
+  "n_scored": 30,
+  "runs": [
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c2",
+  "wilson_hi": 0.9999999999999999,
+  "wilson_lo": 0.8864866068260312
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "conflict_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "conflict_precision": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 12
+   },
+   "conflict_recall": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 12
+   },
+   "contractual_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "fact_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 1.0,
+   "conflict_exact": 1.0,
+   "conflict_precision": 1.0,
+   "conflict_recall": 1.0,
+   "contractual_accuracy": 1.0,
+   "fact_accuracy": 1.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 30,
+  "n_pass": 30,
+  "n_scored": 30,
+  "runs": [
+   "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c2",
+  "wilson_hi": 0.9999999999999999,
+  "wilson_lo": 0.8864866068260312
+ },
+ {
+  "accuracy": 0.005,
+  "cluster_hi": 0.015,
+  "cluster_lo": 0.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": -0.995,
+   "hi": -0.985,
+   "lo": -1.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.505,
+  "latency_ms_p50": 1.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 199,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 9.406467607015622e-45,
+   "reference": "criticalpath-v5",
+   "statistic": 197.00502512562815
+  },
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 0.6175916666666666,
+    "lo": 0.5541645833333334,
+    "mean": 0.5855833333333333,
+    "n": 200
+   },
+   "conflict_exact": {
+    "hi": 0.505,
+    "lo": 0.375,
+    "mean": 0.44,
+    "n": 200
+   },
+   "conflict_recall": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 112
+   },
+   "contractual_accuracy": {
+    "hi": 0.7315020833333332,
+    "lo": 0.6724166666666668,
+    "mean": 0.7025833333333332,
+    "n": 200
+   },
+   "fact_accuracy": {
+    "hi": 0.6595854166666666,
+    "lo": 0.6288697916666667,
+    "mean": 0.6440833333333333,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 0.5855833333333333,
+   "conflict_exact": 0.44,
+   "conflict_recall": 0.0,
+   "contractual_accuracy": 0.7025833333333332,
+   "fact_accuracy": 0.6440833333333333
+  },
+  "model_id": "baseline-latest-mention",
+  "n_items": 200,
+  "n_pass": 1,
+  "n_scored": 200,
+  "runs": [
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c2",
+  "wilson_hi": 0.02777370439789293,
+  "wilson_lo": 0.0008831687156009814
+ },
+ {
+  "accuracy": 0.01,
+  "cluster_hi": 0.025,
+  "cluster_lo": 0.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": -0.99,
+   "hi": -0.975,
+   "lo": -1.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.52,
+  "latency_ms_p50": 1.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 198,
+   "b10": 0,
+   "method": "chi-square, continuity corrected",
+   "p_value": 1.554756367923835e-44,
+   "reference": "criticalpath-v5",
+   "statistic": 196.0050505050505
+  },
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 0.7435041666666666,
+    "lo": 0.6875,
+    "mean": 0.7142499999999999,
+    "n": 200
+   },
+   "conflict_exact": {
+    "hi": 0.505,
+    "lo": 0.375,
+    "mean": 0.44,
+    "n": 200
+   },
+   "conflict_recall": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 112
+   },
+   "contractual_accuracy": {
+    "hi": 0.7315020833333332,
+    "lo": 0.6724166666666668,
+    "mean": 0.7025833333333332,
+    "n": 200
+   },
+   "fact_accuracy": {
+    "hi": 0.7232927083333334,
+    "lo": 0.6915385416666665,
+    "mean": 0.7084166666666667,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 0.7142499999999999,
+   "conflict_exact": 0.44,
+   "conflict_recall": 0.0,
+   "contractual_accuracy": 0.7025833333333332,
+   "fact_accuracy": 0.7084166666666667
+  },
+  "model_id": "baseline-latest-unquoted",
+  "n_items": 200,
+  "n_pass": 2,
+  "n_scored": 200,
+  "runs": [
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c2",
+  "wilson_hi": 0.0357217617161768,
+  "wilson_lo": 0.0027466581335444384
+ },
+ {
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
+  "git_commits": [
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "claude-haiku-5-5",
-  "n_items": 1,
+  "n_items": 200,
   "n_scored": 0,
   "runs": [
-   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 200
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "claude-opus-5-5",
-  "n_items": 1,
+  "n_items": 200,
   "n_scored": 0,
   "runs": [
-   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 200
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
+  "detectable_half_width": 0.06929519121748388,
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "engine",
+  "latency_ms_mean": 40.205,
+  "latency_ms_p50": 42.0,
+  "latency_ms_p90": 51.0,
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "conflict_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "conflict_precision": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 112
+   },
+   "conflict_recall": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 112
+   },
+   "contractual_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "fact_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 1.0,
+   "conflict_exact": 1.0,
+   "conflict_precision": 1.0,
+   "conflict_recall": 1.0,
+   "contractual_accuracy": 1.0,
+   "fact_accuracy": 1.0
+  },
   "model_id": "criticalpath-v5",
-  "n_items": 1,
-  "n_scored": 0,
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
   "runs": [
-   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "ok": 200
   },
-  "suite": "cib-c2"
+  "suite": "cib-c2",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "gemini-frontier",
-  "n_items": 1,
+  "n_items": 200,
   "n_scored": 0,
   "runs": [
-   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 200
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "gemini-light",
-  "n_items": 1,
+  "n_items": 200,
   "n_scored": 0,
   "runs": [
-   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 200
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "gpt-frontier",
-  "n_items": 1,
+  "n_items": 200,
   "n_scored": 0,
   "runs": [
-   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 200
   },
   "suite": "cib-c2"
  },
  {
-  "dataset_version": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
   ],
   "kind": "direct",
   "model_id": "gpt-light",
-  "n_items": 1,
+  "n_items": 200,
   "n_scored": 0,
   "runs": [
-   "20261206T171415Z-cib-c2-heldout-run-e1c5be"
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)",
+  "status": "pending: no credentials",
   "statuses": {
-   "pending: depends on a C2 generator with an independent gold (cpath.evidence is merged; generator not built in wave 2c)": 1
+   "pending: no credentials": 200
   },
   "suite": "cib-c2"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "conflict_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "conflict_precision": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 112
+   },
+   "conflict_recall": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 112
+   },
+   "contractual_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "fact_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 1.0,
+   "conflict_exact": 1.0,
+   "conflict_precision": 1.0,
+   "conflict_recall": 1.0,
+   "contractual_accuracy": 1.0,
+   "fact_accuracy": 1.0
+  },
+  "model_id": "oracle",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c2",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
+  "detectable_half_width": 0.06929519121748388,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 200,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "best_estimate_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "conflict_exact": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "conflict_precision": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 112
+   },
+   "conflict_recall": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 112
+   },
+   "contractual_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   },
+   "fact_accuracy": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 200
+   }
+  },
+  "metric_means": {
+   "best_estimate_accuracy": 1.0,
+   "conflict_exact": 1.0,
+   "conflict_precision": 1.0,
+   "conflict_recall": 1.0,
+   "contractual_accuracy": 1.0,
+   "fact_accuracy": 1.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 200,
+  "n_pass": 200,
+  "n_scored": 200,
+  "runs": [
+   "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 200
+  },
+  "suite": "cib-c2",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9811546736227335
  },
  {
   "accuracy": 0.82,
@@ -7143,6 +7977,449 @@
   "wilson_lo": 0.8864866068260312
  },
  {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "detectable_half_width": 0.0979981992270027,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 100,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 12931.14,
+  "latency_ms_p50": 12119.0,
+  "latency_ms_p90": 18630.5,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "ablation-no-persistent-memory",
+  "n_items": 100,
+  "n_pass": 100,
+  "n_scored": 100,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 100
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9630065017930143
+ },
+ {
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "direct",
+  "model_id": "claude-haiku-5-5",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "direct",
+  "model_id": "claude-opus-5-5",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "detectable_half_width": 0.0979981992270027,
+  "failed_runs": 0,
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "engine",
+  "latency_ms_mean": 2758.25,
+  "latency_ms_p50": 2636.0,
+  "latency_ms_p90": 4045.6000000000004,
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "criticalpath-v5",
+  "n_items": 100,
+  "n_pass": 100,
+  "n_scored": 100,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 100
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9630065017930143
+ },
+ {
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-frontier",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "direct",
+  "model_id": "gemini-light",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-frontier",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "direct",
+  "model_id": "gpt-light",
+  "n_items": 100,
+  "n_scored": 0,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "n/a: no direct-model protocol for this track",
+  "statuses": {
+   "n/a: no direct-model protocol for this track": 100
+  },
+  "suite": "cib-c6"
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "detectable_half_width": 0.0979981992270027,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 100,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "oracle",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "oracle",
+  "n_items": 100,
+  "n_pass": 100,
+  "n_scored": 100,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 100
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9630065017930143
+ },
+ {
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+  "detectable_half_width": 0.0979981992270027,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 100,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.4,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.10000000000000853,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "duplicates": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "final_state_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "missed_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   },
+   "status_correct": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 100
+   },
+   "unexpected_sends": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 100
+   }
+  },
+  "metric_means": {
+   "duplicates": 0.0,
+   "final_state_correct": 1.0,
+   "missed_sends": 0.0,
+   "status_correct": 1.0,
+   "unexpected_sends": 0.0
+  },
+  "model_id": "reference-policy",
+  "n_items": 100,
+  "n_pass": 100,
+  "n_scored": 100,
+  "runs": [
+   "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 100
+  },
+  "suite": "cib-c6",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9630065017930143
+ },
+ {
   "accuracy": 0.99,
   "cluster_hi": 1.0,
   "cluster_lo": 0.97,
@@ -7219,7 +8496,7 @@
   "runs": [
    "20261206T171903Z-cib-c6-heldout-run-8d0a47"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "scored",
   "statuses": {
    "ok": 100
@@ -7240,7 +8517,7 @@
   "runs": [
    "20261206T171903Z-cib-c6-heldout-run-d63833"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "n/a: no direct-model protocol for this track",
   "statuses": {
    "n/a: no direct-model protocol for this track": 100
@@ -7259,7 +8536,7 @@
   "runs": [
    "20261206T171903Z-cib-c6-heldout-run-d63833"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "n/a: no direct-model protocol for this track",
   "statuses": {
    "n/a: no direct-model protocol for this track": 100
@@ -7328,7 +8605,7 @@
   "runs": [
    "20261206T172051Z-cib-c6-heldout-run-f473ba"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "scored",
   "statuses": {
    "ok": 100
@@ -7349,7 +8626,7 @@
   "runs": [
    "20261206T171903Z-cib-c6-heldout-run-d63833"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "n/a: no direct-model protocol for this track",
   "statuses": {
    "n/a: no direct-model protocol for this track": 100
@@ -7368,7 +8645,7 @@
   "runs": [
    "20261206T171903Z-cib-c6-heldout-run-d63833"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "n/a: no direct-model protocol for this track",
   "statuses": {
    "n/a: no direct-model protocol for this track": 100
@@ -7387,7 +8664,7 @@
   "runs": [
    "20261206T171903Z-cib-c6-heldout-run-d63833"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "n/a: no direct-model protocol for this track",
   "statuses": {
    "n/a: no direct-model protocol for this track": 100
@@ -7406,7 +8683,7 @@
   "runs": [
    "20261206T171903Z-cib-c6-heldout-run-d63833"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "n/a: no direct-model protocol for this track",
   "statuses": {
    "n/a: no direct-model protocol for this track": 100
@@ -7490,7 +8767,7 @@
   "runs": [
    "20261206T171903Z-cib-c6-heldout-run-d63833"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "scored",
   "statuses": {
    "ok": 100
@@ -7576,7 +8853,7 @@
   "runs": [
    "20261206T171903Z-cib-c6-heldout-run-d63833"
   ],
-  "split": "heldout",
+  "split": "heldout (superseded cib-gen-0.2)",
   "status": "scored",
   "statuses": {
    "ok": 100
@@ -7852,269 +9129,3016 @@
   "suite": "cib-c7"
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "accuracy": 0.26666666666666666,
+  "cluster_hi": 0.43333333333333335,
+  "cluster_lo": 0.1,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
   ],
-  "kind": "direct",
-  "model_id": "claude-haiku-5-5",
-  "n_items": 1,
-  "n_scored": 0,
+  "kind": "system",
+  "latency_ms_mean": 17.333333333333332,
+  "latency_ms_p50": 16.5,
+  "latency_ms_p90": 28.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "exact_set_match": {
+    "hi": 0.2,
+    "lo": 0.0,
+    "mean": 0.1,
+    "n": 30
+   },
+   "mandatory_violation": {
+    "hi": 0.8,
+    "lo": 0.4666666666666667,
+    "mean": 0.6333333333333333,
+    "n": 30
+   },
+   "n_selected": {
+    "hi": 1.4333333333333333,
+    "lo": 0.5658333333333334,
+    "mean": 0.9666666666666667,
+    "n": 30
+   },
+   "raw_regret_usd": {
+    "hi": -6.9728207955203985,
+    "lo": -95.83602043890781,
+    "mean": -50.836711142732575,
+    "n": 30
+   },
+   "regret_usd": {
+    "hi": 37.57780078996241,
+    "lo": 1.8107214486879462,
+    "mean": 15.99146385017109,
+    "n": 30
+   },
+   "repaired_over_budget": {
+    "hi": 0.1,
+    "lo": 0.0,
+    "mean": 0.03333333333333333,
+    "n": 30
+   },
+   "selection_match": {
+    "hi": 0.3333333333333333,
+    "lo": 0.06666666666666667,
+    "mean": 0.2,
+    "n": 30
+   },
+   "spent_usd": {
+    "hi": 54.34000833333333,
+    "lo": 1.005,
+    "mean": 22.506333333333327,
+    "n": 30
+   },
+   "stated_regret_usd": {
+    "hi": 38.16906758427961,
+    "lo": 2.1363929649361353,
+    "mean": 16.288846252398297,
+    "n": 30
+   },
+   "verification_budget": {
+    "hi": 328.17499999999995,
+    "lo": 206.0,
+    "mean": 264.8333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.1,
+   "mandatory_violation": 0.6333333333333333,
+   "n_selected": 0.9666666666666667,
+   "raw_regret_usd": -50.836711142732575,
+   "regret_usd": 15.99146385017109,
+   "repaired_over_budget": 0.03333333333333333,
+   "selection_match": 0.2,
+   "spent_usd": 22.506333333333327,
+   "stated_regret_usd": 16.288846252398297,
+   "verification_budget": 264.8333333333333
+  },
+  "model_id": "ablation-allocate-only",
+  "n_items": 30,
+  "n_pass": 8,
+  "n_scored": 30,
+  "regret": {
+   "hi": 37.57780078996241,
+   "lo": 1.8107214486879462,
+   "mean": 15.99146385017109,
+   "n_clusters": 30
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 30,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 17,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 20,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   }
+  },
   "runs": [
-   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+   "20261206T181844Z-cib-c8-dev-run-65a009"
   ],
   "split": "dev",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "ok": 30
   },
-  "suite": "cib-c8"
+  "suite": "cib-c8",
+  "wilson_hi": 0.4444796169518888,
+  "wilson_lo": 0.14182663319596317
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "accuracy": 0.26666666666666666,
+  "cluster_hi": 0.43333333333333335,
+  "cluster_lo": 0.1,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.0,
+   "hi": 0.0,
+   "lo": 0.0,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 47.233333333333334,
+  "latency_ms_p50": 41.0,
+  "latency_ms_p90": 74.4,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 0,
+   "method": "no discordant pairs",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "exact_set_match": {
+    "hi": 0.2,
+    "lo": 0.0,
+    "mean": 0.1,
+    "n": 30
+   },
+   "mandatory_violation": {
+    "hi": 0.8,
+    "lo": 0.4666666666666667,
+    "mean": 0.6333333333333333,
+    "n": 30
+   },
+   "n_selected": {
+    "hi": 1.8,
+    "lo": 0.6666666666666666,
+    "mean": 1.1666666666666667,
+    "n": 30
+   },
+   "raw_regret_usd": {
+    "hi": -10.444095925720946,
+    "lo": -99.48116021307578,
+    "mean": -54.51037087346143,
+    "n": 30
+   },
+   "regret_usd": {
+    "hi": 35.7676044658262,
+    "lo": 0.7035252876171574,
+    "mean": 13.596190720579209,
+    "n": 30
+   },
+   "repaired_over_budget": {
+    "hi": 0.1,
+    "lo": 0.0,
+    "mean": 0.03333333333333333,
+    "n": 30
+   },
+   "selection_match": {
+    "hi": 0.3333333333333333,
+    "lo": 0.06666666666666667,
+    "mean": 0.2,
+    "n": 30
+   },
+   "spent_usd": {
+    "hi": 73.01067499999999,
+    "lo": 5.007941666666667,
+    "mean": 33.174,
+    "n": 30
+   },
+   "stated_regret_usd": {
+    "hi": 36.32980885325052,
+    "lo": 0.8389446947289253,
+    "mean": 13.893573122806417,
+    "n": 30
+   },
+   "verification_budget": {
+    "hi": 328.17499999999995,
+    "lo": 206.0,
+    "mean": 264.8333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.1,
+   "mandatory_violation": 0.6333333333333333,
+   "n_selected": 1.1666666666666667,
+   "raw_regret_usd": -54.51037087346143,
+   "regret_usd": 13.596190720579209,
+   "repaired_over_budget": 0.03333333333333333,
+   "selection_match": 0.2,
+   "spent_usd": 33.174,
+   "stated_regret_usd": 13.893573122806417,
+   "verification_budget": 264.8333333333333
+  },
+  "model_id": "ablation-exact-per-fact",
+  "n_items": 30,
+  "n_pass": 8,
+  "n_scored": 30,
+  "regret": {
+   "hi": 35.7676044658262,
+   "lo": 0.7035252876171574,
+   "mean": 13.596190720579209,
+   "n_clusters": 30
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": -2.395273129591881,
+    "hi": 0.06802639230334838,
+    "lo": -7.224040974015967,
+    "n": 30,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": -4.226952581632732,
+    "hi": 0.11509552866632208,
+    "lo": -12.748307601204647,
+    "n": 17,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": -3.592909694387822,
+    "hi": 0.09783119936637377,
+    "lo": -10.880768671618489,
+    "n": 20,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T181844Z-cib-c8-dev-run-65a009"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.4444796169518888,
+  "wilson_lo": 0.14182663319596317
+ },
+ {
+  "accuracy": 0.2,
+  "cluster_hi": 0.3333333333333333,
+  "cluster_lo": 0.06666666666666667,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": -0.06666666666666667,
+   "hi": 0.13333333333333333,
+   "lo": -0.26666666666666666,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.23333333333333334,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 6,
+   "b10": 4,
+   "method": "exact binomial",
+   "p_value": 0.75390625,
+   "reference": "criticalpath-v5",
+   "statistic": 4.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "exact_set_match": {
+    "hi": 0.16666666666666666,
+    "lo": 0.0,
+    "mean": 0.06666666666666667,
+    "n": 30
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "n_selected": {
+    "hi": 3.3333333333333335,
+    "lo": 2.7,
+    "mean": 3.0,
+    "n": 30
+   },
+   "raw_regret_usd": {
+    "hi": 217.9322709603959,
+    "lo": 103.2260699766138,
+    "mean": 154.80517551274923,
+    "n": 30
+   },
+   "regret_usd": {
+    "hi": 217.9322709603959,
+    "lo": 103.2260699766138,
+    "mean": 154.80517551274923,
+    "n": 30
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "selection_match": {
+    "hi": 0.2,
+    "lo": 0.0,
+    "mean": 0.1,
+    "n": 30
+   },
+   "spent_usd": {
+    "hi": 264.676875,
+    "lo": 149.33920000000003,
+    "mean": 205.67566666666667,
+    "n": 30
+   },
+   "stated_regret_usd": {
+    "hi": 219.00437640310656,
+    "lo": 103.78091727699513,
+    "mean": 155.36687004148493,
+    "n": 30
+   },
+   "verification_budget": {
+    "hi": 328.17499999999995,
+    "lo": 206.0,
+    "mean": 264.8333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.06666666666666667,
+   "mandatory_violation": 0.0,
+   "n_selected": 3.0,
+   "raw_regret_usd": 154.80517551274923,
+   "regret_usd": 154.80517551274923,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.1,
+   "spent_usd": 205.67566666666667,
+   "stated_regret_usd": 155.36687004148493,
+   "verification_budget": 264.8333333333333
+  },
+  "model_id": "baseline-most-uncertain-first",
+  "n_items": 30,
+  "n_pass": 6,
+  "n_scored": 30,
+  "regret": {
+   "hi": 217.9322709603959,
+   "lo": 103.2260699766138,
+   "mean": 154.80517551274923,
+   "n_clusters": 30
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 138.81371166257807,
+    "hi": 201.0858661935091,
+    "lo": 85.97455613598306,
+    "n": 30,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 49.48519466327671,
+    "hi": 173.7187650648064,
+    "lo": -34.6344139049922,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 127.90184411043211,
+    "hi": 219.51604583220598,
+    "lo": 45.07266782322278,
+    "n": 17,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 154.0390624607747,
+    "hi": 242.52220472988824,
+    "lo": 79.55705985637408,
+    "n": 20,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 145.5049585156193,
+    "hi": 253.5128755468586,
+    "lo": 45.00199999999995,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T181844Z-cib-c8-dev-run-65a009"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.3730569641314825,
+  "wilson_lo": 0.0950510717728987
+ },
+ {
+  "accuracy": 0.23333333333333334,
+  "cluster_hi": 0.4,
+  "cluster_lo": 0.1,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": -0.03333333333333333,
+   "hi": 0.16666666666666666,
+   "lo": -0.23333333333333334,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.3333333333333333,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 5,
+   "b10": 4,
+   "method": "exact binomial",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 4.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "exact_set_match": {
+    "hi": 0.23333333333333334,
+    "lo": 0.0,
+    "mean": 0.1,
+    "n": 30
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "n_selected": {
+    "hi": 3.2,
+    "lo": 2.3666666666666667,
+    "mean": 2.7666666666666666,
+    "n": 30
+   },
+   "raw_regret_usd": {
+    "hi": 226.01513927330527,
+    "lo": 75.66420807999357,
+    "mean": 140.18755942935275,
+    "n": 30
+   },
+   "regret_usd": {
+    "hi": 226.01513927330527,
+    "lo": 75.66420807999357,
+    "mean": 140.18755942935275,
+    "n": 30
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "selection_match": {
+    "hi": 0.3,
+    "lo": 0.06666666666666667,
+    "mean": 0.16666666666666666,
+    "n": 30
+   },
+   "spent_usd": {
+    "hi": 189.67536666666666,
+    "lo": 105.17859166666668,
+    "mean": 145.5096666666667,
+    "n": 30
+   },
+   "stated_regret_usd": {
+    "hi": 226.31252167553237,
+    "lo": 76.10681185737185,
+    "mean": 140.48494183157993,
+    "n": 30
+   },
+   "verification_budget": {
+    "hi": 328.17499999999995,
+    "lo": 206.0,
+    "mean": 264.8333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.1,
+   "mandatory_violation": 0.0,
+   "n_selected": 2.7666666666666666,
+   "raw_regret_usd": 140.18755942935275,
+   "regret_usd": 140.18755942935275,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.16666666666666666,
+   "spent_usd": 145.5096666666667,
+   "stated_regret_usd": 140.48494183157993,
+   "verification_budget": 264.8333333333333
+  },
+  "model_id": "baseline-random-k",
+  "n_items": 30,
+  "n_pass": 7,
+  "n_scored": 30,
+  "regret": {
+   "hi": 226.01513927330527,
+   "lo": 75.66420807999357,
+   "mean": 140.18755942935275,
+   "n_clusters": 30
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 124.19609557918166,
+    "hi": 205.4985925978359,
+    "lo": 65.69647922493421,
+    "n": 30,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 45.22394135127679,
+    "hi": 161.70476506480637,
+    "lo": -35.01697737699214,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 151.22369808090872,
+    "hi": 283.3466650107274,
+    "lo": 45.27476410220665,
+    "n": 17,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 120.23827067883849,
+    "hi": 234.059346075576,
+    "lo": 50.74297107590315,
+    "n": 20,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 80.00200000000027,
+    "hi": 141.00800000000035,
+    "lo": 29.000000000000227,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T181844Z-cib-c8-dev-run-65a009"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.40928326158122164,
+  "wilson_lo": 0.11792388144489496
+ },
+ {
+  "accuracy": 0.2,
+  "cluster_hi": 0.3333333333333333,
+  "cluster_lo": 0.06666666666666667,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": -0.06666666666666667,
+   "hi": 0.13333333333333333,
+   "lo": -0.26666666666666666,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.36666666666666664,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 6,
+   "b10": 4,
+   "method": "exact binomial",
+   "p_value": 0.75390625,
+   "reference": "criticalpath-v5",
+   "statistic": 4.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "exact_set_match": {
+    "hi": 0.16666666666666666,
+    "lo": 0.0,
+    "mean": 0.06666666666666667,
+    "n": 30
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "n_selected": {
+    "hi": 3.3333333333333335,
+    "lo": 2.7,
+    "mean": 3.0,
+    "n": 30
+   },
+   "raw_regret_usd": {
+    "hi": 220.2861477715402,
+    "lo": 105.33409744036048,
+    "mean": 156.71726541803812,
+    "n": 30
+   },
+   "regret_usd": {
+    "hi": 220.2861477715402,
+    "lo": 105.33409744036048,
+    "mean": 156.71726541803812,
+    "n": 30
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "selection_match": {
+    "hi": 0.2,
+    "lo": 0.0,
+    "mean": 0.1,
+    "n": 30
+   },
+   "spent_usd": {
+    "hi": 269.84345833333333,
+    "lo": 155.82185000000004,
+    "mean": 210.17466666666667,
+    "n": 30
+   },
+   "stated_regret_usd": {
+    "hi": 221.030919884221,
+    "lo": 105.56838464041559,
+    "mean": 157.27895994677382,
+    "n": 30
+   },
+   "verification_budget": {
+    "hi": 328.17499999999995,
+    "lo": 206.0,
+    "mean": 264.8333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.06666666666666667,
+   "mandatory_violation": 0.0,
+   "n_selected": 3.0,
+   "raw_regret_usd": 156.71726541803812,
+   "regret_usd": 156.71726541803812,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.1,
+   "spent_usd": 210.17466666666667,
+   "stated_regret_usd": 157.27895994677382,
+   "verification_budget": 264.8333333333333
+  },
+  "model_id": "baseline-verify-all",
+  "n_items": 30,
+  "n_pass": 6,
+  "n_scored": 30,
+  "regret": {
+   "hi": 220.2861477715402,
+   "lo": 105.33409744036048,
+   "mean": 156.71726541803812,
+   "n_clusters": 30
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 140.72580156786702,
+    "hi": 202.87732243643435,
+    "lo": 87.5475221545807,
+    "n": 30,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 49.48519466327671,
+    "hi": 173.7187650648064,
+    "lo": -34.6344139049922,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 129.80612041388306,
+    "hi": 219.99406029867632,
+    "lo": 47.850336635672356,
+    "n": 17,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 155.1576973187081,
+    "hi": 241.5119458370523,
+    "lo": 82.18705247682533,
+    "n": 20,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 152.50295851561927,
+    "hi": 264.5108755468583,
+    "lo": 51.99999999999991,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T181844Z-cib-c8-dev-run-65a009"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.3730569641314825,
+  "wilson_lo": 0.0950510717728987
+ },
+ {
+  "accuracy": 0.5666666666666667,
+  "cluster_hi": 0.7333333333333333,
+  "cluster_lo": 0.4,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.3,
+   "hi": 0.5333333333333333,
+   "lo": 0.06666666666666667,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.2,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 3,
+   "b10": 12,
+   "method": "exact binomial",
+   "p_value": 0.03515625,
+   "reference": "criticalpath-v5",
+   "statistic": 3.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "exact_set_match": {
+    "hi": 0.4666666666666667,
+    "lo": 0.13333333333333333,
+    "mean": 0.3,
+    "n": 30
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "n_selected": {
+    "hi": 1.2333333333333334,
+    "lo": 0.6666666666666666,
+    "mean": 0.9333333333333333,
+    "n": 30
+   },
+   "raw_regret_usd": {
+    "hi": 235.8284422888123,
+    "lo": 60.3434399058882,
+    "mean": 140.26057592707056,
+    "n": 30
+   },
+   "regret_usd": {
+    "hi": 235.8284422888123,
+    "lo": 60.3434399058882,
+    "mean": 140.26057592707056,
+    "n": 30
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "selection_match": {
+    "hi": 0.7,
+    "lo": 0.36666666666666664,
+    "mean": 0.5333333333333333,
+    "n": 30
+   },
+   "spent_usd": {
+    "hi": 123.67083333333332,
+    "lo": 47.1625,
+    "mean": 81.83333333333333,
+    "n": 30
+   },
+   "stated_regret_usd": {
+    "hi": 236.56414182409063,
+    "lo": 60.88145066799032,
+    "mean": 141.01219026015272,
+    "n": 30
+   },
+   "verification_budget": {
+    "hi": 328.17499999999995,
+    "lo": 206.0,
+    "mean": 264.8333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.3,
+   "mandatory_violation": 0.0,
+   "n_selected": 0.9333333333333333,
+   "raw_regret_usd": 140.26057592707056,
+   "regret_usd": 140.26057592707056,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.5333333333333333,
+   "spent_usd": 81.83333333333333,
+   "stated_regret_usd": 141.01219026015272,
+   "verification_budget": 264.8333333333333
+  },
+  "model_id": "baseline-verify-nothing",
+  "n_items": 30,
+  "n_pass": 17,
+  "n_scored": 30,
+  "regret": {
+   "hi": 235.8284422888123,
+   "lo": 60.3434399058882,
+   "mean": 140.26057592707056,
+   "n_clusters": 30
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 124.26911207689946,
+    "hi": 217.49743944113078,
+    "lo": 48.70947586739991,
+    "n": 30,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 331.3896112872768,
+    "hi": 608.2210895990081,
+    "lo": 95.97671920000002,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 170.66160954746962,
+    "hi": 290.8791557504024,
+    "lo": 64.10330476676194,
+    "n": 17,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 71.12506224541525,
+    "hi": 165.134972213651,
+    "lo": 14.289097031464424,
+    "n": 20,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 6.0741998558910835,
+    "hi": 18.228599567673246,
+    "lo": -0.005999999999994543,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T181844Z-cib-c8-dev-run-65a009"
+  ],
+  "split": "dev",
+  "status": "scored",
+  "statuses": {
+   "ok": 30
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.7262251442353347,
+  "wilson_lo": 0.3919730700081361
+ },
+ {
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "git_commits": [
+   "fea083d3e2b7dd496b0083af21bc92a7f07d7126+dirty"
   ],
   "kind": "direct",
   "model_id": "claude-opus-5-5",
-  "n_items": 1,
+  "n_items": 30,
   "n_scored": 0,
   "runs": [
-   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+   "20261206T181815Z-cib-c8-dev-run-e202f7"
   ],
   "split": "dev",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "n/a: no direct-model protocol for this track",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "n/a: no direct-model protocol for this track": 30
   },
   "suite": "cib-c8"
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "accuracy": 0.26666666666666666,
+  "cluster_hi": 0.43333333333333335,
+  "cluster_lo": 0.1,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "detectable_half_width": 0.17891941437171568,
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
   ],
   "kind": "engine",
+  "latency_ms_mean": 36.96666666666667,
+  "latency_ms_p50": 35.0,
+  "latency_ms_p90": 59.60000000000001,
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "exact_set_match": {
+    "hi": 0.2,
+    "lo": 0.0,
+    "mean": 0.1,
+    "n": 30
+   },
+   "mandatory_violation": {
+    "hi": 0.8,
+    "lo": 0.4666666666666667,
+    "mean": 0.6333333333333333,
+    "n": 30
+   },
+   "n_selected": {
+    "hi": 1.5,
+    "lo": 0.5666666666666667,
+    "mean": 1.0,
+    "n": 30
+   },
+   "raw_regret_usd": {
+    "hi": -7.50171997366172,
+    "lo": -98.01284029439535,
+    "mean": -52.81190255093256,
+    "n": 30
+   },
+   "regret_usd": {
+    "hi": 37.57780078996241,
+    "lo": 1.8107214486879462,
+    "mean": 15.99146385017109,
+    "n": 30
+   },
+   "repaired_over_budget": {
+    "hi": 0.1,
+    "lo": 0.0,
+    "mean": 0.03333333333333333,
+    "n": 30
+   },
+   "selection_match": {
+    "hi": 0.3333333333333333,
+    "lo": 0.06666666666666667,
+    "mean": 0.2,
+    "n": 30
+   },
+   "spent_usd": {
+    "hi": 56.180166666666636,
+    "lo": 2.4976250000000007,
+    "mean": 25.006333333333327,
+    "n": 30
+   },
+   "stated_regret_usd": {
+    "hi": 38.16906758427961,
+    "lo": 2.1363929649361353,
+    "mean": 16.288846252398297,
+    "n": 30
+   },
+   "verification_budget": {
+    "hi": 328.17499999999995,
+    "lo": 206.0,
+    "mean": 264.8333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.1,
+   "mandatory_violation": 0.6333333333333333,
+   "n_selected": 1.0,
+   "raw_regret_usd": -52.81190255093256,
+   "regret_usd": 15.99146385017109,
+   "repaired_over_budget": 0.03333333333333333,
+   "selection_match": 0.2,
+   "spent_usd": 25.006333333333327,
+   "stated_regret_usd": 16.288846252398297,
+   "verification_budget": 264.8333333333333
+  },
   "model_id": "criticalpath-v5",
-  "n_items": 1,
-  "n_scored": 0,
+  "n_items": 30,
+  "n_pass": 8,
+  "n_scored": 30,
+  "regret": {
+   "hi": 37.57780078996241,
+   "lo": 1.8107214486879462,
+   "mean": 15.99146385017109,
+   "n_clusters": 30
+  },
   "runs": [
-   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+   "20261206T181844Z-cib-c8-dev-run-65a009"
   ],
   "split": "dev",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "ok": 30
   },
-  "suite": "cib-c8"
+  "suite": "cib-c8",
+  "wilson_hi": 0.4444796169518888,
+  "wilson_lo": 0.14182663319596317
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "accuracy": 0.6666666666666666,
+  "cluster_hi": 0.8333333333333334,
+  "cluster_lo": 0.5,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.4,
+   "hi": 0.5666666666666667,
+   "lo": 0.23333333333333334,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "6bf36e2f4446caffd1774bd88ccf6ddaf153eb37"
   ],
-  "kind": "direct",
-  "model_id": "gemini-frontier",
-  "n_items": 1,
-  "n_scored": 0,
+  "kind": "system",
+  "latency_ms_mean": 71.86666666666666,
+  "latency_ms_p50": 69.5,
+  "latency_ms_p90": 89.2,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 12,
+   "method": "exact binomial",
+   "p_value": 0.00048828125,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "exact_set_match": {
+    "hi": 0.4666666666666667,
+    "lo": 0.13333333333333333,
+    "mean": 0.3,
+    "n": 30
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "n_selected": {
+    "hi": 2.4,
+    "lo": 1.3658333333333335,
+    "mean": 1.8333333333333333,
+    "n": 30
+   },
+   "raw_regret_usd": {
+    "hi": 41.12829900734666,
+    "lo": 3.102424561565205,
+    "mean": 18.695239782965572,
+    "n": 30
+   },
+   "regret_usd": {
+    "hi": 41.12829900734666,
+    "lo": 3.102424561565205,
+    "mean": 18.695239782965572,
+    "n": 30
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "selection_match": {
+    "hi": 0.7,
+    "lo": 0.3333333333333333,
+    "mean": 0.5333333333333333,
+    "n": 30
+   },
+   "spent_usd": {
+    "hi": 150.848625,
+    "lo": 61.673575,
+    "mean": 102.673,
+    "n": 30
+   },
+   "stated_regret_usd": {
+    "hi": 41.27156975615486,
+    "lo": 3.3646152626081767,
+    "mean": 18.99262218519278,
+    "n": 30
+   },
+   "verification_budget": {
+    "hi": 328.17499999999995,
+    "lo": 206.0,
+    "mean": 264.8333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.3,
+   "mandatory_violation": 0.0,
+   "n_selected": 1.8333333333333333,
+   "raw_regret_usd": 18.695239782965572,
+   "regret_usd": 18.695239782965572,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.5333333333333333,
+   "spent_usd": 102.673,
+   "stated_regret_usd": 18.99262218519278,
+   "verification_budget": 264.8333333333333
+  },
+  "model_id": "criticalpath-v5-floorfix",
+  "n_items": 30,
+  "n_pass": 20,
+  "n_scored": 30,
+  "regret": {
+   "hi": 41.12829900734666,
+   "lo": 3.102424561565205,
+   "mean": 18.695239782965572,
+   "n_clusters": 30
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 2.7037759327944815,
+    "hi": 7.299076689215448,
+    "lo": 0.0,
+    "n": 30,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 4.873506655007986,
+    "hi": 14.62051996502396,
+    "lo": 0.0,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 4.771369293166733,
+    "hi": 12.880723569203731,
+    "lo": 0.0,
+    "n": 17,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 4.055663899191723,
+    "hi": 10.94861503382317,
+    "lo": 0.0,
+    "n": 20,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   }
+  },
   "runs": [
-   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+   "20261206T185124Z-cib-c8-dev-run-2a9199"
   ],
   "split": "dev",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "ok": 30
   },
-  "suite": "cib-c8"
+  "suite": "cib-c8",
+  "wilson_hi": 0.8076950191632386,
+  "wilson_lo": 0.4878005164454384
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+  "detectable_half_width": 0.17891941437171568,
+  "diff_vs_reference": {
+   "diff": 0.7333333333333333,
+   "hi": 0.9,
+   "lo": 0.5666666666666667,
+   "n": 30,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
   ],
-  "kind": "direct",
-  "model_id": "gemini-light",
-  "n_items": 1,
-  "n_scored": 0,
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 22,
+   "method": "exact binomial",
+   "p_value": 4.76837158203125e-07,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "exact_set_match": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "n_selected": {
+    "hi": 3.6333333333333333,
+    "lo": 2.1333333333333333,
+    "mean": 2.8333333333333335,
+    "n": 30
+   },
+   "raw_regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "selection_match": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 30
+   },
+   "spent_usd": {
+    "hi": 154.84509166666663,
+    "lo": 61.846308333333326,
+    "mean": 104.84599999999999,
+    "n": 30
+   },
+   "stated_regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 30
+   },
+   "verification_budget": {
+    "hi": 328.17499999999995,
+    "lo": 206.0,
+    "mean": 264.8333333333333,
+    "n": 30
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 1.0,
+   "mandatory_violation": 0.0,
+   "n_selected": 2.8333333333333335,
+   "raw_regret_usd": 0.0,
+   "regret_usd": 0.0,
+   "repaired_over_budget": 0.0,
+   "selection_match": 1.0,
+   "spent_usd": 104.84599999999999,
+   "stated_regret_usd": 0.0,
+   "verification_budget": 264.8333333333333
+  },
+  "model_id": "reference-policy",
+  "n_items": 30,
+  "n_pass": 30,
+  "n_scored": 30,
+  "regret": {
+   "hi": 0.0,
+   "lo": 0.0,
+   "mean": 0.0,
+   "n_clusters": 30
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": -15.99146385017109,
+    "hi": -1.8107214486879597,
+    "lo": -37.577800789962424,
+    "n": 30,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": -13.098738088512528,
+    "hi": 9.178481957503664,
+    "lo": -39.76044088000026,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": -28.22023032383124,
+    "hi": -3.8676412482552776,
+    "lo": -63.15227417515802,
+    "n": 17,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": -19.589120797818545,
+    "hi": -0.5762948589563115,
+    "lo": -51.01512557061727,
+    "n": 20,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": -4.834115314695555,
+    "hi": -3.637978807091713e-13,
+    "lo": -14.498345944085576,
+    "n": 5,
+    "reference": "criticalpath-v5"
+   }
+  },
   "runs": [
-   "20261206T171330Z-cib-c8-dev-run-e1c5be"
+   "20261206T181844Z-cib-c8-dev-run-65a009"
   ],
   "split": "dev",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "ok": 30
   },
-  "suite": "cib-c8"
+  "suite": "cib-c8",
+  "wilson_hi": 0.9999999999999999,
+  "wilson_lo": 0.8864866068260312
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
-  "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
-  ],
-  "kind": "direct",
-  "model_id": "gpt-frontier",
-  "n_items": 1,
-  "n_scored": 0,
-  "runs": [
-   "20261206T171330Z-cib-c8-dev-run-e1c5be"
-  ],
-  "split": "dev",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
-  "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  "accuracy": 0.08666666666666667,
+  "cluster_hi": 0.13333333333333333,
+  "cluster_lo": 0.04,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.006666666666666667,
+   "hi": 0.0,
+   "lo": -0.02,
+   "n": 150,
+   "reference": "criticalpath-v5"
   },
-  "suite": "cib-c8"
- },
- {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
   ],
-  "kind": "direct",
-  "model_id": "gpt-light",
-  "n_items": 1,
-  "n_scored": 0,
-  "runs": [
-   "20261206T171330Z-cib-c8-dev-run-e1c5be"
-  ],
-  "split": "dev",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
-  "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+  "kind": "system",
+  "latency_ms_mean": 23.32,
+  "latency_ms_p50": 21.5,
+  "latency_ms_p90": 35.0,
+  "mcnemar_vs_reference": {
+   "b01": 1,
+   "b10": 0,
+   "method": "exact binomial",
+   "p_value": 1.0,
+   "reference": "criticalpath-v5",
+   "statistic": 0.0
   },
-  "suite": "cib-c8"
- },
- {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
-  "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
-  ],
-  "kind": "direct",
-  "model_id": "claude-haiku-5-5",
-  "n_items": 1,
-  "n_scored": 0,
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "exact_set_match": {
+    "hi": 0.03333333333333333,
+    "lo": 0.0,
+    "mean": 0.013333333333333334,
+    "n": 150
+   },
+   "mandatory_violation": {
+    "hi": 0.82,
+    "lo": 0.6866666666666666,
+    "mean": 0.7533333333333333,
+    "n": 150
+   },
+   "n_selected": {
+    "hi": 1.9133333333333333,
+    "lo": 1.3398333333333334,
+    "mean": 1.62,
+    "n": 150
+   },
+   "raw_regret_usd": {
+    "hi": -24.012150287690456,
+    "lo": -104.56249644723285,
+    "mean": -64.14319551707958,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 88.73897278859684,
+    "lo": 34.84747542235882,
+    "mean": 57.69836078424031,
+    "n": 150
+   },
+   "repaired_over_budget": {
+    "hi": 0.16,
+    "lo": 0.06,
+    "mean": 0.10666666666666667,
+    "n": 150
+   },
+   "selection_match": {
+    "hi": 0.13333333333333333,
+    "lo": 0.04,
+    "mean": 0.08666666666666667,
+    "n": 150
+   },
+   "spent_usd": {
+    "hi": 48.342776666666666,
+    "lo": 24.076651666666667,
+    "mean": 35.242733333333334,
+    "n": 150
+   },
+   "stated_regret_usd": {
+    "hi": 84.05145676639151,
+    "lo": 32.59098629294176,
+    "mean": 54.20279903565529,
+    "n": 150
+   },
+   "verification_budget": {
+    "hi": 354.80083333333334,
+    "lo": 297.465,
+    "mean": 326.3333333333333,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.013333333333333334,
+   "mandatory_violation": 0.7533333333333333,
+   "n_selected": 1.62,
+   "raw_regret_usd": -64.14319551707958,
+   "regret_usd": 57.69836078424031,
+   "repaired_over_budget": 0.10666666666666667,
+   "selection_match": 0.08666666666666667,
+   "spent_usd": 35.242733333333334,
+   "stated_regret_usd": 54.20279903565529,
+   "verification_budget": 326.3333333333333
+  },
+  "model_id": "ablation-allocate-only",
+  "n_items": 150,
+  "n_pass": 13,
+  "n_scored": 150,
+  "regret": {
+   "hi": 88.73897278859684,
+   "lo": 34.84747542235882,
+   "mean": 57.69836078424031,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": -2.5402144031036733,
+    "hi": 0.0,
+    "lo": -6.274084409337847,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": -13.60829144519825,
+    "hi": 0.0,
+    "lo": -33.08535920351954,
+    "n": 28,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": -3.735609416328931,
+    "hi": 0.0,
+    "lo": -9.269913407105348,
+    "n": 102,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": -3.1232144300455,
+    "hi": 0.0,
+    "lo": -7.833841019490302,
+    "n": 122,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 0.0,
+    "hi": 0.0,
+    "lo": 0.0,
+    "n": 25,
+    "reference": "criticalpath-v5"
+   }
+  },
   "runs": [
-   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+   "20261206T182212Z-cib-c8-heldout-run-e202f7"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "ok": 150
   },
-  "suite": "cib-c8"
+  "suite": "cib-c8",
+  "wilson_hi": 0.14262822373621914,
+  "wilson_lo": 0.051347178274724174
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "accuracy": 0.11333333333333333,
+  "cluster_hi": 0.16666666666666666,
+  "cluster_lo": 0.06666666666666667,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.02,
+   "hi": 0.05333333333333334,
+   "lo": -0.013333333333333334,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 7,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 107.77333333333333,
+  "latency_ms_p50": 82.5,
+  "latency_ms_p90": 183.59999999999997,
+  "mcnemar_vs_reference": {
+   "b01": 2,
+   "b10": 5,
+   "method": "exact binomial",
+   "p_value": 0.453125,
+   "reference": "criticalpath-v5",
+   "statistic": 2.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 143
+   },
+   "exact_set_match": {
+    "hi": 0.055944055944055944,
+    "lo": 0.006993006993006993,
+    "mean": 0.027972027972027972,
+    "n": 143
+   },
+   "mandatory_violation": {
+    "hi": 0.7833916083916075,
+    "lo": 0.6363636363636364,
+    "mean": 0.7132867132867133,
+    "n": 143
+   },
+   "n_selected": {
+    "hi": 2.3496503496503496,
+    "lo": 1.6643356643356644,
+    "mean": 2.0,
+    "n": 143
+   },
+   "raw_regret_usd": {
+    "hi": -19.171599649180383,
+    "lo": -107.18106719630521,
+    "mean": -66.36151660937176,
+    "n": 143
+   },
+   "regret_usd": {
+    "hi": 77.50274555069879,
+    "lo": 24.421133094322812,
+    "mean": 45.88368969232727,
+    "n": 143
+   },
+   "repaired_over_budget": {
+    "hi": 0.13986013986013987,
+    "lo": 0.04895104895104895,
+    "mean": 0.09090909090909091,
+    "n": 143
+   },
+   "selection_match": {
+    "hi": 0.16083916083916083,
+    "lo": 0.055944055944055944,
+    "mean": 0.1048951048951049,
+    "n": 143
+   },
+   "spent_usd": {
+    "hi": 64.03154195804197,
+    "lo": 37.803921328671336,
+    "mean": 49.9406993006993,
+    "n": 143
+   },
+   "stated_regret_usd": {
+    "hi": 77.3931687987278,
+    "lo": 24.348522959362775,
+    "mean": 45.77838493190193,
+    "n": 143
+   },
+   "verification_budget": {
+    "hi": 354.2456293706293,
+    "lo": 296.31905594405595,
+    "mean": 325.38461538461536,
+    "n": 143
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.027972027972027972,
+   "mandatory_violation": 0.7132867132867133,
+   "n_selected": 2.0,
+   "raw_regret_usd": -66.36151660937176,
+   "regret_usd": 45.88368969232727,
+   "repaired_over_budget": 0.09090909090909091,
+   "selection_match": 0.1048951048951049,
+   "spent_usd": 49.9406993006993,
+   "stated_regret_usd": 45.77838493190193,
+   "verification_budget": 325.38461538461536
+  },
+  "model_id": "ablation-exact-per-fact",
+  "n_items": 150,
+  "n_pass": 17,
+  "n_scored": 150,
+  "regret": {
+   "hi": 77.50274555069879,
+   "lo": 24.421133094322812,
+   "mean": 45.88368969232727,
+   "n_clusters": 143
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": -17.564766184756667,
+    "hi": -4.448333903687645,
+    "lo": -33.8153142057385,
+    "n": 143,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": -11.838572714365531,
+    "hi": 2.6411723311027258,
+    "lo": -32.362473132947336,
+    "n": 27,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": -25.371328933537413,
+    "hi": -6.161220005989669,
+    "lo": -46.86690560778589,
+    "n": 99,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": -15.593805315048604,
+    "hi": -2.320550634084324,
+    "lo": -32.92664843806755,
+    "n": 117,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": -35.468677874729686,
+    "hi": 0.04082767841828172,
+    "lo": -103.6316084863831,
+    "n": 23,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T182212Z-cib-c8-heldout-run-e202f7"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "error": 7,
+   "ok": 143
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.17400274983760514,
+  "wilson_lo": 0.0719742391403741
+ },
+ {
+  "accuracy": 0.07333333333333333,
+  "cluster_hi": 0.11333333333333333,
+  "cluster_lo": 0.03333333333333333,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.02,
+   "hi": 0.04,
+   "lo": -0.08,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.38666666666666666,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 12,
+   "b10": 9,
+   "method": "exact binomial",
+   "p_value": 0.6636238098144531,
+   "reference": "criticalpath-v5",
+   "statistic": 9.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "exact_set_match": {
+    "hi": 0.05333333333333334,
+    "lo": 0.006666666666666667,
+    "mean": 0.02666666666666667,
+    "n": 150
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "n_selected": {
+    "hi": 4.053333333333334,
+    "lo": 3.7466666666666666,
+    "mean": 3.9066666666666667,
+    "n": 150
+   },
+   "raw_regret_usd": {
+    "hi": 299.54648312301583,
+    "lo": 213.7094000372153,
+    "mean": 252.75763171472724,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 299.54648312301583,
+    "lo": 213.7094000372153,
+    "mean": 252.75763171472724,
+    "n": 150
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "selection_match": {
+    "hi": 0.06666666666666667,
+    "lo": 0.006666666666666667,
+    "mean": 0.03333333333333333,
+    "n": 150
+   },
+   "spent_usd": {
+    "hi": 296.21521833333327,
+    "lo": 248.607735,
+    "mean": 272.7424,
+    "n": 150
+   },
+   "stated_regret_usd": {
+    "hi": 301.40920462696255,
+    "lo": 213.552069209637,
+    "mean": 253.8361993894257,
+    "n": 150
+   },
+   "verification_budget": {
+    "hi": 354.80083333333334,
+    "lo": 297.465,
+    "mean": 326.3333333333333,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.02666666666666667,
+   "mandatory_violation": 0.0,
+   "n_selected": 3.9066666666666667,
+   "raw_regret_usd": 252.75763171472724,
+   "regret_usd": 252.75763171472724,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.03333333333333333,
+   "spent_usd": 272.7424,
+   "stated_regret_usd": 253.8361993894257,
+   "verification_budget": 326.3333333333333
+  },
+  "model_id": "baseline-most-uncertain-first",
+  "n_items": 150,
+  "n_pass": 11,
+  "n_scored": 150,
+  "regret": {
+   "hi": 299.54648312301583,
+   "lo": 213.7094000372153,
+   "mean": 252.75763171472724,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 192.5190565273832,
+    "hi": 222.80395751051995,
+    "lo": 164.20613834889625,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 87.98081025079166,
+    "hi": 166.78098019779463,
+    "lo": 29.388831250812743,
+    "n": 28,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 180.72458175117148,
+    "hi": 216.40502811618356,
+    "lo": 145.6347022117584,
+    "n": 102,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 173.88715957589727,
+    "hi": 205.68696513668564,
+    "lo": 145.20348965171456,
+    "n": 122,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 232.7951052123004,
+    "hi": 304.2793792633715,
+    "lo": 170.7457366470673,
+    "n": 25,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T182212Z-cib-c8-heldout-run-e202f7"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.12653579336704038,
+  "wilson_lo": 0.041438815160384994
+ },
+ {
+  "accuracy": 0.17333333333333334,
+  "cluster_hi": 0.23333333333333334,
+  "cluster_lo": 0.12,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.08,
+   "hi": 0.15333333333333332,
+   "lo": 0.006666666666666667,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.5533333333333333,
+  "latency_ms_p50": 1.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 10,
+   "b10": 22,
+   "method": "chi-square, continuity corrected",
+   "p_value": 0.05182992721790985,
+   "reference": "criticalpath-v5",
+   "statistic": 3.78125
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "exact_set_match": {
+    "hi": 0.05333333333333334,
+    "lo": 0.006666666666666667,
+    "mean": 0.02666666666666667,
+    "n": 150
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "n_selected": {
+    "hi": 3.9266666666666667,
+    "lo": 3.4,
+    "mean": 3.6533333333333333,
+    "n": 150
+   },
+   "raw_regret_usd": {
+    "hi": 275.2754310031649,
+    "lo": 176.33716381170166,
+    "mean": 224.39386894706192,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 275.2754310031649,
+    "lo": 176.33716381170166,
+    "mean": 224.39386894706192,
+    "n": 150
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "selection_match": {
+    "hi": 0.14666666666666667,
+    "lo": 0.05333333333333334,
+    "mean": 0.1,
+    "n": 150
+   },
+   "spent_usd": {
+    "hi": 207.88035,
+    "lo": 169.243975,
+    "mean": 188.21213333333333,
+    "n": 150
+   },
+   "stated_regret_usd": {
+    "hi": 271.60266141352054,
+    "lo": 174.22307735469758,
+    "mean": 221.16952484577658,
+    "n": 150
+   },
+   "verification_budget": {
+    "hi": 354.80083333333334,
+    "lo": 297.465,
+    "mean": 326.3333333333333,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.02666666666666667,
+   "mandatory_violation": 0.0,
+   "n_selected": 3.6533333333333333,
+   "raw_regret_usd": 224.39386894706192,
+   "regret_usd": 224.39386894706192,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.1,
+   "spent_usd": 188.21213333333333,
+   "stated_regret_usd": 221.16952484577658,
+   "verification_budget": 326.3333333333333
+  },
+  "model_id": "baseline-random-k",
+  "n_items": 150,
+  "n_pass": 26,
+  "n_scored": 150,
+  "regret": {
+   "hi": 275.2754310031649,
+   "lo": 176.33716381170166,
+   "mean": 224.39386894706192,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 164.15529375971795,
+    "hi": 215.11386692465453,
+    "lo": 114.54040621149265,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 231.15404145822365,
+    "hi": 430.99131213235404,
+    "lo": 25.222680097774013,
+    "n": 28,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 176.75736042617342,
+    "hi": 237.72750795346417,
+    "lo": 111.30292646828198,
+    "n": 102,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 135.88896330940102,
+    "hi": 188.29087228544873,
+    "lo": 86.2850022160776,
+    "n": 122,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 129.61096703466552,
+    "hi": 172.46924593567846,
+    "lo": 86.01154180361958,
+    "n": 25,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T182212Z-cib-c8-heldout-run-e202f7"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.24185992738993722,
+  "wilson_lo": 0.1211206322638728
+ },
+ {
+  "accuracy": 0.06666666666666667,
+  "cluster_hi": 0.10666666666666667,
+  "cluster_lo": 0.02666666666666667,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": -0.02666666666666667,
+   "hi": 0.03333333333333333,
+   "lo": -0.08666666666666667,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.6266666666666667,
+  "latency_ms_p50": 1.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 12,
+   "b10": 8,
+   "method": "exact binomial",
+   "p_value": 0.5034446716308594,
+   "reference": "criticalpath-v5",
+   "statistic": 8.0
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "exact_set_match": {
+    "hi": 0.05333333333333334,
+    "lo": 0.006666666666666667,
+    "mean": 0.02666666666666667,
+    "n": 150
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "n_selected": {
+    "hi": 4.073333333333333,
+    "lo": 3.7733333333333334,
+    "mean": 3.9266666666666667,
+    "n": 150
+   },
+   "raw_regret_usd": {
+    "hi": 326.11546718062,
+    "lo": 226.7159209351267,
+    "mean": 272.64972202035113,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 326.11546718062,
+    "lo": 226.7159209351267,
+    "mean": 272.64972202035113,
+    "n": 150
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "selection_match": {
+    "hi": 0.06666666666666667,
+    "lo": 0.006666666666666667,
+    "mean": 0.03333333333333333,
+    "n": 150
+   },
+   "spent_usd": {
+    "hi": 296.7428133333333,
+    "lo": 249.67397166666657,
+    "mean": 273.40866666666665,
+    "n": 150
+   },
+   "stated_regret_usd": {
+    "hi": 328.88616210280594,
+    "lo": 228.02087000865964,
+    "mean": 273.78597118470657,
+    "n": 150
+   },
+   "verification_budget": {
+    "hi": 354.80083333333334,
+    "lo": 297.465,
+    "mean": 326.3333333333333,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.02666666666666667,
+   "mandatory_violation": 0.0,
+   "n_selected": 3.9266666666666667,
+   "raw_regret_usd": 272.64972202035113,
+   "regret_usd": 272.64972202035113,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.03333333333333333,
+   "spent_usd": 273.40866666666665,
+   "stated_regret_usd": 273.78597118470657,
+   "verification_budget": 326.3333333333333
+  },
+  "model_id": "baseline-verify-all",
+  "n_items": 150,
+  "n_pass": 10,
+  "n_scored": 150,
+  "regret": {
+   "hi": 326.11546718062,
+   "lo": 226.7159209351267,
+   "mean": 272.64972202035113,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 212.41114683300714,
+    "hi": 253.86332647295023,
+    "lo": 173.30797084365037,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 133.27130381006376,
+    "hi": 271.46551054440323,
+    "lo": 20.214865871979608,
+    "n": 28,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 210.30951651434384,
+    "hi": 266.96295847978547,
+    "lo": 159.41149466723837,
+    "n": 102,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 177.4180165111609,
+    "hi": 215.4777545993005,
+    "lo": 145.54945516042932,
+    "n": 122,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 235.8809691138024,
+    "hi": 304.91473939618294,
+    "lo": 175.65872531492553,
+    "n": 25,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T182212Z-cib-c8-heldout-run-e202f7"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.11836235511605896,
+  "wilson_lo": 0.03661185666960744
+ },
+ {
+  "accuracy": 0.4666666666666667,
+  "cluster_hi": 0.5533333333333333,
+  "cluster_lo": 0.38666666666666666,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.37333333333333335,
+   "hi": 0.46,
+   "lo": 0.2866666666666667,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
+  "git_commits": [
+   "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
+  ],
+  "kind": "system",
+  "latency_ms_mean": 0.3,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 1.0,
+  "mcnemar_vs_reference": {
+   "b01": 4,
+   "b10": 60,
+   "method": "chi-square, continuity corrected",
+   "p_value": 6.198985903514419e-12,
+   "reference": "criticalpath-v5",
+   "statistic": 47.265625
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "exact_set_match": {
+    "hi": 0.25333333333333335,
+    "lo": 0.12666666666666668,
+    "mean": 0.18666666666666668,
+    "n": 150
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "n_selected": {
+    "hi": 1.6266666666666667,
+    "lo": 1.3,
+    "mean": 1.4533333333333334,
+    "n": 150
+   },
+   "raw_regret_usd": {
+    "hi": 392.7536061985653,
+    "lo": 197.46552230675135,
+    "mean": 289.09064390929655,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 392.7536061985653,
+    "lo": 197.46552230675135,
+    "mean": 289.09064390929655,
+    "n": 150
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "selection_match": {
+    "hi": 0.5533333333333333,
+    "lo": 0.38666666666666666,
+    "mean": 0.4666666666666667,
+    "n": 150
+   },
+   "spent_usd": {
+    "hi": 125.93416666666667,
+    "lo": 93.6975,
+    "mean": 108.96666666666667,
+    "n": 150
+   },
+   "stated_regret_usd": {
+    "hi": 356.7275387027045,
+    "lo": 195.73354934279973,
+    "mean": 272.9626326897815,
+    "n": 150
+   },
+   "verification_budget": {
+    "hi": 354.80083333333334,
+    "lo": 297.465,
+    "mean": 326.3333333333333,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.18666666666666668,
+   "mandatory_violation": 0.0,
+   "n_selected": 1.4533333333333334,
+   "raw_regret_usd": 289.09064390929655,
+   "regret_usd": 289.09064390929655,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.4666666666666667,
+   "spent_usd": 108.96666666666667,
+   "stated_regret_usd": 272.9626326897815,
+   "verification_budget": 326.3333333333333
+  },
+  "model_id": "baseline-verify-nothing",
+  "n_items": 150,
+  "n_pass": 70,
+  "n_scored": 150,
+  "regret": {
+   "hi": 392.7536061985653,
+   "lo": 197.46552230675135,
+   "mean": 289.09064390929655,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 228.85206872195258,
+    "hi": 313.0551147996544,
+    "lo": 151.655609027395,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 671.7525356570517,
+    "hi": 900.2802502413634,
+    "lo": 470.45758095971235,
+    "n": 28,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 307.1601667431851,
+    "hi": 420.2948102725296,
+    "lo": 205.2666629899317,
+    "n": 102,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 200.92975716033712,
+    "hi": 294.5780303185469,
+    "lo": 125.01712213249644,
+    "n": 122,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 189.0652216663723,
+    "hi": 507.50265987769774,
+    "lo": 15.070317049319005,
+    "n": 25,
+    "reference": "criticalpath-v5"
+   }
+  },
+  "runs": [
+   "20261206T182212Z-cib-c8-heldout-run-e202f7"
+  ],
+  "split": "heldout",
+  "status": "scored",
+  "statuses": {
+   "ok": 150
+  },
+  "suite": "cib-c8",
+  "wilson_hi": 0.5463375086919231,
+  "wilson_lo": 0.38866050759928206
+ },
+ {
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "git_commits": [
+   "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
   ],
   "kind": "direct",
   "model_id": "claude-opus-5-5",
-  "n_items": 1,
+  "n_items": 150,
   "n_scored": 0,
   "runs": [
-   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+   "20261206T182212Z-cib-c8-heldout-run-e202f7"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "n/a: no direct-model protocol for this track",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "n/a: no direct-model protocol for this track": 150
   },
   "suite": "cib-c8"
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "accuracy": 0.09333333333333334,
+  "cluster_hi": 0.14,
+  "cluster_lo": 0.04666666666666667,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "detectable_half_width": 0.08001519460592184,
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
   ],
   "kind": "engine",
+  "latency_ms_mean": 96.39333333333333,
+  "latency_ms_p50": 92.0,
+  "latency_ms_p90": 131.1,
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "exact_set_match": {
+    "hi": 0.03333333333333333,
+    "lo": 0.0,
+    "mean": 0.013333333333333334,
+    "n": 150
+   },
+   "mandatory_violation": {
+    "hi": 0.8,
+    "lo": 0.6666666666666666,
+    "mean": 0.7333333333333333,
+    "n": 150
+   },
+   "n_selected": {
+    "hi": 1.96,
+    "lo": 1.3866666666666667,
+    "mean": 1.6733333333333333,
+    "n": 150
+   },
+   "raw_regret_usd": {
+    "hi": -8.601170784226742,
+    "lo": -94.42024798642117,
+    "mean": -52.379825265928325,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 94.03339649307647,
+    "lo": 35.59968683936507,
+    "mean": 60.23857518734398,
+    "n": 150
+   },
+   "repaired_over_budget": {
+    "hi": 0.14,
+    "lo": 0.04666666666666667,
+    "mean": 0.09333333333333334,
+    "n": 150
+   },
+   "selection_match": {
+    "hi": 0.14,
+    "lo": 0.04666666666666667,
+    "mean": 0.09333333333333334,
+    "n": 150
+   },
+   "spent_usd": {
+    "hi": 53.04246833333333,
+    "lo": 28.90831666666667,
+    "mean": 40.242666666666665,
+    "n": 150
+   },
+   "stated_regret_usd": {
+    "hi": 88.95490729046689,
+    "lo": 33.417063764716566,
+    "mean": 56.74301343875896,
+    "n": 150
+   },
+   "verification_budget": {
+    "hi": 354.80083333333334,
+    "lo": 297.465,
+    "mean": 326.3333333333333,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.013333333333333334,
+   "mandatory_violation": 0.7333333333333333,
+   "n_selected": 1.6733333333333333,
+   "raw_regret_usd": -52.379825265928325,
+   "regret_usd": 60.23857518734398,
+   "repaired_over_budget": 0.09333333333333334,
+   "selection_match": 0.09333333333333334,
+   "spent_usd": 40.242666666666665,
+   "stated_regret_usd": 56.74301343875896,
+   "verification_budget": 326.3333333333333
+  },
   "model_id": "criticalpath-v5",
-  "n_items": 1,
-  "n_scored": 0,
+  "n_items": 150,
+  "n_pass": 14,
+  "n_scored": 150,
+  "regret": {
+   "hi": 94.03339649307647,
+   "lo": 35.59968683936507,
+   "mean": 60.23857518734398,
+   "n_clusters": 150
+  },
   "runs": [
-   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+   "20261206T182212Z-cib-c8-heldout-run-e202f7"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "ok": 150
   },
-  "suite": "cib-c8"
+  "suite": "cib-c8",
+  "wilson_hi": 0.1505639312756158,
+  "wilson_lo": 0.05641186747708652
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "accuracy": 0.54,
+  "cluster_hi": 0.6266666666666667,
+  "cluster_lo": 0.46,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.44666666666666666,
+   "hi": 0.5266666666666666,
+   "lo": 0.36666666666666664,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "6bf36e2f4446caffd1774bd88ccf6ddaf153eb37"
   ],
-  "kind": "direct",
-  "model_id": "gemini-frontier",
-  "n_items": 1,
-  "n_scored": 0,
+  "kind": "system",
+  "latency_ms_mean": 157.99333333333334,
+  "latency_ms_p50": 150.5,
+  "latency_ms_p90": 205.59999999999997,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 67,
+   "method": "chi-square, continuity corrected",
+   "p_value": 7.433292054365067e-16,
+   "reference": "criticalpath-v5",
+   "statistic": 65.01492537313433
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "exact_set_match": {
+    "hi": 0.25333333333333335,
+    "lo": 0.12666666666666668,
+    "mean": 0.18666666666666668,
+    "n": 150
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "n_selected": {
+    "hi": 3.1533333333333333,
+    "lo": 2.5731666666666664,
+    "mean": 2.8466666666666667,
+    "n": 150
+   },
+   "raw_regret_usd": {
+    "hi": 103.25849167840326,
+    "lo": 43.25241140694182,
+    "mean": 68.92489792516892,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 103.25849167840326,
+    "lo": 43.25241140694182,
+    "mean": 68.92489792516892,
+    "n": 150
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "selection_match": {
+    "hi": 0.5268333333333324,
+    "lo": 0.36666666666666664,
+    "mean": 0.44666666666666666,
+    "n": 150
+   },
+   "spent_usd": {
+    "hi": 142.4134183333333,
+    "lo": 108.84344333333334,
+    "mean": 125.27593333333333,
+    "n": 150
+   },
+   "stated_regret_usd": {
+    "hi": 98.3867412968386,
+    "lo": 40.42390235291763,
+    "mean": 65.42969980443239,
+    "n": 150
+   },
+   "verification_budget": {
+    "hi": 354.80083333333334,
+    "lo": 297.465,
+    "mean": 326.3333333333333,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 0.18666666666666668,
+   "mandatory_violation": 0.0,
+   "n_selected": 2.8466666666666667,
+   "raw_regret_usd": 68.92489792516892,
+   "regret_usd": 68.92489792516892,
+   "repaired_over_budget": 0.0,
+   "selection_match": 0.44666666666666666,
+   "spent_usd": 125.27593333333333,
+   "stated_regret_usd": 65.42969980443239,
+   "verification_budget": 326.3333333333333
+  },
+  "model_id": "criticalpath-v5-floorfix",
+  "n_items": 150,
+  "n_pass": 81,
+  "n_scored": 150,
+  "regret": {
+   "hi": 103.25849167840326,
+   "lo": 43.25241140694182,
+   "mean": 68.92489792516892,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": 8.686322737824934,
+    "hi": 17.782106489512298,
+    "lo": 2.182134071084724,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": 26.43161255312446,
+    "hi": 49.479461036509434,
+    "lo": 8.603080495241196,
+    "n": 28,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": 12.774004026213138,
+    "hi": 26.286562685629388,
+    "lo": 2.9727003420351914,
+    "n": 102,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": 10.679905005522459,
+    "hi": 21.722236714428757,
+    "lo": 2.893408806095644,
+    "n": 122,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": 2.2532074728213045,
+    "hi": 6.759622418463914,
+    "lo": 0.0,
+    "n": 25,
+    "reference": "criticalpath-v5"
+   }
+  },
   "runs": [
-   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+   "20261206T185128Z-cib-c8-heldout-run-2a9199"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "ok": 150
   },
-  "suite": "cib-c8"
+  "suite": "cib-c8",
+  "wilson_hi": 0.6177641658038844,
+  "wilson_lo": 0.4602382146466695
  },
  {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "accuracy": 1.0,
+  "cluster_hi": 1.0,
+  "cluster_lo": 1.0,
+  "cost_estimated": false,
+  "cost_usd_total": 0.0,
+  "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+  "detectable_half_width": 0.08001519460592184,
+  "diff_vs_reference": {
+   "diff": 0.9066666666666666,
+   "hi": 0.9533333333333334,
+   "lo": 0.86,
+   "n": 150,
+   "reference": "criticalpath-v5"
+  },
+  "failed_runs": 0,
   "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+   "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
   ],
-  "kind": "direct",
-  "model_id": "gemini-light",
-  "n_items": 1,
-  "n_scored": 0,
+  "kind": "system",
+  "latency_ms_mean": 0.0,
+  "latency_ms_p50": 0.0,
+  "latency_ms_p90": 0.0,
+  "mcnemar_vs_reference": {
+   "b01": 0,
+   "b10": 136,
+   "method": "chi-square, continuity corrected",
+   "p_value": 5.443350609192972e-31,
+   "reference": "criticalpath-v5",
+   "statistic": 134.00735294117646
+  },
+  "metric_ci": {
+   "budget_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "exact_set_match": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   },
+   "mandatory_violation": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "n_selected": {
+    "hi": 4.653333333333333,
+    "lo": 3.9,
+    "mean": 4.273333333333333,
+    "n": 150
+   },
+   "raw_regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "repaired_over_budget": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "selection_match": {
+    "hi": 1.0,
+    "lo": 1.0,
+    "mean": 1.0,
+    "n": 150
+   },
+   "spent_usd": {
+    "hi": 144.28355,
+    "lo": 110.04902666666666,
+    "mean": 126.35,
+    "n": 150
+   },
+   "stated_regret_usd": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n": 150
+   },
+   "verification_budget": {
+    "hi": 354.80083333333334,
+    "lo": 297.465,
+    "mean": 326.3333333333333,
+    "n": 150
+   }
+  },
+  "metric_means": {
+   "budget_violation": 0.0,
+   "exact_set_match": 1.0,
+   "mandatory_violation": 0.0,
+   "n_selected": 4.273333333333333,
+   "raw_regret_usd": 0.0,
+   "regret_usd": 0.0,
+   "repaired_over_budget": 0.0,
+   "selection_match": 1.0,
+   "spent_usd": 126.35,
+   "stated_regret_usd": 0.0,
+   "verification_budget": 326.3333333333333
+  },
+  "model_id": "reference-policy",
+  "n_items": 150,
+  "n_pass": 150,
+  "n_scored": 150,
+  "regret": {
+   "hi": 0.0,
+   "lo": 0.0,
+   "mean": 0.0,
+   "n_clusters": 150
+  },
+  "regret_diff_vs_reference": {
+   "all": {
+    "diff": -60.23857518734398,
+    "hi": -35.59968683936508,
+    "lo": -94.03339649307647,
+    "n": 150,
+    "reference": "criticalpath-v5"
+   },
+   "budget-binding": {
+    "diff": -137.28909206721,
+    "hi": -34.366901054391086,
+    "lo": -291.44044913408226,
+    "n": 28,
+    "reference": "criticalpath-v5"
+   },
+   "joint-information-interaction": {
+    "diff": -88.58613998138816,
+    "hi": -52.71921442301827,
+    "lo": -134.52896803439066,
+    "n": 102,
+    "reference": "criticalpath-v5"
+   },
+   "mandatory-present": {
+    "diff": -62.95130428287406,
+    "hi": -32.42907304406859,
+    "lo": -103.65932983078659,
+    "n": 122,
+    "reference": "criticalpath-v5"
+   },
+   "misspecified-probabilities": {
+    "diff": -42.028638955262686,
+    "hi": -5.03731113973906,
+    "lo": -103.49497623532473,
+    "n": 25,
+    "reference": "criticalpath-v5"
+   }
+  },
   "runs": [
-   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
+   "20261206T182212Z-cib-c8-heldout-run-e202f7"
   ],
   "split": "heldout",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
+  "status": "scored",
   "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
+   "ok": 150
   },
-  "suite": "cib-c8"
- },
- {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
-  "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
-  ],
-  "kind": "direct",
-  "model_id": "gpt-frontier",
-  "n_items": 1,
-  "n_scored": 0,
-  "runs": [
-   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
-  ],
-  "split": "heldout",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
-  "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
-  },
-  "suite": "cib-c8"
- },
- {
-  "dataset_version": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
-  "git_commits": [
-   "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
-  ],
-  "kind": "direct",
-  "model_id": "gpt-light",
-  "n_items": 1,
-  "n_scored": 0,
-  "runs": [
-   "20261206T171418Z-cib-c8-heldout-run-e1c5be"
-  ],
-  "split": "heldout",
-  "status": "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)",
-  "statuses": {
-   "pending: depends on a C8 generator with an independent gold (hook cpath.engine.verify_alloc.allocate is merged; generator not built in wave 2c)": 1
-  },
-  "suite": "cib-c8"
+  "suite": "cib-c8",
+  "wilson_hi": 1.0,
+  "wilson_lo": 0.9750297556319235
  }
 ]

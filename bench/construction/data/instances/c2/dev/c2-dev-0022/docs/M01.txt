@@ -1,0 +1,7 @@
+From: Sales Desk <sales@brightmoor-ups.example> (Sales, Brightmoor Ups Modules)
+Subject: Correction: Ups Modules delivery
+Sent: project day -7
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Correction: the UPS modules will arrive on site on 6 March 2027, not 3 March 2027.
