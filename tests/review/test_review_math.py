@@ -241,8 +241,6 @@ def test_r5_voi_drops_expensive_decisive_lever():
 # --------------------------------------------------------------------------- R-MATH-6 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-6 major: min_relaxation verifier trusts the certificate's own "
-                                       "`deadlines`; 'no relaxation needed' verifies with M's day loosened 5 -> 11")
 def test_r6_relaxation_certificate_deadlines_not_tied_to_state():
     from cpath.engine.checker import RelaxationCertificate, verify_any
     s = _two_branch()  # required 5, EF 11, true Delta* = 6
@@ -254,15 +252,12 @@ def test_r6_relaxation_certificate_deadlines_not_tied_to_state():
 # --------------------------------------------------------------------------- R-MATH-7 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-7 major: check_deadline trusts the solver's reported finish day "
-                                       "(day 5) instead of re-deriving it (day 10)")
 def test_r7_check_deadline_trusts_reported_finish():
     s = proj([act("A", 10, 0)], [], [ms("M", "A", 8)])
     plan = {"milestone_id": "M", "best_plan": {"lever_ids": [], "cost_usd": 0.0, "new_earliest_day": 5}}
     assert not check_deadline(Deadline(milestone="M", day=8), s, plan).passed
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-7 major: check_buffer trusts the solver's reported finish day")
 def test_r7_check_buffer_trusts_reported_finish():
     s = proj([act("A", 10, 0)], [], [ms("M", "A", 12)])  # true finish 10 > 12 - 3 = 9
     plan = {"milestone_id": "M", "best_plan": {"lever_ids": [], "cost_usd": 0.0, "new_earliest_day": 9}}
@@ -291,8 +286,6 @@ def test_r8_checker_does_not_enforce_bonferroni():
 # --------------------------------------------------------------------------- R-MATH-9 (minor)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-9 minor: infeasible certificate accepts any negative cycle; the "
-                                       "claim's chain and 'needs N days' are never re-derived")
 def test_r9_non_tight_cycle_with_false_claim_verifies():
     s = _two_branch()
     acts = {a.id: a for a in s.activities}
@@ -310,9 +303,6 @@ def test_r9_non_tight_cycle_with_false_claim_verifies():
 # --------------------------------------------------------------------------- R-MATH-10 (minor)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-10 minor: feasible certificate verifies a plan using two mutually "
-                                       "exclusive levers, one expired (admissibility only checked by the "
-                                       "optimality certificate)")
 def test_r10_feasible_certificate_ignores_excludes_and_expiry():
     """L1 excludes L2 and L2 expired on day -5 (today 0). No admissible plan meets day 6 (best: L1 alone, day 8)."""
     s = proj([act("A", 10, 0)], [], [ms("M", "A", 6)],
@@ -326,8 +316,6 @@ def test_r10_feasible_certificate_ignores_excludes_and_expiry():
 # --------------------------------------------------------------------------- R-MATH-11 (minor)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-11 minor: a job Deadline later than the contract day fails the "
-                                       "certificate check (checker compares with the state's required day)")
 def test_r11_later_job_deadline_false_needs_human():
     """Contract day 8, job asks 'finish by day 9'. L (-1 d, $5) -> day 9 <= 9: a correct, certified answer.
     Production: 'certificate check failed: ... looser than state' -> needs_human."""
@@ -365,8 +353,6 @@ def test_r12_validation_streams_reused_across_targets():
 # --------------------------------------------------------------------------- R-MATH-13 (minor)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-13 minor: lever on a positive-float branch is described as 'cannot "
-                                       "move M' although with LA it adds 3 days (synergy only searched at float <= 0)")
 def test_r13_positive_float_synergy_missed():
     """A (10 d) and B (8 d) -> C (1 d); M = C required 15 (EF 11, B float +6). LA: A -5 ($100); LB: B -5 ($100).
     Gains: LA alone 11 -> 9 (B binds) = 2; LB alone 0; {LA, LB}: max(5, 3) + 1 = 6 -> gain 5 > 2 + 0."""
@@ -405,8 +391,6 @@ def test_r14_duplicate_outcomes_break_bayes():
 # --------------------------------------------------------------------------- R-MATH-15 (minor)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-15 minor: check_delay_cost only compares the rate the engine says "
-                                       "it used; the losses are not re-derived")
 def test_r15_check_delay_cost_trusts_reported_rate():
     s = _capped_loss_state()
     result = {"delay_cost_usd_per_day": 20000.0,  # what the engine SAYS it used ...
@@ -418,9 +402,6 @@ def test_r15_check_delay_cost_trusts_reported_rate():
 # --------------------------------------------------------------------------- R-MATH-16 (minor)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-16 minor: with a negative max lag the joint-relaxation search bound "
-                                       "is too small; diagnose raises 'no deadline relaxation is consistent' for a "
-                                       "consistent network (true Delta* = 40)")
 def test_r16_negative_max_lag_breaks_joint_relaxation_bound():
     """A (1 d, rel 0), B (1 d, rel 0), A -> B with lag -60 and max lag -50: B.s - A.f in [-60, -50], so
     A.f >= B.s + 50 >= 50: EF(A) = 50 (engine agrees). M = finish A, required 10: Delta* = 40.

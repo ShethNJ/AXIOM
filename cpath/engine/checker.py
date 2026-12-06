@@ -3,14 +3,23 @@ check.py enforces this. Everything here is re-derived from the raw ProjectState 
 longest-path fixpoint for earliest times (not a topological pass, not Bellman-Ford), its own lever
 application, its own prices and its own subset enumeration.
 
-verify_certificate(cert, state, lever_ids=None, milestone_id=None) -> Verdict     (schemas.Certificate)
-verify_any(cert_or_dict, state) -> Verdict                                         (every kind below)
+verify_certificate(cert, state, lever_ids=None, milestone_id=None, job=None) -> Verdict  (schemas.Certificate)
+verify_any(cert_or_dict, state, job=None) -> Verdict                                     (every kind below)
+
+Deadlines are never taken from a certificate: they are re-derived by expected_deadlines(state, job) - each
+milestone's required day, replaced by the job's Deadline day for that milestone (tightest if several; a job
+may relax the contract date) and tightened to (required day - days) by a Buffer. A certificate whose deadline
+differs from that, or that drops a deadline the job states, fails.
 
 Certificate kinds
 - infeasible: a closed chain of constraints, each implied by the data, whose weights sum to < 0.
   Tag {inherent} in the claim = the cycle has no deadline edge (the network is contradictory by itself).
+  A claim "M cannot finish by day R: the chain A(d) -> B(d) needs N days" is re-derived: the cycle has one
+  deadline edge (M at R), is tight (total = R - own earliest finish), N = own earliest finish, and the chain
+  named is the cycle's activities in order with their own durations.
 - feasible: a schedule satisfying every constraint of the stated network (checked edge by edge), plus the
-  stated deadline(s).
+  stated deadline(s). The levers of {levers: ...} must be admissible on state.today (no two exclusive, every
+  prerequisite present, one mode per activity, none expired) and a stated "($X)" must be their price sum.
 - zero_impact: lever set L leaves the milestone's earliest finish unchanged (own forward pass with and
   without L); if constraints are given they must be a chain Z -> m.f under L, implied by the data, of total
   length = the old finish, containing no edge that L changes (so L cannot shorten it).
@@ -112,10 +121,65 @@ def _lever_pairs(lv) -> list[tuple[str, int]]:
     return [(lv.target, int(lv.effect_days))] + [(t, int(d)) for t, d in (getattr(lv, "effects", None) or [])]
 
 
+def expected_deadlines(state: ProjectState, job: Any = None) -> tuple[dict[str, int], set[str]]:
+    """Own derivation of the deadlines a certificate must use: ({milestone: day}, milestones the job sets).
+    Required day; else the job's Deadline (tightest of several, may be later than the contract); then
+    min(that, required - buffer) for a Buffer. Pseudo milestones (e.g. <PKG>-ORDER) are ignored here."""
+    out = {m.id: m.required_day for m in state.milestones}
+    set_by_job: set[str] = set()
+    prims = list(getattr(job, "constraints", None) or []) if job is not None else []
+    dls: dict[str, int] = {}
+    for p in prims:
+        if getattr(p, "type", None) == "deadline" and p.milestone in out:
+            dls[p.milestone] = min(dls.get(p.milestone, int(p.day)), int(p.day))
+    out.update(dls)
+    set_by_job |= set(dls)
+    req = {m.id: m.required_day for m in state.milestones}
+    for p in prims:
+        if getattr(p, "type", None) == "buffer" and p.milestone in out:
+            out[p.milestone] = min(out[p.milestone], req[p.milestone] - int(p.days))
+            set_by_job.add(p.milestone)
+    return out, set_by_job
+
+
+def _deadline_mismatch(stated: dict[str, int], state: ProjectState, job: Any) -> Optional[str]:
+    want, by_job = expected_deadlines(state, job)
+    for mid, day in stated.items():
+        if mid not in want:
+            return f"{mid} is not a milestone of the state"
+        if int(day) != want[mid]:
+            src = "the job's deadline" if mid in by_job else "the required day"
+            return f"deadline {mid} day {day} != {src} {want[mid]} (re-derived from the state" + \
+                   (" and the job)" if job is not None else ")")
+    missing = sorted(by_job - set(stated))
+    if missing:
+        return f"the job's deadline(s) {missing} are missing from the certificate"
+    return None
+
+
+_CHAIN_RE = re.compile(r"cannot finish by day (-?\d+): the chain (.*?) needs (-?\d+) days")
+_STEP_RE = re.compile(r"([^\s()>]+)\((-?\d+)\)")
+_PRICE_RE = re.compile(r"\(\$(\d[\d,]*(?:\.\d+)?)\)")
+
+
+def _admissible(state: ProjectState, lever_ids: list[str], day: int) -> Optional[str]:
+    levers = {lv.id: lv for lv in state.levers}
+    if len(set(lever_ids)) != len(lever_ids):
+        return "a lever is listed twice"
+    prob = _subset_problem(levers, list(lever_ids), set(lever_ids))
+    if prob:
+        return prob[1]
+    for i in lever_ids:
+        v = levers[i].valid_until_day
+        if v is not None and v < day:
+            return f"{i} expired on day {v} (today is day {day})"
+    return None
+
+
 class _Net:
     """Durations / releases / lags / deadlines read straight from the state, levers applied by own code."""
 
-    def __init__(self, state: ProjectState, lever_ids: list[str]):
+    def __init__(self, state: ProjectState, lever_ids: list[str], deadlines: Optional[dict[str, int]] = None):
         self.dur = {a.id: a.duration.nominal_days for a in state.activities}
         self.rel = {a.id: a.release_day for a in state.activities}
         levers = {lv.id: lv for lv in state.levers}
@@ -139,7 +203,8 @@ class _Net:
         self.prec = [(p.before, p.after, p.lag_days) for p in state.precedences]
         self.maxlag = [(p.before, p.after, int(getattr(p, "max_lag_days")))
                        for p in state.precedences if getattr(p, "max_lag_days", None) is not None]
-        self.deadlines = [(m.id, m.activity, m.required_day) for m in state.milestones]
+        dl = deadlines or {}
+        self.deadlines = [(m.id, m.activity, dl.get(m.id, m.required_day)) for m in state.milestones]
 
     def floor(self, a: str) -> int:
         r = self.rel[a]
@@ -349,11 +414,11 @@ def _check_schedule(sched: dict[str, int], net: _Net) -> tuple[bool, str]:
 
 
 def verify_certificate(cert: Certificate, state: ProjectState, lever_ids: Optional[list[str]] = None,
-                       milestone_id: Optional[str] = None) -> Verdict:
+                       milestone_id: Optional[str] = None, job: Any = None) -> Verdict:
     name = f"certificate:{cert.kind}"
     try:
         lever_ids = claim_levers(cert.claim) if lever_ids is None else list(lever_ids)
-        net = _Net(state, lever_ids)
+        net = _Net(state, lever_ids, expected_deadlines(state, job)[0] if job is not None else None)
     except KeyError as e:
         return Verdict(check=name, passed=False, detail=f"unknown lever or activity {e}")
     errors = check_sources(cert.constraints, state)
@@ -370,9 +435,30 @@ def verify_certificate(cert: Certificate, state: ProjectState, lever_ids: Option
             return Verdict(check=name, passed=False, detail=f"cycle total {total} is not negative")
         if "{inherent}" in (cert.claim or "") and any(c.kind == "deadline" for c in cert.constraints):
             return Verdict(check=name, passed=False, detail="'inherent' contradiction must not use a deadline")
+        cm = _CHAIN_RE.search(cert.claim or "")
+        if cm or "cannot finish" in (cert.claim or ""):
+            why = _check_chain_claim(cert, net, milestone_id, cm, total)
+            if why:
+                return Verdict(check=name, passed=False, detail=why)
+            return Verdict(check=name, passed=True,
+                           detail=f"{len(cert.constraints)}-edge cycle, total {total} < 0, tight; chain and "
+                                  f"{cm.group(3)} days re-derived")
         return Verdict(check=name, passed=True, detail=f"{len(cert.constraints)}-edge cycle, total {total} < 0")
 
     if cert.kind == "feasible":
+        if lever_ids:
+            bad = _admissible(state, lever_ids, state.today)
+            if bad:
+                return Verdict(check=name, passed=False, detail=f"plan not admissible on day {state.today}: {bad}")
+            pm = _PRICE_RE.search(cert.claim or "")
+            if pm:
+                levers = {lv.id: lv for lv in state.levers}
+                own = sum(price_on(levers[i], state.today) for i in lever_ids)
+                stated = float(pm.group(1).replace(",", ""))
+                if abs(own - stated) >= 0.5 + EPS:
+                    return Verdict(check=name, passed=False,
+                                   detail=f"stated price ${stated:,.0f} != own price sum ${own:,.2f} on day "
+                                          f"{state.today}")
         ok, why = _check_schedule(cert.schedule or {}, net)
         if not ok:
             return Verdict(check=name, passed=False, detail=why)
@@ -388,7 +474,9 @@ def verify_certificate(cert: Certificate, state: ProjectState, lever_ids: Option
                 a = c.to[:-2]
                 reqs = [r for (_, ma, r) in net.deadlines if ma == a]
                 if c.frm != "Z" or not reqs or c.weight > min(reqs):
-                    return Verdict(check=name, passed=False, detail=f"deadline {c.weight} on {c.to} looser than state")
+                    return Verdict(check=name, passed=False,
+                                   detail=f"deadline {c.weight} on {c.to} looser than "
+                                          + ("the job's deadline" if job is not None else "the state's required day"))
             else:
                 ok, why = _derive_weight(c, net)
                 if not ok:
@@ -437,18 +525,56 @@ def verify_certificate(cert: Certificate, state: ProjectState, lever_ids: Option
     return Verdict(check=name, passed=False, detail=f"unknown certificate kind {cert.kind}")
 
 
+def _check_chain_claim(cert: Certificate, net: _Net, milestone_id: Optional[str], cm, total: int) -> Optional[str]:
+    """R-MATH-9: the stated chain / day count of an infeasibility claim, re-derived (None = holds)."""
+    if cm is None:
+        return "claim says 'cannot finish' but not in the form 'by day R: the chain ... needs N days'"
+    ms = milestone_id or claim_milestone(cert.claim)
+    rows = [(mid, a, r) for (mid, a, r) in net.deadlines if mid == ms]
+    if not rows:
+        return "claim needs {milestone: ...} naming a milestone of the state"
+    _, a, _ = rows[0]
+    R, N = int(cm.group(1)), int(cm.group(3))
+    dls = [c for c in cert.constraints if c.kind == "deadline"]
+    if len(dls) != 1 or dls[0].to != f"{a}.f" or dls[0].weight != R:
+        return f"the cycle must hold exactly one deadline edge, on {a}.f at day {R}"
+    try:
+        ef = net.earliest_finish()[a]
+    except ValueError as e:
+        return str(e)
+    if N != ef:
+        return f"claim says the chain needs {N} days; own earliest finish of {ms} is {ef}"
+    if total != R - ef:
+        return f"cycle total {total} != {R} - {ef} = {R - ef}: not the binding (tight) chain"
+    steps = [(x, int(d)) for x, d in _STEP_RE.findall(cm.group(2))]
+    order = []
+    for c in cert.constraints:  # cycle order runs Z -> m.f -> ... back to Z: chain order is reversed
+        if c.kind == "duration" and c.frm.endswith(".f") and c.to == c.frm[:-2] + ".s":
+            order.append(c.frm[:-2])
+    order.reverse()
+    if [x for x, _ in steps] != order:
+        return f"chain named {[x for x, _ in steps]} != the cycle's chain {order}"
+    for x, d in steps:
+        if net.dur.get(x) != d:
+            return f"{x}({d}) in the claim, own duration {net.dur.get(x)}"
+    return None
+
+
 # --------------------------------------------------------------------------- min_relaxation
 
 
-def verify_relaxation(cert: RelaxationCertificate, state: ProjectState) -> Verdict:
+def verify_relaxation(cert: RelaxationCertificate, state: ProjectState, job: Any = None) -> Verdict:
     name = "certificate:min_relaxation"
     try:
-        net = _Net(state, list(cert.levers))
+        net = _Net(state, list(cert.levers), expected_deadlines(state, job)[0] if job is not None else None)
     except KeyError as e:
         return Verdict(check=name, passed=False, detail=f"unknown lever or activity {e}")
     ms = {m.id: m for m in state.milestones}
     if not cert.deadlines or any(k not in ms for k in cert.deadlines):
         return Verdict(check=name, passed=False, detail="deadlines must name milestones of the state")
+    bad = _deadline_mismatch(cert.deadlines, state, job)
+    if bad:
+        return Verdict(check=name, passed=False, detail=bad)
     if cert.delta < 0:
         return Verdict(check=name, passed=False, detail="delta must be >= 0")
     errors = check_sources(cert.cycle, state)
@@ -513,7 +639,7 @@ def _subset_problem(levers: dict, ids: list[str], candidates: set) -> Optional[t
     return None
 
 
-def verify_optimality(cert: OptimalityCertificate, state: ProjectState) -> Verdict:
+def verify_optimality(cert: OptimalityCertificate, state: ProjectState, job: Any = None) -> Verdict:
     name = "certificate:optimal_over_candidates"
 
     def fail(msg: str) -> Verdict:
@@ -538,6 +664,9 @@ def verify_optimality(cert: OptimalityCertificate, state: ProjectState) -> Verdi
             return fail(f"lever {lid} is neither a candidate nor verifiably expired on day {cert.day}")
     if not cert.deadlines or any(k not in ms for k in cert.deadlines):
         return fail("deadlines must name milestones of the state")
+    bad = _deadline_mismatch(cert.deadlines, state, job)
+    if bad:
+        return fail(bad)
     if any(c not in K for c in cert.chosen):
         return fail("chosen levers must be candidates")
     price = {k: price_on(levers[k], cert.day) for k in K}
@@ -631,17 +760,17 @@ def verify_optimality(cert: OptimalityCertificate, state: ProjectState) -> Verdi
 # --------------------------------------------------------------------------- dispatch
 
 
-def verify_any(cert: Any, state: ProjectState) -> Verdict:
-    """Verify any certificate kind given as a model or a dict."""
+def verify_any(cert: Any, state: ProjectState, job: Any = None) -> Verdict:
+    """Verify any certificate kind given as a model or a dict (deadlines re-derived from state + job)."""
     if isinstance(cert, BaseModel):
         cert = cert.model_dump()
     kind = (cert or {}).get("kind")
     try:
         if kind == "min_relaxation":
-            return verify_relaxation(RelaxationCertificate.model_validate(cert), state)
+            return verify_relaxation(RelaxationCertificate.model_validate(cert), state, job)
         if kind == "optimal_over_candidates":
-            return verify_optimality(OptimalityCertificate.model_validate(cert), state)
-        return verify_certificate(Certificate.model_validate(cert), state)
+            return verify_optimality(OptimalityCertificate.model_validate(cert), state, job)
+        return verify_certificate(Certificate.model_validate(cert), state, job=job)
     except Exception as e:  # noqa: BLE001 - a malformed certificate is a failed verification
         return Verdict(check=f"certificate:{kind}", passed=False, detail=f"malformed: {type(e).__name__}: {e}")
 

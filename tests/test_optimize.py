@@ -89,9 +89,13 @@ def test_alpha_two_day_buffer_plan():
     assert sorted(r.best_plan.lever_ids) == ["L-CS-FAST", "L-SD-FAST", "L-SWGR-OT"]
     assert r.best_plan.cost_usd == 22000 and r.best_plan.new_earliest_day == 93
     # Buffer alone (no Deadline) gives the same deadline
-    env2, r2 = _run(st, _job(Buffer(milestone=M, days=2)))
+    job2 = _job(Buffer(milestone=M, days=2))
+    env2, r2 = _run(st, job2)
     assert env2.result["deadlines"] == {M: 93} and r2.best_plan.cost_usd == 22000
-    assert verify_any(env2.result["optimality"], st).passed
+    assert all(v.passed for v in env2.checks)
+    assert verify_any(env2.result["optimality"], st, job2).passed
+    # the deadlines are re-derived from state + job, never read from the certificate (R-MATH-6)
+    assert not verify_any(env2.result["optimality"], st).passed  # day 93 is not the contract day 95
 
 
 def test_alpha_counterfactuals():
