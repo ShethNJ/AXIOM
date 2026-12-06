@@ -677,7 +677,10 @@ class Joint:
         self.compat = np.array([all(not (A >> i & 1) or not (A & excl[i]) for i in range(n))
                                 for A in range(self.nA)], dtype=bool)
         self.bits = np.arange(self.nA)
+        self.bitmat = np.array([[bool(A >> i & 1) for i in range(n)] for A in range(self.nA)], dtype=bool).reshape(
+            self.nA, n)
         self._cost: dict[int, np.ndarray] = {}
+        self._best: dict = {}
         net = stochastic._net(self.state)
         fixed = [self.state.lever(x) for x in self.committed]
         L = np.empty((self.nA, self.draws.n), dtype=float)
@@ -693,11 +696,43 @@ class Joint:
         return [lv.id for i, lv in enumerate(self.levers) if A >> i & 1]
 
     def cost(self, day: int) -> np.ndarray:
+        """Price of every lever subset if bought on `day` (no deferral)."""
         if day not in self._cost:
             pr = [price(lv, day) for lv in self.levers]
             self._cost[day] = np.array([sum(pr[i] for i in range(len(pr)) if A >> i & 1) for A in range(self.nA)],
                                        dtype=float)
         return self._cost[day]
+
+    def best_prices(self, day: int, holds: tuple = ()) -> tuple[np.ndarray, list]:
+        """Per lever: the cheapest price at which it can still be bought on some day in [day, last purchase day]
+        (open naturally or held), and that day; inf / None if it cannot. Without new information, buying a
+        committed lever on its cheapest open day is optimal (its effect does not depend on the day)."""
+        key = (day, holds)
+        if key not in self._best:
+            held = dict(holds)
+            last = self.horizon_day + self.latency
+            bp, bd = [], []
+            for i, lv in enumerate(self.levers):
+                best, bday = np.inf, None
+                for d in range(day, max(day, last) + 1):
+                    if buyable(lv, d) or held.get(i, -1) >= d:
+                        pr = price(lv, d)
+                        if pr < best - EPS:
+                            best, bday = pr, d
+                    elif lv.valid_until_day is not None and d > lv.valid_until_day and held.get(i, -1) < d:
+                        break
+                bp.append(best)
+                bd.append(bday)
+            self._best[key] = (np.array(bp, dtype=float), bd)
+        return self._best[key]
+
+    def subset_cost(self, bp: np.ndarray, exclude: int = 0) -> np.ndarray:
+        """Cost of every subset A from per-lever prices bp, not counting levers in `exclude` (already paid)."""
+        b = bp.copy()
+        for i in range(len(b)):
+            if exclude >> i & 1:
+                b[i] = 0.0
+        return np.where(self.bitmat, b[None, :], 0.0).sum(axis=1) if len(b) else np.zeros(self.nA)
 
     def open_bits(self, day: int, holds: tuple = ()) -> int:
         held = dict(holds)
@@ -721,9 +756,9 @@ class Joint:
         if t > self.horizon_day:
             return float(LW[bought]), bought
         te = t + self.latency
-        c = self.cost(te)
-        rest = c - c[bought]
-        allowed = bought | self.open_bits(te, holds)
+        bp, _ = self.best_prices(te, holds)
+        rest = self.subset_cost(bp, exclude=bought)
+        allowed = bought | sum(1 << i for i in range(len(self.levers)) if np.isfinite(bp[i]))
         mask = self.compat & ((self.bits & bought) == bought) & ((self.bits & ~allowed) == 0)
         if self.budget is not None:
             mask &= spent + rest <= self.budget + EPS
@@ -736,15 +771,15 @@ class Joint:
         te = t + self.latency
         t_ans = q.answer_day(t)
         tb = t_ans + self.latency  # earliest execution after the answer
-        now_open = self.open_bits(te, holds) & ~bought
+        bp_now, _ = self.best_prices(te, holds)
+        bp_later, _ = self.best_prices(tb, holds) if t_ans <= self.horizon_day else (np.full(len(self.levers), np.inf), [])
         held = dict(holds)
         perish = 0
         reservable = 0
         for i, lv in enumerate(self.levers):
-            if not (now_open >> i & 1):
+            if bought >> i & 1 or not np.isfinite(bp_now[i]):
                 continue
-            later_open = (buyable(lv, tb) or held.get(i, -1) >= tb) and t_ans <= self.horizon_day
-            if not later_open or price(lv, tb) > price(lv, te) + EPS:
+            if bp_later[i] > bp_now[i] + EPS:  # cheapest before the answer can act on it (or lost afterwards)
                 perish |= 1 << i
             if (lv.reservation is not None and i not in held and buyable(lv, te) and not buyable(lv, tb)
                     and te + lv.reservation.hold_days >= tb and t_ans <= self.horizon_day):
@@ -758,9 +793,9 @@ class Joint:
     def ask(self, q, t: int, bought: int, holds: tuple, W: np.ndarray, spent: float, qs_left: tuple, depth: int,
             A0: int, R: int, record: bool = False):
         te = t + self.latency
-        c = self.cost(te)
+        bp, _ = self.best_prices(te, holds)
         res_cost = sum(self.levers[i].reservation.cost_usd for i in range(len(self.levers)) if R >> i & 1)
-        now = q.cost_usd + float(c[bought | A0] - c[bought]) + res_cost
+        now = q.cost_usd + sum(float(bp[i]) for i in range(len(self.levers)) if A0 >> i & 1) + res_cost
         spent2 = spent + now
         if self.budget is not None and spent2 > self.budget + EPS:
             return None
@@ -1119,6 +1154,18 @@ def rank_questions(state: ProjectState, milestone: str, delay_cost_usd_per_day: 
             for r_ in asks:
                 if r_["question_id"] == src2.id:
                     r_["two_step_first"] = True
+    # levers whose cheapest open day is later are scheduled, not bought now (no information arrives meanwhile)
+    bp0, bd0 = J.best_prices(t + approval_latency_days, ())
+    idx = {lv.id: i for i, lv in enumerate(J.levers)}
+    later = [x for x in decision["lever_ids_now"] if x in idx and bd0[idx[x]] not in (None, t + approval_latency_days)]
+    if later:
+        decision["lever_ids_now"] = [x for x in decision["lever_ids_now"] if x not in later]
+        decision["scheduled_purchases"] = [{"lever_id": x, "day": bd0[idx[x]], "price_usd": _r2(bp0[idx[x]])}
+                                           for x in later]
+    if two_step_value is not None:
+        f = two_step_value["first_action"]
+        buy = f.get("act", f.get("commit_now", []))
+        f["buy_now"] = [x for x in buy if not (x in idx and bd0[idx[x]] not in (None, t + approval_latency_days))]
     decision["executes_day"] = (t + approval_latency_days if (decision["lever_ids_now"] or decision["reserve"])
                                 else None)
     for c in comparison:
