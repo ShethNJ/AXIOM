@@ -22,8 +22,8 @@
   "no_feasible_slot": 0,
   "wrong_but_gold_also_valid": 4,
   "note_wrong_but_gold_also_valid": "our earliest slot satisfies every parsed constraint AND so does the gold slot: the instance has several valid answers and exact match picks one",
-  "latency_ms_median": 0.1,
-  "latency_ms_max": 1.444,
+  "latency_ms_median": 0.107,
+  "latency_ms_max": 1.554,
   "by_people_days": {
    "2p_1d": {
     "n": 9,
@@ -80,8 +80,8 @@
   "no_feasible_slot": 0,
   "wrong_but_gold_also_valid": 62,
   "note_wrong_but_gold_also_valid": "our earliest slot satisfies every parsed constraint AND so does the gold slot: the instance has several valid answers and exact match picks one",
-  "latency_ms_median": 0.094,
-  "latency_ms_max": 0.207,
+  "latency_ms_median": 0.095,
+  "latency_ms_max": 0.262,
   "by_people_days": {
    "2p_1d": {
     "n": 91,
@@ -138,8 +138,8 @@
   "no_feasible_slot": 0,
   "wrong_but_gold_also_valid": 66,
   "note_wrong_but_gold_also_valid": "our earliest slot satisfies every parsed constraint AND so does the gold slot: the instance has several valid answers and exact match picks one",
-  "latency_ms_median": 0.094,
-  "latency_ms_max": 1.444,
+  "latency_ms_median": 0.096,
+  "latency_ms_max": 1.554,
   "by_people_days": {
    "2p_1d": {
     "n": 100,
@@ -183,6 +183,11 @@
    }
   }
  },
+ "reference_gemini_1_5_pro_5shot_shipped_in_dataset": {
+  "what": "official solve rate of the dataset's own `pred_5shot_pro` field (Gemini 1.5 Pro responses released by the authors), scored here with the same official function on the same items",
+  "eval": 0.49,
+  "all_1000": 0.489
+ },
  "inference_cost_usd": 0.0,
  "records_eval": [
   {
@@ -194,7 +199,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 1.444
+   "latency_ms": 1.554
   },
   {
    "id": "calendar_scheduling_example_3",
@@ -205,7 +210,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_6",
@@ -216,7 +221,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.07
   },
   {
    "id": "calendar_scheduling_example_19",
@@ -227,7 +232,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_39",
@@ -238,7 +243,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.061
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_57",
@@ -249,7 +254,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_59",
@@ -260,7 +265,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_93",
@@ -271,7 +276,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.067
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_94",
@@ -282,7 +287,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_110",
@@ -293,7 +298,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_135",
@@ -304,7 +309,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_155",
@@ -315,7 +320,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_156",
@@ -326,7 +331,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.084
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_166",
@@ -337,7 +342,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.065
+   "latency_ms": 0.295
   },
   {
    "id": "calendar_scheduling_example_172",
@@ -348,7 +353,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.123
   },
   {
    "id": "calendar_scheduling_example_182",
@@ -359,7 +364,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_184",
@@ -370,7 +375,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_186",
@@ -381,7 +386,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.071
   },
   {
    "id": "calendar_scheduling_example_191",
@@ -392,7 +397,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_226",
@@ -403,7 +408,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.097
+   "latency_ms": 0.102
   },
   {
    "id": "calendar_scheduling_example_227",
@@ -414,7 +419,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_229",
@@ -425,7 +430,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_233",
@@ -436,7 +441,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.144
   },
   {
    "id": "calendar_scheduling_example_274",
@@ -447,7 +452,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.084
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_287",
@@ -458,7 +463,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.072
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_302",
@@ -469,7 +474,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.125
+   "latency_ms": 0.138
   },
   {
    "id": "calendar_scheduling_example_318",
@@ -480,7 +485,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_322",
@@ -491,7 +496,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_329",
@@ -502,7 +507,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_337",
@@ -513,7 +518,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.096
+   "latency_ms": 0.098
   },
   {
    "id": "calendar_scheduling_example_338",
@@ -524,7 +529,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.112
+   "latency_ms": 0.122
   },
   {
    "id": "calendar_scheduling_example_358",
@@ -535,7 +540,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.114
+   "latency_ms": 0.117
   },
   {
    "id": "calendar_scheduling_example_378",
@@ -546,7 +551,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.117
+   "latency_ms": 0.122
   },
   {
    "id": "calendar_scheduling_example_384",
@@ -557,7 +562,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.108
   },
   {
    "id": "calendar_scheduling_example_393",
@@ -568,7 +573,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_399",
@@ -579,7 +584,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.118
   },
   {
    "id": "calendar_scheduling_example_402",
@@ -590,7 +595,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.119
+   "latency_ms": 0.12
   },
   {
    "id": "calendar_scheduling_example_405",
@@ -601,7 +606,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.116
   },
   {
    "id": "calendar_scheduling_example_424",
@@ -612,7 +617,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_428",
@@ -623,7 +628,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.121
+   "latency_ms": 0.126
   },
   {
    "id": "calendar_scheduling_example_453",
@@ -634,7 +639,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_466",
@@ -645,7 +650,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_471",
@@ -656,7 +661,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.129
+   "latency_ms": 0.149
   },
   {
    "id": "calendar_scheduling_example_486",
@@ -667,7 +672,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.113
+   "latency_ms": 0.171
   },
   {
    "id": "calendar_scheduling_example_499",
@@ -678,7 +683,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.136
   },
   {
    "id": "calendar_scheduling_example_506",
@@ -689,7 +694,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.048
+   "latency_ms": 0.052
   },
   {
    "id": "calendar_scheduling_example_510",
@@ -700,7 +705,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.115
+   "latency_ms": 0.072
   },
   {
    "id": "calendar_scheduling_example_533",
@@ -711,7 +716,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.063
+   "latency_ms": 0.057
   },
   {
    "id": "calendar_scheduling_example_538",
@@ -722,7 +727,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.051
+   "latency_ms": 0.055
   },
   {
    "id": "calendar_scheduling_example_546",
@@ -733,7 +738,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.054
+   "latency_ms": 0.053
   },
   {
    "id": "calendar_scheduling_example_553",
@@ -744,7 +749,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.061
   },
   {
    "id": "calendar_scheduling_example_563",
@@ -755,7 +760,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.064
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_567",
@@ -766,7 +771,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.068
+   "latency_ms": 0.069
   },
   {
    "id": "calendar_scheduling_example_579",
@@ -777,7 +782,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.059
   },
   {
    "id": "calendar_scheduling_example_603",
@@ -788,7 +793,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.162
   },
   {
    "id": "calendar_scheduling_example_607",
@@ -799,7 +804,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_614",
@@ -810,7 +815,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_621",
@@ -821,7 +826,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_636",
@@ -832,7 +837,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.107
   },
   {
    "id": "calendar_scheduling_example_653",
@@ -843,7 +848,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_661",
@@ -865,7 +870,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_669",
@@ -876,7 +881,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.068
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_675",
@@ -887,7 +892,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.212
+   "latency_ms": 0.238
   },
   {
    "id": "calendar_scheduling_example_689",
@@ -909,7 +914,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_729",
@@ -920,7 +925,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.067
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_747",
@@ -931,7 +936,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.075
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_749",
@@ -953,7 +958,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_761",
@@ -964,7 +969,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_771",
@@ -975,7 +980,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.126
+   "latency_ms": 0.138
   },
   {
    "id": "calendar_scheduling_example_795",
@@ -986,7 +991,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_798",
@@ -997,7 +1002,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_820",
@@ -1008,7 +1013,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.151
+   "latency_ms": 0.159
   },
   {
    "id": "calendar_scheduling_example_821",
@@ -1019,7 +1024,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.118
   },
   {
    "id": "calendar_scheduling_example_835",
@@ -1030,7 +1035,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.144
+   "latency_ms": 0.15
   },
   {
    "id": "calendar_scheduling_example_839",
@@ -1041,7 +1046,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.123
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_840",
@@ -1052,7 +1057,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.139
+   "latency_ms": 0.14
   },
   {
    "id": "calendar_scheduling_example_845",
@@ -1063,7 +1068,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.131
+   "latency_ms": 0.143
   },
   {
    "id": "calendar_scheduling_example_859",
@@ -1074,7 +1079,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_861",
@@ -1085,7 +1090,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.113
+   "latency_ms": 0.118
   },
   {
    "id": "calendar_scheduling_example_863",
@@ -1096,7 +1101,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.148
   },
   {
    "id": "calendar_scheduling_example_873",
@@ -1107,7 +1112,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_877",
@@ -1118,7 +1123,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.144
+   "latency_ms": 0.15
   },
   {
    "id": "calendar_scheduling_example_882",
@@ -1129,7 +1134,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.134
+   "latency_ms": 0.143
   },
   {
    "id": "calendar_scheduling_example_897",
@@ -1140,7 +1145,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.112
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_899",
@@ -1151,7 +1156,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.125
+   "latency_ms": 0.127
   },
   {
    "id": "calendar_scheduling_example_900",
@@ -1162,7 +1167,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.133
+   "latency_ms": 0.157
   },
   {
    "id": "calendar_scheduling_example_905",
@@ -1173,7 +1178,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.136
+   "latency_ms": 0.151
   },
   {
    "id": "calendar_scheduling_example_917",
@@ -1184,7 +1189,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.131
+   "latency_ms": 0.141
   },
   {
    "id": "calendar_scheduling_example_919",
@@ -1195,7 +1200,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.108
   },
   {
    "id": "calendar_scheduling_example_920",
@@ -1206,7 +1211,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.123
+   "latency_ms": 0.125
   },
   {
    "id": "calendar_scheduling_example_927",
@@ -1217,7 +1222,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.132
+   "latency_ms": 0.151
   },
   {
    "id": "calendar_scheduling_example_935",
@@ -1228,7 +1233,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.141
+   "latency_ms": 0.161
   },
   {
    "id": "calendar_scheduling_example_937",
@@ -1239,7 +1244,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.175
+   "latency_ms": 0.189
   },
   {
    "id": "calendar_scheduling_example_945",
@@ -1250,7 +1255,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.128
+   "latency_ms": 0.139
   },
   {
    "id": "calendar_scheduling_example_963",
@@ -1261,7 +1266,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.142
+   "latency_ms": 0.152
   },
   {
    "id": "calendar_scheduling_example_985",
@@ -1272,7 +1277,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.132
+   "latency_ms": 0.141
   },
   {
    "id": "calendar_scheduling_example_989",
@@ -1283,7 +1288,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.121
   }
  ],
  "records_dev": [
@@ -1296,7 +1301,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_2",
@@ -1307,7 +1312,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_4",
@@ -1318,7 +1323,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.059
+   "latency_ms": 0.063
   },
   {
    "id": "calendar_scheduling_example_5",
@@ -1329,7 +1334,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.078
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_7",
@@ -1340,7 +1345,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_8",
@@ -1351,7 +1356,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.065
+   "latency_ms": 0.069
   },
   {
    "id": "calendar_scheduling_example_9",
@@ -1362,7 +1367,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_10",
@@ -1373,7 +1378,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.061
+   "latency_ms": 0.062
   },
   {
    "id": "calendar_scheduling_example_11",
@@ -1384,7 +1389,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_12",
@@ -1395,7 +1400,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.059
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_13",
@@ -1406,7 +1411,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_14",
@@ -1417,7 +1422,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.068
+   "latency_ms": 0.152
   },
   {
    "id": "calendar_scheduling_example_15",
@@ -1428,7 +1433,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.068
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_16",
@@ -1439,7 +1444,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.071
   },
   {
    "id": "calendar_scheduling_example_17",
@@ -1450,7 +1455,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_18",
@@ -1461,7 +1466,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.075
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_20",
@@ -1472,7 +1477,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.069
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_21",
@@ -1483,7 +1488,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.054
+   "latency_ms": 0.058
   },
   {
    "id": "calendar_scheduling_example_22",
@@ -1494,7 +1499,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.07
   },
   {
    "id": "calendar_scheduling_example_23",
@@ -1505,7 +1510,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.065
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_24",
@@ -1516,7 +1521,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.051
+   "latency_ms": 0.054
   },
   {
    "id": "calendar_scheduling_example_25",
@@ -1527,7 +1532,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_26",
@@ -1538,7 +1543,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.052
+   "latency_ms": 0.056
   },
   {
    "id": "calendar_scheduling_example_27",
@@ -1549,7 +1554,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.057
+   "latency_ms": 0.059
   },
   {
    "id": "calendar_scheduling_example_28",
@@ -1560,7 +1565,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.055
+   "latency_ms": 0.059
   },
   {
    "id": "calendar_scheduling_example_29",
@@ -1571,7 +1576,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.061
+   "latency_ms": 0.064
   },
   {
    "id": "calendar_scheduling_example_30",
@@ -1582,7 +1587,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_31",
@@ -1593,7 +1598,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.083
   },
   {
    "id": "calendar_scheduling_example_32",
@@ -1604,7 +1609,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_33",
@@ -1615,7 +1620,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_34",
@@ -1626,7 +1631,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.057
+   "latency_ms": 0.058
   },
   {
    "id": "calendar_scheduling_example_35",
@@ -1637,7 +1642,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.072
   },
   {
    "id": "calendar_scheduling_example_36",
@@ -1648,7 +1653,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.062
   },
   {
    "id": "calendar_scheduling_example_37",
@@ -1659,7 +1664,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.055
+   "latency_ms": 0.056
   },
   {
    "id": "calendar_scheduling_example_38",
@@ -1670,7 +1675,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.083
   },
   {
    "id": "calendar_scheduling_example_40",
@@ -1681,7 +1686,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.074
   },
   {
    "id": "calendar_scheduling_example_41",
@@ -1692,7 +1697,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.069
+   "latency_ms": 0.072
   },
   {
    "id": "calendar_scheduling_example_42",
@@ -1703,7 +1708,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.072
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_43",
@@ -1714,7 +1719,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.076
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_44",
@@ -1725,7 +1730,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.063
   },
   {
    "id": "calendar_scheduling_example_45",
@@ -1736,7 +1741,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.052
+   "latency_ms": 0.053
   },
   {
    "id": "calendar_scheduling_example_46",
@@ -1747,7 +1752,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.063
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_47",
@@ -1758,7 +1763,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.062
   },
   {
    "id": "calendar_scheduling_example_48",
@@ -1769,7 +1774,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.068
+   "latency_ms": 0.069
   },
   {
    "id": "calendar_scheduling_example_49",
@@ -1780,7 +1785,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_50",
@@ -1791,7 +1796,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.05
+   "latency_ms": 0.053
   },
   {
    "id": "calendar_scheduling_example_51",
@@ -1802,7 +1807,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.072
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_52",
@@ -1813,7 +1818,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_53",
@@ -1824,7 +1829,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.069
   },
   {
    "id": "calendar_scheduling_example_54",
@@ -1835,7 +1840,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_55",
@@ -1846,7 +1851,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.054
+   "latency_ms": 0.055
   },
   {
    "id": "calendar_scheduling_example_56",
@@ -1857,7 +1862,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_58",
@@ -1868,7 +1873,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_60",
@@ -1879,7 +1884,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_61",
@@ -1890,7 +1895,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.055
+   "latency_ms": 0.057
   },
   {
    "id": "calendar_scheduling_example_62",
@@ -1901,7 +1906,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.045
+   "latency_ms": 0.046
   },
   {
    "id": "calendar_scheduling_example_63",
@@ -1912,7 +1917,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.065
+   "latency_ms": 0.067
   },
   {
    "id": "calendar_scheduling_example_64",
@@ -1923,7 +1928,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.059
   },
   {
    "id": "calendar_scheduling_example_65",
@@ -1934,7 +1939,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.072
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_66",
@@ -1945,7 +1950,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.05
+   "latency_ms": 0.058
   },
   {
    "id": "calendar_scheduling_example_67",
@@ -1956,7 +1961,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_68",
@@ -1967,7 +1972,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_69",
@@ -1978,7 +1983,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.059
+   "latency_ms": 0.063
   },
   {
    "id": "calendar_scheduling_example_70",
@@ -1989,7 +1994,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.064
   },
   {
    "id": "calendar_scheduling_example_71",
@@ -2000,7 +2005,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_72",
@@ -2011,7 +2016,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.064
   },
   {
    "id": "calendar_scheduling_example_73",
@@ -2022,7 +2027,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_74",
@@ -2033,7 +2038,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_75",
@@ -2044,7 +2049,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.064
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_76",
@@ -2055,7 +2060,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.064
+   "latency_ms": 0.074
   },
   {
    "id": "calendar_scheduling_example_77",
@@ -2066,7 +2071,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_78",
@@ -2077,7 +2082,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_79",
@@ -2088,7 +2093,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.05
+   "latency_ms": 0.053
   },
   {
    "id": "calendar_scheduling_example_80",
@@ -2099,7 +2104,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.074
   },
   {
    "id": "calendar_scheduling_example_81",
@@ -2110,7 +2115,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.067
   },
   {
    "id": "calendar_scheduling_example_82",
@@ -2121,7 +2126,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.06
   },
   {
    "id": "calendar_scheduling_example_83",
@@ -2132,7 +2137,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.064
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_84",
@@ -2143,7 +2148,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.063
+   "latency_ms": 0.064
   },
   {
    "id": "calendar_scheduling_example_85",
@@ -2154,7 +2159,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.063
   },
   {
    "id": "calendar_scheduling_example_86",
@@ -2165,7 +2170,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.057
+   "latency_ms": 0.058
   },
   {
    "id": "calendar_scheduling_example_87",
@@ -2176,7 +2181,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.067
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_88",
@@ -2187,7 +2192,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.053
+   "latency_ms": 0.056
   },
   {
    "id": "calendar_scheduling_example_89",
@@ -2198,7 +2203,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_90",
@@ -2209,7 +2214,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_91",
@@ -2220,7 +2225,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.072
   },
   {
    "id": "calendar_scheduling_example_92",
@@ -2231,7 +2236,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.054
+   "latency_ms": 0.052
   },
   {
    "id": "calendar_scheduling_example_95",
@@ -2242,7 +2247,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.075
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_96",
@@ -2264,7 +2269,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_98",
@@ -2286,7 +2291,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.067
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_100",
@@ -2308,7 +2313,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.076
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_102",
@@ -2319,7 +2324,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.074
   },
   {
    "id": "calendar_scheduling_example_103",
@@ -2330,7 +2335,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_104",
@@ -2341,7 +2346,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_105",
@@ -2352,7 +2357,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_106",
@@ -2363,7 +2368,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.071
   },
   {
    "id": "calendar_scheduling_example_107",
@@ -2374,7 +2379,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_108",
@@ -2385,7 +2390,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.095
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_109",
@@ -2396,7 +2401,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_111",
@@ -2407,7 +2412,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_112",
@@ -2429,7 +2434,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_114",
@@ -2440,7 +2445,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_115",
@@ -2451,7 +2456,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_116",
@@ -2462,7 +2467,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_117",
@@ -2473,7 +2478,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_118",
@@ -2484,7 +2489,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.097
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_119",
@@ -2495,7 +2500,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_120",
@@ -2528,7 +2533,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_123",
@@ -2539,7 +2544,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.074
   },
   {
    "id": "calendar_scheduling_example_124",
@@ -2550,7 +2555,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_125",
@@ -2561,7 +2566,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_126",
@@ -2583,7 +2588,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_128",
@@ -2594,7 +2599,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_129",
@@ -2605,7 +2610,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.095
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_130",
@@ -2616,7 +2621,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_131",
@@ -2627,7 +2632,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_132",
@@ -2638,7 +2643,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.067
   },
   {
    "id": "calendar_scheduling_example_133",
@@ -2649,7 +2654,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.072
   },
   {
    "id": "calendar_scheduling_example_134",
@@ -2660,7 +2665,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_136",
@@ -2671,7 +2676,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.1
   },
   {
    "id": "calendar_scheduling_example_137",
@@ -2682,7 +2687,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_138",
@@ -2693,7 +2698,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_139",
@@ -2704,7 +2709,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_140",
@@ -2715,7 +2720,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.083
   },
   {
    "id": "calendar_scheduling_example_141",
@@ -2726,7 +2731,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.132
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_142",
@@ -2737,7 +2742,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.204
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_143",
@@ -2748,7 +2753,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.115
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_144",
@@ -2759,7 +2764,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.072
+   "latency_ms": 0.07
   },
   {
    "id": "calendar_scheduling_example_145",
@@ -2770,7 +2775,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_146",
@@ -2781,7 +2786,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_147",
@@ -2792,7 +2797,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_148",
@@ -2814,7 +2819,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.067
   },
   {
    "id": "calendar_scheduling_example_150",
@@ -2825,7 +2830,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_151",
@@ -2836,7 +2841,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_152",
@@ -2847,7 +2852,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.118
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_153",
@@ -2858,7 +2863,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.128
   },
   {
    "id": "calendar_scheduling_example_154",
@@ -2869,7 +2874,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_157",
@@ -2880,7 +2885,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_158",
@@ -2891,7 +2896,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.1
   },
   {
    "id": "calendar_scheduling_example_159",
@@ -2902,7 +2907,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_160",
@@ -2913,7 +2918,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.096
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_161",
@@ -2924,7 +2929,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_162",
@@ -2935,7 +2940,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_163",
@@ -2946,7 +2951,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.097
+   "latency_ms": 0.067
   },
   {
    "id": "calendar_scheduling_example_164",
@@ -2957,7 +2962,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_165",
@@ -2979,7 +2984,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.074
   },
   {
    "id": "calendar_scheduling_example_168",
@@ -2990,7 +2995,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.076
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_169",
@@ -3001,7 +3006,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_170",
@@ -3012,7 +3017,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_171",
@@ -3023,7 +3028,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_173",
@@ -3034,7 +3039,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_174",
@@ -3045,7 +3050,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_175",
@@ -3056,7 +3061,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_176",
@@ -3078,7 +3083,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.083
   },
   {
    "id": "calendar_scheduling_example_178",
@@ -3089,7 +3094,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_179",
@@ -3100,7 +3105,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_180",
@@ -3111,7 +3116,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_181",
@@ -3122,7 +3127,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_183",
@@ -3144,7 +3149,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_187",
@@ -3155,7 +3160,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_188",
@@ -3166,7 +3171,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_189",
@@ -3177,7 +3182,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_190",
@@ -3188,7 +3193,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_192",
@@ -3199,7 +3204,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_193",
@@ -3210,7 +3215,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_194",
@@ -3221,7 +3226,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_195",
@@ -3232,7 +3237,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.072
   },
   {
    "id": "calendar_scheduling_example_196",
@@ -3243,7 +3248,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.084
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_197",
@@ -3254,7 +3259,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.078
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_198",
@@ -3265,7 +3270,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_199",
@@ -3276,7 +3281,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.096
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_200",
@@ -3287,7 +3292,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_201",
@@ -3298,7 +3303,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_202",
@@ -3309,7 +3314,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.1
   },
   {
    "id": "calendar_scheduling_example_203",
@@ -3320,7 +3325,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.074
   },
   {
    "id": "calendar_scheduling_example_204",
@@ -3331,7 +3336,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_205",
@@ -3342,7 +3347,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_206",
@@ -3364,7 +3369,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_208",
@@ -3375,7 +3380,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.098
   },
   {
    "id": "calendar_scheduling_example_209",
@@ -3386,7 +3391,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.108
   },
   {
    "id": "calendar_scheduling_example_210",
@@ -3408,7 +3413,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_212",
@@ -3419,7 +3424,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_213",
@@ -3430,7 +3435,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_214",
@@ -3441,7 +3446,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_215",
@@ -3452,7 +3457,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_216",
@@ -3463,7 +3468,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_217",
@@ -3474,7 +3479,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_218",
@@ -3485,7 +3490,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_219",
@@ -3496,7 +3501,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.108
   },
   {
    "id": "calendar_scheduling_example_220",
@@ -3507,7 +3512,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_221",
@@ -3529,7 +3534,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_223",
@@ -3540,7 +3545,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_224",
@@ -3551,7 +3556,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_225",
@@ -3562,7 +3567,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_228",
@@ -3573,7 +3578,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.104
   },
   {
    "id": "calendar_scheduling_example_230",
@@ -3584,7 +3589,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_231",
@@ -3595,7 +3600,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.084
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_232",
@@ -3606,7 +3611,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_234",
@@ -3617,7 +3622,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_235",
@@ -3639,7 +3644,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_237",
@@ -3650,7 +3655,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.102
   },
   {
    "id": "calendar_scheduling_example_238",
@@ -3661,7 +3666,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.074
   },
   {
    "id": "calendar_scheduling_example_239",
@@ -3672,7 +3677,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_240",
@@ -3683,7 +3688,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.107
   },
   {
    "id": "calendar_scheduling_example_241",
@@ -3694,7 +3699,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_242",
@@ -3705,7 +3710,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_243",
@@ -3716,7 +3721,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_244",
@@ -3727,7 +3732,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_245",
@@ -3738,7 +3743,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.097
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_246",
@@ -3749,7 +3754,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_247",
@@ -3760,7 +3765,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_248",
@@ -3782,7 +3787,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_250",
@@ -3793,7 +3798,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_251",
@@ -3804,7 +3809,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.117
+   "latency_ms": 0.121
   },
   {
    "id": "calendar_scheduling_example_252",
@@ -3815,7 +3820,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_253",
@@ -3826,7 +3831,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_254",
@@ -3837,7 +3842,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.069
+   "latency_ms": 0.07
   },
   {
    "id": "calendar_scheduling_example_255",
@@ -3848,7 +3853,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_256",
@@ -3870,7 +3875,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.084
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_258",
@@ -3881,7 +3886,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.084
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_259",
@@ -3892,7 +3897,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_260",
@@ -3903,7 +3908,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.084
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_261",
@@ -3914,7 +3919,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_262",
@@ -3925,7 +3930,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_263",
@@ -3936,7 +3941,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.107
   },
   {
    "id": "calendar_scheduling_example_264",
@@ -3947,7 +3952,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_265",
@@ -3958,7 +3963,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.076
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_266",
@@ -3969,7 +3974,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_267",
@@ -3980,7 +3985,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_268",
@@ -3991,7 +3996,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_269",
@@ -4002,7 +4007,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_270",
@@ -4013,7 +4018,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_271",
@@ -4024,7 +4029,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_272",
@@ -4035,7 +4040,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.104
   },
   {
    "id": "calendar_scheduling_example_273",
@@ -4046,7 +4051,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_275",
@@ -4057,7 +4062,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_276",
@@ -4068,7 +4073,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_277",
@@ -4079,7 +4084,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_278",
@@ -4090,7 +4095,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.095
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_279",
@@ -4101,7 +4106,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_280",
@@ -4112,7 +4117,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_281",
@@ -4123,7 +4128,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.075
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_282",
@@ -4134,7 +4139,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.069
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_283",
@@ -4145,7 +4150,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.078
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_284",
@@ -4156,7 +4161,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_285",
@@ -4167,7 +4172,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_286",
@@ -4178,7 +4183,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.072
+   "latency_ms": 0.071
   },
   {
    "id": "calendar_scheduling_example_288",
@@ -4189,7 +4194,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_289",
@@ -4200,7 +4205,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_290",
@@ -4211,7 +4216,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.078
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_291",
@@ -4222,7 +4227,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_292",
@@ -4233,7 +4238,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_293",
@@ -4244,7 +4249,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_294",
@@ -4255,7 +4260,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_295",
@@ -4266,7 +4271,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_296",
@@ -4299,7 +4304,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_299",
@@ -4321,7 +4326,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_301",
@@ -4332,7 +4337,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_303",
@@ -4343,7 +4348,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.098
   },
   {
    "id": "calendar_scheduling_example_304",
@@ -4354,7 +4359,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.114
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_305",
@@ -4365,7 +4370,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.095
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_306",
@@ -4376,7 +4381,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_307",
@@ -4387,7 +4392,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_308",
@@ -4398,7 +4403,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_309",
@@ -4409,7 +4414,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_310",
@@ -4420,7 +4425,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.115
+   "latency_ms": 0.117
   },
   {
    "id": "calendar_scheduling_example_311",
@@ -4431,7 +4436,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_312",
@@ -4442,7 +4447,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_313",
@@ -4453,7 +4458,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_314",
@@ -4464,7 +4469,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_315",
@@ -4475,7 +4480,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.102
   },
   {
    "id": "calendar_scheduling_example_316",
@@ -4486,7 +4491,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.121
+   "latency_ms": 0.123
   },
   {
    "id": "calendar_scheduling_example_317",
@@ -4497,7 +4502,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_319",
@@ -4508,7 +4513,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_320",
@@ -4519,7 +4524,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_321",
@@ -4530,7 +4535,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_323",
@@ -4541,7 +4546,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_324",
@@ -4552,7 +4557,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.121
   },
   {
    "id": "calendar_scheduling_example_325",
@@ -4563,7 +4568,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_326",
@@ -4574,7 +4579,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.122
+   "latency_ms": 0.125
   },
   {
    "id": "calendar_scheduling_example_327",
@@ -4585,7 +4590,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.104
   },
   {
    "id": "calendar_scheduling_example_328",
@@ -4596,7 +4601,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_330",
@@ -4607,7 +4612,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_331",
@@ -4618,7 +4623,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_332",
@@ -4629,7 +4634,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_333",
@@ -4640,7 +4645,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.131
   },
   {
    "id": "calendar_scheduling_example_334",
@@ -4651,7 +4656,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.104
   },
   {
    "id": "calendar_scheduling_example_335",
@@ -4662,7 +4667,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_336",
@@ -4684,7 +4689,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_340",
@@ -4695,7 +4700,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.119
+   "latency_ms": 0.122
   },
   {
    "id": "calendar_scheduling_example_341",
@@ -4706,7 +4711,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_342",
@@ -4717,7 +4722,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_343",
@@ -4728,7 +4733,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.123
+   "latency_ms": 0.135
   },
   {
    "id": "calendar_scheduling_example_344",
@@ -4739,7 +4744,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_345",
@@ -4750,7 +4755,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_346",
@@ -4761,7 +4766,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.117
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_347",
@@ -4783,7 +4788,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_349",
@@ -4794,7 +4799,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_350",
@@ -4805,7 +4810,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_351",
@@ -4816,7 +4821,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_352",
@@ -4827,7 +4832,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_353",
@@ -4849,7 +4854,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_355",
@@ -4860,7 +4865,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.097
+   "latency_ms": 0.1
   },
   {
    "id": "calendar_scheduling_example_356",
@@ -4871,7 +4876,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.119
+   "latency_ms": 0.121
   },
   {
    "id": "calendar_scheduling_example_357",
@@ -4882,7 +4887,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_359",
@@ -4893,7 +4898,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_360",
@@ -4904,7 +4909,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_361",
@@ -4915,7 +4920,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_362",
@@ -4926,7 +4931,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.124
+   "latency_ms": 0.128
   },
   {
    "id": "calendar_scheduling_example_363",
@@ -4937,7 +4942,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_364",
@@ -4959,7 +4964,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.262
   },
   {
    "id": "calendar_scheduling_example_366",
@@ -4970,7 +4975,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.114
+   "latency_ms": 0.134
   },
   {
    "id": "calendar_scheduling_example_367",
@@ -4981,7 +4986,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.117
+   "latency_ms": 0.223
   },
   {
    "id": "calendar_scheduling_example_368",
@@ -4992,7 +4997,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.134
   },
   {
    "id": "calendar_scheduling_example_369",
@@ -5003,7 +5008,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.123
   },
   {
    "id": "calendar_scheduling_example_370",
@@ -5014,7 +5019,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.118
+   "latency_ms": 0.261
   },
   {
    "id": "calendar_scheduling_example_371",
@@ -5025,7 +5030,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.114
+   "latency_ms": 0.131
   },
   {
    "id": "calendar_scheduling_example_372",
@@ -5036,7 +5041,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.115
   },
   {
    "id": "calendar_scheduling_example_373",
@@ -5047,7 +5052,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.12
   },
   {
    "id": "calendar_scheduling_example_374",
@@ -5058,7 +5063,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_375",
@@ -5069,7 +5074,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_376",
@@ -5080,7 +5085,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.096
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_377",
@@ -5091,7 +5096,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.118
   },
   {
    "id": "calendar_scheduling_example_379",
@@ -5102,7 +5107,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.104
   },
   {
    "id": "calendar_scheduling_example_380",
@@ -5113,7 +5118,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_381",
@@ -5124,7 +5129,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_382",
@@ -5135,7 +5140,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_383",
@@ -5146,7 +5151,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.116
   },
   {
    "id": "calendar_scheduling_example_385",
@@ -5157,7 +5162,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.113
+   "latency_ms": 0.115
   },
   {
    "id": "calendar_scheduling_example_386",
@@ -5168,7 +5173,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.124
   },
   {
    "id": "calendar_scheduling_example_387",
@@ -5179,7 +5184,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_388",
@@ -5190,7 +5195,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_389",
@@ -5212,7 +5217,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.1
   },
   {
    "id": "calendar_scheduling_example_391",
@@ -5223,7 +5228,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_392",
@@ -5234,7 +5239,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.115
+   "latency_ms": 0.117
   },
   {
    "id": "calendar_scheduling_example_394",
@@ -5245,7 +5250,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_395",
@@ -5256,7 +5261,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.117
   },
   {
    "id": "calendar_scheduling_example_396",
@@ -5267,7 +5272,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_397",
@@ -5278,7 +5283,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_398",
@@ -5289,7 +5294,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_400",
@@ -5300,7 +5305,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.117
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_401",
@@ -5311,7 +5316,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_403",
@@ -5322,7 +5327,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_404",
@@ -5344,7 +5349,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.104
   },
   {
    "id": "calendar_scheduling_example_407",
@@ -5355,7 +5360,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.114
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_408",
@@ -5377,7 +5382,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.118
+   "latency_ms": 0.121
   },
   {
    "id": "calendar_scheduling_example_410",
@@ -5388,7 +5393,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.112
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_411",
@@ -5399,7 +5404,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.137
+   "latency_ms": 0.13
   },
   {
    "id": "calendar_scheduling_example_412",
@@ -5421,7 +5426,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_414",
@@ -5432,7 +5437,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.127
+   "latency_ms": 0.162
   },
   {
    "id": "calendar_scheduling_example_415",
@@ -5443,7 +5448,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_416",
@@ -5465,7 +5470,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.115
+   "latency_ms": 0.117
   },
   {
    "id": "calendar_scheduling_example_418",
@@ -5476,7 +5481,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.127
+   "latency_ms": 0.125
   },
   {
    "id": "calendar_scheduling_example_419",
@@ -5487,7 +5492,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.119
+   "latency_ms": 0.122
   },
   {
    "id": "calendar_scheduling_example_420",
@@ -5498,7 +5503,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.102
   },
   {
    "id": "calendar_scheduling_example_421",
@@ -5509,7 +5514,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_422",
@@ -5520,7 +5525,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.108
   },
   {
    "id": "calendar_scheduling_example_423",
@@ -5531,7 +5536,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_425",
@@ -5542,7 +5547,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.12
   },
   {
    "id": "calendar_scheduling_example_426",
@@ -5553,7 +5558,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.123
+   "latency_ms": 0.127
   },
   {
    "id": "calendar_scheduling_example_427",
@@ -5564,7 +5569,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.107
   },
   {
    "id": "calendar_scheduling_example_429",
@@ -5575,7 +5580,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.117
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_430",
@@ -5586,7 +5591,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_431",
@@ -5597,7 +5602,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_432",
@@ -5608,7 +5613,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.117
   },
   {
    "id": "calendar_scheduling_example_433",
@@ -5619,7 +5624,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_434",
@@ -5630,7 +5635,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.116
   },
   {
    "id": "calendar_scheduling_example_435",
@@ -5641,7 +5646,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.112
+   "latency_ms": 0.116
   },
   {
    "id": "calendar_scheduling_example_436",
@@ -5663,7 +5668,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.104
   },
   {
    "id": "calendar_scheduling_example_438",
@@ -5674,7 +5679,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.112
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_439",
@@ -5685,7 +5690,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.132
+   "latency_ms": 0.136
   },
   {
    "id": "calendar_scheduling_example_440",
@@ -5696,7 +5701,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_441",
@@ -5707,7 +5712,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.118
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_442",
@@ -5718,7 +5723,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.143
+   "latency_ms": 0.129
   },
   {
    "id": "calendar_scheduling_example_443",
@@ -5729,7 +5734,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_444",
@@ -5751,7 +5756,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_446",
@@ -5762,7 +5767,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.119
+   "latency_ms": 0.188
   },
   {
    "id": "calendar_scheduling_example_447",
@@ -5773,7 +5778,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.122
+   "latency_ms": 0.126
   },
   {
    "id": "calendar_scheduling_example_448",
@@ -5784,7 +5789,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_449",
@@ -5795,7 +5800,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_450",
@@ -5806,7 +5811,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.133
+   "latency_ms": 0.137
   },
   {
    "id": "calendar_scheduling_example_451",
@@ -5817,7 +5822,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.132
+   "latency_ms": 0.136
   },
   {
    "id": "calendar_scheduling_example_452",
@@ -5828,7 +5833,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.119
+   "latency_ms": 0.122
   },
   {
    "id": "calendar_scheduling_example_454",
@@ -5839,7 +5844,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.123
+   "latency_ms": 0.12
   },
   {
    "id": "calendar_scheduling_example_455",
@@ -5850,7 +5855,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.125
+   "latency_ms": 0.136
   },
   {
    "id": "calendar_scheduling_example_456",
@@ -5861,7 +5866,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.136
+   "latency_ms": 0.139
   },
   {
    "id": "calendar_scheduling_example_457",
@@ -5872,7 +5877,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.157
+   "latency_ms": 0.129
   },
   {
    "id": "calendar_scheduling_example_458",
@@ -5883,7 +5888,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.143
+   "latency_ms": 0.127
   },
   {
    "id": "calendar_scheduling_example_459",
@@ -5894,7 +5899,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.122
+   "latency_ms": 0.108
   },
   {
    "id": "calendar_scheduling_example_460",
@@ -5905,7 +5910,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.121
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_461",
@@ -5916,7 +5921,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.114
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_462",
@@ -5927,7 +5932,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_463",
@@ -5938,7 +5943,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.124
+   "latency_ms": 0.129
   },
   {
    "id": "calendar_scheduling_example_464",
@@ -5949,7 +5954,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_465",
@@ -5960,7 +5965,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.095
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_467",
@@ -5971,7 +5976,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.136
+   "latency_ms": 0.128
   },
   {
    "id": "calendar_scheduling_example_468",
@@ -5982,7 +5987,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_469",
@@ -5993,7 +5998,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_470",
@@ -6015,7 +6020,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.127
+   "latency_ms": 0.134
   },
   {
    "id": "calendar_scheduling_example_473",
@@ -6026,7 +6031,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.118
+   "latency_ms": 0.119
   },
   {
    "id": "calendar_scheduling_example_474",
@@ -6037,7 +6042,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_475",
@@ -6048,7 +6053,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.124
+   "latency_ms": 0.145
   },
   {
    "id": "calendar_scheduling_example_476",
@@ -6059,7 +6064,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_477",
@@ -6070,7 +6075,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_478",
@@ -6081,7 +6086,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.115
+   "latency_ms": 0.117
   },
   {
    "id": "calendar_scheduling_example_479",
@@ -6092,7 +6097,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.101
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_480",
@@ -6114,7 +6119,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.136
+   "latency_ms": 0.138
   },
   {
    "id": "calendar_scheduling_example_482",
@@ -6125,7 +6130,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.124
   },
   {
    "id": "calendar_scheduling_example_483",
@@ -6147,7 +6152,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.103
+   "latency_ms": 0.104
   },
   {
    "id": "calendar_scheduling_example_485",
@@ -6158,7 +6163,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.115
   },
   {
    "id": "calendar_scheduling_example_487",
@@ -6169,7 +6174,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.114
+   "latency_ms": 0.116
   },
   {
    "id": "calendar_scheduling_example_488",
@@ -6180,7 +6185,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_489",
@@ -6191,7 +6196,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.121
   },
   {
    "id": "calendar_scheduling_example_490",
@@ -6213,7 +6218,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.127
+   "latency_ms": 0.129
   },
   {
    "id": "calendar_scheduling_example_492",
@@ -6235,7 +6240,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.098
   },
   {
    "id": "calendar_scheduling_example_494",
@@ -6246,7 +6251,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.122
+   "latency_ms": 0.121
   },
   {
    "id": "calendar_scheduling_example_495",
@@ -6257,7 +6262,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_496",
@@ -6268,7 +6273,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_497",
@@ -6279,7 +6284,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_498",
@@ -6290,7 +6295,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.114
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_500",
@@ -6301,7 +6306,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_501",
@@ -6312,7 +6317,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.047
+   "latency_ms": 0.048
   },
   {
    "id": "calendar_scheduling_example_502",
@@ -6323,7 +6328,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.061
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_503",
@@ -6334,7 +6339,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.056
+   "latency_ms": 0.057
   },
   {
    "id": "calendar_scheduling_example_504",
@@ -6345,7 +6350,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.064
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_505",
@@ -6356,7 +6361,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.049
+   "latency_ms": 0.05
   },
   {
    "id": "calendar_scheduling_example_507",
@@ -6367,7 +6372,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.057
+   "latency_ms": 0.059
   },
   {
    "id": "calendar_scheduling_example_508",
@@ -6389,7 +6394,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.048
+   "latency_ms": 0.05
   },
   {
    "id": "calendar_scheduling_example_511",
@@ -6400,7 +6405,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.059
+   "latency_ms": 0.063
   },
   {
    "id": "calendar_scheduling_example_512",
@@ -6411,7 +6416,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.069
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_513",
@@ -6422,7 +6427,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.069
   },
   {
    "id": "calendar_scheduling_example_514",
@@ -6433,7 +6438,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_515",
@@ -6444,7 +6449,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.063
+   "latency_ms": 0.071
   },
   {
    "id": "calendar_scheduling_example_516",
@@ -6455,7 +6460,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.044
+   "latency_ms": 0.051
   },
   {
    "id": "calendar_scheduling_example_517",
@@ -6466,7 +6471,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.056
+   "latency_ms": 0.063
   },
   {
    "id": "calendar_scheduling_example_518",
@@ -6477,7 +6482,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.044
+   "latency_ms": 0.05
   },
   {
    "id": "calendar_scheduling_example_519",
@@ -6488,7 +6493,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.051
+   "latency_ms": 0.06
   },
   {
    "id": "calendar_scheduling_example_520",
@@ -6499,7 +6504,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.059
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_521",
@@ -6510,7 +6515,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.046
+   "latency_ms": 0.054
   },
   {
    "id": "calendar_scheduling_example_522",
@@ -6521,7 +6526,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.075
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_523",
@@ -6532,7 +6537,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_524",
@@ -6543,7 +6548,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.049
+   "latency_ms": 0.054
   },
   {
    "id": "calendar_scheduling_example_525",
@@ -6554,7 +6559,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.055
+   "latency_ms": 0.06
   },
   {
    "id": "calendar_scheduling_example_526",
@@ -6565,7 +6570,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.07
   },
   {
    "id": "calendar_scheduling_example_527",
@@ -6576,7 +6581,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.045
+   "latency_ms": 0.057
   },
   {
    "id": "calendar_scheduling_example_528",
@@ -6587,7 +6592,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.064
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_529",
@@ -6598,7 +6603,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.07
   },
   {
    "id": "calendar_scheduling_example_530",
@@ -6609,7 +6614,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.051
+   "latency_ms": 0.064
   },
   {
    "id": "calendar_scheduling_example_531",
@@ -6620,7 +6625,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.041
+   "latency_ms": 0.05
   },
   {
    "id": "calendar_scheduling_example_532",
@@ -6631,7 +6636,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.046
+   "latency_ms": 0.056
   },
   {
    "id": "calendar_scheduling_example_534",
@@ -6642,7 +6647,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.045
+   "latency_ms": 0.059
   },
   {
    "id": "calendar_scheduling_example_535",
@@ -6653,7 +6658,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.053
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_536",
@@ -6664,7 +6669,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.166
   },
   {
    "id": "calendar_scheduling_example_537",
@@ -6675,7 +6680,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.056
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_539",
@@ -6686,7 +6691,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.059
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_540",
@@ -6697,7 +6702,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.061
+   "latency_ms": 0.162
   },
   {
    "id": "calendar_scheduling_example_541",
@@ -6708,7 +6713,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.061
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_542",
@@ -6719,7 +6724,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.054
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_543",
@@ -6730,7 +6735,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.052
+   "latency_ms": 0.16
   },
   {
    "id": "calendar_scheduling_example_544",
@@ -6741,7 +6746,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.049
+   "latency_ms": 0.126
   },
   {
    "id": "calendar_scheduling_example_545",
@@ -6752,7 +6757,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.056
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_547",
@@ -6763,7 +6768,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.044
+   "latency_ms": 0.05
   },
   {
    "id": "calendar_scheduling_example_548",
@@ -6774,7 +6779,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.05
+   "latency_ms": 0.055
   },
   {
    "id": "calendar_scheduling_example_549",
@@ -6785,7 +6790,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.064
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_550",
@@ -6796,7 +6801,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.05
+   "latency_ms": 0.052
   },
   {
    "id": "calendar_scheduling_example_551",
@@ -6807,7 +6812,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.062
   },
   {
    "id": "calendar_scheduling_example_552",
@@ -6818,7 +6823,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.049
+   "latency_ms": 0.05
   },
   {
    "id": "calendar_scheduling_example_554",
@@ -6829,7 +6834,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.053
+   "latency_ms": 0.056
   },
   {
    "id": "calendar_scheduling_example_555",
@@ -6840,7 +6845,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.047
+   "latency_ms": 0.048
   },
   {
    "id": "calendar_scheduling_example_556",
@@ -6851,7 +6856,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.061
+   "latency_ms": 0.062
   },
   {
    "id": "calendar_scheduling_example_557",
@@ -6862,7 +6867,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.054
+   "latency_ms": 0.055
   },
   {
    "id": "calendar_scheduling_example_558",
@@ -6895,7 +6900,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.046
+   "latency_ms": 0.048
   },
   {
    "id": "calendar_scheduling_example_561",
@@ -6906,7 +6911,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.068
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_562",
@@ -6917,7 +6922,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.052
+   "latency_ms": 0.046
   },
   {
    "id": "calendar_scheduling_example_564",
@@ -6928,7 +6933,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.061
+   "latency_ms": 0.064
   },
   {
    "id": "calendar_scheduling_example_565",
@@ -6939,7 +6944,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.067
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_566",
@@ -6950,7 +6955,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.056
+   "latency_ms": 0.055
   },
   {
    "id": "calendar_scheduling_example_568",
@@ -6961,7 +6966,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.053
+   "latency_ms": 0.052
   },
   {
    "id": "calendar_scheduling_example_569",
@@ -6972,7 +6977,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_570",
@@ -6983,7 +6988,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.048
+   "latency_ms": 0.046
   },
   {
    "id": "calendar_scheduling_example_571",
@@ -7016,7 +7021,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.042
+   "latency_ms": 0.04
   },
   {
    "id": "calendar_scheduling_example_574",
@@ -7027,7 +7032,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.048
+   "latency_ms": 0.047
   },
   {
    "id": "calendar_scheduling_example_575",
@@ -7060,7 +7065,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.057
+   "latency_ms": 0.056
   },
   {
    "id": "calendar_scheduling_example_578",
@@ -7071,7 +7076,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.063
+   "latency_ms": 0.062
   },
   {
    "id": "calendar_scheduling_example_580",
@@ -7082,7 +7087,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.053
+   "latency_ms": 0.048
   },
   {
    "id": "calendar_scheduling_example_581",
@@ -7093,7 +7098,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.057
   },
   {
    "id": "calendar_scheduling_example_582",
@@ -7137,7 +7142,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.057
+   "latency_ms": 0.056
   },
   {
    "id": "calendar_scheduling_example_586",
@@ -7148,7 +7153,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.054
+   "latency_ms": 0.057
   },
   {
    "id": "calendar_scheduling_example_587",
@@ -7170,7 +7175,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_589",
@@ -7181,7 +7186,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.055
+   "latency_ms": 0.056
   },
   {
    "id": "calendar_scheduling_example_590",
@@ -7203,7 +7208,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.063
+   "latency_ms": 0.064
   },
   {
    "id": "calendar_scheduling_example_592",
@@ -7214,7 +7219,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.047
+   "latency_ms": 0.05
   },
   {
    "id": "calendar_scheduling_example_593",
@@ -7225,7 +7230,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.056
+   "latency_ms": 0.054
   },
   {
    "id": "calendar_scheduling_example_594",
@@ -7247,7 +7252,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.066
+   "latency_ms": 0.067
   },
   {
    "id": "calendar_scheduling_example_596",
@@ -7258,7 +7263,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_597",
@@ -7269,7 +7274,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.064
   },
   {
    "id": "calendar_scheduling_example_598",
@@ -7280,7 +7285,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.059
+   "latency_ms": 0.06
   },
   {
    "id": "calendar_scheduling_example_599",
@@ -7291,7 +7296,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.054
+   "latency_ms": 0.057
   },
   {
    "id": "calendar_scheduling_example_600",
@@ -7302,7 +7307,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_601",
@@ -7313,7 +7318,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.068
+   "latency_ms": 0.071
   },
   {
    "id": "calendar_scheduling_example_602",
@@ -7324,7 +7329,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_604",
@@ -7335,7 +7340,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_605",
@@ -7346,7 +7351,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_606",
@@ -7357,7 +7362,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.076
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_608",
@@ -7368,7 +7373,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.064
   },
   {
    "id": "calendar_scheduling_example_609",
@@ -7379,7 +7384,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_610",
@@ -7390,7 +7395,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_611",
@@ -7401,7 +7406,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_612",
@@ -7412,7 +7417,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.07
   },
   {
    "id": "calendar_scheduling_example_613",
@@ -7445,7 +7450,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_617",
@@ -7456,7 +7461,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_618",
@@ -7467,7 +7472,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.067
+   "latency_ms": 0.069
   },
   {
    "id": "calendar_scheduling_example_619",
@@ -7478,7 +7483,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_620",
@@ -7489,7 +7494,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.083
   },
   {
    "id": "calendar_scheduling_example_622",
@@ -7500,7 +7505,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_623",
@@ -7511,7 +7516,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.084
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_624",
@@ -7522,7 +7527,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_625",
@@ -7544,7 +7549,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_627",
@@ -7555,7 +7560,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.078
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_628",
@@ -7566,7 +7571,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.057
+   "latency_ms": 0.059
   },
   {
    "id": "calendar_scheduling_example_629",
@@ -7577,7 +7582,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_630",
@@ -7588,7 +7593,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_631",
@@ -7599,7 +7604,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.059
   },
   {
    "id": "calendar_scheduling_example_632",
@@ -7610,7 +7615,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.095
+   "latency_ms": 0.12
   },
   {
    "id": "calendar_scheduling_example_633",
@@ -7621,7 +7626,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_634",
@@ -7632,7 +7637,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_635",
@@ -7643,7 +7648,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_637",
@@ -7654,7 +7659,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_638",
@@ -7665,7 +7670,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_639",
@@ -7676,7 +7681,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_640",
@@ -7687,7 +7692,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_641",
@@ -7698,7 +7703,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.056
+   "latency_ms": 0.061
   },
   {
    "id": "calendar_scheduling_example_642",
@@ -7709,7 +7714,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_643",
@@ -7720,7 +7725,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.076
+   "latency_ms": 0.083
   },
   {
    "id": "calendar_scheduling_example_644",
@@ -7731,7 +7736,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.078
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_645",
@@ -7742,7 +7747,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_646",
@@ -7753,7 +7758,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_647",
@@ -7764,7 +7769,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_648",
@@ -7775,7 +7780,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.069
+   "latency_ms": 0.072
   },
   {
    "id": "calendar_scheduling_example_649",
@@ -7786,7 +7791,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_650",
@@ -7797,7 +7802,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_651",
@@ -7808,7 +7813,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.069
+   "latency_ms": 0.072
   },
   {
    "id": "calendar_scheduling_example_652",
@@ -7819,7 +7824,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_654",
@@ -7830,7 +7835,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.075
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_655",
@@ -7841,7 +7846,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_656",
@@ -7852,7 +7857,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.108
   },
   {
    "id": "calendar_scheduling_example_657",
@@ -7863,7 +7868,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_658",
@@ -7874,7 +7879,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.078
+   "latency_ms": 0.08
   },
   {
    "id": "calendar_scheduling_example_659",
@@ -7885,7 +7890,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.087
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_660",
@@ -7896,7 +7901,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.07
+   "latency_ms": 0.073
   },
   {
    "id": "calendar_scheduling_example_663",
@@ -7907,7 +7912,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_664",
@@ -7918,7 +7923,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.083
   },
   {
    "id": "calendar_scheduling_example_665",
@@ -7929,7 +7934,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_666",
@@ -7951,7 +7956,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.065
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_668",
@@ -7962,7 +7967,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.143
   },
   {
    "id": "calendar_scheduling_example_670",
@@ -7973,7 +7978,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_671",
@@ -7984,7 +7989,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.078
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_672",
@@ -7995,7 +8000,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_673",
@@ -8006,7 +8011,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.117
   },
   {
    "id": "calendar_scheduling_example_674",
@@ -8017,7 +8022,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_676",
@@ -8028,7 +8033,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.069
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_677",
@@ -8039,7 +8044,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_678",
@@ -8050,7 +8055,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_679",
@@ -8061,7 +8066,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_680",
@@ -8072,7 +8077,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_681",
@@ -8083,7 +8088,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_682",
@@ -8094,7 +8099,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.116
   },
   {
    "id": "calendar_scheduling_example_683",
@@ -8105,7 +8110,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_684",
@@ -8116,7 +8121,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.078
+   "latency_ms": 0.084
   },
   {
    "id": "calendar_scheduling_example_685",
@@ -8127,7 +8132,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_686",
@@ -8138,7 +8143,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_687",
@@ -8149,7 +8154,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.062
+   "latency_ms": 0.065
   },
   {
    "id": "calendar_scheduling_example_688",
@@ -8160,7 +8165,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.077
   },
   {
    "id": "calendar_scheduling_example_690",
@@ -8171,7 +8176,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.076
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_691",
@@ -8182,7 +8187,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.082
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_692",
@@ -8193,7 +8198,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_693",
@@ -8204,7 +8209,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.058
+   "latency_ms": 0.061
   },
   {
    "id": "calendar_scheduling_example_694",
@@ -8215,7 +8220,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.097
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_695",
@@ -8226,7 +8231,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.071
+   "latency_ms": 0.074
   },
   {
    "id": "calendar_scheduling_example_696",
@@ -8237,7 +8242,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_697",
@@ -8248,7 +8253,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.073
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_698",
@@ -8259,7 +8264,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.083
   },
   {
    "id": "calendar_scheduling_example_699",
@@ -8270,7 +8275,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.095
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_700",
@@ -8281,7 +8286,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.134
+   "latency_ms": 0.115
   },
   {
    "id": "calendar_scheduling_example_701",
@@ -8292,7 +8297,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.097
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_702",
@@ -8303,7 +8308,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.124
+   "latency_ms": 0.126
   },
   {
    "id": "calendar_scheduling_example_703",
@@ -8325,7 +8330,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.084
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_705",
@@ -8336,7 +8341,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.072
+   "latency_ms": 0.071
   },
   {
    "id": "calendar_scheduling_example_706",
@@ -8358,7 +8363,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.116
+   "latency_ms": 0.115
   },
   {
    "id": "calendar_scheduling_example_708",
@@ -8369,7 +8374,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_709",
@@ -8380,7 +8385,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.125
+   "latency_ms": 0.121
   },
   {
    "id": "calendar_scheduling_example_710",
@@ -8402,7 +8407,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_712",
@@ -8413,7 +8418,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.118
   },
   {
    "id": "calendar_scheduling_example_713",
@@ -8424,7 +8429,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_715",
@@ -8435,7 +8440,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_716",
@@ -8446,7 +8451,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_717",
@@ -8457,7 +8462,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_718",
@@ -8468,7 +8473,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_719",
@@ -8479,7 +8484,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.057
+   "latency_ms": 0.058
   },
   {
    "id": "calendar_scheduling_example_720",
@@ -8490,7 +8495,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.076
   },
   {
    "id": "calendar_scheduling_example_721",
@@ -8501,7 +8506,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.113
+   "latency_ms": 0.116
   },
   {
    "id": "calendar_scheduling_example_722",
@@ -8512,7 +8517,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_723",
@@ -8523,7 +8528,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.096
+   "latency_ms": 0.098
   },
   {
    "id": "calendar_scheduling_example_724",
@@ -8534,7 +8539,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.088
+   "latency_ms": 0.097
   },
   {
    "id": "calendar_scheduling_example_725",
@@ -8545,7 +8550,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.097
+   "latency_ms": 0.1
   },
   {
    "id": "calendar_scheduling_example_726",
@@ -8556,7 +8561,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_727",
@@ -8567,7 +8572,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.121
   },
   {
    "id": "calendar_scheduling_example_728",
@@ -8578,7 +8583,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.122
+   "latency_ms": 0.12
   },
   {
    "id": "calendar_scheduling_example_730",
@@ -8589,7 +8594,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.097
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_731",
@@ -8600,7 +8605,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.064
+   "latency_ms": 0.063
   },
   {
    "id": "calendar_scheduling_example_732",
@@ -8611,7 +8616,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_733",
@@ -8622,7 +8627,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_734",
@@ -8633,7 +8638,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_735",
@@ -8644,7 +8649,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.107
   },
   {
    "id": "calendar_scheduling_example_736",
@@ -8655,7 +8660,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.209
   },
   {
    "id": "calendar_scheduling_example_737",
@@ -8666,7 +8671,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.136
+   "latency_ms": 0.151
   },
   {
    "id": "calendar_scheduling_example_738",
@@ -8677,7 +8682,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.146
+   "latency_ms": 0.145
   },
   {
    "id": "calendar_scheduling_example_739",
@@ -8688,7 +8693,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.121
+   "latency_ms": 0.123
   },
   {
    "id": "calendar_scheduling_example_740",
@@ -8699,7 +8704,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.1
   },
   {
    "id": "calendar_scheduling_example_741",
@@ -8710,7 +8715,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.123
+   "latency_ms": 0.126
   },
   {
    "id": "calendar_scheduling_example_742",
@@ -8721,7 +8726,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_743",
@@ -8732,7 +8737,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.06
+   "latency_ms": 0.063
   },
   {
    "id": "calendar_scheduling_example_744",
@@ -8743,7 +8748,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.092
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_745",
@@ -8754,7 +8759,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.124
+   "latency_ms": 0.128
   },
   {
    "id": "calendar_scheduling_example_746",
@@ -8765,7 +8770,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_748",
@@ -8776,7 +8781,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.13
+   "latency_ms": 0.131
   },
   {
    "id": "calendar_scheduling_example_750",
@@ -8798,7 +8803,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_752",
@@ -8809,7 +8814,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.107
   },
   {
    "id": "calendar_scheduling_example_754",
@@ -8820,7 +8825,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.079
   },
   {
    "id": "calendar_scheduling_example_755",
@@ -8853,7 +8858,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_758",
@@ -8875,7 +8880,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_760",
@@ -8886,7 +8891,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.095
+   "latency_ms": 0.09
   },
   {
    "id": "calendar_scheduling_example_762",
@@ -8897,7 +8902,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.113
+   "latency_ms": 0.107
   },
   {
    "id": "calendar_scheduling_example_763",
@@ -8908,7 +8913,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.077
+   "latency_ms": 0.075
   },
   {
    "id": "calendar_scheduling_example_764",
@@ -8919,7 +8924,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_765",
@@ -8930,7 +8935,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_766",
@@ -8941,7 +8946,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.074
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_767",
@@ -8952,7 +8957,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_768",
@@ -8963,7 +8968,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.119
+   "latency_ms": 0.13
   },
   {
    "id": "calendar_scheduling_example_769",
@@ -8985,7 +8990,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.089
   },
   {
    "id": "calendar_scheduling_example_772",
@@ -8996,7 +9001,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.081
+   "latency_ms": 0.083
   },
   {
    "id": "calendar_scheduling_example_773",
@@ -9007,7 +9012,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.068
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_774",
@@ -9018,7 +9023,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.095
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_775",
@@ -9029,7 +9034,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_776",
@@ -9040,7 +9045,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.083
+   "latency_ms": 0.078
   },
   {
    "id": "calendar_scheduling_example_777",
@@ -9051,7 +9056,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.122
   },
   {
    "id": "calendar_scheduling_example_778",
@@ -9062,7 +9067,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.108
   },
   {
    "id": "calendar_scheduling_example_779",
@@ -9073,7 +9078,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_780",
@@ -9095,7 +9100,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.115
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_782",
@@ -9106,7 +9111,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.1
   },
   {
    "id": "calendar_scheduling_example_783",
@@ -9117,7 +9122,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.163
+   "latency_ms": 0.154
   },
   {
    "id": "calendar_scheduling_example_784",
@@ -9128,7 +9133,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.11
   },
   {
    "id": "calendar_scheduling_example_785",
@@ -9139,7 +9144,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.096
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_786",
@@ -9150,7 +9155,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.112
+   "latency_ms": 0.107
   },
   {
    "id": "calendar_scheduling_example_787",
@@ -9161,7 +9166,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.126
+   "latency_ms": 0.128
   },
   {
    "id": "calendar_scheduling_example_788",
@@ -9172,7 +9177,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.08
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_789",
@@ -9183,7 +9188,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.079
+   "latency_ms": 0.081
   },
   {
    "id": "calendar_scheduling_example_790",
@@ -9194,7 +9199,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.134
+   "latency_ms": 0.13
   },
   {
    "id": "calendar_scheduling_example_791",
@@ -9205,7 +9210,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_792",
@@ -9227,7 +9232,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.108
   },
   {
    "id": "calendar_scheduling_example_794",
@@ -9249,7 +9254,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_797",
@@ -9271,7 +9276,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.067
+   "latency_ms": 0.066
   },
   {
    "id": "calendar_scheduling_example_800",
@@ -9282,7 +9287,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.139
+   "latency_ms": 0.143
   },
   {
    "id": "calendar_scheduling_example_801",
@@ -9293,7 +9298,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.124
   },
   {
    "id": "calendar_scheduling_example_802",
@@ -9304,7 +9309,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.139
+   "latency_ms": 0.138
   },
   {
    "id": "calendar_scheduling_example_803",
@@ -9337,7 +9342,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.091
   },
   {
    "id": "calendar_scheduling_example_806",
@@ -9348,7 +9353,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_807",
@@ -9359,7 +9364,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.129
   },
   {
    "id": "calendar_scheduling_example_808",
@@ -9370,7 +9375,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.122
+   "latency_ms": 0.126
   },
   {
    "id": "calendar_scheduling_example_809",
@@ -9381,7 +9386,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_810",
@@ -9392,7 +9397,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.095
   },
   {
    "id": "calendar_scheduling_example_811",
@@ -9403,7 +9408,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.13
+   "latency_ms": 0.133
   },
   {
    "id": "calendar_scheduling_example_812",
@@ -9414,7 +9419,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_813",
@@ -9425,7 +9430,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.086
   },
   {
    "id": "calendar_scheduling_example_814",
@@ -9447,7 +9452,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_816",
@@ -9458,7 +9463,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.109
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_817",
@@ -9469,7 +9474,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.131
+   "latency_ms": 0.133
   },
   {
    "id": "calendar_scheduling_example_818",
@@ -9480,7 +9485,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.138
+   "latency_ms": 0.131
   },
   {
    "id": "calendar_scheduling_example_819",
@@ -9491,7 +9496,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_822",
@@ -9513,7 +9518,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_824",
@@ -9524,7 +9529,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.086
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_825",
@@ -9535,7 +9540,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.13
+   "latency_ms": 0.124
   },
   {
    "id": "calendar_scheduling_example_826",
@@ -9546,7 +9551,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_827",
@@ -9557,7 +9562,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.115
+   "latency_ms": 0.116
   },
   {
    "id": "calendar_scheduling_example_828",
@@ -9579,7 +9584,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.151
+   "latency_ms": 0.144
   },
   {
    "id": "calendar_scheduling_example_830",
@@ -9601,7 +9606,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.145
+   "latency_ms": 0.142
   },
   {
    "id": "calendar_scheduling_example_832",
@@ -9612,7 +9617,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.106
+   "latency_ms": 0.105
   },
   {
    "id": "calendar_scheduling_example_833",
@@ -9623,7 +9628,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.119
+   "latency_ms": 0.118
   },
   {
    "id": "calendar_scheduling_example_834",
@@ -9634,7 +9639,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.124
+   "latency_ms": 0.126
   },
   {
    "id": "calendar_scheduling_example_836",
@@ -9645,7 +9650,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.144
+   "latency_ms": 0.147
   },
   {
    "id": "calendar_scheduling_example_837",
@@ -9667,7 +9672,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.107
+   "latency_ms": 0.113
   },
   {
    "id": "calendar_scheduling_example_841",
@@ -9678,7 +9683,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.093
   },
   {
    "id": "calendar_scheduling_example_842",
@@ -9689,7 +9694,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.121
+   "latency_ms": 0.126
   },
   {
    "id": "calendar_scheduling_example_843",
@@ -9700,7 +9705,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.089
+   "latency_ms": 0.092
   },
   {
    "id": "calendar_scheduling_example_844",
@@ -9711,7 +9716,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.136
+   "latency_ms": 0.135
   },
   {
    "id": "calendar_scheduling_example_846",
@@ -9722,7 +9727,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.088
   },
   {
    "id": "calendar_scheduling_example_847",
@@ -9733,7 +9738,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.123
+   "latency_ms": 0.133
   },
   {
    "id": "calendar_scheduling_example_848",
@@ -9744,7 +9749,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.153
+   "latency_ms": 0.149
   },
   {
    "id": "calendar_scheduling_example_849",
@@ -9755,7 +9760,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.129
+   "latency_ms": 0.132
   },
   {
    "id": "calendar_scheduling_example_850",
@@ -9766,7 +9771,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.094
+   "latency_ms": 0.096
   },
   {
    "id": "calendar_scheduling_example_851",
@@ -9777,7 +9782,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.101
   },
   {
    "id": "calendar_scheduling_example_852",
@@ -9788,7 +9793,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.148
+   "latency_ms": 0.147
   },
   {
    "id": "calendar_scheduling_example_853",
@@ -9799,7 +9804,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.14
+   "latency_ms": 0.141
   },
   {
    "id": "calendar_scheduling_example_854",
@@ -9810,7 +9815,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.159
+   "latency_ms": 0.163
   },
   {
    "id": "calendar_scheduling_example_855",
@@ -9821,7 +9826,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.148
+   "latency_ms": 0.157
   },
   {
    "id": "calendar_scheduling_example_856",
@@ -9832,7 +9837,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.13
+   "latency_ms": 0.131
   },
   {
    "id": "calendar_scheduling_example_857",
@@ -9843,7 +9848,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.112
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_858",
@@ -9854,7 +9859,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.104
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_860",
@@ -9865,7 +9870,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.085
+   "latency_ms": 0.087
   },
   {
    "id": "calendar_scheduling_example_862",
@@ -9876,7 +9881,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_864",
@@ -9887,7 +9892,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.13
+   "latency_ms": 0.132
   },
   {
    "id": "calendar_scheduling_example_865",
@@ -9898,7 +9903,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.096
+   "latency_ms": 0.098
   },
   {
    "id": "calendar_scheduling_example_866",
@@ -9909,7 +9914,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.121
+   "latency_ms": 0.123
   },
   {
    "id": "calendar_scheduling_example_867",
@@ -9931,7 +9936,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.137
+   "latency_ms": 0.138
   },
   {
    "id": "calendar_scheduling_example_869",
@@ -9942,7 +9947,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.139
+   "latency_ms": 0.142
   },
   {
    "id": "calendar_scheduling_example_870",
@@ -9964,7 +9969,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.1
   },
   {
    "id": "calendar_scheduling_example_872",
@@ -9975,7 +9980,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.137
+   "latency_ms": 0.139
   },
   {
    "id": "calendar_scheduling_example_874",
@@ -9986,7 +9991,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.144
+   "latency_ms": 0.143
   },
   {
    "id": "calendar_scheduling_example_875",
@@ -9997,7 +10002,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.127
+   "latency_ms": 0.136
   },
   {
    "id": "calendar_scheduling_example_876",
@@ -10008,7 +10013,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.138
+   "latency_ms": 0.13
   },
   {
    "id": "calendar_scheduling_example_878",
@@ -10019,7 +10024,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.137
+   "latency_ms": 0.134
   },
   {
    "id": "calendar_scheduling_example_879",
@@ -10041,7 +10046,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.128
+   "latency_ms": 0.132
   },
   {
    "id": "calendar_scheduling_example_881",
@@ -10052,7 +10057,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.136
+   "latency_ms": 0.137
   },
   {
    "id": "calendar_scheduling_example_883",
@@ -10063,7 +10068,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.102
+   "latency_ms": 0.104
   },
   {
    "id": "calendar_scheduling_example_884",
@@ -10074,7 +10079,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.113
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_885",
@@ -10085,7 +10090,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.099
+   "latency_ms": 0.085
   },
   {
    "id": "calendar_scheduling_example_886",
@@ -10107,7 +10112,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.091
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_888",
@@ -10118,7 +10123,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.103
   },
   {
    "id": "calendar_scheduling_example_889",
@@ -10129,7 +10134,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.118
+   "latency_ms": 0.121
   },
   {
    "id": "calendar_scheduling_example_890",
@@ -10140,7 +10145,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.125
+   "latency_ms": 0.128
   },
   {
    "id": "calendar_scheduling_example_891",
@@ -10162,7 +10167,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.139
+   "latency_ms": 0.136
   },
   {
    "id": "calendar_scheduling_example_893",
@@ -10173,7 +10178,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.135
+   "latency_ms": 0.14
   },
   {
    "id": "calendar_scheduling_example_894",
@@ -10184,7 +10189,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.111
   },
   {
    "id": "calendar_scheduling_example_895",
@@ -10195,7 +10200,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.159
+   "latency_ms": 0.157
   },
   {
    "id": "calendar_scheduling_example_896",
@@ -10206,7 +10211,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.122
+   "latency_ms": 0.123
   },
   {
    "id": "calendar_scheduling_example_898",
@@ -10217,7 +10222,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.12
+   "latency_ms": 0.124
   },
   {
    "id": "calendar_scheduling_example_901",
@@ -10228,7 +10233,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.152
+   "latency_ms": 0.153
   },
   {
    "id": "calendar_scheduling_example_902",
@@ -10239,7 +10244,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.154
+   "latency_ms": 0.155
   },
   {
    "id": "calendar_scheduling_example_903",
@@ -10250,7 +10255,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.134
+   "latency_ms": 0.131
   },
   {
    "id": "calendar_scheduling_example_904",
@@ -10261,7 +10266,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.174
+   "latency_ms": 0.179
   },
   {
    "id": "calendar_scheduling_example_906",
@@ -10272,7 +10277,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.132
+   "latency_ms": 0.135
   },
   {
    "id": "calendar_scheduling_example_907",
@@ -10283,7 +10288,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.141
+   "latency_ms": 0.128
   },
   {
    "id": "calendar_scheduling_example_908",
@@ -10294,7 +10299,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.114
+   "latency_ms": 0.116
   },
   {
    "id": "calendar_scheduling_example_909",
@@ -10305,7 +10310,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.135
+   "latency_ms": 0.136
   },
   {
    "id": "calendar_scheduling_example_910",
@@ -10316,7 +10321,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.15
+   "latency_ms": 0.151
   },
   {
    "id": "calendar_scheduling_example_911",
@@ -10327,7 +10332,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.1
+   "latency_ms": 0.098
   },
   {
    "id": "calendar_scheduling_example_912",
@@ -10338,7 +10343,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.167
+   "latency_ms": 0.165
   },
   {
    "id": "calendar_scheduling_example_913",
@@ -10349,7 +10354,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.173
+   "latency_ms": 0.19
   },
   {
    "id": "calendar_scheduling_example_914",
@@ -10360,7 +10365,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.126
+   "latency_ms": 0.128
   },
   {
    "id": "calendar_scheduling_example_915",
@@ -10371,7 +10376,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.131
+   "latency_ms": 0.133
   },
   {
    "id": "calendar_scheduling_example_916",
@@ -10382,7 +10387,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.122
+   "latency_ms": 0.143
   },
   {
    "id": "calendar_scheduling_example_918",
@@ -10393,7 +10398,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.145
+   "latency_ms": 0.148
   },
   {
    "id": "calendar_scheduling_example_921",
@@ -10404,7 +10409,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.131
+   "latency_ms": 0.127
   },
   {
    "id": "calendar_scheduling_example_922",
@@ -10415,7 +10420,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.184
+   "latency_ms": 0.183
   },
   {
    "id": "calendar_scheduling_example_923",
@@ -10426,7 +10431,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.121
+   "latency_ms": 0.123
   },
   {
    "id": "calendar_scheduling_example_924",
@@ -10448,7 +10453,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.161
+   "latency_ms": 0.163
   },
   {
    "id": "calendar_scheduling_example_926",
@@ -10481,7 +10486,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.183
+   "latency_ms": 0.177
   },
   {
    "id": "calendar_scheduling_example_930",
@@ -10492,7 +10497,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.171
+   "latency_ms": 0.169
   },
   {
    "id": "calendar_scheduling_example_931",
@@ -10514,7 +10519,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.17
+   "latency_ms": 0.169
   },
   {
    "id": "calendar_scheduling_example_933",
@@ -10525,7 +10530,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.142
+   "latency_ms": 0.145
   },
   {
    "id": "calendar_scheduling_example_934",
@@ -10547,7 +10552,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.142
+   "latency_ms": 0.143
   },
   {
    "id": "calendar_scheduling_example_938",
@@ -10558,7 +10563,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.144
+   "latency_ms": 0.141
   },
   {
    "id": "calendar_scheduling_example_939",
@@ -10569,7 +10574,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.098
+   "latency_ms": 0.099
   },
   {
    "id": "calendar_scheduling_example_940",
@@ -10580,7 +10585,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.093
+   "latency_ms": 0.094
   },
   {
    "id": "calendar_scheduling_example_941",
@@ -10591,7 +10596,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.129
+   "latency_ms": 0.133
   },
   {
    "id": "calendar_scheduling_example_942",
@@ -10602,7 +10607,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.156
+   "latency_ms": 0.16
   },
   {
    "id": "calendar_scheduling_example_943",
@@ -10613,7 +10618,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.113
+   "latency_ms": 0.117
   },
   {
    "id": "calendar_scheduling_example_944",
@@ -10624,7 +10629,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.167
+   "latency_ms": 0.172
   },
   {
    "id": "calendar_scheduling_example_946",
@@ -10635,7 +10640,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.127
+   "latency_ms": 0.132
   },
   {
    "id": "calendar_scheduling_example_947",
@@ -10646,7 +10651,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_948",
@@ -10657,7 +10662,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.113
+   "latency_ms": 0.114
   },
   {
    "id": "calendar_scheduling_example_949",
@@ -10668,7 +10673,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.14
+   "latency_ms": 0.142
   },
   {
    "id": "calendar_scheduling_example_950",
@@ -10679,7 +10684,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.139
+   "latency_ms": 0.142
   },
   {
    "id": "calendar_scheduling_example_951",
@@ -10690,7 +10695,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.135
+   "latency_ms": 0.138
   },
   {
    "id": "calendar_scheduling_example_952",
@@ -10701,7 +10706,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.18
+   "latency_ms": 0.184
   },
   {
    "id": "calendar_scheduling_example_953",
@@ -10712,7 +10717,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.146
+   "latency_ms": 0.148
   },
   {
    "id": "calendar_scheduling_example_954",
@@ -10723,7 +10728,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.115
   },
   {
    "id": "calendar_scheduling_example_955",
@@ -10734,7 +10739,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.157
+   "latency_ms": 0.16
   },
   {
    "id": "calendar_scheduling_example_956",
@@ -10745,7 +10750,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.118
+   "latency_ms": 0.12
   },
   {
    "id": "calendar_scheduling_example_957",
@@ -10756,7 +10761,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.173
+   "latency_ms": 0.175
   },
   {
    "id": "calendar_scheduling_example_958",
@@ -10767,7 +10772,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.137
+   "latency_ms": 0.135
   },
   {
    "id": "calendar_scheduling_example_959",
@@ -10778,7 +10783,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.11
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_960",
@@ -10789,7 +10794,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.147
+   "latency_ms": 0.132
   },
   {
    "id": "calendar_scheduling_example_961",
@@ -10800,7 +10805,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.162
+   "latency_ms": 0.166
   },
   {
    "id": "calendar_scheduling_example_962",
@@ -10811,7 +10816,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.138
+   "latency_ms": 0.139
   },
   {
    "id": "calendar_scheduling_example_964",
@@ -10822,7 +10827,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.131
+   "latency_ms": 0.13
   },
   {
    "id": "calendar_scheduling_example_965",
@@ -10833,7 +10838,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.123
+   "latency_ms": 0.124
   },
   {
    "id": "calendar_scheduling_example_966",
@@ -10844,7 +10849,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.136
+   "latency_ms": 0.134
   },
   {
    "id": "calendar_scheduling_example_967",
@@ -10866,7 +10871,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.108
+   "latency_ms": 0.109
   },
   {
    "id": "calendar_scheduling_example_969",
@@ -10877,7 +10882,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.155
+   "latency_ms": 0.158
   },
   {
    "id": "calendar_scheduling_example_970",
@@ -10888,7 +10893,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.15
+   "latency_ms": 0.151
   },
   {
    "id": "calendar_scheduling_example_971",
@@ -10899,7 +10904,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.156
+   "latency_ms": 0.158
   },
   {
    "id": "calendar_scheduling_example_972",
@@ -10910,7 +10915,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.119
+   "latency_ms": 0.12
   },
   {
    "id": "calendar_scheduling_example_973",
@@ -10921,7 +10926,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.207
+   "latency_ms": 0.206
   },
   {
    "id": "calendar_scheduling_example_974",
@@ -10932,7 +10937,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.147
+   "latency_ms": 0.15
   },
   {
    "id": "calendar_scheduling_example_975",
@@ -10943,7 +10948,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.111
+   "latency_ms": 0.112
   },
   {
    "id": "calendar_scheduling_example_976",
@@ -10954,7 +10959,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.145
+   "latency_ms": 0.151
   },
   {
    "id": "calendar_scheduling_example_977",
@@ -10965,7 +10970,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.157
+   "latency_ms": 0.161
   },
   {
    "id": "calendar_scheduling_example_978",
@@ -10987,7 +10992,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.149
+   "latency_ms": 0.153
   },
   {
    "id": "calendar_scheduling_example_980",
@@ -10998,7 +11003,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.184
+   "latency_ms": 0.187
   },
   {
    "id": "calendar_scheduling_example_981",
@@ -11009,7 +11014,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.14
+   "latency_ms": 0.138
   },
   {
    "id": "calendar_scheduling_example_982",
@@ -11020,7 +11025,7 @@
    "failure": null,
    "correct": false,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.153
+   "latency_ms": 0.157
   },
   {
    "id": "calendar_scheduling_example_983",
@@ -11031,7 +11036,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.148
+   "latency_ms": 0.149
   },
   {
    "id": "calendar_scheduling_example_984",
@@ -11042,7 +11047,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.144
+   "latency_ms": 0.141
   },
   {
    "id": "calendar_scheduling_example_986",
@@ -11053,7 +11058,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.133
+   "latency_ms": 0.134
   },
   {
    "id": "calendar_scheduling_example_987",
@@ -11064,7 +11069,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.121
+   "latency_ms": 0.12
   },
   {
    "id": "calendar_scheduling_example_988",
@@ -11075,7 +11080,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.156
+   "latency_ms": 0.157
   },
   {
    "id": "calendar_scheduling_example_990",
@@ -11086,7 +11091,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.141
+   "latency_ms": 0.146
   },
   {
    "id": "calendar_scheduling_example_991",
@@ -11097,7 +11102,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.126
+   "latency_ms": 0.129
   },
   {
    "id": "calendar_scheduling_example_992",
@@ -11119,7 +11124,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.125
+   "latency_ms": 0.128
   },
   {
    "id": "calendar_scheduling_example_994",
@@ -11130,7 +11135,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.142
+   "latency_ms": 0.143
   },
   {
    "id": "calendar_scheduling_example_995",
@@ -11141,7 +11146,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.13
+   "latency_ms": 0.131
   },
   {
    "id": "calendar_scheduling_example_996",
@@ -11152,7 +11157,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.067
+   "latency_ms": 0.068
   },
   {
    "id": "calendar_scheduling_example_997",
@@ -11163,7 +11168,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.105
+   "latency_ms": 0.106
   },
   {
    "id": "calendar_scheduling_example_998",
@@ -11174,7 +11179,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.09
+   "latency_ms": 0.082
   },
   {
    "id": "calendar_scheduling_example_999",
@@ -11185,7 +11190,7 @@
    "failure": null,
    "correct": true,
    "gold_valid_under_our_parse": true,
-   "latency_ms": 0.125
+   "latency_ms": 0.13
   }
  ]
 }

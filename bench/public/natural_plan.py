@@ -227,6 +227,14 @@ def run() -> dict:
         "eval": _block(ev_recs),
         "dev_900": _block(dev_recs),
         "all_1000_reference": _block(ev_recs + dev_recs),
+        "reference_gemini_1_5_pro_5shot_shipped_in_dataset": {
+            "what": "official solve rate of the dataset's own `pred_5shot_pro` field (Gemini 1.5 Pro responses "
+                    "released by the authors), scored here with the same official function on the same items",
+            "eval": official.compute_solve_rate([data[k]["pred_5shot_pro"] for k in ev],
+                                                [data[k]["golden_plan"] for k in ev]),
+            "all_1000": official.compute_solve_rate([data[k]["pred_5shot_pro"] for k in ev + dev],
+                                                    [data[k]["golden_plan"] for k in ev + dev]),
+        },
         "inference_cost_usd": 0.0,
         "records_eval": ev_recs,
         "records_dev": dev_recs,
@@ -237,5 +245,6 @@ def run() -> dict:
 
 if __name__ == "__main__":
     p = run()
+    print(p["reference_gemini_1_5_pro_5shot_shipped_in_dataset"])
     for k in ("eval", "dev_900", "all_1000_reference"):
         print(k, json.dumps({x: p[k][x] for x in p[k] if x != "by_people_days"}))
