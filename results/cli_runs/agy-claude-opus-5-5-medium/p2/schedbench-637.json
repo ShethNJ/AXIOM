@@ -1,0 +1,37 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-637",
+ "prompt_chars": 11796,
+ "prompt_sha256": "14d436ae104ff05a",
+ "started": "2026-12-06T23:38:50+0530",
+ "raw_output": "Initial Greenlight: 0 is part of the list below. This schedule has a makespan of 50. I checked by hand that it meets every precedence rule and stays within every resource capacity in every time period. I did not prove that 50 is the minimum. My hand reasoning rules out 43 to 46, but I could not find a 47–49 schedule or prove one impossible.\n\nGrip Rigging: 45\nRelease Packaging: 17\nPrincipal Photography: 10\nFootage Rendering: 10\nStunt Coordination: 34\nEquipment Calibration: 2\nEditorial Assembly: 9\nProp Coordination: 11\nContract Finalization: 20\nWardrobe Prep: 17\nMakeup Scheduling: 41\nSound Capture: 2\nFootage Review: 12\nStoryboard Revision: 28\nInitial Greenlight: 0\nArchiving and Logging: 12\nStage Setup: 0\nLens Package Check: 38\nFinal Delivery: 50\nBlocking Review: 27\nLocation Scouting: 18\nSet Dressing: 36\nCamera Positioning: 37\nVisual Cleanup: 14\nHair Styling Prep: 47\nShot Planning: 0\nRehearsal Session: 28\nLighting Design: 14\nFinal Quality Review: 17\nCasting Review: 20\nCall Sheet Assembly: 22\nColor Grading: 6\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 10968,
+  "output_tokens": 77523,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 88491
+ },
+ "latency_s": 734.4,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Initial Greenlight: 0 is part of the list below. This schedule has a makespan of 50. I checked by hand that it meets every precedence rule and stays within every resource capacity in every time period. I did not prove that 50 is the minimum. My hand reasoning rules out 43 to 46, but I could not find a 47–49 schedule or prove one impossible.\n\nGrip Rigging: 45\nRelease Packaging: 17\nPrincipal Photography: 10\nFootage Rendering: 10\nStunt Coordination: 34\nEquipment Calibration: 2\nEditorial Assembly: 9\nProp Coordination: 11\nContract Finalization: 20\nWardrobe Prep: 17\nMakeup Scheduling: 41\nSound Capture: 2\nFootage Review: 12\nStoryboard Revision: 28\nInitial Greenlight: 0\nArchiving and Logging: 12\nStage Setup: 0\nLens Package Check: 38\nFinal Delivery: 50\nBlocking Review: 27\nLocation Scouting: 18\nSet Dressing: 36\nCamera Positioning: 37\nVisual Cleanup: 14\nHair Styling Prep: 47\nShot Planning: 0\nRehearsal Session: 28\nLighting Design: 14\nFinal Quality Review: 17\nCasting Review: 20\nCall Sheet Assembly: 22\nColor Grading: 6\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "RCPSP-SM bks=50 makespan=None bad line 'Initial Greenlight: 0 is part of the list below. This schedu' (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

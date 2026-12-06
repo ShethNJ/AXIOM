@@ -1,0 +1,38 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-466",
+ "prompt_chars": 11873,
+ "prompt_sha256": "ce6187d22ac637bf",
+ "started": "2026-12-06T23:34:14+0530",
+ "raw_output": "Sound Mix Prep: 0\nTrailer Assembly: 13\nFinal Delivery: 58\nPrincipal Photography: 48\nAsset Ingest: 25\nVendor Coordination: 27\nMusic Spotting: 0\nSubtitle Timing: 15\nDistribution Handoff: 41\nScript Clearance: 27\nPrint Mastering: 36\nInitial Greenlight: 0\nCrew Briefing: 27\nMarketing Still Review: 18\nArchive Export: 37\nContract Finalization: 51\nBackup Validation: 10\nEffects Compositing: 10\nSchedule Lock: 47\nFestival Cut Review: 25\nShot Planning: 41\nEquipment Return: 41\nRights Verification: 9\nEquipment Calibration: 53\nQC Playback: 34\nPickup Planning: 17\nMetadata Review: 0\nProduction Briefing: 13\nReshoot Coordination: 39\nDelivery Format Check: 27\nStage Setup: 50\nTitle Sequence Prep: 10\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 10969,
+  "output_tokens": 28822,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 39791
+ },
+ "latency_s": 276.7,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Sound Mix Prep: 0\nTrailer Assembly: 13\nFinal Delivery: 58\nPrincipal Photography: 48\nAsset Ingest: 25\nVendor Coordination: 27\nMusic Spotting: 0\nSubtitle Timing: 15\nDistribution Handoff: 41\nScript Clearance: 27\nPrint Mastering: 36\nInitial Greenlight: 0\nCrew Briefing: 27\nMarketing Still Review: 18\nArchive Export: 37\nContract Finalization: 51\nBackup Validation: 10\nEffects Compositing: 10\nSchedule Lock: 47\nFestival Cut Review: 25\nShot Planning: 41\nEquipment Return: 41\nRights Verification: 9\nEquipment Calibration: 53\nQC Playback: 34\nPickup Planning: 17\nMetadata Review: 0\nProduction Briefing: 13\nReshoot Coordination: 39\nDelivery Format Check: 27\nStage Setup: 50\nTitle Sequence Prep: 10\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=58 makespan=58 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

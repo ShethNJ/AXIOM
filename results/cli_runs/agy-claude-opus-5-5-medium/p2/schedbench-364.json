@@ -1,0 +1,37 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-364",
+ "prompt_chars": 7726,
+ "prompt_sha256": "3e240be1ae4f6dba",
+ "started": "2026-12-06T23:32:00+0530",
+ "raw_output": "Parkside step 1: start=98\nParkside step 2: start=228\nParkside step 3: start=289\nParkside step 4: start=364\nParkside step 5: start=451\nWalden step 1: start=371\nWalden step 2: start=400\nWalden step 3: start=475\nWalden step 4: start=533\nWalden step 5: start=595\nGarden step 1: start=321\nGarden step 2: start=358\nGarden step 3: start=371\nGarden step 4: start=392\nGarden step 5: start=487\nIronwood step 1: start=0\nIronwood step 2: start=14\nIronwood step 3: start=82\nIronwood step 4: start=158\nIronwood step 5: start=214\nHillside step 1: start=409\nHillside step 2: start=524\nHillside step 3: start=589\nHillside step 4: start=743\nHillside step 5: start=832\nTimberline step 1: start=358\nTimberline step 2: start=392\nTimberline step 3: start=399\nTimberline step 4: start=481\nTimberline step 5: start=542\nBrookfield step 1: start=611\nBrookfield step 2: start=910\nBrookfield step 3: start=984\nBrookfield step 4: start=1023\nBrookfield step 5: start=1113\nHarrison step 1: start=0\nHarrison step 2: start=108\nHarrison step 3: start=203\nHarrison step 4: start=286\nHarrison step 5: start=371\nOakmont step 1: start=400\nOakmont step 2: start=478\nOakmont step 3: start=595\nOakmont step 4: start=713\nOakmont step 5: start=759\nLexington step 1: start=0\nLexington step 2: start=36\nLexington step 3: start=97\nLexington step 4: start=224\nLexington step 5: start=275\nConcord step 1: start=203\nConcord step 2: start=289\nConcord step 3: start=363\nConcord step 4: start=575\nConcord step 5: start=664\nRiverbend step 1: start=809\nRiverbend step 2: start=890\nRiverbend step 3: start=973\nRiverbend step 4: start=984\nRiverbend step 5: start=1189\nRosewood step 1: start=150\nRosewood step 2: start=328\nRosewood step 3: start=600\nRosewood step 4: start=639\nRosewood step 5: start=1101\nGreenfield step 1: start=129\nGreenfield step 2: start=490\nGreenfield step 3: start=638\nGreenfield step 4: start=832\nGreenfield step 5: start=930\nDalton step 1: start=14\nDalton step 2: start=98\nDalton step 3: start=166\nDalton step 4: start=443\nDalton step 5: start=1211\nHudson step 1: start=690\nHudson step 2: start=781\nHudson step 3: start=820\nHudson step 4: start=910\nHudson step 5: start=1112\nGlenwood step 1: start=623\nGlenwood step 2: start=713\nGlenwood step 3: start=781\nGlenwood step 4: start=930\nGlenwood step 5: start=982\nTrenton step 1: start=890\nTrenton step 2: start=961\nTrenton step 3: start=1069\nTrenton step 4: start=1157\nTrenton step 5: start=1189\nBriarwood step 1: start=6\nBriarwood step 2: start=82\nBriarwood step 3: start=273\nBriarwood step 4: start=936\nBriarwood step 5: start=1146\nHamilton step 1: start=553\nHamilton step 2: start=759\nHamilton step 3: start=820\nHamilton step 4: start=976\nHamilton step 5: start=1023\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 10199,
+  "output_tokens": 30954,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 41153
+ },
+ "latency_s": 282.3,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Parkside step 1: start=98\nParkside step 2: start=228\nParkside step 3: start=289\nParkside step 4: start=364\nParkside step 5: start=451\nWalden step 1: start=371\nWalden step 2: start=400\nWalden step 3: start=475\nWalden step 4: start=533\nWalden step 5: start=595\nGarden step 1: start=321\nGarden step 2: start=358\nGarden step 3: start=371\nGarden step 4: start=392\nGarden step 5: start=487\nIronwood step 1: start=0\nIronwood step 2: start=14\nIronwood step 3: start=82\nIronwood step 4: start=158\nIronwood step 5: start=214\nHillside step 1: start=409\nHillside step 2: start=524\nHillside step 3: start=589\nHillside step 4: start=743\nHillside step 5: start=832\nTimberline step 1: start=358\nTimberline step 2: start=392\nTimberline step 3: start=399\nTimberline step 4: start=481\nTimberline step 5: start=542\nBrookfield step 1: start=611\nBrookfield step 2: start=910\nBrookfield step 3: start=984\nBrookfield step 4: start=1023\nBrookfield step 5: start=1113\nHarrison step 1: start=0\nHarrison step 2: start=108\nHarrison step 3: start=203\nHarrison step 4: start=286\nHarrison step 5: start=371\nOakmont step 1: start=400\nOakmont step 2: start=478\nOakmont step 3: start=595\nOakmont step 4: start=713\nOakmont step 5: start=759\nLexington step 1: start=0\nLexington step 2: start=36\nLexington step 3: start=97\nLexington step 4: start=224\nLexington step 5: start=275\nConcord step 1: start=203\nConcord step 2: start=289\nConcord step 3: start=363\nConcord step 4: start=575\nConcord step 5: start=664\nRiverbend step 1: start=809\nRiverbend step 2: start=890\nRiverbend step 3: start=973\nRiverbend step 4: start=984\nRiverbend step 5: start=1189\nRosewood step 1: start=150\nRosewood step 2: start=328\nRosewood step 3: start=600\nRosewood step 4: start=639\nRosewood step 5: start=1101\nGreenfield step 1: start=129\nGreenfield step 2: start=490\nGreenfield step 3: start=638\nGreenfield step 4: start=832\nGreenfield step 5: start=930\nDalton step 1: start=14\nDalton step 2: start=98\nDalton step 3: start=166\nDalton step 4: start=443\nDalton step 5: start=1211\nHudson step 1: start=690\nHudson step 2: start=781\nHudson step 3: start=820\nHudson step 4: start=910\nHudson step 5: start=1112\nGlenwood step 1: start=623\nGlenwood step 2: start=713\nGlenwood step 3: start=781\nGlenwood step 4: start=930\nGlenwood step 5: start=982\nTrenton step 1: start=890\nTrenton step 2: start=961\nTrenton step 3: start=1069\nTrenton step 4: start=1157\nTrenton step 5: start=1189\nBriarwood step 1: start=6\nBriarwood step 2: start=82\nBriarwood step 3: start=273\nBriarwood step 4: start=936\nBriarwood step 5: start=1146\nHamilton step 1: start=553\nHamilton step 2: start=759\nHamilton step 3: start=820\nHamilton step 4: start=976\nHamilton step 5: start=1023\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "JSPLib bks=1165 makespan=None unknown step ('Parkside', 1) (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

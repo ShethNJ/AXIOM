@@ -1,0 +1,37 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-822",
+ "prompt_chars": 7681,
+ "prompt_sha256": "a77ec44a718d1ed7",
+ "started": "2026-12-06T23:56:48+0530",
+ "raw_output": "Forest step 1: start=0\nForest step 2: start=23\nForest step 3: start=116\nForest step 4: start=278\nForest step 5: start=354\nForest step 6: start=485\nForest step 7: start=556\nForest step 8: start=615\nForest step 9: start=705\nForest step 10: start=794\nBelmont step 1: start=160\nBelmont step 2: start=250\nBelmont step 3: start=326\nBelmont step 4: start=526\nBelmont step 5: start=623\nBelmont step 6: start=679\nBelmont step 7: start=704\nBelmont step 8: start=731\nBelmont step 9: start=802\nBelmont step 10: start=925\nSpringfield step 1: start=11\nSpringfield step 2: start=116\nSpringfield step 3: start=177\nSpringfield step 4: start=215\nSpringfield step 5: start=281\nSpringfield step 6: start=349\nSpringfield step 7: start=423\nSpringfield step 8: start=503\nSpringfield step 9: start=517\nSpringfield step 10: start=523\nMeridian step 1: start=5\nMeridian step 2: start=24\nMeridian step 3: start=82\nMeridian step 4: start=144\nMeridian step 5: start=190\nMeridian step 6: start=215\nMeridian step 7: start=226\nMeridian step 8: start=354\nMeridian step 9: start=443\nMeridian step 10: start=523\nOakwood step 1: start=23\nOakwood step 2: start=101\nOakwood step 3: start=148\nOakwood step 4: start=210\nOakwood step 5: start=226\nOakwood step 6: start=281\nOakwood step 7: start=338\nOakwood step 8: start=416\nOakwood step 9: start=523\nOakwood step 10: start=562\nSouthgate step 1: start=326\nSouthgate step 2: start=392\nSouthgate step 3: start=450\nSouthgate step 4: start=462\nSouthgate step 5: start=556\nSouthgate step 6: start=623\nSouthgate step 7: start=638\nSouthgate step 8: start=705\nSouthgate step 9: start=774\nSouthgate step 10: start=794\nCedar step 1: start=0\nCedar step 2: start=39\nCedar step 3: start=115\nCedar step 4: start=203\nCedar step 5: start=286\nCedar step 6: start=310\nCedar step 7: start=379\nCedar step 8: start=517\nCedar step 9: start=532\nCedar step 10: start=620\nRosewood step 1: start=194\nRosewood step 2: start=281\nRosewood step 3: start=382\nRosewood step 4: start=466\nRosewood step 5: start=482\nRosewood step 6: start=679\nRosewood step 7: start=772\nRosewood step 8: start=802\nRosewood step 9: start=859\nRosewood step 10: start=925\nLaurel step 1: start=115\nLaurel step 2: start=212\nLaurel step 3: start=281\nLaurel step 4: start=363\nLaurel step 5: start=423\nLaurel step 6: start=485\nLaurel step 7: start=526\nLaurel step 8: start=630\nLaurel step 9: start=665\nLaurel step 10: start=699\nRiverview step 1: start=0\nRiverview step 2: start=5\nRiverview step 3: start=24\nRiverview step 4: start=44\nRiverview step 5: start=56\nRiverview step 6: start=150\nRiverview step 7: start=367\nRiverview step 8: start=599\nRiverview step 9: start=630\nRiverview step 10: start=726\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 10197,
+  "output_tokens": 22771,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 8891,
+  "total_tokens": 32968
+ },
+ "latency_s": 224.3,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Forest step 1: start=0\nForest step 2: start=23\nForest step 3: start=116\nForest step 4: start=278\nForest step 5: start=354\nForest step 6: start=485\nForest step 7: start=556\nForest step 8: start=615\nForest step 9: start=705\nForest step 10: start=794\nBelmont step 1: start=160\nBelmont step 2: start=250\nBelmont step 3: start=326\nBelmont step 4: start=526\nBelmont step 5: start=623\nBelmont step 6: start=679\nBelmont step 7: start=704\nBelmont step 8: start=731\nBelmont step 9: start=802\nBelmont step 10: start=925\nSpringfield step 1: start=11\nSpringfield step 2: start=116\nSpringfield step 3: start=177\nSpringfield step 4: start=215\nSpringfield step 5: start=281\nSpringfield step 6: start=349\nSpringfield step 7: start=423\nSpringfield step 8: start=503\nSpringfield step 9: start=517\nSpringfield step 10: start=523\nMeridian step 1: start=5\nMeridian step 2: start=24\nMeridian step 3: start=82\nMeridian step 4: start=144\nMeridian step 5: start=190\nMeridian step 6: start=215\nMeridian step 7: start=226\nMeridian step 8: start=354\nMeridian step 9: start=443\nMeridian step 10: start=523\nOakwood step 1: start=23\nOakwood step 2: start=101\nOakwood step 3: start=148\nOakwood step 4: start=210\nOakwood step 5: start=226\nOakwood step 6: start=281\nOakwood step 7: start=338\nOakwood step 8: start=416\nOakwood step 9: start=523\nOakwood step 10: start=562\nSouthgate step 1: start=326\nSouthgate step 2: start=392\nSouthgate step 3: start=450\nSouthgate step 4: start=462\nSouthgate step 5: start=556\nSouthgate step 6: start=623\nSouthgate step 7: start=638\nSouthgate step 8: start=705\nSouthgate step 9: start=774\nSouthgate step 10: start=794\nCedar step 1: start=0\nCedar step 2: start=39\nCedar step 3: start=115\nCedar step 4: start=203\nCedar step 5: start=286\nCedar step 6: start=310\nCedar step 7: start=379\nCedar step 8: start=517\nCedar step 9: start=532\nCedar step 10: start=620\nRosewood step 1: start=194\nRosewood step 2: start=281\nRosewood step 3: start=382\nRosewood step 4: start=466\nRosewood step 5: start=482\nRosewood step 6: start=679\nRosewood step 7: start=772\nRosewood step 8: start=802\nRosewood step 9: start=859\nRosewood step 10: start=925\nLaurel step 1: start=115\nLaurel step 2: start=212\nLaurel step 3: start=281\nLaurel step 4: start=363\nLaurel step 5: start=423\nLaurel step 6: start=485\nLaurel step 7: start=526\nLaurel step 8: start=630\nLaurel step 9: start=665\nLaurel step 10: start=699\nRiverview step 1: start=0\nRiverview step 2: start=5\nRiverview step 3: start=24\nRiverview step 4: start=44\nRiverview step 5: start=56\nRiverview step 6: start=150\nRiverview step 7: start=367\nRiverview step 8: start=599\nRiverview step 9: start=630\nRiverview step 10: start=726\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "JSPLib bks=887 makespan=None unknown step ('Forest', 1) (checker=ours; correct = feasible and gap<=5%)"
+ }
+}
