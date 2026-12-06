@@ -5,4 +5,4 @@
 - 3 cost vs accuracy: 3_cost_vs_accuracy.png
 - 4 regret (policies, ablations): 4_regret_policies_ablations.png
 - 5 C4 calibration: 5_calibration_c4.png
-- 6 C8 verification budget: pending: depends on the C8 generator (no scored cib-c8 records)
+- 6 C8 verification budget: 6_verification_budget_c8.png

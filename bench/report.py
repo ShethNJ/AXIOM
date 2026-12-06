@@ -162,10 +162,13 @@ def load_records(runs_dir: Path = RUNS_DIR) -> list[dict]:
     for (suite, split, _, _, ver), (rank, r) in best.items():
         if split == "heldout" and is_scored(r) and (suite not in latest or r["run_id"] > latest[suite][0]):
             latest[suite] = (r["run_id"], ver)
+    built = {(k[0], k[1]) for k in best if not str(best[k][1].get("dataset_version") or "").startswith("pending")}
     out = []
     for k in sorted(best):
         r = best[k][1]
         suite, split, ver = k[0], k[1], k[4]
+        if str(r.get("dataset_version") or "").startswith("pending") and (suite, split) in built:
+            continue  # placeholder records from before the track existed: superseded by real runs
         if split == "heldout" and suite in latest and ver != latest[suite][1]:
             r = {**r, "split": f"heldout (superseded {ver})"}
         out.append(r)
