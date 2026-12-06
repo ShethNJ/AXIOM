@@ -516,6 +516,70 @@ BASELINES = {"do-nothing": do_nothing, "act-now": act_now, "chase-all": ChaseAll
              "most-uncertain-first": MostUncertainFirst, "critical-path-first": CriticalPathFirst}
 
 
+# --------------------------------------------------------------------------- random small instances
+
+def _lever(id, target, effect, cost, valid_until):
+    return {"id": id, "name": id, "kind": "shorten", "target": target, "effect_days": effect, "cost_usd": cost,
+            "valid_until_day": valid_until, "cost_schedule": None, "reservation": None, "excludes": []}
+
+
+def _question(id, latent, cost, delay, reliability):
+    return {"id": id, "latent": latent, "cost_usd": cost, "delay_days": delay, "owner_role": "synthetic",
+            "reliability": reliability}
+
+
+def random_small_instance(rng, max_questions: int = 2, single_question: bool = False) -> dict:
+    """Seeded random instance inside the exact-expectimax limits (synthetic; for tests and policy comparisons).
+
+    rng: random.Random. 1-2 uncertain activities (2-3 outcomes) feeding END, optional factor, 2-3 epochs in
+    days 0..4, 1-3 levers (random expiry, price step, reservation, exclusion), 1..max_questions questions
+    (perfect or 70 % / 90 % reliable, delay 1-3), optional scheduled event. single_question=True forces one."""
+    n_unc = rng.randint(1, 2)
+    acts, precs = [], []
+    for i in range(n_unc):
+        k = rng.randint(2, 3)
+        outs = sorted(rng.sample(range(3, 16), k))
+        ps = [rng.random() + 0.1 for _ in range(k)]
+        acts.append({"id": f"U{i}", "name": f"U{i}", "release_day": 0,
+                     "duration": {"nominal_days": outs[0], "outcomes": outs, "probs": [x / sum(ps) for x in ps],
+                                  "factors": []}})
+    acts.append({"id": "END", "name": "END", "release_day": None, "duration": {"nominal_days": rng.randint(1, 3)}})
+    precs = [{"before": a["id"], "after": "END", "lag_days": 0} for a in acts[:-1]]
+    facts = []
+    if rng.random() < 0.3:
+        facts.append({"id": "F", "value": {"kind": "factor", "name": "FX", "p_active": 0.3,
+                                           "shift": {"U0": rng.randint(1, 4)}}})
+    epochs = sorted(rng.sample(range(0, 5), rng.randint(2, 3)))
+    levers = []
+    for j in range(rng.randint(1, 3)):
+        lv = _lever(id=f"L{j}", target=rng.choice([a["id"] for a in acts]), effect=rng.randint(1, 6),
+                   cost=500.0 * rng.randint(1, 20), valid_until=rng.choice([None, epochs[0], epochs[-1] - 1]))
+        if rng.random() < 0.3:
+            lv["cost_schedule"] = [[rng.choice(epochs), 500.0 * rng.randint(1, 20)]]
+        if rng.random() < 0.3:
+            lv["reservation"] = {"cost_usd": 250.0 * rng.randint(1, 4), "hold_days": rng.randint(1, 4)}
+        levers.append(lv)
+    if len(levers) >= 2 and rng.random() < 0.3:
+        levers[0]["excludes"] = [levers[1]["id"]]
+    qs = []
+    for j in range(1 if single_question else rng.randint(1, max_questions)):
+        lat = acts[rng.randrange(n_unc)]
+        n = len(lat["duration"]["outcomes"])
+        acc = rng.choice([None, 0.7, 0.9])
+        R = None if acc is None else [[acc if a == b else (1 - acc) / (n - 1) for b in range(n)] for a in range(n)]
+        qs.append(_question(f"Q{j}", lat["id"], cost=100.0 * rng.randint(1, 20), delay=rng.randint(1, 3),
+                           reliability=R))
+    total = max(o for a in acts[:-1] for o in a["duration"]["outcomes"]) + acts[-1]["duration"]["nominal_days"]
+    events = []
+    if rng.random() < 0.25:
+        events.append({"id": "E", "day": rng.choice(epochs), "latent": "U0", "reliability": None})
+    return {"project": {"today": epochs[0], "activities": acts, "precedences": precs,
+                        "milestones": [{"id": "M", "name": "M", "activity": "END",
+                                        "required_day": total - rng.randint(0, 8)}],
+                        "levers": levers, "questions": qs, "facts": facts},
+            "milestone": "M", "epochs": epochs, "delay_cost_per_day": 1000.0 * rng.randint(1, 5), "events": events}
+
+
 # --------------------------------------------------------------------------- adapter for external agents
 
 
