@@ -68,6 +68,10 @@ def check(p: SchedProblem, sol: SchedSolution) -> tuple[bool, str, Optional[int]
         m = sol.modes.get(t.id, 0)
         if not 0 <= m < len(t.modes):
             return False, f"{t.id}: mode {m} does not exist", None
+        if p.horizon is not None and sol.starts[t.id] + t.modes[m].duration > p.horizon:  # OPT-1 (wOPT-D)
+            return False, f"{t.id}: finish {sol.starts[t.id] + t.modes[m].duration} after horizon {p.horizon}", None
+        if not 0 <= m < len(t.modes):
+            return False, f"{t.id}: mode {m} does not exist", None
         s = sol.starts[t.id]
         if s < t.release or s < 0:
             return False, f"{t.id}: start {s} before release {t.release}", None
@@ -89,7 +93,8 @@ def check(p: SchedProblem, sol: SchedSolution) -> tuple[bool, str, Optional[int]
         for s, f, dem in use:
             if s <= x < f:
                 for r, u in dem.items():
-                    load[r] = load.get(r, 0) + u
+                    if u:  # OPT-2 (wOPT-D): holding 0 units holds nothing
+                        load[r] = load.get(r, 0) + u
         for r, u in load.items():
             if r not in caps:
                 return False, f"demand on undeclared resource {r}", None

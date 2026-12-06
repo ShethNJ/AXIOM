@@ -100,6 +100,9 @@ class SchedSolution(BaseModel):
     seed: Optional[int] = None
     warm_start: Optional[str] = None  # name of the heuristic used as hint, or None
     horizon_used: Optional[int] = None
+    deterministic_time: Optional[float] = None  # CP-SAT deterministic time (machine-independent work measure)
+    first_solution_s: Optional[float] = None  # wall seconds to the first feasible incumbent (solution callback)
+    fallback: Optional[str] = None  # name of the heuristic whose incumbent was returned because the solver had none
     checked: Optional[bool] = None  # production check passed (dispatch.check)
     check_detail: str = ""
     unsupported: list[str] = []
