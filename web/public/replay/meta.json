@@ -1,12 +1,12 @@
 {
  "mode": "replay",
- "commit": "d012fe5",
+ "commit": "8e391a3",
  "schema_version": 2,
  "project_id": "project-alpha",
  "project_name": "Project Alpha (synthetic)",
  "today": 0,
  "day0_date": "2026-12-07",
- "recorded_at": "2026-12-06T18:12:08+00:00",
+ "recorded_at": "2026-12-06T18:13:25+00:00",
  "api_version": "v1",
  "human_login_available": false
 }
