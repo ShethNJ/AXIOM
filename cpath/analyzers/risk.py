@@ -17,7 +17,7 @@ from cpath.engine import chance
 from cpath.engine import stochastic as st
 from cpath.project import new_run_id
 from cpath.registry import register_analyzer
-from cpath.schemas import Budget, Envelope, JobProgram, Probability, ProjectState, Verdict
+from cpath.schemas import Budget, Deadline, Envelope, JobProgram, Probability, ProjectState, Verdict
 
 N_SEARCH = 2000
 N_VALID = 10000
@@ -42,15 +42,30 @@ def _target(state: ProjectState, job: Optional[JobProgram]):
     return None, None, None, None
 
 
-def _plan_stats(state, m, draws, ids, cost, net, loss=None) -> dict:
+def _plan_stats(state, m, draws, ids, cost, net, loss=None, required: Optional[int] = None) -> dict:
+    """Reliability numbers against `required` (the job deadline if one was given, else the contract day);
+    the delay loss is contractual, so it is always measured against the milestone's contract required day."""
+    required = m.required_day if required is None else required
     fin, _, viol = st.forward(state, draws.base, ids, net)
     nom, _ = st.finish_days(state, net.nominal[None, :], ids, net)
     out = {"lever_ids": list(ids), "cost_usd": float(cost), "new_earliest_day": int(nom[m.id][0]),
-           **st.milestone_stats(fin[m.id], m.required_day, draws.weights, violated=viol, loss=loss),
+           **st.milestone_stats(fin[m.id], required, draws.weights, violated=viol),
+           "required_day": required,
            "sample": {"seed": draws.seed, "stream": draws.stream, "n": draws.n}}
     if loss is not None:
-        out["expected_total_loss_usd"] = out["cost_usd"] + out["expected_loss_usd"]
+        ls = st.milestone_stats(fin[m.id], m.required_day, draws.weights, violated=viol, loss=loss)
+        out["expected_loss_usd"] = ls["expected_loss_usd"]
+        out["expected_loss_ci95"] = ls.get("expected_loss_ci95")
+        out["expected_total_loss_usd"] = (None if ls["expected_loss_usd"] is None
+                                          else out["cost_usd"] + ls["expected_loss_usd"])
     return out
+
+
+def _job_deadline(job: Optional[JobProgram], milestone: str) -> Optional[int]:
+    """The job's Deadline day for this milestone (the composite compiler emits day - buffer); the earliest if
+    several are given."""
+    days = [p.day for p in (job.constraints if job else []) if isinstance(p, Deadline) and p.milestone == milestone]
+    return min(days) if days else None
 
 
 def demo_properties(result: dict) -> dict:
@@ -104,6 +119,8 @@ class RiskAnalyzer:
             return Envelope(run_id=new_run_id(), analyzer=self.name, confidence=0.0, needs_human=True,
                             reason="project has no milestones", result={"label": "modeled"})
         m = state.milestone(ms_id)
+        job_day = _job_deadline(job, m.id)
+        required = m.required_day if job_day is None else job_day
         budget = next((p for p in (job.constraints if job else []) if isinstance(p, Budget)), None)
         max_usd = budget.max_usd if budget else None
         dl, dprobs = chance.delay_loss_from(state, job, m.id)
@@ -121,38 +138,44 @@ class RiskAnalyzer:
                 confs.append(f.confidence)
 
         report = st.draw(state, N_VALID, SEED, chance.REPORT_STREAM)
-        nominal = _plan_stats(state, m, report, [], 0.0, net, dl)
+        nominal = _plan_stats(state, m, report, [], 0.0, net, dl, required)
         rep = st.evaluate(state, report, [], net)
-        all_ms = {mm.id: {**st.milestone_stats(rep.finish[mm.id], mm.required_day, violated=rep.violated),
-                          "required_day": mm.required_day} for mm in state.milestones}
-        det, _, _ = det_best_plan(state, m, m.required_day, max_usd)
+        days = {mm.id: (required if mm.id == m.id else (_job_deadline(job, mm.id) or mm.required_day))
+                for mm in state.milestones}
+        all_ms = {mm.id: {**st.milestone_stats(rep.finish[mm.id], days[mm.id], violated=rep.violated),
+                          "required_day": days[mm.id]} for mm in state.milestones}
+        det, _, _ = det_best_plan(state, m, required, max_usd)
         det_plan = None
         if det is not None:
             ids, cost, _, _ = det
             cost = sum(chance.price(state.lever(i), state.today) for i in ids)
-            det_plan = _plan_stats(state, m, report, ids, cost, net, dl)
+            det_plan = _plan_stats(state, m, report, ids, cost, net, dl, required)
 
         result: dict = {
-            "label": "modeled", "milestone_id": m.id, "milestone_name": m.name, "required_day": m.required_day,
+            "label": "modeled", "milestone_id": m.id, "milestone_name": m.name, "required_day": required,
+            "contract_required_day": m.required_day, "job_deadline_day": job_day,
+            "required_day_source": "job deadline" if job_day is not None else "contract",
+            "loss_required_day": m.required_day,
             "minimum": minimum, "target_source": tsrc, "fixed_policy": True, "policy_note": chance.POLICY_NOTE,
             "scenario_count": st.scenario_count(state),
             "nominal": nominal, "milestones": all_ms, "deterministic_plan": det_plan,
             "delay_cost_usd_per_day": usd_day, "delay_cost_source": dsrc,
             "delay_loss": dl.describe() if dl is not None else None,
-            "max_lag_note": ("max-lag violations on the as-soon-as-possible schedule count as failures "
-                             "(conservative)" if st.max_lags(state) else None),
+            "max_lag_note": ("least feasible schedule per sample (max lags enforced); samples with no feasible "
+                             "schedule count as failures" if st.max_lags(state) else None),
         }
         notes: list[str] = []
         exact = st.enumerate_exact(state)
         if exact is not None:
             ex = st.evaluate(state, exact, [], net)
-            result["nominal_exact"] = st.milestone_stats(ex.finish[m.id], m.required_day, exact.weights,
+            result["nominal_exact"] = st.milestone_stats(ex.finish[m.id], required, exact.weights,
                                                          violated=ex.violated)
 
-        result["frontier"] = chance.frontier(state, m.id, N_SEARCH, SEED, job, max_usd)
+        result["frontier"] = chance.frontier(state, m.id, N_SEARCH, SEED, job, max_usd, required_day=required)
         ch = None
         if minimum is not None:
-            ch = chance.min_cost_for_reliability(state, m.id, minimum, N_SEARCH, N_VALID, SEED, job, max_usd)
+            ch = chance.min_cost_for_reliability(state, m.id, minimum, N_SEARCH, N_VALID, SEED, job, max_usd,
+                                                 required_day=required)
             result["chance"] = ch
             result["search"] = ch.get("search")
         else:
@@ -175,13 +198,13 @@ class RiskAnalyzer:
                         "p_on_time_lcb": st.wilson_lower(x, v["n"]), "expected_days_late": v["expected_days_late"],
                         "expected_loss_usd": v["expected_loss_usd"],
                         "validation": {"seed": v["seed"], "stream": v["stream"], "n": v["n"], "successes": x,
-                                       "z": st.Z95_ONE, "alpha": 0.05, "weighted": False,
-                                       "lcb": st.wilson_lower(x, v["n"])}}
+                                       "z": st.Z95_ONE, "alpha": 0.05, "k": 1, "weighted": False,
+                                       "lcb": st.wilson_lower(x, v["n"]), "required_day": m.required_day}}
                 result["search"] = loss["search"]
         elif ch is not None and ch.get("accepted"):
             a = ch["accepted"]
             vd = st.draw(state, N_VALID, SEED, a["validation"]["stream"])
-            stats = _plan_stats(state, m, vd, a["lever_ids"], a["cost_usd"], net, dl)
+            stats = _plan_stats(state, m, vd, a["lever_ids"], a["cost_usd"], net, dl, required)
             best = {**stats, "p_on_time": a["validation"]["p_hat"], "p_on_time_lcb": a["validation"]["lcb"],
                     "validation": a["validation"], "rank": a["rank"], "p_on_time_exact": a.get("p_on_time_exact")}
         result["best_plan"] = best

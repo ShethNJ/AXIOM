@@ -348,7 +348,12 @@ def test_sequential_two_step_beats_one_step_and_pair():
     assert seq[("Q1", "Q2")] == A(1000 + 2 / 3 * 28500)          # $20,000
     assert r["two_step"]["value"] == A(20000.0)
     assert r["two_step"]["first_action"]["ask"] == "Q1"
-    assert r["decision"]["choice"] == "ask" and r["decision"]["question_id"] == "Q2"  # production is one-step
+    d = r["decision"]  # F4: the decision follows the strictly cheaper two-step plan; one-step kept for display
+    assert (d["choice"], d["question_id"], d["rule"], d["value"]) == ("ask", "Q1", "two-step", A(20000.0))
+    assert d["saving_vs_act"] == A(20000.0)
+    assert (d["one_step"]["question_id"], d["one_step"]["value"]) == ("Q2", A(24333.33))
+    chosen = [c for c in r["comparison"] if c["chosen"]]
+    assert len(chosen) == 1 and chosen[0]["value"] == min(c["value"] for c in r["comparison"])
     assert _expectimax_value(seq_state(), 5) == A(20000.0)  # the independent optimum equals the two-step value
 
 
@@ -404,6 +409,7 @@ def test_one_step_equals_expectimax_with_one_question():
 
 
 def test_two_step_bounds_against_expectimax():
+    from cpath.checkers.ask_checks import run_ask_checks
     """With 2 questions: expectimax <= two-step <= one-step (regret is reported, never negative)."""
     import numpy as np
     rng = np.random.default_rng(7)
@@ -411,10 +417,12 @@ def test_two_step_bounds_against_expectimax():
     for _ in range(25):
         st = _random_instance(rng, 2)
         r = rank(st, approval_latency_days=0, horizon=H - 1)
+        assert all(v.passed for v in run_ask_checks(st, r))
         one = min([r["act"]["value"]] + [q["Q_ask"] for q in r["ask"] if q["Q_ask"] is not None])
         two = r["two_step"]["value"]
         opt = _expectimax_value(st, H)
         assert opt <= two + 0.006 and two <= one + 1e-6
+        assert r["decision"]["value"] == A(two, abs=0.006)  # the decision takes the two-step value
 
 
 def test_analyzer_applies_one_day_approval_latency():
@@ -423,3 +431,76 @@ def test_analyzer_applies_one_day_approval_latency():
     env = AskAnalyzer().run(st, None)
     assert APPROVAL_LATENCY_DAYS == 1 and env.result["approval_latency_days"] == 1
     assert env.result["act"]["value"] == A(40000.0)
+
+
+# ----------------------------------------------------------------- wave 2c: reserve+wait (F5) and the ask checks
+
+
+def _update_fact(st, day=2, latent="X", name="factory test report"):
+    st.facts.append(Fact(id=f"f-upd-{day}", value={"kind": "scheduled_update", "day": day, "latent": latent,
+                                                     "name": name}, source=st.facts[0].source, role="forecast"))
+    return st
+
+
+def test_reserve_and_wait_for_a_free_update():
+    """F5: offer open only today, $500 hold for 3 days, free update on day 2: hold, wait, buy only if needed."""
+    st = _update_fact(tiny(valid_until=0, reservation=Reservation(cost_usd=500.0, hold_days=3)))
+    st.questions = []
+    r = rank(st)
+    d = r["decision"]
+    assert (d["choice"], d["reserve"], d["until_day"], d["value"]) == ("reserve+wait", ["EXP"], 2, A(6100.0))
+    assert d["saving_vs_act"] == A(14000.0 - 6100.0)
+    rows = {c["option"]: c["value"] for c in r["comparison"]}
+    assert rows["wait"] == A(40000.0) and rows["reserve+wait"] == A(6100.0)
+    st2 = _update_fact(tiny(valid_until=0, reservation=Reservation(cost_usd=500.0, hold_days=3)))
+    r2 = rank(st2)  # a $1k question answering on day 2 is worse than the free update
+    assert r2["ask"][0]["Q_ask"] == A(7100.0) and r2["decision"]["choice"] == "reserve+wait"
+
+
+def test_ask_checks_pass_on_engine_results_and_catch_tampering():
+    import copy
+
+    from cpath.checkers.ask_checks import run_ask_checks
+    cases = [tiny(), tiny(valid_until=1), tiny(valid_until=1, reservation=Reservation(cost_usd=2000.0, hold_days=5)),
+             tiny(required=25), tiny(q_cost=9000.0), seq_state(),
+             _update_fact(tiny(valid_until=0, reservation=Reservation(cost_usd=500.0, hold_days=3)))]
+    for st in cases:
+        for kw in (dict(), dict(max_usd=17000.0), dict(approval_latency_days=1)):
+            r = rank(st, **kw)
+            bad = [v for v in run_ask_checks(st, r) if not v.passed]
+            assert not bad, (kw, bad)
+    st = tiny(valid_until=1, reservation=Reservation(cost_usd=2000.0, hold_days=5))
+    r = rank(st)
+    t1 = copy.deepcopy(r)
+    t1["decision"]["saving_vs_act"] += 100
+    t2 = copy.deepcopy(r)
+    for c in t2["comparison"]:
+        c["chosen"] = c["option"] == "act now"
+    st3 = tiny(reservation=Reservation(cost_usd=2000.0, hold_days=5))
+    t3 = copy.deepcopy(rank(st3))
+    t3["decision"]["reserve"] = ["EXP"]  # offer still open when the answer arrives: holding is pointless
+    t4 = copy.deepcopy(rank(tiny(required=25)))
+    t4["ask"][0]["value_if_free_and_instant"] = 500.0
+    t5 = copy.deepcopy(r)
+    t5["remaining_budget_usd"] = 5000.0
+    for tampered, check in [(t1, "ask.saving"), (t2, "ask.chosen_is_min"), (t3, "ask.reserve_needed"),
+                            (t4, "ask.no_flip"), (t5, "ask.budget")]:
+        st_ = {"ask.no_flip": tiny(required=25), "ask.reserve_needed": st3}.get(check, st)
+        failed = {v.check for v in run_ask_checks(st_, tampered) if not v.passed}
+        assert check in failed, (check, failed)
+
+
+def test_contact_value_for_chase():
+    st = _with_submittals(tiny())  # S1, S2 gate X; Q1 ($1k) net +$7,400; Q9 ($9k) costs more
+    v = voi.contact_value(st, "S1")
+    assert v == {**v, "could_change_plan": True, "question_id": "Q1", "valued": True, "reason_code": "voi_positive"}
+    assert v["net_value_usd"] == A(7400.0)
+    q9 = voi.contact_value(st, "Q9")
+    assert q9["reason_code"] == "costs_more" and q9["could_change_plan"] is True and q9["net_value_usd"] == A(-600.0)
+    slack = _with_submittals(tiny(required=25))
+    nf = voi.contact_value(slack, "S2")
+    assert (nf["could_change_plan"], nf["reason_code"]) == (False, "no_flip")
+    unknown = voi.contact_value(st, "NOPE")
+    assert unknown["valued"] is False and unknown["could_change_plan"] is True  # fail closed
+    r = rank(st)
+    assert voi.contact_value(st, "S1", ranking=r)["net_value_usd"] == A(7400.0)

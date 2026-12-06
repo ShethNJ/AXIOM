@@ -151,5 +151,5 @@ def revalidate(state: ProjectState, answers: Sequence[Answer], lever_ids: Sequen
     return {"label": "modeled (posterior)", "milestone_id": m.id, "lever_ids": list(lever_ids),
             "answers": [list(a) for a in answers], "posterior_probs": posterior_probs(state, answers),
             "validation": {"seed": seed, "stream": stream, "n": n, "successes": x, "p_hat": x / n, "lcb": lcb,
-                           "z": z, "weighted": False, "posterior": True},
+                           "z": z, "weighted": False, "posterior": True, "required_day": req},
             "passed": lcb >= minimum, "minimum": minimum}

@@ -130,8 +130,6 @@ def _two_branch():
 # --------------------------------------------------------------------------- R-MATH-1 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-1 major: risk analyzer ignores the job's Deadline day (uses the "
-                                       "contract day); answers 'no levers, P=100%' for a 50% plan, checks pass")
 def test_r1_risk_ignores_job_deadline_day():
     """Job: 'P(M by day 8) >= 0.9' = Deadline(M, 8) + Probability(M, 0.9); contract required day 10.
     X takes 6 or 9 days (p .5). Without levers P(X <= 8) = 0.5; with E (-3 d, $1,000): 3 or 6 -> P = 1.
@@ -168,14 +166,11 @@ def test_r2_premise_engine_says_day_11():
     assert stn.compute_schedule(s).ef["C"] == 11 and stc.unsupported(s) == []
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-2 major: chance.min_expected_loss ignores max-lag violations "
-                                       "(P(on time) = 0 but expected delay loss $0; engine: 5 days late)")
 def test_r2_expected_loss_ignores_max_lag_violation():
     r = chance.min_expected_loss(_max_lag_forces_delay(), "M", 1000.0, n_search=200, n_valid=500)
     assert r.get("needs_human") or r["validation"]["expected_loss_usd"] >= 5000.0 - 1e-6
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-2 major: VOI loss ignores max lags (Q_act $0 instead of $5,000)")
 def test_r2_voi_ignores_max_lag():
     try:
         r = voi.rank_questions(_max_lag_forces_delay(), "M", 1000.0, two_step=False)
@@ -187,8 +182,6 @@ def test_r2_voi_ignores_max_lag():
 # --------------------------------------------------------------------------- R-MATH-3 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-3 major: VOI ignores Lever.prerequisites (buys L at $1,000 without "
-                                       "its $20,000 prerequisite)")
 def test_r3_voi_ignores_prerequisites():
     """X 10 or 20 d (p .5), required 10, $10,000/day. L (-10 d, $1,000) requires P ($20,000, no effect).
     Q_act = min(nothing 0.5*100,000 = 50,000; {P, L} = 21,000) = 21,000."""
@@ -201,8 +194,6 @@ def test_r3_voi_ignores_prerequisites():
     assert r["act"]["value"] == APX(21000.0) and sorted(r["act"]["lever_ids"]) == ["L", "P"]
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-3 major: VOI relevant_levers filters on Lever.target only; a lever "
-                                       "whose v2 `effects` hit the milestone chain is dropped")
 def test_r3_voi_drops_lever_acting_through_effects():
     """L targets unrelated B but its `effects` shorten X by 10 ($1,000). Q_act = 1,000 (else 50,000)."""
     s = proj([uact("X", [10, 20], [.5, .5]), act("B", 3, 0)], [], [ms("M", "X", 10)],
@@ -214,8 +205,6 @@ def test_r3_voi_drops_lever_acting_through_effects():
 # --------------------------------------------------------------------------- R-MATH-4 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-4 major: delay_cost cap_usd/steps silently dropped by the VOI engine "
-                                       "(Q_act $3,000 instead of $1,000); the risk engine handles them")
 def test_r4_ask_act_value_ignores_cap():
     s = _capped_loss_state()
     s.questions.append(Question(id="Q", latent="X", cost_usd=100, delay_days=1, owner_role="vendor"))
@@ -226,8 +215,6 @@ def test_r4_ask_act_value_ignores_cap():
 # --------------------------------------------------------------------------- R-MATH-5 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-5 major: joint VOI keeps only the 10 cheapest relevant levers; "
-                                       "the decisive $5,000 lever is dropped and Q_act is $30,000 instead of $5,000")
 def test_r5_voi_drops_expensive_decisive_lever():
     """X: 10 d or 20 d (p .5), required 10, $10,000/day. U0..U9: -1 d, $3,000 each. E: -10 d, $5,000.
     Q_act = {E} = $5,000 (loss 0). Without E the best is all ten U's = $30,000
@@ -267,8 +254,6 @@ def test_r7_check_buffer_trusts_reported_finish():
 # --------------------------------------------------------------------------- R-MATH-8 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-8 major: check_probability accepts z=1.645 although 3 claims were "
-                                       "validated/displayed (Bonferroni needs z_{0.05/3}=2.128)")
 def test_r8_checker_does_not_enforce_bonferroni():
     """9,050/10,000 on time, target 0.90. One-sided Wilson at z=1.645: 0.90012 (passes). With the Bonferroni z for
     the k = 3 claims shown, z = 2.12805: p=.905, z^2/n=4.529e-4, centre=.905226, rad=2.12805*sqrt(.905*.095/1e4
@@ -328,8 +313,6 @@ def test_r11_later_job_deadline_false_needs_human():
 # --------------------------------------------------------------------------- R-MATH-12 (minor)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-12 minor: 'unreachable' message shows a Wilson lower bound computed "
-                                       "on the same search sample used to pick the best set")
 def test_r12_unreachable_bound_uses_selection_sample():
     s = proj([uact("X", [10, 20], [.5, .5])], [], [ms("M", "X", 10)],
              [lev("L1", "X", 5, 100, excludes=["L2"]), lev("L2", "X", 5, 100)])  # best P = 0.5 < 0.99
@@ -339,8 +322,6 @@ def test_r12_unreachable_bound_uses_selection_sample():
     assert "validation" in ba and ba["validation"]["stream"] != r["search"]["stream"]
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-12 minor: every call validates rank i on the same stream 1+i, so a "
-                                       "re-run with a re-tuned target re-uses validation samples already seen")
 def test_r12_validation_streams_reused_across_targets():
     s = proj([uact("X", [10, 12, 20], [.5, .3, .2])], [], [ms("M", "X", 10)],
              [lev("L1", "X", 2, 100), lev("L2", "X", 10, 400)])
@@ -370,8 +351,6 @@ def test_r13_positive_float_synergy_missed():
 # --------------------------------------------------------------------------- R-MATH-14 (minor)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-14 minor: voi.outcome_index maps duplicate outcomes to the first "
-                                       "index, so imperfect-answer Bayes is wrong (VOI $8,400 vs $4,200)")
 def test_r14_duplicate_outcomes_break_bayes():
     """X outcomes [10, 10, 20], probs [.3, .3, .4]; reliability rows: true idx0 -> says idx0; idx1 -> says idx2;
     idx2 -> says idx2. Q_act = min(40,000, 14,000) = 14,000. Answer 0 (P .3): nothing, 0. Answer 2 (P .7):

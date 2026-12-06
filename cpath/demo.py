@@ -26,7 +26,7 @@ from cpath.project import DEMO_PROJECT, ROOT, load_project, quote_ok
 from cpath.schemas import Envelope, Event, ProjectState, SourceRef
 
 JOB_TEXT = "Chase every submittal more than a week late"
-APPROVER = "Procurement manager (demo user)"
+APPROVER = "Procurement manager (simulated human, scripted demo)"
 DEFAULT_OUT = ROOT / "out" / "decision_card.html"
 FOCUS = "ENERGIZE-H2"
 SCENE_SUBMITTAL = "SUB-SWGR-CS"
@@ -267,7 +267,8 @@ def drive_chase(state: ProjectState, jobs, program, store_dir: Path, scene: str 
     say(f"  -> waiting for approval of plan {_short(cr.first_hash)}: {len(env.result.get('awaiting_approval') or [])} "
         f"emails drafted, none sent")
     events = [Event(seq=1, day=state.today, kind="approval_given",
-                    payload={"action_id": "*", "plan_hash": cr.first_hash, "approved_by": APPROVER})]
+                    payload={"action_id": "*", "plan_hash": cr.first_hash, "approved_by": APPROVER,
+                             "channel": "cli:simulated", "simulated_human": True})]
     if scene == "days":
         events.append(Event(seq=2, day=state.today, kind="email_received",
                             payload={"document": scene_email(state), "submittal_id": SCENE_SUBMITTAL}))
@@ -278,7 +279,8 @@ def drive_chase(state: ProjectState, jobs, program, store_dir: Path, scene: str 
             f"{len(env.result.get('invalidated_approvals') or [])} approval(s) invalidated; "
             f"emails sent so far: {env.result.get('contacts_made')}")
         events.append(Event(seq=3, day=state.today, kind="approval_given",
-                            payload={"action_id": "*", "plan_hash": h2, "approved_by": APPROVER}))
+                            payload={"action_id": "*", "plan_hash": h2, "approved_by": APPROVER,
+                                     "channel": "cli:simulated", "simulated_human": True}))
         env = go(events, f"{APPROVER} approves the NEW plan {_short(h2)}")
     else:
         env = go(events, f"{APPROVER} approves plan {_short(cr.first_hash)}")
