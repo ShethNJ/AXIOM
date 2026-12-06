@@ -93,27 +93,50 @@ def assert_sound(engine: str, p: dict, s: dict, optimum, tag: str = "") -> None:
 
 
 # ------------------------------------------------------------------------------------ known defects
-# Real defects found by this suite stay as xfails (strict where the failure is deterministic) until fixed.
-OPT3 = ("OPT-3 (wOPT-B 9b09ff9): with no CP-SAT proof the rcpsp engines report bound 0 for max_lateness, but "
-        "lateness can be negative, so the bound exceeds the optimum")
+# Real defects found by this suite stay as STRICT xfails until fixed. Each entry names the case, the budget and
+# the engine (for "auto": the engine it routed to); the prediction never looks at the outcome. Engines that are
+# not registered skip before this is consulted, so these are inert until the solver branch merges. Fixed and removed: OPT-1, OPT-2 (dispatcher, 162331c), OPT-3 (wOPT-B, 7c81fe6).
+DEFECTS = {
+    "OPT-4": "OPT-4 (wOPT-A b0b78c1): heuristic engines 'prove' infeasible when a zero-duration mode demands more "
+             "than capacity, but a zero-duration task holds nothing",
+    "OPT-5": "OPT-5 (wOPT-A b0b78c1): cpsat-jobshop crashes (TypeError: cannot unpack non-iterable NoneType) on a "
+             "zero-duration predecessor",
+    "OPT-6": "OPT-6 (wOPT-A b0b78c1): heuristic-ts crashes (TypeError: cannot unpack non-iterable NoneType) on "
+             "multi-mode instances",
+    "OPT-7": "OPT-7 (wOPT-B 3f96dee; contract formula): the derived horizon omits negative max lags, which force "
+             "idle time, so CP-SAT proves a feasible instance infeasible",
+}
+_B = ("cpsat-rcpsp", "cpsat-rcpsp-cold")
+_HEUR = ("heuristic", "heuristic-gt", "heuristic-ts")
+KNOWN: dict[tuple[str, float], dict[str, str]] = {
+    **{(f"trap:{n}", b): {e: "OPT-4" for e in _HEUR} for n in ("zero_dur_over_cap", "opt4_zero_dur_alone")
+       for b in (BUDGET, 0.0)},
+    ("trap:zero_dur_jobshop", BUDGET): {"cpsat-jobshop": "OPT-5"},
+    ("trap:opt5_zero_dur_pred", BUDGET): {"cpsat-jobshop": "OPT-5"},
+    ("seed:209", BUDGET): {"cpsat-jobshop": "OPT-5"},
+    ("trap:opt6_ts_multimode", BUDGET): {"heuristic-ts": "OPT-6"},
+    ("seed:52", BUDGET): {"heuristic-ts": "OPT-6"},
+    **{("trap:opt7_neg_maxlag_horizon", b): {e: "OPT-7" for e in _B} for b in (BUDGET, 0.0)},
+    ("makespan:10201", BUDGET): {e: "OPT-7" for e in _B},
+}
 
 
-def known_defects(request, p: dict, s: dict, optimum, budget: float) -> None:
-    """Mark a run that hits a KNOWN defect, predicted from the instance, the budget and the solver that ran
-    (never from the outcome). Budget 0.0 reproduces OPT-3 every time (strict); 0.001 only sometimes."""
-    ran = (s.get("solver") or "").split("/")[0]
-    if (ran in ("cpsat-rcpsp", "cpsat-rcpsp-cold") and p.get("objective") == "max_lateness"
-            and isinstance(optimum, int) and optimum < 0 and budget < 0.005):
-        request.applymarker(pytest.mark.xfail(strict=budget == 0.0, reason=OPT3))
+def known_defects(request, engine: str, case: str, budget: float, s: dict) -> None:
+    """Key: the engine asked for; for "auto", the engine the dispatcher routed to (prefix of `solver`)."""
+    who = engine if engine != "auto" else (s.get("solver") or "").split("/")[0]
+    d = KNOWN.get((case, budget), {}).get(who)
+    if d:
+        request.applymarker(pytest.mark.xfail(strict=True, reason=DEFECTS[d]))
 
 
 # ------------------------------------------------------------------------------- random, every engine
 @pytest.mark.parametrize("engine", ENGINES)
 @pytest.mark.parametrize("seed", range(N_SEEDS))
-def test_random_instance_against_exhaustive(engine, seed):
+def test_random_instance_against_exhaustive(request, engine, seed):
     need(engine)
     fam, p, r = ref(seed)
     sol, s = run(p, engine, workers=(1, 2, 4, 8)[seed % 4], seed=seed, warm_start=bool(seed % 3))
+    known_defects(request, engine, f"seed:{seed}", BUDGET, s)
     assert_sound(engine, p, s, optimum_of(r), f"{fam} seed={seed}")
 
 
@@ -124,7 +147,7 @@ def test_tiny_budget_never_claims_a_false_optimum(request, engine, budget, seed)
     need(engine)
     fam, p, r = ref(seed)
     sol, s = run(p, engine, budget=budget, workers=8, seed=seed)
-    known_defects(request, p, s, optimum_of(r), budget)
+    known_defects(request, engine, f"tiny:{seed}", budget, s)
     assert_sound(engine, p, s, optimum_of(r), f"{fam} seed={seed} budget={budget}")
     assert s["time_s"] <= budget + 5.0, f"[{engine}] took {s['time_s']} s on a {budget} s budget"
 
@@ -190,6 +213,12 @@ TRAPS = {
     "js_deadline_forces_order": P([T("a", 3, {"M": 1}), T("b", 1, {"M": 1}, deadline=1)], res=M1, kind="jobshop"),
     "min_lag_idle": P([T("a", 1), T("b", 1)], [prec("a", "b", 5)]),
     "no_due_dates": P([T("a", 2)], objective="max_lateness"),
+    # minimal reproducers of OPT-4/5/6
+    "opt4_zero_dur_alone": P([T("z", 0, {"M": 5})], res=M1),
+    "opt5_zero_dur_pred": P([T("t1", 1, {"M": 1}), T("t2", 0, {"M": 1})], [prec("t2", "t1")], M1, kind="jobshop"),
+    "opt6_ts_multimode": P([T("t0", 1, {"R": 1}), MT("t3", [(1, {"R": 1}), (3, {"R": 0})])], [prec("t0", "t3")],
+                           [("R", 1)]),
+    "opt7_neg_maxlag_horizon": P([T("t0", 0), T("t1", 0)], [prec("t1", "t0", -6, -2)]),
     "max_lateness_negative": P([T("a", 1, due=5)], objective="max_lateness"),
     "max_lateness_negative_shared": P([T("a", 2, {"M": 1}, due=9), T("b", 1, {"M": 1}, due=4), T("c", 0, due=3)],
                                       res=M1, objective="max_lateness"),
@@ -221,7 +250,8 @@ def test_traps_reference_values():
               "js_release": 7, "js_big_release": 1002, "js_max_lateness": 1, "js_sum_finish": 12,
               "js_deadline_forces_order": 4, "min_lag_idle": 7, "no_due_dates": 0, "no_weights": 0, "empty": 0,
               "horizon_exact": 4, "mode_zero_dur_option": 3, "neg_min_lag": 4, "max_lateness_negative": -4,
-              "max_lateness_negative_shared": -3}
+              "max_lateness_negative_shared": -3, "opt4_zero_dur_alone": 0, "opt5_zero_dur_pred": 1,
+              "opt6_ts_multimode": 2, "opt7_neg_maxlag_horizon": 2}
     for name, val in expect.items():
         assert trap_ref(name)["objective"] == val, name
     for name in TRAPS:
@@ -239,7 +269,7 @@ def test_trap(request, engine, budget, name):
     p = TRAPS[name]
     r = trap_ref(name)
     sol, s = run(p, engine, budget=budget, workers=4)
-    known_defects(request, p, s, optimum_of(r), budget)
+    known_defects(request, engine, f"trap:{name}", budget, s)
     assert_sound(engine, p, s, optimum_of(r), f"{name} budget={budget}")
 
 
@@ -253,6 +283,28 @@ def test_reference_data_is_never_an_input(engine):
     b, sb = run(lie, engine, seed=1, workers=1)
     assert_sound(engine, lie, sb, optimum_of(trap_ref("modes_mixed")), "bogus source")
     assert (sa["status"], sa["objective"]) == (sb["status"], sb["objective"])
+
+
+@pytest.mark.parametrize("engine", ENGINES)
+@pytest.mark.parametrize("seed", range(10_000, 10_300, 3))
+def test_makespan_horizon_never_cuts_off_a_feasible_instance(request, engine, seed):
+    """A solver that derives or tightens its own horizon must never lose every feasible schedule: makespan
+    instances with max lags (some negative), releases, deadlines and zero durations."""
+    need(engine)
+    p = dict(R.gen_lags(seed), objective="makespan")
+    r = _exhaustive_cached(f"mk{seed}", p)
+    sol, s = run(p, engine, workers=4, seed=seed)
+    known_defects(request, engine, f"makespan:{seed}", BUDGET, s)
+    assert_sound(engine, p, s, optimum_of(r), f"makespan lags seed={seed}")
+
+
+_EX_CACHE: dict = {}
+
+
+def _exhaustive_cached(key: str, p: dict) -> dict:
+    if key not in _EX_CACHE:
+        _EX_CACHE[key] = R.exhaustive(p)
+    return _EX_CACHE[key]
 
 
 # --------------------------------------------------------------------------------- outside the model
@@ -415,3 +467,70 @@ def test_dispatcher_accepts_zero_units_of_an_undeclared_resource(monkeypatch):
     assert not R.model_issues(p) and not R.violations(p, {"a": 0, "b": 2})[0]
     _replay(monkeypatch, {"a": 0, "b": 2})
     assert D.solve(SchedProblem(**p), engine=FAKE).status == "feasible"
+
+
+# ------------------------------------------------------- construction path (scheduler.sequence, black box)
+def _sequence_with_cpsat():
+    import inspect
+    try:
+        from cpath.engine import scheduler
+    except ImportError:
+        return None
+    if "optimiser" not in inspect.signature(scheduler.sequence).parameters or "cpsat-rcpsp" not in REGISTERED:
+        return None
+    return scheduler.sequence
+
+
+def _mode_index(project: dict, aid: str, mid) -> int:
+    a = next(x for x in project["activities"] if x["id"] == aid)
+    return 0 if mid in (None, "base") else 1 + [m["id"] for m in a.get("modes") or []].index(mid)
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_construction_sequence_against_reference(seed):
+    """scheduler.sequence(optimiser="cpsat") on small generated projects (booking windows, releases, min / max
+    lags, modes, milestones, latest starts), checked by the reference's OWN reading of the project
+    (gen.sched_ref.construction_problem): every returned schedule meets every hard constraint, max lags
+    included; "optimal" primary (max lateness / makespan) and secondary (sum of milestone finishes) criteria
+    equal the exhaustive optima; "windows unmet" and "infeasible" are proved by exhaustive search."""
+    sequence = _sequence_with_cpsat()
+    if sequence is None:
+        pytest.skip("solver not on this branch: scheduler.sequence(optimiser='cpsat') / cpsat-rcpsp")
+    from cpath.schemas import ProjectState, ResourceCapacity
+    project, caps, latest = R.gen_construction(seed)
+    out = sequence(ProjectState(**project), [ResourceCapacity(**c) for c in caps], latest_start=latest,
+                   scenario="nominal", optimiser="cpsat", budget_s=BUDGET, workers=2, reliability_samples=10, seed=0)
+    via, st = out.get("via", "enumeration"), out["status"]
+    STATS["construction"][f"{via}:{st}:{out.get('solver_status')}:unmet={out.get('windows_unmet')}"] += 1
+    hard = R.construction_problem(project, caps, latest)
+    soft = R.construction_problem(project, caps, None)
+    ctx = f"seed={seed} via={via} status={st} reason={out.get('reason')}"
+    assert st in ("ok", "no_contention", "infeasible", "unknown"), ctx
+    if st == "infeasible":
+        assert R.exhaustive(soft)["status"] == "infeasible", "false infeasible: " + ctx
+        return
+    if st == "unknown":
+        return
+    sched, mm = out["schedule"], out.get("modes", {})
+    starts = {a: v[0] for a, v in sched.items()}
+    modes = {a["id"]: _mode_index(project, a["id"], mm.get(a["id"])) for a in project["activities"]}
+    for t in soft["tasks"]:
+        assert sched[t["id"]][1] - sched[t["id"]][0] == t["modes"][modes[t["id"]]]["duration"], ctx
+    unmet = bool(out.get("windows_unmet"))
+    viol, obj = R.violations(soft if (via != "cpsat" or unmet) else hard, starts, modes)
+    assert not viol, f"{viol} " + ctx
+    if via != "cpsat":
+        return  # the enumeration ranks latest starts softly and is exact only over priority orders
+    if unmet:
+        assert R.exhaustive(hard)["status"] == "infeasible", "windows_unmet but every latest start can be met: " + ctx
+        return
+    ex = R.exhaustive(hard)
+    assert out.get("objective") == obj, ctx
+    if out.get("bound") is not None:
+        assert out["bound"] <= ex["objective"], ctx
+    if out.get("solver_status") == "optimal":
+        assert obj == ex["objective"], f"primary {obj} != exhaustive {ex['objective']}: " + ctx
+        if project["milestones"]:
+            sec = R.construction_problem(project, caps, latest, "secondary", lateness=ex["objective"])
+            o2 = R.violations(sec, starts, modes)[1]
+            assert o2 == R.exhaustive(sec)["objective"], ctx

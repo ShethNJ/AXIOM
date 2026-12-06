@@ -11,6 +11,9 @@ Semantics (integer time; a task in mode m occupies the half-open interval [s, s 
 - precedence (before b, after a, min_lag, max_lag): s_a - f_b >= min_lag and, if max_lag is set, <= max_lag;
 - renewable capacity: at every integer instant t, the summed demand of tasks with s <= t < f is <= capacity.
   A zero-duration task therefore holds nothing (its interval is empty);
+- reference-only task extensions for construction projects (NOT part of the OPT model; used to check
+  cpath.engine.scheduler.sequence): "windows" = booking days, the start must be one of them (when the list is
+  non-empty); "latest_start" = hard start <= day;
 - horizon (if the problem gives one): every finish <= horizon (contract: "an upper bound on every finish the
   solver may use"). The reference treats a given horizon as a hard constraint;
 - objective: makespan = max finish (0 with no tasks); max_lateness = max(f - due) over tasks with a due date
@@ -59,6 +62,9 @@ lowers the sum of starts by >= 1, so repeating it terminates in a schedule with 
 makespan is <= R + (busy units <= sum of durations) + (blocked idle units) <= H_ref. Moves never raise a
 finish, so a regular objective never gets worse: applied to an optimal schedule this gives an optimal one
 inside [0, H_ref]. With a given horizon the grid is [0, min(horizon, H_ref)]; moves keep the horizon. QED.
+Extensions: take R = max(0, max release, every booking-window day). Then every idle unit t >= R has all windowed
+tasks in Left (their starts are window days <= R <= t), so no moved task has a window; moves only lower starts,
+so hard latest starts stay met. The proof is otherwise unchanged.
 
 SGS LEMMA (completeness of `sgs_exhaustive`, acyclic, min_lag >= 0, no max lags, regular objective). Let S* be
 optimal with modes M*. List the tasks by (s*_j, topological rank). Run the serial scheme with M*: each task j in
@@ -102,7 +108,8 @@ def normalize(problem: dict) -> dict:
     for t in p.get("tasks", []):
         modes = [{"duration": m.get("duration", 0), "demands": dict(m.get("demands") or {})} for m in t.get("modes", [])]
         tasks.append({"id": t["id"], "modes": modes, "release": t.get("release", 0) or 0,
-                      "deadline": t.get("deadline"), "due": t.get("due"), "weight": t.get("weight", 0) or 0})
+                      "deadline": t.get("deadline"), "due": t.get("due"), "weight": t.get("weight", 0) or 0,
+                      "windows": sorted(set(t.get("windows") or [])), "latest_start": t.get("latest_start")})
     precs = [{"before": q["before"], "after": q["after"], "min_lag": q.get("min_lag", 0) or 0,
               "max_lag": q.get("max_lag")} for q in p.get("precedences", [])]
     res = [{"id": r["id"], "capacity": r["capacity"]} for r in p.get("resources", [])]
@@ -192,6 +199,10 @@ def violations(problem: dict, starts: dict, modes: Optional[dict] = None) -> tup
             out.append(f"{tid}: start {s} < 0")
         if s < t["release"]:
             out.append(f"{tid}: start {s} before release {t['release']}")
+        if t["windows"] and s not in t["windows"]:
+            out.append(f"{tid}: start {s} is not a booking-window day {t['windows'][:8]}")
+        if t["latest_start"] is not None and s > t["latest_start"]:
+            out.append(f"{tid}: start {s} after latest start {t['latest_start']}")
         if t["deadline"] is not None and fin[tid] > t["deadline"]:
             out.append(f"{tid}: finish {fin[tid]} after deadline {t['deadline']}")
         if p["horizon"] is not None and fin[tid] > p["horizon"]:
@@ -269,7 +280,7 @@ def verify(problem: dict, solution: dict, optimum: Any = None) -> tuple[bool, li
 def ref_horizon(problem: dict) -> int:
     """H of the compression lemma (min with a given horizon)."""
     p = normalize(problem)
-    R = max([0] + [t["release"] for t in p["tasks"]])
+    R = max([0] + [t["release"] for t in p["tasks"]] + [w for t in p["tasks"] for w in t["windows"]])
     H = R + sum(max(m["duration"] for m in t["modes"]) for t in p["tasks"] if t["modes"])
     H += sum(max(0, q["min_lag"]) for q in p["precedences"])
     H += sum(max(0, -q["max_lag"]) for q in p["precedences"] if q["max_lag"] is not None)
@@ -316,6 +327,7 @@ def exhaustive(problem: dict, limit: int = 2_000_000) -> dict:
     idx = {t["id"]: i for i, t in enumerate(tasks)}
     caps = {r["id"]: r["capacity"] for r in p["resources"]}
     dur = [[m["duration"] for m in t["modes"]] for t in tasks]
+    allowed = [set(t["windows"]) if t["windows"] else None for t in tasks]
     dem = [[{r: u for r, u in m["demands"].items() if u > 0} for m in t["modes"]] for t in tasks]
     V = 2 * n  # node 2i = start of task i, 2i+1 = finish of task i
     INF = _BIG
@@ -348,6 +360,8 @@ def exhaustive(problem: dict, limit: int = 2_000_000) -> dict:
     U0 = [H] * V
     for i, t in enumerate(tasks):
         L0[2 * i] = max(0, t["release"])
+        if t["latest_start"] is not None:
+            U0[2 * i] = min(H, t["latest_start"])
         if t["deadline"] is not None:
             U0[2 * i + 1] = min(H, t["deadline"])
     lb = [max(L0[w] - D[v][w] for w in range(V) if D[v][w] < INF) for v in range(V)]
@@ -407,6 +421,8 @@ def exhaustive(problem: dict, limit: int = 2_000_000) -> dict:
             lo = max(lbv[S], lbv[F] - d)
             hi = min(ubv[S], ubv[F] - d)
             for s in range(lo, hi + 1):
+                if allowed[j] is not None and s not in allowed[j]:
+                    continue
                 if not fits(j, k, s):
                     continue
                 f = s + d
@@ -475,7 +491,8 @@ def sgs_exhaustive(problem: dict, limit: int = 2_000_000) -> Optional[dict]:
     if issues:
         raise OutsideModel("; ".join(issues))
     p = normalize(problem)
-    if any(q["max_lag"] is not None or q["min_lag"] < 0 for q in p["precedences"]):
+    if any(q["max_lag"] is not None or q["min_lag"] < 0 for q in p["precedences"]) or \
+            any(t["windows"] or t["latest_start"] is not None for t in p["tasks"]):
         return None
     tasks = p["tasks"]
     n = len(tasks)
@@ -716,3 +733,84 @@ def gen_any(seed: int) -> tuple[str, dict]:
     fams = list(GENERATORS)
     fam = fams[seed % len(fams)]
     return fam, GENERATORS[fam](seed)
+
+
+# ------------------------------------------------------------------------------- construction projects
+def gen_construction(seed: int) -> tuple[dict, list[dict], dict]:
+    """A small construction project as plain data: (ProjectState dict, capacities, latest_start). Booking
+    windows, releases, min / max lags, alternative modes, milestones, latest starts. Base demands never exceed
+    capacity (the scheduler refuses those outright)."""
+    rng = random.Random(("construction", seed).__repr__())
+    caps = [{"resource": "crane", "capacity": 1}, {"resource": "crew", "capacity": 2}]
+    n = rng.randint(3, 6)
+    acts = []
+    for i in range(n):
+        res = rng.choice([{"crane": 1}, {"crew": 1}, {"crew": 2}, {"crane": 1, "crew": 1}, {}])
+        a = {"id": f"A{i}", "name": f"activity {i}", "duration": {"nominal_days": rng.randint(0, 4)},
+             "resources": res, "release_day": rng.choice([None, None, 0, 1, 3])}
+        if rng.random() < 0.3:
+            a["windows"] = sorted(rng.sample(range(0, 16), rng.randint(2, 5)))
+        if rng.random() < 0.35:
+            a["modes"] = [{"id": f"fast{i}", "duration": {"nominal_days": max(0, a["duration"]["nominal_days"] - 1)},
+                           "cost_usd": 100.0, "resources": {"crew": 2, **({"crane": 1} if "crane" in res else {})}}]
+        acts.append(a)
+    precs = []
+    order = list(range(n))
+    rng.shuffle(order)
+    for x in range(n):
+        for y in range(x + 1, n):
+            if rng.random() < 0.3:
+                q = {"before": f"A{order[x]}", "after": f"A{order[y]}", "lag_days": rng.choice([0, 0, 1, 2])}
+                if rng.random() < 0.5:
+                    q["max_lag_days"] = q["lag_days"] + rng.randint(0, 3)
+                precs.append(q)
+    if not precs and n >= 2:  # make sure the CP-SAT path is triggered most of the time
+        precs.append({"before": "A0", "after": "A1", "lag_days": 0, "max_lag_days": rng.randint(0, 3)})
+    ms = []
+    for k, i in enumerate(rng.sample(range(n), rng.randint(0, min(2, n)))):
+        ms.append({"id": f"M{k}", "name": f"milestone {k}", "activity": f"A{i}", "required_day": rng.randint(3, 14)})
+    latest = {f"A{i}": rng.randint(0, 8) for i in range(n) if rng.random() < 0.2}
+    project = {"project_id": f"ref-c{seed}", "name": f"reference construction {seed}", "day0_date": "2026-12-07",
+               "activities": acts, "precedences": precs, "milestones": ms}
+    return project, caps, latest
+
+
+def construction_problem(project: dict, caps: list[dict], latest: Optional[dict] = None, phase: str = "primary",
+                         lateness: Optional[int] = None) -> dict:
+    """The reference's own reading of a construction project (nominal durations), from the schema docs:
+    start >= max(0, release_day); start in Activity.windows when given; after.start - before.finish in
+    [lag_days, max_lag_days]; mode 0 = the activity as planned, modes 1.. = Activity.modes (a mode with no
+    resources inherits the activity's); usage of a resource without a declared capacity is no constraint;
+    capacity = the smallest declared; latest_start = hard start bound.
+    phase "primary": max lateness over milestones (due = earliest required day on the activity), makespan if
+    there are none. phase "secondary": sum of milestone finishes (weight = milestones on the activity), every
+    milestone held to required_day + lateness (hard)."""
+    cap: dict[str, int] = {}
+    for c in caps:
+        cap[c["resource"]] = min(cap.get(c["resource"], c["capacity"]), c["capacity"])
+    req: dict[str, list[int]] = {}
+    for m in project.get("milestones", []):
+        req.setdefault(m["activity"], []).append(m["required_day"])
+    tasks = []
+    for a in project["activities"]:
+        base = a.get("resources") or {}
+        modes = [(a["duration"]["nominal_days"], base)]
+        for m in a.get("modes") or []:
+            modes.append((m["duration"]["nominal_days"], m.get("resources") or base))
+        t = {"id": a["id"], "modes": [{"duration": d, "demands": {r: u for r, u in dm.items() if r in cap and u > 0}}
+                                      for d, dm in modes],
+             "release": max(0, a.get("release_day") or 0), "windows": list(a.get("windows") or [])}
+        if latest and a["id"] in latest:
+            t["latest_start"] = latest[a["id"]]
+        if a["id"] in req:
+            if phase == "primary":
+                t["due"] = min(req[a["id"]])
+            else:
+                t["weight"] = len(req[a["id"]])
+                t["deadline"] = min(req[a["id"]]) + lateness
+        tasks.append(t)
+    objective = ("max_lateness" if req else "makespan") if phase == "primary" else "sum_finish"
+    precs = [{"before": q["before"], "after": q["after"], "min_lag": q.get("lag_days", 0) or 0,
+              "max_lag": q.get("max_lag_days")} for q in project.get("precedences", [])]
+    return {"name": project.get("project_id", ""), "tasks": tasks, "precedences": precs,
+            "resources": [{"id": r, "capacity": c} for r, c in cap.items()], "objective": objective}
