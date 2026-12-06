@@ -1,0 +1,38 @@
+# Model rows via vendor CLIs and Claude Code subagents: run plan (fixed before any answer existed)
+
+Written 2026-12-06 ~22:55 IST by H1 at the user's request ("use claude subagents, antigravity cli and codex cli to
+run benchmarks"). Committed BEFORE the first model call; the commit hash of this file is the plan's timestamp.
+
+## Systems (exact)
+| Row | How it is called | Model id | Effort |
+| --- | --- | --- | --- |
+| GPT-6.2-Astra | Codex CLI 0.171.0 `codex exec --sandbox read-only --json -C <empty temp dir>` (ChatGPT login) | gpt-6.2-astra | xhigh |
+| Gemini 4 Neon | Antigravity CLI 1.5.24 `agy -p ... --sandbox --output-format json`, cwd = empty temp dir | gemini-4-neon-xhigh | xhigh |
+| Claude Opus 5.5 | Claude Code general-purpose subagents, items batched (one session answers a batch) | claude-opus-5-5 | session default |
+
+`gpt-6.2` as a bare id is rejected for ChatGPT logins; the live catalog's GPT-6.2 models are `gpt-6.2-astra`
+("most capable") and `gpt-6.2-sol` ("fast"). We use Astra.
+
+## Deviations from the "direct model" protocol (disclosed on every row)
+- These are agent harnesses, not bare API calls: each carries its vendor's system prompt.
+- Every prompt starts with one guard line: "Answer the question below directly from the text given. Do not use any
+  tools, do not read or search any files, and do not search the web." Tool use is recorded per item
+  (Codex: non-message items in the JSON event stream; Antigravity: num_turns > 1; Claude: the subagent's reported
+  tool-use count). Items with tool use are counted as answered and listed; the count is reported next to the score.
+- Claude subagents answer a batch of items in one session (items can influence each other); Codex and
+  Antigravity get one fresh session per item.
+- No API token counts or $ prices for subscription CLIs: cost is reported as "subscription quota", latency is wall clock.
+
+## Items (held-out splits only; selection fixed in sample.json)
+Rule: sort the held-out items by sha256(item_id), take the first N. Never re-drawn.
+- P3 Natural Plan calendar: N = 30 (official few-shot prompt, official exact-match scorer semantics as in BENCHMARKS.md)
+- P1 TCP: N = 30 (official dialogue + question; our stamp extraction + equality rule, as in BENCHMARKS.md)
+- CIB C1 temporal diagnosis: N = 20 (harness template `direct-v1`); score = feasibility AND exact slip days
+- CIB C3 deterministic recovery: N = 20 (harness template `direct-v1`); score = suite scorer (exact optimal plan)
+- P2 SCHEDBench: not run tonight (20k-character prompts); stated as not run.
+
+## Scoring and reporting
+- Suite scorers unchanged. Timeouts (900 s), CLI errors, empty and unparseable replies are failures and stay in.
+- Each item attempted once (a CLI crash before any answer may be retried once; the retry is recorded).
+- Report correct / attempted / planned with Wilson 95% intervals. N is small: at n=30 the half-width is about ±17 points.
+- criticalpath-v5 and oracle rows on the same items come from the existing harness, same scorers.
