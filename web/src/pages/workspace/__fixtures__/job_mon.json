@@ -1,0 +1,85 @@
+{
+ "job_id": "job-aeca57b967",
+ "envelope": {
+  "run_id": "a09f426f9d28",
+  "analyzer": "monitor",
+  "result": {
+   "triggers": [
+    {
+     "metric": "p_on_time",
+     "milestone": "ENERGIZE-H2",
+     "op": "<",
+     "threshold": 0.8,
+     "value": 0.0,
+     "status": "fired",
+     "detail": "p_on_time of ENERGIZE-H2 = 0 < 0.8 is true",
+     "note": "modelled under the stated synthetic distributions (risk analyzer, no levers)"
+    }
+   ],
+   "fired": true,
+   "metrics": {
+    "ENERGIZE-H2": {
+     "p_on_time": 0.0
+    }
+   },
+   "replan": {
+    "lever_ids": [
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "cost_usd": 13000.0,
+    "new_earliest_day": 95,
+    "status": "optimal",
+    "plan_fingerprint": "a5977200a54372ebd378bf2ec649cc3f074445279c83d4b870cbebd331183ca1",
+    "plan_hash_kind": "cpath.runtime.approvals.plan_hash",
+    "reason": null
+   },
+   "decision_day": 0,
+   "approval_note": "a trigger fired: the re-plan needs a new approval; approvals bound to another plan fingerprint are void",
+   "program": {
+    "job_id": "job-aeca57b967",
+    "raw_text": "Monitor the approved Hall 2 plan and alert me if P(on time) drops below 80%",
+    "objective": "monitor",
+    "constraints": [
+     {
+      "type": "trigger",
+      "metric": "p_on_time",
+      "milestone": "ENERGIZE-H2",
+      "op": "<",
+      "threshold": 0.8
+     }
+    ],
+    "confidence": 1.0,
+    "compiler": "rules",
+    "sub_jobs": []
+   },
+   "job_store": "job-aeca57b967"
+  },
+  "sources": [],
+  "confidence": 1.0,
+  "needs_human": true,
+  "reason": "trigger fired: p_on_time of ENERGIZE-H2 = 0 < 0.8 is true. Re-plan needs approval.",
+  "checks": [
+   {
+    "check": "trigger",
+    "passed": true,
+    "detail": "p_on_time of ENERGIZE-H2 = 0 < 0.8: fired (re-evaluated by the runtime metric function)"
+   }
+  ],
+  "usage": [],
+  "assumptions": [
+   "modelled probabilities under the stated synthetic distributions"
+  ],
+  "optimality_scope": "",
+  "specialist_calls": [
+   {
+    "specialist": "monitor",
+    "input_hash": "848056b9b882a0e2",
+    "output_hash": "c4f601dced464633",
+    "latency_ms": 2468,
+    "model": "none"
+   }
+  ]
+ }
+}
