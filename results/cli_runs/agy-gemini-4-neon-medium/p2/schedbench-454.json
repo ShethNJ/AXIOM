@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-454",
+ "prompt_chars": 48332,
+ "prompt_sha256": "23cd4271acd896a0",
+ "started": "2026-12-06T23:42:51+0530",
+ "raw_output": "Artifact Review: 0\nSurvey Deployment: 12\nNorth coordination: 7\nBaseline Replication: 12\nStudy Registration: 18\nSubmission Packaging: 40\nNorth Table Assembly: 72\nReproducibility Check: 24\nGrant Reporting: 30\nDataset Card Review: 43\nMeasure Selection: 8\nNorth Study Registration: 47\nData Collection: 37\nNorth Coding Round: 57\nFinal Archive Prep: 15\nNorth Storage Audit: 20\nAnnotation Guideline Review: 7\nIRB Packet Assembly: 45\nData Transfer Review: 27\nNorth Methods Audit: 47\nNorth Survey Deployment: 59\nAblation Review: 16\nNorth Result Consolidation: 40\nInstrument Calibration: 25\nSupplement Preparation: 24\nOutcome Review: 23\nFigure Preparation: 27\nTalk Outline Review: 7\nNorth Instrument Calibration: 33\nCoding Round: 12\nNorth Literature Screening: 16\nNorth Study Design Review: 49\nResult Verification: 71\nNorth Protocol Drafting: 57\nNorth Poster Preparation: 27\nAppendix Drafting: 35\nNorth Dataset Card Review: 80\nNorth Recruitment Planning: 68\nNorth Reference Audit: 57\nCompliance Review: 35\nNorth Consent Form Review: 57\nNorth Interrater Check: 46\nData Cleaning: 19\nReference Audit: 0\nQuality Screening: 6\nNorth Revision Execution: 29\nNorth Label Adjudication: 65\nNorth Outcome Review: 36\nNorth Grant Reporting: 61\nNorth Participant Follow-Up: 52\nProgram Authorization: 0\nNorth Data Cleaning: 71\nNorth Error Analysis: 61\nModel Calibration: 8\nNorth Compliance Review: 52\nNorth Measure Selection: 65\nManuscript Drafting: 32\nPilot Run: 26\nNorth Result Verification: 66\nRevision Planning: 29\nRecruitment Planning: 21\nInterrater Check: 10\nNorth Revision Planning: 61\nFinal Submission: 88\nNorth Transcription Review: 59\nSample Audit: 54\nAnnotation Pass: 50\nStorage Audit: 12\nCitation Cleanup: 15\nNorth Statistical Analysis: 61\nNorth Manuscript Drafting: 43\nNorth Blind Review Prep: 8\nNorth Annotation Pass: 50\nNorth Appendix Drafting: 73\nNorth IRB Packet Assembly: 69\nNorth Version Freeze: 21\nParticipant Coordination: 13\nMethods Audit: 15\nResult Consolidation: 25\nNorth Participant Coordination: 35\ncoordination: 29\nNorth Talk Outline Review: 58\nNorth Pilot Run: 59\nStudy Design Review: 6\nNorth Manuscript Proofing: 32\nNorth Ablation Review: 75\nNorth Reproducibility Check: 82\nNorth Preanalysis Review: 31\nNorth Model Calibration: 69\nNorth Data Collection: 45\nStatistical Analysis: 39\nNorth Data Access Approval: 61\nNorth Response Letter Drafting: 55\nNorth Submission Packaging: 61\nTable Assembly: 43\nNorth Baseline Replication: 74\nTranscription Review: 12\nNorth Annotation Guideline Review: 70\nNorth Data Transfer Review: 40\nNorth Artifact Review: 49\nLabel Adjudication: 40\nNorth Supplement Preparation: 82\nPreanalysis Review: 37\nProtocol Drafting: 53\nConsent Form Review: 43\nNorth Code Packaging: 36\nLiterature Screening: 13\nBlind Review Prep: 26\nNorth Sample Audit: 66\nCode Packaging: 0\nNorth Final Archive Prep: 60\nPoster Preparation: 6\nManuscript Proofing: 30\nData Access Approval: 10\nResponse Letter Drafting: 15\nNorth Quality Screening: 61\nParticipant Follow-Up: 7\nNorth Figure Preparation: 27\nError Analysis: 21\nNorth Citation Cleanup: 47\nRevision Execution: 9\nVersion Freeze: 7\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 11201,
+  "output_tokens": 109426,
+  "thinking_tokens": 108492,
+  "cache_read_tokens": 8226,
+  "total_tokens": 120627
+ },
+ "latency_s": 767.6,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Artifact Review: 0\nSurvey Deployment: 12\nNorth coordination: 7\nBaseline Replication: 12\nStudy Registration: 18\nSubmission Packaging: 40\nNorth Table Assembly: 72\nReproducibility Check: 24\nGrant Reporting: 30\nDataset Card Review: 43\nMeasure Selection: 8\nNorth Study Registration: 47\nData Collection: 37\nNorth Coding Round: 57\nFinal Archive Prep: 15\nNorth Storage Audit: 20\nAnnotation Guideline Review: 7\nIRB Packet Assembly: 45\nData Transfer Review: 27\nNorth Methods Audit: 47\nNorth Survey Deployment: 59\nAblation Review: 16\nNorth Result Consolidation: 40\nInstrument Calibration: 25\nSupplement Preparation: 24\nOutcome Review: 23\nFigure Preparation: 27\nTalk Outline Review: 7\nNorth Instrument Calibration: 33\nCoding Round: 12\nNorth Literature Screening: 16\nNorth Study Design Review: 49\nResult Verification: 71\nNorth Protocol Drafting: 57\nNorth Poster Preparation: 27\nAppendix Drafting: 35\nNorth Dataset Card Review: 80\nNorth Recruitment Planning: 68\nNorth Reference Audit: 57\nCompliance Review: 35\nNorth Consent Form Review: 57\nNorth Interrater Check: 46\nData Cleaning: 19\nReference Audit: 0\nQuality Screening: 6\nNorth Revision Execution: 29\nNorth Label Adjudication: 65\nNorth Outcome Review: 36\nNorth Grant Reporting: 61\nNorth Participant Follow-Up: 52\nProgram Authorization: 0\nNorth Data Cleaning: 71\nNorth Error Analysis: 61\nModel Calibration: 8\nNorth Compliance Review: 52\nNorth Measure Selection: 65\nManuscript Drafting: 32\nPilot Run: 26\nNorth Result Verification: 66\nRevision Planning: 29\nRecruitment Planning: 21\nInterrater Check: 10\nNorth Revision Planning: 61\nFinal Submission: 88\nNorth Transcription Review: 59\nSample Audit: 54\nAnnotation Pass: 50\nStorage Audit: 12\nCitation Cleanup: 15\nNorth Statistical Analysis: 61\nNorth Manuscript Drafting: 43\nNorth Blind Review Prep: 8\nNorth Annotation Pass: 50\nNorth Appendix Drafting: 73\nNorth IRB Packet Assembly: 69\nNorth Version Freeze: 21\nParticipant Coordination: 13\nMethods Audit: 15\nResult Consolidation: 25\nNorth Participant Coordination: 35\ncoordination: 29\nNorth Talk Outline Review: 58\nNorth Pilot Run: 59\nStudy Design Review: 6\nNorth Manuscript Proofing: 32\nNorth Ablation Review: 75\nNorth Reproducibility Check: 82\nNorth Preanalysis Review: 31\nNorth Model Calibration: 69\nNorth Data Collection: 45\nStatistical Analysis: 39\nNorth Data Access Approval: 61\nNorth Response Letter Drafting: 55\nNorth Submission Packaging: 61\nTable Assembly: 43\nNorth Baseline Replication: 74\nTranscription Review: 12\nNorth Annotation Guideline Review: 70\nNorth Data Transfer Review: 40\nNorth Artifact Review: 49\nLabel Adjudication: 40\nNorth Supplement Preparation: 82\nPreanalysis Review: 37\nProtocol Drafting: 53\nConsent Form Review: 43\nNorth Code Packaging: 36\nLiterature Screening: 13\nBlind Review Prep: 26\nNorth Sample Audit: 66\nCode Packaging: 0\nNorth Final Archive Prep: 60\nPoster Preparation: 6\nManuscript Proofing: 30\nData Access Approval: 10\nResponse Letter Drafting: 15\nNorth Quality Screening: 61\nParticipant Follow-Up: 7\nNorth Figure Preparation: 27\nError Analysis: 21\nNorth Citation Cleanup: 47\nRevision Execution: 9\nVersion Freeze: 7\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=88 makespan=88 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

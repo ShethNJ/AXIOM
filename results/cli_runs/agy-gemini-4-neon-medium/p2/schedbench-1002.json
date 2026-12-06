@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-1002",
+ "prompt_chars": 12385,
+ "prompt_sha256": "0f1f2fc14faeaabd",
+ "started": "2026-12-07T00:40:09+0530",
+ "raw_output": "Sealant Review: 15\nEquipment Placement: 8\nFinish Carpentry: 9\nWeather Protection Setup: 4\nFinal Handover: 57\nPipe Installation: 0\nDelivery Coordination: 17\nMaterial Receiving: 9\nCloseout Audit: 39\nOwner Orientation: 15\nTemporary Power Review: 22\nTurnover Meeting: 32\nPainting Prep: 9\nGround Preparation: 49\nInsulation Review: 0\nPermit Review: 39\ncoordination: 46\nSubcontractor Briefing: 18\nFoundation Layout: 42\nControl System Check: 8\nPunch Walk Prep: 23\nDeficiency Review: 17\nFinal Cleaning Review: 29\nStructural Framing: 29\nTesting Coordination: 8\nSite Survey: 27\nAs-Built Compilation: 17\nWarranty Package Review: 24\nWaste Removal Planning: 14\nMechanical Duct Prep: 0\nSite Notice to Proceed: 0\nTraffic Control Setup: 14\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 4573,
+  "output_tokens": 15691,
+  "thinking_tokens": 15461,
+  "cache_read_tokens": 8226,
+  "total_tokens": 20264
+ },
+ "latency_s": 107.1,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Sealant Review: 15\nEquipment Placement: 8\nFinish Carpentry: 9\nWeather Protection Setup: 4\nFinal Handover: 57\nPipe Installation: 0\nDelivery Coordination: 17\nMaterial Receiving: 9\nCloseout Audit: 39\nOwner Orientation: 15\nTemporary Power Review: 22\nTurnover Meeting: 32\nPainting Prep: 9\nGround Preparation: 49\nInsulation Review: 0\nPermit Review: 39\ncoordination: 46\nSubcontractor Briefing: 18\nFoundation Layout: 42\nControl System Check: 8\nPunch Walk Prep: 23\nDeficiency Review: 17\nFinal Cleaning Review: 29\nStructural Framing: 29\nTesting Coordination: 8\nSite Survey: 27\nAs-Built Compilation: 17\nWarranty Package Review: 24\nWaste Removal Planning: 14\nMechanical Duct Prep: 0\nSite Notice to Proceed: 0\nTraffic Control Setup: 14\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=57 makespan=57 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-244",
+ "prompt_chars": 12805,
+ "prompt_sha256": "fb016a681a3009ac",
+ "started": "2026-12-07T00:41:56+0530",
+ "raw_output": "Response Letter Drafting: 32\nStorage Audit: 46\nTranscription Review: 30\nPoster Preparation: 40\nAblation Review: 9\nBlind Review Prep: 32\nParticipant Follow-Up: 32\nSupplement Preparation: 15\nFinal Submission: 63\nCoding Round: 30\nCitation Cleanup: 26\nData Transfer Review: 42\nInterrater Check: 49\nVersion Freeze: 49\nPreanalysis Review: 59\nTable Assembly: 8\nCode Packaging: 2\nAppendix Drafting: 8\nManuscript Proofing: 50\nReference Audit: 16\nGrant Reporting: 49\nTalk Outline Review: 23\nArtifact Review: 23\nFinal Archive Prep: 37\nRevision Execution: 22\nBaseline Replication: 0\nDataset Card Review: 22\nModel Calibration: 0\nSurvey Deployment: 25\nError Analysis: 0\nProgram Authorization: 0\nReproducibility Check: 23\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 4552,
+  "output_tokens": 21395,
+  "thinking_tokens": 21166,
+  "cache_read_tokens": 8226,
+  "total_tokens": 25947
+ },
+ "latency_s": 147.3,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Response Letter Drafting: 32\nStorage Audit: 46\nTranscription Review: 30\nPoster Preparation: 40\nAblation Review: 9\nBlind Review Prep: 32\nParticipant Follow-Up: 32\nSupplement Preparation: 15\nFinal Submission: 63\nCoding Round: 30\nCitation Cleanup: 26\nData Transfer Review: 42\nInterrater Check: 49\nVersion Freeze: 49\nPreanalysis Review: 59\nTable Assembly: 8\nCode Packaging: 2\nAppendix Drafting: 8\nManuscript Proofing: 50\nReference Audit: 16\nGrant Reporting: 49\nTalk Outline Review: 23\nArtifact Review: 23\nFinal Archive Prep: 37\nRevision Execution: 22\nBaseline Replication: 0\nDataset Card Review: 22\nModel Calibration: 0\nSurvey Deployment: 25\nError Analysis: 0\nProgram Authorization: 0\nReproducibility Check: 23\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=63 makespan=63 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

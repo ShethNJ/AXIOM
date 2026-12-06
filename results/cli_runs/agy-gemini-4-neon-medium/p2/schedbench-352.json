@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-352",
+ "prompt_chars": 24291,
+ "prompt_sha256": "d2f5eac50b49442c",
+ "started": "2026-12-07T00:41:56+0530",
+ "raw_output": "Traffic Control Setup: 44\nRebar Assembly: 10\nStructural Steel Delivery: 24\nTemporary Power Review: 27\nNorth Interior Fit-Out: 63\nExcavation Prep: 10\nSafety Walkthrough: 5\nNorth Rebar Assembly: 60\nSite Notice to Proceed: 0\nNorth Structural Framing: 55\nRoofing Prep: 36\nInsulation Review: 23\nNorth Crane Coordination: 59\nPunch Walk Prep: 36\nNorth Ground Preparation: 30\nFoundation Layout: 0\nFixture Installation: 7\nMechanical Duct Prep: 10\nDeficiency Review: 29\nAs-Built Compilation: 29\nPunch List Review: 7\nFinish Carpentry: 27\nNorth Deck Installation: 51\nSprinkler Layout: 19\nUtility Marking: 29\nSite Survey: 0\nNorth Facade Layout: 81\nNorth Roofing Prep: 71\nSubcontractor Briefing: 36\nNorth Window Installation: 60\nFlooring Prep: 8\nPipe Installation: 12\nTesting Coordination: 46\nWindow Installation: 19\nNorth Flooring Prep: 91\nSealant Review: 19\nNorth Commissioning Prep: 50\nNorth Closeout Packaging: 71\nControl System Check: 37\nNorth Structural Steel Delivery: 65\ncoordination: 29\nMobilization Planning: 20\nNorth Utility Marking: 11\nNorth Ceiling Grid Layout: 71\nDrywall Staging: 18\nNorth Punch List Review: 60\nMaterial Staging: 20\nNorth Site Survey: 44\nClient Inspection: 10\nPainting Prep: 16\nNorth Excavation Prep: 59\nNorth Client Inspection: 46\nCommissioning Prep: 12\nCeiling Grid Layout: 28\nDoor Frame Prep: 28\nOwner Orientation: 44\nFinal Cleaning Review: 51\nConcrete Pour Scheduling: 23\nTurnover Meeting: 44\nMaterial Receiving: 37\nSystems Rough-In: 12\nDelivery Coordination: 37\nGround Preparation: 0\nEnvelope Installation: 5\nNorth Safety Walkthrough: 43\nElectrical Panel Setup: 38\nWeather Protection Setup: 18\nStructural Framing: 8\nWarranty Package Review: 28\nFacade Layout: 28\nFormwork Setup: 20\nPermit Review: 42\nFinal Handover: 98\nNorth Foundation Layout: 56\nNorth Material Staging: 61\nNorth Concrete Pour Scheduling: 62\nCloseout Audit: 46\nNorth Mobilization Planning: 55\nNorth Systems Rough-In: 51\nNorth Drywall Staging: 83\nDeck Installation: 23\nInterior Fit-Out: 10\nCloseout Packaging: 7\nConduit Routing: 27\nNorth Door Frame Prep: 81\nWaste Removal Planning: 42\nNorth Formwork Setup: 60\nNorth Envelope Installation: 40\nCrane Coordination: 20\nInspection Coordination: 20\nNorth Inspection Coordination: 37\nEquipment Placement: 12\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 6912,
+  "output_tokens": 36830,
+  "thinking_tokens": 36113,
+  "cache_read_tokens": 8226,
+  "total_tokens": 43742
+ },
+ "latency_s": 247.3,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Traffic Control Setup: 44\nRebar Assembly: 10\nStructural Steel Delivery: 24\nTemporary Power Review: 27\nNorth Interior Fit-Out: 63\nExcavation Prep: 10\nSafety Walkthrough: 5\nNorth Rebar Assembly: 60\nSite Notice to Proceed: 0\nNorth Structural Framing: 55\nRoofing Prep: 36\nInsulation Review: 23\nNorth Crane Coordination: 59\nPunch Walk Prep: 36\nNorth Ground Preparation: 30\nFoundation Layout: 0\nFixture Installation: 7\nMechanical Duct Prep: 10\nDeficiency Review: 29\nAs-Built Compilation: 29\nPunch List Review: 7\nFinish Carpentry: 27\nNorth Deck Installation: 51\nSprinkler Layout: 19\nUtility Marking: 29\nSite Survey: 0\nNorth Facade Layout: 81\nNorth Roofing Prep: 71\nSubcontractor Briefing: 36\nNorth Window Installation: 60\nFlooring Prep: 8\nPipe Installation: 12\nTesting Coordination: 46\nWindow Installation: 19\nNorth Flooring Prep: 91\nSealant Review: 19\nNorth Commissioning Prep: 50\nNorth Closeout Packaging: 71\nControl System Check: 37\nNorth Structural Steel Delivery: 65\ncoordination: 29\nMobilization Planning: 20\nNorth Utility Marking: 11\nNorth Ceiling Grid Layout: 71\nDrywall Staging: 18\nNorth Punch List Review: 60\nMaterial Staging: 20\nNorth Site Survey: 44\nClient Inspection: 10\nPainting Prep: 16\nNorth Excavation Prep: 59\nNorth Client Inspection: 46\nCommissioning Prep: 12\nCeiling Grid Layout: 28\nDoor Frame Prep: 28\nOwner Orientation: 44\nFinal Cleaning Review: 51\nConcrete Pour Scheduling: 23\nTurnover Meeting: 44\nMaterial Receiving: 37\nSystems Rough-In: 12\nDelivery Coordination: 37\nGround Preparation: 0\nEnvelope Installation: 5\nNorth Safety Walkthrough: 43\nElectrical Panel Setup: 38\nWeather Protection Setup: 18\nStructural Framing: 8\nWarranty Package Review: 28\nFacade Layout: 28\nFormwork Setup: 20\nPermit Review: 42\nFinal Handover: 98\nNorth Foundation Layout: 56\nNorth Material Staging: 61\nNorth Concrete Pour Scheduling: 62\nCloseout Audit: 46\nNorth Mobilization Planning: 55\nNorth Systems Rough-In: 51\nNorth Drywall Staging: 83\nDeck Installation: 23\nInterior Fit-Out: 10\nCloseout Packaging: 7\nConduit Routing: 27\nNorth Door Frame Prep: 81\nWaste Removal Planning: 42\nNorth Formwork Setup: 60\nNorth Envelope Installation: 40\nCrane Coordination: 20\nInspection Coordination: 20\nNorth Inspection Coordination: 37\nEquipment Placement: 12\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=98 makespan=98 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}
