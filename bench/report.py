@@ -313,6 +313,11 @@ INK, INK2, GRID, BAR = "#191919", "#666666", "#e6e6e6", "#257de0"  # reference p
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 
 
+def _err(x: float, lo: float, hi: float) -> list:
+    """Asymmetric error bar lengths, clamped at 0 (float round-off can put an end a hair inside the point)."""
+    return [[max(0.0, x - lo)], [max(0.0, hi - x)]]
+
+
 def _plt():
     import matplotlib
 
@@ -358,7 +363,7 @@ def charts(rows: list[dict], out: Path) -> list[Path]:
             y = len(rs) - 1 - i
             if r["status"] == "scored":
                 ax.barh(y, r["accuracy"], height=0.55, color=BAR, edgecolor="white", linewidth=2)
-                ax.errorbar(r["accuracy"], y, xerr=[[r["accuracy"] - r["wilson_lo"]], [r["wilson_hi"] - r["accuracy"]]],
+                ax.errorbar(r["accuracy"], y, xerr=_err(r["accuracy"], r["wilson_lo"], r["wilson_hi"]),
                             fmt="none", ecolor=INK, elinewidth=1.2, capsize=3)
                 ax.text(min(r["wilson_hi"], 1.0) + 0.02, y, f"{100 * r['accuracy']:.0f}% (n={r['n_scored']})",
                         va="center", fontsize=8, color=INK)
@@ -388,7 +393,7 @@ def _fig_public(rows, fig_dir) -> tuple[Optional[Path], str]:
     for i, r in enumerate(sc):
         y = len(sc) - 1 - i
         ax.barh(y, r["accuracy"], height=0.6, color=col[r["model_id"]], edgecolor="white", linewidth=2)
-        ax.errorbar(r["accuracy"], y, xerr=[[r["accuracy"] - r["wilson_lo"]], [r["wilson_hi"] - r["accuracy"]]],
+        ax.errorbar(r["accuracy"], y, xerr=_err(r["accuracy"], r["wilson_lo"], r["wilson_hi"]),
                     fmt="none", ecolor=INK, elinewidth=1, capsize=2)
         ax.text(min(r["wilson_hi"], 1.0) + 0.02, y, f"{100 * r['accuracy']:.0f}% (n={r['n_scored']})", va="center",
                 fontsize=7, color=INK)
@@ -474,7 +479,7 @@ def _fig_regret(rows, fig_dir) -> tuple[Optional[Path], str]:
         y = len(rs) - 1 - i
         g = r["regret"]
         ax.barh(y, g["mean"], height=0.6, color=BAR, edgecolor="white", linewidth=2)
-        ax.errorbar(g["mean"], y, xerr=[[g["mean"] - g["lo"]], [g["hi"] - g["mean"]]], fmt="none", ecolor=INK,
+        ax.errorbar(g["mean"], y, xerr=_err(g["mean"], g["lo"], g["hi"]), fmt="none", ecolor=INK,
                     elinewidth=1, capsize=2)
         ax.text(max(g["hi"], g["mean"]), y, f"  ${g['mean']:,.0f}", va="center", fontsize=7, color=INK)
     ax.set_yticks(range(len(rs)), [f"{r['suite']} {r['split']} · {r['model_id']}" for r in reversed(rs)],
