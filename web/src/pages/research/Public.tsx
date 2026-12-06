@@ -5,8 +5,7 @@ import { DataTable } from "@/pages/workspace/common/bits";
 import { RawValue } from "@/pages/workspace/common/RawValue";
 import { CiChart } from "./CiChart";
 import { findScores, isObj, recordArrays, stringFields, type FileRecord } from "./parse";
-import { EXPLAIN } from "./explain";
-import { Term } from "./Term";
+import { Term } from "@/components/Term";
 
 function PublicFile({ f }: { f: FileRecord }) {
   if (f.error || !isObj(f.content)) {
@@ -51,7 +50,7 @@ function PublicFile({ f }: { f: FileRecord }) {
                 <th scope="col">k / n</th>
                 <th scope="col">accuracy</th>
                 <th scope="col">
-                  <Term explain={EXPLAIN.wilson}>wilson95</Term>
+                  <Term id="wilson">wilson95</Term>
                 </th>
               </tr>
             </thead>

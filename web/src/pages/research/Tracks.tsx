@@ -8,7 +8,8 @@ import { RawValue } from "@/pages/workspace/common/RawValue";
 import { CiChart } from "./CiChart";
 import { EXPLAIN } from "./explain";
 import { REPORT_KNOWN, byTrack, isAblation, isPolicy, isScored, type ReportRow } from "./parse";
-import { Term } from "./Term";
+import { Term } from "@/components/Term";
+import { Explain } from "./Term";
 
 const selectCls = "h-9 rounded-md border border-border-strong bg-surface px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring";
 
@@ -108,10 +109,10 @@ export function TracksTab({ rows }: { rows: ReportRow[] }) {
             <th scope="col">scored / items</th>
             <th scope="col">accuracy</th>
             <th scope="col">
-              <Term explain={EXPLAIN.wilson}>Wilson 95%</Term>
+              <Term id="wilson">Wilson 95%</Term>
             </th>
             <th scope="col">
-              <Term explain={EXPLAIN.cluster}>cluster 95%</Term>
+              <Explain explain={EXPLAIN.cluster}>cluster 95%</Explain>
             </th>
             <th scope="col">runs</th>
             <th scope="col">other fields</th>
@@ -202,8 +203,8 @@ export function RegretTab({ rows }: { rows: ReportRow[] }) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-xs text-fg-muted">
-        <Term explain={EXPLAIN.regret}>Regret</Term> per policy, with the cluster-bootstrap interval as recorded. Policies, baselines and
-        ablations are named by their model_id.
+        <Term id="regret">Regret</Term> per policy, with the cluster-bootstrap interval as recorded. Policies, baselines and ablations are
+        named by their model_id.
       </p>
       <TrackSelect keys={keys} value={key} onChange={setSel} label="Track" />
       <DataTable label={`${key} regret`}>
@@ -279,10 +280,10 @@ export function AblationsTab({ rows }: { rows: ReportRow[] }) {
           <th scope="col">status</th>
           <th scope="col">accuracy</th>
           <th scope="col">
-            <Term explain={EXPLAIN.diff}>diff vs reference</Term>
+            <Explain explain={EXPLAIN.diff}>diff vs reference</Explain>
           </th>
           <th scope="col">
-            <Term explain={EXPLAIN.mcnemar}>McNemar</Term>
+            <Explain explain={EXPLAIN.mcnemar}>McNemar</Explain>
           </th>
           <th scope="col">regret mean</th>
         </tr>

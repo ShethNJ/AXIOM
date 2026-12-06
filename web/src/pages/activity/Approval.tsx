@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Num } from "@/components/Num";
+import { Term } from "@/components/Term";
 import { DataTable, Hash } from "@/pages/workspace/common/bits";
 import { jobKeys, type ApprovalRecord, type ApproveOut, type PendingApproval } from "@/pages/workspace/jobsApi";
 import { DispatchPanel } from "./Dispatch";
@@ -151,7 +152,9 @@ export function ApprovalPanel({
       {pending && (
         <>
           <div className="flex flex-col gap-1">
-            <div className="text-2xs font-medium uppercase tracking-wide text-fg-muted">Plan hash (what you approve)</div>
+            <div className="text-2xs font-medium uppercase tracking-wide text-fg-muted">
+              <Term id="plan_hash">Plan hash</Term> (what you approve)
+            </div>
             <Hash value={pending.plan_hash} full className="text-sm" />
             <p className="text-xs text-fg-muted">
               The hash covers the program, every message below, lever prices, the facts the plan depends on and the belief version. If any
