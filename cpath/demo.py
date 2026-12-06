@@ -4,6 +4,7 @@
     python -m cpath.demo --verify             # also asserts every DEMO_SPEC number, incl. the ones on screen
     python -m cpath.demo --crash-at 5         # kill the job after step 5, restart it: no duplicate email
     python -m cpath.demo --store DIR          # keep the job's event log / outbox in DIR (default: fresh temp dir)
+    python -m cpath.demo --scene days [--crash-at K]   # scene 5: a vendor email makes the approval stale
 
 No model is called on this path. If a module from another worker is missing, the demo still renders the card
 with that panel marked unavailable; --verify then FAILS and names what is missing.
@@ -25,9 +26,11 @@ from cpath.project import DEMO_PROJECT, ROOT, load_project, quote_ok
 from cpath.schemas import Envelope, Event, ProjectState, SourceRef
 
 JOB_TEXT = "Chase every submittal more than a week late"
-APPROVER = "Kaya (procurement manager)"
+APPROVER = "Procurement manager (demo user)"
 DEFAULT_OUT = ROOT / "out" / "decision_card.html"
 FOCUS = "ENERGIZE-H2"
+SCENE_SUBMITTAL = "SUB-SWGR-CS"
+SCENES = ("chase", "days")
 
 # ----------------------------------------------------------------------------- DEMO_SPEC expected numbers
 EXPECTED = {
@@ -56,6 +59,8 @@ class DemoRun:
     crash_note: str = ""
     timings_ms: dict[str, int] = field(default_factory=dict)
     html: str = ""
+    scene: str = "chase"
+    chase: Any = None  # ChaseRun
 
 
 def _err(e: BaseException) -> str:
@@ -103,69 +108,254 @@ def _run_analyzer(run: DemoRun, name: str) -> None:
         run.missing[f"analyzer '{name}'"] = _err(e)
 
 
-def _run_chase(run: DemoRun, store: Optional[str], crash_at: Optional[int]) -> None:
+def _load_chase(run: DemoRun):
+    """(jobs module, compiled program) or None, recording what is missing."""
     try:
         from cpath.ir.compile import compile as compile_job
     except Exception as e:  # noqa: BLE001
         run.missing["cpath.ir.compile"] = _err(e)
-        return
+        return None
     try:
         from cpath.runtime import jobs
     except Exception as e:  # noqa: BLE001
         run.missing["cpath.runtime.jobs"] = _err(e)
-        return
+        return None
     try:
         program = compile_job(JOB_TEXT)
     except Exception as e:  # noqa: BLE001
         run.missing["job compiler"] = _err(e)
-        return
+        return None
     if getattr(program, "objective", None) != "chase":
         run.missing["job compiler"] = f"compiled objective {getattr(program, 'objective', None)!r}, expected 'chase'"
-        return
+        return None
+    return jobs, program
 
-    run.store_dir = Path(store) if store else Path(tempfile.mkdtemp(prefix="cpath-demo-"))
+
+def scene_email(state: ProjectState) -> dict:
+    """Scripted, synthetic vendor email for the "days, not minutes" scene (labelled as such everywhere)."""
+    sub = next(s for s in state.submittals if s.id == SCENE_SUBMITTAL)
+    return {"doc_id": "D-SCENE-CS-REPLY", "kind": "email", "sender": sub.vendor_email, "sent_day": state.today,
+            "subject": f"Re: overdue submittal {sub.id}: {sub.title}",
+            "text": (f"Re {sub.id}: our engineer is finalising the {sub.title.lower()}; "
+                     "we will submit it by 11 December 2026. (scripted synthetic demo email)")}
+
+
+def _short(h: str) -> str:
+    return (h or "?")[:10]
+
+
+def _describe(a: dict) -> str:
+    k, d = a.get("kind", ""), a.get("detail") or {}
+    if k == "job_created":
+        return f"job created: \"{d.get('raw_text', '')}\""
+    if k == "init":
+        return f"init: copied the submittal log ({d.get('submittals')} submittals, today = day {d.get('today')})"
+    if k == "assess_risk":
+        return (f"assess_risk: total float for {d.get('activities')} activities from the diagnose analyzer"
+                + (f" (error: {d['error']})" if d.get("error") else ""))
+    if k == "plan":
+        inv = d.get("invalidated_approvals") or []
+        line = (f"plan: {len(d.get('chases') or [])} chase emails drafted, plan hash {_short(d.get('plan_hash'))}"
+                f" ({d.get('why')})")
+        if inv:
+            line += "; STALE approval(s) invalidated: " + ", ".join(f"{x[0]} for {_short(x[1])}" for x in inv)
+        return line
+    if k == "ingest_event":
+        if d.get("kind") == "approval_given":
+            return f"event {d.get('seq')} approval_given ({d.get('action_id')}): {d.get('approval')}"
+        if d.get("kind") in ("email_received", "submittal_reply"):
+            return (f"event {d.get('seq')} {d.get('kind')} about {', '.join(d.get('submittals') or [])}"
+                    + (": the plan must change" if d.get("replans") else ""))
+        return f"event {d.get('seq')} {d.get('kind')}"
+    if k == "send_intent":
+        return (f"send_intent {d.get('action_id')} -> {d.get('to')} (approved by {d.get('approved_by')}, "
+                f"hash {_short(d.get('plan_hash'))})")
+    if k == "send_delivered":
+        return f"delivered {d.get('action_id')}: {d.get('outcome')}"
+    if k == "send_failed":
+        return f"send FAILED {d.get('action_id')}: {d.get('error')} (will retry)"
+    if k == "send_cancelled":
+        return f"cancelled stale intent {d.get('action_id')}"
+    if k == "report":
+        return f"report: status {d.get('status')}, emails sent {d.get('contacts_made')}, at risk {d.get('at_risk_count')}"
+    return f"{k} {d}"
+
+
+_FLOATS: dict[int, tuple] = {}
+
+
+def _floats_memo(jobs):
+    """The runtime's own diagnose_floats (diagnose analyzer), computed once per project state per process."""
+    def fn(state: ProjectState) -> dict:
+        hit = _FLOATS.get(id(state))
+        if hit is None or hit[0] is not state:  # keep a reference so the id cannot be reused
+            hit = _FLOATS[id(state)] = (state, jobs.diagnose_floats(state))
+        return hit[1]
+    return fn
+
+
+@dataclass
+class ChaseRun:
+    env: Optional[Envelope] = None
+    store_dir: Optional[Path] = None
+    first_hash: str = ""  # the hash the approver approved first
+    final_hash: str = ""
+    crash_note: str = ""
+    crashed_at: Optional[int] = None
+    steps: int = 0
+    mailbox: list = field(default_factory=list)
+    actions: list = field(default_factory=list)
+
+
+def drive_chase(state: ProjectState, jobs, program, store_dir: Path, scene: str = "chase",
+                crash_at: Optional[int] = None, echo: bool = False) -> ChaseRun:
+    """Script the chase job through its events, as a human and the outside world would deliver them.
+
+    chase: run -> waiting approval -> approval_given(H1) -> sends.
+    days : run -> waiting approval -> approval_given(H1) + (before anything is sent) a vendor email that changes
+           the plan -> H1 approval invalidated, nothing sent -> approval_given(H2) -> sends.
+    crash_at=K kills the process after step K once (step numbers persist across runs) and restarts it.
+    """
+    cr = ChaseRun(store_dir=store_dir)
     crash = {"at": crash_at}
+    kw = {"floats_fn": _floats_memo(jobs)}
+    seen = {"n": 0, "killed": False}
 
-    def go(events: list[Event]) -> Envelope:
-        """Run the job; if a crash is scheduled, kill it once and restart from the persisted state."""
-        if crash["at"] is not None:  # step numbers persist across runs, so keep it armed until it fires
+    def say(msg: str) -> None:
+        if echo:
+            print(msg)
+
+    def flush() -> None:
+        acts = jobs.action_log(store_dir)
+        for a in acts[seen["n"]:]:
+            nxt = int((a.get("detail") or {}).get("resumed_at_step", 0)) + 1
+            if a.get("kind") == "restart" and seen["killed"]:
+                seen["killed"] = False
+                say(f"    resumed at step {nxt} from the saved job state")
+            elif a.get("kind") == "restart":
+                say(f"    (job woken by new events; continues at step {nxt})")
+            elif a.get("kind") in ("job_created", "report"):
+                say(f"    {_describe(a)}")
+            else:
+                say(f"    step {a.get('step')}: {_describe(a)}")
+        seen["n"] = len(acts)
+
+    def go(events: list[Event], title: str) -> Envelope:
+        say(f"\n  == {title}")
+        if crash["at"] is not None:  # keep it armed until it fires
             try:
-                return jobs.run_job(run.state, program, events, store_dir=run.store_dir,
-                                    crash_after_step=crash["at"])
+                env = jobs.run_job(state, program, events, store_dir=store_dir, crash_after_step=crash["at"], **kw)
+                flush()
+                return env
             except jobs.CrashForTest as e:
-                crash["at"] = None
-                run.crash_note = f"{e}; restarted from the saved job state"
-        return jobs.run_job(run.state, program, events, store_dir=run.store_dir)
+                flush()
+                cr.crashed_at, crash["at"] = crash["at"], None
+                seen["killed"] = True
+                cr.crash_note = f"{e}; restarted from the saved job state"
+                say(f"    KILLED at step {cr.crashed_at} (simulated process kill)")
+                say("    restarting from saved state ...")
+        env = jobs.run_job(state, program, events, store_dir=store_dir, **kw)
+        flush()
+        return env
 
+    def current_hash(env: Envelope) -> str:
+        js = jobs.Store(store_dir).load_state()  # the hash comes from the job's own waiting state
+        return js.plan_hash if js is not None and js.plan_hash else env.result.get("plan_hash", "")
+
+    env = go([], f"run \"{program.raw_text}\" (store {store_dir})")
+    cr.first_hash = current_hash(env)
+    say(f"  -> waiting for approval of plan {_short(cr.first_hash)}: {len(env.result.get('awaiting_approval') or [])} "
+        f"emails drafted, none sent")
+    events = [Event(seq=1, day=state.today, kind="approval_given",
+                    payload={"action_id": "*", "plan_hash": cr.first_hash, "approved_by": APPROVER})]
+    if scene == "days":
+        events.append(Event(seq=2, day=state.today, kind="email_received",
+                            payload={"document": scene_email(state), "submittal_id": SCENE_SUBMITTAL}))
+        env = go(events, f"{APPROVER} approves plan {_short(cr.first_hash)}; before anything is sent, "
+                         f"{SCENE_SUBMITTAL}'s vendor emails (scripted synthetic email)")
+        h2 = current_hash(env)
+        say(f"  -> plan changed {_short(cr.first_hash)} -> {_short(h2)}; "
+            f"{len(env.result.get('invalidated_approvals') or [])} approval(s) invalidated; "
+            f"emails sent so far: {env.result.get('contacts_made')}")
+        events.append(Event(seq=3, day=state.today, kind="approval_given",
+                            payload={"action_id": "*", "plan_hash": h2, "approved_by": APPROVER}))
+        env = go(events, f"{APPROVER} approves the NEW plan {_short(h2)}")
+    else:
+        env = go(events, f"{APPROVER} approves plan {_short(cr.first_hash)}")
+    if crash["at"] is not None:
+        js = jobs.Store(store_dir).load_state()
+        cr.crash_note = f"--crash-at {crash['at']} never fired: the job finished after {js.step if js else '?'} steps"
+        say(f"    ({cr.crash_note})")
+    js = jobs.Store(store_dir).load_state()
+    cr.steps = js.step if js else 0
+    cr.final_hash = current_hash(env)
+    cr.env = env
+    cr.mailbox = jobs.mailbox(store_dir)
+    cr.actions = jobs.action_log(store_dir)
+    keys = [m.get("key") for m in cr.mailbox]
+    say(f"\n  outbox: {len(keys)} messages, {len(keys) - len(set(keys))} duplicates")
+    return cr
+
+
+def _run_chase(run: DemoRun, store: Optional[str], crash_at: Optional[int], scene: str, echo: bool) -> None:
+    loaded = _load_chase(run)
+    if loaded is None:
+        return
+    jobs, program = loaded
+    run.store_dir = Path(store) if store else Path(tempfile.mkdtemp(prefix="cpath-demo-"))
     try:
         t = time.perf_counter()
-        first = go([])
-        # the plan hash the human approves comes from the job's own waiting state
-        js = jobs.Store(run.store_dir).load_state()
-        h = js.plan_hash if js is not None and js.plan_hash else first.result.get("plan_hash", "")
-        events = [Event(seq=1, day=run.state.today, kind="approval_given",
-                        payload={"action_id": "*", "plan_hash": h, "approved_by": APPROVER})]
-        env = go(events)
-        if crash["at"] is not None:
-            js = jobs.Store(run.store_dir).load_state()
-            run.crash_note = (f"--crash-at {crash['at']} never fired: the job finished after "
-                              f"{js.step if js else '?'} steps")
+        cr = drive_chase(run.state, jobs, program, run.store_dir, scene=scene, crash_at=crash_at, echo=echo)
         run.timings_ms["job:chase"] = int((time.perf_counter() - t) * 1000)
-        try:
-            run.mailbox = jobs.mailbox(run.store_dir)
-            env.result["outbox_count"] = len(run.mailbox)
-            env.result["actions_logged"] = len(jobs.action_log(run.store_dir))
-        except Exception as e:  # noqa: BLE001
-            run.missing["outbox"] = _err(e)
-        run.envelopes["job:chase"] = env
+        run.chase = cr
+        run.crash_note = cr.crash_note
+        run.mailbox = cr.mailbox
+        cr.env.result["outbox_count"] = len(cr.mailbox)
+        cr.env.result["actions_logged"] = len(cr.actions)
+        run.envelopes["job:chase"] = cr.env
     except Exception as e:  # noqa: BLE001
         run.missing["chase job"] = _err(e)
         traceback.print_exc(limit=3)
 
 
+def scene_days_checks(state: ProjectState, jobs, program, cr: ChaseRun, label: str) -> list[tuple[bool, str]]:
+    """The 'days, not minutes' guarantees for one scripted run."""
+    res = cr.env.result if cr.env else {}
+    inval = res.get("invalidated_approvals") or []
+    sends = [a for a in cr.actions if a.get("kind") == "send_intent"]
+    keys = [m.get("key") for m in cr.mailbox]
+    cs_body = next((m.get("body", "") for m in cr.mailbox if m.get("action_id") == f"chase:{SCENE_SUBMITTAL}"), "")
+    return [
+        (cr.first_hash != cr.final_hash and any(x.get("plan_hash") == cr.first_hash for x in inval),
+         f"{label}: approval for {_short(cr.first_hash)} invalidated ({len(inval)}) after the plan changed"),
+        (bool(sends) and all((a.get("detail") or {}).get("plan_hash") == cr.final_hash for a in sends),
+         f"{label}: stale approval never executed ({len(sends)} sends, all under {_short(cr.final_hash)})"),
+        ("11 December 2026" in cs_body, f"{label}: the {SCENE_SUBMITTAL} email sent reflects the vendor's reply"),
+        (len(keys) == 7 and len(set(keys)) == 7, f"{label}: outbox {len(keys)} messages, {len(keys) - len(set(keys))} duplicates"),
+    ]
+
+
+def sweep_days_scene(state: ProjectState, jobs, program) -> list[tuple[bool, str]]:
+    """Run the days scene uncrashed, then kill it after every step 1..N and check each restart."""
+    base = drive_chase(state, jobs, program, Path(tempfile.mkdtemp(prefix="cpath-scene-")), scene="days")
+    out = scene_days_checks(state, jobs, program, base, "scene days")
+    bad = []
+    for k in range(1, base.steps + 1):
+        cr = drive_chase(state, jobs, program, Path(tempfile.mkdtemp(prefix="cpath-scene-")), scene="days",
+                         crash_at=k)
+        fails = [msg for ok, msg in scene_days_checks(state, jobs, program, cr, f"kill@{k}") if not ok]
+        if cr.crashed_at != k:
+            fails.append(f"kill@{k}: crash did not fire")
+        bad.extend(fails)
+    out.append((not bad and base.steps > 0,
+                f"scene days: killed after every step 1..{base.steps}, each restart: approval invalidated, "
+                f"stale approval never executed, 7 messages, 0 duplicates" + (f" (FAILED: {bad[:3]})" if bad else "")))
+    return out
+
+
 def run_demo(store: Optional[str] = None, crash_at: Optional[int] = None,
-             project: Path = DEMO_PROJECT) -> DemoRun:
-    run = DemoRun()
+             project: Path = DEMO_PROJECT, scene: str = "chase", echo: bool = False) -> DemoRun:
+    run = DemoRun(scene=scene)
     try:
         run.state = load_project(project)
     except Exception as e:  # noqa: BLE001
@@ -174,7 +364,7 @@ def run_demo(store: Optional[str] = None, crash_at: Optional[int] = None,
     _load_plugins(run)
     _run_analyzer(run, "diagnose")
     _run_analyzer(run, "recover")
-    _run_chase(run, store, crash_at)
+    _run_chase(run, store, crash_at, scene, echo)
     try:
         from cpath.ui.render import render_page
 
@@ -283,6 +473,20 @@ def verify(run: DemoRun) -> list[tuple[bool, str]]:
         rule(len(keys) == 7 and len(set(keys)) == 7,
              f"outbox: {len(keys)} messages, {len(set(keys))} unique keys (no duplicates"
              + (" after kill/restart)" if "restarted" in run.crash_note else ")"))
+        if run.scene == "days" and run.chase is not None:
+            for ok, msg in scene_days_checks(st, None, None, run.chase, "this run"):
+                rule(ok, msg)
+
+    # --- scene 5 "days, not minutes": stale approval + kill after every step
+    loaded = _load_chase(DemoRun(state=st))
+    if loaded is None:
+        rule(False, "scene days: chase job runtime available")
+    else:
+        try:
+            for ok, msg in sweep_days_scene(st, *loaded):
+                rule(ok, msg)
+        except Exception as e:  # noqa: BLE001
+            rule(False, f"scene days ran ({_err(e)})")
 
     # --- trust rules across every envelope
     n_src, bad = 0, []
@@ -328,6 +532,9 @@ def verify(run: DemoRun) -> list[tuple[bool, str]]:
             want[f"act.float.{sid}"] = a
     for k, v in want.items():
         rule(shown.get(k) == v, f"on screen {k} = {shown.get(k)!r} == {v!r}")
+    if j is not None and run.scene == "days":
+        n = shown.get("act.invalidated_approvals")
+        rule(isinstance(n, int) and n >= 1, f"on screen act.invalidated_approvals = {n!r} >= 1")
     if j is not None:
         rule(all(s in (shown.get("act.skipped") or []) for s in EXPECTED["skipped_must_include"]),
              "on screen: SUB-BMS and SUB-GEN listed as not chased")
@@ -348,9 +555,12 @@ def _summary(run: DemoRun, out_path: Optional[Path]) -> None:
               f" -> {m['slip_days']} days late; certificate total {m['certificate'].get('total')}"
               f" ({'verified' if ok else 'NOT verified'})")
     if r is not None:
-        zero = [e["lever_id"] for e in r.result["effects"] if e["zero_impact"]]
         bp = r.result.get("best_plan")
-        print(f"  Spend  : zero-impact levers {zero}")
+        in_plan = set((bp or {}).get("lever_ids") or [])
+        zero = [e["lever_id"] for e in r.result["effects"] if e["zero_impact"] and e["lever_id"] not in in_plan]
+        combo = [e["lever_id"] for e in r.result["effects"] if e["zero_impact"] and e["lever_id"] in in_plan]
+        print(f"  Spend  : zero-impact levers {zero}" + (f"; 0 days alone but pay off in combination {combo}"
+                                                          if combo else ""))
         if bp:
             print(f"           cheapest certified plan {bp['lever_ids']} ${bp['cost_usd']:,.0f}"
                   f" -> finish day {bp['new_earliest_day']}")
@@ -382,9 +592,18 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--crash-at", type=int, default=None, metavar="K",
                     help="kill the chase job after step K, then restart it from its saved state")
     ap.add_argument("--store", default=None, help="job store directory (default: a fresh temp dir)")
+    ap.add_argument("--scene", choices=SCENES, default="chase",
+                    help="chase: approve then send (default). days: an approval goes stale when a vendor email "
+                         "changes the plan before anything is sent; re-approve; send")
     args = ap.parse_args(argv)
 
-    run = run_demo(store=args.store, crash_at=args.crash_at)
+    echo = args.scene == "days" or args.crash_at is not None
+    if echo:
+        print(f"CriticalPath · scene '{args.scene}'" + (f" · kill after step {args.crash_at}" if args.crash_at else "")
+              + " · Project Alpha (synthetic data)")
+    run = run_demo(store=args.store, crash_at=args.crash_at, scene=args.scene, echo=echo)
+    if echo:
+        print()
     out_path: Optional[Path] = None
     if run.html:
         out_path = Path(args.out) if args.out else DEFAULT_OUT

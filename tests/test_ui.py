@@ -125,3 +125,14 @@ def test_act1_shown_only_when_real(monkeypatch):
                              "date": "2026-12-06"}), encoding="utf-8")
     page = render_page(_envelopes(), _state())
     assert "A general model recommended" in page and "Air-freight the UPS &lt;now&gt;" in page and "m-1" in page
+
+
+def test_zero_impact_lever_in_best_plan_is_amber_not_red():
+    envs = _envelopes()
+    envs["recover"].result["best_plan"]["lever_ids"] = ["L-UPS-AIR", "L-SD-FAST"]
+    page = render_page(envs, _state())
+    assert "0 days alone · pays off in combination" in page
+    assert "ZERO-IMPACT" not in page  # the only zero-impact lever is in the plan
+    assert "UPS chain has +30 days float" in page  # reason text kept
+    page = render_page(_envelopes(), _state())
+    assert "ZERO-IMPACT" in page and "pays off in combination" not in page

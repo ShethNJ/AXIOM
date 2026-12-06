@@ -60,7 +60,11 @@ def render(env: Envelope, state: ProjectState) -> str:
             ok_l = all(v.passed for v in lv_checks)
             cert_mark = (f' <span class="small strong {"green" if ok_l else "red"}">'
                          f'{"✓ certified" if ok_l else "✗ certificate failed"}</span>')
-        if zero:
+        combo = zero and lid in best_ids  # 0 days alone, but needed with others (a parallel branch also binds)
+        if combo:
+            status = (badge("0 days alone · pays off in combination", "amber") + cert_mark
+                      + f'<div class="reason">{esc(e.get("reason", ""))}</div>')
+        elif zero:
             status = badge("ZERO-IMPACT", "red") + cert_mark + f'<div class="reason">{esc(e.get("reason", ""))}</div>'
         else:
             status = badge(f"gains {gained} d", "green") + cert_mark + f'<div class="reason">{esc(e.get("reason", ""))}</div>'
@@ -69,7 +73,8 @@ def render(env: Envelope, state: ProjectState) -> str:
             name += badge("in cheapest plan", "blue")
         rows.append([name,
                      num(f"spend.{lid}.cost_usd", e.get("cost_usd"), money(e.get("cost_usd"))),
-                     f'<span class="strong {"red" if zero else ""}">{num(f"spend.{lid}.days_gained", gained)}</span>',
+                     f'<span class="strong {"amber" if combo else ("red" if zero else "")}">'
+                     f'{num(f"spend.{lid}.days_gained", gained)}</span>',
                      f'<span data-k="spend.{esc(lid)}.zero_impact" data-v="{"true" if zero else "false"}"></span>'
                      + status])
     tbl = table(["Lever (one at a time)", "Cost", "Days gained", "Effect on the milestone"], rows, cls="levers")

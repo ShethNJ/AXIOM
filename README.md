@@ -42,7 +42,9 @@ open out/decision_card.html     # Linux: xdg-open
 python check.py
 ```
 
-Useful flags: `python -m cpath.demo --verify` (asserts every DEMO_SPEC number, including the ones on screen; exit code 0/1), `--crash-at K` (kills the chase job after step K and restarts it from its saved state: still exactly 7 emails), `--store DIR` (keep the job's event log and outbox), `--out PATH`.
+Useful flags: `python -m cpath.demo --verify` (asserts every DEMO_SPEC number, including the ones on screen, and runs the stale-approval scene with a kill after every step; exit code 0/1), `--crash-at K` (kills the chase job after step K and restarts it from its saved state: still exactly 7 emails), `--store DIR` (keep the job's event log and outbox), `--out PATH`.
+
+**Days, not minutes:** `python -m cpath.demo --scene days --crash-at 9` prints the job step by step: Kaya approves the plan; before anything is sent, a vendor email (scripted, synthetic) changes the plan, so the old approval is invalidated and never executed; Kaya approves the new plan; the process is killed after step 9, resumes from its saved state, and the outbox ends with 7 messages and 0 duplicates.
 
 The demo path makes no model calls, so it runs offline. `REPLAY=1` makes any model call serve from `cache/llm/` only (a cache miss is an error, never a live call).
 

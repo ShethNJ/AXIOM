@@ -92,10 +92,21 @@ def render(env: Envelope, state: ProjectState) -> str:
     <div class="kpi-v">{num("act.invalidated_approvals", inval_n)}</div>
     <div class="kpi-s">plan hash changed → re-approve</div></div>
 </div><span data-k="act.skipped" data-v="{esc(json.dumps(sorted(skipped_ids)))}"></span>"""
+    inval_html = ""
+    if isinstance(inval, list) and inval:
+        items = "".join(
+            f'<li>{badge("not executed", "red")} approval by {esc(x.get("approved_by", "?"))} for plan '
+            f'<code>{esc(str(x.get("plan_hash", ""))[:10])}</code>: {esc(x.get("reason", ""))}</li>'
+            for x in inval if isinstance(x, dict))
+        cur = r.get("plan_hash")
+        inval_html = (f'<div class="rec"><div class="rec-l">Stale approvals (plan changed before sending)</div>'
+                      f'<ul>{items}</ul>'
+                      + (f'<div class="small">Emails went out only under the current plan '
+                         f'<code>{esc(str(cur)[:10])}</code>.</div>' if cur else "") + '</div>')
     rec = r.get("recommendation")
     rec_html = f'<div class="rec"><div class="rec-l">Recommendation</div>{esc(rec)}</div>' if rec else ""
     return panel("Act", "“Chase every submittal more than a week late”",
-                 kpis + rec_html + tbl + stbl,
+                 kpis + inval_html + rec_html + tbl + stbl,
                  subtitle="Every overdue item is chased as instructed; the float decides which ones can move the date. "
                           "Nothing is sent without an approval bound to the plan hash.")
 
