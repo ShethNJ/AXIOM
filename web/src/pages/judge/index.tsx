@@ -54,8 +54,12 @@ function Judge({ card, project }: { card: Card; project: ProjectState }) {
   const body = b ? buildBody(state, b, project) : {};
   const key = JSON.stringify(body);
   const debouncedKey = useDebounced(key, 500);
+  // Replay: the baseline is GET /api/card itself; never post {} (it may not be recorded). Live posts it, so the
+  // backend's own diff and note are shown for the unchanged inputs too.
+  const replayBaseline = replay && debouncedKey === "{}";
   const pending = key !== debouncedKey;
   const result = useQuery({
+    enabled: !replayBaseline,
     queryKey: [replay ? "replay" : "live", "recompute", debouncedKey],
     queryFn: ({ signal }) => api.recompute(JSON.parse(debouncedKey) as RecomputeRequest, signal),
     placeholderData: keepPreviousData,
@@ -78,11 +82,12 @@ function Judge({ card, project }: { card: Card; project: ProjectState }) {
       />
       <Results
         before={card}
-        after={result.data}
+        after={replayBaseline ? card : result.data}
         body={JSON.parse(debouncedKey) as RecomputeRequest}
-        isFetching={pending || result.isFetching}
-        error={result.isError ? result.error : null}
-        isPlaceholder={result.isPlaceholderData}
+        isFetching={pending || (!replayBaseline && result.isFetching)}
+        error={!replayBaseline && result.isError ? result.error : null}
+        isPlaceholder={!replayBaseline && result.isPlaceholderData}
+        replayBaseline={replayBaseline}
         project={project}
       />
     </div>

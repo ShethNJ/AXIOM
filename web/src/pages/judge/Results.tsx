@@ -1,4 +1,5 @@
-import { AlertOctagon, CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { AlertOctagon, CheckCircle2, CircleSlash, Loader2, XCircle } from "lucide-react";
+import { ReplayMissError } from "@/api/client";
 import type { Card as CardData, ProjectState, RecomputeRequest, RecomputeResponse } from "@/api/types";
 import { LeverChips } from "@/components/LeverChips";
 import { Num } from "@/components/Num";
@@ -22,6 +23,7 @@ export function Results({
   error,
   isPlaceholder,
   project,
+  replayBaseline = false,
 }: {
   before: CardData;
   after: RecomputeResponse | undefined;
@@ -30,22 +32,37 @@ export function Results({
   error: unknown;
   isPlaceholder: boolean;
   project: ProjectState;
+  /** replay mode with unchanged inputs: "after" is the recorded GET /api/card, no recompute was posted */
+  replayBaseline?: boolean;
 }) {
   const v1 = after === undefined || isV1(after);
   const changedInputs = Object.keys(body).length;
+  // Not in the recording is not a failure: neutral note, and the last recorded result stays on screen.
+  const notRecorded = error instanceof ReplayMissError;
+  const failed = !!error && !notRecorded;
   return (
     <div className="flex flex-col gap-4" aria-live="polite" aria-busy={isFetching}>
       <div
         className={cn(
           "flex flex-wrap items-center gap-2 rounded-md border px-3 py-2 text-sm",
-          error ? "border-danger/40 bg-danger-soft" : "border-border bg-surface",
+          failed ? "border-danger/40 bg-danger-soft" : "border-border bg-surface",
         )}
       >
         {isFetching ? (
           <>
             <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden /> Recomputing on a deep copy…
           </>
-        ) : error ? (
+        ) : notRecorded ? (
+          <>
+            <CircleSlash className="size-4 text-fg-subtle" aria-hidden /> This combination of inputs was not recorded. Pick a recorded
+            scenario{after && !replayBaseline ? "; the figures below are from the last recorded one" : ""}.
+          </>
+        ) : replayBaseline ? (
+          <>
+            <CheckCircle2 className="size-4 text-success" aria-hidden /> Baseline: the recorded GET /api/card. Pick a recorded scenario to
+            see what moves.
+          </>
+        ) : failed ? (
           <>
             <XCircle className="size-4 text-danger" aria-hidden /> The last recompute failed. The results below are from the previous
             successful run.
@@ -63,7 +80,7 @@ export function Results({
           {body.documents?.length ? ` + ${body.documents.length} document(s)` : ""}
         </code>
       </div>
-      {error ? <ErrorState error={error} /> : null}
+      {failed ? <ErrorState error={error} /> : null}
       {!v1 ? (
         <ErrorState
           error={
@@ -79,8 +96,11 @@ export function Results({
           <DiffTable before={before} after={after} project={project} />
           <ServerDiff after={after} />
         </>
-      ) : !error ? (
-        <EmptyState title="Waiting for the first recompute" reason="The backend has not answered yet." />
+      ) : !failed ? (
+        <EmptyState
+          title={notRecorded ? "Not in the replay recording" : "Waiting for the first recompute"}
+          reason={notRecorded ? "Replay mode only shows recompute responses recorded by python -m cpath.api record." : "The backend has not answered yet."}
+        />
       ) : null}
     </div>
   );
