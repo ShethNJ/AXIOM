@@ -16,8 +16,13 @@ Semantics (integer time units; a task in mode m occupies [start, start + duratio
 - Resource.capacity: at every instant the summed demand of running tasks <= capacity.
 - objective "makespan": minimise max finish. "max_lateness": minimise max(finish - due) over tasks with due.
   "sum_finish": minimise the sum of finishes of tasks with weight > 0, weighted.
-- horizon: an upper bound on every finish the solver may use; None -> the solver derives a valid one (sum of
-  max mode durations + max lags + max release) and records it.
+- horizon: an upper bound on every finish the solver may use; None -> the solver derives a valid one and records
+  it. The derived horizon MUST be at least
+      R + sum(max mode duration) + sum(max(0, min_lag)) + sum(max(0, -max_lag))
+  where R = max release (construction: also every booking-window day). Negative max lags force idle time and
+  must be counted; positive max lags need not be (compression lemma, proof in gen/sched_ref.py). A horizon below
+  this can make a feasible problem look infeasible (OPT-7, wOPT-D). "infeasible" within a derived horizon is
+  only reported when the horizon meets this bound.
 
 Rules every solver obeys:
 1. Never silently ignore a constraint. Anything it cannot model -> status "unsupported" + `unsupported` reasons.
