@@ -576,9 +576,12 @@ def is_consistent(state: ProjectState, deadlines: Optional[dict[str, int]] = Non
 
 
 def _relax_upper(state: ProjectState) -> int:
-    """No earliest finish exceeds this: every duration and positive lag in sequence after the latest floor."""
+    """No earliest finish of a consistent network exceeds this: the longest path uses each positive edge at most
+    once - every duration, positive min lag and negative max lag (B.s - A.f <= u < 0 pushes A.f to B.s - u) -
+    after the latest floor."""
     return (sum(a.duration.nominal_days for a in state.activities)
             + sum(max(0, p.lag_days) for p in state.precedences)
+            + sum(max(0, -p.max_lag_days) for p in state.precedences if getattr(p, "max_lag_days", None) is not None)
             + max([release_floor(a.release_day) for a in state.activities] + [0]))
 
 

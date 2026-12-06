@@ -131,6 +131,30 @@ def add_synergy(state: ProjectState, m, effects: list[LeverEffect], partners: li
             e.certificate.claim += f" {{synergy_with: {q.id}}}"
 
 
+def explain_complementary(effects: list[LeverEffect], table: dict) -> None:
+    """A zero-gain lever that the exact counterfactual table flags complementary (with some lever, together
+    they gain more than the sum of the singles) must not read as "cannot move": say it pays off in combination
+    (R-MATH-13: add_synergy only searches non-positive-float branches and the plan's levers)."""
+    rows = table.get("levers") or {}
+    pairs = table.get("pairs") or []
+    for e in effects:
+        info = rows.get(e.lever_id) or {}
+        comp = info.get("complementary_with") or []
+        if e.days_gained != 0 or not comp or "Combined with" in e.reason:
+            continue
+        best = max((p for p in pairs if e.lever_id in (p["a"], p["b"]) and p.get("flag") == "complementary"),
+                   key=lambda p: (p["interaction"], p["b"] if p["a"] == e.lever_id else p["a"]), default=None)
+        if best is None:
+            continue
+        q = best["b"] if best["a"] == e.lever_id else best["a"]
+        gq = best["gain_b"] if best["a"] == e.lever_id else best["gain_a"]
+        e.reason = e.reason.replace(" cannot move ", " alone cannot move ")
+        e.reason += (f" Combined with {q} it gains {best['gain_ab']} days instead of {gq}"
+                     f" (it pays off only together with {q}).")
+        if e.certificate is not None and "{synergy_with:" not in e.certificate.claim:
+            e.certificate.claim += f" {{synergy_with: {q}}}"
+
+
 def best_plan(state: ProjectState, m, required: int, max_usd: Optional[float] = None):
     """Compatibility wrapper (used by the risk analyzer): cheapest valid lever subset reaching `required` for
     milestone m alone. Returns (plan or None, best_reachable or None, candidate levers) with
@@ -266,6 +290,8 @@ class RecoverAnalyzer:
         elif res["status"] == "unsupported_scale":
             cf[primary] = counterfactual.analyze_direct(state, avail, primary, res.get("chosen"))
 
+        if primary in cf:
+            explain_complementary(effects, cf[primary])
         result = RecoverResult(milestone_id=m.id, slip_days=max(0, old - required), effects=effects,
                                best_plan=plan, infeasible_reason=infeasible_reason).model_dump()
         pub = optimize.public(res)
@@ -286,11 +312,11 @@ class RecoverAnalyzer:
                 v.check = f"{v.check}:{e.lever_id}"
                 checks.append(v)
         if plan is not None:
-            v = verify_certificate(plan.certificate, state)
+            v = verify_certificate(plan.certificate, state, job=job)
             v.check = f"{v.check}:best_plan"
             checks.append(v)
         if opt_cert is not None:
-            checks.append(verify_optimality(opt_cert, state))
+            checks.append(verify_optimality(opt_cert, state, job))
         failed = [v for v in checks if not v.passed]
         lever_ids = plan.lever_ids if plan else []
         fact_ids = [f for lid in lever_ids for f in state.lever(lid).fact_ids]
