@@ -230,7 +230,9 @@ class Certificate(BaseModel):
     feasible:   `schedule` (node -> day) satisfies every constraint of the stated network.
     zero_impact: lever target has total float >= effect_days... see `claim`."""
 
-    kind: Literal["infeasible", "feasible", "zero_impact"]
+    kind: Literal["infeasible", "feasible", "zero_impact", "min_relaxation", "optimal_over_candidates"]
+    # min_relaxation / optimal_over_candidates carry extra fields: validate them with
+    # cpath.engine.checker.RelaxationCertificate / OptimalityCertificate, or call checker.verify_any.
     claim: str
     constraints: list[Constraint] = []
     total: Optional[int] = None
