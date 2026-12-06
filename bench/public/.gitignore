@@ -1,0 +1,3 @@
+# Downloaded public datasets: fetched by `python -m bench.public.fetch` at pinned revisions.
+# Not committed (SCHEDBench is 31 MB; keep the repo small; licences are recorded in BENCHMARKS.md).
+data/
