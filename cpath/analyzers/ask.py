@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Optional
 
+from cpath.checkers.ask_checks import run_ask_checks
 from cpath.engine import stn, voi
 from cpath.project import new_run_id
 from cpath.registry import register_analyzer
@@ -90,8 +91,11 @@ class AskAnalyzer:
                          "detail": f"Monte Carlo posterior too thin (effective sample size {x['ess']:.0f} < "
                                    f"{voi.MIN_ESS}); the weighted estimate is not reliable"}
                         for x in res.get("belief", {}).get("low_ess", [])]
+        checks = run_ask_checks(state, res)
+        failed = [v for v in checks if not v.passed]
+        unsupported += [{"question_id": v.check, "detail": f"independent check failed: {v.detail}"} for v in failed]
         return Envelope(
-            run_id=new_run_id(), analyzer=self.name, result=res,
+            run_id=new_run_id(), analyzer=self.name, result=res, checks=checks,
             sources=list({(s.doc_id, s.start, s.end): s for s in srcs}.values()),
             confidence=min(confs) if confs else 1.0,
             needs_human=bool(unsupported),
