@@ -381,3 +381,63 @@ def test_random_priced_levers_recover():
     """V2 lever timing with one-step price schedules (price on `today`)."""
     f = _sweep("recover", 200, seed=314, timed=True)
     assert not f, _report(f)
+
+
+# --------------------------------------------------------------------------- expectimax on a project dict
+
+
+def _kickoff_project(valid_until: int, delay: int, reservation=None) -> dict:
+    """KICKOFF v5 §5 as a raw project: X takes 10 days (p 0.6) or 20 days (p 0.4); expedite saves 10 days."""
+    lever = {"id": "EXPEDITE", "name": "Expedite", "kind": "shorten", "target": "X", "effect_days": 10,
+             "cost_usd": 14000.0, "valid_until_day": valid_until, "cost_schedule": None,
+             "reservation": reservation, "excludes": []}
+    return {"today": 0, "activities": [{"id": "X", "name": "X", "release_day": 0,
+                                        "duration": {"nominal_days": 10, "outcomes": [10, 20], "probs": [0.6, 0.4],
+                                                     "factors": []}}],
+            "precedences": [], "milestones": [{"id": "M", "name": "M", "activity": "X", "required_day": 10}],
+            "levers": [lever],
+            "facts": [{"id": "F-LD", "value": {"kind": "delay_cost", "milestone": "M", "usd_per_day": 10000.0}}],
+            "questions": [{"id": "ASK", "latent": "X", "cost_usd": 1000.0, "delay_days": delay, "owner_role": "vendor",
+                           "reliability": None}]}
+
+
+def test_expectimax_from_project_reproduces_kickoff():
+    r = ex.solve(ex.problem_from_project(_kickoff_project(1, 1), "M", horizon=5))
+    assert (r["act"], r["nothing"], r["value"], r["net_value"]["ASK"]) == (14000, 40000, 6600, 7400)
+    r = ex.solve(ex.problem_from_project(_kickoff_project(0, 2), "M", horizon=5))
+    assert (r["ask"]["ASK"]["alone"], r["value"]) == (41000, 14000)
+    r = ex.solve(ex.problem_from_project(_kickoff_project(0, 2, {"cost_usd": 2000.0, "hold_days": 2}), "M", horizon=5))
+    assert r["value"] == 8600
+
+
+def test_expectimax_from_project_factor_and_noisy_question():
+    # a shared factor (p 0.5) adds 5 days to X; vendor answer 85 % reliable. Checked against a hand enumeration.
+    p = _kickoff_project(1, 1)
+    p["facts"].append({"id": "F-FAC", "value": {"kind": "factor", "name": "congestion", "p_active": 0.5,
+                                                "shift": {"X": 5}}})
+    p["questions"][0]["reliability"] = [[0.85, 0.15], [0.15, 0.85]]
+    prob = ex.problem_from_project(p, "M", horizon=3)
+    assert sorted(prob["prior"]) == pytest.approx(sorted([0.3, 0.3, 0.2, 0.2]))
+    r = ex.solve(prob)
+    # loss without lever: X=10 off 0; X=10 on 5d=50k; X=20 off 100k; X=20 on 150k -> 0.3*50k+0.2*100k+0.2*150k
+    assert r["nothing"] == pytest.approx(65000)
+    # with expedite (-10 d): only X=20,on stays 5 d late -> 14k + 0.2*50k
+    assert r["act"] == pytest.approx(24000)
+    assert r["value"] <= r["act"] + 1e-9 and r["hindsight"] <= r["value"] + 1e-9
+
+
+def test_voi_one_step_matches_expectimax_when_available():
+    """Cross-check for H1 after wE-voi merges: on single-question instances one-step lookahead is exact."""
+    voi = pytest.importorskip("cpath.engine.voi")
+    from cpath.schemas import ProjectState
+
+    for kw in [(1, 1, None), (0, 2, None), (0, 2, {"cost_usd": 2000.0, "hold_days": 2})]:
+        raw = _kickoff_project(*kw)
+        st = ProjectState.model_validate({"project_id": "k", "name": "kickoff (synthetic)", "day0_date": "2026-12-07",
+                                          **{k: v for k, v in raw.items() if k != "facts"}})
+        ref = ex.solve(ex.problem_from_project(raw, "M", horizon=5))
+        got = voi.rank_questions(st, "M", 10000.0)
+        act = got["act"]
+        if isinstance(act, dict):  # tolerate either a number or a record holding the value
+            act = next(act[k] for k in ("value", "Q_act", "expected_cost", "cost_usd") if k in act)
+        assert act == pytest.approx(ref["act"]), (kw, got)

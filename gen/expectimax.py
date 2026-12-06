@@ -270,6 +270,89 @@ def evaluate_policy(problem: dict, policy: Callable[[int, dict], dict]) -> float
     return W(0, ROOT)
 
 
+def problem_from_project(project: dict, milestone_id: str, horizon: int,
+                         delay_cost_per_day: Optional[float] = None) -> dict:
+    """Build an expectimax problem from a RAW project dict (INTERFACES conventions, small instances only).
+
+    Hidden state = joint outcome of every activity with duration.outcomes, times every factor fact
+    (value.kind == "factor": active with p_active, adds shift[activity] days when active). Activities are
+    independent given the factors. A question on activity X reveals X's outcome index through its reliability
+    matrix (None = perfect). Finish per state and lever set comes from gen.oracle with the realised durations.
+    Day t of the problem = project day today + t (expiries, price schedules and reservations are shifted).
+    The delay cost defaults to the milestone's delay_cost fact.
+    """
+    from gen import oracle as orc
+
+    today = int(project.get("today", 0))
+    m = next(x for x in project["milestones"] if x["id"] == milestone_id)
+    facts = [f["value"] for f in project.get("facts", []) if isinstance(f.get("value"), dict)]
+    if delay_cost_per_day is None:
+        dc = [v for v in facts if v.get("kind") == "delay_cost" and v.get("milestone") == milestone_id]
+        if not dc:
+            raise ValueError("no delay cost known for the milestone (needs_human)")
+        delay_cost_per_day = float(dc[0]["usd_per_day"])
+    factors = [v for v in facts if v.get("kind") == "factor"]
+    unc = [a for a in project["activities"] if a["duration"].get("outcomes")]
+    axes = [[(True, f["p_active"]), (False, 1 - f["p_active"])] for f in factors]
+    axes += [list(zip(range(len(a["duration"]["outcomes"])), a["duration"]["probs"])) for a in unc]
+    states, prior, durs = [], [], []
+    for combo in itertools.product(*axes):
+        p = 1.0
+        for _, q in combo:
+            p *= q
+        if p <= 0:
+            continue
+        nf = len(factors)
+        d = {a["id"]: a["duration"]["outcomes"][combo[nf + k][0]] for k, a in enumerate(unc)}
+        for f, (active, _) in zip(factors, combo[:nf]):
+            if active:
+                for aid, add in f.get("shift", {}).items():
+                    d[aid] = d.get(aid, next(x for x in project["activities"] if x["id"] == aid)["duration"]
+                                   ["nominal_days"]) + add
+        states.append("|".join(f"{a['id']}={combo[nf + k][0]}" for k, a in enumerate(unc))
+                      + "".join(f"|{f['name']}={'on' if c[0] else 'off'}" for f, c in zip(factors, combo[:nf])))
+        prior.append(p)
+        durs.append((d, {a["id"]: combo[nf + k][0] for k, a in enumerate(unc)}))
+    idx = {s: i for i, s in enumerate(states)}
+    cache: dict = {}
+
+    def finish_fn(state: str, bought: frozenset) -> int:
+        key = (state, bought)
+        if key not in cache:
+            p2 = orc.copy.deepcopy(project)
+            for a in p2["activities"]:
+                if a["id"] in durs[idx[state]][0]:
+                    a["duration"]["nominal_days"] = int(durs[idx[state]][0][a["id"]])
+            cache[key] = orc.milestone_finish(orc.apply_levers(p2, sorted(bought)), milestone_id)
+        return cache[key]
+
+    levers = []
+    for lv in project.get("levers", []):
+        v = lv.get("valid_until_day")
+        if v is not None and v < today:
+            continue
+        e = {"id": lv["id"], "cost": orc.lever_price(lv, today), "valid_until": None if v is None else v - today,
+             "cost_schedule": [[max(0, d0 - today), c] for d0, c in (lv.get("cost_schedule") or []) if d0 > today],
+             "excludes": list(lv.get("excludes") or [])}
+        if lv.get("reservation"):
+            e["reservation"] = {"cost": float(lv["reservation"]["cost_usd"]),
+                                "hold_days": int(lv["reservation"]["hold_days"])}
+        levers.append(e)
+    questions = []
+    for q in project.get("questions", []):
+        R = q.get("reliability")
+        n_out = len(next(a for a in unc if a["id"] == q["latent"])["duration"]["outcomes"])
+        rows = []
+        for i in range(len(states)):
+            o = durs[i][1][q["latent"]]
+            rows.append(list(R[o]) if R is not None else [1.0 if j == o else 0.0 for j in range(n_out)])
+        questions.append({"id": q["id"], "cost": float(q["cost_usd"]), "delay": int(q["delay_days"]),
+                          "reliability": rows})
+    return {"states": states, "prior": prior, "horizon": horizon, "required_day": int(m["required_day"]),
+            "delay_cost_per_day": float(delay_cost_per_day), "finish_fn": finish_fn, "levers": levers,
+            "questions": questions}
+
+
 def kickoff_example(valid_until: int = 1, delay: int = 1, reservation: Optional[dict] = None,
                     horizon: int = 5) -> dict:
     """KICKOFF v5 §5 worked example: P(expedite needed) = 0.4, expedite $14k, miss $100k, ask $1k."""
