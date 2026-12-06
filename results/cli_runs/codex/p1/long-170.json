@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-170",
+ "prompt_sha256": "0befd92316ef6c0d",
+ "started": "2026-12-06T22:47:34+0530",
+ "raw_output": "If Maya and Liam work together on every phase, the earliest finish is **Tuesday, February 9, 2021**. They identify risks on February 1–2, take Maya’s required two-day break, draft the templates on Friday, February 5, and set up communications on February 8–9.\n\nIf they can divide the phases, they can finish on **Thursday, February 4, 2021**. Liam identifies risks on January 31–February 1, Maya drafts the templates on February 2, and Liam sets up communications on February 3–4.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20461,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 816,
+  "reasoning_output_tokens": 689
+ },
+ "latency_s": 31.6,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "If Maya and Liam work together on every phase, the earliest finish is **Tuesday, February 9, 2021**. They identify risks on February 1–2, take Maya’s required two-day break, draft the templates on Friday, February 5, and set up communications on February 8–9.\n\nIf they can divide the phases, they can finish on **Thursday, February 4, 2021**. Liam identifies risks on January 31–February 1, Maya drafts the templates on February 2, and Liam sets up communications on February 3–4."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2021-02-05 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

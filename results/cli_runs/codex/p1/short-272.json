@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-272",
+ "prompt_sha256": "1fc38bc544002e45",
+ "started": "2026-12-06T22:47:56+0530",
+ "raw_output": "**2018-12-13 10:00 GMT.** Sakura can work on the anomaly signatures from 02:00 to 05:00 GMT, take lunch, and finish the signatures from 06:00 to 07:00. She can then draft the parser from 07:00 to 08:00 and implement detection and console output from 08:00 to 10:00.\n\nThis is the earliest possible finish because the tasks require seven hours of work, and Liam’s shift starts at 10:00 GMT.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20335,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 267,
+  "reasoning_output_tokens": 150
+ },
+ "latency_s": 14.3,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**2018-12-13 10:00 GMT.** Sakura can work on the anomaly signatures from 02:00 to 05:00 GMT, take lunch, and finish the signatures from 06:00 to 07:00. She can then draft the parser from 07:00 to 08:00 and implement detection and console output from 08:00 to 10:00.\n\nThis is the earliest possible finish because the tasks require seven hours of work, and Liam’s shift starts at 10:00 GMT."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2018-12-13 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

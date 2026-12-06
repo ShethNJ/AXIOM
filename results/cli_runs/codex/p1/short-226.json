@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-226",
+ "prompt_sha256": "6d54aecc1491d0fd",
+ "started": "2026-12-06T22:48:32+0530",
+ "raw_output": "The earliest completion time is **2011-10-04 at 09:00 GMT**. Sarah can finish the client list and event goals from 00:00 to 01:00 GMT, then source venue and catering options from 01:00 to 04:00 GMT. Ben can start the agenda and invitation at 06:00 GMT (08:00 EET) and finish three hours later.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20319,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 288,
+  "reasoning_output_tokens": 197
+ },
+ "latency_s": 14.5,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest completion time is **2011-10-04 at 09:00 GMT**. Sarah can finish the client list and event goals from 00:00 to 01:00 GMT, then source venue and catering options from 01:00 to 04:00 GMT. Ben can start the agenda and invitation at 06:00 GMT (08:00 EET) and finish three hours later."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2011-10-04 09:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

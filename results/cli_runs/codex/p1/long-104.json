@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-104",
+ "prompt_sha256": "1ad26b58a78fa1e6",
+ "started": "2026-12-06T22:48:08+0530",
+ "raw_output": "**Wednesday, December 21, 2011**, is the earliest finish if one person handles each task. Mark defines the scope on Friday and Saturday, December 16–17. Sarah identifies the metrics and data sources on Monday and Tuesday, December 19–20. Mark completes the template on Wednesday.\n\nIf they can hand off a task midway, they can finish on **Tuesday, December 20**. Mark handles the scope on Friday and Saturday and starts the metrics task on Sunday. Sarah finishes it on Monday while Mark takes his required day off. Mark completes the template on Tuesday.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20392,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 626,
+  "reasoning_output_tokens": 501
+ },
+ "latency_s": 26.8,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**Wednesday, December 21, 2011**, is the earliest finish if one person handles each task. Mark defines the scope on Friday and Saturday, December 16–17. Sarah identifies the metrics and data sources on Monday and Tuesday, December 19–20. Mark completes the template on Wednesday.\n\nIf they can hand off a task midway, they can finish on **Tuesday, December 20**. Mark handles the scope on Friday and Saturday and starts the metrics task on Sunday. Sarah finishes it on Monday while Mark takes his required day off. Mark completes the template on Tuesday."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2011-12-21 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

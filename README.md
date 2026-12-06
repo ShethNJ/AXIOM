@@ -98,6 +98,8 @@ The block below is generated from the code by `python tasks.py docs`. `tests/tes
 | --- | --- |
 | `ask` | Decide whether to act now, ask a question first (optionally reserving an expiring option), or wait for a scheduled update: values each question by how much it lowers expected cost (net value of information), and lists who is not worth chasing and why. |
 | `compile_job` | Compile a natural-language job into a typed JobProgram, or say why a human is needed. |
+| `compliance` | Check every quotation / spec sheet of a package against the specification requirements (SpecCompliance or the project's spec facts). |
+| `conductor` | Run a composite job: each sub-job (quote selection, recovery, chasing, window coordination, monitoring) is routed to its engine or specialist and every constraint is checked independently. |
 | `counterfactuals` | What each recovery lever would gain on its own (zero-impact levers proven, with certificates), from the `recover` analyzer's lever effects. |
 | `diagnose` | Compute each milestone's earliest finish, days late, binding (critical) chain and per-activity float, with a machine-checkable certificate (negative cycle if late, schedule if on time) and a minimum-relaxation certificate. |
 | `do_job` | Run any construction job described in plain English, end to end: compile it to typed constraints, route it to the right engine, check every constraint independently, and return one JSON envelope. |
@@ -106,7 +108,10 @@ The block below is generated from the code by `python tasks.py docs`. `tests/tes
 | `ingest_document` | Ingest one document (schemas.Document JSON: doc_id, kind, sender, sent_day, subject, text). |
 | `job_log` | Every step the job took, every event it saw, every message it sent, and its saved state. |
 | `list_actions` | Every step a job took (its durable action log). |
+| `logistics` | Coordinate delivery and installation windows and shared equipment (e.g. |
+| `monitor` | Evaluate typed triggers (P(on time), float, expected days late, cost to target) on the current project state; when one fires, re-plan and report that approvals of the old plan are void. |
 | `plan_recovery` | Cheapest certified lever set that restores the required date (alias of the `recover` analyzer). |
+| `procurement` | Select the cheapest technically compliant quotation for a package that can be ordered today, fits the budget and keeps the milestones on time (optionally with a modelled reliability target). |
 | `rank_questions` | Act / ask / reserve / wait: which questions are worth asking before acting (the `ask` analyzer). |
 | `recover` | For a late milestone, measure what each recovery lever gains (proving zero-impact ones) and find the cheapest lever set that restores the required date, with a checkable schedule certificate and a certificate that every cheaper lever combination fails. |
 | `replay` | Re-run a job's recorded event log into a fresh store and diff the action logs (faithful = no unexplained differences). |
@@ -114,14 +119,15 @@ The block below is generated from the code by `python tasks.py docs`. `tests/tes
 | `risk` | Modeled schedule risk under the stated duration distributions: P(on time) with a 95% lower bound, P50/P90 finish days and expected days late per milestone; the cheapest lever set whose modeled P(on time) meets a target (validated on independent samples); the cost-vs-reliability frontier; and the minimum expected-loss lever set when a delay cost is known. |
 | `run_chase_job` | Run or resume a 'chase overdue submittals' job. |
 | `run_job` | Run any construction job described in plain English, durably. |
+| `verify` | Decision-critical verification: for every fact with more than one possible reading (ambiguous dates, uncertain durations, shared risk factors), the value in dollars of knowing which reading is true (EVPI against today's plan), the verification ladder (code check, second-model re-read, ask a stakeholder) with each method's net value after its cost and delay, the facts that cannot change today's decision (skipped), and the mandatory-verification floor. |
 | `verify_certificate` | Independently re-check any certificate returned by diagnose/recover (infeasible, feasible, zero_impact, min_relaxation, optimal_over_candidates) against the project's raw data. |
 | `verify_constraints` | Independently check a result against EVERY constraint of the compiled job (each primitive's registered checker; a primitive without a checker fails). |
 
 | Registry | Registered now |
 | --- | --- |
-| Analyzers (each is also an MCP tool) | `ask` (needs questions), `diagnose`, `evidence`, `recover` (needs levers), `risk` (needs durations.outcomes) |
-| Primitive checkers | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `scope` |
-| Card panels (in order) | Status, Why, Spend, Risk, Act, Ask, Reserve |
+| Analyzers (each is also an MCP tool) | `ask` (needs questions), `compliance`, `conductor`, `diagnose`, `evidence`, `logistics`, `monitor`, `procurement`, `recover` (needs levers), `risk` (needs durations.outcomes), `verify` |
+| Primitive checkers | `approval_required`, `budget`, `buffer`, `contact_policy`, `deadline`, `delay_cost`, `probability`, `resource_capacity`, `scope`, `spec_compliance`, `trigger`, `window` |
+| Card panels (in order) | Status, Why, Spend, Risk, Act, Ask, Reserve, Verify |
 | Event kinds | `email_received`, `submittal_reply`, `approval_given`, `approval_revoked`, `tool_failed`, `restart`, `day_advanced`, `approval_requested`, `document_ingested` |
 | Bench suites | `cib-c1`, `cib-c3`, `p1`, `p2`, `p3` |
 

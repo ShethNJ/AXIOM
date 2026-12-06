@@ -1,0 +1,25 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p3",
+ "split": "heldout",
+ "item_id": "calendar_scheduling_example_6",
+ "raw_output": "Here is the proposed time: Monday, 14:30 - 15:30",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_00",
+ "tool_uses_reported": 3,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "Here is the proposed time: Monday, 14:30 - 15:30"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "solved": 1.0
+  },
+  "detail": "official compute_solve_rate; gold=Here is the proposed time: Monday, 14:30 - 15:30"
+ }
+}

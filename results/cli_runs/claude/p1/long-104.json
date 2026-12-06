@@ -1,0 +1,25 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-104",
+ "raw_output": "2011-12-21. Kickoff Friday 2011-12-16: Mark defines scope on Dec 16-17, Sarah identifies metrics and data sources on Mon-Tue Dec 19-20, and Mark (rested Dec 18-20) designs the template on Wed Dec 21.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_r2_00",
+ "tool_uses_reported": 3,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present",
+ "parsed_output": {
+  "answer": "2011-12-21. Kickoff Friday 2011-12-16: Mark defines scope on Dec 16-17, Sarah identifies metrics and data sources on Mon-Tue Dec 19-20, and Mark (rested Dec 18-20) designs the template on Wed Dec 21."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2011-12-21 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

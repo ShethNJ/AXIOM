@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-282",
+ "prompt_sha256": "5a1e94c351a9f2c6",
+ "started": "2026-12-06T22:47:44+0530",
+ "raw_output": "**11:00 AM GMT on November 14, 2014** is the earliest finish.\n\nDavid can define the boundaries and data sources from 2:00 to 4:00 AM GMT, take his required two-hour break, have lunch from 6:00 to 7:00 AM, and collect the data from 7:00 to 8:00 AM. Both prerequisites are complete when Olivia starts work at 9:00 AM GMT. She can then draft the report by 11:00 AM.\n\nDavid cannot finish earlier on his own because the five hours of work and two required two-hour breaks take at least nine hours from his 2:00 AM start.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20352,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 544,
+  "reasoning_output_tokens": 398
+ },
+ "latency_s": 21.3,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**11:00 AM GMT on November 14, 2014** is the earliest finish.\n\nDavid can define the boundaries and data sources from 2:00 to 4:00 AM GMT, take his required two-hour break, have lunch from 6:00 to 7:00 AM, and collect the data from 7:00 to 8:00 AM. Both prerequisites are complete when Olivia starts work at 9:00 AM GMT. She can then draft the report by 11:00 AM.\n\nDavid cannot finish earlier on his own because the five hours of work and two required two-hour breaks take at least nine hours from his 2:00 AM start."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2014-11-14 11:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

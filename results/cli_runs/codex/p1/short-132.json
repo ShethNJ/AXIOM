@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-132",
+ "prompt_sha256": "1b0dd8b0aa66e0ae",
+ "started": "2026-12-06T22:47:57+0530",
+ "raw_output": "**2010-12-28 12:00 GMT.** Sarah starts at 07:00 GMT (09:00 EET) and can complete all three stages in order. She defines the configuration from 07:00 to 08:00, develops the decorator from 08:00 to 09:00, and implements dynamic execution, monkey-patching, and reporting from 09:00 to 12:00. The five hours of work finish exactly when her lunch break begins.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20404,
+  "cached_input_tokens": 7552,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 169,
+  "reasoning_output_tokens": 61
+ },
+ "latency_s": 11.6,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**2010-12-28 12:00 GMT.** Sarah starts at 07:00 GMT (09:00 EET) and can complete all three stages in order. She defines the configuration from 07:00 to 08:00, develops the decorator from 08:00 to 09:00, and implements dynamic execution, monkey-patching, and reporting from 09:00 to 12:00. The five hours of work finish exactly when her lunch break begins."
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2010-12-28 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

@@ -1,0 +1,9 @@
+[
+ {"suite": "p1", "item_id": "short-272", "answer": "2018-12-13 12:00 GMT. Sakura does 'Draft Basic Log Line Parser Structure' 02:00-03:00 GMT and 'Define Anomaly Signatures & Initial Reporting Format' 06:00-10:00 GMT; Liam then does 'Implement Core Anomaly Detection Logic & Console Output' 10:00-12:00 GMT."},
+ {"suite": "p1", "item_id": "short-132", "answer": "2010-12-28 12:00 GMT. Sarah does the config definition 07:00-08:00 GMT, the decorator 08:00-09:00 GMT, and the dynamic execution/report 09:00-12:00 GMT."},
+ {"suite": "p1", "item_id": "long-20", "answer": "2023-11-27. Kickoff Saturday 2023-11-25: compile legislative text on Nov 25; then the 2-day turnout analysis on Nov 26-27 by one person and the 1-day ACLU/Brennan report review on Nov 26 by the other. Nobody works more than 3 days in a row, and Ben's Tuesday absence (Nov 28) is after the finish."},
+ {"suite": "p1", "item_id": "short-261", "answer": "2023-01-17 08:00 GMT. Sarah gathers price data 00:00-03:00 GMT, takes a break and lunch (04:00-05:00 GMT), selects commodities 05:00-07:00 GMT, and generates the chart 07:00-08:00 GMT."},
+ {"suite": "p1", "item_id": "short-252", "answer": "2010-06-24 14:00 GMT. Sarah does the research on best practices 00:00-02:00 GMT and the assessment 04:00-08:00 GMT; Michael then drafts the Comm-Pact outline 13:00-14:00 GMT."},
+ {"suite": "p1", "item_id": "long-104", "answer": "2011-12-21. Kickoff Friday 2011-12-16: Mark defines scope on Dec 16-17, Sarah identifies metrics and data sources on Mon-Tue Dec 19-20, and Mark (rested Dec 18-20) designs the template on Wed Dec 21."},
+ {"suite": "p1", "item_id": "long-75", "answer": "2019-06-23. Kickoff Wednesday 2019-06-19: Dr. Carter reviews guidelines on Jun 19; Ben drafts checklist items on Thu-Fri Jun 20-21; Dr. Carter rests Jun 20 and does the layout/workflow design on Jun 21-23 (3 consecutive days)."}
+]

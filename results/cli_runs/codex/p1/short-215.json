@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-215",
+ "prompt_sha256": "983d264f9dea6454",
+ "started": "2026-12-06T22:47:55+0530",
+ "raw_output": "**The earliest completion time is 10:00 GMT on 18 March 2020.** Ben can prepare the *Elodea* samples and saline solutions from 01:00 to 05:00 GMT. Dr. Sharma can complete the literature review from 05:00 to 09:00 GMT. With both prerequisites complete, she can perform the one-hour microscope setup and pilot test from 09:00 to 10:00 GMT, finishing as her lunch break begins.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20345,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 309,
+  "reasoning_output_tokens": 203
+ },
+ "latency_s": 16.8,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**The earliest completion time is 10:00 GMT on 18 March 2020.** Ben can prepare the *Elodea* samples and saline solutions from 01:00 to 05:00 GMT. Dr. Sharma can complete the literature review from 05:00 to 09:00 GMT. With both prerequisites complete, she can perform the one-hour microscope setup and pilot test from 09:00 to 10:00 GMT, finishing as her lunch break begins."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2020-03-18 10:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}
