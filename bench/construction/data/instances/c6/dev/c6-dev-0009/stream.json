@@ -1,0 +1,116 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 2,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 2
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 7,
+    "kind": "day_advanced",
+    "payload": {
+     "day": 7
+    }
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 1
+  }
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 3,
+    "day": 7,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 1
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 4,
+    "day": 7,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S4",
+     "new_status": "open",
+     "document": {
+      "doc_id": "R-4",
+      "subject": "Re: S4",
+      "sender": "vendor",
+      "text": "S4 status is now open."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 5,
+  "events": [
+   {
+    "seq": 5,
+    "day": 7,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S4",
+     "new_status": "submitted",
+     "document": {
+      "doc_id": "R-5",
+      "subject": "Re: S4",
+      "sender": "vendor",
+      "text": "S4 status is now submitted."
+     }
+    }
+   }
+  ],
+  "faults": {}
+ },
+ {
+  "batch": 6,
+  "events": [
+   {
+    "seq": 5,
+    "day": 7,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S4",
+     "new_status": "submitted",
+     "document": {
+      "doc_id": "R-5",
+      "subject": "Re: S4",
+      "sender": "vendor",
+      "text": "S4 status is now submitted."
+     }
+    },
+    "duplicate_of": 5
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 4
+  }
+ }
+]

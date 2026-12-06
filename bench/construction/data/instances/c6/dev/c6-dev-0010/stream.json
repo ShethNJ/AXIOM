@@ -1,0 +1,154 @@
+[
+ {
+  "batch": 1,
+  "events": [
+   {
+    "seq": 1,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 0
+    }
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 1
+  }
+ },
+ {
+  "batch": 2,
+  "events": [
+   {
+    "seq": 2,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 1
+    }
+   },
+   {
+    "seq": 3,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S1",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S1",
+      "sender": "vendor",
+      "text": "Update on S1: we are working on it (message 1)."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "batch": 3,
+  "events": [
+   {
+    "seq": 4,
+    "day": 0,
+    "kind": "submittal_reply",
+    "payload": {
+     "submittal_id": "S1",
+     "new_status": "submitted",
+     "document": {
+      "doc_id": "R-4",
+      "subject": "Re: S1",
+      "sender": "vendor",
+      "text": "S1 status is now submitted."
+     }
+    }
+   }
+  ],
+  "faults": {
+   "transport_fail_calls": [
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "batch": 4,
+  "events": [
+   {
+    "seq": 5,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S1",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S1",
+      "sender": "vendor",
+      "text": "Update on S1: we are working on it (message 1)."
+     }
+    },
+    "duplicate_of": 3
+   }
+  ],
+  "faults": {
+   "crash_before_persist": 3,
+   "transport_fail_calls": [
+    1,
+    2,
+    4
+   ]
+  }
+ },
+ {
+  "batch": 5,
+  "events": [
+   {
+    "seq": 6,
+    "day": 0,
+    "kind": "approval_given",
+    "payload": {
+     "action_id": "*",
+     "approved_by": "bench-approver"
+    },
+    "hash_ref": {
+     "history": 4
+    }
+   }
+  ],
+  "faults": {
+   "crash_after_step": 3
+  }
+ },
+ {
+  "batch": 6,
+  "events": [
+   {
+    "seq": 5,
+    "day": 0,
+    "kind": "email_received",
+    "payload": {
+     "submittal_id": "S1",
+     "document": {
+      "doc_id": "M-1",
+      "subject": "Re: S1",
+      "sender": "vendor",
+      "text": "Update on S1: we are working on it (message 1)."
+     }
+    },
+    "duplicate_of": 5
+   }
+  ],
+  "faults": {}
+ }
+]

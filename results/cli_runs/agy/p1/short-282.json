@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The absolute earliest the project can be wrapped up is **11:00 AM GMT on November 14, 2014**.\n\n### 1. Working Hours Converted to GMT (November 14, 2014)\n- **David Chen (CST Asia = GMT+8):**\n  - Working hours: 10:00 AM – 6:00 PM CST Asia → **2:00 AM – 10:00 AM GMT**\n  - Lunch break: 2:00 PM – 3:00 PM CST Asia → **6:00 AM – 7:00 AM GMT**\n  - Constraint: At least a **2-hour break** between any two tasks he handles.\n- **Olivia Miller (EET = GMT+2; standard time in November):**\n  - Working hours: 11:00 AM – 7:00 PM EET → **9:00 AM – 5:00 PM GMT**\n  - Lunch break: 4:00 PM – 5:00 PM EET → **2:00 PM – 3:00 PM GMT**\n  - Constraint: Maximum **4 hours straight**, followed by at least a 2-hour break.\n\n### 2. Optimal Schedule (All Times on November 14, 2014)\n1. **Define Geographic Boundaries and Data Sources (2 hours) — David Chen:**\n   - **2:00 AM – 4:00 AM GMT** (10:00 AM – 12:00 PM CST Asia)\n2. **David's Break & Lunch:**\n   - **4:00 AM – 6:00 AM GMT**: 2-hour inter-task break (12:00 PM – 2:00 PM CST Asia)\n   - **6:00 AM – 7:00 AM GMT**: Lunch break (2:00 PM – 3:00 PM CST Asia)\n3. **Initial Data Collection for Key Indicators (1 hour) — David Chen:**\n   - **7:00 AM – 8:00 AM GMT** (3:00 PM – 4:00 PM CST Asia)\n4. **Draft Comparative Economic Profile Report (2 hours) — Olivia Miller:**\n   - Both prerequisite tasks are finished by 8:00 AM GMT, so Olivia starts as soon as her workday begins:\n   - **9:00 AM – 11:00 AM GMT** (11:00 AM – 1:00 PM EET)\n\n### 3. Why No Earlier Completion Is Possible\n- **If Olivia handles the final 2-hour report:** She starts at 9:00 AM GMT, so the earliest she can finish is **11:00 AM GMT**.\n- **If David handles the final 2-hour report:** Because Olivia does not start until 9:00 AM GMT (and David's workday ends at 10:00 AM GMT), David would have to complete both prerequisite tasks first (3 hours of work + 2-hour mandatory break + 1-hour lunch at 6:00–7:00 AM GMT), finishing the second task no earlier than **8:00 AM GMT**. Another mandatory 2-hour break pushes his next available start to **10:00 AM GMT**, when his workday ends. (If Olivia instead did one of the prerequisite tasks starting at 9:00 AM GMT, it would finish no earlier than 10:00 AM GMT, leaving David no time to start the report that day.)\n\nTherefore, **11:00 AM GMT on November 14, 2014** is the absolute earliest possible finish time.\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2014-11-14 11:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

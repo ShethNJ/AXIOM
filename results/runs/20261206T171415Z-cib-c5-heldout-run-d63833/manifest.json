@@ -1,0 +1,165 @@
+{
+ "run_id": "20261206T171415Z-cib-c5-heldout-run-d63833",
+ "suite": "cib-c5",
+ "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+ "git_commit": "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a",
+ "harness_version": "harness-v2",
+ "harness_seed": 0,
+ "dry_run": false,
+ "models": {
+  "reference-policy": {
+   "kind": "system",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "reference",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "oracle": {
+   "kind": "oracle",
+   "vendor": null,
+   "api_model_id": null,
+   "tier": "reference",
+   "reasoning": null,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "price_estimated": false
+  },
+  "claude-opus-5-5": {
+   "kind": "direct",
+   "vendor": "anthropic",
+   "api_model_id": "claude-opus-5-5",
+   "tier": "frontier",
+   "reasoning": {
+    "effort": "high"
+   },
+   "max_tokens": 16000,
+   "price_in": 4.0,
+   "price_out": 20.0,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 20.0
+  },
+  "gpt-frontier": {
+   "kind": "direct",
+   "vendor": "openai",
+   "api_model_id": "gpt-FILL-ME-frontier",
+   "tier": "frontier",
+   "reasoning": {
+    "effort": "high"
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 20.0
+  },
+  "gemini-frontier": {
+   "kind": "direct",
+   "vendor": "google",
+   "api_model_id": "gemini-FILL-ME-frontier",
+   "tier": "frontier",
+   "reasoning": {
+    "thinking_budget": 8192
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 20.0
+  },
+  "claude-haiku-5-5": {
+   "kind": "direct",
+   "vendor": "anthropic",
+   "api_model_id": "claude-haiku-5-5",
+   "tier": "lightweight",
+   "reasoning": {
+    "effort": "medium"
+   },
+   "max_tokens": 16000,
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 3.0
+  },
+  "gpt-light": {
+   "kind": "direct",
+   "vendor": "openai",
+   "api_model_id": "gpt-FILL-ME-light",
+   "tier": "lightweight",
+   "reasoning": {
+    "effort": "low"
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 3.0
+  },
+  "gemini-light": {
+   "kind": "direct",
+   "vendor": "google",
+   "api_model_id": "gemini-FILL-ME-light",
+   "tier": "lightweight",
+   "reasoning": {
+    "thinking_budget": 1024
+   },
+   "max_tokens": 16000,
+   "price_in": null,
+   "price_out": null,
+   "price_estimated": true,
+   "id_verified": false,
+   "budget_usd": 3.0
+  }
+ },
+ "split": "heldout",
+ "limit": null,
+ "n_items": 150,
+ "started_utc": "20261206T171415Z",
+ "max_retries": 1,
+ "timeout_s": 180,
+ "budget_usd": {
+  "reference-policy": null,
+  "oracle": null,
+  "claude-opus-5-5": 20.0,
+  "gpt-frontier": 20.0,
+  "gemini-frontier": 20.0,
+  "claude-haiku-5-5": 3.0,
+  "gpt-light": 3.0,
+  "gemini-light": 3.0
+ },
+ "finished_utc": "20261206T172456Z",
+ "outcome_counts": {
+  "reference-policy": {
+   "pass": 150
+  },
+  "oracle": {
+   "pass": 150
+  },
+  "claude-opus-5-5": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "gpt-frontier": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "gemini-frontier": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "claude-haiku-5-5": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "gpt-light": {
+   "n/a: no direct-model protocol for this track": 150
+  },
+  "gemini-light": {
+   "n/a: no direct-model protocol for this track": 150
+  }
+ },
+ "spent_usd_estimated": {}
+}

@@ -2,7 +2,7 @@
 
 Model-written code is untrusted and must NEVER run on the host. This module only runs if a real isolation
 mechanism is available. On this machine (checked 2026-12-06) there is no `docker` on PATH, so `run_item` refuses
-with SandboxUnavailable and bench/run.py records status "refused: no isolation available" (never a score).
+with SandboxUnavailable and bench/run.py records status "pending: no isolation" (never a score).
 
 Plan (to implement once docker exists):
   1. Image: python:3.12-slim + ortools + networkx, pinned by digest; built once, no network at run time.

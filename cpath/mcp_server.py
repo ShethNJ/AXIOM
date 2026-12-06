@@ -69,17 +69,25 @@ def compile_job(text: str) -> dict[str, Any]:
         return _needs_human("compile_job", f"{type(e).__name__}: {e}")
 
 
-def verify_certificate(certificate_json: str, project_path: str = "") -> dict[str, Any]:
+def verify_certificate(certificate_json: str, project_path: str = "", job_id: str = "") -> dict[str, Any]:
     """Independently re-check any certificate returned by diagnose/recover (infeasible, feasible, zero_impact,
-    min_relaxation, optimal_over_candidates) against the project's raw data."""
+    min_relaxation, optimal_over_candidates) against the project's raw data. With job_id (a durable job's
+    store name), the job's program is passed so the job-aware checks (the job's own deadlines) run too."""
     try:
         from cpath.engine.checker import verify_any
 
-        state = load_project(_resolve_project(project_path))
         cert = json.loads(certificate_json)
         if not isinstance(cert, dict):
             raise ValueError("certificate_json must be a JSON object")
-        return verify_any(cert, state).model_dump()
+        job = None
+        if job_id:
+            from cpath.runtime import service
+
+            st, js = service.open_job(job_id)
+            job = js.program
+            project_path = project_path or st.get_meta("project_path") or ""
+        state = load_project(_resolve_project(project_path))
+        return verify_any(cert, state, job=job).model_dump()
     except Exception as e:
         return {"check": "verify_certificate", "passed": False, "detail": f"{type(e).__name__}: {e}"}
 

@@ -1,0 +1,9 @@
+From: Package lead 4 <lead4@example.invalid>
+Subject: A04 Cable pulling - schedule input
+Sent: project day -4
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A04 (Cable pulling) will take 8 days (probability 0.63), 11 days (probability 0.19) or 12 days (probability 0.18) once it starts.
+A04 can only start after A03 is finished.
+

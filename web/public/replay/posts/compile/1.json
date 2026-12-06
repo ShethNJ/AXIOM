@@ -1,0 +1,7 @@
+{
+ "ok": false,
+ "program": null,
+ "needs_human": true,
+ "reason": "job not understood by the rule compiler: supported jobs are chasing overdue submittals, ordering a package / picking a compliant quotation, coordinating delivery and installation windows, monitoring a plan with triggers, recovering a milestone (cheapest way to finish on time), diagnosing what is late, asking which questions are worth asking before spending, and combinations of these",
+ "question": null
+}

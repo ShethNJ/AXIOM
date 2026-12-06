@@ -1,0 +1,35 @@
+{
+ "track": "c6",
+ "delivered": [
+  "S1",
+  "S2",
+  "S3",
+  "S4"
+ ],
+ "final_status": {
+  "S1": "approved_as_noted",
+  "S2": "open",
+  "S3": "open",
+  "S4": "open"
+ },
+ "final_today": 0,
+ "n_approvals": 2,
+ "method": "gen.generator.C6Reference (documented chase-job semantics, no production code)",
+ "tags": [
+  "crash-recovery",
+  "transport-failure",
+  "duplicate-events",
+  "stale-or-revoked-approval"
+ ],
+ "complexity": {
+  "n_activities": 5,
+  "n_precedences": 5,
+  "n_levers": 0,
+  "n_uncertain": 0,
+  "n_questions": 0,
+  "n_documents": 6,
+  "n_submittals": 4,
+  "n_batches": 5,
+  "n_events": 5
+ }
+}

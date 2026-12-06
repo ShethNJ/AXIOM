@@ -1,0 +1,9 @@
+From: Package lead 5 <lead5@example.invalid>
+Subject: A05 Cooling plant - schedule input
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A05 (Cooling plant) will take 10 days (probability 0.47), 24 days (probability 0.18) or 25 days (probability 0.35) once it starts.
+A05 can only start after A01 is finished plus a 1-day waiting period.
+

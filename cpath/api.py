@@ -1,33 +1,374 @@
-"""Local HTTP API for the web UI and judge mode (FastAPI). Binds 127.0.0.1 only.
+"""Local HTTP API for the CriticalPath control tower (FastAPI). Binds 127.0.0.1 ONLY.
 
-    python -m cpath.api [--port 8765]
+    python -m cpath.cli serve [--port 8765]          # prints a one-time human login token; serves web/dist
+    python -m cpath.api record --out web/public/replay  # records the replay fixtures the UI's offline mode reads
 
-Read endpoints (never return the human token):
-    GET  /project?project_path=            the ProjectState (synthetic demo project by default)
-    GET  /analyzers                        registered analyzers
-    GET  /envelopes/{analyzer}?project_path=   that analyzer's Envelope on the project
-    GET  /jobs/{job_store}                 job status        GET /jobs/{job_store}/actions   action log
-    GET  /jobs/{job_store}/outbox          outbox rows + simulated mailbox
-    GET  /jobs/{job_store}/pending         what a human must review before approving
-Judge mode:
-    POST /recompute   overrides (deadline day, reliability target, levers on/off, price overrides, delay cost)
-                      applied to a DEEP COPY of the project; analyzers re-run on the copy. Files are never written.
-Human channel:
-    POST /jobs/{job_store}/approve   requires header X-Human-Token == the local token in var/human_token
-                                     (cpath.runtime.human). The MCP server has no equivalent.
+API contract v1 (orchestration/UI_BRIEF.md), prefix /api, OpenAPI schema at /api/openapi.json:
+  GET  /api/meta /api/project /api/schedule /api/card /api/envelopes/{analyzer} /api/analyzers
+  POST /api/recompute            judge mode on a deep copy of the project (+ diff vs baseline); writes no file
+  GET  /api/evidence/samples     prepared SYNTHETIC emails     POST /api/evidence/preview  one document
+  POST /api/compile              text -> JobProgram or needs_human (no execution)
+  POST /api/jobs  GET /api/jobs  GET /api/jobs/{id}  GET|POST /api/jobs/{id}/events
+  GET  /api/jobs/{id}/actions /api/jobs/{id}/outbox   POST /api/jobs/{id}/restart (kill-and-restart, subprocess)
+  GET|POST|DELETE /api/session   human session (one-time login token -> HttpOnly cookie + CSRF token)
+  POST /api/jobs/{id}/approve    HUMAN approval: session cookie + X-CSRF + plan_hash_prefix (first 8 chars);
+                                 or X-Human-Token (the CLI's channel). Refused in replay mode.
+  GET  /api/benchmarks /api/limitations   recorded results and docs as committed (nothing recomputed)
+  POST /api/verify_certificate   read-only re-check of any certificate (verify_any; job-aware with job_id)
+  GET  /                         web/dist (the built UI) when present
+Legacy routes (/project, /analyzers, /envelopes/{a}, /recompute, /jobs/{store}...) remain.
+
+Neither the login token, the session id, nor var/human_token is ever returned by an endpoint; the MCP server
+has no approval path at all.
 """
 from __future__ import annotations
 
 import argparse
-from typing import Optional
+import functools
+import subprocess
+import threading
+from pathlib import Path
+from typing import Any, Literal, Optional
 
-from fastapi import FastAPI, Header, HTTPException, Query
-from pydantic import BaseModel, Field
+from fastapi import Body, FastAPI, Header, HTTPException, Query, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, ConfigDict, Field
 
-from cpath.runtime import human, service
+from cpath.project import ROOT
+from cpath.runtime import human, judge, records, service
+from cpath.runtime.session import COOKIE, HumanSessions
 from cpath.schemas import DelayCost, Deadline, Envelope, JobProgram, Probability, ProjectState
 
 HOST = "127.0.0.1"
+DEV_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]  # the Vite dev server only
+WEB_DIST = ROOT / "web" / "dist"
+_COMPUTE = threading.Lock()  # analyzers keep process-wide caches: one computation at a time
+
+
+# --------------------------------------------------------------------------- response / request models
+
+
+class _Open(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+
+class MetaOut(BaseModel):
+    mode: Literal["live", "replay"]
+    commit: str
+    schema_version: int
+    project_id: str
+    project_name: str
+    today: int
+    day0_date: str
+    recorded_at: Optional[str] = None
+    api_version: str = "v1"
+    human_login_available: bool = False
+
+
+class ScheduleOut(_Open):
+    milestones: list[dict[str, Any]] = []
+    schedule: list[dict[str, Any]] = []
+    checks: list[dict[str, Any]] = []
+    needs_human: bool = False
+    reason: Optional[str] = None
+
+
+class CardOut(BaseModel):
+    diagnose: Envelope
+    recover: Envelope
+    risk: Envelope
+    ask: Envelope
+    verify: Envelope
+    evidence: Envelope
+
+
+class DiffEntry(BaseModel):
+    path: str
+    before: Any = None
+    after: Any = None
+    status: Literal["added", "removed", "changed"]
+
+
+class AnalyzerDiff(BaseModel):
+    n_changed: int
+    changed: list[DiffEntry]
+    truncated: bool
+
+
+class RecomputeOut(BaseModel):
+    diagnose: Optional[Envelope] = None
+    recover: Optional[Envelope] = None
+    risk: Optional[Envelope] = None
+    ask: Optional[Envelope] = None
+    verify: Optional[Envelope] = None
+    evidence: Optional[Envelope] = None
+    overrides: dict[str, Any]
+    applied: list[str]
+    analyzers: list[str]
+    diff: dict[str, AnalyzerDiff]
+    note: str
+
+
+class PreviewIn(BaseModel):
+    document: dict[str, Any]
+    project_path: str = ""
+
+
+class PreviewOut(BaseModel):
+    document: dict[str, Any]
+    claims: list[dict[str, Any]]
+    conflicts: list[dict[str, Any]]
+    ambiguous: list[dict[str, Any]]
+    changed_analyzers: list[str]
+    diff: dict[str, AnalyzerDiff]
+    evidence_needs_human: Optional[bool] = None
+    note: str
+
+
+class Sample(BaseModel):
+    id: str
+    label: str
+    applies_to_project: bool
+    description: str
+    document: Optional[dict[str, Any]] = None
+
+
+class SamplesOut(BaseModel):
+    samples: list[Sample]
+    label: str
+
+
+class CompileIn(BaseModel):
+    text: str
+    project_path: str = ""
+
+
+class CompileOut(BaseModel):
+    ok: bool
+    program: Optional[dict[str, Any]] = None
+    needs_human: bool
+    reason: Optional[str] = None
+    question: Optional[str] = None
+
+
+class JobIn(BaseModel):
+    text: str
+    job_id: Optional[str] = None  # default: the compiled job id (same text -> same durable job)
+    project_path: str = ""
+
+
+class JobOut(BaseModel):
+    job_id: Optional[str]
+    envelope: Envelope
+
+
+class JobSummary(BaseModel):
+    job_id: str
+    text: Optional[str]
+    objective: Optional[str]
+    status: str
+    updated_at: Optional[str]
+
+
+class PendingApproval(_Open):
+    plan_hash: str
+    plan_diff: Optional[dict[str, Any]] = None
+    actions: list[dict[str, Any]] = []
+    how_to_approve: str = ""
+
+
+class JobDetail(_Open):
+    job_id: str
+    text: str
+    objective: str
+    status: str
+    step: int
+    plan_hash: Optional[str] = None
+    program: dict[str, Any]
+    steps: list[dict[str, Any]]
+    specialist_calls: list[dict[str, Any]] = []
+    pending_approval: Optional[PendingApproval] = None
+    invalidated_approvals: list[dict[str, Any]] = []
+    rejected_approvals: list[dict[str, Any]] = []
+    updated_at: Optional[str] = None
+
+
+class EventRow(BaseModel):
+    seq: int
+    day: int
+    kind: str
+    payload: dict[str, Any]
+    source: Literal["input", "runtime"]
+    duplicate_of: Optional[int] = None
+
+
+class EventsOut(BaseModel):
+    job_id: str
+    events: list[EventRow]
+
+
+class EventIn(BaseModel):
+    kind: str
+    day: Optional[int] = None
+    payload: dict[str, Any] = {}
+
+
+class EventOut(BaseModel):
+    job_id: str
+    plan_hash_before: Optional[str]
+    plan_hash_after: Optional[str]
+    replanned: bool
+    invalidated_approvals: list[dict[str, Any]]
+    envelope: Envelope
+
+
+class ActionsOut(BaseModel):
+    job_store: str
+    job_id: str
+    actions: list[dict[str, Any]]
+
+
+class OutboxRow(BaseModel):
+    action_id: Optional[str]
+    key: Optional[str]
+    to: Optional[str]
+    subject: Optional[str]
+    state: Optional[str]
+    plan_hash: Optional[str]
+    attempts: Optional[int]
+    result: Optional[str]
+    reason: Optional[str]
+
+
+class OutboxOut(BaseModel):
+    job_store: str
+    job_id: str
+    rows: list[OutboxRow]
+    mailbox: list[dict[str, Any]]
+    note: str
+
+
+class RestartIn(BaseModel):
+    crash_step: Optional[int] = None
+    mode: Literal["after", "before"] = "after"
+
+
+class RestartOut(_Open):
+    job_id: str
+    mode: str
+    crash_step: int
+    killed: bool
+    resumed_at_step: Optional[int]
+    final_status: Optional[str]
+    mailbox_messages: int
+    duplicate_messages: int
+    faithful: bool
+
+
+class SessionIn(BaseModel):
+    token: str
+
+
+class SessionOut(BaseModel):
+    authenticated: bool
+    csrf: Optional[str] = None  # returned ONCE, to the browser that just logged in; echo it as X-CSRF
+    csrf_token: Optional[str] = None  # same value (alias)
+    expires_at: Optional[float] = None
+    cookie: str = COOKIE
+
+
+class ApproveIn(BaseModel):
+    plan_hash_prefix: Optional[str] = Field(default=None, description="the first 8 characters of the plan hash")
+    plan_hash: Optional[str] = Field(default=None, description="X-Human-Token (CLI) channel only")
+    approved_by: Optional[str] = None
+    action_id: str = "*"
+
+
+class ApproveOut(_Open):
+    approved: bool
+    job_store: str
+    plan_hash: str
+    action_id: str
+    approved_by: str
+    channel: str
+    simulated_human: bool
+    event_seq: int
+
+
+class BenchmarksOut(_Open):
+    public: list[dict[str, Any]]
+    cli_runs: dict[str, Any]
+    runs: list[dict[str, Any]]
+    runs_report: Optional[dict[str, Any]] = None
+    note: str
+
+
+class DocText(BaseModel):
+    file: str
+    text: Optional[str]
+    missing: bool
+
+
+class LimitationsOut(BaseModel):
+    limitations: DocText
+    benchmarks: DocText
+
+
+class VerifyIn(BaseModel):
+    certificate: dict[str, Any]
+    job_id: Optional[str] = None
+    project_path: str = ""
+
+
+class VerifyOut(BaseModel):
+    check: str
+    passed: bool
+    detail: str
+    checked_by: str
+    job_id: Optional[str] = None
+    job_aware: bool
+    project: str
+    state_sha256: str
+    commit: str
+
+
+# --------------------------------------------------------------------------- helpers
+
+
+@functools.lru_cache(maxsize=1)
+def git_commit() -> str:
+    try:
+        r = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                           timeout=10)
+        return r.stdout.strip() or "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
+def _call(fn, *a, **kw):
+    try:
+        return fn(*a, **kw)
+    except service.ServiceError as e:
+        raise HTTPException(status_code=404 if str(e).startswith(("no job", "job store")) else 400,
+                            detail=str(e)) from e
+    except judge.OverrideError as e:
+        raise HTTPException(status_code=422, detail=e.problems) from e
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=f"not found: {e.filename}") from e
+
+
+def _compute(fn, *a, **kw):
+    with _COMPUTE:
+        return _call(fn, *a, **kw)
+
+
+def _baseline_card(project_path: str = "") -> dict[str, dict]:
+    path = service.resolve_project(project_path)
+    return judge.baseline_card(path, service.load_state(project_path))
+
+
+# --------------------------------------------------------------------------- legacy (pre-v1) judge mode body
 
 
 class ApproveBody(BaseModel):
@@ -50,15 +391,6 @@ class RecomputeBody(BaseModel):
     project_path: str = ""
     analyzers: list[str] = []  # default: every registered analyzer applicable to the project
     overrides: Overrides = Overrides()
-
-
-def _call(fn, *a, **kw):
-    try:
-        return fn(*a, **kw)
-    except service.ServiceError as e:
-        raise HTTPException(status_code=404 if "no job" in str(e) else 400, detail=str(e)) from e
-    except FileNotFoundError as e:
-        raise HTTPException(status_code=404, detail=f"not found: {e.filename}") from e
 
 
 def apply_overrides(state: ProjectState, ov: Overrides) -> tuple[ProjectState, Optional[JobProgram], list[str]]:
@@ -131,10 +463,204 @@ def recompute(body: RecomputeBody) -> dict:
     return out
 
 
-def create_app() -> FastAPI:
-    app = FastAPI(title="CriticalPath local API", version="0.2.0",
-                  description="Local only (127.0.0.1). Approvals require the local human token.")
 
+# --------------------------------------------------------------------------- the app
+
+
+def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[str] = None,
+               serve_ui: Optional[bool] = None) -> FastAPI:
+    """mode='replay' refuses every approval. login_token: the one-time human login token (only its hash is
+    kept). serve_ui: serve web/dist at / (default: when web/dist/index.html exists)."""
+    app = FastAPI(title="CriticalPath local API", version="1.0.0",
+                  description="Local only (127.0.0.1). Approvals are a human channel: session cookie + CSRF + "
+                              "typed plan-hash prefix, or the CLI's X-Human-Token.",
+                  openapi_url="/api/openapi.json", docs_url="/api/docs", redoc_url=None)
+    app.state.mode = mode
+    app.state.sessions = HumanSessions.with_token(login_token)
+    app.add_middleware(CORSMiddleware, allow_origins=DEV_ORIGINS, allow_credentials=True,
+                       allow_methods=["GET", "POST", "DELETE"],
+                       allow_headers=["Content-Type", "X-CSRF", "X-Human-Token"])
+    sessions: HumanSessions = app.state.sessions
+
+    # ------------------------------------------------------------------ project / analyzers
+    @app.get("/api/meta", response_model=MetaOut)
+    def meta(project_path: str = Query(default="")) -> dict:
+        from cpath.schemas import SCHEMA_VERSION
+
+        s = _call(service.load_state, project_path)
+        return {"mode": app.state.mode, "commit": git_commit(), "schema_version": SCHEMA_VERSION,
+                "project_id": s.project_id, "project_name": s.name, "today": s.today, "day0_date": s.day0_date,
+                "human_login_available": sessions.login_available}
+
+    @app.get("/api/project")
+    def project_v1(project_path: str = Query(default="")) -> dict:
+        return _call(service.load_state, project_path).model_dump()
+
+    @app.get("/api/schedule", response_model=ScheduleOut)
+    def schedule(project_path: str = Query(default="")) -> dict:
+        env = _compute(_baseline_card, project_path)["diagnose"]
+        return {**env["result"], "checks": env["checks"], "needs_human": env["needs_human"],
+                "reason": env["reason"], "run_id": env["run_id"]}
+
+    @app.get("/api/card", response_model=CardOut)
+    def card(project_path: str = Query(default="")) -> dict:
+        return _compute(_baseline_card, project_path)
+
+    @app.get("/api/analyzers")
+    def analyzers_v1() -> dict:
+        return analyzers()
+
+    @app.get("/api/envelopes/{analyzer}", response_model=Envelope)
+    def envelope_v1(analyzer: str, project_path: str = Query(default="")) -> dict:
+        if analyzer in judge.CARD:
+            return _compute(_baseline_card, project_path)[analyzer]
+        return envelope(analyzer, project_path)
+
+    # ------------------------------------------------------------------ judge mode / evidence
+    @app.post("/api/recompute", response_model=RecomputeOut)
+    def recompute_v1(body: judge.JudgeOverrides) -> dict:
+        unknown = [a for a in body.analyzers if a not in judge.CARD]
+        if unknown:
+            raise HTTPException(status_code=422, detail=f"unknown analyzers {unknown}; card: {list(judge.CARD)}")
+        return _compute(judge.recompute, body)
+
+    @app.get("/api/evidence/samples", response_model=SamplesOut)
+    def evidence_samples(project_path: str = Query(default="")) -> dict:
+        return _call(judge.samples, project_path)
+
+    @app.post("/api/evidence/preview", response_model=PreviewOut)
+    def evidence_preview(body: PreviewIn) -> dict:
+        return _compute(judge.evidence_preview, body.document, body.project_path)
+
+    # ------------------------------------------------------------------ jobs
+    @app.post("/api/compile", response_model=CompileOut)
+    def compile_v1(body: CompileIn) -> dict:
+        from cpath.ir.compile import NeedsHuman, compile_job
+
+        state = _call(service.load_state, body.project_path)
+        try:
+            with _COMPUTE:
+                prog = compile_job(body.text, state)
+        except NeedsHuman as e:
+            return {"ok": False, "needs_human": True, "reason": e.reason, "question": getattr(e, "question", None)}
+        return {"ok": True, "needs_human": False, "program": prog.model_dump()}
+
+    @app.post("/api/jobs", response_model=JobOut)
+    def create_job(body: JobIn) -> dict:
+        env = _compute(service.run_any, body.text, [], body.job_id or "", body.project_path)
+        return {"job_id": (env.get("result") or {}).get("job_store"), "envelope": env}
+
+    @app.get("/api/jobs", response_model=list[JobSummary])
+    def jobs_list() -> list:
+        return service.list_jobs()
+
+    @app.get("/api/jobs/{job_id}", response_model=JobDetail)
+    def job_get(job_id: str) -> dict:
+        return _call(service.job_detail, job_id)
+
+    @app.get("/api/jobs/{job_id}/events", response_model=EventsOut)
+    def job_events(job_id: str) -> dict:
+        return _call(service.job_events, job_id)
+
+    @app.post("/api/jobs/{job_id}/events", response_model=EventOut)
+    def job_inject(job_id: str, body: EventIn) -> dict:
+        ev = {"kind": body.kind, "payload": body.payload}
+        if body.day is not None:
+            ev["day"] = body.day
+        return _compute(service.inject_event, job_id, ev)
+
+    @app.get("/api/jobs/{job_id}/actions", response_model=ActionsOut)
+    def job_actions_v1(job_id: str) -> dict:
+        return _call(service.list_actions, job_id)
+
+    @app.get("/api/jobs/{job_id}/outbox", response_model=OutboxOut)
+    def job_outbox_v1(job_id: str) -> dict:
+        return _call(service.outbox, job_id)
+
+    @app.post("/api/jobs/{job_id}/restart", response_model=RestartOut)
+    def job_restart(job_id: str, body: RestartIn = Body(default_factory=RestartIn)) -> dict:
+        return _compute(service.restart_sim, job_id, body.crash_step, body.mode)
+
+    # ------------------------------------------------------------------ human session + approval
+    @app.get("/api/session", response_model=SessionOut)
+    def session_status(request: Request) -> dict:
+        return {"authenticated": sessions.active(request.cookies.get(COOKIE))}
+
+    @app.post("/api/session", response_model=SessionOut)
+    def session_login(body: SessionIn, response: Response) -> dict:
+        got = sessions.login(body.token)
+        if got is None:
+            raise HTTPException(status_code=401, detail="invalid or already used login token")
+        sid, csrf, exp = got
+        response.set_cookie(COOKIE, sid, httponly=True, samesite="strict", secure=False, path="/",
+                            max_age=sessions.ttl_s)  # secure=False: plain http on 127.0.0.1 only
+        return {"authenticated": True, "csrf": csrf, "csrf_token": csrf, "expires_at": exp}
+
+    @app.delete("/api/session", response_model=SessionOut)
+    def session_logout(request: Request, response: Response) -> dict:
+        sessions.logout(request.cookies.get(COOKIE))
+        response.delete_cookie(COOKIE, path="/")
+        return {"authenticated": False}
+
+    @app.post("/api/jobs/{job_id}/approve", response_model=ApproveOut)
+    def approve_v1(job_id: str, body: ApproveIn, request: Request,
+                   x_csrf: Optional[str] = Header(default=None),
+                   x_human_token: Optional[str] = Header(default=None)) -> dict:
+        if app.state.mode == "replay":
+            raise HTTPException(status_code=403, detail="replay mode cannot approve")
+        if x_human_token is not None:  # the CLI's channel
+            if not human.check_token(x_human_token):
+                raise HTTPException(status_code=403, detail="wrong human token")
+            channel, given = "api", body.plan_hash or body.plan_hash_prefix
+            who = body.approved_by or "human (X-Human-Token)"
+        else:
+            state = sessions.check(request.cookies.get(COOKIE), x_csrf)
+            if state == "no_session":
+                raise HTTPException(status_code=401, detail="no human session: log in with the token printed by "
+                                                            "`python -m cpath.cli serve`")
+            if state == "bad_csrf":
+                raise HTTPException(status_code=403, detail="missing or wrong X-CSRF header")
+            channel, given = "web", body.plan_hash_prefix
+            who = body.approved_by or "human (web session)"
+        pending = _call(service.pending_approval, job_id)
+        current = pending["plan_hash"]
+        if not given or len(given.strip()) < 8 or human.resolve_hash(given, current) is None:
+            raise HTTPException(status_code=409, detail={
+                "reason": "type the first 8 characters of the CURRENT plan hash (it may have changed)",
+                "current_plan_hash": current})
+        if not pending["actions"]:
+            raise HTTPException(status_code=409, detail={"reason": "nothing awaits approval",
+                                                         "current_plan_hash": current})
+        with _COMPUTE:
+            out = _call(human.grant_approval, job_id, current, who, channel, action_id=body.action_id)
+        if not out["approved"]:
+            raise HTTPException(status_code=409, detail=out)
+        return out
+
+    # ------------------------------------------------------------------ records
+    @app.get("/api/benchmarks", response_model=BenchmarksOut)
+    def benchmarks() -> dict:
+        return records.benchmarks()
+
+    @app.get("/api/limitations", response_model=LimitationsOut)
+    def limitations() -> dict:
+        return records.limitations()
+
+    @app.post("/api/verify_certificate", response_model=VerifyOut)
+    def verify_certificate_v1(body: VerifyIn) -> dict:
+        """Read-only independent re-check (cpath.engine.checker.verify_any); job-aware when job_id is given."""
+        from pydantic import ValidationError
+
+        from cpath.schemas import Certificate
+
+        try:
+            Certificate.model_validate(body.certificate)
+        except ValidationError as e:
+            raise HTTPException(status_code=422, detail=f"not a certificate: {e.errors(include_url=False)}")
+        out = _call(service.verify_certificate, body.certificate, body.job_id, body.project_path)
+        return {**out, "commit": git_commit()}
+
+    # ------------------------------------------------------------------ legacy routes (pre-v1)
     @app.get("/project")
     def project(project_path: str = Query(default="")) -> dict:
         return _call(service.load_state, project_path).model_dump()
@@ -157,14 +683,16 @@ def create_app() -> FastAPI:
             raise HTTPException(status_code=404, detail=f"no analyzer {analyzer!r}")
         state = _call(service.load_state, project_path)
         try:
-            return an.run(state).model_dump()
+            with _COMPUTE:
+                return an.run(state).model_dump()
         except Exception as e:  # noqa: BLE001
             return Envelope(run_id="error", analyzer=analyzer, result={}, confidence=0.0, needs_human=True,
                             reason=f"{type(e).__name__}: {e}").model_dump()
 
     @app.post("/recompute")
     def post_recompute(body: RecomputeBody) -> dict:
-        return _call(recompute, body)
+        with _COMPUTE:
+            return _call(recompute, body)
 
     @app.get("/jobs/{job_store}")
     def job_status(job_store: str) -> dict:
@@ -184,29 +712,62 @@ def create_app() -> FastAPI:
 
     @app.post("/jobs/{job_store}/approve")
     def approve(job_store: str, body: ApproveBody, x_human_token: Optional[str] = Header(default=None)) -> dict:
+        if app.state.mode == "replay":
+            raise HTTPException(status_code=403, detail="replay mode cannot approve")
         if not x_human_token:
             raise HTTPException(status_code=401, detail="missing X-Human-Token: approvals come from a human only")
         if not human.check_token(x_human_token):
             raise HTTPException(status_code=403, detail="wrong human token")
-        out = _call(human.grant_approval, job_store, body.plan_hash, body.approved_by, "api",
-                    action_id=body.action_id)
+        with _COMPUTE:
+            out = _call(human.grant_approval, job_store, body.plan_hash, body.approved_by, "api",
+                        action_id=body.action_id)
         if not out["approved"]:
             raise HTTPException(status_code=409, detail=out)
         return out
 
+    # ------------------------------------------------------------------ the built UI
+    if serve_ui is None:
+        serve_ui = (WEB_DIST / "index.html").exists()
+    if serve_ui:
+        dist = WEB_DIST.resolve()
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        def ui(full_path: str):
+            if full_path.startswith("api/") or full_path == "api":
+                raise HTTPException(status_code=404, detail="no such API route")
+            f = (dist / full_path).resolve()
+            if full_path and dist in f.parents and f.is_file():
+                return FileResponse(f)
+            return FileResponse(dist / "index.html")  # single-page app: client-side routes
+
     return app
 
 
-def main(argv: Optional[list[str]] = None) -> int:
+def serve(port: int = 8765, login_token: Optional[str] = None) -> int:
+    """Run the live app on 127.0.0.1 (never 0.0.0.0)."""
     import uvicorn
 
-    ap = argparse.ArgumentParser(prog="python -m cpath.api")
-    ap.add_argument("--port", type=int, default=8765)
-    args = ap.parse_args(argv)
-    human.ensure_token()
-    print(f"CriticalPath API on http://{HOST}:{args.port} (local only). Human token file: {human.token_path()}")
-    uvicorn.run(create_app(), host=HOST, port=args.port)  # never 0.0.0.0
+    uvicorn.run(create_app(mode="live", login_token=login_token), host=HOST, port=port)
     return 0
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m cpath.api")
+    sub = ap.add_subparsers(dest="cmd")
+    s = sub.add_parser("serve", help="same as `python -m cpath.cli serve`")
+    s.add_argument("--port", type=int, default=8765)
+    r = sub.add_parser("record", help="record the replay fixtures the UI's offline mode reads")
+    r.add_argument("--out", default="web/public/replay")
+    args = ap.parse_args(argv)
+    if args.cmd == "record":
+        from cpath.runtime.recorder import record
+
+        index = record(Path(args.out))
+        print(f"recorded {len(index['entries'])} responses to {args.out} (commit {index['meta']['commit']})")
+        return 0
+    from cpath import cli
+
+    return cli.main(["serve", "--port", str(getattr(args, "port", 8765))])
 
 
 if __name__ == "__main__":

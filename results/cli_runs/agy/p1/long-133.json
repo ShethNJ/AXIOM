@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest date they can complete the project is **Tuesday, March 31, 2015 (2015-03-31)**.\n\n### Breakdown\n\n- **Calendar & Kickoff:** Since the conversation takes place on Monday, **2015-03-23**, the project kickoff on Thursday, **2015-03-26** is the earliest possible start date.\n- **Tasks & Sequence (strictly sequential, 4 working days total):**\n  1. *Consult with Procurement, Finance, Legal, and IT Security for Data & Compliance Needs* — **1 day**\n  2. *Map Current Onboarding Workflow, Identify Bottlenecks, and Define SLA for Each Stage* — **1 day** (after Task 1)\n  3. *Design Standardized Digital Intake Form and Draft Comprehensive Process Guide* — **2 days** (after Task 2)\n- **Constraints:** Both Sarah and Michael work only on weekdays (Mon–Fri) and require at least a 2-day break between tasks they individually handle (with Michael's weekend workshop on Saturday, March 28 and Sunday, March 29 falling on non-working days and counting as a natural 2-day break).\n\n### Optimal Schedule\n\n- **Thursday, 2015-03-26:** Task 1 (1 day) — handled by **Sarah** (or Michael).\n- **Friday, 2015-03-27:** Task 2 (1 day) — handled by **Michael** (or Sarah).\n- **Saturday, 2015-03-28 – Sunday, 2015-03-29:** Weekend (no project work; Michael attends his workshop).\n- **Monday, 2015-03-30 – Tuesday, 2015-03-31:** Task 3 (2 days) — handled by **Sarah** (after a 3-day break: Fri–Sun) or **Michael** (after a 2-day break: Sat–Sun).\n\nBecause the tasks are strictly sequential and total 4 working days, the first four available weekdays starting March 26 (Thu Mar 26, Fri Mar 27, Mon Mar 30, Tue Mar 31) make **2015-03-31** the earliest possible completion date.\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "long gold=2015-03-31 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest time they can complete the project is **2010-12-28 12:00 GMT**.\n\n### Breakdown\n\n1. **Tasks and dependencies (strictly sequential, 5 hours total):**\n   - **Stage 1:** Define `profiler_config.json` Structure and Document Fields — **1 hour**\n   - **Stage 2:** Develop the Core `@profile_function` Decorator in `profiler_core.py` — **1 hour** (after Stage 1)\n   - **Stage 3:** Implement Dynamic Script Execution, Monkey-Patching, and Generate `performance_report.txt` — **3 hours** (after Stage 2)\n\n2. **Working schedules converted to GMT:**\n   - **Sarah (EET = GMT+2):**\n     - Working hours: 09:00–17:00 EET → **07:00–15:00 GMT**\n     - Lunch break: 14:00–16:00 EET → **12:00–14:00 GMT**\n     - Available windows on 2010-12-28: **07:00–12:00 GMT** (5 hours) and **14:00–15:00 GMT** (1 hour)\n     - Max consecutive work: 8 hours (not reached within a 5-hour window)\n   - **Mark (EDT = GMT−4):**\n     - At project start (`2010-12-28 00:00 GMT`), it is `2010-12-27 20:00 EDT` (after Mark's workday ended at 18:00 EDT).\n     - Working hours: 10:00–18:00 EDT → **14:00–22:00 GMT**\n     - Lunch break: 13:00–15:00 EDT → **17:00–19:00 GMT**\n     - Available windows on 2010-12-28: **14:00–17:00 GMT** (3 hours) and **19:00–22:00 GMT** (3 hours)\n\n3. **Earliest schedule (all completed by Sarah before Mark starts his shift):**\n   - **07:00–08:00 GMT:** Stage 1 (1 hour)\n   - **08:00–09:00 GMT:** Stage 2 (1 hour)\n   - **09:00–12:00 GMT:** Stage 3 (3 hours)\n\nSarah completes all 5 hours consecutively right as her lunch break begins, finishing the project at **2010-12-28 12:00 GMT**.\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2010-12-28 12:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }

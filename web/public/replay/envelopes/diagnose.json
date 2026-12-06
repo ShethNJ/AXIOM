@@ -1,1 +1,1576 @@
-{"analyzer":"diagnose","assumptions":["deterministic nominal durations","float is relative to milestone required days; activities with no path to a milestone are unconstrained"],"checks":[{"check":"certificate:infeasible:ENERGIZE-H2","detail":"13-edge cycle, total -7 < 0, tight; chain and 102 days re-derived","passed":true},{"check":"certificate:min_relaxation:ENERGIZE-H2","detail":"relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7","passed":true},{"check":"certificate:min_relaxation:joint","detail":"relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7","passed":true},{"check":"certificate:infeasible:conflict1","detail":"13-edge cycle, total -7 < 0","passed":true}],"confidence":1.0,"needs_human":false,"optimality_scope":"","reason":null,"result":{"conflicts":[{"claim":"Conflict (13 constraints, total -7) involving deadline on ENERGIZE-H2","constraints":[{"description":"SWGR-INST starts after SWGR-SHIP finishes","frm":"SWGR-INST.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":440,"quote":"Each installation starts when its equipment is delivered to site.","start":375}],"to":"SWGR-SHIP.f","weight":0},{"description":"SWGR-SHIP takes 14 days","frm":"SWGR-SHIP.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-SHIP.s","weight":-14},{"description":"SWGR-SHIP starts after SWGR-FAT finishes","frm":"SWGR-SHIP.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-FAT.f","weight":0},{"description":"SWGR-FAT takes 5 days","frm":"SWGR-FAT.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAT.s","weight":-5},{"description":"SWGR-FAT starts after SWGR-FAB finishes","frm":"SWGR-FAT.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAB.f","weight":0},{"description":"SWGR-FAB takes 56 days","frm":"SWGR-FAB.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":414,"quote":"Fabrication takes 8 weeks (56 calendar days)","start":370}],"to":"SWGR-FAB.s","weight":-56},{"description":"SWGR-FAB starts after SUB-SWGR-SD-REV finishes","frm":"SWGR-FAB.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":520,"quote":"starts only after we hold both the approved shop drawings and the approved breaker coordination study","start":419}],"to":"SUB-SWGR-SD-REV.f","weight":0},{"description":"SUB-SWGR-SD-REV takes 10 days","frm":"SUB-SWGR-SD-REV.f","kind":"duration","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"SUB-SWGR-SD-REV.s","weight":-10},{"description":"SUB-SWGR-SD-REV cannot start before day 0","frm":"SUB-SWGR-SD-REV.s","kind":"release","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"Z","weight":0},{"description":"ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95","frm":"Z","kind":"deadline","sources":[{"doc_id":"D-OWNER-01","end":443,"quote":"Hall 2 must be energized and commissioned no later than 12 March 2027","start":374}],"to":"ENERGIZE-H2.f","weight":95},{"description":"ENERGIZE-H2 takes 7 days","frm":"ENERGIZE-H2.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":808,"quote":"Hall 2 energization and commissioning takes 7 calendar days.","start":748}],"to":"ENERGIZE-H2.s","weight":-7},{"description":"ENERGIZE-H2 starts after SWGR-INST finishes","frm":"ENERGIZE-H2.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":963,"quote":"It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete.","start":809}],"to":"SWGR-INST.f","weight":0},{"description":"SWGR-INST takes 10 days","frm":"SWGR-INST.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":504,"quote":"Install and terminate the 480 V switchgear: 10 calendar days","start":444}],"to":"SWGR-INST.s","weight":-10}],"kind":"infeasible","schedule":null,"total":-7}],"joint_relaxation":{"claim":"Minimum relaxation for all 1 milestone deadline relaxed together: 7 days. The chain to ENERGIZE-H2 needs 102 days against day 95 (cycle weight -7); the earliest schedule meets every deadline + 7.","cycle":[{"description":"ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95","frm":"Z","kind":"deadline","sources":[{"doc_id":"D-OWNER-01","end":443,"quote":"Hall 2 must be energized and commissioned no later than 12 March 2027","start":374}],"to":"ENERGIZE-H2.f","weight":95},{"description":"ENERGIZE-H2 takes 7 days","frm":"ENERGIZE-H2.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":808,"quote":"Hall 2 energization and commissioning takes 7 calendar days.","start":748}],"to":"ENERGIZE-H2.s","weight":-7},{"description":"ENERGIZE-H2 starts after SWGR-INST finishes","frm":"ENERGIZE-H2.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":963,"quote":"It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete.","start":809}],"to":"SWGR-INST.f","weight":0},{"description":"SWGR-INST takes 10 days","frm":"SWGR-INST.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":504,"quote":"Install and terminate the 480 V switchgear: 10 calendar days","start":444}],"to":"SWGR-INST.s","weight":-10},{"description":"SWGR-INST starts after SWGR-SHIP finishes","frm":"SWGR-INST.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":440,"quote":"Each installation starts when its equipment is delivered to site.","start":375}],"to":"SWGR-SHIP.f","weight":0},{"description":"SWGR-SHIP takes 14 days","frm":"SWGR-SHIP.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-SHIP.s","weight":-14},{"description":"SWGR-SHIP starts after SWGR-FAT finishes","frm":"SWGR-SHIP.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-FAT.f","weight":0},{"description":"SWGR-FAT takes 5 days","frm":"SWGR-FAT.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAT.s","weight":-5},{"description":"SWGR-FAT starts after SWGR-FAB finishes","frm":"SWGR-FAT.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAB.f","weight":0},{"description":"SWGR-FAB takes 56 days","frm":"SWGR-FAB.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":414,"quote":"Fabrication takes 8 weeks (56 calendar days)","start":370}],"to":"SWGR-FAB.s","weight":-56},{"description":"SWGR-FAB starts after SUB-SWGR-SD-REV finishes","frm":"SWGR-FAB.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":520,"quote":"starts only after we hold both the approved shop drawings and the approved breaker coordination study","start":419}],"to":"SUB-SWGR-SD-REV.f","weight":0},{"description":"SUB-SWGR-SD-REV takes 10 days","frm":"SUB-SWGR-SD-REV.f","kind":"duration","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"SUB-SWGR-SD-REV.s","weight":-10},{"description":"SUB-SWGR-SD-REV cannot start before day 0","frm":"SUB-SWGR-SD-REV.s","kind":"release","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"Z","weight":0}],"deadlines":{"ENERGIZE-H2":95},"delta":7,"kind":"min_relaxation","levers":[],"schedule":{"BMS-INT.f":15,"BMS-INT.s":5,"BUSWAY-FAB.f":30,"BUSWAY-FAB.s":5,"BUSWAY-INST.f":36,"BUSWAY-INST.s":30,"ENERGIZE-H2.f":102,"ENERGIZE-H2.s":95,"FA-INST.f":17,"FA-INST.s":5,"GEN-FAB.f":47,"GEN-FAB.s":7,"GEN-INST.f":52,"GEN-INST.s":47,"LIGHT-INST.f":15,"LIGHT-INST.s":5,"SUB-BMS-REV.f":5,"SUB-BMS-REV.s":0,"SUB-BUSWAY-REV.f":5,"SUB-BUSWAY-REV.s":0,"SUB-FA-REV.f":5,"SUB-FA-REV.s":0,"SUB-GEN-REV.f":7,"SUB-GEN-REV.s":0,"SUB-LIGHT-REV.f":5,"SUB-LIGHT-REV.s":0,"SUB-SWGR-CS-REV.f":7,"SUB-SWGR-CS-REV.s":0,"SUB-SWGR-SD-REV.f":10,"SUB-SWGR-SD-REV.s":0,"SUB-TRAY-REV.f":5,"SUB-TRAY-REV.s":0,"SUB-XFMR-REV.f":7,"SUB-XFMR-REV.s":0,"SWGR-FAB.f":66,"SWGR-FAB.s":10,"SWGR-FAT.f":71,"SWGR-FAT.s":66,"SWGR-INST.f":95,"SWGR-INST.s":85,"SWGR-SHIP.f":85,"SWGR-SHIP.s":71,"TRAY-INST.f":20,"TRAY-INST.s":5,"UPS-FAB.f":30,"UPS-FAB.s":0,"UPS-INST.f":58,"UPS-INST.s":50,"UPS-SHIP.f":50,"UPS-SHIP.s":30,"XFMR-FAB.f":67,"XFMR-FAB.s":7,"XFMR-INST.f":85,"XFMR-INST.s":79,"XFMR-SHIP.f":79,"XFMR-SHIP.s":67,"Z":0}},"milestones":[{"binding_chain":[{"description":"SUB-SWGR-SD-REV cannot start before day 0","frm":"SUB-SWGR-SD-REV.s","kind":"release","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"Z","weight":0},{"description":"SUB-SWGR-SD-REV takes 10 days","frm":"SUB-SWGR-SD-REV.f","kind":"duration","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"SUB-SWGR-SD-REV.s","weight":-10},{"description":"SWGR-FAB starts after SUB-SWGR-SD-REV finishes","frm":"SWGR-FAB.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":520,"quote":"starts only after we hold both the approved shop drawings and the approved breaker coordination study","start":419}],"to":"SUB-SWGR-SD-REV.f","weight":0},{"description":"SWGR-FAB takes 56 days","frm":"SWGR-FAB.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":414,"quote":"Fabrication takes 8 weeks (56 calendar days)","start":370}],"to":"SWGR-FAB.s","weight":-56},{"description":"SWGR-FAT starts after SWGR-FAB finishes","frm":"SWGR-FAT.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAB.f","weight":0},{"description":"SWGR-FAT takes 5 days","frm":"SWGR-FAT.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAT.s","weight":-5},{"description":"SWGR-SHIP starts after SWGR-FAT finishes","frm":"SWGR-SHIP.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-FAT.f","weight":0},{"description":"SWGR-SHIP takes 14 days","frm":"SWGR-SHIP.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-SHIP.s","weight":-14},{"description":"SWGR-INST starts after SWGR-SHIP finishes","frm":"SWGR-INST.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":440,"quote":"Each installation starts when its equipment is delivered to site.","start":375}],"to":"SWGR-SHIP.f","weight":0},{"description":"SWGR-INST takes 10 days","frm":"SWGR-INST.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":504,"quote":"Install and terminate the 480 V switchgear: 10 calendar days","start":444}],"to":"SWGR-INST.s","weight":-10},{"description":"ENERGIZE-H2 starts after SWGR-INST finishes","frm":"ENERGIZE-H2.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":963,"quote":"It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete.","start":809}],"to":"SWGR-INST.f","weight":0},{"description":"ENERGIZE-H2 takes 7 days","frm":"ENERGIZE-H2.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":808,"quote":"Hall 2 energization and commissioning takes 7 calendar days.","start":748}],"to":"ENERGIZE-H2.s","weight":-7}],"certificate":{"claim":"ENERGIZE-H2 cannot finish by day 95: the chain SUB-SWGR-SD-REV(10) -> SWGR-FAB(56) -> SWGR-FAT(5) -> SWGR-SHIP(14) -> SWGR-INST(10) -> ENERGIZE-H2(7) needs 102 days {milestone: ENERGIZE-H2}","constraints":[{"description":"ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95","frm":"Z","kind":"deadline","sources":[{"doc_id":"D-OWNER-01","end":443,"quote":"Hall 2 must be energized and commissioned no later than 12 March 2027","start":374}],"to":"ENERGIZE-H2.f","weight":95},{"description":"ENERGIZE-H2 takes 7 days","frm":"ENERGIZE-H2.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":808,"quote":"Hall 2 energization and commissioning takes 7 calendar days.","start":748}],"to":"ENERGIZE-H2.s","weight":-7},{"description":"ENERGIZE-H2 starts after SWGR-INST finishes","frm":"ENERGIZE-H2.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":963,"quote":"It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete.","start":809}],"to":"SWGR-INST.f","weight":0},{"description":"SWGR-INST takes 10 days","frm":"SWGR-INST.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":504,"quote":"Install and terminate the 480 V switchgear: 10 calendar days","start":444}],"to":"SWGR-INST.s","weight":-10},{"description":"SWGR-INST starts after SWGR-SHIP finishes","frm":"SWGR-INST.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":440,"quote":"Each installation starts when its equipment is delivered to site.","start":375}],"to":"SWGR-SHIP.f","weight":0},{"description":"SWGR-SHIP takes 14 days","frm":"SWGR-SHIP.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-SHIP.s","weight":-14},{"description":"SWGR-SHIP starts after SWGR-FAT finishes","frm":"SWGR-SHIP.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-FAT.f","weight":0},{"description":"SWGR-FAT takes 5 days","frm":"SWGR-FAT.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAT.s","weight":-5},{"description":"SWGR-FAT starts after SWGR-FAB finishes","frm":"SWGR-FAT.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAB.f","weight":0},{"description":"SWGR-FAB takes 56 days","frm":"SWGR-FAB.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":414,"quote":"Fabrication takes 8 weeks (56 calendar days)","start":370}],"to":"SWGR-FAB.s","weight":-56},{"description":"SWGR-FAB starts after SUB-SWGR-SD-REV finishes","frm":"SWGR-FAB.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":520,"quote":"starts only after we hold both the approved shop drawings and the approved breaker coordination study","start":419}],"to":"SUB-SWGR-SD-REV.f","weight":0},{"description":"SUB-SWGR-SD-REV takes 10 days","frm":"SUB-SWGR-SD-REV.f","kind":"duration","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"SUB-SWGR-SD-REV.s","weight":-10},{"description":"SUB-SWGR-SD-REV cannot start before day 0","frm":"SUB-SWGR-SD-REV.s","kind":"release","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"Z","weight":0}],"kind":"infeasible","schedule":null,"total":-7},"earliest_day":102,"feasible":false,"milestone_id":"ENERGIZE-H2","p_on_time":null,"p_on_time_lcb":null,"required_day":95,"slip_days":7}],"relaxation":{"ENERGIZE-H2":{"claim":"Minimum relaxation for ENERGIZE-H2: 7 days. The chain to ENERGIZE-H2 needs 102 days against day 95 (cycle weight -7); the earliest schedule meets every deadline + 7.","cycle":[{"description":"ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95","frm":"Z","kind":"deadline","sources":[{"doc_id":"D-OWNER-01","end":443,"quote":"Hall 2 must be energized and commissioned no later than 12 March 2027","start":374}],"to":"ENERGIZE-H2.f","weight":95},{"description":"ENERGIZE-H2 takes 7 days","frm":"ENERGIZE-H2.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":808,"quote":"Hall 2 energization and commissioning takes 7 calendar days.","start":748}],"to":"ENERGIZE-H2.s","weight":-7},{"description":"ENERGIZE-H2 starts after SWGR-INST finishes","frm":"ENERGIZE-H2.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":963,"quote":"It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete.","start":809}],"to":"SWGR-INST.f","weight":0},{"description":"SWGR-INST takes 10 days","frm":"SWGR-INST.f","kind":"duration","sources":[{"doc_id":"D-ELEC-01","end":504,"quote":"Install and terminate the 480 V switchgear: 10 calendar days","start":444}],"to":"SWGR-INST.s","weight":-10},{"description":"SWGR-INST starts after SWGR-SHIP finishes","frm":"SWGR-INST.s","kind":"precedence","sources":[{"doc_id":"D-ELEC-01","end":440,"quote":"Each installation starts when its equipment is delivered to site.","start":375}],"to":"SWGR-SHIP.f","weight":0},{"description":"SWGR-SHIP takes 14 days","frm":"SWGR-SHIP.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-SHIP.s","weight":-14},{"description":"SWGR-SHIP starts after SWGR-FAT finishes","frm":"SWGR-SHIP.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607}],"to":"SWGR-FAT.f","weight":0},{"description":"SWGR-FAT takes 5 days","frm":"SWGR-FAT.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAT.s","weight":-5},{"description":"SWGR-FAT starts after SWGR-FAB finishes","frm":"SWGR-FAT.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525}],"to":"SWGR-FAB.f","weight":0},{"description":"SWGR-FAB takes 56 days","frm":"SWGR-FAB.f","kind":"duration","sources":[{"doc_id":"D-SWGR-01","end":414,"quote":"Fabrication takes 8 weeks (56 calendar days)","start":370}],"to":"SWGR-FAB.s","weight":-56},{"description":"SWGR-FAB starts after SUB-SWGR-SD-REV finishes","frm":"SWGR-FAB.s","kind":"precedence","sources":[{"doc_id":"D-SWGR-01","end":520,"quote":"starts only after we hold both the approved shop drawings and the approved breaker coordination study","start":419}],"to":"SUB-SWGR-SD-REV.f","weight":0},{"description":"SUB-SWGR-SD-REV takes 10 days","frm":"SUB-SWGR-SD-REV.f","kind":"duration","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"SUB-SWGR-SD-REV.s","weight":-10},{"description":"SUB-SWGR-SD-REV cannot start before day 0","frm":"SUB-SWGR-SD-REV.s","kind":"release","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785}],"to":"Z","weight":0}],"deadlines":{"ENERGIZE-H2":95},"delta":7,"kind":"min_relaxation","levers":[],"schedule":{"BMS-INT.f":15,"BMS-INT.s":5,"BUSWAY-FAB.f":30,"BUSWAY-FAB.s":5,"BUSWAY-INST.f":36,"BUSWAY-INST.s":30,"ENERGIZE-H2.f":102,"ENERGIZE-H2.s":95,"FA-INST.f":17,"FA-INST.s":5,"GEN-FAB.f":47,"GEN-FAB.s":7,"GEN-INST.f":52,"GEN-INST.s":47,"LIGHT-INST.f":15,"LIGHT-INST.s":5,"SUB-BMS-REV.f":5,"SUB-BMS-REV.s":0,"SUB-BUSWAY-REV.f":5,"SUB-BUSWAY-REV.s":0,"SUB-FA-REV.f":5,"SUB-FA-REV.s":0,"SUB-GEN-REV.f":7,"SUB-GEN-REV.s":0,"SUB-LIGHT-REV.f":5,"SUB-LIGHT-REV.s":0,"SUB-SWGR-CS-REV.f":7,"SUB-SWGR-CS-REV.s":0,"SUB-SWGR-SD-REV.f":10,"SUB-SWGR-SD-REV.s":0,"SUB-TRAY-REV.f":5,"SUB-TRAY-REV.s":0,"SUB-XFMR-REV.f":7,"SUB-XFMR-REV.s":0,"SWGR-FAB.f":66,"SWGR-FAB.s":10,"SWGR-FAT.f":71,"SWGR-FAT.s":66,"SWGR-INST.f":95,"SWGR-INST.s":85,"SWGR-SHIP.f":85,"SWGR-SHIP.s":71,"TRAY-INST.f":20,"TRAY-INST.s":5,"UPS-FAB.f":30,"UPS-FAB.s":0,"UPS-INST.f":58,"UPS-INST.s":50,"UPS-SHIP.f":50,"UPS-SHIP.s":30,"XFMR-FAB.f":67,"XFMR-FAB.s":7,"XFMR-INST.f":85,"XFMR-INST.s":79,"XFMR-SHIP.f":79,"XFMR-SHIP.s":67,"Z":0}}},"schedule":[{"activity_id":"SUB-SWGR-SD-REV","ef":10,"es":0,"lf":3,"ls":-7,"name":"Engineer review: 480 V switchgear shop drawings","total_float":-7,"unconstrained":false},{"activity_id":"SUB-SWGR-CS-REV","ef":7,"es":0,"lf":3,"ls":-4,"name":"Engineer review: breaker coordination study","total_float":-4,"unconstrained":false},{"activity_id":"SUB-XFMR-REV","ef":7,"es":0,"lf":10,"ls":3,"name":"Engineer review: 2.5 MVA pad-mount transformer submittal","total_float":3,"unconstrained":false},{"activity_id":"UPS-FAB","ef":30,"es":0,"lf":60,"ls":30,"name":"UPS manufacturing (submittal already approved)","total_float":30,"unconstrained":false},{"activity_id":"SUB-BUSWAY-REV","ef":5,"es":0,"lf":57,"ls":52,"name":"Engineer review: busway","total_float":52,"unconstrained":false},{"activity_id":"SUB-TRAY-REV","ef":5,"es":0,"lf":73,"ls":68,"name":"Engineer review: cable tray","total_float":68,"unconstrained":false},{"activity_id":"SUB-LIGHT-REV","ef":5,"es":0,"lf":78,"ls":73,"name":"Engineer review: lighting fixtures","total_float":73,"unconstrained":false},{"activity_id":"SUB-FA-REV","ef":5,"es":0,"lf":76,"ls":71,"name":"Engineer review: fire alarm","total_float":71,"unconstrained":false},{"activity_id":"SUB-BMS-REV","ef":5,"es":0,"lf":78,"ls":73,"name":"Engineer review: BMS points list","total_float":73,"unconstrained":false},{"activity_id":"SUB-GEN-REV","ef":7,"es":0,"lf":43,"ls":36,"name":"Engineer review: standby generator","total_float":36,"unconstrained":false},{"activity_id":"SWGR-FAB","ef":66,"es":10,"lf":59,"ls":3,"name":"480 V switchgear fabrication","total_float":-7,"unconstrained":false},{"activity_id":"XFMR-FAB","ef":67,"es":7,"lf":70,"ls":10,"name":"Transformer fabrication","total_float":3,"unconstrained":false},{"activity_id":"UPS-SHIP","ef":50,"es":30,"lf":80,"ls":60,"name":"Ship UPS to site","total_float":30,"unconstrained":false},{"activity_id":"BUSWAY-FAB","ef":30,"es":5,"lf":82,"ls":57,"name":"Busway fabrication","total_float":52,"unconstrained":false},{"activity_id":"TRAY-INST","ef":20,"es":5,"lf":88,"ls":73,"name":"Install cable tray","total_float":68,"unconstrained":false},{"activity_id":"LIGHT-INST","ef":15,"es":5,"lf":88,"ls":78,"name":"Install lighting","total_float":73,"unconstrained":false},{"activity_id":"FA-INST","ef":17,"es":5,"lf":88,"ls":76,"name":"Install fire alarm","total_float":71,"unconstrained":false},{"activity_id":"BMS-INT","ef":15,"es":5,"lf":88,"ls":78,"name":"BMS integration","total_float":73,"unconstrained":false},{"activity_id":"GEN-FAB","ef":47,"es":7,"lf":83,"ls":43,"name":"Generator manufacturing","total_float":36,"unconstrained":false},{"activity_id":"SWGR-FAT","ef":71,"es":66,"lf":64,"ls":59,"name":"Switchgear factory acceptance test","total_float":-7,"unconstrained":false},{"activity_id":"XFMR-SHIP","ef":79,"es":67,"lf":82,"ls":70,"name":"Ship transformer to site","total_float":3,"unconstrained":false},{"activity_id":"UPS-INST","ef":58,"es":50,"lf":88,"ls":80,"name":"Install UPS","total_float":30,"unconstrained":false},{"activity_id":"BUSWAY-INST","ef":36,"es":30,"lf":88,"ls":82,"name":"Install busway","total_float":52,"unconstrained":false},{"activity_id":"GEN-INST","ef":52,"es":47,"lf":88,"ls":83,"name":"Set generator","total_float":36,"unconstrained":false},{"activity_id":"SWGR-SHIP","ef":85,"es":71,"lf":78,"ls":64,"name":"Ship switchgear to site","total_float":-7,"unconstrained":false},{"activity_id":"XFMR-INST","ef":85,"es":79,"lf":88,"ls":82,"name":"Set and terminate transformer","total_float":3,"unconstrained":false},{"activity_id":"SWGR-INST","ef":95,"es":85,"lf":88,"ls":78,"name":"Install and terminate switchgear","total_float":-7,"unconstrained":false},{"activity_id":"ENERGIZE-H2","ef":102,"es":95,"lf":95,"ls":88,"name":"Hall 2 energization and commissioning","total_float":-7,"unconstrained":false}],"unconstrained":[]},"run_id":"5e287a7bd6cb","sources":[{"doc_id":"D-EOR-01","end":464,"quote":"480 V switchgear shop drawings (Northbridge): 10 calendar days","start":402},{"doc_id":"D-EOR-01","end":834,"quote":"no review can start before Monday 7 December 2026","start":785},{"doc_id":"D-SWGR-01","end":520,"quote":"starts only after we hold both the approved shop drawings and the approved breaker coordination study","start":419},{"doc_id":"D-SWGR-01","end":414,"quote":"Fabrication takes 8 weeks (56 calendar days)","start":370},{"doc_id":"D-SWGR-01","end":602,"quote":"Factory acceptance test (FAT): 5 calendar days, immediately after fabrication","start":525},{"doc_id":"D-SWGR-01","end":668,"quote":"Road freight to site: 14 calendar days after a successful FAT","start":607},{"doc_id":"D-ELEC-01","end":440,"quote":"Each installation starts when its equipment is delivered to site.","start":375},{"doc_id":"D-ELEC-01","end":504,"quote":"Install and terminate the 480 V switchgear: 10 calendar days","start":444},{"doc_id":"D-ELEC-01","end":963,"quote":"It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete.","start":809},{"doc_id":"D-ELEC-01","end":808,"quote":"Hall 2 energization and commissioning takes 7 calendar days.","start":748}],"specialist_calls":[],"usage":[]}
+{
+ "run_id": "f8214a4defa3",
+ "analyzer": "diagnose",
+ "result": {
+  "milestones": [
+   {
+    "milestone_id": "ENERGIZE-H2",
+    "required_day": 95,
+    "earliest_day": 102,
+    "slip_days": 7,
+    "feasible": false,
+    "binding_chain": [
+     {
+      "kind": "release",
+      "frm": "SUB-SWGR-SD-REV.s",
+      "to": "Z",
+      "weight": 0,
+      "description": "SUB-SWGR-SD-REV cannot start before day 0",
+      "sources": [
+       {
+        "doc_id": "D-EOR-01",
+        "start": 402,
+        "end": 464,
+        "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 785,
+        "end": 834,
+        "quote": "no review can start before Monday 7 December 2026"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SUB-SWGR-SD-REV.f",
+      "to": "SUB-SWGR-SD-REV.s",
+      "weight": -10,
+      "description": "SUB-SWGR-SD-REV takes 10 days",
+      "sources": [
+       {
+        "doc_id": "D-EOR-01",
+        "start": 402,
+        "end": 464,
+        "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 785,
+        "end": 834,
+        "quote": "no review can start before Monday 7 December 2026"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-FAB.s",
+      "to": "SUB-SWGR-SD-REV.f",
+      "weight": 0,
+      "description": "SWGR-FAB starts after SUB-SWGR-SD-REV finishes",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 419,
+        "end": 520,
+        "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-FAB.f",
+      "to": "SWGR-FAB.s",
+      "weight": -56,
+      "description": "SWGR-FAB takes 56 days",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 370,
+        "end": 414,
+        "quote": "Fabrication takes 8 weeks (56 calendar days)"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-FAT.s",
+      "to": "SWGR-FAB.f",
+      "weight": 0,
+      "description": "SWGR-FAT starts after SWGR-FAB finishes",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 525,
+        "end": 602,
+        "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-FAT.f",
+      "to": "SWGR-FAT.s",
+      "weight": -5,
+      "description": "SWGR-FAT takes 5 days",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 525,
+        "end": 602,
+        "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-SHIP.s",
+      "to": "SWGR-FAT.f",
+      "weight": 0,
+      "description": "SWGR-SHIP starts after SWGR-FAT finishes",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 607,
+        "end": 668,
+        "quote": "Road freight to site: 14 calendar days after a successful FAT"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-SHIP.f",
+      "to": "SWGR-SHIP.s",
+      "weight": -14,
+      "description": "SWGR-SHIP takes 14 days",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 607,
+        "end": 668,
+        "quote": "Road freight to site: 14 calendar days after a successful FAT"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-INST.s",
+      "to": "SWGR-SHIP.f",
+      "weight": 0,
+      "description": "SWGR-INST starts after SWGR-SHIP finishes",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 375,
+        "end": 440,
+        "quote": "Each installation starts when its equipment is delivered to site."
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-INST.f",
+      "to": "SWGR-INST.s",
+      "weight": -10,
+      "description": "SWGR-INST takes 10 days",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 444,
+        "end": 504,
+        "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "ENERGIZE-H2.s",
+      "to": "SWGR-INST.f",
+      "weight": 0,
+      "description": "ENERGIZE-H2 starts after SWGR-INST finishes",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 809,
+        "end": 963,
+        "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete."
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "ENERGIZE-H2.f",
+      "to": "ENERGIZE-H2.s",
+      "weight": -7,
+      "description": "ENERGIZE-H2 takes 7 days",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 748,
+        "end": 808,
+        "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+       }
+      ]
+     }
+    ],
+    "certificate": {
+     "kind": "infeasible",
+     "claim": "ENERGIZE-H2 cannot finish by day 95: the chain SUB-SWGR-SD-REV(10) -> SWGR-FAB(56) -> SWGR-FAT(5) -> SWGR-SHIP(14) -> SWGR-INST(10) -> ENERGIZE-H2(7) needs 102 days {milestone: ENERGIZE-H2}",
+     "constraints": [
+      {
+       "kind": "deadline",
+       "frm": "Z",
+       "to": "ENERGIZE-H2.f",
+       "weight": 95,
+       "description": "ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95",
+       "sources": [
+        {
+         "doc_id": "D-OWNER-01",
+         "start": 374,
+         "end": 443,
+         "quote": "Hall 2 must be energized and commissioned no later than 12 March 2027"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "ENERGIZE-H2.f",
+       "to": "ENERGIZE-H2.s",
+       "weight": -7,
+       "description": "ENERGIZE-H2 takes 7 days",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 748,
+         "end": 808,
+         "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "ENERGIZE-H2.s",
+       "to": "SWGR-INST.f",
+       "weight": 0,
+       "description": "ENERGIZE-H2 starts after SWGR-INST finishes",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 809,
+         "end": 963,
+         "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete."
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-INST.f",
+       "to": "SWGR-INST.s",
+       "weight": -10,
+       "description": "SWGR-INST takes 10 days",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 444,
+         "end": 504,
+         "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-INST.s",
+       "to": "SWGR-SHIP.f",
+       "weight": 0,
+       "description": "SWGR-INST starts after SWGR-SHIP finishes",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 375,
+         "end": 440,
+         "quote": "Each installation starts when its equipment is delivered to site."
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-SHIP.f",
+       "to": "SWGR-SHIP.s",
+       "weight": -14,
+       "description": "SWGR-SHIP takes 14 days",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 607,
+         "end": 668,
+         "quote": "Road freight to site: 14 calendar days after a successful FAT"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-SHIP.s",
+       "to": "SWGR-FAT.f",
+       "weight": 0,
+       "description": "SWGR-SHIP starts after SWGR-FAT finishes",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 607,
+         "end": 668,
+         "quote": "Road freight to site: 14 calendar days after a successful FAT"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-FAT.f",
+       "to": "SWGR-FAT.s",
+       "weight": -5,
+       "description": "SWGR-FAT takes 5 days",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 525,
+         "end": 602,
+         "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-FAT.s",
+       "to": "SWGR-FAB.f",
+       "weight": 0,
+       "description": "SWGR-FAT starts after SWGR-FAB finishes",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 525,
+         "end": 602,
+         "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-FAB.f",
+       "to": "SWGR-FAB.s",
+       "weight": -56,
+       "description": "SWGR-FAB takes 56 days",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 370,
+         "end": 414,
+         "quote": "Fabrication takes 8 weeks (56 calendar days)"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-FAB.s",
+       "to": "SUB-SWGR-SD-REV.f",
+       "weight": 0,
+       "description": "SWGR-FAB starts after SUB-SWGR-SD-REV finishes",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 419,
+         "end": 520,
+         "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SUB-SWGR-SD-REV.f",
+       "to": "SUB-SWGR-SD-REV.s",
+       "weight": -10,
+       "description": "SUB-SWGR-SD-REV takes 10 days",
+       "sources": [
+        {
+         "doc_id": "D-EOR-01",
+         "start": 402,
+         "end": 464,
+         "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+        },
+        {
+         "doc_id": "D-EOR-01",
+         "start": 785,
+         "end": 834,
+         "quote": "no review can start before Monday 7 December 2026"
+        }
+       ]
+      },
+      {
+       "kind": "release",
+       "frm": "SUB-SWGR-SD-REV.s",
+       "to": "Z",
+       "weight": 0,
+       "description": "SUB-SWGR-SD-REV cannot start before day 0",
+       "sources": [
+        {
+         "doc_id": "D-EOR-01",
+         "start": 402,
+         "end": 464,
+         "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+        },
+        {
+         "doc_id": "D-EOR-01",
+         "start": 785,
+         "end": 834,
+         "quote": "no review can start before Monday 7 December 2026"
+        }
+       ]
+      }
+     ],
+     "total": -7,
+     "schedule": null
+    },
+    "p_on_time": null,
+    "p_on_time_lcb": null
+   }
+  ],
+  "schedule": [
+   {
+    "activity_id": "SUB-SWGR-SD-REV",
+    "name": "Engineer review: 480 V switchgear shop drawings",
+    "es": 0,
+    "ef": 10,
+    "ls": -7,
+    "lf": 3,
+    "total_float": -7,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SUB-SWGR-CS-REV",
+    "name": "Engineer review: breaker coordination study",
+    "es": 0,
+    "ef": 7,
+    "ls": -4,
+    "lf": 3,
+    "total_float": -4,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SUB-XFMR-REV",
+    "name": "Engineer review: 2.5 MVA pad-mount transformer submittal",
+    "es": 0,
+    "ef": 7,
+    "ls": 3,
+    "lf": 10,
+    "total_float": 3,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "UPS-FAB",
+    "name": "UPS manufacturing (submittal already approved)",
+    "es": 0,
+    "ef": 30,
+    "ls": 30,
+    "lf": 60,
+    "total_float": 30,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SUB-BUSWAY-REV",
+    "name": "Engineer review: busway",
+    "es": 0,
+    "ef": 5,
+    "ls": 52,
+    "lf": 57,
+    "total_float": 52,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SUB-TRAY-REV",
+    "name": "Engineer review: cable tray",
+    "es": 0,
+    "ef": 5,
+    "ls": 68,
+    "lf": 73,
+    "total_float": 68,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SUB-LIGHT-REV",
+    "name": "Engineer review: lighting fixtures",
+    "es": 0,
+    "ef": 5,
+    "ls": 73,
+    "lf": 78,
+    "total_float": 73,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SUB-FA-REV",
+    "name": "Engineer review: fire alarm",
+    "es": 0,
+    "ef": 5,
+    "ls": 71,
+    "lf": 76,
+    "total_float": 71,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SUB-BMS-REV",
+    "name": "Engineer review: BMS points list",
+    "es": 0,
+    "ef": 5,
+    "ls": 73,
+    "lf": 78,
+    "total_float": 73,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SUB-GEN-REV",
+    "name": "Engineer review: standby generator",
+    "es": 0,
+    "ef": 7,
+    "ls": 36,
+    "lf": 43,
+    "total_float": 36,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SWGR-FAB",
+    "name": "480 V switchgear fabrication",
+    "es": 10,
+    "ef": 66,
+    "ls": 3,
+    "lf": 59,
+    "total_float": -7,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "XFMR-FAB",
+    "name": "Transformer fabrication",
+    "es": 7,
+    "ef": 67,
+    "ls": 10,
+    "lf": 70,
+    "total_float": 3,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "UPS-SHIP",
+    "name": "Ship UPS to site",
+    "es": 30,
+    "ef": 50,
+    "ls": 60,
+    "lf": 80,
+    "total_float": 30,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "BUSWAY-FAB",
+    "name": "Busway fabrication",
+    "es": 5,
+    "ef": 30,
+    "ls": 57,
+    "lf": 82,
+    "total_float": 52,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "TRAY-INST",
+    "name": "Install cable tray",
+    "es": 5,
+    "ef": 20,
+    "ls": 73,
+    "lf": 88,
+    "total_float": 68,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "LIGHT-INST",
+    "name": "Install lighting",
+    "es": 5,
+    "ef": 15,
+    "ls": 78,
+    "lf": 88,
+    "total_float": 73,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "FA-INST",
+    "name": "Install fire alarm",
+    "es": 5,
+    "ef": 17,
+    "ls": 76,
+    "lf": 88,
+    "total_float": 71,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "BMS-INT",
+    "name": "BMS integration",
+    "es": 5,
+    "ef": 15,
+    "ls": 78,
+    "lf": 88,
+    "total_float": 73,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "GEN-FAB",
+    "name": "Generator manufacturing",
+    "es": 7,
+    "ef": 47,
+    "ls": 43,
+    "lf": 83,
+    "total_float": 36,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SWGR-FAT",
+    "name": "Switchgear factory acceptance test",
+    "es": 66,
+    "ef": 71,
+    "ls": 59,
+    "lf": 64,
+    "total_float": -7,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "XFMR-SHIP",
+    "name": "Ship transformer to site",
+    "es": 67,
+    "ef": 79,
+    "ls": 70,
+    "lf": 82,
+    "total_float": 3,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "UPS-INST",
+    "name": "Install UPS",
+    "es": 50,
+    "ef": 58,
+    "ls": 80,
+    "lf": 88,
+    "total_float": 30,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "BUSWAY-INST",
+    "name": "Install busway",
+    "es": 30,
+    "ef": 36,
+    "ls": 82,
+    "lf": 88,
+    "total_float": 52,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "GEN-INST",
+    "name": "Set generator",
+    "es": 47,
+    "ef": 52,
+    "ls": 83,
+    "lf": 88,
+    "total_float": 36,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SWGR-SHIP",
+    "name": "Ship switchgear to site",
+    "es": 71,
+    "ef": 85,
+    "ls": 64,
+    "lf": 78,
+    "total_float": -7,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "XFMR-INST",
+    "name": "Set and terminate transformer",
+    "es": 79,
+    "ef": 85,
+    "ls": 82,
+    "lf": 88,
+    "total_float": 3,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "SWGR-INST",
+    "name": "Install and terminate switchgear",
+    "es": 85,
+    "ef": 95,
+    "ls": 78,
+    "lf": 88,
+    "total_float": -7,
+    "unconstrained": false
+   },
+   {
+    "activity_id": "ENERGIZE-H2",
+    "name": "Hall 2 energization and commissioning",
+    "es": 95,
+    "ef": 102,
+    "ls": 88,
+    "lf": 95,
+    "total_float": -7,
+    "unconstrained": false
+   }
+  ],
+  "relaxation": {
+   "ENERGIZE-H2": {
+    "kind": "min_relaxation",
+    "claim": "Minimum relaxation for ENERGIZE-H2: 7 days. The chain to ENERGIZE-H2 needs 102 days against day 95 (cycle weight -7); the earliest schedule meets every deadline + 7.",
+    "deadlines": {
+     "ENERGIZE-H2": 95
+    },
+    "delta": 7,
+    "cycle": [
+     {
+      "kind": "deadline",
+      "frm": "Z",
+      "to": "ENERGIZE-H2.f",
+      "weight": 95,
+      "description": "ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95",
+      "sources": [
+       {
+        "doc_id": "D-OWNER-01",
+        "start": 374,
+        "end": 443,
+        "quote": "Hall 2 must be energized and commissioned no later than 12 March 2027"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "ENERGIZE-H2.f",
+      "to": "ENERGIZE-H2.s",
+      "weight": -7,
+      "description": "ENERGIZE-H2 takes 7 days",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 748,
+        "end": 808,
+        "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "ENERGIZE-H2.s",
+      "to": "SWGR-INST.f",
+      "weight": 0,
+      "description": "ENERGIZE-H2 starts after SWGR-INST finishes",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 809,
+        "end": 963,
+        "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete."
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-INST.f",
+      "to": "SWGR-INST.s",
+      "weight": -10,
+      "description": "SWGR-INST takes 10 days",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 444,
+        "end": 504,
+        "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-INST.s",
+      "to": "SWGR-SHIP.f",
+      "weight": 0,
+      "description": "SWGR-INST starts after SWGR-SHIP finishes",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 375,
+        "end": 440,
+        "quote": "Each installation starts when its equipment is delivered to site."
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-SHIP.f",
+      "to": "SWGR-SHIP.s",
+      "weight": -14,
+      "description": "SWGR-SHIP takes 14 days",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 607,
+        "end": 668,
+        "quote": "Road freight to site: 14 calendar days after a successful FAT"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-SHIP.s",
+      "to": "SWGR-FAT.f",
+      "weight": 0,
+      "description": "SWGR-SHIP starts after SWGR-FAT finishes",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 607,
+        "end": 668,
+        "quote": "Road freight to site: 14 calendar days after a successful FAT"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-FAT.f",
+      "to": "SWGR-FAT.s",
+      "weight": -5,
+      "description": "SWGR-FAT takes 5 days",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 525,
+        "end": 602,
+        "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-FAT.s",
+      "to": "SWGR-FAB.f",
+      "weight": 0,
+      "description": "SWGR-FAT starts after SWGR-FAB finishes",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 525,
+        "end": 602,
+        "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-FAB.f",
+      "to": "SWGR-FAB.s",
+      "weight": -56,
+      "description": "SWGR-FAB takes 56 days",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 370,
+        "end": 414,
+        "quote": "Fabrication takes 8 weeks (56 calendar days)"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-FAB.s",
+      "to": "SUB-SWGR-SD-REV.f",
+      "weight": 0,
+      "description": "SWGR-FAB starts after SUB-SWGR-SD-REV finishes",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 419,
+        "end": 520,
+        "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SUB-SWGR-SD-REV.f",
+      "to": "SUB-SWGR-SD-REV.s",
+      "weight": -10,
+      "description": "SUB-SWGR-SD-REV takes 10 days",
+      "sources": [
+       {
+        "doc_id": "D-EOR-01",
+        "start": 402,
+        "end": 464,
+        "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 785,
+        "end": 834,
+        "quote": "no review can start before Monday 7 December 2026"
+       }
+      ]
+     },
+     {
+      "kind": "release",
+      "frm": "SUB-SWGR-SD-REV.s",
+      "to": "Z",
+      "weight": 0,
+      "description": "SUB-SWGR-SD-REV cannot start before day 0",
+      "sources": [
+       {
+        "doc_id": "D-EOR-01",
+        "start": 402,
+        "end": 464,
+        "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 785,
+        "end": 834,
+        "quote": "no review can start before Monday 7 December 2026"
+       }
+      ]
+     }
+    ],
+    "schedule": {
+     "Z": 0,
+     "SUB-SWGR-SD-REV.s": 0,
+     "SUB-SWGR-SD-REV.f": 10,
+     "SUB-SWGR-CS-REV.s": 0,
+     "SUB-SWGR-CS-REV.f": 7,
+     "SUB-XFMR-REV.s": 0,
+     "SUB-XFMR-REV.f": 7,
+     "UPS-FAB.s": 0,
+     "UPS-FAB.f": 30,
+     "SUB-BUSWAY-REV.s": 0,
+     "SUB-BUSWAY-REV.f": 5,
+     "SUB-TRAY-REV.s": 0,
+     "SUB-TRAY-REV.f": 5,
+     "SUB-LIGHT-REV.s": 0,
+     "SUB-LIGHT-REV.f": 5,
+     "SUB-FA-REV.s": 0,
+     "SUB-FA-REV.f": 5,
+     "SUB-BMS-REV.s": 0,
+     "SUB-BMS-REV.f": 5,
+     "SUB-GEN-REV.s": 0,
+     "SUB-GEN-REV.f": 7,
+     "SWGR-FAB.s": 10,
+     "SWGR-FAB.f": 66,
+     "XFMR-FAB.s": 7,
+     "XFMR-FAB.f": 67,
+     "UPS-SHIP.s": 30,
+     "UPS-SHIP.f": 50,
+     "BUSWAY-FAB.s": 5,
+     "BUSWAY-FAB.f": 30,
+     "TRAY-INST.s": 5,
+     "TRAY-INST.f": 20,
+     "LIGHT-INST.s": 5,
+     "LIGHT-INST.f": 15,
+     "FA-INST.s": 5,
+     "FA-INST.f": 17,
+     "BMS-INT.s": 5,
+     "BMS-INT.f": 15,
+     "GEN-FAB.s": 7,
+     "GEN-FAB.f": 47,
+     "SWGR-FAT.s": 66,
+     "SWGR-FAT.f": 71,
+     "XFMR-SHIP.s": 67,
+     "XFMR-SHIP.f": 79,
+     "UPS-INST.s": 50,
+     "UPS-INST.f": 58,
+     "BUSWAY-INST.s": 30,
+     "BUSWAY-INST.f": 36,
+     "GEN-INST.s": 47,
+     "GEN-INST.f": 52,
+     "SWGR-SHIP.s": 71,
+     "SWGR-SHIP.f": 85,
+     "XFMR-INST.s": 79,
+     "XFMR-INST.f": 85,
+     "SWGR-INST.s": 85,
+     "SWGR-INST.f": 95,
+     "ENERGIZE-H2.s": 95,
+     "ENERGIZE-H2.f": 102
+    },
+    "levers": []
+   }
+  },
+  "joint_relaxation": {
+   "kind": "min_relaxation",
+   "claim": "Minimum relaxation for all 1 milestone deadline relaxed together: 7 days. The chain to ENERGIZE-H2 needs 102 days against day 95 (cycle weight -7); the earliest schedule meets every deadline + 7.",
+   "deadlines": {
+    "ENERGIZE-H2": 95
+   },
+   "delta": 7,
+   "cycle": [
+    {
+     "kind": "deadline",
+     "frm": "Z",
+     "to": "ENERGIZE-H2.f",
+     "weight": 95,
+     "description": "ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95",
+     "sources": [
+      {
+       "doc_id": "D-OWNER-01",
+       "start": 374,
+       "end": 443,
+       "quote": "Hall 2 must be energized and commissioned no later than 12 March 2027"
+      }
+     ]
+    },
+    {
+     "kind": "duration",
+     "frm": "ENERGIZE-H2.f",
+     "to": "ENERGIZE-H2.s",
+     "weight": -7,
+     "description": "ENERGIZE-H2 takes 7 days",
+     "sources": [
+      {
+       "doc_id": "D-ELEC-01",
+       "start": 748,
+       "end": 808,
+       "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+      }
+     ]
+    },
+    {
+     "kind": "precedence",
+     "frm": "ENERGIZE-H2.s",
+     "to": "SWGR-INST.f",
+     "weight": 0,
+     "description": "ENERGIZE-H2 starts after SWGR-INST finishes",
+     "sources": [
+      {
+       "doc_id": "D-ELEC-01",
+       "start": 809,
+       "end": 963,
+       "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete."
+      }
+     ]
+    },
+    {
+     "kind": "duration",
+     "frm": "SWGR-INST.f",
+     "to": "SWGR-INST.s",
+     "weight": -10,
+     "description": "SWGR-INST takes 10 days",
+     "sources": [
+      {
+       "doc_id": "D-ELEC-01",
+       "start": 444,
+       "end": 504,
+       "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+      }
+     ]
+    },
+    {
+     "kind": "precedence",
+     "frm": "SWGR-INST.s",
+     "to": "SWGR-SHIP.f",
+     "weight": 0,
+     "description": "SWGR-INST starts after SWGR-SHIP finishes",
+     "sources": [
+      {
+       "doc_id": "D-ELEC-01",
+       "start": 375,
+       "end": 440,
+       "quote": "Each installation starts when its equipment is delivered to site."
+      }
+     ]
+    },
+    {
+     "kind": "duration",
+     "frm": "SWGR-SHIP.f",
+     "to": "SWGR-SHIP.s",
+     "weight": -14,
+     "description": "SWGR-SHIP takes 14 days",
+     "sources": [
+      {
+       "doc_id": "D-SWGR-01",
+       "start": 607,
+       "end": 668,
+       "quote": "Road freight to site: 14 calendar days after a successful FAT"
+      }
+     ]
+    },
+    {
+     "kind": "precedence",
+     "frm": "SWGR-SHIP.s",
+     "to": "SWGR-FAT.f",
+     "weight": 0,
+     "description": "SWGR-SHIP starts after SWGR-FAT finishes",
+     "sources": [
+      {
+       "doc_id": "D-SWGR-01",
+       "start": 607,
+       "end": 668,
+       "quote": "Road freight to site: 14 calendar days after a successful FAT"
+      }
+     ]
+    },
+    {
+     "kind": "duration",
+     "frm": "SWGR-FAT.f",
+     "to": "SWGR-FAT.s",
+     "weight": -5,
+     "description": "SWGR-FAT takes 5 days",
+     "sources": [
+      {
+       "doc_id": "D-SWGR-01",
+       "start": 525,
+       "end": 602,
+       "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+      }
+     ]
+    },
+    {
+     "kind": "precedence",
+     "frm": "SWGR-FAT.s",
+     "to": "SWGR-FAB.f",
+     "weight": 0,
+     "description": "SWGR-FAT starts after SWGR-FAB finishes",
+     "sources": [
+      {
+       "doc_id": "D-SWGR-01",
+       "start": 525,
+       "end": 602,
+       "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+      }
+     ]
+    },
+    {
+     "kind": "duration",
+     "frm": "SWGR-FAB.f",
+     "to": "SWGR-FAB.s",
+     "weight": -56,
+     "description": "SWGR-FAB takes 56 days",
+     "sources": [
+      {
+       "doc_id": "D-SWGR-01",
+       "start": 370,
+       "end": 414,
+       "quote": "Fabrication takes 8 weeks (56 calendar days)"
+      }
+     ]
+    },
+    {
+     "kind": "precedence",
+     "frm": "SWGR-FAB.s",
+     "to": "SUB-SWGR-SD-REV.f",
+     "weight": 0,
+     "description": "SWGR-FAB starts after SUB-SWGR-SD-REV finishes",
+     "sources": [
+      {
+       "doc_id": "D-SWGR-01",
+       "start": 419,
+       "end": 520,
+       "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study"
+      }
+     ]
+    },
+    {
+     "kind": "duration",
+     "frm": "SUB-SWGR-SD-REV.f",
+     "to": "SUB-SWGR-SD-REV.s",
+     "weight": -10,
+     "description": "SUB-SWGR-SD-REV takes 10 days",
+     "sources": [
+      {
+       "doc_id": "D-EOR-01",
+       "start": 402,
+       "end": 464,
+       "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+      },
+      {
+       "doc_id": "D-EOR-01",
+       "start": 785,
+       "end": 834,
+       "quote": "no review can start before Monday 7 December 2026"
+      }
+     ]
+    },
+    {
+     "kind": "release",
+     "frm": "SUB-SWGR-SD-REV.s",
+     "to": "Z",
+     "weight": 0,
+     "description": "SUB-SWGR-SD-REV cannot start before day 0",
+     "sources": [
+      {
+       "doc_id": "D-EOR-01",
+       "start": 402,
+       "end": 464,
+       "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+      },
+      {
+       "doc_id": "D-EOR-01",
+       "start": 785,
+       "end": 834,
+       "quote": "no review can start before Monday 7 December 2026"
+      }
+     ]
+    }
+   ],
+   "schedule": {
+    "Z": 0,
+    "SUB-SWGR-SD-REV.s": 0,
+    "SUB-SWGR-SD-REV.f": 10,
+    "SUB-SWGR-CS-REV.s": 0,
+    "SUB-SWGR-CS-REV.f": 7,
+    "SUB-XFMR-REV.s": 0,
+    "SUB-XFMR-REV.f": 7,
+    "UPS-FAB.s": 0,
+    "UPS-FAB.f": 30,
+    "SUB-BUSWAY-REV.s": 0,
+    "SUB-BUSWAY-REV.f": 5,
+    "SUB-TRAY-REV.s": 0,
+    "SUB-TRAY-REV.f": 5,
+    "SUB-LIGHT-REV.s": 0,
+    "SUB-LIGHT-REV.f": 5,
+    "SUB-FA-REV.s": 0,
+    "SUB-FA-REV.f": 5,
+    "SUB-BMS-REV.s": 0,
+    "SUB-BMS-REV.f": 5,
+    "SUB-GEN-REV.s": 0,
+    "SUB-GEN-REV.f": 7,
+    "SWGR-FAB.s": 10,
+    "SWGR-FAB.f": 66,
+    "XFMR-FAB.s": 7,
+    "XFMR-FAB.f": 67,
+    "UPS-SHIP.s": 30,
+    "UPS-SHIP.f": 50,
+    "BUSWAY-FAB.s": 5,
+    "BUSWAY-FAB.f": 30,
+    "TRAY-INST.s": 5,
+    "TRAY-INST.f": 20,
+    "LIGHT-INST.s": 5,
+    "LIGHT-INST.f": 15,
+    "FA-INST.s": 5,
+    "FA-INST.f": 17,
+    "BMS-INT.s": 5,
+    "BMS-INT.f": 15,
+    "GEN-FAB.s": 7,
+    "GEN-FAB.f": 47,
+    "SWGR-FAT.s": 66,
+    "SWGR-FAT.f": 71,
+    "XFMR-SHIP.s": 67,
+    "XFMR-SHIP.f": 79,
+    "UPS-INST.s": 50,
+    "UPS-INST.f": 58,
+    "BUSWAY-INST.s": 30,
+    "BUSWAY-INST.f": 36,
+    "GEN-INST.s": 47,
+    "GEN-INST.f": 52,
+    "SWGR-SHIP.s": 71,
+    "SWGR-SHIP.f": 85,
+    "XFMR-INST.s": 79,
+    "XFMR-INST.f": 85,
+    "SWGR-INST.s": 85,
+    "SWGR-INST.f": 95,
+    "ENERGIZE-H2.s": 95,
+    "ENERGIZE-H2.f": 102
+   },
+   "levers": []
+  },
+  "conflicts": [
+   {
+    "kind": "infeasible",
+    "claim": "Conflict (13 constraints, total -7) involving deadline on ENERGIZE-H2",
+    "constraints": [
+     {
+      "kind": "precedence",
+      "frm": "SWGR-INST.s",
+      "to": "SWGR-SHIP.f",
+      "weight": 0,
+      "description": "SWGR-INST starts after SWGR-SHIP finishes",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 375,
+        "end": 440,
+        "quote": "Each installation starts when its equipment is delivered to site."
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-SHIP.f",
+      "to": "SWGR-SHIP.s",
+      "weight": -14,
+      "description": "SWGR-SHIP takes 14 days",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 607,
+        "end": 668,
+        "quote": "Road freight to site: 14 calendar days after a successful FAT"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-SHIP.s",
+      "to": "SWGR-FAT.f",
+      "weight": 0,
+      "description": "SWGR-SHIP starts after SWGR-FAT finishes",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 607,
+        "end": 668,
+        "quote": "Road freight to site: 14 calendar days after a successful FAT"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-FAT.f",
+      "to": "SWGR-FAT.s",
+      "weight": -5,
+      "description": "SWGR-FAT takes 5 days",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 525,
+        "end": 602,
+        "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-FAT.s",
+      "to": "SWGR-FAB.f",
+      "weight": 0,
+      "description": "SWGR-FAT starts after SWGR-FAB finishes",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 525,
+        "end": 602,
+        "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-FAB.f",
+      "to": "SWGR-FAB.s",
+      "weight": -56,
+      "description": "SWGR-FAB takes 56 days",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 370,
+        "end": 414,
+        "quote": "Fabrication takes 8 weeks (56 calendar days)"
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "SWGR-FAB.s",
+      "to": "SUB-SWGR-SD-REV.f",
+      "weight": 0,
+      "description": "SWGR-FAB starts after SUB-SWGR-SD-REV finishes",
+      "sources": [
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 419,
+        "end": 520,
+        "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SUB-SWGR-SD-REV.f",
+      "to": "SUB-SWGR-SD-REV.s",
+      "weight": -10,
+      "description": "SUB-SWGR-SD-REV takes 10 days",
+      "sources": [
+       {
+        "doc_id": "D-EOR-01",
+        "start": 402,
+        "end": 464,
+        "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 785,
+        "end": 834,
+        "quote": "no review can start before Monday 7 December 2026"
+       }
+      ]
+     },
+     {
+      "kind": "release",
+      "frm": "SUB-SWGR-SD-REV.s",
+      "to": "Z",
+      "weight": 0,
+      "description": "SUB-SWGR-SD-REV cannot start before day 0",
+      "sources": [
+       {
+        "doc_id": "D-EOR-01",
+        "start": 402,
+        "end": 464,
+        "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 785,
+        "end": 834,
+        "quote": "no review can start before Monday 7 December 2026"
+       }
+      ]
+     },
+     {
+      "kind": "deadline",
+      "frm": "Z",
+      "to": "ENERGIZE-H2.f",
+      "weight": 95,
+      "description": "ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95",
+      "sources": [
+       {
+        "doc_id": "D-OWNER-01",
+        "start": 374,
+        "end": 443,
+        "quote": "Hall 2 must be energized and commissioned no later than 12 March 2027"
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "ENERGIZE-H2.f",
+      "to": "ENERGIZE-H2.s",
+      "weight": -7,
+      "description": "ENERGIZE-H2 takes 7 days",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 748,
+        "end": 808,
+        "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+       }
+      ]
+     },
+     {
+      "kind": "precedence",
+      "frm": "ENERGIZE-H2.s",
+      "to": "SWGR-INST.f",
+      "weight": 0,
+      "description": "ENERGIZE-H2 starts after SWGR-INST finishes",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 809,
+        "end": 963,
+        "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete."
+       }
+      ]
+     },
+     {
+      "kind": "duration",
+      "frm": "SWGR-INST.f",
+      "to": "SWGR-INST.s",
+      "weight": -10,
+      "description": "SWGR-INST takes 10 days",
+      "sources": [
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 444,
+        "end": 504,
+        "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+       }
+      ]
+     }
+    ],
+    "total": -7,
+    "schedule": null
+   }
+  ],
+  "unconstrained": []
+ },
+ "sources": [
+  {
+   "doc_id": "D-EOR-01",
+   "start": 402,
+   "end": 464,
+   "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+  },
+  {
+   "doc_id": "D-EOR-01",
+   "start": 785,
+   "end": 834,
+   "quote": "no review can start before Monday 7 December 2026"
+  },
+  {
+   "doc_id": "D-SWGR-01",
+   "start": 419,
+   "end": 520,
+   "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study"
+  },
+  {
+   "doc_id": "D-SWGR-01",
+   "start": 370,
+   "end": 414,
+   "quote": "Fabrication takes 8 weeks (56 calendar days)"
+  },
+  {
+   "doc_id": "D-SWGR-01",
+   "start": 525,
+   "end": 602,
+   "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+  },
+  {
+   "doc_id": "D-SWGR-01",
+   "start": 607,
+   "end": 668,
+   "quote": "Road freight to site: 14 calendar days after a successful FAT"
+  },
+  {
+   "doc_id": "D-ELEC-01",
+   "start": 375,
+   "end": 440,
+   "quote": "Each installation starts when its equipment is delivered to site."
+  },
+  {
+   "doc_id": "D-ELEC-01",
+   "start": 444,
+   "end": 504,
+   "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+  },
+  {
+   "doc_id": "D-ELEC-01",
+   "start": 809,
+   "end": 963,
+   "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete."
+  },
+  {
+   "doc_id": "D-ELEC-01",
+   "start": 748,
+   "end": 808,
+   "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+  }
+ ],
+ "confidence": 1.0,
+ "needs_human": false,
+ "reason": null,
+ "checks": [
+  {
+   "check": "certificate:infeasible:ENERGIZE-H2",
+   "passed": true,
+   "detail": "13-edge cycle, total -7 < 0, tight; chain and 102 days re-derived"
+  },
+  {
+   "check": "certificate:min_relaxation:ENERGIZE-H2",
+   "passed": true,
+   "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7"
+  },
+  {
+   "check": "certificate:min_relaxation:joint",
+   "passed": true,
+   "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7"
+  },
+  {
+   "check": "certificate:infeasible:conflict1",
+   "passed": true,
+   "detail": "13-edge cycle, total -7 < 0"
+  }
+ ],
+ "usage": [],
+ "assumptions": [
+  "deterministic nominal durations",
+  "float is relative to milestone required days; activities with no path to a milestone are unconstrained"
+ ],
+ "optimality_scope": "",
+ "specialist_calls": []
+}

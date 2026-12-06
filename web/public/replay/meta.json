@@ -1,1 +1,12 @@
-{"commit":"7f91669b7c944cd76f7b4432d915daf69fc95564","day0_date":"2026-12-07","mode":"replay","project_id":"project-alpha","project_name":"Project Alpha (synthetic)","recorded_at":"2026-12-06T18:12:34+00:00","recorded_by":"web/scripts/record_current_api.py (stopgap; replace with python -m cpath.api record)","schema_version":2,"today":0}
+{
+ "mode": "replay",
+ "commit": "d012fe5",
+ "schema_version": 2,
+ "project_id": "project-alpha",
+ "project_name": "Project Alpha (synthetic)",
+ "today": 0,
+ "day0_date": "2026-12-07",
+ "recorded_at": "2026-12-06T18:12:08+00:00",
+ "api_version": "v1",
+ "human_login_available": false
+}

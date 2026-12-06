@@ -21,5 +21,15 @@
  "exit_code": 0,
  "status_cli": "SUCCESS",
  "errors": [],
- "status": "ok"
+ "status": "ok",
+ "parsed_output": {
+  "answer": "### Tasks & Dependencies\n1. **Task 1 — Collate Core Sepsis Diagnostic Criteria and Early Warning Indicators from Guidelines:** 3 hours (no prerequisites)\n2. **Task 2 — Draft 'Sepsis Recognition & Initial Assessment Actions' Section for Pocket Guide:** 1 hour (depends on Task 1)\n3. **Task 3 — Draft 'First Hour Sepsis Bundle Interventions & Escalation Protocol' Section for Pocket Guide:** 1 hour (depends on Task 1)\n\n---\n\n### Working Windows in GMT (starting `2024-01-26 00:00 GMT`)\n- **Sarah (London, GMT = UTC+0):**\n  - Works 08:00–16:00 GMT with lunch 12:00–14:00 GMT (max 5 consecutive hours, then ≥2-hour break).\n  - Available windows on 2024-01-26:\n    - `08:00–12:00 GMT` (4 hours)\n    - `14:00–16:00 GMT` (2 hours)\n- **Ben (Auckland, NZST = UTC+12):**\n  - Works 08:00–16:00 NZST (`20:00–04:00 GMT`) with lunch 13:00–15:00 NZST (`01:00–03:00 GMT`) (max 5 consecutive hours, then ≥2-hour break).\n  - At `2024-01-26 00:00 GMT`, it is `12:00 NZST`. Available windows from project start:\n    - `2024-01-26 00:00–01:00 GMT` (1 hour)\n    - `2024-01-26 03:00–04:00 GMT` (1 hour)\n    - `2024-01-26 20:00–2024-01-27 01:00 GMT` (5 hours)\n\n*(Both workers' 2-hour lunch breaks keep every working stretch ≤5 consecutive hours, so the consecutive-hour limit is never exceeded.)*\n\n---\n\n### Earliest Schedule (each task completed by a single team member)\n- Tasks 2 and 3 cannot begin until Task 1 (3 hours) is complete, so Ben cannot use his `00:00–01:00` or `03:00–04:00 GMT` slots for Tasks 2 or 3.\n- Ben only has 2 total hours available before his next shift at `20:00 GMT`, so if Ben took Task 1 alone he could not finish it before `21:00 GMT` (even if paused across breaks) or `23:00 GMT` (if uninterrupted).\n- Instead, Sarah completes the project fastest:\n  - **08:00–11:00 GMT:** Sarah completes **Task 1** (3 hours)\n  - **11:00–12:00 GMT:** Sarah completes **Task 2** (1 hour; 4 consecutive hours worked ≤ 5)\n  - **12:00–14:00 GMT:** Sarah's lunch break (2 hours)\n  - **14:00–15:00 GMT:** Sarah completes **Task 3** (1 hour; faster than waiting for Ben's next shift at `20:00 GMT`)\n\n### Answer\nThe earliest time they can complete the project is **2024-01-26 15:00 GMT**.\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "exact": 1.0
+  },
+  "detail": "short gold=2024-01-26 15:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
 }
