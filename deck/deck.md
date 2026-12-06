@@ -12,13 +12,13 @@ footer: "CriticalPath · Project Alpha is synthetic sample data · all companies
 
 > Most tools tell you what's late. CriticalPath tells you **which late items matter**, which question is worth asking, and **which fix is worth paying for**, and it proves each answer.
 
-An agent Amber can call over MCP · built for Kaya's construction procurement jobs
+A proposed enhancement to Amber: an agent Amber can call over MCP, built for Kaya's construction procurement jobs
 
 ---
 
 # The problem: everything is late, few things matter
 
-- Electrical equipment lead times are long: Wood Mackenzie's Q2 2025 survey puts average lead times at **~44 weeks for switchgear** and **~128 weeks for power transformers**.
+- Electrical equipment lead times are long, often many months for switchgear and transformers **[source needed]**.
 - So at any moment a data-center job has **dozens of late submittals and deliveries**, and a pile of expedite offers with prices and booking deadlines.
 - The hard question is not *"what is late?"* but:
   - which late items actually move the **energization date**,
@@ -28,18 +28,18 @@ An agent Amber can call over MCP · built for Kaya's construction procurement jo
 
 ---
 
-# The $40k mistake
+# The $40k trap: a plausible spend with zero impact
 
 **Project Alpha, Hall 2 energization** (synthetic). Owner requires **12 March 2027**. The network says the earliest finish is **7 days late** (Δ* = 7).
 
-Six offers are on the table. We asked a general chat model which to buy (prompt and real cached answer, with model name and date, are in the repo).
+Six offers are on the table. Air-freighting the UPS looks like a sensible way to buy time. **CriticalPath proves it buys nothing, and the recorded model answer agreed:** Claude Opus 5.5, asked 3 times in fresh sessions, chose the $13,000 plan each time and rejected the air freight (`demo/act1_samples/`). What the model's answer lacks is the proof, the odds and the plan that meets the owner's target.
 
 | Offer | Cost | Days gained on Hall 2 |
 | --- | --- | --- |
 | Air-freight the UPS | **$40,000** | **0: ZERO-IMPACT, certified** (the UPS chain has 30 days of float) |
 | **Cheapest certified fix:** expedite both engineer reviews + second switchgear install crew | **$13,000** | **7: back on 12 March** |
 
-Every row comes with a certificate: the binding chain of quoted constraints, re-checked by an independent checker.
+Every row comes with a certificate: the binding chain of quoted constraints, re-checked by an independent checker. Under the stated (synthetic) uncertainty the $13,000 plan lands on time with modelled probability **0.32**; the cheapest plan that clears the owner's 90% target costs **$59,500** (validated lower bound 0.944).
 
 ---
 
@@ -97,29 +97,35 @@ MCP server ── diagnose · recover · verify_certificate · run_job  (JSON en
 - Append-only event log of every action and every model call.
 - Plug-in core: new analyzers, checkers and panels register without touching the contract.
 
-| Model | Used for | Cost / run | Latency |
+| Model | Used for | Cost | Latency |
 | --- | --- | --- | --- |
-| [model id] | [extraction / job compiler] | [from run ledger] | [from run ledger] |
-| [model id] | [act-1 baseline] | [from run ledger] | [from run ledger] |
+| none | the demo path, extraction and the job compiler (rule-based) | $0 | no model call |
+| Claude Opus 5.5 (Claude Code subagents) | Act 1 answer (3 samples); benchmark rows | subscription quota | not recorded |
+| GPT-6.2-Astra xhigh (Codex CLI), Gemini 4 Neon xhigh (Antigravity CLI) | benchmark rows | subscription quota | wall clock in each record |
 
 ---
 
-# Results
+# Results (held-out, committed runs)
 
-**In progress.** Protocol preregistered; demo numbers verified by `python -m cpath.demo --verify`.
-
-- Benchmark results will be reported only from committed runs, with intervals.
-- No benchmark numbers are claimed in this deck.
+- **Frontier models tie the engine** on every comparable sample (`results/cli_runs/summary.json`, Wilson 95%):
+  - Natural Plan calendar, n = 30: engine 28/30; Claude Opus 5.5 28/30; Gemini 4 Neon 27/30; GPT-6.2-Astra 6/30 official, 28/30 after a post-hoc format fix. A tie, not an accuracy win.
+  - CIB C1 and C3, n = 20: every system 20/20, at ceiling, so these do not separate systems.
+- **Where the engine is measurably better** (`results/runs/_report/leaderboard.md`):
+  - C3, n = 200: global optimisation vs greedy lever choice, **−19.5 pp** [−25.0, −14.5] for greedy.
+  - C5, n = 150: asking before acting vs never asking (−VOI), regret **+$353.8** [+168.1, +595.9] for −VOI; holding options vs no reservations, **+$408.0** [+169.9, +695.2] on the 133 items where a reservation is available.
+- **Not shown:** better than an independent greedy one-step asker (+$135.4 [−107.8, +302.7], CI includes 0); persistent execution (H5; the ablation equals v5).
+- SCHEDBench model rows: pending (partial). Details and caveats: README "Results", BENCHMARKS.md, LIMITATIONS.md.
 
 ---
 
 # Roadmap for the finale
 
-- **V1 Risk-aware recovery:** duration distributions; accept a plan only if the lower bound of P(on time) clears the target.
-- **V2 Value of information:** act / ask / wait; ask only questions whose answer can change the plan before the offer expires; reservations to hold a slot.
-- **V3 Typed job language:** Kaya's jobs compiled to typed primitives, each with an independent checker; no `eval` of model text.
-- **V4 Decision-critical verification:** spend checking effort on the extracted facts that can flip the decision (e.g. a vendor's "03/04").
-- **Benchmarks:** TCP, SCHEDBench, Natural Plan (cost and latency), plus our **ConstructionIntervene-Bench** with an independent oracle.
+- **Built:** V1 risk-aware recovery (accept a plan only if the lower bound of P(on time) clears the target); V2 act / ask / reserve / wait; V3 typed job language with one independent checker per primitive.
+- **Next:**
+  - V4 decision-critical verification (spend checking effort on the facts that can flip the decision, e.g. a vendor's "03/04");
+  - harder CIB C1/C3 text (distractors, superseded dates) so that models and engine can separate;
+  - an H5 ablation that removes the dedup mechanism;
+  - API-key model rows with $ cost, and the lightweight-model + CriticalPath system (H6).
 
 ---
 

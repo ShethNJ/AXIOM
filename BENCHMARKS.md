@@ -1,13 +1,74 @@
 # Public benchmarks (P1–P3, DIVA, DynaSchedBench): what we ran, what we got, what is pending
 
-All numbers below were measured on 6 Dec 2026 on this machine. They come from
-`results/public/*.json`, which keep one record per item, failures included. **No model API keys were
-available, so no LLM was called.** Every number here is from a deterministic, $0 pipeline or from a
-diagnostic, and each is labelled as one. LLM baselines (direct, sandbox, and CriticalPath + LLM) are
-**pending keys** and go through the harness (`bench/run.py`, owned by wK).
+All numbers below were measured on 6 Dec 2026 on this machine. There are two sources:
+- `results/public/*.json` keep one record per item, failures included, for the deterministic, $0 pipelines and
+  diagnostics below. Each number is labelled as one or the other.
+- `results/cli_runs/summary.json` holds **model rows run through vendor CLIs** on held-out samples: GPT-6.2-Astra
+  (xhigh, Codex CLI), Gemini 4 Neon (xhigh, Antigravity CLI) and Claude Opus 5.5 (Claude Code subagents). The
+  protocol is `results/cli_runs/PLAN.md` with amendments 1–5. See "Model rows" just below.
+
+API-key baselines through the harness (`bench/run.py`: direct, sandbox, and CriticalPath + LLM) are still
+**pending keys**.
+
+## Model rows (vendor CLIs, held-out samples)
+
+Source: `results/cli_runs/summary.json` (commit 3fc280e). Items: `results/cli_runs/sample.json`, i.e. the held-out
+split sorted by sha256(item_id), first N. Each item was attempted once. Brackets are Wilson 95% intervals.
+"Official" means the pre-registered scorer; "post hoc" is Amendment 3's format-normalised diagnostic, written after
+seeing results and applied identically to every model row.
+
+| Suite | n | criticalpath-v5 | oracle | GPT-6.2-Astra xhigh | Gemini 4 Neon xhigh | Claude Opus 5.5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| P3 Natural Plan calendar, official | 30 | 28/30 (93.3%) [78.7, 98.2] *template parser, no LLM* | 30/30 | 6/30 (20.0%) [9.5, 37.3] | 27/30 (90.0%) [74.4, 96.5] | 28/30 (93.3%) [78.7, 98.2] |
+| P3, post hoc format-normalised | 30 | — | — | 28/30 (93.3%) [78.7, 98.2] | 27/30 | 28/30 |
+| P1 TCP, our extractor (pre-registered) | 30 | 21/30 (70.0%) [52.1, 83.3] *gold-structure diagnostic, not end-to-end* | 30/30 | 1/30 (3.3%) [0.6, 16.7] | 19/30 (63.3%) [45.5, 78.1] | 23/30 (76.7%) [59.1, 88.2] |
+| P1, post hoc date-aware extractor | 30 | — | — | 12/30 (40.0%) [24.6, 57.7] | 20/30 (66.7%) [48.8, 80.8] | 25/30 (83.3%) [66.4, 92.7] |
+| CIB C1 temporal diagnosis | 20 | 20/20 *structured input* | 20/20 | 20/20 | 20/20 | 20/20 |
+| CIB C3 deterministic recovery | 20 | 20/20 *structured input* | 20/20 | 20/20 | 20/20 | 20/20 |
+
+Conclusions, scoped to these samples:
+- **No detectable difference between the engine and the frontier models on P3, C1 or C3.** At n = 20–30 the
+  interval half-width is about ±17 points. On P3 the engine **ties** the models; that is not an accuracy win.
+- **C1/C3 are at ceiling for every system** and cannot separate systems. On C3 all three models also have zero-impact
+  F1 = 1.000 and plan-verified 20/20 (`results/cli_runs/*/cib-c3/*.json`, `score` fields). The engine rows read the
+  structured `project.json`; models read rendered text.
+- **The P1 engine row is a gold-structure diagnostic, not end-to-end**, and is not comparable to the model rows.
+- **Our TCP extractor under-credits date-formatted answers** (review finding SCI-3, open). It reads only
+  `YYYY-MM-DD[ HH:MM]` stamps, takes the last one, and the prompt states no answer format. GPT-6.2-Astra writes
+  "Wednesday, December 21, 2011" first, which scores as wrong, so its 1/30 is mostly a scorer artefact, not its TCP
+  accuracy. The pre-registered number stays the headline; the date-aware column is shown next to it.
+- **GPT-6.2-Astra on P3**: official 6/30 vs post hoc 28/30 is format. It wrote "Monday, 9:30–10:00." without the
+  official "Here is the proposed time:" prefix that the official parser requires.
+
+Protocol caveats (disclosed in PLAN.md and on every row):
+- These are agent harnesses with the vendor's system prompt plus one no-tools guard line, not bare API calls.
+- Model ids and efforts are as **requested**; the model that served each call was not observed.
+- Costs are subscription quota (no $); latency is wall clock where recorded.
+- **The Claude row is not like-for-like** (SCI-4, open):
+  - it answered in batches of 7–25 items per session, with file access on the machine that holds the held-out
+    answers (Amendments 1–2);
+  - tool use is self-reported (2–4 per record), while `items_with_tool_use: 0` counts only answer-file events;
+  - its records say effort "high", but that is hard-coded (`bench/cli_models.py`); the plan says "session default",
+    so the effort is unverified;
+  - no latency was recorded.
+- 40 CIB held-out items (C1 and C3 samples) have now been sent to third-party CLI services and are no longer clean
+  for later rounds (SCI-18).
+
+**Pending: SCHEDBench (P2) model rows at medium effort** (Amendment 4: GPT-6.2-Sol via Codex, Gemini 4 Neon and
+Claude Opus 5.5 via Antigravity, all 80 P2 held-out items). As committed:
+- `results/cli_runs/agy-claude-opus-5-5-medium/p2/`: 9 of 80 records;
+- `results/cli_runs/agy-gemini-4-neon-medium/p2/`: 5 of 80;
+- `results/cli_runs/codex-gpt-6.2-sol-medium/p2/`: 6 of 80, plus 6 marked `quota_exhausted` (the Codex usage limit,
+  Amendment 5; not counted as attempted).
+
+Codex is paused on quota, and Gemini and Opus are partial. Nothing is scored, `summary_schedbench.json` does not
+exist, and no claim is made.
+
+## Public benchmarks, deterministic pipelines
 
 These benchmarks only test the *deterministic* engine side: parsing, constraint handling and
-solving. They say nothing about V1/V2/V4, the decision-making under uncertainty (see KICKOFF_v5 §8).
+solving. They say nothing about V1/V2/V4, the decision-making under uncertainty (see KICKOFF_v5 §8). The CIB
+results for those (C4–C6) are in `results/runs/_report/leaderboard.md` and summarised in README.md.
 
 Reproduce (needs network once for the data, then runs offline):
 
@@ -50,7 +111,9 @@ The older `bench.public.suites.items/score` helpers remain for scripts.
 **Split rule (all three benchmarks).** A seeded held-out subset (seed 0, `common.seeded_subset`) is
 fixed in code before any run. All rules, parsers and semantics choices were written by looking only at
 the remaining *dev* items. The held-out subset is the headline. Dev and all-items numbers are shown for
-reference and labelled as such. No official grading function was changed.
+reference and labelled as such. No official grading function was changed. Caveat (review SCI-18): for P1–P3 the
+parser/solver code and the held-out results first appear in the same commits, so "rules written on dev only" is a
+process claim that git cannot audit.
 
 ---
 
@@ -96,7 +159,8 @@ a dataset artefact.
   understanding free text.
 - One generator artefact was handled by a dev-chosen rule: a stray bare day, as in "can not meet on
   Monday after 10:00. Tuesday.", is read as banning that whole day.
-- Pending: the same pipeline with an LLM front end (needs keys), plus cost and latency for LLM baselines.
+- Direct model rows on a 30-item held-out sample are in "Model rows" above (tie with the engine). Pending: the
+  same pipeline with an LLM front end (needs keys), and $ cost for model rows (CLI runs are subscription quota).
 
 ---
 
@@ -135,7 +199,7 @@ a dataset artefact.
 - Weekdays-only is extracted but not scored against gold, because the gold annotation lacks it.
 - Self-check: gold → `score_extraction` gives exact = 600/600. `answer_from_extraction_correct` gives
   286/300 short and 227/300 long, identical to the gold-structure diagnostic.
-- No model has been run (no keys).
+- No model *extraction* has been run (the CLI model rows answer the question directly).
 
 **Wave-2 solver fix.** GMT working windows that wrap midnight are stored mod 24, e.g. `[23, 7]` or
 `[16, 0]`. The wave-1 solver treated them as *never available*, which was a bug. Two principled readings
@@ -179,8 +243,11 @@ Every remaining mismatch has the solver answering one slot *earlier* than gold, 
 constraint lives in the dialogue and not in the structure, or the generator reads a rule differently
 from us. Examples of the latter: whether lunch counts as rest, and how unavailability is counted.
 
+**Model rows:** direct end-to-end answers from three frontier models on 30 held-out items are in "Model rows" above,
+with the extractor caveat (SCI-3).
+
 **Pending (needs keys):**
-- end-to-end LLM accuracy, both direct and CriticalPath + LLM extraction;
+- CriticalPath + LLM extraction, end to end;
 - extraction accuracy of LLM-extracted structure. The scorer is ready; model runs are not done.
 
 The harness suite is `p1`. Its `criticalpath-v5` row is this gold-structure diagnostic (structured
@@ -229,8 +296,10 @@ Sanity checks on all 262 items:
 Mean gap by difficulty (all 262): easy 19.3 %, medium 32.2 %, hard 40.5 %. Median latency is 7 ms per
 instance. Inference cost is $0.
 
-How to read it:
-- The parse → solve → render pipeline makes feasibility trivial.
+How to read it (the headline is the joint metric, not feasibility):
+- The parse → solve → render pipeline makes feasibility trivial, so 40/40 feasible says nothing about quality.
+- Headline: joint feasible ∧ gap ≤ 5% = **7/40 (17.5%)** and mean gap **27.9%** [23.4 %, 32.4 %], under our
+  checker (not the official verifier).
 - Quality is a one-pass dispatching heuristic's: about 28 % above BKS.
 - A CP-SAT/OR-Tools back end would cut the gap. OR-Tools is not in the venv.
   - A wheel exists for this Python: `pip download ortools --no-deps` fetched
@@ -298,8 +367,8 @@ Details:
 - RCPSP-MM (multi-mode): a parser is feasible with the same method (mode lines + nonrenewable
   budgets), but is not done.
 - ITC / INRC / NSPLib: not planned.
-- LLM baselines (needs keys). The checkers and the official response formats are ready (harness suite
-  `p2`).
+- Model rows: medium-effort CLI runs are partial and unscored (see "Model rows" above). API-key baselines need
+  keys. The checkers and the official response formats are ready (harness suite `p2`).
 - A CP-SAT back end for the gap, which needs OR-Tools installed by H1.
 - Source-instance verification, which needs the PSPLIB files.
 

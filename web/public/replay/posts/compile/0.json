@@ -1,0 +1,21 @@
+{
+ "ok": true,
+ "program": {
+  "job_id": "job-6355e436eb",
+  "raw_text": "Recover ENERGIZE-H2 by day 95 at minimum cost",
+  "objective": "min_cost",
+  "constraints": [
+   {
+    "type": "deadline",
+    "milestone": "ENERGIZE-H2",
+    "day": 95
+   }
+  ],
+  "confidence": 1.0,
+  "compiler": "rules",
+  "sub_jobs": []
+ },
+ "needs_human": false,
+ "reason": null,
+ "question": null
+}

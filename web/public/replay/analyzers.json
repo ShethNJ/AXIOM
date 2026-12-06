@@ -1,0 +1,65 @@
+{
+ "analyzers": [
+  {
+   "name": "ask",
+   "description": "Decide whether to act now, ask a question first (optionally reserving an expiring option), or wait for a scheduled update: values each question by how much it lowers expected cost (net value of information), and lists who is not worth chasing and why.",
+   "needs": [
+    "questions"
+   ]
+  },
+  {
+   "name": "diagnose",
+   "description": "Compute each milestone's earliest finish, days late, binding (critical) chain and per-activity float, with a machine-checkable certificate (negative cycle if late, schedule if on time) and a minimum-relaxation certificate.",
+   "needs": []
+  },
+  {
+   "name": "evidence",
+   "description": "Compile the project's documents into cited claims (dates, durations, statuses, Incoterms, money, PO numbers) and maintain the truth per subject: current value per role, best estimate vs contractual commitment, conflicts, ambiguous dates with readings, stale and retracted claims, and agreement with the project's recorded facts. Informative: never changes the project.",
+   "needs": []
+  },
+  {
+   "name": "recover",
+   "description": "For a late milestone, measure what each recovery lever gains (proving zero-impact ones) and find the cheapest lever set that restores the required date, with a checkable schedule certificate and a certificate that every cheaper lever combination fails.",
+   "needs": [
+    "levers"
+   ]
+  },
+  {
+   "name": "risk",
+   "description": "Modeled schedule risk under the stated duration distributions: P(on time) with a 95% lower bound, P50/P90 finish days and expected days late per milestone; the cheapest lever set whose modeled P(on time) meets a target (validated on independent samples); the cost-vs-reliability frontier; and the minimum expected-loss lever set when a delay cost is known.",
+   "needs": [
+    "durations.outcomes"
+   ]
+  },
+  {
+   "name": "verify",
+   "description": "Decision-critical verification: for every fact with more than one possible reading (ambiguous dates, uncertain durations, shared risk factors), the value in dollars of knowing which reading is true (EVPI against today's plan), the verification ladder (code check, second-model re-read, ask a stakeholder) with each method's net value after its cost and delay, the facts that cannot change today's decision (skipped), and the mandatory-verification floor.",
+   "needs": []
+  },
+  {
+   "name": "compliance",
+   "description": "Check every quotation / spec sheet of a package against the specification requirements (SpecCompliance or the project's spec facts). Lists each failed requirement with its source. Synthetic data in this repository.",
+   "needs": []
+  },
+  {
+   "name": "conductor",
+   "description": "Run a composite job: each sub-job (quote selection, recovery, chasing, window coordination, monitoring) is routed to its engine or specialist and every constraint is checked independently.",
+   "needs": []
+  },
+  {
+   "name": "logistics",
+   "description": "Coordinate delivery and installation windows and shared equipment (e.g. one crane): finds a resource-feasible sequence that meets every window, as a partial-order schedule with an independent feasibility check. Synthetic data in this repository.",
+   "needs": []
+  },
+  {
+   "name": "monitor",
+   "description": "Evaluate typed triggers (P(on time), float, expected days late, cost to target) on the current project state; when one fires, re-plan and report that approvals of the old plan are void.",
+   "needs": []
+  },
+  {
+   "name": "procurement",
+   "description": "Select the cheapest technically compliant quotation for a package that can be ordered today, fits the budget and keeps the milestones on time (optionally with a modelled reliability target). Lists every rejected quote with the failed requirement and its source. Synthetic data.",
+   "needs": []
+  }
+ ]
+}

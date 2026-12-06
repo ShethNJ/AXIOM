@@ -1,0 +1,49 @@
+{
+ "job_store": "replay-recover",
+ "job_id": "job-6355e436eb",
+ "actions": [
+  {
+   "n": 1,
+   "step": 1,
+   "kind": "analyzed",
+   "detail": {
+    "analyzer": "recover",
+    "checks": [
+     {
+      "check": "certificate:zero_impact:L-UPS-AIR",
+      "detail": "ENERGIZE-H2 earliest finish stays day 102 with L-UPS-AIR; binding chain of 102 days avoids every lever target",
+      "passed": true
+     },
+     {
+      "check": "certificate:zero_impact:L-CS-FAST",
+      "detail": "ENERGIZE-H2 earliest finish stays day 102 with L-CS-FAST; binding chain of 102 days avoids every lever target",
+      "passed": true
+     },
+     {
+      "check": "certificate:zero_impact:L-XFMR-EXPRESS",
+      "detail": "ENERGIZE-H2 earliest finish stays day 102 with L-XFMR-EXPRESS; binding chain of 102 days avoids every lever target",
+      "passed": true
+     },
+     {
+      "check": "certificate:feasible:best_plan",
+      "detail": "schedule satisfies all 111 network constraints + 1 stated with levers L-SWGR-CREW, L-SD-FAST, L-CS-FAST",
+      "passed": true
+     },
+     {
+      "check": "certificate:optimal_over_candidates",
+      "detail": "cheapest among the 128 subsets of these 7 levers on day 0: 7 subsets costing <= $13,000 re-checked and each fails",
+      "passed": true
+     },
+     {
+      "check": "deadline",
+      "detail": "ENERGIZE-H2 finishes day 95 <= required day 95 (re-derived from the network with levers L-SWGR-CREW, L-SD-FAST, L-CS-FAST)",
+      "passed": true
+     }
+    ],
+    "needs_human": false,
+    "reason": null,
+    "run_id": "d456501b8f9b"
+   }
+  }
+ ]
+}

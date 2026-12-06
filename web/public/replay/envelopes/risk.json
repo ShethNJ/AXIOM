@@ -1,0 +1,824 @@
+{
+ "run_id": "f70f21c33f3f",
+ "analyzer": "risk",
+ "result": {
+  "label": "modeled",
+  "milestone_id": "ENERGIZE-H2",
+  "milestone_name": "Hall 2 energization",
+  "required_day": 95,
+  "contract_required_day": 95,
+  "job_deadline_day": null,
+  "required_day_source": "contract",
+  "loss_required_day": 95,
+  "minimum": 0.9,
+  "target_source": "fact",
+  "fixed_policy": true,
+  "policy_note": "Reliability of the FIXED lever set chosen today, not of an adaptive policy that could react to later information. Probabilities are modeled under the stated synthetic distributions: statistical estimates, not forecasts or guarantees.",
+  "scenario_count": 192,
+  "nominal": {
+   "lever_ids": [],
+   "cost_usd": 0.0,
+   "new_earliest_day": 102,
+   "p_on_time": 0.0,
+   "p_on_time_ci95": [
+    0.0,
+    0.00038399837067659573
+   ],
+   "p_on_time_lcb": 0.0,
+   "expected_days_late": 9.7154,
+   "expected_days_late_ci95": [
+    9.660275184949844,
+    9.770524815050157
+   ],
+   "p50_day": 105,
+   "p90_day": 109,
+   "p50_ci95": [
+    105,
+    105
+   ],
+   "p90_ci95": [
+    109,
+    109
+   ],
+   "n": 10000,
+   "successes": 0,
+   "method": "monte carlo",
+   "label": "modeled",
+   "required_day": 95,
+   "sample": {
+    "seed": 0,
+    "stream": 1000,
+    "n": 10000
+   },
+   "expected_loss_usd": 194308.0,
+   "expected_loss_ci95": [
+    193205.50369899688,
+    195410.49630100312
+   ],
+   "expected_total_loss_usd": 194308.0
+  },
+  "milestones": {
+   "ENERGIZE-H2": {
+    "p_on_time": 0.0,
+    "p_on_time_ci95": [
+     0.0,
+     0.00038399837067659573
+    ],
+    "p_on_time_lcb": 0.0,
+    "expected_days_late": 9.7154,
+    "expected_days_late_ci95": [
+     9.660275184949844,
+     9.770524815050157
+    ],
+    "p50_day": 105,
+    "p90_day": 109,
+    "p50_ci95": [
+     105,
+     105
+    ],
+    "p90_ci95": [
+     109,
+     109
+    ],
+    "n": 10000,
+    "successes": 0,
+    "method": "monte carlo",
+    "label": "modeled",
+    "required_day": 95
+   }
+  },
+  "deterministic_plan": {
+   "lever_ids": [
+    "L-SWGR-CREW",
+    "L-SD-FAST",
+    "L-CS-FAST"
+   ],
+   "cost_usd": 13000.0,
+   "new_earliest_day": 95,
+   "p_on_time": 0.3202,
+   "p_on_time_ci95": [
+    0.31112626188019393,
+    0.3294118239339012
+   ],
+   "p_on_time_lcb": 0.31257539782598004,
+   "expected_days_late": 3.2638,
+   "expected_days_late_ci95": [
+    3.2106530011483803,
+    3.3169469988516194
+   ],
+   "p50_day": 99,
+   "p90_day": 102,
+   "p50_ci95": [
+    99,
+    99
+   ],
+   "p90_ci95": [
+    102,
+    102
+   ],
+   "n": 10000,
+   "successes": 3202,
+   "method": "monte carlo",
+   "label": "modeled",
+   "required_day": 95,
+   "sample": {
+    "seed": 0,
+    "stream": 1000,
+    "n": 10000
+   },
+   "expected_loss_usd": 65276.0,
+   "expected_loss_ci95": [
+    64213.060022967606,
+    66338.9399770324
+   ],
+   "expected_total_loss_usd": 78276.0
+  },
+  "delay_cost_usd_per_day": 20000.0,
+  "delay_cost_source": "fact",
+  "delay_loss": {
+   "usd_per_day": 20000.0,
+   "cap_usd": null,
+   "steps": [],
+   "source": "fact:F-CONTRACT-LD"
+  },
+  "max_lag_note": null,
+  "nominal_exact": {
+   "p_on_time": 0.0,
+   "p_on_time_ci95": [
+    0.0,
+    0.0
+   ],
+   "p_on_time_lcb": 0.0,
+   "expected_days_late": 9.7,
+   "expected_days_late_ci95": [
+    9.7,
+    9.7
+   ],
+   "p50_day": 105,
+   "p90_day": 109,
+   "p50_ci95": [
+    105,
+    105
+   ],
+   "p90_ci95": [
+    109,
+    109
+   ],
+   "n": 192,
+   "successes": null,
+   "method": "exact enumeration",
+   "label": "modeled"
+  },
+  "frontier": [
+   {
+    "lever_ids": [],
+    "cost_usd": 0.0,
+    "p_on_time": 0.0,
+    "successes": 0,
+    "expected_days_late": 9.6195,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "cost_usd": 13000.0,
+    "p_on_time": 0.3425,
+    "successes": 685,
+    "expected_days_late": 3.133,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-AIR",
+     "L-SD-FAST"
+    ],
+    "cost_usd": 28500.0,
+    "p_on_time": 0.6385,
+    "successes": 1277,
+    "expected_days_late": 1.3935,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "cost_usd": 30000.0,
+    "p_on_time": 0.6485,
+    "successes": 1297,
+    "expected_days_late": 1.272,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-AIR",
+     "L-SWGR-CREW",
+     "L-SD-FAST"
+    ],
+    "cost_usd": 37500.0,
+    "p_on_time": 0.743,
+    "successes": 1486,
+    "expected_days_late": 1.1145,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-OT",
+     "L-SWGR-AIR",
+     "L-SD-FAST"
+    ],
+    "cost_usd": 46500.0,
+    "p_on_time": 0.7475,
+    "successes": 1495,
+    "expected_days_late": 1.0805,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-OT",
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "cost_usd": 48000.0,
+    "p_on_time": 0.7595,
+    "successes": 1519,
+    "expected_days_late": 1.068,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "cost_usd": 50500.0,
+    "p_on_time": 0.828,
+    "successes": 1656,
+    "expected_days_late": 0.425,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "cost_usd": 52000.0,
+    "p_on_time": 0.838,
+    "successes": 1676,
+    "expected_days_late": 0.273,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-AIR",
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "cost_usd": 59500.0,
+    "p_on_time": 0.9475,
+    "successes": 1895,
+    "expected_days_late": 0.0885,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-OT",
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "cost_usd": 68500.0,
+    "p_on_time": 0.952,
+    "successes": 1904,
+    "expected_days_late": 0.0495,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-OT",
+     "L-SWGR-AIR",
+     "L-SD-FAST",
+     "L-CS-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "cost_usd": 70000.0,
+    "p_on_time": 0.964,
+    "successes": 1928,
+    "expected_days_late": 0.037,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   },
+   {
+    "lever_ids": [
+     "L-SWGR-OT",
+     "L-SWGR-AIR",
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-CS-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "cost_usd": 79000.0,
+    "p_on_time": 0.9645,
+    "successes": 1929,
+    "expected_days_late": 0.0355,
+    "label": "modeled",
+    "n": 2000,
+    "seed": 0,
+    "stream": 0
+   }
+  ],
+  "chance": {
+   "label": "modeled",
+   "milestone_id": "ENERGIZE-H2",
+   "required_day": 95,
+   "minimum": 0.9,
+   "policy_note": "Reliability of the FIXED lever set chosen today, not of an adaptive policy that could react to later information. Probabilities are modeled under the stated synthetic distributions: statistical estimates, not forecasts or guarantees.",
+   "optimality_note": "Cheapest lever set meeting the target on the sample-average problem, exact over every compatible subset of the levers available today. Its modeled reliability is validated on independent samples with a one-sided Wilson lower bound (Bonferroni across the claims shown).",
+   "fixed_policy": true,
+   "search": {
+    "seed": 0,
+    "stream": 0,
+    "n": 2000,
+    "weighted": false,
+    "method": "exhaustive (cached finish tensor)",
+    "subsets_evaluated": 128,
+    "levers_considered": [
+     "L-UPS-AIR",
+     "L-SWGR-OT",
+     "L-SWGR-AIR",
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-CS-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "levers_expired": [],
+    "budget_usd": null
+   },
+   "candidates_meeting_point_estimate": 20,
+   "best_achievable": {
+    "lever_ids": [
+     "L-SWGR-OT",
+     "L-SWGR-AIR",
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-CS-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "cost_usd": 79000.0,
+    "p_on_time": 0.9645,
+    "successes": 1929,
+    "expected_days_late": 0.0355,
+    "scope": "best over every valid subset (search set)",
+    "new_earliest_day": 86,
+    "p_on_time_search_label": "search-sample estimate (the sample used to select it), not validated"
+   },
+   "max_lag_note": null,
+   "streams_note": "Validation streams come from a per-(state, seed) ledger: the first query on this state and seed is the pre-registered one (streams 1..k); every later query with a re-tuned target, deadline, budget or candidate list is validated on FRESH streams never used before in this session; repeating an identical query returns its own streams (same numbers). The streams used are in every record.",
+   "status": "accepted",
+   "needs_human": false,
+   "reason": null,
+   "notes": [],
+   "k_claims": 3,
+   "alpha_per_claim": 0.016666666666666666,
+   "z": 2.128045234184984,
+   "claims": [
+    {
+     "rank": 1,
+     "lever_ids": [
+      "L-SWGR-AIR",
+      "L-SWGR-CREW",
+      "L-SD-FAST",
+      "L-XFMR-EXPRESS"
+     ],
+     "cost_usd": 59500.0,
+     "p_on_time_search": 0.9475,
+     "new_earliest_day": 87,
+     "validation": {
+      "seed": 0,
+      "stream": 1,
+      "n": 10000,
+      "successes": 9488,
+      "p_hat": 0.9488,
+      "lcb": 0.9439031851628081,
+      "z": 2.128045234184984,
+      "alpha": 0.016666666666666666,
+      "k": 3,
+      "weighted": false,
+      "required_day": 95,
+      "expected_days_late": 0.0899
+     },
+     "passed": true,
+     "verdict": "accepted",
+     "p_on_time_exact": 0.9445937500000002
+    },
+    {
+     "rank": 2,
+     "lever_ids": [
+      "L-SWGR-OT",
+      "L-SWGR-AIR",
+      "L-XFMR-EXPRESS"
+     ],
+     "cost_usd": 66000.0,
+     "p_on_time_search": 0.9125,
+     "new_earliest_day": 88,
+     "validation": {
+      "seed": 0,
+      "stream": 2,
+      "n": 10000,
+      "successes": 9082,
+      "p_hat": 0.9082,
+      "lcb": 0.9018692493945437,
+      "z": 2.128045234184984,
+      "alpha": 0.016666666666666666,
+      "k": 3,
+      "weighted": false,
+      "required_day": 95,
+      "expected_days_late": 0.1443
+     },
+     "passed": true,
+     "verdict": "validated alternative (costlier)",
+     "p_on_time_exact": 0.9084687500000003
+    },
+    {
+     "rank": 3,
+     "lever_ids": [
+      "L-SWGR-OT",
+      "L-SWGR-AIR",
+      "L-SD-FAST",
+      "L-XFMR-EXPRESS"
+     ],
+     "cost_usd": 68500.0,
+     "p_on_time_search": 0.952,
+     "new_earliest_day": 86,
+     "validation": {
+      "seed": 0,
+      "stream": 3,
+      "n": 10000,
+      "successes": 9484,
+      "p_hat": 0.9484,
+      "lcb": 0.9434861007837766,
+      "z": 2.128045234184984,
+      "alpha": 0.016666666666666666,
+      "k": 3,
+      "weighted": false,
+      "required_day": 95,
+      "expected_days_late": 0.0552
+     },
+     "passed": true,
+     "verdict": "validated alternative (costlier)",
+     "p_on_time_exact": 0.9505000000000002
+    }
+   ],
+   "accepted": {
+    "rank": 1,
+    "lever_ids": [
+     "L-SWGR-AIR",
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "cost_usd": 59500.0,
+    "p_on_time_search": 0.9475,
+    "new_earliest_day": 87,
+    "validation": {
+     "seed": 0,
+     "stream": 1,
+     "n": 10000,
+     "successes": 9488,
+     "p_hat": 0.9488,
+     "lcb": 0.9439031851628081,
+     "z": 2.128045234184984,
+     "alpha": 0.016666666666666666,
+     "k": 3,
+     "weighted": false,
+     "required_day": 95,
+     "expected_days_late": 0.0899
+    },
+    "passed": true,
+    "verdict": "accepted",
+    "p_on_time_exact": 0.9445937500000002
+   }
+  },
+  "search": {
+   "seed": 0,
+   "stream": 0,
+   "n": 2000,
+   "weighted": false,
+   "method": "exhaustive (cached finish tensor)",
+   "subsets_evaluated": 128,
+   "levers_considered": [
+    "L-UPS-AIR",
+    "L-SWGR-OT",
+    "L-SWGR-AIR",
+    "L-SWGR-CREW",
+    "L-SD-FAST",
+    "L-CS-FAST",
+    "L-XFMR-EXPRESS"
+   ],
+   "levers_expired": [],
+   "budget_usd": null
+  },
+  "expected_loss": {
+   "status": "ok",
+   "needs_human": false,
+   "label": "modeled",
+   "milestone_id": "ENERGIZE-H2",
+   "usd_per_day": 20000.0,
+   "delay_loss": {
+    "usd_per_day": 20000.0,
+    "cap_usd": null,
+    "steps": [],
+    "source": "fact:F-CONTRACT-LD"
+   },
+   "lever_ids": [
+    "L-SWGR-AIR",
+    "L-SD-FAST",
+    "L-CS-FAST"
+   ],
+   "cost_usd": 30000.0,
+   "new_earliest_day": 92,
+   "expected_days_late_search": 1.272,
+   "expected_loss_usd_search": 55440.0,
+   "validation": {
+    "seed": 0,
+    "stream": 2000,
+    "n": 10000,
+    "expected_days_late": 1.2856,
+    "expected_days_late_ci95": [
+     1.2462479655134733,
+     1.3249520344865269
+    ],
+    "expected_delay_loss_usd": 25712.0,
+    "expected_delay_loss_ci95": [
+     24924.959310269463,
+     26499.040689730537
+    ],
+    "expected_loss_usd": 55712.0,
+    "p_on_time": 0.6462,
+    "successes": 6462
+   },
+   "search": {
+    "seed": 0,
+    "stream": 0,
+    "n": 2000,
+    "method": "exhaustive (cached finish tensor)",
+    "subsets_evaluated": 128
+   },
+   "policy_note": "Reliability of the FIXED lever set chosen today, not of an adaptive policy that could react to later information. Probabilities are modeled under the stated synthetic distributions: statistical estimates, not forecasts or guarantees."
+  },
+  "best_plan": {
+   "lever_ids": [
+    "L-SWGR-AIR",
+    "L-SWGR-CREW",
+    "L-SD-FAST",
+    "L-XFMR-EXPRESS"
+   ],
+   "cost_usd": 59500.0,
+   "new_earliest_day": 87,
+   "p_on_time": 0.9488,
+   "p_on_time_ci95": [
+    0.9443051867264983,
+    0.9529501363359822
+   ],
+   "p_on_time_lcb": 0.9439031851628081,
+   "expected_days_late": 0.0899,
+   "expected_days_late_ci95": [
+    0.08106844722164007,
+    0.09873155277835992
+   ],
+   "p50_day": 91,
+   "p90_day": 94,
+   "p50_ci95": [
+    91,
+    91
+   ],
+   "p90_ci95": [
+    94,
+    94
+   ],
+   "n": 10000,
+   "successes": 9488,
+   "method": "monte carlo",
+   "label": "modeled",
+   "required_day": 95,
+   "sample": {
+    "seed": 0,
+    "stream": 1,
+    "n": 10000
+   },
+   "expected_loss_usd": 1798.0,
+   "expected_loss_ci95": [
+    1621.3689444328015,
+    1974.6310555671985
+   ],
+   "expected_total_loss_usd": 61298.0,
+   "validation": {
+    "seed": 0,
+    "stream": 1,
+    "n": 10000,
+    "successes": 9488,
+    "p_hat": 0.9488,
+    "lcb": 0.9439031851628081,
+    "z": 2.128045234184984,
+    "alpha": 0.016666666666666666,
+    "k": 3,
+    "weighted": false,
+    "required_day": 95,
+    "expected_days_late": 0.0899
+   },
+   "rank": 1,
+   "p_on_time_exact": 0.9445937500000002
+  },
+  "notes": [],
+  "demo_properties": {
+   "9": {
+    "deterministic_lever_ids": [
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "deterministic_p_on_time": 0.3202,
+    "reliable_lever_ids": [
+     "L-SWGR-AIR",
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-XFMR-EXPRESS"
+    ],
+    "reliable_p_on_time_lcb": 0.9439031851628081,
+    "holds": true
+   },
+   "12": {
+    "holds": false,
+    "not_accepted": [],
+    "claims": [
+     {
+      "lever_ids": [
+       "L-SWGR-AIR",
+       "L-SWGR-CREW",
+       "L-SD-FAST",
+       "L-XFMR-EXPRESS"
+      ],
+      "cost_usd": 59500.0,
+      "p_on_time_search": 0.9475,
+      "p_hat_validation": 0.9488,
+      "lcb": 0.9439031851628081,
+      "p_on_time_exact": 0.9445937500000002,
+      "verdict": "accepted"
+     },
+     {
+      "lever_ids": [
+       "L-SWGR-OT",
+       "L-SWGR-AIR",
+       "L-XFMR-EXPRESS"
+      ],
+      "cost_usd": 66000.0,
+      "p_on_time_search": 0.9125,
+      "p_hat_validation": 0.9082,
+      "lcb": 0.9018692493945437,
+      "p_on_time_exact": 0.9084687500000003,
+      "verdict": "validated alternative (costlier)"
+     },
+     {
+      "lever_ids": [
+       "L-SWGR-OT",
+       "L-SWGR-AIR",
+       "L-SD-FAST",
+       "L-XFMR-EXPRESS"
+      ],
+      "cost_usd": 68500.0,
+      "p_on_time_search": 0.952,
+      "p_hat_validation": 0.9484,
+      "lcb": 0.9434861007837766,
+      "p_on_time_exact": 0.9505000000000002,
+      "verdict": "validated alternative (costlier)"
+     }
+    ]
+   }
+  }
+ },
+ "sources": [
+  {
+   "doc_id": "D-SWGR-01",
+   "start": 370,
+   "end": 414,
+   "quote": "Fabrication takes 8 weeks (56 calendar days)"
+  },
+  {
+   "doc_id": "D-SWGR-01",
+   "start": 525,
+   "end": 602,
+   "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+  },
+  {
+   "doc_id": "D-XFMR-01",
+   "start": 319,
+   "end": 400,
+   "quote": "will be built in 60 calendar days from the date we receive the approved submittal"
+  },
+  {
+   "doc_id": "D-UPS-01",
+   "start": 392,
+   "end": 429,
+   "quote": "Manufacturing takes 30 calendar days."
+  },
+  {
+   "doc_id": "D-UPS-01",
+   "start": 325,
+   "end": 390,
+   "quote": "manufacturing of the Hall 2 UPS modules begins on 7 December 2026"
+  },
+  {
+   "doc_id": "D-SUBLOG-01",
+   "start": 1069,
+   "end": 1227,
+   "quote": "SUB-UPS     | UPS product data               | Halden Power Systems   | projects@halden-power.example             | 2026-11-07 | Approved            | UPS-FAB"
+  },
+  {
+   "doc_id": "D-UPS-01",
+   "start": 430,
+   "end": 511,
+   "quote": "After manufacturing, standard sea and road freight to site takes 20 calendar days"
+  },
+  {
+   "doc_id": "D-SWGR-02",
+   "start": 585,
+   "end": 668,
+   "quote": "If a priority order is pushed onto your line, fabrication takes about 4 days longer"
+  },
+  {
+   "doc_id": "D-HAUL-01",
+   "start": 1180,
+   "end": 1278,
+   "quote": "every road load to your site, including your switchgear and transformer, arrives about 3 days late"
+  },
+  {
+   "doc_id": "D-OWNER-02",
+   "start": 498,
+   "end": 567,
+   "quote": "the plan must have at least a 90% chance of energizing Hall 2 on time"
+  },
+  {
+   "doc_id": "D-CONTRACT-01",
+   "start": 485,
+   "end": 607,
+   "quote": "the Contractor shall pay the Owner liquidated damages of $20,000 per calendar day of delay beyond the Hall 2 Required Date"
+  }
+ ],
+ "confidence": 1.0,
+ "needs_human": false,
+ "reason": null,
+ "checks": [
+  {
+   "check": "probability",
+   "passed": true,
+   "detail": "ENERGIZE-H2 by day 95: validated modeled P(on time) lower bound 0.9439 >= target 0.9000 (9488/10000 on time, z=2.128 for 3 claim(s), validation stream 1 != search stream 0)"
+  }
+ ],
+ "usage": [],
+ "assumptions": [],
+ "optimality_scope": "",
+ "specialist_calls": []
+}

@@ -1,0 +1,2247 @@
+{
+ "document": {
+  "doc_id": "D-SCENE-CS-REPLY",
+  "kind": "email",
+  "sender": "submittals@northbridge-switchgear.example",
+  "sent_day": 0,
+  "subject": "Re: overdue submittal SUB-SWGR-CS: Breaker coordination study",
+  "text": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026. (scripted synthetic demo email)"
+ },
+ "claims": [
+  {
+   "id": "EV:D-SCENE-CS-REPLY:v1:96-112:date:SUB-SWGR-CS.submittal",
+   "value": {
+    "kind": "date",
+    "date": "2026-12-11",
+    "day": 4,
+    "qualifier": "by"
+   },
+   "source": {
+    "doc_id": "D-SCENE-CS-REPLY",
+    "start": 0,
+    "end": 113,
+    "quote": "Re SUB-SWGR-CS: our engineer is finalising the breaker coordination study; we will submit it by 11 December 2026."
+   },
+   "role": "forecast",
+   "authority": "vendor",
+   "confidence": 0.9,
+   "alternatives": [],
+   "subject": "SUB-SWGR-CS.submittal",
+   "attribute": "date",
+   "effective_day": 0,
+   "doc_version": 1,
+   "mandatory_verification": false,
+   "verification": [
+    {
+     "level": "code",
+     "verdict": "confirmed",
+     "by": "quote_exact",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": ""
+    },
+    {
+     "level": "code",
+     "verdict": "confirmed",
+     "by": "value_roundtrip",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": "span '11 December 2026' parses to {('2026-12-11', '2026-12-11')}"
+    },
+    {
+     "level": "code",
+     "verdict": "confirmed",
+     "by": "subject_mention",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": "the quote names SUB-SWGR-CS"
+    },
+    {
+     "level": "code",
+     "verdict": "unclear",
+     "by": "role_keyword",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": "default: a date from a vendor / carrier / GC is a forecast unless committed"
+    },
+    {
+     "level": "code",
+     "verdict": "confirmed",
+     "by": "consistency",
+     "day": 0,
+     "cost_usd": 0.0,
+     "note": ""
+    }
+   ],
+   "extractor": "rules-v1:date",
+   "sender": "submittals@northbridge-switchgear.example",
+   "sender_role": "vendor",
+   "source_type": "vendor_message",
+   "thread": "overdue submittal sub-swgr-cs: breaker coordination study",
+   "modality": "assertion",
+   "value_span": [
+    96,
+    112
+   ],
+   "entity": "SUB-SWGR-CS",
+   "event": "submittal",
+   "subject_basis": "sentence",
+   "role_basis": "default: a date from a vendor / carrier / GC is a forecast unless committed",
+   "rank": 0,
+   "correction": false,
+   "maintained": true,
+   "semantic_ok": false,
+   "needs_human_if_decision_relevant": false,
+   "flags": [],
+   "notes": [
+    "event from subject_line"
+   ]
+  }
+ ],
+ "conflicts": [],
+ "ambiguous": [],
+ "changed_analyzers": [
+  "evidence"
+ ],
+ "diff": {
+  "ask": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  },
+  "diagnose": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  },
+  "evidence": {
+   "n_changed": 1097,
+   "changed": [
+    {
+     "path": "result.summary.claims",
+     "before": 95,
+     "after": 96,
+     "status": "changed"
+    },
+    {
+     "path": "result.summary.documents",
+     "before": 16,
+     "after": 17,
+     "status": "changed"
+    },
+    {
+     "path": "result.summary.keys",
+     "before": 51,
+     "after": 52,
+     "status": "changed"
+    },
+    {
+     "path": "result.summary.maintained_claims",
+     "before": 53,
+     "after": 54,
+     "status": "changed"
+    },
+    {
+     "path": "result.agreement_with_project_facts.all_claims.f1",
+     "before": 0.9692,
+     "after": 0.9643,
+     "status": "changed"
+    },
+    {
+     "path": "result.agreement_with_project_facts.all_claims.n_considered",
+     "before": 95,
+     "after": 96,
+     "status": "changed"
+    },
+    {
+     "path": "result.agreement_with_project_facts.all_claims.n_predicted",
+     "before": 95,
+     "after": 96,
+     "status": "changed"
+    },
+    {
+     "path": "result.agreement_with_project_facts.all_claims.precision",
+     "before": 1.0,
+     "after": 0.9896,
+     "status": "changed"
+    },
+    {
+     "path": "result.agreement_with_project_facts.all_claims.unmatched_predicted",
+     "before": [],
+     "after": [
+      "EV:D-SCENE-CS-REPLY:v1:96-112:date:SUB-SWGR-CS.submittal"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.agreement_with_project_facts.annotated_spans_only.n_predicted",
+     "before": 95,
+     "after": 96,
+     "status": "changed"
+    },
+    {
+     "path": "result.agreement_with_project_facts.annotated_spans_only.n_unannotated",
+     "before": 0,
+     "after": 1,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.attribute",
+     "before": "duration_days",
+     "after": "date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.authority",
+     "before": "general contractor",
+     "after": "vendor",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.effective_day",
+     "before": -7,
+     "after": 0,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.entity",
+     "before": "BUSWAY",
+     "after": "SUB-SWGR-CS",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.event",
+     "before": "fabrication",
+     "after": "submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.extractor",
+     "before": "rules-v1:table",
+     "after": "rules-v1:date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.id",
+     "before": "EV:D-SCHED-01:v1:527-529:duration_days:BUSWAY.fabrication",
+     "after": "EV:D-SCENE-CS-REPLY:v1:96-112:date:SUB-SWGR-CS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.notes",
+     "before": [
+      "table column in calendar days",
+      "event from table"
+     ],
+     "after": [
+      "event from subject_line"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.rank",
+     "before": 1,
+     "after": 0,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.role_basis",
+     "before": "default: GC schedule",
+     "after": "default: a date from a vendor / carrier / GC is a forecast unless committed",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.sender",
+     "before": "oakridge build group project controls",
+     "after": "submittals@northbridge-switchgear.example",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.sender_role",
+     "before": "general contractor",
+     "after": "vendor",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.source_type",
+     "before": "schedule",
+     "after": "vendor_message",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.subject",
+     "before": "BUSWAY.fabrication",
+     "after": "SUB-SWGR-CS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.subject_basis",
+     "before": "table",
+     "after": "sentence",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.thread",
+     "before": "project alpha - hall 2 baseline schedule extract (rev 3)",
+     "after": "overdue submittal sub-swgr-cs: breaker coordination study",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.41.value_span",
+     "before": [
+      527,
+      529
+     ],
+     "after": [
+      96,
+      112
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.42.event",
+     "before": "install",
+     "after": "fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.42.id",
+     "before": "EV:D-SCHED-01:v1:595-596:duration_days:BUSWAY.install",
+     "after": "EV:D-SCHED-01:v1:527-529:duration_days:BUSWAY.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.42.subject",
+     "before": "BUSWAY.install",
+     "after": "BUSWAY.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.42.value_span",
+     "before": [
+      595,
+      596
+     ],
+     "after": [
+      527,
+      529
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.43.entity",
+     "before": "TRAY",
+     "after": "BUSWAY",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.43.id",
+     "before": "EV:D-SCHED-01:v1:659-661:duration_days:TRAY.install",
+     "after": "EV:D-SCHED-01:v1:595-596:duration_days:BUSWAY.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.43.subject",
+     "before": "TRAY.install",
+     "after": "BUSWAY.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.43.value_span",
+     "before": [
+      659,
+      661
+     ],
+     "after": [
+      595,
+      596
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.44.entity",
+     "before": "LIGHT",
+     "after": "TRAY",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.44.id",
+     "before": "EV:D-SCHED-01:v1:725-727:duration_days:LIGHT.install",
+     "after": "EV:D-SCHED-01:v1:659-661:duration_days:TRAY.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.44.subject",
+     "before": "LIGHT.install",
+     "after": "TRAY.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.44.value_span",
+     "before": [
+      725,
+      727
+     ],
+     "after": [
+      659,
+      661
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.45.entity",
+     "before": "FA",
+     "after": "LIGHT",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.45.id",
+     "before": "EV:D-SCHED-01:v1:792-794:duration_days:FA.install",
+     "after": "EV:D-SCHED-01:v1:725-727:duration_days:LIGHT.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.45.subject",
+     "before": "FA.install",
+     "after": "LIGHT.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.45.value_span",
+     "before": [
+      792,
+      794
+     ],
+     "after": [
+      725,
+      727
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.46.entity",
+     "before": "BMS",
+     "after": "FA",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.46.id",
+     "before": "EV:D-SCHED-01:v1:856-858:duration_days:BMS.install",
+     "after": "EV:D-SCHED-01:v1:792-794:duration_days:FA.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.46.subject",
+     "before": "BMS.install",
+     "after": "FA.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.46.value_span",
+     "before": [
+      856,
+      858
+     ],
+     "after": [
+      792,
+      794
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.47.entity",
+     "before": "GEN",
+     "after": "BMS",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.47.event",
+     "before": "fabrication",
+     "after": "install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.47.id",
+     "before": "EV:D-SCHED-01:v1:921-923:duration_days:GEN.fabrication",
+     "after": "EV:D-SCHED-01:v1:856-858:duration_days:BMS.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.47.subject",
+     "before": "GEN.fabrication",
+     "after": "BMS.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.47.value_span",
+     "before": [
+      921,
+      923
+     ],
+     "after": [
+      856,
+      858
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.48.event",
+     "before": "install",
+     "after": "fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.48.id",
+     "before": "EV:D-SCHED-01:v1:986-987:duration_days:GEN.install",
+     "after": "EV:D-SCHED-01:v1:921-923:duration_days:GEN.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.48.subject",
+     "before": "GEN.install",
+     "after": "GEN.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.48.value_span",
+     "before": [
+      986,
+      987
+     ],
+     "after": [
+      921,
+      923
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.attribute",
+     "before": "due_date",
+     "after": "duration_days",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.effective_day",
+     "before": 0,
+     "after": -7,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.entity",
+     "before": "SUB-SWGR-SD",
+     "after": "GEN",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.event",
+     "before": "submittal",
+     "after": "install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.id",
+     "before": "EV:D-SUBLOG-01:v1:687-697:due_date:SUB-SWGR-SD.submittal",
+     "after": "EV:D-SCHED-01:v1:986-987:duration_days:GEN.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.notes",
+     "before": [
+      "event from table"
+     ],
+     "after": [
+      "table column in calendar days",
+      "event from table"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.rank",
+     "before": 2,
+     "after": 1,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.role",
+     "before": "actual",
+     "after": "forecast",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.role_basis",
+     "before": "default: submittal_log records what happened",
+     "after": "default: GC schedule",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.sender",
+     "before": "oakridge build group document control",
+     "after": "oakridge build group project controls",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.source_type",
+     "before": "submittal_log",
+     "after": "schedule",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.subject",
+     "before": "SUB-SWGR-SD.submittal",
+     "after": "GEN.install",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.thread",
+     "before": "project alpha - hall 2 submittal log",
+     "after": "project alpha - hall 2 baseline schedule extract (rev 3)",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.49.value_span",
+     "before": [
+      687,
+      697
+     ],
+     "after": [
+      986,
+      987
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.50.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.50.id",
+     "before": "EV:D-SUBLOG-01:v1:700-719:status:SUB-SWGR-SD.submittal",
+     "after": "EV:D-SUBLOG-01:v1:687-697:due_date:SUB-SWGR-SD.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.50.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.50.value_span",
+     "before": [
+      700,
+      719
+     ],
+     "after": [
+      687,
+      697
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.51.attribute",
+     "before": "due_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.51.entity",
+     "before": "SUB-SWGR-CS",
+     "after": "SUB-SWGR-SD",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.51.id",
+     "before": "EV:D-SUBLOG-01:v1:854-864:due_date:SUB-SWGR-CS.submittal",
+     "after": "EV:D-SUBLOG-01:v1:700-719:status:SUB-SWGR-SD.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.51.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.51.subject",
+     "before": "SUB-SWGR-CS.submittal",
+     "after": "SUB-SWGR-SD.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.51.value_span",
+     "before": [
+      854,
+      864
+     ],
+     "after": [
+      700,
+      719
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.52.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.52.id",
+     "before": "EV:D-SUBLOG-01:v1:867-886:status:SUB-SWGR-CS.submittal",
+     "after": "EV:D-SUBLOG-01:v1:854-864:due_date:SUB-SWGR-CS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.52.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.52.value_span",
+     "before": [
+      867,
+      886
+     ],
+     "after": [
+      854,
+      864
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.53.attribute",
+     "before": "due_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.53.entity",
+     "before": "SUB-XFMR",
+     "after": "SUB-SWGR-CS",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.53.id",
+     "before": "EV:D-SUBLOG-01:v1:1021-1031:due_date:SUB-XFMR.submittal",
+     "after": "EV:D-SUBLOG-01:v1:867-886:status:SUB-SWGR-CS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.53.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.53.subject",
+     "before": "SUB-XFMR.submittal",
+     "after": "SUB-SWGR-CS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.53.value_span",
+     "before": [
+      1021,
+      1031
+     ],
+     "after": [
+      867,
+      886
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.54.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.54.id",
+     "before": "EV:D-SUBLOG-01:v1:1034-1053:status:SUB-XFMR.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1021-1031:due_date:SUB-XFMR.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.54.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.54.value_span",
+     "before": [
+      1034,
+      1053
+     ],
+     "after": [
+      1021,
+      1031
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.55.attribute",
+     "before": "due_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.55.entity",
+     "before": "SUB-UPS",
+     "after": "SUB-XFMR",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.55.id",
+     "before": "EV:D-SUBLOG-01:v1:1185-1195:due_date:SUB-UPS.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1034-1053:status:SUB-XFMR.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.55.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.55.subject",
+     "before": "SUB-UPS.submittal",
+     "after": "SUB-XFMR.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.55.value_span",
+     "before": [
+      1185,
+      1195
+     ],
+     "after": [
+      1034,
+      1053
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.56.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.56.id",
+     "before": "EV:D-SUBLOG-01:v1:1198-1206:status:SUB-UPS.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1185-1195:due_date:SUB-UPS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.56.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.56.value_span",
+     "before": [
+      1198,
+      1206
+     ],
+     "after": [
+      1185,
+      1195
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.57.attribute",
+     "before": "due_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.57.entity",
+     "before": "SUB-BUSWAY",
+     "after": "SUB-UPS",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.57.id",
+     "before": "EV:D-SUBLOG-01:v1:1344-1354:due_date:SUB-BUSWAY.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1198-1206:status:SUB-UPS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.57.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.57.subject",
+     "before": "SUB-BUSWAY.submittal",
+     "after": "SUB-UPS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.57.value_span",
+     "before": [
+      1344,
+      1354
+     ],
+     "after": [
+      1198,
+      1206
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.58.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.58.id",
+     "before": "EV:D-SUBLOG-01:v1:1357-1376:status:SUB-BUSWAY.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1344-1354:due_date:SUB-BUSWAY.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.58.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.58.value_span",
+     "before": [
+      1357,
+      1376
+     ],
+     "after": [
+      1344,
+      1354
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.59.attribute",
+     "before": "due_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.59.entity",
+     "before": "SUB-TRAY",
+     "after": "SUB-BUSWAY",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.59.id",
+     "before": "EV:D-SUBLOG-01:v1:1510-1520:due_date:SUB-TRAY.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1357-1376:status:SUB-BUSWAY.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.59.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.59.subject",
+     "before": "SUB-TRAY.submittal",
+     "after": "SUB-BUSWAY.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.59.value_span",
+     "before": [
+      1510,
+      1520
+     ],
+     "after": [
+      1357,
+      1376
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.60.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.60.id",
+     "before": "EV:D-SUBLOG-01:v1:1523-1542:status:SUB-TRAY.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1510-1520:due_date:SUB-TRAY.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.60.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.60.value_span",
+     "before": [
+      1523,
+      1542
+     ],
+     "after": [
+      1510,
+      1520
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.61.attribute",
+     "before": "due_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.61.entity",
+     "before": "SUB-LIGHT",
+     "after": "SUB-TRAY",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.61.id",
+     "before": "EV:D-SUBLOG-01:v1:1674-1684:due_date:SUB-LIGHT.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1523-1542:status:SUB-TRAY.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.61.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.61.subject",
+     "before": "SUB-LIGHT.submittal",
+     "after": "SUB-TRAY.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.61.value_span",
+     "before": [
+      1674,
+      1684
+     ],
+     "after": [
+      1523,
+      1542
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.62.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.62.id",
+     "before": "EV:D-SUBLOG-01:v1:1687-1706:status:SUB-LIGHT.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1674-1684:due_date:SUB-LIGHT.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.62.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.62.value_span",
+     "before": [
+      1687,
+      1706
+     ],
+     "after": [
+      1674,
+      1684
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.63.attribute",
+     "before": "due_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.63.entity",
+     "before": "SUB-FA",
+     "after": "SUB-LIGHT",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.63.id",
+     "before": "EV:D-SUBLOG-01:v1:1839-1849:due_date:SUB-FA.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1687-1706:status:SUB-LIGHT.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.63.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.63.subject",
+     "before": "SUB-FA.submittal",
+     "after": "SUB-LIGHT.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.63.value_span",
+     "before": [
+      1839,
+      1849
+     ],
+     "after": [
+      1687,
+      1706
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.64.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.64.id",
+     "before": "EV:D-SUBLOG-01:v1:1852-1871:status:SUB-FA.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1839-1849:due_date:SUB-FA.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.64.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.64.value_span",
+     "before": [
+      1852,
+      1871
+     ],
+     "after": [
+      1839,
+      1849
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.65.attribute",
+     "before": "due_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.65.entity",
+     "before": "SUB-BMS",
+     "after": "SUB-FA",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.65.id",
+     "before": "EV:D-SUBLOG-01:v1:2001-2011:due_date:SUB-BMS.submittal",
+     "after": "EV:D-SUBLOG-01:v1:1852-1871:status:SUB-FA.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.65.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.65.subject",
+     "before": "SUB-BMS.submittal",
+     "after": "SUB-FA.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.65.value_span",
+     "before": [
+      2001,
+      2011
+     ],
+     "after": [
+      1852,
+      1871
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.66.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.66.id",
+     "before": "EV:D-SUBLOG-01:v1:2014-2033:status:SUB-BMS.submittal",
+     "after": "EV:D-SUBLOG-01:v1:2001-2011:due_date:SUB-BMS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.66.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.66.value_span",
+     "before": [
+      2014,
+      2033
+     ],
+     "after": [
+      2001,
+      2011
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.67.attribute",
+     "before": "due_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.67.entity",
+     "before": "SUB-GEN",
+     "after": "SUB-BMS",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.67.id",
+     "before": "EV:D-SUBLOG-01:v1:2164-2174:due_date:SUB-GEN.submittal",
+     "after": "EV:D-SUBLOG-01:v1:2014-2033:status:SUB-BMS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.67.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.67.subject",
+     "before": "SUB-GEN.submittal",
+     "after": "SUB-BMS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.67.value_span",
+     "before": [
+      2164,
+      2174
+     ],
+     "after": [
+      2014,
+      2033
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.68.attribute",
+     "before": "status",
+     "after": "due_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.68.id",
+     "before": "EV:D-SUBLOG-01:v1:2177-2196:status:SUB-GEN.submittal",
+     "after": "EV:D-SUBLOG-01:v1:2164-2174:due_date:SUB-GEN.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.68.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.68.value_span",
+     "before": [
+      2177,
+      2196
+     ],
+     "after": [
+      2164,
+      2174
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.attribute",
+     "before": "duration_days",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.authority",
+     "before": "vendor",
+     "after": "general contractor",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.effective_day",
+     "before": -1,
+     "after": 0,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.entity",
+     "before": "SWGR",
+     "after": "SUB-GEN",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.event",
+     "before": "fabrication",
+     "after": "submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.extractor",
+     "before": "rules-v1:duration",
+     "after": "rules-v1:table",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.id",
+     "before": "EV:D-SWGR-01:v1:388-414:duration_days:SWGR.fabrication",
+     "after": "EV:D-SUBLOG-01:v1:2177-2196:status:SUB-GEN.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.notes",
+     "before": [
+      "event from clause"
+     ],
+     "after": [
+      "event from table"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.role",
+     "before": "committed",
+     "after": "actual",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.role_basis",
+     "before": "default: duration stated by the performing party",
+     "after": "default: submittal_log records what happened",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.sender",
+     "before": "i.solberg@northbridge-switchgear.example",
+     "after": "oakridge build group document control",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.sender_role",
+     "before": "vendor",
+     "after": "general contractor",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.source_type",
+     "before": "vendor_message",
+     "after": "submittal_log",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.subject",
+     "before": "SWGR.fabrication",
+     "after": "SUB-GEN.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.subject_basis",
+     "before": "sentence",
+     "after": "table",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.thread",
+     "before": "project alpha 480 v switchgear - schedule and expedite options",
+     "after": "project alpha - hall 2 submittal log",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.69.value_span",
+     "before": [
+      388,
+      414
+     ],
+     "after": [
+      2177,
+      2196
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.70.confidence",
+     "before": 0.81,
+     "after": 0.9,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.70.event",
+     "before": "test",
+     "after": "fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.70.id",
+     "before": "EV:D-SWGR-01:v1:556-571:duration_days:SWGR.test",
+     "after": "EV:D-SWGR-01:v1:388-414:duration_days:SWGR.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.70.notes",
+     "before": [
+      "event from label"
+     ],
+     "after": [
+      "event from clause"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.70.subject",
+     "before": "SWGR.test",
+     "after": "SWGR.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.70.subject_basis",
+     "before": "subject_line",
+     "after": "sentence",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.70.value_span",
+     "before": [
+      556,
+      571
+     ],
+     "after": [
+      388,
+      414
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.71.event",
+     "before": "ship",
+     "after": "test",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.71.id",
+     "before": "EV:D-SWGR-01:v1:629-645:duration_days:SWGR.ship",
+     "after": "EV:D-SWGR-01:v1:556-571:duration_days:SWGR.test",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.71.subject",
+     "before": "SWGR.ship",
+     "after": "SWGR.test",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.71.value_span",
+     "before": [
+      629,
+      645
+     ],
+     "after": [
+      556,
+      571
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.72.attribute",
+     "before": "saving_days",
+     "after": "duration_days",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.72.event",
+     "before": "fabrication",
+     "after": "ship",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.72.id",
+     "before": "EV:D-SWGR-01:v1:724-730:saving_days:SWGR.fabrication",
+     "after": "EV:D-SWGR-01:v1:629-645:duration_days:SWGR.ship",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.72.maintained",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.72.modality",
+     "before": "option",
+     "after": "assertion",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.72.notes",
+     "before": [
+      "event from clause_after"
+     ],
+     "after": [
+      "event from label"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.72.role_basis",
+     "before": "default: an offer stands as stated",
+     "after": "default: duration stated by the performing party",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.72.subject",
+     "before": "SWGR.fabrication",
+     "after": "SWGR.ship",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.72.value_span",
+     "before": [
+      724,
+      730
+     ],
+     "after": [
+      629,
+      645
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.73.attribute",
+     "before": "cost",
+     "after": "saving_days",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.73.extractor",
+     "before": "rules-v1:money",
+     "after": "rules-v1:duration",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.73.id",
+     "before": "EV:D-SWGR-01:v1:751-758:cost:SWGR.fabrication",
+     "after": "EV:D-SWGR-01:v1:724-730:saving_days:SWGR.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.73.notes",
+     "before": [
+      "event from clause"
+     ],
+     "after": [
+      "event from clause_after"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.73.value_span",
+     "before": [
+      751,
+      758
+     ],
+     "after": [
+      724,
+      730
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.74.attribute",
+     "before": "saving_days",
+     "after": "cost",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.74.event",
+     "before": "ship",
+     "after": "fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.74.extractor",
+     "before": "rules-v1:duration",
+     "after": "rules-v1:money",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.74.id",
+     "before": "EV:D-SWGR-01:v1:798-804:saving_days:SWGR.ship",
+     "after": "EV:D-SWGR-01:v1:751-758:cost:SWGR.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.74.subject",
+     "before": "SWGR.ship",
+     "after": "SWGR.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.74.value_span",
+     "before": [
+      798,
+      804
+     ],
+     "after": [
+      751,
+      758
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.75.attribute",
+     "before": "cost",
+     "after": "saving_days",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.75.extractor",
+     "before": "rules-v1:money",
+     "after": "rules-v1:duration",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.75.id",
+     "before": "EV:D-SWGR-01:v1:820-827:cost:SWGR.ship",
+     "after": "EV:D-SWGR-01:v1:798-804:saving_days:SWGR.ship",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.75.value_span",
+     "before": [
+      820,
+      827
+     ],
+     "after": [
+      798,
+      804
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.76.attribute",
+     "before": "offer_deadline",
+     "after": "cost",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.76.event",
+     "before": "booking",
+     "after": "ship",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.76.extractor",
+     "before": "rules-v1:date",
+     "after": "rules-v1:money",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.76.id",
+     "before": "EV:D-SWGR-01:v1:896-912:offer_deadline:SWGR.booking",
+     "after": "EV:D-SWGR-01:v1:820-827:cost:SWGR.ship",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.76.notes",
+     "before": [
+      "event from offer"
+     ],
+     "after": [
+      "event from clause"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.76.role_basis",
+     "before": "attribute offer_deadline (the sender's offer terms)",
+     "after": "default: an offer stands as stated",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.76.subject",
+     "before": "SWGR.booking",
+     "after": "SWGR.ship",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.76.value_span",
+     "before": [
+      896,
+      912
+     ],
+     "after": [
+      820,
+      827
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.attribute",
+     "before": "duration_days",
+     "after": "offer_deadline",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.confidence",
+     "before": 0.9,
+     "after": 0.81,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.event",
+     "before": "fabrication",
+     "after": "booking",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.extractor",
+     "before": "rules-v1:duration",
+     "after": "rules-v1:date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.id",
+     "before": "EV:D-SWGR-02:v1:420-436:duration_days:SWGR.fabrication",
+     "after": "EV:D-SWGR-01:v1:896-912:offer_deadline:SWGR.booking",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.modality",
+     "before": "conditional",
+     "after": "option",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.notes",
+     "before": [
+      "event from sentence"
+     ],
+     "after": [
+      "event from offer"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.role",
+     "before": "forecast",
+     "after": "committed",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.role_basis",
+     "before": "keyword 'our plan' (sentence)",
+     "after": "attribute offer_deadline (the sender's offer terms)",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.subject",
+     "before": "SWGR.fabrication",
+     "after": "SWGR.booking",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.thread",
+     "before": "project alpha 480 v switchgear - how firm are these dates?",
+     "after": "project alpha 480 v switchgear - schedule and expedite options",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.77.value_span",
+     "before": [
+      420,
+      436
+     ],
+     "after": [
+      896,
+      912
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.78.confidence",
+     "before": 0.81,
+     "after": 0.9,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.78.event",
+     "before": "test",
+     "after": "fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.78.id",
+     "before": "EV:D-SWGR-02:v1:518-533:duration_days:SWGR.test",
+     "after": "EV:D-SWGR-02:v1:420-436:duration_days:SWGR.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.78.notes",
+     "before": [
+      "event from clause"
+     ],
+     "after": [
+      "event from sentence"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.78.role_basis",
+     "before": "default: a conditional value is a forecast outcome",
+     "after": "keyword 'our plan' (sentence)",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.78.subject",
+     "before": "SWGR.test",
+     "after": "SWGR.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.78.value_span",
+     "before": [
+      518,
+      533
+     ],
+     "after": [
+      420,
+      436
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.79.attribute",
+     "before": "shift_days",
+     "after": "duration_days",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.79.confidence",
+     "before": 0.9,
+     "after": 0.81,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.79.event",
+     "before": "fabrication",
+     "after": "test",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.79.id",
+     "before": "EV:D-SWGR-02:v1:655-661:shift_days:SWGR.fabrication",
+     "after": "EV:D-SWGR-02:v1:518-533:duration_days:SWGR.test",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.79.role_basis",
+     "before": "keyword 'about'",
+     "after": "default: a conditional value is a forecast outcome",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.79.subject",
+     "before": "SWGR.fabrication",
+     "after": "SWGR.test",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.79.value_span",
+     "before": [
+      655,
+      661
+     ],
+     "after": [
+      518,
+      533
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.attribute",
+     "before": "status",
+     "after": "shift_days",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.entity",
+     "before": "SUB-UPS",
+     "after": "SWGR",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.event",
+     "before": "submittal",
+     "after": "fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.extractor",
+     "before": "rules-v1:status",
+     "after": "rules-v1:duration",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.id",
+     "before": "EV:D-UPS-01:v1:312-320:status:SUB-UPS.submittal",
+     "after": "EV:D-SWGR-02:v1:655-661:shift_days:SWGR.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.maintained",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.mandatory_verification",
+     "before": true,
+     "after": false,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.modality",
+     "before": "assertion",
+     "after": "conditional",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.notes",
+     "before": [
+      "event from status"
+     ],
+     "after": [
+      "event from clause"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.rank",
+     "before": 1,
+     "after": 2,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.role",
+     "before": "actual",
+     "after": "forecast",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.role_basis",
+     "before": "default: a status is the current state",
+     "after": "keyword 'about'",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.sender",
+     "before": "m.zhou@halden-power.example",
+     "after": "i.solberg@northbridge-switchgear.example",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.subject",
+     "before": "SUB-UPS.submittal",
+     "after": "SWGR.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.subject_basis",
+     "before": "sentence",
+     "after": "subject_line",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.thread",
+     "before": "project alpha - ups manufacturing slot and freight options",
+     "after": "project alpha 480 v switchgear - how firm are these dates?",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.80.value_span",
+     "before": [
+      312,
+      320
+     ],
+     "after": [
+      655,
+      661
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.attribute",
+     "before": "start_date",
+     "after": "status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.entity",
+     "before": "UPS",
+     "after": "SUB-UPS",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.event",
+     "before": "fabrication",
+     "after": "submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.extractor",
+     "before": "rules-v1:date",
+     "after": "rules-v1:status",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.id",
+     "before": "EV:D-UPS-01:v1:375-390:start_date:UPS.fabrication",
+     "after": "EV:D-UPS-01:v1:312-320:status:SUB-UPS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.mandatory_verification",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.notes",
+     "before": [
+      "event from clause"
+     ],
+     "after": [
+      "event from status"
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.rank",
+     "before": 2,
+     "after": 1,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.role",
+     "before": "committed",
+     "after": "actual",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.role_basis",
+     "before": "default: the sender's own action / terms",
+     "after": "default: a status is the current state",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.subject",
+     "before": "UPS.fabrication",
+     "after": "SUB-UPS.submittal",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.81.value_span",
+     "before": [
+      375,
+      390
+     ],
+     "after": [
+      312,
+      320
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.82.attribute",
+     "before": "duration_days",
+     "after": "start_date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.82.confidence",
+     "before": 0.81,
+     "after": 0.9,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.82.extractor",
+     "before": "rules-v1:duration",
+     "after": "rules-v1:date",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.82.id",
+     "before": "EV:D-UPS-01:v1:412-428:duration_days:UPS.fabrication",
+     "after": "EV:D-UPS-01:v1:375-390:start_date:UPS.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.82.role_basis",
+     "before": "default: duration stated by the performing party",
+     "after": "default: the sender's own action / terms",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.82.subject_basis",
+     "before": "subject_line",
+     "after": "sentence",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.82.value_span",
+     "before": [
+      412,
+      428
+     ],
+     "after": [
+      375,
+      390
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.83.event",
+     "before": "ship",
+     "after": "fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.83.id",
+     "before": "EV:D-UPS-01:v1:495-511:duration_days:UPS.ship",
+     "after": "EV:D-UPS-01:v1:412-428:duration_days:UPS.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.83.subject",
+     "before": "UPS.ship",
+     "after": "UPS.fabrication",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.83.value_span",
+     "before": [
+      495,
+      511
+     ],
+     "after": [
+      412,
+      428
+     ],
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.84.attribute",
+     "before": "cost",
+     "after": "duration_days",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.84.confidence",
+     "before": 0.9,
+     "after": 0.81,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.84.extractor",
+     "before": "rules-v1:money",
+     "after": "rules-v1:duration",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.84.id",
+     "before": "EV:D-UPS-01:v1:576-583:cost:UPS.ship",
+     "after": "EV:D-UPS-01:v1:495-511:duration_days:UPS.ship",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.84.maintained",
+     "before": false,
+     "after": true,
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.84.modality",
+     "before": "option",
+     "after": "assertion",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.84.role_basis",
+     "before": "default: an offer stands as stated",
+     "after": "default: duration stated by the performing party",
+     "status": "changed"
+    },
+    {
+     "path": "result.claims.84.subject_basis",
+     "before": "sentence",
+     "after": "subject_line",
+     "status": "changed"
+    }
+   ],
+   "truncated": true
+  },
+  "recover": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  },
+  "risk": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  },
+  "verify": {
+   "n_changed": 0,
+   "changed": [],
+   "truncated": false
+  }
+ },
+ "evidence_needs_human": false,
+ "note": "computed on a deep copy of the project; no file was written"
+}
