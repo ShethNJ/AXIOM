@@ -323,3 +323,62 @@ def test_lever_that_breaks_a_max_lag_coupling():
     cert = OptimalityCertificate.model_validate(env.result["optimality"])
     assert {tuple(x.levers): x.reason for x in cert.preceding} == {(): "deadline", ("L",): "contradiction"}
     assert verify_optimality(cert, st).passed and all(v.passed for v in env.checks)
+
+
+# --------------------------------------------------------------------------- B5 resource sequencing (POS)
+
+
+def _crane(cap=1, y_outcomes=None):
+    from cpath.engine import scheduler
+    from cpath.schemas import ResourceCapacity
+
+    acts = [Activity(id="X", name="X", duration=Duration(nominal_days=5), release_day=0, resources={"crane": 1}),
+            Activity(id="Y", name="Y", duration=Duration(nominal_days=3, **(y_outcomes or {})), release_day=0,
+                     resources={"crane": 1}),
+            Activity(id="W", name="W", duration=Duration(nominal_days=4), release_day=0, resources={"crane": 1})]
+    st = ProjectState(project_id="c", name="crane (synthetic)", day0_date="2026-12-07", activities=acts,
+                      milestones=[Milestone(id="MX", name="MX", activity="X", required_day=9),
+                                  Milestone(id="MY", name="MY", activity="Y", required_day=3),
+                                  Milestone(id="MW", name="MW", activity="W", required_day=12)])
+    return st, scheduler.sequence(st, [ResourceCapacity(resource="crane", capacity=cap)], seed=1)
+
+
+def test_pos_by_hand():
+    from cpath.engine.checker import verify_sequence
+
+    st, seq = _crane()
+    # by hand: one crane, 3 + 5 + 4 days; Y (due 3) first, then X (due 9), then W (due 12): nobody late
+    assert seq["status"] == "ok" and seq["order"] == ["Y", "X", "W"] and seq["n_orders"] == 6
+    assert seq["schedule"] == {"Y": [0, 3], "X": [3, 8], "W": [8, 12]}
+    assert sorted(map(tuple, seq["arcs"])) == [("X", "W"), ("Y", "W"), ("Y", "X")]
+    assert all(v["p_on_time"] == 1.0 for v in seq["reliability"].values())
+    assert verify_sequence(st, seq).passed
+    bad = dict(seq, arcs=[a for a in seq["arcs"] if a != ["X", "W"]])
+    assert not verify_sequence(st, bad).passed  # X, W unordered but never overlapped
+    over = dict(seq, schedule={"Y": [0, 3], "X": [2, 7], "W": [8, 12]})
+    assert not verify_sequence(st, over).passed
+
+
+def test_pos_capacity_two_and_reliability_lower_bound():
+    from cpath.engine.checker import verify_sequence
+
+    st, seq = _crane(cap=2)
+    assert seq["finish"] == {"MX": 5, "MY": 3, "MW": 7} and verify_sequence(st, seq).passed
+    st, seq = _crane(y_outcomes={"outcomes": [3, 6], "probs": [0.6, 0.4]})
+    assert seq["durations"]["Y"] == 3  # P50
+    assert seq["reliability"]["MY"]["p_on_time"] == pytest.approx(0.6, abs=0.05)
+    assert "lower bound" in seq["policy_note"]
+
+
+def test_pos_fails_closed():
+    from cpath.engine import scheduler
+    from cpath.schemas import ResourceCapacity
+
+    st, _ = _crane()
+    assert scheduler.sequence(st, [ResourceCapacity(resource="crane", capacity=1, windows=[(0, 5)])])["status"] \
+        == "unsupported"
+    big = st.model_copy(deep=True)
+    big.activities = [Activity(id=f"T{i}", name="t", duration=Duration(nominal_days=1), resources={"crane": 1})
+                      for i in range(9)]
+    big.milestones = []
+    assert scheduler.sequence(big, [ResourceCapacity(resource="crane", capacity=1)])["status"] == "unsupported_scale"

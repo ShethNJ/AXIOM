@@ -662,3 +662,75 @@ def unconstrained_activities(state: ProjectState) -> set[str]:
         req[a] = min(req.get(a, r), r)
     ls = net.latest_start(req)
     return {a for a, v in ls.items() if v == INF}
+
+
+# --------------------------------------------------------------------------- resource sequencing (B5)
+
+
+def verify_sequence(state: ProjectState, seq: dict) -> Verdict:
+    """Independent check of a scheduler.sequence() result: the P50 schedule meets durations, precedences,
+    releases, booking windows and every capacity; and every pair of activities sharing a resource that the
+    partial order (precedences + arcs) leaves unordered overlapped in that schedule - so any set of mutually
+    unordered activities was running at one common instant (intervals on a line) and can never exceed the
+    capacity, whatever the durations."""
+    name = "sequence:resource_feasible"
+    try:
+        cap = {k: int(v) for k, v in seq["capacities"].items()}
+        dur = {k: int(v) for k, v in seq["durations"].items()}
+        sch = {k: (int(v[0]), int(v[1])) for k, v in seq["schedule"].items()}
+        arcs = [tuple(x) for x in seq.get("arcs", [])]
+    except (KeyError, TypeError, ValueError) as e:
+        return Verdict(check=name, passed=False, detail=f"malformed: {e}")
+    acts = {a.id: a for a in state.activities}
+    if set(sch) != set(acts) or set(dur) != set(acts):
+        return Verdict(check=name, passed=False, detail="schedule must cover every activity")
+    for a, (s, f) in sch.items():
+        if f - s != dur[a]:
+            return Verdict(check=name, passed=False, detail=f"{a}: {f} - {s} != duration {dur[a]}")
+        r = acts[a].release_day
+        if s < max(r if r is not None else 0, 0):
+            return Verdict(check=name, passed=False, detail=f"{a} starts before its release")
+        w = list(getattr(acts[a], "windows", None) or [])
+        if w and s not in w:
+            return Verdict(check=name, passed=False, detail=f"{a} starts on day {s}, not a booking window")
+    for p in state.precedences:
+        if sch[p.after][0] < sch[p.before][1] + p.lag_days:
+            return Verdict(check=name, passed=False, detail=f"precedence {p.before} -> {p.after} violated")
+    for i, j in arcs:
+        if sch[j][0] < sch[i][1]:
+            return Verdict(check=name, passed=False, detail=f"arc {i} -> {j} not respected by the schedule")
+    use = {a.id: dict(getattr(a, "resources", None) or {}) for a in state.activities}
+    horizon = max([f for _, f in sch.values()] + [0])
+    for r, c in cap.items():
+        for t in range(horizon):
+            u = sum(use[a].get(r, 0) for a, (s, f) in sch.items() if s <= t < f)
+            if u > c:
+                return Verdict(check=name, passed=False, detail=f"{r}: {u} units on day {t} > capacity {c}")
+    succ: dict[str, set] = {a: set() for a in acts}
+    for p in state.precedences:
+        succ[p.before].add(p.after)
+    for i, j in arcs:
+        succ[i].add(j)
+
+    def reach(a: str) -> set:
+        seen, stack = set(), [a]
+        while stack:
+            for b in succ[stack.pop()]:
+                if b not in seen:
+                    seen.add(b)
+                    stack.append(b)
+        return seen
+
+    r_of = {a: reach(a) for a in acts}
+    for i, j in itertools.combinations(sorted(acts), 2):
+        if not any(use[i].get(r, 0) > 0 and use[j].get(r, 0) > 0 for r in cap):
+            continue
+        if j in r_of[i] or i in r_of[j]:
+            continue
+        (si, fi), (sj, fj) = sch[i], sch[j]
+        if not (si < fj and sj < fi) and dur[i] > 0 and dur[j] > 0:
+            return Verdict(check=name, passed=False,
+                           detail=f"{i} and {j} share a resource, are unordered, and did not overlap")
+    return Verdict(check=name, passed=True,
+                   detail=f"P50 schedule within every capacity; {len(arcs)} sequencing arcs make the partial order "
+                          f"resource-feasible for any durations")
