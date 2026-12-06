@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { jobKeys, useSession } from "@/pages/workspace/jobsApi";
-import { useSessionBlock } from "./sessionBlock";
+import { useLoginHint, useSessionBlock } from "./sessionBlock";
 
 function loginError(err: unknown): string {
   if (err instanceof ApiError && err.status === 401)
@@ -24,6 +24,7 @@ export function SessionPanel({ replay }: { replay: boolean }) {
   const id = useId();
   const qc = useQueryClient();
   const blocked = useSessionBlock(replay);
+  const hint = useLoginHint();
   const session = useSession(blocked === null);
   const [token, setToken] = useState("");
   const refresh = () => qc.invalidateQueries({ queryKey: jobKeys.session() });
@@ -88,6 +89,11 @@ export function SessionPanel({ replay }: { replay: boolean }) {
         Paste the token that <code className="font-mono">python -m cpath.cli serve</code> printed in its terminal. It works once, is sent
         only to POST /api/session, and is not stored by this page.
       </p>
+      {hint && (
+        <p className="text-xs text-fg-muted" data-testid="login-hint">
+          {hint}
+        </p>
+      )}
       {login.isError && (
         <div role="alert" className="rounded-md border border-danger/40 bg-danger-soft px-3 py-2 text-xs text-danger">
           {loginError(login.error)}

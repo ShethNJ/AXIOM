@@ -9,7 +9,7 @@ import diagnoseEnv from "./__fixtures__/diagnose_envelope.json";
 import samples from "./__fixtures__/samples.json";
 import preview from "./__fixtures__/preview.json";
 import verify from "./__fixtures__/verify.json";
-import meta from "../workspace/__fixtures__/meta.json";
+import meta from "./__fixtures__/meta.json";
 
 afterEach(() => vi.unstubAllGlobals());
 

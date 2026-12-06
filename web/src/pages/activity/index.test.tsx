@@ -21,7 +21,7 @@ import approveOk from "./__fixtures__/approve_ok.json";
 import approveNoSession from "./__fixtures__/approve_nosession.json";
 import approveBadCsrf from "./__fixtures__/approve_badcsrf.json";
 import approveMismatch from "./__fixtures__/approve_mismatch.json";
-import project from "../evidence/__fixtures__/project.json";
+import project from "./__fixtures__/project.json";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -189,5 +189,59 @@ describe("Activity & Approvals", () => {
     };
     expect(body.kind).toBe("email_received");
     expect(body.payload.document).toEqual(samples.samples[0].document);
+  });
+
+  it("approve with deferred dispatch shows 'approved, waiting to dispatch' and dispatches via the advertised step", async () => {
+    const dispatched = { job_id: J, dispatched: true };
+    const { calls } = mockFetch(
+      routes({
+        "/api/session": authed,
+        "/api/openapi.json": { body: { paths: { "/api/jobs/{job_id}/advance": { post: {} } } } },
+        [`POST /api/jobs/${J}/approve`]: { body: { ...approveOk, event_seq: undefined, dispatch: "pending" } },
+        [`POST /api/jobs/${J}/advance`]: { body: dispatched },
+      }),
+    );
+    const user = userEvent.setup();
+    open();
+    const panel = await screen.findByTestId("approval-panel");
+    await user.type(within(panel).getByLabelText(/Type the first 8 characters/), HASH.slice(0, 8));
+    await waitFor(() => expect(within(panel).getByRole("button", { name: /Approve plan/ })).toBeEnabled());
+    await user.click(within(panel).getByRole("button", { name: /Approve plan/ }));
+    const wait = await within(panel).findByTestId("awaiting-dispatch");
+    expect(wait).toHaveTextContent(/invalidated/);
+    const btn = within(wait).getByRole("button", { name: /Dispatch now \(simulated\)/ });
+    await waitFor(() => expect(btn).toBeEnabled());
+    await user.click(btn);
+    expect(await within(wait).findByTestId("dispatch-result")).toBeInTheDocument();
+    expect(calls.some((c) => c.method === "POST" && c.url === `/api/jobs/${J}/advance`)).toBe(true);
+  });
+
+  it("without a dispatch step in the API the dispatch action is disabled with the reason", async () => {
+    mockFetch(
+      routes({
+        "/api/session": authed,
+        [`/api/jobs/${J}`]: { body: { ...pending, dispatch: "pending" } },
+        "/api/openapi.json": { body: { paths: {} } },
+      }),
+    );
+    open();
+    const wait = await screen.findByTestId("awaiting-dispatch");
+    await waitFor(() => expect(within(wait).getByText(/no dispatch step in its API yet/)).toBeInTheDocument());
+    expect(within(wait).getByRole("button", { name: /Dispatch now/ })).toBeDisabled();
+  });
+
+  it("GET /api/session is the truth: a consumed login token does not hide an active session", async () => {
+    mockFetch(
+      routes({ "/api/meta": { body: { ...meta, human_login_available: false, login_token_consumed: true } }, "/api/session": authed }),
+    );
+    open();
+    expect(await screen.findByTestId("session-active")).toBeInTheDocument();
+  });
+
+  it("a consumed login token is explained next to the login form", async () => {
+    mockFetch(routes({ "/api/meta": { body: { ...meta, login_token_consumed: true } } }));
+    open();
+    expect(await screen.findByTestId("login-hint")).toHaveTextContent(/already been used/);
+    expect(screen.getByLabelText("One-time login token")).toBeEnabled();
   });
 });
