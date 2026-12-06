@@ -70,11 +70,17 @@ Public benchmarks and the custom ConstructionIntervene-Bench will be documented 
 
 ## ConstructionIntervene-Bench (CIB): synthetic, generated
 
-All CIB data is **synthetic**. Every number comes from `gen/generator.py` (`cib-gen-0.2`) and the seeded
-configurations in `gen/configs/dev.yaml` and `gen/configs/heldout.yaml`. No real project, company, person or price
-is used. The generator imports nothing from `cpath`. Ground truth comes only from `gen/`: brute-force enumeration
-(C1, C3), exact enumeration in `gen.oracle` (C4), `gen.expectimax` plus `gen.simulator` (C5), and the independent
-`C6Reference` (C6).
+All CIB data is **synthetic**. Every number comes from `gen/generator.py`, `gen/c8.py` and `gen/c2.py`, and from the
+seeded configurations in `gen/configs/dev.yaml` and `gen/configs/heldout.yaml`. Versions: `cib-gen-0.2` for C1–C5;
+`cib-gen-0.3` for C6, where the gold was fixed (PREREGISTRATION Amendments 2 and 4), and for C8 and C2. No real
+project, company, person or price is used. The generators import nothing from `cpath`. Ground truth comes only from
+`gen/`:
+- C1, C3: brute-force enumeration;
+- C4: exact enumeration in `gen.oracle`;
+- C5: `gen.expectimax` plus `gen.simulator`;
+- C6: the independent `C6Reference`;
+- C8: brute force over verification selections × reading profiles × answers × lever sets in `gen.c8.C8Model`;
+- C2: the generator's hidden draws.
 
 | Track | Dev (committed) | Held-out (sealed, regenerated on demand) |
 | --- | --- | --- |
@@ -82,8 +88,10 @@ is used. The generator imports nothing from `cpath`. Ground truth comes only fro
 | C3 deterministic recovery | 50 | 200 |
 | C4 risk-aware recovery | 50 | 150 |
 | C5 information acquisition | 50 | 150 |
-| C6 execution resilience | 30 streams | 100 streams |
-| C2, C7, C8 | pending | pending |
+| C6 execution resilience | 30 streams | 100 streams (re-sealed for cib-gen-0.3; the cib-gen-0.2 seal is kept) |
+| C8 decision-critical verification | 30 | 150 |
+| C2 contradictory evidence | 30 document sets | 200 document sets |
+| C7 | pending | pending |
 
 Layout: `instances/<track>/<split>/<item>/` holds what a system may read (`docs/*.txt` and `question.txt` for text
 agents; `project.json`, `instance.json`, `program.json` and `stream.json` for structured input).
@@ -91,7 +99,10 @@ agents; `project.json`, `instance.json`, `program.json` and `stream.json` for st
 reads. `manifest_<track>_<split>.json` records seeds, config, case-mix tags and per-file sha256. Held-out
 instances are not committed. Their seals are `bench/construction/data/sealed_manifest_<track>_heldout.json`, and
 the suite refuses to run on held-out data that does not match its seal. The protocol, seeds, hashes and case mix
-are in `bench/PREREGISTRATION.md` (v2, Amendment 1).
+are in `bench/PREREGISTRATION.md` (v2, Amendment 1; C8: Amendment 3; C6 re-seal: Amendment 4; C2: Amendment 5).
+C8 instances add `options.json` (verification options, budget, mandatory facts). C2 instances add `instance.json`
+(aliases and sender roles). Neither contains a hidden value: the true reading probabilities (C8) and the gold
+facts (C2) live only under `answers/`.
 
 Rebuild: `python -m gen.generator --track all --split dev` (committed data) or `--split heldout` (into
 `var/cib_heldout`). Tests: `python -m pytest tests/test_cib.py`.
