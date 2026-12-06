@@ -576,6 +576,19 @@ def verify(run: DemoRun) -> list[tuple[bool, str]]:
              and abs((act - dec["value"]) - (dec.get("saving_vs_act") or 0)) < 0.01,
              "ask: saving = value(act now) - value(decision)")
 
+    ev = run.envelopes.get("evidence")
+    if ev is None:
+        rule(False, "evidence envelope present")
+    else:  # the ambiguous 03/04 date keeps BOTH readings (never silently resolved)
+        amb = [x for x in ev.result.get("ambiguous") or [] if x.get("doc_id") == "D-BUSWAY-02"]
+        rd = sorted(((r["value"].get("date"), r["probability"]) for r in (amb[0]["readings"] if amb else [])),
+                    key=lambda t: -t[1])
+        rule(len(rd) == 2 and abs(sum(p for _, p in rd) - 1) < 1e-9 and rd[0][0] == "2027-03-04"
+             and rd[1][0] == "2027-04-03",
+             f"evidence: '03/04' in D-BUSWAY-02 keeps both readings {rd}")
+        rule(not ev.result.get("conflicts"), f"evidence: {len(ev.result.get('conflicts') or [])} unresolved conflicts "
+                                             "on Alpha == 0")
+
     # --- scene 5 "days, not minutes": stale approval + kill after every step
     loaded = _load_chase(DemoRun(state=st))
     if loaded is None:
