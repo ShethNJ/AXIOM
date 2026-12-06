@@ -1,20 +1,21 @@
-"""V2: decision-aware information acquisition (KICKOFF_v5 section 5), one-step lookahead production policy.
+"""V2: decision-aware information acquisition (KICKOFF_v5 section 5).
 
-At decision day t with belief b the agent compares
-    Q_act(b,t)          = min_A [ c_A(t) + E_b[L | A] ]
-    Q_ask(b,t,q,A0,R)   = C(q) + c_A0(t) + c_R
-                          + E_y[ min_{A ⊇ A0, A ∈ avail(t+τ_q, R)} ( c_{A∖A0}(t+τ_q) + E_{b|y}[L | A] ) ]
-    Q_wait(b,t)         = E_events[ Q_act(b', t+Δ) ]   (explicit scheduled update events only, finite horizon)
+PRODUCTION = the JOINT ENGINE at the bottom of this file (`rank_questions`):
+    Q_act(b,t)          = min_A [ c_A(t+lat) + E_b[L | A] ]
+    Q_ask(b,t,q,A0,R)   = C(q) + c_A0(t+lat) + c_R
+                          + E_y[ min_{A ⊇ A0, A ∈ avail(t+τ_q+lat, R)} ( c_{A∖A0}(t+τ_q+lat) + E_{b|y}[L | A] ) ]
+    Q_wait(b,t)         = E_events[ Q_act(b', t_event) ]  (explicit scheduled update events only, finite horizon)
     net value of q      = Q_act − min_{A0,R} Q_ask(·,q,A0,R)            ("net EVSI"; > 0 ⇒ worth asking)
+The belief b is the joint distribution over every uncertain duration and factor (cpath.engine.stochastic:
+exact enumeration when small, else CRN Monte Carlo); a posterior is the prior reweighted by P(y | scenario).
+lat = approval latency (the ask analyzer uses 1 day; engine default 0 = INTERFACES timing). Two-step lookahead (pairs together and ask -> see -> ask again) is
+reported for <= 3 questions; the recommended decision is one-step.
 
-Belief (documented approximation, "one latent at a time"): the latent of a question is the duration outcome
-of ONE activity (Question.latent). Expectations are EXACT enumerations over that activity's outcomes
-(Duration.outcomes / probs); every other activity stays at its nominal duration. Pairs of questions
-(two-step lookahead, <= 3 questions) enumerate the joint outcomes of their latents the same way.
+REFERENCE PATH (wave 1, `rank_questions_one_latent`): one latent at a time through cpath.engine.stn, kept to
+cross-check the joint engine when a single activity is uncertain (tests/test_voi.py).
 
-Imperfect answers: Question.reliability[i][j] = P(answer j | true outcome i) (INTERFACES.md); posterior by Bayes.
 Loss L = delay_cost_usd_per_day * max(0, finish_day - required_day). Lever prices/validity/reservations/excludes
-follow INTERFACES.md "Levers over time". Reuses cpath.engine.stn (apply_levers, earliest_finish) unchanged.
+follow INTERFACES.md "Levers over time". Reuses cpath.engine.stn and cpath.engine.stochastic unchanged.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ from typing import Iterable, Optional
 
 import numpy as np
 
-from cpath.engine import stn
+from cpath.engine import stn, stochastic
 from cpath.schemas import ContactPolicy, Lever, ProjectState, Question
 
 MAX_LEVERS = 8          # relevant levers enumerated exactly (2^8 subsets); more are truncated (stated in assumptions)
@@ -355,14 +356,15 @@ def q_wait(ctx: Ctx, events: list[dict], horizon: int) -> dict:
             "events_ignored_outside_horizon": [e["name"] for e in ignored]}
 
 
-# --------------------------------------------------------------------------- public API
+# --------------------------------------------------------------------------- reference path (wave 1)
 
 
-def rank_questions(state: ProjectState, milestone: str, delay_cost_usd_per_day: float, today: Optional[int] = None,
-                   required_day: Optional[int] = None, max_usd: Optional[float] = None,
+def rank_questions_one_latent(state: ProjectState, milestone: str, delay_cost_usd_per_day: float,
+                   today: Optional[int] = None, required_day: Optional[int] = None, max_usd: Optional[float] = None,
                    events: Optional[list[dict]] = None, horizon: Optional[int] = None,
                    two_step: bool = True) -> dict:
-    """Act / ask / reserve+ask / wait comparison and the ranked questions (INTERFACES.md: cpath.engine.voi)."""
+    """REFERENCE PATH (wave 1): one latent at a time via cpath.engine.stn, no approval latency or horizon.
+    Kept to cross-check the joint engine when only one activity is uncertain (tests/test_voi.py)."""
     m = state.milestone(milestone)
     t = state.today if today is None else today
     req = m.required_day if required_day is None else required_day
@@ -563,3 +565,546 @@ def chase_report(state: ProjectState, ranking: dict, policy: ContactPolicy, toda
         "note": ("Your instruction was followed exactly; voi_positive_only is a recommendation for next time."
                  if policy.rule == "all_overdue" else "Contacts follow your stated policy."),
     }
+
+
+# =========================================================================== JOINT ENGINE (wave 2, production)
+#
+# Belief = JOINT distribution over every uncertain duration and every shared factor (cpath.engine.stochastic):
+# exact enumeration (stochastic.enumerate_exact) when the joint scenario count is <= EXACT_CAP, otherwise the
+# common-random-number Monte Carlo sampler with equal weights. A finish tensor F[A, s] is computed once for
+# every lever subset A; any posterior after answers y is the prior weight vector times P(y | scenario)
+# (Question.reliability over the asked activity's outcome index), so no re-solving is needed.
+#
+# Decision epochs (E3): the agent decides on day t; every purchase or reservation executes after the approval
+# latency (t + lat); a question asked on day t is answered on day t + delay. Decisions are allowed up to the
+# horizon day; after it the plan is locked and the terminal loss E[L | bought] is paid. Committed levers are
+# sunk (applied, never re-charged); the budget is the remaining budget and binds along every branch.
+
+EXACT_CAP = 20000
+MAX_TENSOR = 4_000_000  # lever subsets x scenarios kept in memory
+MC_SIZES = (4000, 16000, 32000)
+MIN_ESS = 500
+MIN_BRANCH_P = 0.01
+
+JOINT_ASSUMPTIONS = [
+    "Joint belief over every uncertain duration and shared factor (exact enumeration when small, otherwise "
+    "Monte Carlo with common random numbers); a posterior is the prior reweighted by P(answer | scenario).",
+    "A question reveals its activity's own outcome (before any factor shift), through its reliability matrix.",
+    "One-step lookahead in production: after the answer the best lever set is bought (two-step values are "
+    "reported separately for <= 3 questions).",
+    "A lever's effect does not depend on the day it is bought, only its price and availability do.",
+    "Every purchase and reservation executes after the approval latency; questions are sent without it.",
+    "Waiting is only valued for explicit scheduled update events inside the finite horizon; never indefinitely.",
+    "Loss = delay cost per day x days late at the milestone; spend and loss are in the same US dollars.",
+    "Committing a lever before an answer is only considered when it would expire or get dearer before the answer "
+    "can act on it (otherwise deferring it is never worse), and likewise for reservations.",
+]
+
+
+def _submasks(m: int):
+    """Every submask of bit mask m (including 0 and m)."""
+    sub = m
+    while True:
+        yield sub
+        if sub == 0:
+            return
+        sub = (sub - 1) & m
+
+
+def outcome_index(state: ProjectState, draws, activity_id: str) -> np.ndarray:
+    """Per scenario: index of `activity_id`'s own outcome (factor shifts removed)."""
+    a = state.activity(activity_id)
+    if not a.duration.outcomes:
+        raise ValueError(f"{activity_id} has no duration outcomes: a question about it cannot be valued")
+    net_ids = [x.id for x in state.activities]
+    j = net_ids.index(activity_id)
+    val = draws.base[:, j].astype(np.int64).copy()
+    for f in stochastic.factor_facts(state):
+        if activity_id in f["shift"] and f["name"] in draws.factors_active:
+            val -= draws.factors_active[f["name"]].astype(np.int64) * int(f["shift"][activity_id])
+    lookup = {}
+    for i, o in enumerate(a.duration.outcomes):
+        lookup.setdefault(int(o), i)
+    try:
+        return np.array([lookup[int(v)] for v in val], dtype=np.int64)
+    except KeyError as e:  # pragma: no cover - would mean the sampler and the outcomes disagree
+        raise ValueError(f"{activity_id}: sampled duration {e} is not one of its outcomes") from None
+
+
+@dataclass
+class Joint:
+    state: ProjectState
+    milestone_id: str
+    activity: str
+    required_day: int
+    usd_per_day: float
+    today: int
+    levers: list[Lever]
+    committed: list[str]
+    latency: int
+    horizon_day: int
+    budget: Optional[float]           # remaining budget for this decision (None = no limit)
+    draws: object = None
+    p: np.ndarray = None
+    method: str = ""
+
+    def __post_init__(self) -> None:
+        n = len(self.levers)
+        self.nA = 1 << n
+        idx = {lv.id: i for i, lv in enumerate(self.levers)}
+        excl = [0] * n
+        for i, lv in enumerate(self.levers):
+            for x in lv.excludes:
+                if x in idx:
+                    excl[i] |= 1 << idx[x]
+                    excl[idx[x]] |= 1 << i
+        self.compat = np.array([all(not (A >> i & 1) or not (A & excl[i]) for i in range(n))
+                                for A in range(self.nA)], dtype=bool)
+        self.bits = np.arange(self.nA)
+        self._cost: dict[int, np.ndarray] = {}
+        net = stochastic._net(self.state)
+        fixed = [self.state.lever(x) for x in self.committed]
+        L = np.empty((self.nA, self.draws.n), dtype=float)
+        for A in range(self.nA):
+            fin, _ = stochastic.finish_days(self.state, self.draws.base, fixed + [self.levers[i] for i in range(n)
+                                                                                if A >> i & 1], net)
+            L[A] = self.usd_per_day * np.maximum(0, fin[self.milestone_id] - self.required_day)
+        self.L = L  # L[A, s]: delay loss of lever subset A in scenario s
+        self._lik: dict = {}
+
+    # ------------------------------------------------------------------ helpers
+    def ids(self, A: int) -> list[str]:
+        return [lv.id for i, lv in enumerate(self.levers) if A >> i & 1]
+
+    def cost(self, day: int) -> np.ndarray:
+        if day not in self._cost:
+            pr = [price(lv, day) for lv in self.levers]
+            self._cost[day] = np.array([sum(pr[i] for i in range(len(pr)) if A >> i & 1) for A in range(self.nA)],
+                                       dtype=float)
+        return self._cost[day]
+
+    def open_bits(self, day: int, holds: tuple = ()) -> int:
+        held = dict(holds)
+        return sum(1 << i for i, lv in enumerate(self.levers) if buyable(lv, day) or held.get(i, -1) >= day)
+
+    def lik(self, latent: str, rel: Optional[list[list[float]]], key: str) -> np.ndarray:
+        """lik[y, s] = P(answer y | scenario s)."""
+        if key not in self._lik:
+            oi = outcome_index(self.state, self.draws, latent)
+            n_out = len(self.state.activity(latent).duration.outcomes)
+            R = np.eye(n_out) if rel is None else np.array(rel, dtype=float)
+            if R.shape[0] != n_out or np.any(R < 0) or np.any(np.abs(R.sum(axis=1) - 1.0) > 1e-6):
+                raise ValueError(f"{key}: reliability must be {n_out} rows of probabilities summing to 1")
+            self._lik[key] = R[oi].T.copy()
+        return self._lik[key]
+
+    # ------------------------------------------------------------------ values (unnormalised: weight mass W)
+    def act(self, t: int, bought: int, holds: tuple, W: np.ndarray, spent: float) -> tuple[float, int]:
+        P = float(W.sum())
+        LW = self.L @ W
+        if t > self.horizon_day:
+            return float(LW[bought]), bought
+        te = t + self.latency
+        c = self.cost(te)
+        rest = c - c[bought]
+        allowed = bought | self.open_bits(te, holds)
+        mask = self.compat & ((self.bits & bought) == bought) & ((self.bits & ~allowed) == 0)
+        if self.budget is not None:
+            mask &= spent + rest <= self.budget + EPS
+        tot = np.where(mask, P * rest + LW, np.inf)
+        A = int(np.argmin(tot))
+        return float(tot[A]), A
+
+    def ask_options(self, q, t: int, bought: int, holds: tuple):
+        """(A0, R) candidates for asking q on day t: commit/reserve only what would otherwise be lost."""
+        te = t + self.latency
+        t_ans = t + q.delay_days
+        tb = t_ans + self.latency  # earliest execution after the answer
+        now_open = self.open_bits(te, holds) & ~bought
+        held = dict(holds)
+        perish = 0
+        reservable = 0
+        for i, lv in enumerate(self.levers):
+            if not (now_open >> i & 1):
+                continue
+            later_open = (buyable(lv, tb) or held.get(i, -1) >= tb) and t_ans <= self.horizon_day
+            if not later_open or price(lv, tb) > price(lv, te) + EPS:
+                perish |= 1 << i
+            if (lv.reservation is not None and i not in held and buyable(lv, te) and not buyable(lv, tb)
+                    and te + lv.reservation.hold_days >= tb and t_ans <= self.horizon_day):
+                reservable |= 1 << i
+        for A0 in _submasks(perish):
+            if not self.compat[A0 | bought]:
+                continue
+            for R in _submasks(reservable & ~A0):
+                yield A0, R
+
+    def ask(self, q, t: int, bought: int, holds: tuple, W: np.ndarray, spent: float, qs_left: tuple, depth: int,
+            A0: int, R: int, record: bool = False):
+        te = t + self.latency
+        c = self.cost(te)
+        res_cost = sum(self.levers[i].reservation.cost_usd for i in range(len(self.levers)) if R >> i & 1)
+        now = q.cost_usd + float(c[bought | A0] - c[bought]) + res_cost
+        spent2 = spent + now
+        if self.budget is not None and spent2 > self.budget + EPS:
+            return None
+        hd = dict(holds)
+        hd.update({i: te + self.levers[i].reservation.hold_days for i in range(len(self.levers)) if R >> i & 1})
+        holds2 = tuple(sorted(hd.items()))
+        lik = self.lik(q.latent, q.reliability, q.id)
+        total = float(W.sum()) * now
+        branches = []
+        rest_qs = tuple(x for x in qs_left if x.id != q.id)
+        for y in range(lik.shape[0]):
+            Wy = W * lik[y]
+            if Wy.sum() <= 1e-15:
+                continue
+            v, plan = self.value(t + q.delay_days, bought | A0, holds2, Wy, spent2, rest_qs, depth - 1)
+            total += v
+            if record:
+                branches.append((y, float(Wy.sum()), plan, Wy))
+        return total, branches
+
+    def value(self, t: int, bought: int, holds: tuple, W: np.ndarray, spent: float, qs_left: tuple, depth: int):
+        """min(act, ask any remaining question) with `depth` more questions allowed. Returns (value, plan)."""
+        v, A = self.act(t, bought, holds, W, spent)
+        best = (v, {"act": A})
+        if depth > 0 and t <= self.horizon_day:
+            for q in qs_left:
+                for A0, R in self.ask_options(q, t, bought, holds):
+                    r = self.ask(q, t, bought, holds, W, spent, qs_left, depth, A0, R)
+                    if r is not None and r[0] < best[0] - EPS:
+                        best = (r[0], {"ask": q.id, "A0": A0, "R": R})
+        return best
+
+
+def make_joint(state: ProjectState, milestone: str, usd_per_day: float, today: int, required_day: int,
+               levers: list[Lever], committed: list[str], latency: int, horizon_day: int, budget: Optional[float],
+               n_mc: Optional[int] = None, seed: int = 0) -> Joint:
+    m = state.milestone(milestone)
+    draws = None if n_mc else stochastic.enumerate_exact(state, cap=EXACT_CAP)
+    if draws is not None:
+        p, method = draws.weights, "exact enumeration"
+    else:
+        n = n_mc or MC_SIZES[0]
+        draws = stochastic.draw(state, n, seed)
+        p, method = np.full(n, 1.0 / n), f"monte carlo (n={n}, seed={seed}, common random numbers)"
+    cap = int(max(4, min(10, np.floor(np.log2(MAX_TENSOR / max(1, draws.n))))))
+    if len(levers) > cap:
+        levers = sorted(levers, key=lambda lv: (price(lv, today), lv.id))[:cap]
+    return Joint(state, m.id, m.activity, required_day, float(usd_per_day), today, levers, committed, latency,
+                 horizon_day, budget, draws=draws, p=np.asarray(p, dtype=float), method=method)
+
+
+def _ess(W: np.ndarray) -> float:
+    s2 = float((W ** 2).sum())
+    return float(W.sum()) ** 2 / s2 if s2 > 0 else 0.0
+
+
+def _answer_text(state: ProjectState, q: Question, y: int) -> str:
+    outs = state.activity(q.latent).duration.outcomes
+    return f"answer says {q.latent} {outs[y]} d"
+
+
+def _latent_float(state: ProjectState, latent: str, lever_ids: list[str], committed: list[str]) -> Optional[int]:
+    """Worst-case total float of the latent activity with the given levers: every uncertain activity at its longest
+    outcome and every factor active. Durations only lengthen, so this is a lower bound over all scenarios."""
+    try:
+        s = state.model_copy(deep=True)
+        acts = {a.id: a for a in s.activities}
+        for a in s.activities:
+            if a.duration.outcomes:
+                a.duration.nominal_days = max(a.duration.outcomes)
+        for f in stochastic.factor_facts(s):
+            for aid, add in f["shift"].items():
+                acts[aid].duration.nominal_days += int(add)
+        sched = stn.compute_schedule(stn.apply_levers(s, list(committed) + list(lever_ids)))
+        return int(sched.total_float[latent])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _joint_question(J: Joint, q: Question, t: int, committed_bits: int) -> dict:
+    """One-step values for question q under the joint belief."""
+    W = J.p
+    act_v, act_A = J.act(t, 0, (), W, 0.0)
+    rows = []
+    for A0, R in J.ask_options(q, t, 0, ()):
+        r = J.ask(q, t, 0, (), W, 0.0, (q,), 1, A0, R, record=True)
+        if r is not None:
+            rows.append((r[0], bin(R).count("1"), bin(A0).count("1"), A0, R, r[1]))
+    rows.sort(key=lambda x: (round(x[0], 6), x[1], x[2]))
+    best = rows[0] if rows else None
+    alone = next((x for x in rows if x[3] == 0 and x[4] == 0), None)
+    no_r = [x for x in rows if x[4] == 0]
+    best_no_r = no_r[0] if no_r else None
+    # value if the answer were free and instant
+    lik = J.lik(q.latent, q.reliability, q.id)
+    inst = sum(J.act(t, 0, (), W * lik[y], 0.0)[0] for y in range(lik.shape[0]))
+    per_res = {}
+    for i, lv in enumerate(J.levers):
+        with_r = [x for x in rows if x[4] >> i & 1]
+        if with_r and best_no_r is not None:
+            per_res[lv.id] = best_no_r[0] - min(x[0] for x in with_r)
+    policy, ess = [], []
+    if best is not None:
+        for y, py, plan, Wy in best[5]:
+            ess.append((py, _ess(Wy)))
+            policy.append({"answer": _answer_text(J.state, q, y), "p_answer": round(py, 6),
+                           "then_buy": [x for x in J.ids(plan["act"]) if x not in J.ids(best[3])]})
+    net = act_v - best[0] if best else -q.cost_usd
+    return {"Q_act": act_v, "act_A": act_A, "nothing": float(J.L[0] @ W), "best": best, "alone": alone,
+            "best_no_r": best_no_r, "value_instant": act_v - inst, "net": net,
+            "gross": (act_v - (best[0] - q.cost_usd)) if best else 0.0, "reservation_value": per_res,
+            "policy": policy, "answer_day": t + q.delay_days, "ess": ess}
+
+
+def _joint_reason(J: Joint, q: Question, ev: dict, committed: list[str]) -> tuple[str, float, str]:
+    if ev["value_instant"] <= EPS:
+        fl = _latent_float(J.state, q.latent, J.ids(ev["act_A"]), committed)
+        if fl is not None and fl >= 0:
+            return ("no_flip", float(fl),
+                    f"Even in the worst case (every duration at its longest, every factor active) {q.latent} keeps "
+                    f"{fl} days of float with the best lever set "
+                    f"({', '.join(J.ids(ev['act_A'])) or 'none'}), so no answer changes it "
+                    f"(value even if free and instant: $0).")
+        return ("no_flip", 0.0, "No answer changes the best lever set (value even if free and instant: $0).")
+    if ev["gross"] <= EPS:
+        tb = ev["answer_day"] + J.latency
+        exp = [lv for lv in J.levers if lv.valid_until_day is not None and lv.valid_until_day < tb]
+        last = max((lv.valid_until_day for lv in exp), default=None)
+        return ("too_late", float(ev["answer_day"]),
+                f"The answer arrives on day {ev['answer_day']} (purchase executes day {tb}), after the levers it "
+                f"could change expire" + (f" (last on day {last})" if last is not None else "")
+                + "; no reservation is worth buying.")
+    return ("costs_more", float(q.cost_usd),
+            f"Asking costs ${q.cost_usd:,.0f} but can save at most ${ev['gross']:,.0f}.")
+
+
+def rank_questions(state: ProjectState, milestone: str, delay_cost_usd_per_day: float, today: Optional[int] = None,
+                   required_day: Optional[int] = None, max_usd: Optional[float] = None,
+                   events: Optional[list[dict]] = None, horizon: Optional[int] = None, two_step: bool = True,
+                   approval_latency_days: int = 0, committed: Iterable[str] = (), spent_usd: float = 0.0,
+                   n_mc: Optional[int] = None, seed: int = 0) -> dict:
+    """Act / ask / reserve+ask / wait under the JOINT belief (INTERFACES.md: cpath.engine.voi).
+
+    horizon: last decision day (absolute; default max(required_day, today)). committed: lever ids already bought
+    (sunk). spent_usd: already spent against the Budget max_usd (the remaining budget binds every branch).
+    approval_latency_days: added to every purchase and reservation (engine default 0 = INTERFACES timing,
+    as in gen.expectimax; the ask analyzer passes APPROVAL_LATENCY_DAYS = 1). n_mc forces Monte Carlo."""
+    m = state.milestone(milestone)
+    t = state.today if today is None else today
+    req = m.required_day if required_day is None else required_day
+    hz = max(req, t) if horizon is None else horizon
+    committed = list(committed)
+    cset = set(committed)
+    blocked = {x for c in committed for x in state.lever(c).excludes} | \
+              {lv.id for lv in state.levers if cset & set(lv.excludes)}
+    rel = [lv for lv in relevant_levers(state, m.activity) if lv.id not in cset and lv.id not in blocked]
+    budget = None if max_usd is None else max_usd - spent_usd
+    probs = stochastic.unsupported(state)
+    if probs:
+        raise ValueError("unsupported model: " + "; ".join(probs))
+
+    # belief: exact if small, else Monte Carlo grown until every likely answer branch keeps ESS >= MIN_ESS
+    sizes = [None] if (n_mc is None and stochastic.scenario_count(state) <= EXACT_CAP) else \
+        ([n_mc] if n_mc else list(MC_SIZES))
+    for n in sizes:
+        J = make_joint(state, m.id, delay_cost_usd_per_day, t, req, rel, committed, approval_latency_days, hz,
+                       budget, n_mc=n, seed=seed)
+        evals, bad = {}, []
+        for q in state.questions:
+            try:
+                evals[q.id] = _joint_question(J, q, t, 0)
+            except ValueError as e:
+                bad.append((q.id, str(e)))
+        low = [] if J.draws.exact else [(qid, e) for qid, ev in evals.items() for py, e in ev["ess"]
+                                        if py >= MIN_BRANCH_P and e < MIN_ESS]
+        if not low:
+            break
+    truncated = [lv.id for lv in rel if lv not in J.levers]
+    rel = J.levers
+    assumptions = list(JOINT_ASSUMPTIONS)
+    assumptions.append(f"Belief: {J.method} over {J.draws.n} scenarios.")
+    if truncated:
+        assumptions.append(f"Only the {len(rel)} cheapest relevant levers were enumerated; ignored: {truncated}.")
+    if budget is not None:
+        assumptions.append(f"Remaining budget ${budget:,.0f} binds every branch (question + reservations + levers).")
+    if committed:
+        assumptions.append(f"Committed levers {committed} are sunk: applied, never charged again.")
+    if approval_latency_days:
+        assumptions.append(f"Approval latency: {approval_latency_days} day(s) before any purchase or hold executes.")
+
+    asks, dont_chase = [], []
+    for qid, err in bad:
+        dont_chase.append({"question_id": qid, "reason": "unsupported", "number": None, "detail": err})
+    for q in state.questions:
+        if q.id not in evals:
+            continue
+        ev = evals[q.id]
+        best = ev["best"]
+        row = {
+            "question_id": q.id, "latent": q.latent, "owner_role": q.owner_role, "cost_usd": q.cost_usd,
+            "delay_days": q.delay_days, "answer_day": ev["answer_day"],
+            "reliability": "perfect" if q.reliability is None else "imperfect",
+            "Q_act": _r2(ev["Q_act"]), "nothing": _r2(ev["nothing"]),
+            "Q_ask": _r2(best[0]) if best else None,
+            "ask_alone": _r2(ev["alone"][0]) if ev["alone"] else None,
+            "best_ask_without_reservation": _r2(ev["best_no_r"][0]) if ev["best_no_r"] else None,
+            "net_value": _r2(ev["net"]), "gross_value": _r2(ev["gross"]),
+            "value_if_free_and_instant": _r2(ev["value_instant"]),
+            "commit_now": J.ids(best[3]) if best else [], "reserve": J.ids(best[4]) if best else [],
+            "reservation_cost_usd": _r2(sum(J.levers[i].reservation.cost_usd for i in range(len(J.levers))
+                                            if best[4] >> i & 1)) if best else 0.0,
+            "then": ev["policy"],
+            "min_branch_ess": None if J.draws.exact else _r2(min((e for _, e in ev["ess"]), default=0.0)),
+        }
+        asks.append(row)
+        if ev["net"] <= EPS:
+            code, number, detail = _joint_reason(J, q, ev, committed)
+            dont_chase.append({"question_id": q.id, "reason": code, "number": number, "detail": detail})
+            row["dont_chase"] = code
+    asks.sort(key=lambda r: (-(r["net_value"] or 0), r["question_id"]))
+    for i, r in enumerate(asks, 1):
+        r["rank"] = i
+
+    act_v, act_A = J.act(t, 0, (), J.p, 0.0)
+    act = {"value": _r2(act_v), "lever_ids": J.ids(act_A), "nothing": _r2(float(J.L[0] @ J.p)),
+           "latent": "joint"}
+
+    # wait: explicit scheduled update events inside the horizon (one step: act after the update)
+    evs = scheduled_updates(state) + list(events or [])
+    inside = sorted([e for e in evs if t < e["day"] <= hz], key=lambda e: e["day"])
+    wbest = None
+    for e in inside:
+        try:
+            lik = J.lik(e["latent"], e.get("reliability"), f"event:{e['name']}:{e['day']}")
+        except ValueError:
+            continue
+        v = sum(J.act(e["day"], 0, (), J.p * lik[y], 0.0)[0] for y in range(lik.shape[0]))
+        cand = {"value": _r2(v), "event": e["name"], "day": e["day"], "latent": e["latent"],
+                "Q_act": _r2(act_v), "net_value": _r2(act_v - v), "fact_id": e.get("fact_id")}
+        if wbest is None or cand["net_value"] > wbest["net_value"]:
+            wbest = cand
+    wait = {"best": wbest, "horizon_day": hz, "events_considered": len(inside),
+            "events_ignored_outside_horizon": [e["name"] for e in evs if e not in inside]}
+
+    top = asks[0] if asks else None
+    best_ask = top if (top is not None and (top["net_value"] or 0) > EPS) else None
+    wait_net = (wbest or {}).get("net_value") or 0.0
+    if best_ask is None and wait_net <= EPS:
+        decision = {"choice": "act now", "lever_ids_now": act["lever_ids"], "value": act["value"],
+                    "saving_vs_act": 0.0, "question_id": None, "reserve": []}
+    elif wait_net > EPS and (best_ask is None or wait_net >= best_ask["net_value"]):
+        decision = {"choice": "wait", "lever_ids_now": [], "value": wbest["value"], "saving_vs_act": wait_net,
+                    "question_id": None, "reserve": [], "until_day": wbest["day"], "event": wbest["event"]}
+    else:
+        decision = {"choice": "reserve+ask" if best_ask["reserve"] else "ask",
+                    "lever_ids_now": best_ask["commit_now"], "value": best_ask["Q_ask"],
+                    "saving_vs_act": best_ask["net_value"], "question_id": best_ask["question_id"],
+                    "reserve": best_ask["reserve"]}
+    decision["executes_day"] = t + approval_latency_days if (decision["lever_ids_now"] or decision["reserve"]) else None
+
+    comparison = [{"option": "act now", "detail": " + ".join(act["lever_ids"]) or "do nothing", "value": act["value"]},
+                  {"option": "do nothing", "detail": "accept the expected delay loss", "value": act["nothing"]}]
+    if top is not None:
+        comparison.append({"option": "ask", "detail": f"{top['question_id']}, then decide", "value": top["ask_alone"]})
+        if top["commit_now"] and not top["reserve"]:
+            comparison.append({"option": "ask + commit now", "detail": " + ".join(top["commit_now"]),
+                               "value": top["best_ask_without_reservation"]})
+        if top["reserve"]:
+            comparison.append({"option": "reserve+ask", "detail": "hold " + " + ".join(top["reserve"]),
+                               "value": top["Q_ask"]})
+    if wbest is not None:
+        comparison.append({"option": "wait", "detail": f"until day {wbest['day']} ({wbest['event']})",
+                           "value": wbest["value"]})
+    for c in comparison:
+        if decision["choice"] == "ask" and decision["lever_ids_now"]:
+            c["chosen"] = c["option"] == "ask + commit now"
+        else:
+            c["chosen"] = c["option"] == decision["choice"]
+
+    expiring = []
+    for lv in state.levers:
+        if lv.valid_until_day is None or lv.valid_until_day < t:
+            continue
+        vals = [evals[q]["reservation_value"][lv.id] for q in evals if lv.id in evals[q]["reservation_value"]]
+        expiring.append({"lever_id": lv.id, "name": lv.name, "valid_until_day": lv.valid_until_day,
+                         "days_left": lv.valid_until_day - t, "price_now": _r2(price(lv, t + approval_latency_days)),
+                         "reservation_cost_usd": _r2(lv.reservation.cost_usd) if lv.reservation else None,
+                         "hold_days": lv.reservation.hold_days if lv.reservation else None,
+                         "reservation_value_usd": _r2(max(vals)) if vals else None,
+                         "reserve_recommended": lv.id in decision.get("reserve", [])})
+
+    # E2: two-step lookahead for <= 3 questions: pairs asked together, and sequential ask -> see -> ask again
+    pairs, sequential, two_step_value = [], [], None
+    usable = [q for q in state.questions if q.id in evals]
+    if two_step and 2 <= len(usable) <= 3:
+        for q1, q2 in combinations(usable, 2):
+            pairs.append(_pair_together(J, q1, q2, t, act_v, evals))
+        for q1 in usable:
+            for q2 in usable:
+                if q1.id == q2.id:
+                    continue
+                v = _sequential(J, q1, q2, t)
+                if v is not None:
+                    sequential.append({"first": q1.id, "then_maybe": q2.id, "value": _r2(v),
+                                       "net_value": _r2(act_v - v),
+                                       "beats_first_question_alone": bool(v < (evals[q1.id]["best"][0] if evals[q1.id]["best"]
+                                                                   else np.inf) - EPS)})
+        v2, plan2 = J.value(t, 0, (), J.p, 0.0, tuple(usable), 2)
+        two_step_value = {"value": _r2(v2), "net_value": _r2(act_v - v2),
+                          "first_action": ({"ask": plan2["ask"], "commit_now": J.ids(plan2["A0"]),
+                                            "reserve": J.ids(plan2["R"])} if "ask" in plan2
+                                           else {"act": J.ids(plan2["act"])})}
+
+    best_plan = None
+    if decision["lever_ids_now"]:
+        s = stn.apply_levers(state, committed + decision["lever_ids_now"])
+        best_plan = {"lever_ids": decision["lever_ids_now"],
+                     "cost_usd": _r2(sum(price(state.lever(x), t + approval_latency_days)
+                                         for x in decision["lever_ids_now"])),
+                     "new_earliest_day": stn.earliest_finish(s, m.activity)}
+
+    return {
+        "milestone_id": m.id, "milestone": m.id, "required_day": req, "today": t,
+        "delay_cost_usd_per_day": float(delay_cost_usd_per_day), "budget_usd": max_usd,
+        "remaining_budget_usd": budget, "spent_usd": spent_usd, "committed": committed,
+        "approval_latency_days": approval_latency_days, "horizon_day": hz,
+        "belief": {"method": J.method, "scenarios": J.draws.n, "exact": bool(J.draws.exact),
+                   "low_ess": [{"question_id": q, "ess": _r2(e)} for q, e in low]},
+        "act": act, "ask": asks, "wait": wait, "decision": decision,
+        "dont_chase": dont_chase, "comparison": comparison, "expiring": expiring, "pairs": pairs,
+        "sequential": sequential, "two_step": two_step_value,
+        "best_plan": best_plan, "levers_considered": [lv.id for lv in rel], "assumptions": assumptions,
+    }
+
+
+def _pair_together(J: Joint, q1: Question, q2: Question, t: int, act_v: float, evals: dict) -> dict:
+    """Both asked on day t; the decision waits for the later answer (A0/R options as for a single question)."""
+    later = q1 if q1.delay_days >= q2.delay_days else q2
+    pseudo = Question(id=f"{q1.id}+{q2.id}", latent=later.latent, cost_usd=q1.cost_usd + q2.cost_usd,
+                      delay_days=later.delay_days, owner_role="")
+    l1 = J.lik(q1.latent, q1.reliability, q1.id)
+    l2 = J.lik(q2.latent, q2.reliability, q2.id)
+    joint = np.einsum("as,bs->abs", l1, l2).reshape(-1, l1.shape[1])
+    J._lik[pseudo.id] = joint
+    best = None
+    for A0, R in J.ask_options(pseudo, t, 0, ()):
+        r = J.ask(pseudo, t, 0, (), J.p, 0.0, (pseudo,), 1, A0, R)
+        if r is not None and (best is None or r[0] < best - EPS):
+            best = r[0]
+    single = max(evals[q1.id]["net"], evals[q2.id]["net"])
+    net = act_v - best if best is not None else None
+    return {"question_ids": [q1.id, q2.id], "Q_act": _r2(act_v), "Q_ask": _r2(best), "net_value": _r2(net),
+            "complementary": bool(net is not None and net > single + EPS)}
+
+
+def _sequential(J: Joint, q1: Question, q2: Question, t: int) -> Optional[float]:
+    """Ask q1 (best A0/R), see the answer, then either act or ask q2 (best A0/R) and act after its answer."""
+    best = None
+    for A0, R in J.ask_options(q1, t, 0, ()):
+        r = J.ask(q1, t, 0, (), J.p, 0.0, (q1, q2), 2, A0, R)
+        if r is not None and (best is None or r[0] < best - EPS):
+            best = r[0]
+    return best
