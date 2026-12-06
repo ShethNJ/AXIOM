@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 /** A statistical term with a keyboard-reachable explanation (page-local until the shell's glossary lands). */
-export function Term({ children, explain }: { children: ReactNode; explain: ReactNode }) {
+export function Explain({ children, explain }: { children: ReactNode; explain: ReactNode }) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>

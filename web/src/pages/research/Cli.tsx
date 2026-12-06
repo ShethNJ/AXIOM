@@ -7,7 +7,8 @@ import { CiChart } from "./CiChart";
 import { Markdown } from "./Markdown";
 import { CLI_KNOWN, POSTHOC_KEY, cliRows, mdSections, mdTables, plannedWithoutRows, type BenchmarksOut, type CliRow } from "./parse";
 import { EXPLAIN } from "./explain";
-import { Term } from "./Term";
+import { Term } from "@/components/Term";
+import { Explain } from "./Term";
 
 function Pct({ v, source }: { v: number | undefined; source: string }) {
   return (
@@ -45,11 +46,11 @@ function SuiteTable({ suite, rows }: { suite: string; rows: CliRow[] }) {
               official: <code className="font-mono">pct</code>
             </th>
             <th scope="col">
-              <Term explain={EXPLAIN.wilson}>wilson95</Term>
+              <Term id="wilson">wilson95</Term>
             </th>
             {anyPosthoc && (
               <th scope="col">
-                <Term explain={EXPLAIN.posthoc}>post hoc</Term>: <code className="font-mono">{POSTHOC_KEY}</code>
+                <Explain explain={EXPLAIN.posthoc}>post hoc</Explain>: <code className="font-mono">{POSTHOC_KEY}</code>
               </th>
             )}
             <th scope="col">file</th>

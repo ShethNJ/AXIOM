@@ -1,5 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { KeyRound, Loader2, LogOut, ShieldAlert, ShieldCheck } from "lucide-react";
+import {
+  KeyRound,
+  Loader2,
+  LogOut,
+  ShieldAlert,
+  ShieldCheck,
+} from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { ApiError, humanSession } from "@/api/client";
 import { ErrorState, LoadingState } from "@/components/states";
@@ -28,8 +34,14 @@ export function SessionPanel({ replay }: { replay: boolean }) {
   const session = useSession(blocked === null);
   const [token, setToken] = useState("");
   const refresh = () => qc.invalidateQueries({ queryKey: jobKeys.session() });
-  const login = useMutation({ mutationFn: (t: string) => humanSession.login(t), onSettled: refresh });
-  const logout = useMutation({ mutationFn: () => humanSession.logout(), onSettled: refresh });
+  const login = useMutation({
+    mutationFn: (t: string) => humanSession.login(t),
+    onSettled: refresh,
+  });
+  const logout = useMutation({
+    mutationFn: () => humanSession.logout(),
+    onSettled: refresh,
+  });
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -38,28 +50,51 @@ export function SessionPanel({ replay }: { replay: boolean }) {
     if (t) login.mutate(t);
   };
 
-  if (blocked === undefined) return <LoadingState label="Checking backend mode" rows={1} />;
+  if (blocked === undefined)
+    return <LoadingState label="Checking backend mode" rows={1} />;
   if (blocked) {
     return (
       <div
         className="flex items-start gap-2 rounded-md border border-border-strong bg-surface-2 px-3 py-2 text-sm"
         data-testid="session-blocked"
       >
-        <ShieldAlert className="mt-0.5 size-4 shrink-0 text-fg-muted" aria-hidden />
+        <ShieldAlert
+          className="mt-0.5 size-4 shrink-0 text-fg-muted"
+          aria-hidden
+        />
         <p>{blocked}</p>
       </div>
     );
   }
-  if (session.isLoading) return <LoadingState label="Checking human session" rows={1} />;
-  if (session.isError) return <ErrorState error={session.error} onRetry={() => void session.refetch()} />;
+  if (session.isLoading)
+    return <LoadingState label="Checking human session" rows={1} />;
+  if (session.isError)
+    return (
+      <ErrorState
+        error={session.error}
+        onRetry={() => void session.refetch()}
+      />
+    );
   if (session.data?.authenticated) {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-2" data-testid="session-active">
+      <div
+        className="flex flex-wrap items-center justify-between gap-2"
+        data-testid="session-active"
+      >
         <div className="flex items-center gap-2 text-sm">
           <ShieldCheck className="size-4 text-success" aria-hidden />
-          <span>Human session active (HttpOnly cookie). You can approve pending plans below.</span>
+          <span>
+            Human session active (HttpOnly cookie). You can approve pending
+            plans below.
+          </span>
         </div>
-        <Button type="button" variant="outline" size="sm" onClick={() => logout.mutate()} disabled={logout.isPending}>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => logout.mutate()}
+          disabled={logout.isPending}
+        >
           <LogOut aria-hidden /> Log out
         </Button>
         {logout.isError && <ErrorState error={logout.error} />}
@@ -67,7 +102,12 @@ export function SessionPanel({ replay }: { replay: boolean }) {
     );
   }
   return (
-    <form onSubmit={submit} className="flex flex-col gap-2" aria-label="Human login" autoComplete="off">
+    <form
+      onSubmit={submit}
+      className="flex flex-col gap-2"
+      aria-label="Human login"
+      autoComplete="off"
+    >
       <Label htmlFor={`${id}-token`}>One-time login token</Label>
       <div className="flex flex-wrap gap-2">
         <Input
@@ -80,14 +120,27 @@ export function SessionPanel({ replay }: { replay: boolean }) {
           className="max-w-md font-mono"
           aria-describedby={`${id}-help`}
         />
-        <Button type="submit" variant="default" disabled={!token.trim() || login.isPending}>
-          {login.isPending ? <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden /> : <KeyRound aria-hidden />}
+        <Button
+          type="submit"
+          variant="default"
+          disabled={!token.trim() || login.isPending}
+        >
+          {login.isPending ? (
+            <Loader2
+              className="animate-spin motion-reduce:animate-none"
+              aria-hidden
+            />
+          ) : (
+            <KeyRound aria-hidden />
+          )}
           Log in as a human
         </Button>
       </div>
       <p id={`${id}-help`} className="text-xs text-fg-muted">
-        Paste the token that <code className="font-mono">python -m cpath.cli serve</code> printed in its terminal. It works once, is sent
-        only to POST /api/session, and is not stored by this page.
+        Paste the token that{" "}
+        <code className="font-mono">python -m cpath.cli serve</code> printed in
+        its terminal. It works once, is sent only to POST /api/session, and is
+        not stored by this page.
       </p>
       {hint && (
         <p className="text-xs text-fg-muted" data-testid="login-hint">
@@ -95,7 +148,10 @@ export function SessionPanel({ replay }: { replay: boolean }) {
         </p>
       )}
       {login.isError && (
-        <div role="alert" className="rounded-md border border-danger/40 bg-danger-soft px-3 py-2 text-xs text-danger">
+        <div
+          role="alert"
+          className="rounded-md border border-danger/40 bg-danger-soft px-3 py-2 text-xs text-danger"
+        >
           {loginError(login.error)}
         </div>
       )}
