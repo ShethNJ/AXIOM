@@ -175,7 +175,6 @@ def test_r2_expected_loss_ignores_max_lag_violation():
     assert r.get("needs_human") or r["validation"]["expected_loss_usd"] >= 5000.0 - 1e-6
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-2 major: VOI loss ignores max lags (Q_act $0 instead of $5,000)")
 def test_r2_voi_ignores_max_lag():
     try:
         r = voi.rank_questions(_max_lag_forces_delay(), "M", 1000.0, two_step=False)
@@ -187,8 +186,6 @@ def test_r2_voi_ignores_max_lag():
 # --------------------------------------------------------------------------- R-MATH-3 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-3 major: VOI ignores Lever.prerequisites (buys L at $1,000 without "
-                                       "its $20,000 prerequisite)")
 def test_r3_voi_ignores_prerequisites():
     """X 10 or 20 d (p .5), required 10, $10,000/day. L (-10 d, $1,000) requires P ($20,000, no effect).
     Q_act = min(nothing 0.5*100,000 = 50,000; {P, L} = 21,000) = 21,000."""
@@ -201,8 +198,6 @@ def test_r3_voi_ignores_prerequisites():
     assert r["act"]["value"] == APX(21000.0) and sorted(r["act"]["lever_ids"]) == ["L", "P"]
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-3 major: VOI relevant_levers filters on Lever.target only; a lever "
-                                       "whose v2 `effects` hit the milestone chain is dropped")
 def test_r3_voi_drops_lever_acting_through_effects():
     """L targets unrelated B but its `effects` shorten X by 10 ($1,000). Q_act = 1,000 (else 50,000)."""
     s = proj([uact("X", [10, 20], [.5, .5]), act("B", 3, 0)], [], [ms("M", "X", 10)],
@@ -214,8 +209,6 @@ def test_r3_voi_drops_lever_acting_through_effects():
 # --------------------------------------------------------------------------- R-MATH-4 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-4 major: delay_cost cap_usd/steps silently dropped by the VOI engine "
-                                       "(Q_act $3,000 instead of $1,000); the risk engine handles them")
 def test_r4_ask_act_value_ignores_cap():
     s = _capped_loss_state()
     s.questions.append(Question(id="Q", latent="X", cost_usd=100, delay_days=1, owner_role="vendor"))
@@ -226,8 +219,6 @@ def test_r4_ask_act_value_ignores_cap():
 # --------------------------------------------------------------------------- R-MATH-5 (major)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-5 major: joint VOI keeps only the 10 cheapest relevant levers; "
-                                       "the decisive $5,000 lever is dropped and Q_act is $30,000 instead of $5,000")
 def test_r5_voi_drops_expensive_decisive_lever():
     """X: 10 d or 20 d (p .5), required 10, $10,000/day. U0..U9: -1 d, $3,000 each. E: -10 d, $5,000.
     Q_act = {E} = $5,000 (loss 0). Without E the best is all ten U's = $30,000
@@ -384,8 +375,6 @@ def test_r13_positive_float_synergy_missed():
 # --------------------------------------------------------------------------- R-MATH-14 (minor)
 
 
-@pytest.mark.xfail(strict=True, reason="R-MATH-14 minor: voi.outcome_index maps duplicate outcomes to the first "
-                                       "index, so imperfect-answer Bayes is wrong (VOI $8,400 vs $4,200)")
 def test_r14_duplicate_outcomes_break_bayes():
     """X outcomes [10, 10, 20], probs [.3, .3, .4]; reliability rows: true idx0 -> says idx0; idx1 -> says idx2;
     idx2 -> says idx2. Q_act = min(40,000, 14,000) = 14,000. Answer 0 (P .3): nothing, 0. Answer 2 (P .7):
