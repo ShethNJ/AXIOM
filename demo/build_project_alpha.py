@@ -27,7 +27,9 @@ from cpath.schemas import (  # noqa: E402
     Milestone,
     Precedence,
     ProjectState,
+    Question,
     Reading,
+    Reservation,
     SourceRef,
     Submittal,
 )
@@ -293,6 +295,150 @@ Rick
 """,
 )
 
+# --------------------------------------------------------------------------- Phase B documents (V1 risk, V2 ask/reserve)
+# Added for Phase B. They change no deterministic number: every nominal duration, lever effect and due date above is
+# untouched. Ranges, latent factors, the delay cost, the reliability target, the two questions and the express-haul
+# offer are quoted below; every probability is a synthetic assumption documented in PRIORS.md.
+
+LD_USD_PER_DAY = 20000
+RELIABILITY_TARGET = 0.90
+
+doc(
+    "D-CONTRACT-01", "note",
+    "Oakridge Build Group contracts team",
+    -60, "Project Alpha - prime contract extract (Article 8, Hall 2)",
+    f"""
+PROJECT ALPHA - PRIME CONTRACT EXTRACT (Halcyon Digital Infrastructure / Oakridge Build Group)
+Extract prepared by the Oakridge contracts team for the project team. Only the Hall 2 clauses are reproduced.
+
+Article 8.2  Hall 2 Required Date. The Contractor shall achieve energization and commissioning of Hall 2 by the Hall 2 Required Date.
+Article 8.3  Liquidated damages. If Hall 2 energization is late, the Contractor shall pay the Owner liquidated damages of ${LD_USD_PER_DAY:,} per calendar day of delay beyond the Hall 2 Required Date.
+Article 8.4  Liquidated damages under Article 8.3 are the Owner's sole remedy for delay to Hall 2.
+""",
+)
+
+doc(
+    "D-OWNER-02", "email",
+    "Sarah Whitlock <s.whitlock@halcyon-dc.example> (Owner's Project Manager, Halcyon Digital Infrastructure)",
+    -1, "RE: Project Alpha - Hall 2 recovery plan",
+    f"""
+From: Sarah Whitlock, Owner's Project Manager, Halcyon Digital Infrastructure
+To: Jordan Hale, Project Manager, Oakridge Build Group
+Date: {human(-1)}
+Subject: RE: Project Alpha - Hall 2 recovery plan
+
+Jordan,
+
+Thanks for the early warning on the switchgear. When you send the Hall 2 recovery plan, we do not want a plan that only works if every vendor hits its best date.
+Our board's rule for tenant commitments: the plan must have at least a {RELIABILITY_TARGET:.0%} chance of energizing Hall 2 on time, and please show us how you got that number.
+
+Sarah
+""",
+)
+
+doc(
+    "D-SWGR-02", "email",
+    "Ingrid Solberg <i.solberg@northbridge-switchgear.example> (Project Manager, Northbridge Switchgear)",
+    -1, "RE: Project Alpha 480 V switchgear - how firm are these dates?",
+    f"""
+From: Ingrid Solberg, Project Manager, Northbridge Switchgear
+To: Jordan Hale, Oakridge Build Group
+Date: {human(-1)}
+Subject: RE: Project Alpha 480 V switchgear - how firm are these dates?
+
+Jordan,
+
+You asked how firm our dates are. Honestly:
+
+- The 56 days of fabrication is our plan, but if the copper bus arrives late it can run to 60 calendar days.
+- Most lineups pass FAT first time. If yours fails, the retest takes the FAT to 8 calendar days instead of 5.
+- Our shop is congested this winter. If a priority order is pushed onto your line, fabrication takes about 4 days longer on top of everything above.
+
+Ingrid
+""",
+)
+
+doc(
+    "D-XFMR-02", "email",
+    "Tom Achebe <t.achebe@kestrel-transformers.example> (Order Manager, Kestrel Transformers)",
+    -1, "RE: Project Alpha - 2.5 MVA transformer, core and coil test",
+    f"""
+From: Tom Achebe, Order Manager, Kestrel Transformers
+To: Jordan Hale, Oakridge Build Group
+Date: {human(-1)}
+Subject: RE: Project Alpha - 2.5 MVA transformer, core and coil test
+
+Hello Jordan,
+
+The 60 days assume the core and coil assembly passes its test first time. If it needs rework, add a week: 67 calendar days in total.
+We will know which it is before the tank is closed. You are welcome to send an inspector to witness the core and coil test at our plant.
+
+Regards,
+Tom
+""",
+)
+
+doc(
+    "D-UPS-02", "email",
+    "Mei Lin Zhou <m.zhou@halden-power.example> (Account Manager, Halden Power Systems)",
+    -1, "RE: Project Alpha - UPS freight timing",
+    f"""
+From: Mei Lin Zhou, Account Manager, Halden Power Systems
+To: Jordan Hale, Oakridge Build Group
+Date: {human(-1)}
+Subject: RE: Project Alpha - UPS freight timing
+
+Hi Jordan,
+
+On timing: manufacturing is 30 days, or 35 calendar days if our test bay is backed up.
+Sea and road freight is quoted at 20 days, but this winter we have seen it take anywhere from 14 to 30 calendar days door to door.
+If you need a firmer date, email our logistics desk and they will confirm the booked vessel and its ETA.
+
+Kind regards,
+Mei Lin
+""",
+)
+
+doc(
+    "D-HAUL-01", "email",
+    "Petra Vance <p.vance@ridgeline-haul.example> (Dispatch Manager, Ridgeline Heavy Haul, carrier for Kestrel Transformers)",
+    -1, "Project Alpha - express heavy haul for the 2.5 MVA transformer",
+    f"""
+From: Petra Vance, Dispatch Manager, Ridgeline Heavy Haul (Kestrel Transformers' contracted carrier)
+To: Jordan Hale, Oakridge Build Group
+Date: {human(-1)}
+Subject: Project Alpha - express heavy haul for the 2.5 MVA transformer
+
+Jordan,
+
+Kestrel has booked your transformer on our standard heavy-haul service (the 12 calendar days in their letter).
+We can offer an express move with a dedicated escort crew that delivers in 6 calendar days instead of 12, from $22,000.
+Express slots for this winter are going fast, so the price rises the longer you wait:
+- confirmed by {human(1)}: $22,000
+- confirmed on {human(2)} or {human(3)}: $25,000
+- confirmed from {human(4)} (held slots only): $30,000
+Unless you confirm it or hold it, we release the express slot after {human(3)}.
+If you are not ready to decide, a $2,000 non-refundable deposit holds the express slot for 14 days; you then pay the express rate in force on the day you confirm.
+
+One more thing for your planning: winter storms on the mountain pass close the route a few times each season. When that happens, every road load to your site, including your switchgear and transformer, arrives about 3 days late.
+
+Petra
+""",
+)
+
+doc(
+    "D-QA-01", "note",
+    "Oakridge Build Group project controls",
+    0, "Project Alpha - Hall 2: options to firm up uncertain dates",
+    f"""
+PROJECT ALPHA - HALL 2: OPTIONS TO FIRM UP UNCERTAIN DATES (project controls note, {human(0)})
+Prepared by Oakridge Build Group project controls. Costs are our internal estimates.
+
+1. UPS freight: e-mail Halden's logistics desk for the booked vessel and ETA. Cost about $150 of staff time; reply expected within 2 calendar days. Freight ETAs at this stage are often revised, so treat the reply as indicative.
+2. Transformer: send our QA inspector to witness Kestrel's core and coil test. Cost $3,000 for inspector time and travel; written report within 5 calendar days of the request. A witnessed test is close to conclusive.
+""",
+)
+
 DOC_BY_ID = {d.doc_id: d for d in DOCS}
 
 # --------------------------------------------------------------------------- facts
@@ -440,6 +586,95 @@ F_BUSWAY_AMBIG = fact(
     ],
 )
 
+# --------------------------------------------------------------------------- Phase B facts (V1 risk, V2 ask/reserve)
+# Quotes back the *existence and size* of each range, factor, cost and deadline. The probabilities (probs, p_active,
+# question reliability) are NOT in any document: they are synthetic assumptions, listed in PRIORS.md.
+
+# delay cost and reliability target
+F_LD = fact("F-CONTRACT-LD", "D-CONTRACT-01",
+            f"the Contractor shall pay the Owner liquidated damages of ${LD_USD_PER_DAY:,} per calendar day of delay "
+            "beyond the Hall 2 Required Date",
+            {"kind": "delay_cost", "milestone": "ENERGIZE-H2", "usd_per_day": float(LD_USD_PER_DAY)}, "required", OWNER)
+F_TARGET = fact("F-OWNER-RELIABILITY", "D-OWNER-02",
+                f"the plan must have at least a {RELIABILITY_TARGET:.0%} chance of energizing Hall 2 on time",
+                {"kind": "reliability_target", "milestone": "ENERGIZE-H2", "minimum": RELIABILITY_TARGET},
+                "required", OWNER)
+
+# duration ranges (value kind "duration_outcomes"; probabilities are synthetic, see PRIORS.md)
+F_RNG_SWFAB = fact("F-RANGE-SWGR-FAB", "D-SWGR-02", "if the copper bus arrives late it can run to 60 calendar days",
+                   {"kind": "duration_outcomes", "activity": "SWGR-FAB", "outcomes": [56, 60]}, "forecast", VENDOR)
+F_RNG_FAT = fact("F-RANGE-SWGR-FAT", "D-SWGR-02", "the retest takes the FAT to 8 calendar days instead of 5",
+                 {"kind": "duration_outcomes", "activity": "SWGR-FAT", "outcomes": [5, 8]}, "forecast", VENDOR)
+F_RNG_XFAB = fact("F-RANGE-XFMR-FAB", "D-XFMR-02", "If it needs rework, add a week: 67 calendar days in total.",
+                  {"kind": "duration_outcomes", "activity": "XFMR-FAB", "outcomes": [60, 67]}, "forecast", VENDOR)
+F_RNG_UFAB = fact("F-RANGE-UPS-FAB", "D-UPS-02", "manufacturing is 30 days, or 35 calendar days if our test bay is backed up",
+                  {"kind": "duration_outcomes", "activity": "UPS-FAB", "outcomes": [30, 35]}, "forecast", VENDOR)
+F_RNG_USHIP = fact("F-RANGE-UPS-SHIP", "D-UPS-02", "anywhere from 14 to 30 calendar days door to door",
+                   {"kind": "duration_outcomes", "activity": "UPS-SHIP", "outcomes": [14, 20, 30]}, "forecast", VENDOR)
+
+# shared latent factors (INTERFACES.md: value kind "factor"; p_active is a synthetic assumption)
+F_FX_CONG = fact("F-FACTOR-NB-CONGESTION", "D-SWGR-02",
+                 "If a priority order is pushed onto your line, fabrication takes about 4 days longer",
+                 {"kind": "factor", "name": "FX-NB-CONGESTION", "p_active": 0.20, "shift": {"SWGR-FAB": 4}},
+                 "forecast", VENDOR)
+F_FX_ROUTE = fact("F-FACTOR-ROUTE-WINTER", "D-HAUL-01",
+                  "every road load to your site, including your switchgear and transformer, arrives about 3 days late",
+                  {"kind": "factor", "name": "FX-ROUTE-WINTER", "p_active": 0.15,
+                   "shift": {"SWGR-SHIP": 3, "XFMR-SHIP": 3}}, "forecast", VENDOR)
+
+# questions (V2). Cost and delay are quoted; reliability is a synthetic assumption (PRIORS.md).
+F_Q_UPS = fact("F-Q-UPS-ETA", "D-QA-01",
+               "Cost about $150 of staff time; reply expected within 2 calendar days",
+               {"kind": "question", "question": "Q-UPS-ETA", "latent": "UPS-SHIP", "cost_usd": 150, "delay_days": 2},
+               "other", GC)
+F_Q_XFMR = fact("F-Q-XFMR-WITNESS", "D-QA-01",
+                "Cost $3,000 for inspector time and travel; written report within 5 calendar days of the request",
+                {"kind": "question", "question": "Q-XFMR-WITNESS", "latent": "XFMR-FAB", "cost_usd": 3000,
+                 "delay_days": 5}, "other", GC)
+F_Q_XFMR_OFFER = fact("F-XFMR-WITNESS-OFFER", "D-XFMR-02",
+                      "You are welcome to send an inspector to witness the core and coil test at our plant.",
+                      {"kind": "question_offer", "question": "Q-XFMR-WITNESS", "latent": "XFMR-FAB"}, "committed", VENDOR)
+
+# express heavy haul for the transformer (V2: rising price, early expiry, slot hold)
+XFMR_EXPRESS_SCHEDULE = [(0, 22000.0), (2, 25000.0), (4, 30000.0)]
+F_L_XEXP = fact("F-L-XFMR-EXPRESS", "D-HAUL-01",
+                "an express move with a dedicated escort crew that delivers in 6 calendar days instead of 12, from $22,000",
+                {"lever": "L-XFMR-EXPRESS", "target": "XFMR-SHIP", "effect_days": 6, "cost_usd": 22000},
+                "committed", VENDOR)
+F_L_XEXP_P1 = fact("F-L-XFMR-EXPRESS-PRICE-1", "D-HAUL-01", f"confirmed by {human(1)}: $22,000",
+                   {"lever": "L-XFMR-EXPRESS", "from_day": 0, "cost_usd": 22000}, "committed", VENDOR)
+F_L_XEXP_P2 = fact("F-L-XFMR-EXPRESS-PRICE-2", "D-HAUL-01", f"confirmed on {human(2)} or {human(3)}: $25,000",
+                   {"lever": "L-XFMR-EXPRESS", "from_day": 2, "cost_usd": 25000}, "committed", VENDOR)
+F_L_XEXP_P3 = fact("F-L-XFMR-EXPRESS-PRICE-3", "D-HAUL-01", f"confirmed from {human(4)} (held slots only): $30,000",
+                   {"lever": "L-XFMR-EXPRESS", "from_day": 4, "cost_usd": 30000}, "committed", VENDOR)
+F_L_XEXP_DL = fact("F-L-XFMR-EXPRESS-DEADLINE", "D-HAUL-01",
+                   f"Unless you confirm it or hold it, we release the express slot after {human(3)}",
+                   {"lever": "L-XFMR-EXPRESS", "valid_until_day": 3, "date": date_of(3).isoformat()}, "committed", VENDOR)
+F_L_XEXP_HOLD = fact("F-L-XFMR-EXPRESS-HOLD", "D-HAUL-01",
+                     "a $2,000 non-refundable deposit holds the express slot for 14 days; you then pay the express rate "
+                     "in force on the day you confirm",
+                     {"lever": "L-XFMR-EXPRESS", "reservation_cost_usd": 2000, "hold_days": 14}, "committed", VENDOR)
+
+# activity -> (outcomes, probs, factors, supporting fact ids). nominal_days stays the DEMO_SPEC number and is one of
+# the outcomes. The supporting facts are NOT added to Activity.fact_ids, so deterministic certificates are unchanged.
+UNCERTAINTY = {
+    "SWGR-FAB": ([56, 60], [0.75, 0.25], ["FX-NB-CONGESTION"], [F_RNG_SWFAB, F_FX_CONG]),
+    "SWGR-FAT": ([5, 8], [0.85, 0.15], [], [F_RNG_FAT]),
+    "SWGR-SHIP": (None, None, ["FX-ROUTE-WINTER"], [F_FX_ROUTE]),
+    "XFMR-FAB": ([60, 67], [0.75, 0.25], [], [F_RNG_XFAB]),
+    "XFMR-SHIP": (None, None, ["FX-ROUTE-WINTER"], [F_FX_ROUTE]),
+    "UPS-FAB": ([30, 35], [0.70, 0.30], [], [F_RNG_UFAB]),
+    "UPS-SHIP": ([14, 20, 30], [0.25, 0.45, 0.30], [], [F_RNG_USHIP]),
+}
+
+# questions: (id, latent, cost, delay, owner_role, reliability[i][j] = P(answer j | true outcome i), fact ids)
+SPEC_QUESTIONS = [
+    ("Q-UPS-ETA", "UPS-SHIP", 150.0, 2, "UPS vendor logistics desk (Halden Power Systems)",
+     [[0.85, 0.10, 0.05], [0.075, 0.85, 0.075], [0.05, 0.10, 0.85]], [F_Q_UPS]),
+    ("Q-XFMR-WITNESS", "XFMR-FAB", 3000.0, 5, "general contractor QA inspector (Oakridge Build Group)",
+     [[0.99, 0.01], [0.01, 0.99]], [F_Q_XFMR, F_Q_XFMR_OFFER]),
+]
+
 # --------------------------------------------------------------------------- network
 
 SPEC_ACTIVITIES = [  # (id, name, package, duration, release_day, fact_ids)
@@ -495,12 +730,24 @@ SPEC_LEVERS = [  # (id, name, target, effect, cost, valid_until_day, owner_role,
     ("L-SWGR-CREW", "Second switchgear install crew", "SWGR-INST", 3, 9000, None, "electrical subcontractor (Marlow Electrical)", [F_L_CREW]),
     ("L-SD-FAST", "Expedited engineer review: shop drawings", "SUB-SWGR-SD-REV", 4, 2500, None, "engineer of record (Fennwick Engineering)", [F_L_SD]),
     ("L-CS-FAST", "Expedited engineer review: coordination study", "SUB-SWGR-CS-REV", 3, 1500, None, "engineer of record (Fennwick Engineering)", [F_L_CS]),
+    # Phase B (V2): gains 0 days at nominal (transformer float +3), valuable only if XFMR-FAB needs rework.
+    ("L-XFMR-EXPRESS", "Express heavy haul for the transformer", "XFMR-SHIP", 6, 22000, 3, "transformer carrier (Ridgeline Heavy Haul)",
+     [F_L_XEXP, F_L_XEXP_DL, F_L_XEXP_P1, F_L_XEXP_P2, F_L_XEXP_P3, F_L_XEXP_HOLD]),
 ]
+LEVER_V2 = {  # id: (cost_schedule, reservation)
+    "L-XFMR-EXPRESS": (XFMR_EXPRESS_SCHEDULE, Reservation(cost_usd=2000.0, hold_days=14)),
+}
 
 
 def build() -> ProjectState:
+    def duration(a: str, d: int) -> Duration:
+        if a not in UNCERTAINTY:
+            return Duration(nominal_days=d)
+        outcomes, probs, factors, _fids = UNCERTAINTY[a]
+        return Duration(nominal_days=d, outcomes=outcomes, probs=probs, factors=factors)
+
     activities = [
-        Activity(id=a, name=n, package=pkg, duration=Duration(nominal_days=d), release_day=r, fact_ids=fids)
+        Activity(id=a, name=n, package=pkg, duration=duration(a, d), release_day=r, fact_ids=fids)
         for a, n, pkg, d, r, fids in SPEC_ACTIVITIES
     ]
     precedences = [Precedence(before=b, after=a, lag_days=0, fact_ids=fids) for b, a, fids in SPEC_PRECEDENCES]
@@ -508,8 +755,13 @@ def build() -> ProjectState:
                             required_day=day_of(dt.date(2027, 3, 12)), fact_ids=[F_REQ])]
     levers = [
         Lever(id=i, name=n, kind="shorten", target=t, effect_days=e, cost_usd=float(c), owner_role=o,
-              valid_until_day=v, fact_ids=fids)
+              valid_until_day=v, cost_schedule=LEVER_V2.get(i, (None, None))[0],
+              reservation=LEVER_V2.get(i, (None, None))[1], fact_ids=fids)
         for i, n, t, e, c, v, o, fids in SPEC_LEVERS
+    ]
+    questions = [
+        Question(id=q, latent=lat, cost_usd=c, delay_days=dl, owner_role=o, reliability=rel)
+        for q, lat, c, dl, o, rel, _fids in SPEC_QUESTIONS
     ]
     submittals = [
         Submittal(id=sid, title=title, package=pkg, vendor=vendor, vendor_email=contact, due_day=due, status=status,
@@ -519,7 +771,7 @@ def build() -> ProjectState:
     state = ProjectState(
         project_id="project-alpha", name="Project Alpha (synthetic)", day0_date=DAY0.isoformat(), today=0,
         documents=DOCS, facts=FACTS, activities=activities, precedences=precedences, milestones=milestones,
-        levers=levers, submittals=submittals,
+        levers=levers, submittals=submittals, questions=questions,
     )
     _self_check(state)
     return state
@@ -545,6 +797,25 @@ def _self_check(state: ProjectState) -> None:
             raise ValueError(f"submittal {s.id} gates unknown activity {s.gates_activity}")
     if date_of(10) != dt.date(2026, 12, 17) or date_of(95) != dt.date(2027, 3, 12):
         raise ValueError("day arithmetic is off")
+    # Phase B: uncertainty is well formed and never moves a nominal number.
+    factor_names = {f.value["name"] for f in state.facts if isinstance(f.value, dict) and f.value.get("kind") == "factor"}
+    for a in state.activities:
+        d = a.duration
+        if d.outcomes is not None:
+            if d.probs is None or len(d.probs) != len(d.outcomes) or abs(sum(d.probs) - 1.0) > 1e-9:
+                raise ValueError(f"{a.id}: probs must match outcomes and sum to 1")
+            if d.nominal_days not in d.outcomes:
+                raise ValueError(f"{a.id}: nominal {d.nominal_days} is not an outcome")
+        if not set(d.factors) <= factor_names:
+            raise ValueError(f"{a.id}: unknown factor in {d.factors}")
+    for q in state.questions:
+        lat = state.activity(q.latent)
+        if not lat.duration.outcomes or lat.duration.factors:
+            raise ValueError(f"question {q.id}: latent must have outcomes and no shared factor")
+        n = len(lat.duration.outcomes)
+        if q.reliability is not None and (len(q.reliability) != n or any(
+                len(r) != n or abs(sum(r) - 1.0) > 1e-9 for r in q.reliability)):
+            raise ValueError(f"question {q.id}: reliability must be {n}x{n} with rows summing to 1")
 
 
 def main() -> None:
@@ -558,7 +829,7 @@ def main() -> None:
         (docs_dir / f"{d.doc_id}.txt").write_text(header + d.text, encoding="utf-8", newline="\n")
     print(f"wrote {OUT_DIR / 'project.json'}: {len(state.documents)} documents, {len(state.facts)} facts, "
           f"{len(state.activities)} activities, {len(state.precedences)} precedences, {len(state.levers)} levers, "
-          f"{len(state.submittals)} submittals")
+          f"{len(state.submittals)} submittals, {len(state.questions)} questions")
 
 
 if __name__ == "__main__":

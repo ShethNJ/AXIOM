@@ -1,0 +1,22 @@
+doc_id: D-SWGR-02
+kind: email
+sender: Ingrid Solberg <i.solberg@northbridge-switchgear.example> (Project Manager, Northbridge Switchgear)
+sent_day: -1 (2026-12-06)
+subject: RE: Project Alpha 480 V switchgear - how firm are these dates?
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Ingrid Solberg, Project Manager, Northbridge Switchgear
+To: Jordan Hale, Oakridge Build Group
+Date: 6 December 2026
+Subject: RE: Project Alpha 480 V switchgear - how firm are these dates?
+
+Jordan,
+
+You asked how firm our dates are. Honestly:
+
+- The 56 days of fabrication is our plan, but if the copper bus arrives late it can run to 60 calendar days.
+- Most lineups pass FAT first time. If yours fails, the retest takes the FAT to 8 calendar days instead of 5.
+- Our shop is congested this winter. If a priority order is pushed onto your line, fabrication takes about 4 days longer on top of everything above.
+
+Ingrid

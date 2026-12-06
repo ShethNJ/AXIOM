@@ -1,0 +1,27 @@
+doc_id: D-HAUL-01
+kind: email
+sender: Petra Vance <p.vance@ridgeline-haul.example> (Dispatch Manager, Ridgeline Heavy Haul, carrier for Kestrel Transformers)
+sent_day: -1 (2026-12-06)
+subject: Project Alpha - express heavy haul for the 2.5 MVA transformer
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Petra Vance, Dispatch Manager, Ridgeline Heavy Haul (Kestrel Transformers' contracted carrier)
+To: Jordan Hale, Oakridge Build Group
+Date: 6 December 2026
+Subject: Project Alpha - express heavy haul for the 2.5 MVA transformer
+
+Jordan,
+
+Kestrel has booked your transformer on our standard heavy-haul service (the 12 calendar days in their letter).
+We can offer an express move with a dedicated escort crew that delivers in 6 calendar days instead of 12, from $22,000.
+Express slots for this winter are going fast, so the price rises the longer you wait:
+- confirmed by 8 December 2026: $22,000
+- confirmed on 9 December 2026 or 10 December 2026: $25,000
+- confirmed from 11 December 2026 (held slots only): $30,000
+Unless you confirm it or hold it, we release the express slot after 10 December 2026.
+If you are not ready to decide, a $2,000 non-refundable deposit holds the express slot for 14 days; you then pay the express rate in force on the day you confirm.
+
+One more thing for your planning: winter storms on the mountain pass close the route a few times each season. When that happens, every road load to your site, including your switchgear and transformer, arrives about 3 days late.
+
+Petra

@@ -1,0 +1,19 @@
+doc_id: D-OWNER-02
+kind: email
+sender: Sarah Whitlock <s.whitlock@halcyon-dc.example> (Owner's Project Manager, Halcyon Digital Infrastructure)
+sent_day: -1 (2026-12-06)
+subject: RE: Project Alpha - Hall 2 recovery plan
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Sarah Whitlock, Owner's Project Manager, Halcyon Digital Infrastructure
+To: Jordan Hale, Project Manager, Oakridge Build Group
+Date: 6 December 2026
+Subject: RE: Project Alpha - Hall 2 recovery plan
+
+Jordan,
+
+Thanks for the early warning on the switchgear. When you send the Hall 2 recovery plan, we do not want a plan that only works if every vendor hits its best date.
+Our board's rule for tenant commitments: the plan must have at least a 90% chance of energizing Hall 2 on time, and please show us how you got that number.
+
+Sarah

@@ -1,0 +1,14 @@
+doc_id: D-CONTRACT-01
+kind: note
+sender: Oakridge Build Group contracts team
+sent_day: -60 (2026-10-08)
+subject: Project Alpha - prime contract extract (Article 8, Hall 2)
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+PROJECT ALPHA - PRIME CONTRACT EXTRACT (Halcyon Digital Infrastructure / Oakridge Build Group)
+Extract prepared by the Oakridge contracts team for the project team. Only the Hall 2 clauses are reproduced.
+
+Article 8.2  Hall 2 Required Date. The Contractor shall achieve energization and commissioning of Hall 2 by the Hall 2 Required Date.
+Article 8.3  Liquidated damages. If Hall 2 energization is late, the Contractor shall pay the Owner liquidated damages of $20,000 per calendar day of delay beyond the Hall 2 Required Date.
+Article 8.4  Liquidated damages under Article 8.3 are the Owner's sole remedy for delay to Hall 2.

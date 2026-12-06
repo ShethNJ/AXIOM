@@ -1,0 +1,20 @@
+doc_id: D-XFMR-02
+kind: email
+sender: Tom Achebe <t.achebe@kestrel-transformers.example> (Order Manager, Kestrel Transformers)
+sent_day: -1 (2026-12-06)
+subject: RE: Project Alpha - 2.5 MVA transformer, core and coil test
+---
+SYNTHETIC DEMO DATA. All companies, people and e-mail addresses are fictional.
+
+From: Tom Achebe, Order Manager, Kestrel Transformers
+To: Jordan Hale, Oakridge Build Group
+Date: 6 December 2026
+Subject: RE: Project Alpha - 2.5 MVA transformer, core and coil test
+
+Hello Jordan,
+
+The 60 days assume the core and coil assembly passes its test first time. If it needs rework, add a week: 67 calendar days in total.
+We will know which it is before the tank is closed. You are welcome to send an inspector to witness the core and coil test at our plant.
+
+Regards,
+Tom
