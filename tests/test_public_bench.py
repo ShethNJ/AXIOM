@@ -167,3 +167,71 @@ def test_suites_score_offline():
     s = suites.score("p2", item, good)
     assert s["feasible"] and s["gap"] == 0 and s["correct"]
     assert suites.score("p2", item, "garbage")["feasible"] is False
+
+
+# ----------------------------------------------------------------------------- SCHEDBench RCPSP-SM
+RCPSP_TEXT = """Rules: ...
+- Start times are non-negative integers.
+
+This project has 2 real tasks and 4 total activities once the two milestones are included.
+
+Kickoff is the start milestone; it lasts 0 time units and uses no renewable resources while active.
+Dig Trench lasts 3 time units and uses 2 people from Crew A throughout its execution.
+Pour Base runs for 2 time units and consumes 2 people from Crew A while it is active.
+Handover is the finish milestone; it lasts 0 time units and uses no renewable resources while active.
+Crew A has capacity 3.
+Kickoff has to finish before any of Dig Trench and Pour Base can begin.
+Dig Trench must finish before handover can start.
+"""
+
+
+def test_rcpsp_parse_solve_check():
+    from bench.public import rcpsp
+    inst = rcpsp.parse(RCPSP_TEXT)
+    assert inst.names == ["Kickoff", "Dig Trench", "Pour Base", "Handover"]
+    assert inst.dur == {"Kickoff": 0, "Dig Trench": 3, "Pour Base": 2, "Handover": 0}
+    assert inst.cap == {"Crew A": 3} and inst.start == "Kickoff" and inst.finish == "Handover"
+    assert inst.preds["Handover"] == {"Dig Trench", "Pour Base"}   # Pour Base -> Handover is implicit
+    assert inst.lossy_lines == 1                                      # "must finish before <lower> can start"
+    resp = rcpsp.render(inst, rcpsp.solve_sgs(inst))
+    assert rcpsp.check(inst, resp) == (True, 5, "ok")                 # capacity 3 forbids overlap (2 + 2)
+    overlap = "Kickoff: 0\nDig Trench: 0\nPour Base: 0\nHandover: 3"
+    assert rcpsp.check(inst, overlap)[0] is False
+    assert rcpsp.check(inst, "Kickoff: 0\nDig Trench: 0\nPour Base: 3\nHandover: 6") == (True, 6, "ok")  # idle tail
+    assert rcpsp.check(inst, "Kickoff: 1\nDig Trench: 1\nPour Base: 4\nHandover: 6")[0] is False  # start != 0
+    assert rcpsp.check(inst, "Kickoff: 0\nDig Trench: 0\nPour Base: 3\nHandover: 4")[0] is False  # sink early
+    assert rcpsp.lower_bound(inst) == 4                               # ceil(10 / 3)
+
+
+def test_rcpsp_score_text_flags_possible_underspecification():
+    res = sb.score_text("RCPSP-SM", RCPSP_TEXT, "Kickoff: 0\nDig Trench: 0\nPour Base: 3\nHandover: 5", bks=5)
+    assert res["feasible"] and res["gap"] == 0 and res["joint"]
+    assert res["verified"] is False and res["possibly_underspecified_lines"] == 1
+
+
+def test_rcpsp_parse_failure_is_explicit():
+    from bench.public import rcpsp
+    with pytest.raises(sb.ParseError):
+        rcpsp.parse(RCPSP_TEXT.replace("4 total activities", "5 total activities"))
+    with pytest.raises(sb.ParseError):
+        rcpsp.parse(RCPSP_TEXT + "Some sentence nobody wrote a rule for.\n")
+
+
+# ----------------------------------------------------------------------------- bench/run.py registration
+def test_suite_registry_contract_offline():
+    from cpath import registry
+    from bench.public import suite_registry as sr
+    assert {"p1", "p2", "p3"} <= set(registry.SUITES)
+    p3 = {"item_id": "x", "_row": {"prompt_5shot": NP_PROMPT, "golden_plan": NP_GOLD}}
+    out = sr.SUITE_P3.run_engine(p3)
+    s = sr.SUITE_P3.score(p3, out)
+    assert s["correct"] and set(s) == {"correct", "metrics", "detail"}
+    assert sr.SUITE_P3.score(p3, None)["correct"] is False
+    p1 = {"item_id": "y", "_row": dict(TCP_SHORT, question="q", dialogue=[])}
+    assert sr.SUITE_P1.score(p1, sr.SUITE_P1.run_engine(p1))["correct"]
+    p2 = {"item_id": "z", "_row": {"source_family": "RCPSP-SM", "problem_text": RCPSP_TEXT, "bks": 5,
+                                   "prompt_text": ""}}
+    s2 = sr.SUITE_P2.score(p2, sr.SUITE_P2.run_engine(p2))
+    assert s2["correct"] and s2["metrics"]["feasible"] == 1.0
+    assert sr.SUITE_P2.score(p2, sr.SUITE_P2.parse_direct("garbage"))["correct"] is False
+    assert sr.SUITE_P3.direct_prompt(p3) == NP_PROMPT  # official prompt, unchanged
