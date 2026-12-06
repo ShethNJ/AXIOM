@@ -1,8 +1,8 @@
 {
  "meta": {
   "mode": "replay",
-  "commit": "ae9a3fc",
-  "recorded_at": "2026-12-06T18:01:18+00:00"
+  "commit": "523beb8",
+  "recorded_at": "2026-12-06T18:03:51+00:00"
  },
  "gets": {
   "/api/meta": "meta.json",
@@ -114,6 +114,343 @@
     "job_id": "replay-recover"
    },
    "file": "posts/jobs/1.json"
+  },
+  {
+   "path": "/api/verify_certificate",
+   "body": {
+    "certificate": {
+     "kind": "infeasible",
+     "claim": "ENERGIZE-H2 cannot finish by day 95: the chain SUB-SWGR-SD-REV(10) -> SWGR-FAB(56) -> SWGR-FAT(5) -> SWGR-SHIP(14) -> SWGR-INST(10) -> ENERGIZE-H2(7) needs 102 days {milestone: ENERGIZE-H2}",
+     "constraints": [
+      {
+       "kind": "deadline",
+       "frm": "Z",
+       "to": "ENERGIZE-H2.f",
+       "weight": 95,
+       "description": "ENERGIZE-H2 (ENERGIZE-H2) must finish by day 95",
+       "sources": [
+        {
+         "doc_id": "D-OWNER-01",
+         "start": 374,
+         "end": 443,
+         "quote": "Hall 2 must be energized and commissioned no later than 12 March 2027"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "ENERGIZE-H2.f",
+       "to": "ENERGIZE-H2.s",
+       "weight": -7,
+       "description": "ENERGIZE-H2 takes 7 days",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 748,
+         "end": 808,
+         "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "ENERGIZE-H2.s",
+       "to": "SWGR-INST.f",
+       "weight": 0,
+       "description": "ENERGIZE-H2 starts after SWGR-INST finishes",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 809,
+         "end": 963,
+         "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete."
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-INST.f",
+       "to": "SWGR-INST.s",
+       "weight": -10,
+       "description": "SWGR-INST takes 10 days",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 444,
+         "end": 504,
+         "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-INST.s",
+       "to": "SWGR-SHIP.f",
+       "weight": 0,
+       "description": "SWGR-INST starts after SWGR-SHIP finishes",
+       "sources": [
+        {
+         "doc_id": "D-ELEC-01",
+         "start": 375,
+         "end": 440,
+         "quote": "Each installation starts when its equipment is delivered to site."
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-SHIP.f",
+       "to": "SWGR-SHIP.s",
+       "weight": -14,
+       "description": "SWGR-SHIP takes 14 days",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 607,
+         "end": 668,
+         "quote": "Road freight to site: 14 calendar days after a successful FAT"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-SHIP.s",
+       "to": "SWGR-FAT.f",
+       "weight": 0,
+       "description": "SWGR-SHIP starts after SWGR-FAT finishes",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 607,
+         "end": 668,
+         "quote": "Road freight to site: 14 calendar days after a successful FAT"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-FAT.f",
+       "to": "SWGR-FAT.s",
+       "weight": -5,
+       "description": "SWGR-FAT takes 5 days",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 525,
+         "end": 602,
+         "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-FAT.s",
+       "to": "SWGR-FAB.f",
+       "weight": 0,
+       "description": "SWGR-FAT starts after SWGR-FAB finishes",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 525,
+         "end": 602,
+         "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SWGR-FAB.f",
+       "to": "SWGR-FAB.s",
+       "weight": -56,
+       "description": "SWGR-FAB takes 56 days",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 370,
+         "end": 414,
+         "quote": "Fabrication takes 8 weeks (56 calendar days)"
+        }
+       ]
+      },
+      {
+       "kind": "precedence",
+       "frm": "SWGR-FAB.s",
+       "to": "SUB-SWGR-SD-REV.f",
+       "weight": 0,
+       "description": "SWGR-FAB starts after SUB-SWGR-SD-REV finishes",
+       "sources": [
+        {
+         "doc_id": "D-SWGR-01",
+         "start": 419,
+         "end": 520,
+         "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study"
+        }
+       ]
+      },
+      {
+       "kind": "duration",
+       "frm": "SUB-SWGR-SD-REV.f",
+       "to": "SUB-SWGR-SD-REV.s",
+       "weight": -10,
+       "description": "SUB-SWGR-SD-REV takes 10 days",
+       "sources": [
+        {
+         "doc_id": "D-EOR-01",
+         "start": 402,
+         "end": 464,
+         "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+        },
+        {
+         "doc_id": "D-EOR-01",
+         "start": 785,
+         "end": 834,
+         "quote": "no review can start before Monday 7 December 2026"
+        }
+       ]
+      },
+      {
+       "kind": "release",
+       "frm": "SUB-SWGR-SD-REV.s",
+       "to": "Z",
+       "weight": 0,
+       "description": "SUB-SWGR-SD-REV cannot start before day 0",
+       "sources": [
+        {
+         "doc_id": "D-EOR-01",
+         "start": 402,
+         "end": 464,
+         "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+        },
+        {
+         "doc_id": "D-EOR-01",
+         "start": 785,
+         "end": 834,
+         "quote": "no review can start before Monday 7 December 2026"
+        }
+       ]
+      }
+     ],
+     "total": -7,
+     "schedule": null
+    }
+   },
+   "file": "posts/verify_certificate/0.json"
+  },
+  {
+   "path": "/api/verify_certificate",
+   "body": {
+    "certificate": {
+     "budget_usd": null,
+     "candidates": [
+      "L-UPS-AIR",
+      "L-SWGR-OT",
+      "L-SWGR-AIR",
+      "L-SWGR-CREW",
+      "L-SD-FAST",
+      "L-CS-FAST",
+      "L-XFMR-EXPRESS"
+     ],
+     "chosen": [
+      "L-CS-FAST",
+      "L-SD-FAST",
+      "L-SWGR-CREW"
+     ],
+     "chosen_cost_usd": 13000.0,
+     "chosen_finish": {
+      "ENERGIZE-H2": 95
+     },
+     "claim": "L-CS-FAST, L-SD-FAST, L-SWGR-CREW at $13,000 is the cheapest among the 128 subsets of these 7 levers on day 0 meeting ENERGIZE-H2 by day 95; the 7 subsets costing no more are listed with the reason each fails.",
+     "day": 0,
+     "deadlines": {
+      "ENERGIZE-H2": 95
+     },
+     "excluded": {},
+     "kind": "optimal_over_candidates",
+     "n_subsets": 128,
+     "preceding": [
+      {
+       "cost_usd": 0.0,
+       "detail": "ENERGIZE-H2 day 102 > 95",
+       "finish": {
+        "ENERGIZE-H2": 102
+       },
+       "levers": [],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 9000.0,
+       "detail": "ENERGIZE-H2 day 99 > 95",
+       "finish": {
+        "ENERGIZE-H2": 99
+       },
+       "levers": [
+        "L-SWGR-CREW"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 2500.0,
+       "detail": "ENERGIZE-H2 day 99 > 95",
+       "finish": {
+        "ENERGIZE-H2": 99
+       },
+       "levers": [
+        "L-SD-FAST"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 11500.0,
+       "detail": "ENERGIZE-H2 day 96 > 95",
+       "finish": {
+        "ENERGIZE-H2": 96
+       },
+       "levers": [
+        "L-SD-FAST",
+        "L-SWGR-CREW"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 1500.0,
+       "detail": "ENERGIZE-H2 day 102 > 95",
+       "finish": {
+        "ENERGIZE-H2": 102
+       },
+       "levers": [
+        "L-CS-FAST"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 10500.0,
+       "detail": "ENERGIZE-H2 day 99 > 95",
+       "finish": {
+        "ENERGIZE-H2": 99
+       },
+       "levers": [
+        "L-CS-FAST",
+        "L-SWGR-CREW"
+       ],
+       "reason": "deadline"
+      },
+      {
+       "cost_usd": 4000.0,
+       "detail": "ENERGIZE-H2 day 98 > 95",
+       "finish": {
+        "ENERGIZE-H2": 98
+       },
+       "levers": [
+        "L-CS-FAST",
+        "L-SD-FAST"
+       ],
+       "reason": "deadline"
+      }
+     ]
+    },
+    "job_id": "replay-recover"
+   },
+   "file": "posts/verify_certificate/1.json"
   }
  ]
 }

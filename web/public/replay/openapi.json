@@ -887,6 +887,45 @@
     }
    }
   },
+  "/api/verify_certificate": {
+   "post": {
+    "summary": "Verify Certificate V1",
+    "description": "Read-only independent re-check (cpath.engine.checker.verify_any); job-aware when job_id is given.",
+    "operationId": "verify_certificate_v1_api_verify_certificate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VerifyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VerifyOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/project": {
    "get": {
     "summary": "Project",
@@ -3223,6 +3262,95 @@
      "passed"
     ],
     "title": "Verdict"
+   },
+   "VerifyIn": {
+    "properties": {
+     "certificate": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Certificate"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Id"
+     },
+     "project_path": {
+      "type": "string",
+      "title": "Project Path",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "certificate"
+    ],
+    "title": "VerifyIn"
+   },
+   "VerifyOut": {
+    "properties": {
+     "check": {
+      "type": "string",
+      "title": "Check"
+     },
+     "passed": {
+      "type": "boolean",
+      "title": "Passed"
+     },
+     "detail": {
+      "type": "string",
+      "title": "Detail"
+     },
+     "checked_by": {
+      "type": "string",
+      "title": "Checked By"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Id"
+     },
+     "job_aware": {
+      "type": "boolean",
+      "title": "Job Aware"
+     },
+     "project": {
+      "type": "string",
+      "title": "Project"
+     },
+     "state_sha256": {
+      "type": "string",
+      "title": "State Sha256"
+     },
+     "commit": {
+      "type": "string",
+      "title": "Commit"
+     }
+    },
+    "type": "object",
+    "required": [
+     "check",
+     "passed",
+     "detail",
+     "checked_by",
+     "job_aware",
+     "project",
+     "state_sha256",
+     "commit"
+    ],
+    "title": "VerifyOut"
    }
   }
  }

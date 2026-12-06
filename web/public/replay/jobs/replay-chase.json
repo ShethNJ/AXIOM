@@ -284,8 +284,8 @@
   }
  ],
  "rejected_approvals": [],
- "updated_at": "2026-12-06T18:01:24+00:00",
- "created_at": "2026-12-06T18:01:22+00:00",
+ "updated_at": "2026-12-06T18:03:56+00:00",
+ "created_at": "2026-12-06T18:03:55+00:00",
  "project_path": "demo/project_alpha/project.json",
  "backend": "sqlite",
  "needs_human": false,
@@ -646,7 +646,7 @@
    "uncertain_actions": [],
    "undelivered": []
   },
-  "run_id": "c4f1d1c8d869",
+  "run_id": "7b75c81a0062",
   "sources": [],
   "specialist_calls": [],
   "usage": []
