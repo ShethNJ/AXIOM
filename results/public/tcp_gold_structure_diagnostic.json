@@ -3,11 +3,13 @@
  "revision": "27bbd54afb88b46b759530417afe85e4e8c69266",
  "what": "DIAGNOSTIC: exhaustive solver on the dataset's GOLD structured fields. NOT an end-to-end model score (no dialogue extraction, no LLM).",
  "semantics_variant": {
-  "contiguous_tasks": true
+  "contiguous_tasks": true,
+  "wrapped_shift_windows": "anchored"
  },
+ "solver_fix_note": "wave 2 fixed a bug: GMT windows that wrap midnight (e.g. [23, 7], [16, 0]) were treated as never available; both wrap readings are now candidates chosen on dev",
  "variant_selected_on": "dev split (all items not in the seeded eval subset)",
  "dev_scores_by_variant": {
-  "True": {
+  "contiguous=True,wrap=anchored": {
    "short": {
     "n": 250,
     "k": 240,
@@ -27,7 +29,27 @@
     ]
    }
   },
-  "False": {
+  "contiguous=True,wrap=modular": {
+   "short": {
+    "n": 250,
+    "k": 213,
+    "accuracy": 0.852,
+    "wilson95": [
+     0.8026659811384634,
+     0.8906801760167434
+    ]
+   },
+   "long": {
+    "n": 250,
+    "k": 190,
+    "accuracy": 0.76,
+    "wilson95": [
+     0.7033795246798652,
+     0.8087511595825035
+    ]
+   }
+  },
+  "contiguous=False,wrap=anchored": {
    "short": {
     "n": 250,
     "k": 219,
@@ -35,6 +57,26 @@
     "wilson95": [
      0.8293682502458599,
      0.9112515085335657
+    ]
+   },
+   "long": {
+    "n": 250,
+    "k": 187,
+    "accuracy": 0.748,
+    "wilson95": [
+     0.6907058185756487,
+     0.7977880648746107
+    ]
+   }
+  },
+  "contiguous=False,wrap=modular": {
+   "short": {
+    "n": 250,
+    "k": 191,
+    "accuracy": 0.764,
+    "wilson95": [
+     0.7076162988962981,
+     0.8123933189701072
     ]
    },
    "long": {
@@ -187,7 +229,7 @@
     "pred": "2022-08-03 11:00 GMT",
     "gold_slots": 11,
     "correct": true,
-    "latency_s": 0.0004
+    "latency_s": 0.0005
    },
    {
     "uid": "short-7",
@@ -196,7 +238,7 @@
     "pred": "2013-09-14 15:00 GMT",
     "gold_slots": 15,
     "correct": true,
-    "latency_s": 0.0003
+    "latency_s": 0.0004
    },
    {
     "uid": "short-20",
@@ -205,7 +247,7 @@
     "pred": "2014-11-27 15:00 GMT",
     "gold_slots": 15,
     "correct": true,
-    "latency_s": 0.0001
+    "latency_s": 0.0004
    },
    {
     "uid": "short-31",
@@ -241,7 +283,7 @@
     "pred": "2020-09-03 07:00 GMT",
     "gold_slots": 7,
     "correct": true,
-    "latency_s": 0.0001
+    "latency_s": 0.0002
    },
    {
     "uid": "short-48",
@@ -259,7 +301,7 @@
     "pred": "2021-10-07 12:00 GMT",
     "gold_slots": 13,
     "correct": false,
-    "latency_s": 0.0001
+    "latency_s": 0.0002
    },
    {
     "uid": "short-51",
@@ -430,7 +472,7 @@
     "pred": "2023-01-09 04:00 GMT",
     "gold_slots": 4,
     "correct": true,
-    "latency_s": 0.0001
+    "latency_s": 0.0002
    },
    {
     "uid": "short-170",
@@ -511,7 +553,7 @@
     "pred": "2011-10-04 09:00 GMT",
     "gold_slots": 9,
     "correct": true,
-    "latency_s": 0.0002
+    "latency_s": 0.0003
    },
    {
     "uid": "short-241",
@@ -520,7 +562,7 @@
     "pred": "2016-03-13 08:00 GMT",
     "gold_slots": 9,
     "correct": false,
-    "latency_s": 0.0001
+    "latency_s": 0.0003
    },
    {
     "uid": "short-244",
@@ -529,7 +571,7 @@
     "pred": "2018-03-09 15:00 GMT",
     "gold_slots": 15,
     "correct": true,
-    "latency_s": 0.001
+    "latency_s": 0.0011
    },
    {
     "uid": "short-248",
@@ -574,7 +616,7 @@
     "pred": "2010-05-28 15:00 GMT",
     "gold_slots": 15,
     "correct": true,
-    "latency_s": 0.0006
+    "latency_s": 0.0007
    },
    {
     "uid": "short-272",
@@ -592,7 +634,7 @@
     "pred": "2018-05-29 12:00 GMT",
     "gold_slots": 12,
     "correct": true,
-    "latency_s": 0.0009
+    "latency_s": 0.001
    },
    {
     "uid": "short-282",
@@ -601,7 +643,7 @@
     "pred": "2014-11-14 11:00 GMT",
     "gold_slots": 11,
     "correct": true,
-    "latency_s": 0.0007
+    "latency_s": 0.0005
    },
    {
     "uid": "short-286",
@@ -619,7 +661,7 @@
     "pred": "2018-03-01 04:00 GMT",
     "gold_slots": 4,
     "correct": true,
-    "latency_s": 0.0001
+    "latency_s": 0.0004
    },
    {
     "uid": "short-298",
@@ -700,7 +742,7 @@
     "pred": "2021-07-01",
     "gold_slots": 6,
     "correct": true,
-    "latency_s": 0.0003
+    "latency_s": 0.0002
    },
    {
     "uid": "long-50",
@@ -745,7 +787,7 @@
     "pred": "2019-06-23",
     "gold_slots": 6,
     "correct": false,
-    "latency_s": 0.0004
+    "latency_s": 0.0006
    },
    {
     "uid": "long-97",
@@ -907,7 +949,7 @@
     "pred": "2013-09-12",
     "gold_slots": 5,
     "correct": true,
-    "latency_s": 0.0003
+    "latency_s": 0.0002
    },
    {
     "uid": "long-197",
@@ -943,7 +985,7 @@
     "pred": "2017-02-12",
     "gold_slots": 6,
     "correct": false,
-    "latency_s": 0.0003
+    "latency_s": 0.0002
    },
    {
     "uid": "long-222",
@@ -1024,7 +1066,7 @@
     "pred": "2023-02-25",
     "gold_slots": 3,
     "correct": true,
-    "latency_s": 0.0002
+    "latency_s": 0.0001
    },
    {
     "uid": "long-272",
@@ -1069,7 +1111,7 @@
     "pred": "2016-10-26",
     "gold_slots": 6,
     "correct": true,
-    "latency_s": 0.0004
+    "latency_s": 0.0003
    },
    {
     "uid": "long-298",
@@ -1078,7 +1120,7 @@
     "pred": "2022-12-08",
     "gold_slots": 6,
     "correct": true,
-    "latency_s": 0.0007
+    "latency_s": 0.0004
    }
   ]
  },
@@ -1145,7 +1187,7 @@
    "pred": "2020-09-03 07:00 GMT",
    "gold_slots": 7,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-48",
@@ -1163,7 +1205,7 @@
    "pred": "2021-10-07 12:00 GMT",
    "gold_slots": 13,
    "correct": false,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-51",
@@ -1208,7 +1250,7 @@
    "pred": "2019-01-28 08:00 GMT",
    "gold_slots": 8,
    "correct": true,
-   "latency_s": 0.0005
+   "latency_s": 0.0001
   },
   {
    "uid": "short-104",
@@ -1217,7 +1259,7 @@
    "pred": "2015-06-23 09:00 GMT",
    "gold_slots": 9,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-111",
@@ -1334,7 +1376,7 @@
    "pred": "2023-01-09 04:00 GMT",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-170",
@@ -1424,7 +1466,7 @@
    "pred": "2016-03-13 08:00 GMT",
    "gold_slots": 9,
    "correct": false,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-244",
@@ -1478,7 +1520,7 @@
    "pred": "2010-05-28 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0006
+   "latency_s": 0.0007
   },
   {
    "uid": "short-272",
@@ -1496,7 +1538,7 @@
    "pred": "2018-05-29 12:00 GMT",
    "gold_slots": 12,
    "correct": true,
-   "latency_s": 0.0009
+   "latency_s": 0.001
   },
   {
    "uid": "short-282",
@@ -1505,7 +1547,7 @@
    "pred": "2014-11-14 11:00 GMT",
    "gold_slots": 11,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0005
   },
   {
    "uid": "short-286",
@@ -1514,7 +1556,7 @@
    "pred": "2013-11-19 13:00 GMT",
    "gold_slots": 13,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0005
   },
   {
    "uid": "short-290",
@@ -1523,7 +1565,7 @@
    "pred": "2018-03-01 04:00 GMT",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0004
   },
   {
    "uid": "short-298",
@@ -1532,7 +1574,7 @@
    "pred": "2021-07-07 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0004
   },
   {
    "uid": "long-0",
@@ -1604,7 +1646,7 @@
    "pred": "2021-07-01",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "long-50",
@@ -1811,7 +1853,7 @@
    "pred": "2013-09-12",
    "gold_slots": 5,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0002
   },
   {
    "uid": "long-197",
@@ -1847,7 +1889,7 @@
    "pred": "2017-02-12",
    "gold_slots": 6,
    "correct": false,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "long-222",
@@ -2002,7 +2044,7 @@
    "pred": "2013-02-17 09:00 GMT",
    "gold_slots": 9,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0004
   },
   {
    "uid": "short-2",
@@ -2047,7 +2089,7 @@
    "pred": "2023-02-06 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0008
+   "latency_s": 0.001
   },
   {
    "uid": "short-7",
@@ -2128,7 +2170,7 @@
    "pred": "2012-06-27 07:00 GMT",
    "gold_slots": 8,
    "correct": false,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-16",
@@ -2137,7 +2179,7 @@
    "pred": "2010-10-13 12:00 GMT",
    "gold_slots": 12,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0004
   },
   {
    "uid": "short-17",
@@ -2182,7 +2224,7 @@
    "pred": "2022-09-18 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0015
+   "latency_s": 0.0017
   },
   {
    "uid": "short-22",
@@ -2290,7 +2332,7 @@
    "pred": "2010-07-27 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-34",
@@ -2299,7 +2341,7 @@
    "pred": "2010-11-23 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-35",
@@ -2353,7 +2395,7 @@
    "pred": "2020-09-03 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0006
+   "latency_s": 0.0007
   },
   {
    "uid": "short-41",
@@ -2389,7 +2431,7 @@
    "pred": "2012-09-13 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0005
+   "latency_s": 0.0003
   },
   {
    "uid": "short-45",
@@ -2407,7 +2449,7 @@
    "pred": "2017-01-23 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0005
+   "latency_s": 0.0006
   },
   {
    "uid": "short-47",
@@ -2416,7 +2458,7 @@
    "pred": "2020-09-03 07:00 GMT",
    "gold_slots": 7,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-48",
@@ -2443,7 +2485,7 @@
    "pred": "2021-10-07 12:00 GMT",
    "gold_slots": 13,
    "correct": false,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-51",
@@ -2524,7 +2566,7 @@
    "pred": "2011-02-27 13:00 GMT",
    "gold_slots": 13,
    "correct": true,
-   "latency_s": 0.001
+   "latency_s": 0.0011
   },
   {
    "uid": "short-60",
@@ -2551,7 +2593,7 @@
    "pred": "2022-06-20 09:00 GMT",
    "gold_slots": 10,
    "correct": false,
-   "latency_s": 0.0001
+   "latency_s": 0.0003
   },
   {
    "uid": "short-63",
@@ -2605,7 +2647,7 @@
    "pred": "2017-12-21 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-69",
@@ -2659,7 +2701,7 @@
    "pred": "2019-10-21 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0007
   },
   {
    "uid": "short-75",
@@ -2668,7 +2710,7 @@
    "pred": "2016-10-31 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0003
   },
   {
    "uid": "short-76",
@@ -2677,7 +2719,7 @@
    "pred": "2018-06-11 09:00 GMT",
    "gold_slots": 9,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0002
   },
   {
    "uid": "short-77",
@@ -2686,7 +2728,7 @@
    "pred": "2014-12-17 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0003
   },
   {
    "uid": "short-78",
@@ -2695,7 +2737,7 @@
    "pred": "2013-05-02 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0002
   },
   {
    "uid": "short-79",
@@ -2704,7 +2746,7 @@
    "pred": "2014-06-27 08:00 GMT",
    "gold_slots": 8,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-80",
@@ -2758,7 +2800,7 @@
    "pred": "2023-06-10 10:00 GMT",
    "gold_slots": 10,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-86",
@@ -2767,7 +2809,7 @@
    "pred": "2013-08-03 06:00 GMT",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0005
   },
   {
    "uid": "short-87",
@@ -2839,7 +2881,7 @@
    "pred": "2012-06-26 10:00 GMT",
    "gold_slots": 10,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "short-95",
@@ -2857,7 +2899,7 @@
    "pred": "2011-11-25 07:00 GMT",
    "gold_slots": 8,
    "correct": false,
-   "latency_s": 0.0002
+   "latency_s": 0.0004
   },
   {
    "uid": "short-97",
@@ -2866,7 +2908,7 @@
    "pred": "2019-01-28 08:00 GMT",
    "gold_slots": 8,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-98",
@@ -2911,7 +2953,7 @@
    "pred": "2016-06-12 08:00 GMT",
    "gold_slots": 8,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-103",
@@ -2929,7 +2971,7 @@
    "pred": "2015-06-23 09:00 GMT",
    "gold_slots": 9,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-105",
@@ -2938,7 +2980,7 @@
    "pred": "2016-08-13 06:00 GMT",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0005
+   "latency_s": 0.0002
   },
   {
    "uid": "short-106",
@@ -3010,7 +3052,7 @@
    "pred": "2015-05-31 10:00 GMT",
    "gold_slots": 10,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "short-114",
@@ -3019,7 +3061,7 @@
    "pred": "2017-05-31 09:00 GMT",
    "gold_slots": 9,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0002
   },
   {
    "uid": "short-115",
@@ -3055,7 +3097,7 @@
    "pred": "2018-09-18 07:00 GMT",
    "gold_slots": 7,
    "correct": true,
-   "latency_s": 0.001
+   "latency_s": 0.0011
   },
   {
    "uid": "short-119",
@@ -3136,7 +3178,7 @@
    "pred": "2011-06-27 10:00 GMT",
    "gold_slots": 10,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-128",
@@ -3181,7 +3223,7 @@
    "pred": "2010-12-28 12:00 GMT",
    "gold_slots": 12,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0003
   },
   {
    "uid": "short-133",
@@ -3262,7 +3304,7 @@
    "pred": "2018-09-07 10:00 GMT",
    "gold_slots": 10,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-142",
@@ -3271,7 +3313,7 @@
    "pred": "2024-07-17 13:00 GMT",
    "gold_slots": 13,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0004
   },
   {
    "uid": "short-143",
@@ -3280,7 +3322,7 @@
    "pred": "2023-09-06 08:00 GMT",
    "gold_slots": 8,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-144",
@@ -3325,7 +3367,7 @@
    "pred": "2016-03-20 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0002
   },
   {
    "uid": "short-149",
@@ -3379,7 +3421,7 @@
    "pred": "2013-04-08 13:00 GMT",
    "gold_slots": 13,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-155",
@@ -3397,7 +3439,7 @@
    "pred": "2010-10-18 13:00 GMT",
    "gold_slots": 13,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-157",
@@ -3478,7 +3520,7 @@
    "pred": "2010-03-29 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-166",
@@ -3487,7 +3529,7 @@
    "pred": "2013-08-14 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0001
   },
   {
    "uid": "short-167",
@@ -3514,7 +3556,7 @@
    "pred": "2023-01-09 04:00 GMT",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-170",
@@ -3649,7 +3691,7 @@
    "pred": "2013-09-08 10:00 GMT",
    "gold_slots": 10,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-185",
@@ -3658,7 +3700,7 @@
    "pred": "2022-08-19 08:00 GMT",
    "gold_slots": 8,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-186",
@@ -3694,7 +3736,7 @@
    "pred": "2020-11-24 09:00 GMT",
    "gold_slots": 9,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-190",
@@ -3703,7 +3745,7 @@
    "pred": "2014-04-20 10:00 GMT",
    "gold_slots": 10,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0005
   },
   {
    "uid": "short-191",
@@ -3739,7 +3781,7 @@
    "pred": "2023-04-02 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-195",
@@ -3775,7 +3817,7 @@
    "pred": "2021-10-23 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-199",
@@ -3838,7 +3880,7 @@
    "pred": "2012-08-14 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "short-206",
@@ -3883,7 +3925,7 @@
    "pred": "2016-02-18 13:00 GMT",
    "gold_slots": 13,
    "correct": true,
-   "latency_s": 0.0009
+   "latency_s": 0.0011
   },
   {
    "uid": "short-211",
@@ -3901,7 +3943,7 @@
    "pred": "2014-08-03 12:00 GMT",
    "gold_slots": 12,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0005
   },
   {
    "uid": "short-213",
@@ -3946,7 +3988,7 @@
    "pred": "2021-01-20 06:00 GMT",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-218",
@@ -3991,7 +4033,7 @@
    "pred": "2022-05-15 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0005
   },
   {
    "uid": "short-223",
@@ -4000,7 +4042,7 @@
    "pred": "2021-07-13 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0004
   },
   {
    "uid": "short-224",
@@ -4018,7 +4060,7 @@
    "pred": "2013-01-26 11:00 GMT",
    "gold_slots": 11,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "short-226",
@@ -4027,7 +4069,7 @@
    "pred": "2011-10-04 09:00 GMT",
    "gold_slots": 9,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-227",
@@ -4036,7 +4078,7 @@
    "pred": "2018-08-07 08:00 GMT",
    "gold_slots": 8,
    "correct": true,
-   "latency_s": 0.0005
+   "latency_s": 0.0002
   },
   {
    "uid": "short-228",
@@ -4045,7 +4087,7 @@
    "pred": "2015-04-07 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0004
   },
   {
    "uid": "short-229",
@@ -4099,7 +4141,7 @@
    "pred": "2013-08-04 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0005
   },
   {
    "uid": "short-235",
@@ -4153,7 +4195,7 @@
    "pred": "2013-04-21 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0007
+   "latency_s": 0.0009
   },
   {
    "uid": "short-241",
@@ -4162,7 +4204,7 @@
    "pred": "2016-03-13 08:00 GMT",
    "gold_slots": 9,
    "correct": false,
-   "latency_s": 0.0001
+   "latency_s": 0.0003
   },
   {
    "uid": "short-242",
@@ -4189,7 +4231,7 @@
    "pred": "2018-03-09 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.001
+   "latency_s": 0.0011
   },
   {
    "uid": "short-245",
@@ -4207,7 +4249,7 @@
    "pred": "2020-04-27 14:00 GMT",
    "gold_slots": 14,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-247",
@@ -4216,7 +4258,7 @@
    "pred": "2018-08-28 10:00 GMT",
    "gold_slots": 10,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0003
   },
   {
    "uid": "short-248",
@@ -4234,7 +4276,7 @@
    "pred": "2022-03-01 13:00 GMT",
    "gold_slots": 13,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0004
   },
   {
    "uid": "short-250",
@@ -4279,7 +4321,7 @@
    "pred": "2011-08-26 09:00 GMT",
    "gold_slots": 9,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-255",
@@ -4306,7 +4348,7 @@
    "pred": "2024-05-07 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0006
   },
   {
    "uid": "short-258",
@@ -4369,7 +4411,7 @@
    "pred": "2011-04-01 12:00 GMT",
    "gold_slots": 12,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-265",
@@ -4387,7 +4429,7 @@
    "pred": "2010-05-28 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0006
+   "latency_s": 0.0007
   },
   {
    "uid": "short-267",
@@ -4405,7 +4447,7 @@
    "pred": "2012-12-05 13:00 GMT",
    "gold_slots": 13,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-269",
@@ -4468,7 +4510,7 @@
    "pred": "2022-02-20 08:00 GMT",
    "gold_slots": 8,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-276",
@@ -4513,7 +4555,7 @@
    "pred": "2018-05-29 12:00 GMT",
    "gold_slots": 12,
    "correct": true,
-   "latency_s": 0.0009
+   "latency_s": 0.001
   },
   {
    "uid": "short-281",
@@ -4531,7 +4573,7 @@
    "pred": "2014-11-14 11:00 GMT",
    "gold_slots": 11,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0005
   },
   {
    "uid": "short-283",
@@ -4558,7 +4600,7 @@
    "pred": "2017-04-19 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "short-286",
@@ -4576,7 +4618,7 @@
    "pred": "2018-08-05 11:00 GMT",
    "gold_slots": 11,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0005
   },
   {
    "uid": "short-288",
@@ -4585,7 +4627,7 @@
    "pred": "2021-04-11 10:00 GMT",
    "gold_slots": 10,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0001
   },
   {
    "uid": "short-289",
@@ -4594,7 +4636,7 @@
    "pred": "2017-03-18 12:00 GMT",
    "gold_slots": 12,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0002
   },
   {
    "uid": "short-290",
@@ -4603,7 +4645,7 @@
    "pred": "2018-03-01 04:00 GMT",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0004
   },
   {
    "uid": "short-291",
@@ -4612,7 +4654,7 @@
    "pred": "2015-04-16 12:00 GMT",
    "gold_slots": 12,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "short-292",
@@ -4630,7 +4672,7 @@
    "pred": "2021-12-11 09:00 GMT",
    "gold_slots": 9,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "short-294",
@@ -4675,7 +4717,7 @@
    "pred": "2021-07-07 15:00 GMT",
    "gold_slots": 15,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0004
   },
   {
    "uid": "short-299",
@@ -4747,7 +4789,7 @@
    "pred": "2011-08-04",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0003
   },
   {
    "uid": "long-8",
@@ -4855,7 +4897,7 @@
    "pred": "2023-11-27",
    "gold_slots": 3,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0
   },
   {
    "uid": "long-21",
@@ -5233,7 +5275,7 @@
    "pred": "2021-10-11",
    "gold_slots": 5,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0001
   },
   {
    "uid": "long-64",
@@ -5413,7 +5455,7 @@
    "pred": "2012-01-11",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0003
   },
   {
    "uid": "long-84",
@@ -5539,7 +5581,7 @@
    "pred": "2010-01-31",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "long-98",
@@ -5746,7 +5788,7 @@
    "pred": "2017-02-14",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0003
   },
   {
    "uid": "long-121",
@@ -5899,7 +5941,7 @@
    "pred": "2019-01-14",
    "gold_slots": 5,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0001
   },
   {
    "uid": "long-138",
@@ -6025,7 +6067,7 @@
    "pred": "2021-10-05",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "long-152",
@@ -6079,7 +6121,7 @@
    "pred": "2013-09-29",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0004
   },
   {
    "uid": "long-158",
@@ -6304,7 +6346,7 @@
    "pred": "2021-08-18",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "long-180",
@@ -6430,7 +6472,7 @@
    "pred": "2019-08-01",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "long-194",
@@ -6529,7 +6571,7 @@
    "pred": "2016-01-10",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0004
   },
   {
    "uid": "long-205",
@@ -6565,7 +6607,7 @@
    "pred": "2023-12-27",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0002
   },
   {
    "uid": "long-210",
@@ -6619,7 +6661,7 @@
    "pred": "2017-02-12",
    "gold_slots": 6,
    "correct": false,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "long-216",
@@ -6637,7 +6679,7 @@
    "pred": "2017-08-01",
    "gold_slots": 6,
    "correct": true,
-   "latency_s": 0.0004
+   "latency_s": 0.0003
   },
   {
    "uid": "long-218",
@@ -6664,7 +6706,7 @@
    "pred": "2022-04-06",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "long-221",
@@ -6745,7 +6787,7 @@
    "pred": "2020-08-27",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0001
+   "latency_s": 0.0003
   },
   {
    "uid": "long-230",
@@ -6844,7 +6886,7 @@
    "pred": "2017-08-02",
    "gold_slots": 5,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "long-241",
@@ -6961,7 +7003,7 @@
    "pred": "2017-11-05",
    "gold_slots": 6,
    "correct": false,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "long-254",
@@ -7177,7 +7219,7 @@
    "pred": "2020-05-17",
    "gold_slots": 6,
    "correct": false,
-   "latency_s": 0.0001
+   "latency_s": 0.0002
   },
   {
    "uid": "long-278",
@@ -7231,7 +7273,7 @@
    "pred": "2012-05-06",
    "gold_slots": 3,
    "correct": true,
-   "latency_s": 0.0003
+   "latency_s": 0.0001
   },
   {
    "uid": "long-284",
@@ -7321,7 +7363,7 @@
    "pred": "2015-10-08",
    "gold_slots": 4,
    "correct": true,
-   "latency_s": 0.0002
+   "latency_s": 0.0001
   },
   {
    "uid": "long-294",

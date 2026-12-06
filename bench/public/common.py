@@ -34,6 +34,10 @@ SOURCES = {
 }
 
 
+class ParseError(ValueError):
+    """A rule-based parser could not read an item; the item is scored as a failure."""
+
+
 def read_jsonl(path: Path) -> list[dict]:
     with open(path, encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
