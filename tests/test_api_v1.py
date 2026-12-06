@@ -313,3 +313,32 @@ def test_verify_certificate_is_job_aware(env, monkeypatch):
     client.post("/api/verify_certificate", json={"certificate": opt})
     assert [getattr(j, "objective", None) for j in seen] == ["min_cost", "min_cost", None]
     assert seen[0].constraints and seen[0].constraints == seen[1].constraints
+
+
+def test_verify_certificate_job_aware_end_to_end(env):
+    """A job stating its own deadline (day 90, not the contract's 95) changes the verdicts both ways."""
+    from cpath import mcp_server
+
+    _, client = env
+    text = "Recover Hall 2 energization by day 90 at minimum cost"
+    prog = client.post("/api/compile", json={"text": text}).json()["program"]
+    assert {"type": "deadline", "milestone": "ENERGIZE-H2", "day": 90} in prog["constraints"]
+    client.post("/api/jobs", json={"text": text, "job_id": "r90"})
+    diag = client.get("/api/envelopes/diagnose").json()["result"]["milestones"][0]["certificate"]
+    opt = client.get("/api/jobs/r90").json()["envelope"]["result"]["optimality"]
+    assert opt["deadlines"] == {"ENERGIZE-H2": 90}
+
+    def v(cert, job_id=None):
+        body = {"certificate": cert, **({"job_id": job_id} if job_id else {})}
+        return client.post("/api/verify_certificate", json=body).json()
+
+    # the diagnose certificate is built on the contract day 95: valid for the project, not for this job
+    assert v(diag)["passed"] is True
+    d = v(diag, "r90")
+    assert d["passed"] is False and d["job_aware"] is True and "[90]" in d["detail"], d
+    # the job's own optimality certificate uses day 90: valid only when the job is supplied
+    d = v(opt)
+    assert d["passed"] is False and "required day 95" in d["detail"], d
+    assert v(opt, "r90")["passed"] is True
+    assert mcp_server.verify_certificate(json.dumps(opt), job_id="r90")["passed"] is True
+    assert mcp_server.verify_certificate(json.dumps(opt))["passed"] is False
