@@ -1,0 +1,6104 @@
+{
+ "allocation": {
+  "JSPLib": {
+   "abz": {
+    "available": 3,
+    "heldout": 2
+   },
+   "dmu": {
+    "available": 70,
+    "heldout": 38
+   },
+   "ft": {
+    "available": 2,
+    "heldout": 1
+   },
+   "la": {
+    "available": 34,
+    "heldout": 18
+   },
+   "orb": {
+    "available": 7,
+    "heldout": 4
+   },
+   "swv": {
+    "available": 17,
+    "heldout": 9
+   },
+   "ta": {
+    "available": 63,
+    "heldout": 34
+   },
+   "tai": {
+    "available": 23,
+    "heldout": 12
+   },
+   "yn": {
+    "available": 3,
+    "heldout": 2
+   }
+  },
+  "RCPSP-SM": {
+   "j120": {
+    "available": 91,
+    "heldout": 30
+   },
+   "j30": {
+    "available": 89,
+    "heldout": 30
+   },
+   "j60": {
+    "available": 90,
+    "heldout": 30
+   },
+   "j90": {
+    "available": 90,
+    "heldout": 30
+   }
+  }
+ },
+ "benchmark": "SCHEDBench v1 (HF SCHEDBench/SCHEDBench)",
+ "counts": {
+  "dev": {
+   "JSPLib": {
+    "abz": 1,
+    "dmu": 32,
+    "ft": 1,
+    "la": 16,
+    "orb": 3,
+    "swv": 8,
+    "ta": 29,
+    "tai": 11,
+    "yn": 1
+   },
+   "RCPSP-SM": {
+    "j120": 61,
+    "j30": 59,
+    "j60": 60,
+    "j90": 60
+   }
+  },
+  "diagnostic": {
+   "JSPLib": {
+    "abz": 2,
+    "dmu": 10,
+    "ft": 1,
+    "la": 6,
+    "orb": 3,
+    "swv": 3,
+    "ta": 7,
+    "tai": 7,
+    "yn": 1
+   },
+   "RCPSP-SM": {
+    "j120": 9,
+    "j30": 11,
+    "j60": 10,
+    "j90": 10
+   }
+  },
+  "heldout": {
+   "JSPLib": {
+    "abz": 2,
+    "dmu": 38,
+    "ft": 1,
+    "la": 18,
+    "orb": 4,
+    "swv": 9,
+    "ta": 34,
+    "tai": 12,
+    "yn": 2
+   },
+   "RCPSP-SM": {
+    "j120": 30,
+    "j30": 30,
+    "j60": 30,
+    "j90": 30
+   }
+  }
+ },
+ "families": [
+  "JSPLib",
+  "RCPSP-SM"
+ ],
+ "heldout_sha256": "d2e933a3cfae096864dd68aace964d74ed37f79defe3c46d37b2e839db0082c7",
+ "items": {
+  "schedbench-1": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 1,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_8.sm"
+  },
+  "schedbench-10": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 10,
+   "source_family": "JSPLib",
+   "source_instance": "ta30js"
+  },
+  "schedbench-100": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 100,
+   "source_family": "JSPLib",
+   "source_instance": "ta19js"
+  },
+  "schedbench-1000": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 1000,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_6.sm"
+  },
+  "schedbench-1002": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 1002,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_10.sm"
+  },
+  "schedbench-1003": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 1003,
+   "source_family": "JSPLib",
+   "source_instance": "ta58js"
+  },
+  "schedbench-1005": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 1005,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_10.sm"
+  },
+  "schedbench-1006": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 1006,
+   "source_family": "JSPLib",
+   "source_instance": "dmu14"
+  },
+  "schedbench-1007": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 1007,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_3.sm"
+  },
+  "schedbench-1009": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x5",
+   "instance_id": 1009,
+   "source_family": "JSPLib",
+   "source_instance": "la05"
+  },
+  "schedbench-1010": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 1010,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_9.sm"
+  },
+  "schedbench-1012": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 1012,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_4.sm"
+  },
+  "schedbench-1013": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 1013,
+   "source_family": "JSPLib",
+   "source_instance": "ta22js"
+  },
+  "schedbench-1014": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 1014,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_5.sm"
+  },
+  "schedbench-1015": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 1015,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_5.sm"
+  },
+  "schedbench-1016": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 1016,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_8.sm"
+  },
+  "schedbench-1017": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 1017,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_5.sm"
+  },
+  "schedbench-102": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 102,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_9.sm"
+  },
+  "schedbench-1020": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 1020,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_9.sm"
+  },
+  "schedbench-1022": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 1022,
+   "source_family": "JSPLib",
+   "source_instance": "ta53js"
+  },
+  "schedbench-1023": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 1023,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_10.sm"
+  },
+  "schedbench-1024": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 1024,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_5.sm"
+  },
+  "schedbench-1025": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 1025,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_10.sm"
+  },
+  "schedbench-1026": {
+   "difficulty": "hard",
+   "family": "swv",
+   "generator_group": "swv-20x15",
+   "instance_id": 1026,
+   "source_family": "JSPLib",
+   "source_instance": "swv07"
+  },
+  "schedbench-1029": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 1029,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_7.sm"
+  },
+  "schedbench-1030": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 1030,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_10.sm"
+  },
+  "schedbench-1031": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 1031,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_7.sm"
+  },
+  "schedbench-1032": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 1032,
+   "source_family": "JSPLib",
+   "source_instance": "dmu36"
+  },
+  "schedbench-1033": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 1033,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_1.sm"
+  },
+  "schedbench-1034": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 1034,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_9"
+  },
+  "schedbench-1035": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 1035,
+   "source_family": "JSPLib",
+   "source_instance": "ta66js"
+  },
+  "schedbench-1036": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 1036,
+   "source_family": "JSPLib",
+   "source_instance": "orb07"
+  },
+  "schedbench-1037": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 1037,
+   "source_family": "JSPLib",
+   "source_instance": "dmu02"
+  },
+  "schedbench-1038": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x5",
+   "instance_id": 1038,
+   "source_family": "JSPLib",
+   "source_instance": "la09"
+  },
+  "schedbench-1039": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 1039,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_9.sm"
+  },
+  "schedbench-104": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 104,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_3.sm"
+  },
+  "schedbench-1040": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 1040,
+   "source_family": "JSPLib",
+   "source_instance": "ta36js"
+  },
+  "schedbench-1041": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 1041,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_2.sm"
+  },
+  "schedbench-1042": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 1042,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_10.sm"
+  },
+  "schedbench-1043": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 1043,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_6.sm"
+  },
+  "schedbench-1044": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 1044,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_6.sm"
+  },
+  "schedbench-1047": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 1047,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_5.sm"
+  },
+  "schedbench-1049": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 1049,
+   "source_family": "JSPLib",
+   "source_instance": "ta45js"
+  },
+  "schedbench-1050": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 1050,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_8.sm"
+  },
+  "schedbench-1051": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 1051,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_9.sm"
+  },
+  "schedbench-1052": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 1052,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_1.sm"
+  },
+  "schedbench-1056": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 1056,
+   "source_family": "JSPLib",
+   "source_instance": "dmu41"
+  },
+  "schedbench-1058": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 1058,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_10.sm"
+  },
+  "schedbench-1060": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 1060,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_10.sm"
+  },
+  "schedbench-1062": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 1062,
+   "source_family": "JSPLib",
+   "source_instance": "dmu20"
+  },
+  "schedbench-1066": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 1066,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_6.sm"
+  },
+  "schedbench-1067": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 1067,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_5.sm"
+  },
+  "schedbench-1068": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 1068,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_6"
+  },
+  "schedbench-1069": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 1069,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_7.sm"
+  },
+  "schedbench-107": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 107,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_10.sm"
+  },
+  "schedbench-1070": {
+   "difficulty": "hard",
+   "family": "yn",
+   "generator_group": "yn-20x20",
+   "instance_id": 1070,
+   "source_family": "JSPLib",
+   "source_instance": "yn3"
+  },
+  "schedbench-1071": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 1071,
+   "source_family": "JSPLib",
+   "source_instance": "dmu52"
+  },
+  "schedbench-1075": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 1075,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_7.sm"
+  },
+  "schedbench-1076": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 1076,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_5"
+  },
+  "schedbench-1077": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 1077,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_6.sm"
+  },
+  "schedbench-1078": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 1078,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_7.sm"
+  },
+  "schedbench-1079": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 1079,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_4.sm"
+  },
+  "schedbench-1080": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 1080,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_8.sm"
+  },
+  "schedbench-1081": {
+   "difficulty": "medium",
+   "family": "la",
+   "generator_group": "la-20x10",
+   "instance_id": 1081,
+   "source_family": "JSPLib",
+   "source_instance": "la29"
+  },
+  "schedbench-1082": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 1082,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_6.sm"
+  },
+  "schedbench-1083": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 1083,
+   "source_family": "JSPLib",
+   "source_instance": "dmu69"
+  },
+  "schedbench-1086": {
+   "difficulty": "hard",
+   "family": "abz",
+   "generator_group": "abz-20x15",
+   "instance_id": 1086,
+   "source_family": "JSPLib",
+   "source_instance": "abz8"
+  },
+  "schedbench-1087": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 1087,
+   "source_family": "JSPLib",
+   "source_instance": "dmu48"
+  },
+  "schedbench-1089": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 1089,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_9.sm"
+  },
+  "schedbench-1091": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 1091,
+   "source_family": "JSPLib",
+   "source_instance": "dmu67"
+  },
+  "schedbench-1092": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 1092,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_4.sm"
+  },
+  "schedbench-1093": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 1093,
+   "source_family": "JSPLib",
+   "source_instance": "ta08js"
+  },
+  "schedbench-1094": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 1094,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_9.sm"
+  },
+  "schedbench-1098": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 1098,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_4.sm"
+  },
+  "schedbench-1099": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x10",
+   "instance_id": 1099,
+   "source_family": "JSPLib",
+   "source_instance": "la21"
+  },
+  "schedbench-11": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x10",
+   "instance_id": 11,
+   "source_family": "JSPLib",
+   "source_instance": "la23"
+  },
+  "schedbench-1100": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 1100,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_7.sm"
+  },
+  "schedbench-1101": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-20x5",
+   "instance_id": 1101,
+   "source_family": "JSPLib",
+   "source_instance": "la12"
+  },
+  "schedbench-1102": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 1102,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_4.sm"
+  },
+  "schedbench-1105": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 1105,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_1"
+  },
+  "schedbench-1106": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 1106,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_9.sm"
+  },
+  "schedbench-1108": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 1108,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_4.sm"
+  },
+  "schedbench-1109": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 1109,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_8"
+  },
+  "schedbench-1112": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 1112,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_8.sm"
+  },
+  "schedbench-1114": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 1114,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_8.sm"
+  },
+  "schedbench-1117": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 1117,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_3.sm"
+  },
+  "schedbench-112": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 112,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_8.sm"
+  },
+  "schedbench-1120": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-20x5",
+   "instance_id": 1120,
+   "source_family": "JSPLib",
+   "source_instance": "la14"
+  },
+  "schedbench-1123": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 1123,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_3.sm"
+  },
+  "schedbench-1124": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x5",
+   "instance_id": 1124,
+   "source_family": "JSPLib",
+   "source_instance": "la01"
+  },
+  "schedbench-1125": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 1125,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_5.sm"
+  },
+  "schedbench-1126": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-30x10",
+   "instance_id": 1126,
+   "source_family": "JSPLib",
+   "source_instance": "la32"
+  },
+  "schedbench-1127": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 1127,
+   "source_family": "JSPLib",
+   "source_instance": "ta38js"
+  },
+  "schedbench-1132": {
+   "difficulty": "easy",
+   "family": "swv",
+   "generator_group": "swv-20x10",
+   "instance_id": 1132,
+   "source_family": "JSPLib",
+   "source_instance": "swv01"
+  },
+  "schedbench-114": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 114,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_9.sm"
+  },
+  "schedbench-116": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 116,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_5.sm"
+  },
+  "schedbench-119": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 119,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_9.sm"
+  },
+  "schedbench-12": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 12,
+   "source_family": "JSPLib",
+   "source_instance": "dmu13"
+  },
+  "schedbench-120": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 120,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_10.sm"
+  },
+  "schedbench-123": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 123,
+   "source_family": "JSPLib",
+   "source_instance": "dmu23"
+  },
+  "schedbench-125": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 125,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_8.sm"
+  },
+  "schedbench-127": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 127,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_1.sm"
+  },
+  "schedbench-128": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 128,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_2.sm"
+  },
+  "schedbench-130": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x10",
+   "instance_id": 130,
+   "source_family": "JSPLib",
+   "source_instance": "la16"
+  },
+  "schedbench-131": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 131,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_4.sm"
+  },
+  "schedbench-133": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 133,
+   "source_family": "JSPLib",
+   "source_instance": "ta09js"
+  },
+  "schedbench-135": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 135,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_5.sm"
+  },
+  "schedbench-138": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 138,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_4.sm"
+  },
+  "schedbench-139": {
+   "difficulty": "hard",
+   "family": "yn",
+   "generator_group": "yn-20x20",
+   "instance_id": 139,
+   "source_family": "JSPLib",
+   "source_instance": "yn2"
+  },
+  "schedbench-14": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 14,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_10.sm"
+  },
+  "schedbench-140": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 140,
+   "source_family": "JSPLib",
+   "source_instance": "dmu54"
+  },
+  "schedbench-142": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 142,
+   "source_family": "JSPLib",
+   "source_instance": "ta33js"
+  },
+  "schedbench-145": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 145,
+   "source_family": "JSPLib",
+   "source_instance": "dmu09"
+  },
+  "schedbench-147": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 147,
+   "source_family": "JSPLib",
+   "source_instance": "dmu25"
+  },
+  "schedbench-149": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 149,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_9"
+  },
+  "schedbench-150": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 150,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_7.sm"
+  },
+  "schedbench-151": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 151,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_2.sm"
+  },
+  "schedbench-152": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 152,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_9.sm"
+  },
+  "schedbench-153": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 153,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_9.sm"
+  },
+  "schedbench-155": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 155,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_3.sm"
+  },
+  "schedbench-159": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 159,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_9.sm"
+  },
+  "schedbench-161": {
+   "difficulty": "medium",
+   "family": "swv",
+   "generator_group": "swv-20x10",
+   "instance_id": 161,
+   "source_family": "JSPLib",
+   "source_instance": "swv04"
+  },
+  "schedbench-164": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 164,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_9.sm"
+  },
+  "schedbench-165": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 165,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_1.sm"
+  },
+  "schedbench-166": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 166,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_1.sm"
+  },
+  "schedbench-167": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 167,
+   "source_family": "JSPLib",
+   "source_instance": "dmu77"
+  },
+  "schedbench-168": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 168,
+   "source_family": "JSPLib",
+   "source_instance": "orb09"
+  },
+  "schedbench-169": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 169,
+   "source_family": "JSPLib",
+   "source_instance": "ta16js"
+  },
+  "schedbench-17": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 17,
+   "source_family": "JSPLib",
+   "source_instance": "ta35js"
+  },
+  "schedbench-172": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 172,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_9.sm"
+  },
+  "schedbench-173": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 173,
+   "source_family": "JSPLib",
+   "source_instance": "ta50js"
+  },
+  "schedbench-174": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 174,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_10.sm"
+  },
+  "schedbench-176": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 176,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_8.sm"
+  },
+  "schedbench-177": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 177,
+   "source_family": "JSPLib",
+   "source_instance": "ta57js"
+  },
+  "schedbench-178": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 178,
+   "source_family": "JSPLib",
+   "source_instance": "dmu10"
+  },
+  "schedbench-180": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 180,
+   "source_family": "JSPLib",
+   "source_instance": "ta15js"
+  },
+  "schedbench-181": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 181,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_1.sm"
+  },
+  "schedbench-182": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 182,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_4.sm"
+  },
+  "schedbench-183": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 183,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_2.sm"
+  },
+  "schedbench-189": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 189,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_2.sm"
+  },
+  "schedbench-190": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 190,
+   "source_family": "JSPLib",
+   "source_instance": "dmu66"
+  },
+  "schedbench-197": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 197,
+   "source_family": "JSPLib",
+   "source_instance": "dmu51"
+  },
+  "schedbench-2": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x15",
+   "instance_id": 2,
+   "source_family": "JSPLib",
+   "source_instance": "la36"
+  },
+  "schedbench-200": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 200,
+   "source_family": "JSPLib",
+   "source_instance": "ta48js"
+  },
+  "schedbench-203": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 203,
+   "source_family": "JSPLib",
+   "source_instance": "dmu21"
+  },
+  "schedbench-206": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 206,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_7.sm"
+  },
+  "schedbench-209": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x10",
+   "instance_id": 209,
+   "source_family": "JSPLib",
+   "source_instance": "la25"
+  },
+  "schedbench-211": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 211,
+   "source_family": "JSPLib",
+   "source_instance": "dmu61"
+  },
+  "schedbench-212": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 212,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_7.sm"
+  },
+  "schedbench-213": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x10",
+   "instance_id": 213,
+   "source_family": "JSPLib",
+   "source_instance": "la18"
+  },
+  "schedbench-214": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 214,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_2"
+  },
+  "schedbench-220": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 220,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_2.sm"
+  },
+  "schedbench-223": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 223,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_3.sm"
+  },
+  "schedbench-224": {
+   "difficulty": "easy",
+   "family": "ft",
+   "generator_group": "ft-6x6",
+   "instance_id": 224,
+   "source_family": "JSPLib",
+   "source_instance": "ft06"
+  },
+  "schedbench-225": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 225,
+   "source_family": "JSPLib",
+   "source_instance": "ta27js"
+  },
+  "schedbench-226": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 226,
+   "source_family": "JSPLib",
+   "source_instance": "dmu53"
+  },
+  "schedbench-228": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 228,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_1.sm"
+  },
+  "schedbench-229": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 229,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_2.sm"
+  },
+  "schedbench-23": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 23,
+   "source_family": "JSPLib",
+   "source_instance": "dmu63"
+  },
+  "schedbench-231": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-30x10",
+   "instance_id": 231,
+   "source_family": "JSPLib",
+   "source_instance": "la33"
+  },
+  "schedbench-234": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 234,
+   "source_family": "JSPLib",
+   "source_instance": "orb03"
+  },
+  "schedbench-235": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 235,
+   "source_family": "JSPLib",
+   "source_instance": "ta11js"
+  },
+  "schedbench-238": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 238,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_6.sm"
+  },
+  "schedbench-239": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 239,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_1.sm"
+  },
+  "schedbench-24": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 24,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_4.sm"
+  },
+  "schedbench-241": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 241,
+   "source_family": "JSPLib",
+   "source_instance": "dmu26"
+  },
+  "schedbench-242": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 242,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_10.sm"
+  },
+  "schedbench-243": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 243,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_9.sm"
+  },
+  "schedbench-244": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 244,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_4.sm"
+  },
+  "schedbench-247": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 247,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_1.sm"
+  },
+  "schedbench-249": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 249,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_7"
+  },
+  "schedbench-25": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 25,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_3.sm"
+  },
+  "schedbench-250": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 250,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_3.sm"
+  },
+  "schedbench-251": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 251,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_3.sm"
+  },
+  "schedbench-252": {
+   "difficulty": "medium",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 252,
+   "source_family": "JSPLib",
+   "source_instance": "swv14"
+  },
+  "schedbench-257": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 257,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_5.sm"
+  },
+  "schedbench-258": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 258,
+   "source_family": "JSPLib",
+   "source_instance": "dmu46"
+  },
+  "schedbench-259": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 259,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_10.sm"
+  },
+  "schedbench-26": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 26,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_10.sm"
+  },
+  "schedbench-260": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 260,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_4.sm"
+  },
+  "schedbench-262": {
+   "difficulty": "easy",
+   "family": "abz",
+   "generator_group": "abz-10x10",
+   "instance_id": 262,
+   "source_family": "JSPLib",
+   "source_instance": "abz6"
+  },
+  "schedbench-263": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x5",
+   "instance_id": 263,
+   "source_family": "JSPLib",
+   "source_instance": "la07"
+  },
+  "schedbench-264": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 264,
+   "source_family": "JSPLib",
+   "source_instance": "dmu22"
+  },
+  "schedbench-266": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 266,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_3.sm"
+  },
+  "schedbench-268": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 268,
+   "source_family": "JSPLib",
+   "source_instance": "dmu50"
+  },
+  "schedbench-269": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 269,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_2.sm"
+  },
+  "schedbench-272": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 272,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_1.sm"
+  },
+  "schedbench-274": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 274,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_9.sm"
+  },
+  "schedbench-275": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 275,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_10.sm"
+  },
+  "schedbench-276": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 276,
+   "source_family": "JSPLib",
+   "source_instance": "dmu04"
+  },
+  "schedbench-279": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 279,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_8.sm"
+  },
+  "schedbench-28": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 28,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_10.sm"
+  },
+  "schedbench-280": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 280,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_7.sm"
+  },
+  "schedbench-284": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 284,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_3.sm"
+  },
+  "schedbench-285": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 285,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_2.sm"
+  },
+  "schedbench-286": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x15",
+   "instance_id": 286,
+   "source_family": "JSPLib",
+   "source_instance": "la40"
+  },
+  "schedbench-287": {
+   "difficulty": "easy",
+   "family": "ft",
+   "generator_group": "ft-10x10",
+   "instance_id": 287,
+   "source_family": "JSPLib",
+   "source_instance": "ft10"
+  },
+  "schedbench-29": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 29,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_6.sm"
+  },
+  "schedbench-293": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 293,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_1"
+  },
+  "schedbench-295": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 295,
+   "source_family": "JSPLib",
+   "source_instance": "dmu19"
+  },
+  "schedbench-298": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 298,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_2.sm"
+  },
+  "schedbench-299": {
+   "difficulty": "easy",
+   "family": "swv",
+   "generator_group": "swv-20x10",
+   "instance_id": 299,
+   "source_family": "JSPLib",
+   "source_instance": "swv02"
+  },
+  "schedbench-3": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 3,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_1.sm"
+  },
+  "schedbench-30": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 30,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_8.sm"
+  },
+  "schedbench-300": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 300,
+   "source_family": "JSPLib",
+   "source_instance": "ta04js"
+  },
+  "schedbench-301": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 301,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_8.sm"
+  },
+  "schedbench-302": {
+   "difficulty": "hard",
+   "family": "yn",
+   "generator_group": "yn-20x20",
+   "instance_id": 302,
+   "source_family": "JSPLib",
+   "source_instance": "yn1"
+  },
+  "schedbench-306": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 306,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_1.sm"
+  },
+  "schedbench-308": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 308,
+   "source_family": "JSPLib",
+   "source_instance": "dmu03"
+  },
+  "schedbench-309": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 309,
+   "source_family": "JSPLib",
+   "source_instance": "ta17js"
+  },
+  "schedbench-31": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 31,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_9.sm"
+  },
+  "schedbench-311": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 311,
+   "source_family": "JSPLib",
+   "source_instance": "ta37js"
+  },
+  "schedbench-313": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 313,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_1.sm"
+  },
+  "schedbench-314": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 314,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_5.sm"
+  },
+  "schedbench-316": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 316,
+   "source_family": "JSPLib",
+   "source_instance": "dmu38"
+  },
+  "schedbench-317": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 317,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_6.sm"
+  },
+  "schedbench-318": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 318,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_4.sm"
+  },
+  "schedbench-32": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 32,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_7.sm"
+  },
+  "schedbench-320": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 320,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_9.sm"
+  },
+  "schedbench-322": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 322,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_9.sm"
+  },
+  "schedbench-323": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 323,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_5.sm"
+  },
+  "schedbench-324": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 324,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_5.sm"
+  },
+  "schedbench-327": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 327,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_1.sm"
+  },
+  "schedbench-328": {
+   "difficulty": "hard",
+   "family": "swv",
+   "generator_group": "swv-20x15",
+   "instance_id": 328,
+   "source_family": "JSPLib",
+   "source_instance": "swv10"
+  },
+  "schedbench-33": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 33,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_9.sm"
+  },
+  "schedbench-330": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 330,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_5.sm"
+  },
+  "schedbench-331": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 331,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_6.sm"
+  },
+  "schedbench-333": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 333,
+   "source_family": "JSPLib",
+   "source_instance": "dmu31"
+  },
+  "schedbench-335": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 335,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_6.sm"
+  },
+  "schedbench-337": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 337,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_1.sm"
+  },
+  "schedbench-339": {
+   "difficulty": "easy",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 339,
+   "source_family": "JSPLib",
+   "source_instance": "swv20"
+  },
+  "schedbench-342": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 342,
+   "source_family": "JSPLib",
+   "source_instance": "dmu44"
+  },
+  "schedbench-343": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 343,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_2.sm"
+  },
+  "schedbench-345": {
+   "difficulty": "easy",
+   "family": "abz",
+   "generator_group": "abz-10x10",
+   "instance_id": 345,
+   "source_family": "JSPLib",
+   "source_instance": "abz5"
+  },
+  "schedbench-346": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 346,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_6.sm"
+  },
+  "schedbench-347": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 347,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_3.sm"
+  },
+  "schedbench-348": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 348,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_3.sm"
+  },
+  "schedbench-349": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 349,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_7"
+  },
+  "schedbench-35": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 35,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_1.sm"
+  },
+  "schedbench-350": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x5",
+   "instance_id": 350,
+   "source_family": "JSPLib",
+   "source_instance": "la08"
+  },
+  "schedbench-351": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 351,
+   "source_family": "JSPLib",
+   "source_instance": "orb04"
+  },
+  "schedbench-352": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 352,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_4.sm"
+  },
+  "schedbench-353": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 353,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_7.sm"
+  },
+  "schedbench-354": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 354,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_9.sm"
+  },
+  "schedbench-356": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 356,
+   "source_family": "JSPLib",
+   "source_instance": "dmu80"
+  },
+  "schedbench-357": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 357,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_3.sm"
+  },
+  "schedbench-358": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 358,
+   "source_family": "JSPLib",
+   "source_instance": "ta12js"
+  },
+  "schedbench-36": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 36,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_8.sm"
+  },
+  "schedbench-360": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 360,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_9.sm"
+  },
+  "schedbench-361": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 361,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_7.sm"
+  },
+  "schedbench-362": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 362,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_7.sm"
+  },
+  "schedbench-363": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 363,
+   "source_family": "JSPLib",
+   "source_instance": "ta25js"
+  },
+  "schedbench-364": {
+   "difficulty": "easy",
+   "family": "ft",
+   "generator_group": "ft-20x5",
+   "instance_id": 364,
+   "source_family": "JSPLib",
+   "source_instance": "ft20"
+  },
+  "schedbench-365": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 365,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_6.sm"
+  },
+  "schedbench-366": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 366,
+   "source_family": "JSPLib",
+   "source_instance": "ta42js"
+  },
+  "schedbench-367": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 367,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_9.sm"
+  },
+  "schedbench-369": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 369,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_8.sm"
+  },
+  "schedbench-370": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 370,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_4.sm"
+  },
+  "schedbench-374": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 374,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_4.sm"
+  },
+  "schedbench-376": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 376,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_10.sm"
+  },
+  "schedbench-378": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 378,
+   "source_family": "JSPLib",
+   "source_instance": "dmu07"
+  },
+  "schedbench-379": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 379,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_5.sm"
+  },
+  "schedbench-381": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-20x5",
+   "instance_id": 381,
+   "source_family": "JSPLib",
+   "source_instance": "la15"
+  },
+  "schedbench-382": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 382,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_6.sm"
+  },
+  "schedbench-385": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 385,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_5.sm"
+  },
+  "schedbench-386": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 386,
+   "source_family": "JSPLib",
+   "source_instance": "ta49js"
+  },
+  "schedbench-387": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 387,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_1.sm"
+  },
+  "schedbench-388": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 388,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_1.sm"
+  },
+  "schedbench-389": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 389,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_8.sm"
+  },
+  "schedbench-393": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 393,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_6.sm"
+  },
+  "schedbench-394": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 394,
+   "source_family": "JSPLib",
+   "source_instance": "ta63js"
+  },
+  "schedbench-396": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-20x5",
+   "instance_id": 396,
+   "source_family": "JSPLib",
+   "source_instance": "la11"
+  },
+  "schedbench-397": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 397,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_8.sm"
+  },
+  "schedbench-398": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 398,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_7.sm"
+  },
+  "schedbench-400": {
+   "difficulty": "medium",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 400,
+   "source_family": "JSPLib",
+   "source_instance": "swv11"
+  },
+  "schedbench-401": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 401,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_4.sm"
+  },
+  "schedbench-403": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 403,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_5.sm"
+  },
+  "schedbench-404": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 404,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_8.sm"
+  },
+  "schedbench-405": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 405,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_7.sm"
+  },
+  "schedbench-407": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 407,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_5.sm"
+  },
+  "schedbench-409": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 409,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_6.sm"
+  },
+  "schedbench-41": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 41,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_1.sm"
+  },
+  "schedbench-411": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 411,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_2.sm"
+  },
+  "schedbench-412": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 412,
+   "source_family": "JSPLib",
+   "source_instance": "dmu32"
+  },
+  "schedbench-413": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 413,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_1.sm"
+  },
+  "schedbench-416": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 416,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_4.sm"
+  },
+  "schedbench-417": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 417,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_7.sm"
+  },
+  "schedbench-419": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 419,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_4"
+  },
+  "schedbench-42": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 42,
+   "source_family": "JSPLib",
+   "source_instance": "dmu55"
+  },
+  "schedbench-421": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x5",
+   "instance_id": 421,
+   "source_family": "JSPLib",
+   "source_instance": "la02"
+  },
+  "schedbench-423": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 423,
+   "source_family": "JSPLib",
+   "source_instance": "ta29js"
+  },
+  "schedbench-426": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 426,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_9.sm"
+  },
+  "schedbench-428": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 428,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_7.sm"
+  },
+  "schedbench-429": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 429,
+   "source_family": "JSPLib",
+   "source_instance": "dmu35"
+  },
+  "schedbench-430": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 430,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_4.sm"
+  },
+  "schedbench-432": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 432,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_9.sm"
+  },
+  "schedbench-433": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 433,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_5.sm"
+  },
+  "schedbench-434": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 434,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_2.sm"
+  },
+  "schedbench-436": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 436,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_5.sm"
+  },
+  "schedbench-438": {
+   "difficulty": "medium",
+   "family": "swv",
+   "generator_group": "swv-20x10",
+   "instance_id": 438,
+   "source_family": "JSPLib",
+   "source_instance": "swv05"
+  },
+  "schedbench-439": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 439,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_4.sm"
+  },
+  "schedbench-440": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 440,
+   "source_family": "JSPLib",
+   "source_instance": "dmu73"
+  },
+  "schedbench-444": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 444,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_4.sm"
+  },
+  "schedbench-445": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 445,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_4.sm"
+  },
+  "schedbench-447": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 447,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_9.sm"
+  },
+  "schedbench-448": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 448,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_6.sm"
+  },
+  "schedbench-45": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 45,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_7.sm"
+  },
+  "schedbench-450": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 450,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_8.sm"
+  },
+  "schedbench-452": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 452,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_2.sm"
+  },
+  "schedbench-453": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 453,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_1.sm"
+  },
+  "schedbench-454": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 454,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_1.sm"
+  },
+  "schedbench-456": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 456,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_8.sm"
+  },
+  "schedbench-458": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 458,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_3.sm"
+  },
+  "schedbench-460": {
+   "difficulty": "medium",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 460,
+   "source_family": "JSPLib",
+   "source_instance": "swv12"
+  },
+  "schedbench-464": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-20x10",
+   "instance_id": 464,
+   "source_family": "JSPLib",
+   "source_instance": "la30"
+  },
+  "schedbench-466": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 466,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_3.sm"
+  },
+  "schedbench-467": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 467,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_4"
+  },
+  "schedbench-468": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 468,
+   "source_family": "JSPLib",
+   "source_instance": "dmu78"
+  },
+  "schedbench-471": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 471,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_7.sm"
+  },
+  "schedbench-472": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 472,
+   "source_family": "JSPLib",
+   "source_instance": "orb06"
+  },
+  "schedbench-473": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 473,
+   "source_family": "JSPLib",
+   "source_instance": "dmu45"
+  },
+  "schedbench-474": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 474,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_3.sm"
+  },
+  "schedbench-476": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 476,
+   "source_family": "JSPLib",
+   "source_instance": "dmu18"
+  },
+  "schedbench-477": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 477,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_6.sm"
+  },
+  "schedbench-478": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 478,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_5.sm"
+  },
+  "schedbench-480": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 480,
+   "source_family": "JSPLib",
+   "source_instance": "ta32js"
+  },
+  "schedbench-482": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 482,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_6.sm"
+  },
+  "schedbench-483": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 483,
+   "source_family": "JSPLib",
+   "source_instance": "ta28js"
+  },
+  "schedbench-484": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x15",
+   "instance_id": 484,
+   "source_family": "JSPLib",
+   "source_instance": "la37"
+  },
+  "schedbench-486": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 486,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_1.sm"
+  },
+  "schedbench-487": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 487,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_3.sm"
+  },
+  "schedbench-488": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 488,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_4.sm"
+  },
+  "schedbench-49": {
+   "difficulty": "medium",
+   "family": "abz",
+   "generator_group": "abz-20x15",
+   "instance_id": 49,
+   "source_family": "JSPLib",
+   "source_instance": "abz7"
+  },
+  "schedbench-493": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 493,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_10.sm"
+  },
+  "schedbench-496": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 496,
+   "source_family": "JSPLib",
+   "source_instance": "ta47js"
+  },
+  "schedbench-497": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 497,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_7.sm"
+  },
+  "schedbench-498": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 498,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_5.sm"
+  },
+  "schedbench-502": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 502,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_4.sm"
+  },
+  "schedbench-503": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 503,
+   "source_family": "JSPLib",
+   "source_instance": "ta52js"
+  },
+  "schedbench-506": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 506,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_8.sm"
+  },
+  "schedbench-509": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 509,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_1.sm"
+  },
+  "schedbench-51": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 51,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_7.sm"
+  },
+  "schedbench-511": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-30x10",
+   "instance_id": 511,
+   "source_family": "JSPLib",
+   "source_instance": "la35"
+  },
+  "schedbench-516": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 516,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_8.sm"
+  },
+  "schedbench-517": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 517,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_4.sm"
+  },
+  "schedbench-518": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 518,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_5.sm"
+  },
+  "schedbench-52": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 52,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_1.sm"
+  },
+  "schedbench-520": {
+   "difficulty": "hard",
+   "family": "swv",
+   "generator_group": "swv-20x15",
+   "instance_id": 520,
+   "source_family": "JSPLib",
+   "source_instance": "swv09"
+  },
+  "schedbench-521": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 521,
+   "source_family": "JSPLib",
+   "source_instance": "dmu60"
+  },
+  "schedbench-522": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 522,
+   "source_family": "JSPLib",
+   "source_instance": "dmu47"
+  },
+  "schedbench-523": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 523,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_3.sm"
+  },
+  "schedbench-524": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 524,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_2.sm"
+  },
+  "schedbench-525": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 525,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_4.sm"
+  },
+  "schedbench-527": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 527,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_3.sm"
+  },
+  "schedbench-528": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 528,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_2.sm"
+  },
+  "schedbench-53": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 53,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_8.sm"
+  },
+  "schedbench-531": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 531,
+   "source_family": "JSPLib",
+   "source_instance": "ta34js"
+  },
+  "schedbench-532": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 532,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_4.sm"
+  },
+  "schedbench-536": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 536,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_10.sm"
+  },
+  "schedbench-537": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 537,
+   "source_family": "JSPLib",
+   "source_instance": "ta18js"
+  },
+  "schedbench-540": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 540,
+   "source_family": "JSPLib",
+   "source_instance": "dmu68"
+  },
+  "schedbench-544": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p18",
+   "instance_id": 544,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9018_2.sm"
+  },
+  "schedbench-545": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 545,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_6"
+  },
+  "schedbench-546": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 546,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_7.sm"
+  },
+  "schedbench-547": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 547,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_3.sm"
+  },
+  "schedbench-548": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 548,
+   "source_family": "JSPLib",
+   "source_instance": "dmu42"
+  },
+  "schedbench-55": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 55,
+   "source_family": "JSPLib",
+   "source_instance": "ta14js"
+  },
+  "schedbench-550": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 550,
+   "source_family": "JSPLib",
+   "source_instance": "dmu30"
+  },
+  "schedbench-551": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 551,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_3.sm"
+  },
+  "schedbench-552": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 552,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_1.sm"
+  },
+  "schedbench-555": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x5",
+   "instance_id": 555,
+   "source_family": "JSPLib",
+   "source_instance": "la03"
+  },
+  "schedbench-556": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 556,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_4.sm"
+  },
+  "schedbench-557": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 557,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_1.sm"
+  },
+  "schedbench-558": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 558,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_3.sm"
+  },
+  "schedbench-561": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 561,
+   "source_family": "JSPLib",
+   "source_instance": "ta02js"
+  },
+  "schedbench-562": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 562,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_7.sm"
+  },
+  "schedbench-564": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 564,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_6.sm"
+  },
+  "schedbench-565": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x10",
+   "instance_id": 565,
+   "source_family": "JSPLib",
+   "source_instance": "la22"
+  },
+  "schedbench-567": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 567,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_3.sm"
+  },
+  "schedbench-568": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 568,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_7.sm"
+  },
+  "schedbench-569": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 569,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_5.sm"
+  },
+  "schedbench-57": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 57,
+   "source_family": "JSPLib",
+   "source_instance": "dmu70"
+  },
+  "schedbench-570": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 570,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_3.sm"
+  },
+  "schedbench-572": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 572,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_6.sm"
+  },
+  "schedbench-573": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 573,
+   "source_family": "JSPLib",
+   "source_instance": "dmu56"
+  },
+  "schedbench-574": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 574,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_6.sm"
+  },
+  "schedbench-575": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 575,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_9.sm"
+  },
+  "schedbench-576": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 576,
+   "source_family": "JSPLib",
+   "source_instance": "ta70js"
+  },
+  "schedbench-577": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 577,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_7.sm"
+  },
+  "schedbench-578": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 578,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_6.sm"
+  },
+  "schedbench-579": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 579,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_5"
+  },
+  "schedbench-58": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 58,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_5.sm"
+  },
+  "schedbench-581": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 581,
+   "source_family": "JSPLib",
+   "source_instance": "ta43js"
+  },
+  "schedbench-583": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 583,
+   "source_family": "JSPLib",
+   "source_instance": "dmu79"
+  },
+  "schedbench-584": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 584,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_3.sm"
+  },
+  "schedbench-586": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 586,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_9.sm"
+  },
+  "schedbench-589": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 589,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_10.sm"
+  },
+  "schedbench-59": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 59,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_3.sm"
+  },
+  "schedbench-590": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 590,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_10"
+  },
+  "schedbench-593": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 593,
+   "source_family": "JSPLib",
+   "source_instance": "ta46js"
+  },
+  "schedbench-594": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 594,
+   "source_family": "JSPLib",
+   "source_instance": "ta64js"
+  },
+  "schedbench-595": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 595,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_5.sm"
+  },
+  "schedbench-598": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 598,
+   "source_family": "JSPLib",
+   "source_instance": "ta61js"
+  },
+  "schedbench-60": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 60,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_6"
+  },
+  "schedbench-600": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 600,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_2.sm"
+  },
+  "schedbench-601": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 601,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_9.sm"
+  },
+  "schedbench-603": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 603,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_9.sm"
+  },
+  "schedbench-605": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 605,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_10.sm"
+  },
+  "schedbench-606": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 606,
+   "source_family": "JSPLib",
+   "source_instance": "ta55js"
+  },
+  "schedbench-607": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 607,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_5.sm"
+  },
+  "schedbench-608": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 608,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_6.sm"
+  },
+  "schedbench-610": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 610,
+   "source_family": "JSPLib",
+   "source_instance": "ta69js"
+  },
+  "schedbench-611": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 611,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_8.sm"
+  },
+  "schedbench-612": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 612,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_9.sm"
+  },
+  "schedbench-613": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 613,
+   "source_family": "JSPLib",
+   "source_instance": "dmu33"
+  },
+  "schedbench-615": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 615,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_1.sm"
+  },
+  "schedbench-617": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 617,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_8.sm"
+  },
+  "schedbench-619": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x10",
+   "instance_id": 619,
+   "source_family": "JSPLib",
+   "source_instance": "la24"
+  },
+  "schedbench-62": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 62,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_1.sm"
+  },
+  "schedbench-625": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 625,
+   "source_family": "JSPLib",
+   "source_instance": "ta13js"
+  },
+  "schedbench-626": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 626,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_2.sm"
+  },
+  "schedbench-627": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 627,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_9.sm"
+  },
+  "schedbench-63": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 63,
+   "source_family": "JSPLib",
+   "source_instance": "dmu27"
+  },
+  "schedbench-633": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 633,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_1.sm"
+  },
+  "schedbench-637": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 637,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_1.sm"
+  },
+  "schedbench-638": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 638,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_1.sm"
+  },
+  "schedbench-639": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 639,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_3.sm"
+  },
+  "schedbench-64": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 64,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_9.sm"
+  },
+  "schedbench-641": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 641,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_7.sm"
+  },
+  "schedbench-642": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 642,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_1.sm"
+  },
+  "schedbench-643": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 643,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_4.sm"
+  },
+  "schedbench-645": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 645,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_10"
+  },
+  "schedbench-646": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 646,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_7.sm"
+  },
+  "schedbench-652": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 652,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_2.sm"
+  },
+  "schedbench-653": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 653,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_8"
+  },
+  "schedbench-654": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 654,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_6.sm"
+  },
+  "schedbench-655": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x10",
+   "instance_id": 655,
+   "source_family": "JSPLib",
+   "source_instance": "la20"
+  },
+  "schedbench-657": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 657,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_10.sm"
+  },
+  "schedbench-658": {
+   "difficulty": "hard",
+   "family": "swv",
+   "generator_group": "swv-20x15",
+   "instance_id": 658,
+   "source_family": "JSPLib",
+   "source_instance": "swv06"
+  },
+  "schedbench-659": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 659,
+   "source_family": "JSPLib",
+   "source_instance": "ta65js"
+  },
+  "schedbench-66": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-30x10",
+   "instance_id": 66,
+   "source_family": "JSPLib",
+   "source_instance": "la34"
+  },
+  "schedbench-662": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-20x10",
+   "instance_id": 662,
+   "source_family": "JSPLib",
+   "source_instance": "la27"
+  },
+  "schedbench-663": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 663,
+   "source_family": "JSPLib",
+   "source_instance": "orb10"
+  },
+  "schedbench-667": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 667,
+   "source_family": "JSPLib",
+   "source_instance": "dmu16"
+  },
+  "schedbench-668": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 668,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_1.sm"
+  },
+  "schedbench-669": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 669,
+   "source_family": "JSPLib",
+   "source_instance": "ta26js"
+  },
+  "schedbench-670": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 670,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_10.sm"
+  },
+  "schedbench-672": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 672,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_2"
+  },
+  "schedbench-673": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x5",
+   "instance_id": 673,
+   "source_family": "JSPLib",
+   "source_instance": "la06"
+  },
+  "schedbench-676": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x5",
+   "instance_id": 676,
+   "source_family": "JSPLib",
+   "source_instance": "la04"
+  },
+  "schedbench-677": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 677,
+   "source_family": "JSPLib",
+   "source_instance": "dmu72"
+  },
+  "schedbench-678": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 678,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_8.sm"
+  },
+  "schedbench-679": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 679,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_3.sm"
+  },
+  "schedbench-68": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 68,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_10.sm"
+  },
+  "schedbench-681": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 681,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_6.sm"
+  },
+  "schedbench-683": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 683,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_7.sm"
+  },
+  "schedbench-684": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 684,
+   "source_family": "JSPLib",
+   "source_instance": "dmu11"
+  },
+  "schedbench-686": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 686,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_10.sm"
+  },
+  "schedbench-689": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 689,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_10.sm"
+  },
+  "schedbench-69": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 69,
+   "source_family": "JSPLib",
+   "source_instance": "dmu59"
+  },
+  "schedbench-691": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 691,
+   "source_family": "JSPLib",
+   "source_instance": "ta68js"
+  },
+  "schedbench-693": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 693,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_10.sm"
+  },
+  "schedbench-694": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 694,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_2.sm"
+  },
+  "schedbench-695": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 695,
+   "source_family": "JSPLib",
+   "source_instance": "dmu57"
+  },
+  "schedbench-698": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 698,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_7.sm"
+  },
+  "schedbench-70": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 70,
+   "source_family": "JSPLib",
+   "source_instance": "ta39js"
+  },
+  "schedbench-701": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 701,
+   "source_family": "JSPLib",
+   "source_instance": "dmu58"
+  },
+  "schedbench-702": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 702,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_9.sm"
+  },
+  "schedbench-703": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 703,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_10.sm"
+  },
+  "schedbench-704": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 704,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_6.sm"
+  },
+  "schedbench-709": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 709,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_2.sm"
+  },
+  "schedbench-71": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 71,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_7.sm"
+  },
+  "schedbench-710": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 710,
+   "source_family": "JSPLib",
+   "source_instance": "ta21js"
+  },
+  "schedbench-712": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 712,
+   "source_family": "JSPLib",
+   "source_instance": "dmu39"
+  },
+  "schedbench-713": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 713,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_3"
+  },
+  "schedbench-714": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 714,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_6.sm"
+  },
+  "schedbench-716": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 716,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_8.sm"
+  },
+  "schedbench-717": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 717,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_1.sm"
+  },
+  "schedbench-718": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 718,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_10.sm"
+  },
+  "schedbench-719": {
+   "difficulty": "medium",
+   "family": "abz",
+   "generator_group": "abz-20x15",
+   "instance_id": 719,
+   "source_family": "JSPLib",
+   "source_instance": "abz9"
+  },
+  "schedbench-721": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 721,
+   "source_family": "JSPLib",
+   "source_instance": "ta10js"
+  },
+  "schedbench-722": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 722,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_2.sm"
+  },
+  "schedbench-724": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 724,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_2.sm"
+  },
+  "schedbench-727": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-30x10",
+   "instance_id": 727,
+   "source_family": "JSPLib",
+   "source_instance": "la31"
+  },
+  "schedbench-728": {
+   "difficulty": "hard",
+   "family": "yn",
+   "generator_group": "yn-20x20",
+   "instance_id": 728,
+   "source_family": "JSPLib",
+   "source_instance": "yn4"
+  },
+  "schedbench-729": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x15",
+   "instance_id": 729,
+   "source_family": "JSPLib",
+   "source_instance": "la38"
+  },
+  "schedbench-73": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 73,
+   "source_family": "JSPLib",
+   "source_instance": "ta51js"
+  },
+  "schedbench-731": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 731,
+   "source_family": "JSPLib",
+   "source_instance": "ta41js"
+  },
+  "schedbench-732": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 732,
+   "source_family": "JSPLib",
+   "source_instance": "ta31js"
+  },
+  "schedbench-733": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 733,
+   "source_family": "JSPLib",
+   "source_instance": "dmu65"
+  },
+  "schedbench-735": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 735,
+   "source_family": "JSPLib",
+   "source_instance": "dmu15"
+  },
+  "schedbench-736": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 736,
+   "source_family": "JSPLib",
+   "source_instance": "dmu24"
+  },
+  "schedbench-737": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 737,
+   "source_family": "JSPLib",
+   "source_instance": "ta23js"
+  },
+  "schedbench-738": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 738,
+   "source_family": "JSPLib",
+   "source_instance": "dmu43"
+  },
+  "schedbench-739": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x15",
+   "instance_id": 739,
+   "source_family": "JSPLib",
+   "source_instance": "dmu12"
+  },
+  "schedbench-74": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x15",
+   "instance_id": 74,
+   "source_family": "JSPLib",
+   "source_instance": "ta40js"
+  },
+  "schedbench-741": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 741,
+   "source_family": "JSPLib",
+   "source_instance": "ta59js"
+  },
+  "schedbench-742": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 742,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_4.sm"
+  },
+  "schedbench-745": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 745,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_4.sm"
+  },
+  "schedbench-746": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 746,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_2.sm"
+  },
+  "schedbench-748": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 748,
+   "source_family": "JSPLib",
+   "source_instance": "ta62js"
+  },
+  "schedbench-751": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p10",
+   "instance_id": 751,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6010_5.sm"
+  },
+  "schedbench-752": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 752,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_6.sm"
+  },
+  "schedbench-753": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-30x20",
+   "instance_id": 753,
+   "source_family": "JSPLib",
+   "source_instance": "ta44js"
+  },
+  "schedbench-755": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 755,
+   "source_family": "JSPLib",
+   "source_instance": "ta03js"
+  },
+  "schedbench-756": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 756,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_8.sm"
+  },
+  "schedbench-758": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 758,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_2.sm"
+  },
+  "schedbench-759": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 759,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_5.sm"
+  },
+  "schedbench-76": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 76,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_3.sm"
+  },
+  "schedbench-761": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 761,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_3.sm"
+  },
+  "schedbench-764": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 764,
+   "source_family": "JSPLib",
+   "source_instance": "dmu08"
+  },
+  "schedbench-767": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 767,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_9.sm"
+  },
+  "schedbench-77": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 77,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_6.sm"
+  },
+  "schedbench-770": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 770,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_2.sm"
+  },
+  "schedbench-772": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 772,
+   "source_family": "JSPLib",
+   "source_instance": "ta60js"
+  },
+  "schedbench-774": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 774,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_8.sm"
+  },
+  "schedbench-775": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 775,
+   "source_family": "JSPLib",
+   "source_instance": "dmu40"
+  },
+  "schedbench-777": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 777,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_6.sm"
+  },
+  "schedbench-778": {
+   "difficulty": "easy",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 778,
+   "source_family": "JSPLib",
+   "source_instance": "swv17"
+  },
+  "schedbench-779": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 779,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_3.sm"
+  },
+  "schedbench-78": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 78,
+   "source_family": "JSPLib",
+   "source_instance": "ta54js"
+  },
+  "schedbench-780": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p10",
+   "instance_id": 780,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12010_2.sm"
+  },
+  "schedbench-781": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 781,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_6.sm"
+  },
+  "schedbench-782": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 782,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_10.sm"
+  },
+  "schedbench-783": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x15",
+   "instance_id": 783,
+   "source_family": "JSPLib",
+   "source_instance": "ta20js"
+  },
+  "schedbench-784": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 784,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_5"
+  },
+  "schedbench-789": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 789,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_1.sm"
+  },
+  "schedbench-794": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 794,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_2.sm"
+  },
+  "schedbench-795": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 795,
+   "source_family": "JSPLib",
+   "source_instance": "ta05js"
+  },
+  "schedbench-797": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 797,
+   "source_family": "JSPLib",
+   "source_instance": "dmu28"
+  },
+  "schedbench-799": {
+   "difficulty": "medium",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 799,
+   "source_family": "JSPLib",
+   "source_instance": "swv13"
+  },
+  "schedbench-801": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 801,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_4.sm"
+  },
+  "schedbench-803": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 803,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_2.sm"
+  },
+  "schedbench-804": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-20x5",
+   "instance_id": 804,
+   "source_family": "JSPLib",
+   "source_instance": "la13"
+  },
+  "schedbench-807": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 807,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_2.sm"
+  },
+  "schedbench-808": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 808,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_8.sm"
+  },
+  "schedbench-809": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 809,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_7.sm"
+  },
+  "schedbench-810": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 810,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_6.sm"
+  },
+  "schedbench-813": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 813,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_4.sm"
+  },
+  "schedbench-815": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 815,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_3"
+  },
+  "schedbench-816": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 816,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_4.sm"
+  },
+  "schedbench-817": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 817,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_2.sm"
+  },
+  "schedbench-819": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 819,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_2.sm"
+  },
+  "schedbench-821": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 821,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_2.sm"
+  },
+  "schedbench-822": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 822,
+   "source_family": "JSPLib",
+   "source_instance": "orb05"
+  },
+  "schedbench-823": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-50x15",
+   "instance_id": 823,
+   "source_family": "JSPLib",
+   "source_instance": "ta56js"
+  },
+  "schedbench-824": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p13",
+   "instance_id": 824,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3013_8.sm"
+  },
+  "schedbench-825": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 825,
+   "source_family": "JSPLib",
+   "source_instance": "dmu64"
+  },
+  "schedbench-827": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 827,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_6.sm"
+  },
+  "schedbench-829": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 829,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_7.sm"
+  },
+  "schedbench-83": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 83,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_8.sm"
+  },
+  "schedbench-830": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 830,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_5.sm"
+  },
+  "schedbench-831": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 831,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_7.sm"
+  },
+  "schedbench-833": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 833,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_6.sm"
+  },
+  "schedbench-834": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 834,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_7.sm"
+  },
+  "schedbench-836": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 836,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_6.sm"
+  },
+  "schedbench-837": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 837,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_1.sm"
+  },
+  "schedbench-838": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p12",
+   "instance_id": 838,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6012_2.sm"
+  },
+  "schedbench-84": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 84,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_10.sm"
+  },
+  "schedbench-842": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 842,
+   "source_family": "JSPLib",
+   "source_instance": "dmu74"
+  },
+  "schedbench-843": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 843,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_6.sm"
+  },
+  "schedbench-845": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 845,
+   "source_family": "JSPLib",
+   "source_instance": "orb01"
+  },
+  "schedbench-847": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 847,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_5.sm"
+  },
+  "schedbench-848": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 848,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_3.sm"
+  },
+  "schedbench-849": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 849,
+   "source_family": "JSPLib",
+   "source_instance": "dmu76"
+  },
+  "schedbench-85": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 85,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_2"
+  },
+  "schedbench-850": {
+   "difficulty": "hard",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 850,
+   "source_family": "JSPLib",
+   "source_instance": "swv15"
+  },
+  "schedbench-851": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p13",
+   "instance_id": 851,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12013_10.sm"
+  },
+  "schedbench-852": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 852,
+   "source_family": "JSPLib",
+   "source_instance": "dmu01"
+  },
+  "schedbench-856": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 856,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_9.sm"
+  },
+  "schedbench-857": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 857,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_7.sm"
+  },
+  "schedbench-858": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 858,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_8.sm"
+  },
+  "schedbench-859": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 859,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_6.sm"
+  },
+  "schedbench-86": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p19",
+   "instance_id": 86,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9019_3.sm"
+  },
+  "schedbench-862": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 862,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_1.sm"
+  },
+  "schedbench-864": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p17",
+   "instance_id": 864,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3017_7.sm"
+  },
+  "schedbench-865": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x5",
+   "instance_id": 865,
+   "source_family": "JSPLib",
+   "source_instance": "la10"
+  },
+  "schedbench-866": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 866,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_3.sm"
+  },
+  "schedbench-867": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 867,
+   "source_family": "JSPLib",
+   "source_instance": "dmu49"
+  },
+  "schedbench-87": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p12",
+   "instance_id": 87,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3012_5.sm"
+  },
+  "schedbench-870": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 870,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_9.sm"
+  },
+  "schedbench-871": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x10",
+   "instance_id": 871,
+   "source_family": "JSPLib",
+   "source_instance": "la19"
+  },
+  "schedbench-872": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 872,
+   "source_family": "JSPLib",
+   "source_instance": "ta07js"
+  },
+  "schedbench-873": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-30x20",
+   "instance_id": 873,
+   "source_family": "JSPLib",
+   "source_instance": "dmu17"
+  },
+  "schedbench-874": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p18",
+   "instance_id": 874,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12018_8.sm"
+  },
+  "schedbench-875": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 875,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_9"
+  },
+  "schedbench-876": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 876,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_4.sm"
+  },
+  "schedbench-879": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-20x20",
+   "instance_id": 879,
+   "source_family": "JSPLib",
+   "source_instance": "dmu06"
+  },
+  "schedbench-88": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 88,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_3.sm"
+  },
+  "schedbench-882": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p17",
+   "instance_id": 882,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9017_1.sm"
+  },
+  "schedbench-884": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 884,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_5.sm"
+  },
+  "schedbench-885": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 885,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_3.sm"
+  },
+  "schedbench-888": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 888,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_8.sm"
+  },
+  "schedbench-892": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-20x15",
+   "instance_id": 892,
+   "source_family": "JSPLib",
+   "source_instance": "dmu05"
+  },
+  "schedbench-893": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p10",
+   "instance_id": 893,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9010_5.sm"
+  },
+  "schedbench-894": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-10x10",
+   "instance_id": 894,
+   "source_family": "JSPLib",
+   "source_instance": "la17"
+  },
+  "schedbench-896": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p15",
+   "instance_id": 896,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6015_10.sm"
+  },
+  "schedbench-897": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 897,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_10.sm"
+  },
+  "schedbench-898": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p17",
+   "instance_id": 898,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12017_2.sm"
+  },
+  "schedbench-899": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 899,
+   "source_family": "JSPLib",
+   "source_instance": "ta01js"
+  },
+  "schedbench-903": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p15",
+   "instance_id": 903,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9015_7.sm"
+  },
+  "schedbench-904": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 904,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_4.sm"
+  },
+  "schedbench-905": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 905,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_6.sm"
+  },
+  "schedbench-906": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 906,
+   "source_family": "JSPLib",
+   "source_instance": "orb02"
+  },
+  "schedbench-907": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 907,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_4.sm"
+  },
+  "schedbench-909": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 909,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_5.sm"
+  },
+  "schedbench-91": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 91,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_4"
+  },
+  "schedbench-910": {
+   "difficulty": "easy",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 910,
+   "source_family": "JSPLib",
+   "source_instance": "swv16"
+  },
+  "schedbench-912": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 912,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_9.sm"
+  },
+  "schedbench-913": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 913,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_1"
+  },
+  "schedbench-914": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p14",
+   "instance_id": 914,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3014_9.sm"
+  },
+  "schedbench-917": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p19",
+   "instance_id": 917,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6019_4.sm"
+  },
+  "schedbench-919": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 919,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_7.sm"
+  },
+  "schedbench-92": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 92,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_2.sm"
+  },
+  "schedbench-923": {
+   "difficulty": "easy",
+   "family": "orb",
+   "generator_group": "orb-10x10",
+   "instance_id": 923,
+   "source_family": "JSPLib",
+   "source_instance": "orb08"
+  },
+  "schedbench-924": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p19",
+   "instance_id": 924,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3019_5.sm"
+  },
+  "schedbench-925": {
+   "difficulty": "hard",
+   "family": "swv",
+   "generator_group": "swv-20x15",
+   "instance_id": 925,
+   "source_family": "JSPLib",
+   "source_instance": "swv08"
+  },
+  "schedbench-929": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x10",
+   "instance_id": 929,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m10_8"
+  },
+  "schedbench-93": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 93,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_7"
+  },
+  "schedbench-930": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p12",
+   "instance_id": 930,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9012_8.sm"
+  },
+  "schedbench-931": {
+   "difficulty": "medium",
+   "family": "swv",
+   "generator_group": "swv-20x10",
+   "instance_id": 931,
+   "source_family": "JSPLib",
+   "source_instance": "swv03"
+  },
+  "schedbench-932": {
+   "difficulty": "easy",
+   "family": "ta",
+   "generator_group": "ta-15x15",
+   "instance_id": 932,
+   "source_family": "JSPLib",
+   "source_instance": "ta06js"
+  },
+  "schedbench-933": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-40x20",
+   "instance_id": 933,
+   "source_family": "JSPLib",
+   "source_instance": "dmu29"
+  },
+  "schedbench-936": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p18",
+   "instance_id": 936,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3018_10.sm"
+  },
+  "schedbench-938": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 938,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_10.sm"
+  },
+  "schedbench-94": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p15",
+   "instance_id": 94,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3015_5.sm"
+  },
+  "schedbench-942": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-100x10",
+   "instance_id": 942,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j100_m10_10"
+  },
+  "schedbench-944": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-20x10",
+   "instance_id": 944,
+   "source_family": "JSPLib",
+   "source_instance": "la28"
+  },
+  "schedbench-946": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 946,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_5.sm"
+  },
+  "schedbench-947": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p14",
+   "instance_id": 947,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12014_2.sm"
+  },
+  "schedbench-948": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p16",
+   "instance_id": 948,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6016_1.sm"
+  },
+  "schedbench-949": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-15x15",
+   "instance_id": 949,
+   "source_family": "JSPLib",
+   "source_instance": "la39"
+  },
+  "schedbench-952": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 952,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_2.sm"
+  },
+  "schedbench-954": {
+   "difficulty": "medium",
+   "family": "ta",
+   "generator_group": "ta-20x20",
+   "instance_id": 954,
+   "source_family": "JSPLib",
+   "source_instance": "ta24js"
+  },
+  "schedbench-955": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 955,
+   "source_family": "JSPLib",
+   "source_instance": "dmu75"
+  },
+  "schedbench-959": {
+   "difficulty": "medium",
+   "family": "dmu",
+   "generator_group": "dmu-50x20",
+   "instance_id": 959,
+   "source_family": "JSPLib",
+   "source_instance": "dmu37"
+  },
+  "schedbench-960": {
+   "difficulty": "easy",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 960,
+   "source_family": "JSPLib",
+   "source_instance": "dmu34"
+  },
+  "schedbench-961": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p15",
+   "instance_id": 961,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12015_3.sm"
+  },
+  "schedbench-963": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p14",
+   "instance_id": 963,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9014_8.sm"
+  },
+  "schedbench-965": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p10",
+   "instance_id": 965,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3010_4.sm"
+  },
+  "schedbench-967": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p11",
+   "instance_id": 967,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12011_8.sm"
+  },
+  "schedbench-970": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p13",
+   "instance_id": 970,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6013_8.sm"
+  },
+  "schedbench-972": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p14",
+   "instance_id": 972,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6014_7.sm"
+  },
+  "schedbench-973": {
+   "difficulty": "easy",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 973,
+   "source_family": "JSPLib",
+   "source_instance": "swv19"
+  },
+  "schedbench-975": {
+   "difficulty": "easy",
+   "family": "swv",
+   "generator_group": "swv-50x10",
+   "instance_id": 975,
+   "source_family": "JSPLib",
+   "source_instance": "swv18"
+  },
+  "schedbench-976": {
+   "difficulty": "hard",
+   "family": "ta",
+   "generator_group": "ta-50x20",
+   "instance_id": 976,
+   "source_family": "JSPLib",
+   "source_instance": "ta67js"
+  },
+  "schedbench-977": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p19",
+   "instance_id": 977,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12019_5.sm"
+  },
+  "schedbench-978": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p11",
+   "instance_id": 978,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3011_10.sm"
+  },
+  "schedbench-979": {
+   "difficulty": "easy",
+   "family": "j30",
+   "generator_group": "j30-p16",
+   "instance_id": 979,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j3016_8.sm"
+  },
+  "schedbench-98": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p12",
+   "instance_id": 98,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12012_4.sm"
+  },
+  "schedbench-981": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 981,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_10.sm"
+  },
+  "schedbench-982": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p11",
+   "instance_id": 982,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9011_10.sm"
+  },
+  "schedbench-985": {
+   "difficulty": "easy",
+   "family": "tai",
+   "generator_group": "tai-10x100",
+   "instance_id": 985,
+   "source_family": "JSPLib",
+   "source_instance": "tai_j10_m100_3"
+  },
+  "schedbench-988": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p16",
+   "instance_id": 988,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9016_2.sm"
+  },
+  "schedbench-990": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p11",
+   "instance_id": 990,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6011_3.sm"
+  },
+  "schedbench-991": {
+   "difficulty": "hard",
+   "family": "j120",
+   "generator_group": "j120-p16",
+   "instance_id": 991,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j12016_6.sm"
+  },
+  "schedbench-992": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p18",
+   "instance_id": 992,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6018_5.sm"
+  },
+  "schedbench-993": {
+   "difficulty": "hard",
+   "family": "j90",
+   "generator_group": "j90-p13",
+   "instance_id": 993,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j9013_3.sm"
+  },
+  "schedbench-994": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-50x15",
+   "instance_id": 994,
+   "source_family": "JSPLib",
+   "source_instance": "dmu71"
+  },
+  "schedbench-995": {
+   "difficulty": "medium",
+   "family": "j60",
+   "generator_group": "j60-p17",
+   "instance_id": 995,
+   "source_family": "RCPSP-SM",
+   "source_instance": "j6017_8.sm"
+  },
+  "schedbench-997": {
+   "difficulty": "hard",
+   "family": "dmu",
+   "generator_group": "dmu-40x15",
+   "instance_id": 997,
+   "source_family": "JSPLib",
+   "source_instance": "dmu62"
+  },
+  "schedbench-998": {
+   "difficulty": "easy",
+   "family": "la",
+   "generator_group": "la-20x10",
+   "instance_id": 998,
+   "source_family": "JSPLib",
+   "source_instance": "la26"
+  }
+ },
+ "renderings_per_source_instance": {
+  "1": 662
+ },
+ "revision": "ef7824987893b1197affdc53a91bc6866ff3c1d8",
+ "rule": "strata = source-instance family (JSPLib: abz, dmu, ft, la, orb, swv, ta, tai, yn; RCPSP-SM: j30, j60, j90, j120); diagnostic = the 80 items already used (schedbench.eval_ids); held-out = per family a seeded simple random sample of source-instance groups (random.Random(f'{seed}:{family}').sample over sorted source_instance names), proportional allocation by largest remainder of {'JSPLib': 120, 'RCPSP-SM': 120} over the non-diagnostic items; dev = the rest",
+ "seed": 20261207,
+ "splits": {
+  "dev": [
+   "schedbench-1",
+   "schedbench-3",
+   "schedbench-11",
+   "schedbench-14",
+   "schedbench-17",
+   "schedbench-23",
+   "schedbench-25",
+   "schedbench-26",
+   "schedbench-29",
+   "schedbench-30",
+   "schedbench-32",
+   "schedbench-33",
+   "schedbench-35",
+   "schedbench-36",
+   "schedbench-45",
+   "schedbench-53",
+   "schedbench-62",
+   "schedbench-63",
+   "schedbench-64",
+   "schedbench-68",
+   "schedbench-71",
+   "schedbench-74",
+   "schedbench-76",
+   "schedbench-77",
+   "schedbench-78",
+   "schedbench-83",
+   "schedbench-86",
+   "schedbench-87",
+   "schedbench-91",
+   "schedbench-94",
+   "schedbench-104",
+   "schedbench-112",
+   "schedbench-116",
+   "schedbench-119",
+   "schedbench-120",
+   "schedbench-123",
+   "schedbench-125",
+   "schedbench-128",
+   "schedbench-140",
+   "schedbench-142",
+   "schedbench-147",
+   "schedbench-150",
+   "schedbench-153",
+   "schedbench-159",
+   "schedbench-164",
+   "schedbench-176",
+   "schedbench-177",
+   "schedbench-182",
+   "schedbench-183",
+   "schedbench-189",
+   "schedbench-190",
+   "schedbench-197",
+   "schedbench-203",
+   "schedbench-206",
+   "schedbench-209",
+   "schedbench-212",
+   "schedbench-214",
+   "schedbench-220",
+   "schedbench-223",
+   "schedbench-225",
+   "schedbench-226",
+   "schedbench-228",
+   "schedbench-234",
+   "schedbench-239",
+   "schedbench-241",
+   "schedbench-242",
+   "schedbench-243",
+   "schedbench-247",
+   "schedbench-251",
+   "schedbench-257",
+   "schedbench-260",
+   "schedbench-262",
+   "schedbench-263",
+   "schedbench-264",
+   "schedbench-266",
+   "schedbench-269",
+   "schedbench-272",
+   "schedbench-274",
+   "schedbench-276",
+   "schedbench-279",
+   "schedbench-280",
+   "schedbench-284",
+   "schedbench-286",
+   "schedbench-287",
+   "schedbench-298",
+   "schedbench-299",
+   "schedbench-308",
+   "schedbench-309",
+   "schedbench-313",
+   "schedbench-314",
+   "schedbench-317",
+   "schedbench-320",
+   "schedbench-322",
+   "schedbench-323",
+   "schedbench-324",
+   "schedbench-328",
+   "schedbench-337",
+   "schedbench-339",
+   "schedbench-342",
+   "schedbench-346",
+   "schedbench-347",
+   "schedbench-348",
+   "schedbench-353",
+   "schedbench-354",
+   "schedbench-357",
+   "schedbench-358",
+   "schedbench-360",
+   "schedbench-361",
+   "schedbench-362",
+   "schedbench-363",
+   "schedbench-365",
+   "schedbench-366",
+   "schedbench-367",
+   "schedbench-369",
+   "schedbench-374",
+   "schedbench-376",
+   "schedbench-379",
+   "schedbench-385",
+   "schedbench-387",
+   "schedbench-389",
+   "schedbench-393",
+   "schedbench-394",
+   "schedbench-397",
+   "schedbench-401",
+   "schedbench-405",
+   "schedbench-407",
+   "schedbench-409",
+   "schedbench-412",
+   "schedbench-413",
+   "schedbench-416",
+   "schedbench-419",
+   "schedbench-423",
+   "schedbench-426",
+   "schedbench-432",
+   "schedbench-438",
+   "schedbench-439",
+   "schedbench-445",
+   "schedbench-453",
+   "schedbench-456",
+   "schedbench-458",
+   "schedbench-467",
+   "schedbench-472",
+   "schedbench-474",
+   "schedbench-476",
+   "schedbench-477",
+   "schedbench-478",
+   "schedbench-483",
+   "schedbench-484",
+   "schedbench-493",
+   "schedbench-496",
+   "schedbench-498",
+   "schedbench-506",
+   "schedbench-509",
+   "schedbench-511",
+   "schedbench-516",
+   "schedbench-518",
+   "schedbench-521",
+   "schedbench-523",
+   "schedbench-524",
+   "schedbench-527",
+   "schedbench-531",
+   "schedbench-532",
+   "schedbench-536",
+   "schedbench-537",
+   "schedbench-540",
+   "schedbench-544",
+   "schedbench-546",
+   "schedbench-547",
+   "schedbench-552",
+   "schedbench-555",
+   "schedbench-556",
+   "schedbench-562",
+   "schedbench-564",
+   "schedbench-567",
+   "schedbench-570",
+   "schedbench-572",
+   "schedbench-575",
+   "schedbench-577",
+   "schedbench-578",
+   "schedbench-579",
+   "schedbench-583",
+   "schedbench-584",
+   "schedbench-586",
+   "schedbench-594",
+   "schedbench-595",
+   "schedbench-601",
+   "schedbench-603",
+   "schedbench-605",
+   "schedbench-607",
+   "schedbench-612",
+   "schedbench-625",
+   "schedbench-626",
+   "schedbench-633",
+   "schedbench-638",
+   "schedbench-639",
+   "schedbench-641",
+   "schedbench-642",
+   "schedbench-643",
+   "schedbench-645",
+   "schedbench-646",
+   "schedbench-654",
+   "schedbench-657",
+   "schedbench-659",
+   "schedbench-667",
+   "schedbench-668",
+   "schedbench-673",
+   "schedbench-678",
+   "schedbench-681",
+   "schedbench-683",
+   "schedbench-684",
+   "schedbench-698",
+   "schedbench-702",
+   "schedbench-704",
+   "schedbench-713",
+   "schedbench-714",
+   "schedbench-718",
+   "schedbench-721",
+   "schedbench-722",
+   "schedbench-724",
+   "schedbench-727",
+   "schedbench-729",
+   "schedbench-732",
+   "schedbench-735",
+   "schedbench-745",
+   "schedbench-746",
+   "schedbench-751",
+   "schedbench-752",
+   "schedbench-753",
+   "schedbench-755",
+   "schedbench-759",
+   "schedbench-767",
+   "schedbench-770",
+   "schedbench-772",
+   "schedbench-774",
+   "schedbench-775",
+   "schedbench-777",
+   "schedbench-778",
+   "schedbench-779",
+   "schedbench-781",
+   "schedbench-782",
+   "schedbench-794",
+   "schedbench-797",
+   "schedbench-799",
+   "schedbench-803",
+   "schedbench-807",
+   "schedbench-808",
+   "schedbench-810",
+   "schedbench-824",
+   "schedbench-825",
+   "schedbench-827",
+   "schedbench-829",
+   "schedbench-831",
+   "schedbench-833",
+   "schedbench-836",
+   "schedbench-837",
+   "schedbench-838",
+   "schedbench-842",
+   "schedbench-848",
+   "schedbench-850",
+   "schedbench-856",
+   "schedbench-859",
+   "schedbench-862",
+   "schedbench-870",
+   "schedbench-871",
+   "schedbench-874",
+   "schedbench-875",
+   "schedbench-892",
+   "schedbench-897",
+   "schedbench-898",
+   "schedbench-899",
+   "schedbench-903",
+   "schedbench-907",
+   "schedbench-910",
+   "schedbench-912",
+   "schedbench-913",
+   "schedbench-914",
+   "schedbench-924",
+   "schedbench-929",
+   "schedbench-930",
+   "schedbench-932",
+   "schedbench-933",
+   "schedbench-944",
+   "schedbench-948",
+   "schedbench-952",
+   "schedbench-954",
+   "schedbench-959",
+   "schedbench-960",
+   "schedbench-961",
+   "schedbench-963",
+   "schedbench-967",
+   "schedbench-970",
+   "schedbench-976",
+   "schedbench-977",
+   "schedbench-979",
+   "schedbench-982",
+   "schedbench-988",
+   "schedbench-990",
+   "schedbench-992",
+   "schedbench-995",
+   "schedbench-998",
+   "schedbench-1000",
+   "schedbench-1005",
+   "schedbench-1010",
+   "schedbench-1012",
+   "schedbench-1014",
+   "schedbench-1015",
+   "schedbench-1016",
+   "schedbench-1017",
+   "schedbench-1020",
+   "schedbench-1023",
+   "schedbench-1025",
+   "schedbench-1029",
+   "schedbench-1030",
+   "schedbench-1031",
+   "schedbench-1033",
+   "schedbench-1034",
+   "schedbench-1036",
+   "schedbench-1039",
+   "schedbench-1041",
+   "schedbench-1043",
+   "schedbench-1044",
+   "schedbench-1051",
+   "schedbench-1056",
+   "schedbench-1060",
+   "schedbench-1062",
+   "schedbench-1069",
+   "schedbench-1070",
+   "schedbench-1075",
+   "schedbench-1077",
+   "schedbench-1078",
+   "schedbench-1079",
+   "schedbench-1089",
+   "schedbench-1093",
+   "schedbench-1098",
+   "schedbench-1100",
+   "schedbench-1101",
+   "schedbench-1102",
+   "schedbench-1108",
+   "schedbench-1112",
+   "schedbench-1114",
+   "schedbench-1124",
+   "schedbench-1126"
+  ],
+  "diagnostic": [
+   "schedbench-59",
+   "schedbench-85",
+   "schedbench-93",
+   "schedbench-107",
+   "schedbench-133",
+   "schedbench-138",
+   "schedbench-139",
+   "schedbench-151",
+   "schedbench-152",
+   "schedbench-173",
+   "schedbench-178",
+   "schedbench-238",
+   "schedbench-244",
+   "schedbench-252",
+   "schedbench-293",
+   "schedbench-316",
+   "schedbench-331",
+   "schedbench-350",
+   "schedbench-352",
+   "schedbench-364",
+   "schedbench-388",
+   "schedbench-398",
+   "schedbench-400",
+   "schedbench-428",
+   "schedbench-450",
+   "schedbench-454",
+   "schedbench-466",
+   "schedbench-488",
+   "schedbench-525",
+   "schedbench-528",
+   "schedbench-550",
+   "schedbench-561",
+   "schedbench-568",
+   "schedbench-589",
+   "schedbench-590",
+   "schedbench-598",
+   "schedbench-611",
+   "schedbench-619",
+   "schedbench-637",
+   "schedbench-662",
+   "schedbench-676",
+   "schedbench-694",
+   "schedbench-701",
+   "schedbench-703",
+   "schedbench-710",
+   "schedbench-716",
+   "schedbench-719",
+   "schedbench-756",
+   "schedbench-761",
+   "schedbench-764",
+   "schedbench-784",
+   "schedbench-801",
+   "schedbench-821",
+   "schedbench-822",
+   "schedbench-830",
+   "schedbench-852",
+   "schedbench-857",
+   "schedbench-872",
+   "schedbench-884",
+   "schedbench-896",
+   "schedbench-904",
+   "schedbench-906",
+   "schedbench-923",
+   "schedbench-938",
+   "schedbench-949",
+   "schedbench-955",
+   "schedbench-1002",
+   "schedbench-1006",
+   "schedbench-1013",
+   "schedbench-1024",
+   "schedbench-1026",
+   "schedbench-1032",
+   "schedbench-1050",
+   "schedbench-1076",
+   "schedbench-1081",
+   "schedbench-1082",
+   "schedbench-1083",
+   "schedbench-1086",
+   "schedbench-1092",
+   "schedbench-1109"
+  ],
+  "heldout": [
+   "schedbench-2",
+   "schedbench-10",
+   "schedbench-12",
+   "schedbench-24",
+   "schedbench-28",
+   "schedbench-31",
+   "schedbench-41",
+   "schedbench-42",
+   "schedbench-49",
+   "schedbench-51",
+   "schedbench-52",
+   "schedbench-55",
+   "schedbench-57",
+   "schedbench-58",
+   "schedbench-60",
+   "schedbench-66",
+   "schedbench-69",
+   "schedbench-70",
+   "schedbench-73",
+   "schedbench-84",
+   "schedbench-88",
+   "schedbench-92",
+   "schedbench-98",
+   "schedbench-100",
+   "schedbench-102",
+   "schedbench-114",
+   "schedbench-127",
+   "schedbench-130",
+   "schedbench-131",
+   "schedbench-135",
+   "schedbench-145",
+   "schedbench-149",
+   "schedbench-155",
+   "schedbench-161",
+   "schedbench-165",
+   "schedbench-166",
+   "schedbench-167",
+   "schedbench-168",
+   "schedbench-169",
+   "schedbench-172",
+   "schedbench-174",
+   "schedbench-180",
+   "schedbench-181",
+   "schedbench-200",
+   "schedbench-211",
+   "schedbench-213",
+   "schedbench-224",
+   "schedbench-229",
+   "schedbench-231",
+   "schedbench-235",
+   "schedbench-249",
+   "schedbench-250",
+   "schedbench-258",
+   "schedbench-259",
+   "schedbench-268",
+   "schedbench-275",
+   "schedbench-285",
+   "schedbench-295",
+   "schedbench-300",
+   "schedbench-301",
+   "schedbench-302",
+   "schedbench-306",
+   "schedbench-311",
+   "schedbench-318",
+   "schedbench-327",
+   "schedbench-330",
+   "schedbench-333",
+   "schedbench-335",
+   "schedbench-343",
+   "schedbench-345",
+   "schedbench-349",
+   "schedbench-351",
+   "schedbench-356",
+   "schedbench-370",
+   "schedbench-378",
+   "schedbench-381",
+   "schedbench-382",
+   "schedbench-386",
+   "schedbench-396",
+   "schedbench-403",
+   "schedbench-404",
+   "schedbench-411",
+   "schedbench-417",
+   "schedbench-421",
+   "schedbench-429",
+   "schedbench-430",
+   "schedbench-433",
+   "schedbench-434",
+   "schedbench-436",
+   "schedbench-440",
+   "schedbench-444",
+   "schedbench-447",
+   "schedbench-448",
+   "schedbench-452",
+   "schedbench-460",
+   "schedbench-464",
+   "schedbench-468",
+   "schedbench-471",
+   "schedbench-473",
+   "schedbench-480",
+   "schedbench-482",
+   "schedbench-486",
+   "schedbench-487",
+   "schedbench-497",
+   "schedbench-502",
+   "schedbench-503",
+   "schedbench-517",
+   "schedbench-520",
+   "schedbench-522",
+   "schedbench-545",
+   "schedbench-548",
+   "schedbench-551",
+   "schedbench-557",
+   "schedbench-558",
+   "schedbench-565",
+   "schedbench-569",
+   "schedbench-573",
+   "schedbench-574",
+   "schedbench-576",
+   "schedbench-581",
+   "schedbench-593",
+   "schedbench-600",
+   "schedbench-606",
+   "schedbench-608",
+   "schedbench-610",
+   "schedbench-613",
+   "schedbench-615",
+   "schedbench-617",
+   "schedbench-627",
+   "schedbench-652",
+   "schedbench-653",
+   "schedbench-655",
+   "schedbench-658",
+   "schedbench-663",
+   "schedbench-669",
+   "schedbench-670",
+   "schedbench-672",
+   "schedbench-677",
+   "schedbench-679",
+   "schedbench-686",
+   "schedbench-689",
+   "schedbench-691",
+   "schedbench-693",
+   "schedbench-695",
+   "schedbench-709",
+   "schedbench-712",
+   "schedbench-717",
+   "schedbench-728",
+   "schedbench-731",
+   "schedbench-733",
+   "schedbench-736",
+   "schedbench-737",
+   "schedbench-738",
+   "schedbench-739",
+   "schedbench-741",
+   "schedbench-742",
+   "schedbench-748",
+   "schedbench-758",
+   "schedbench-780",
+   "schedbench-783",
+   "schedbench-789",
+   "schedbench-795",
+   "schedbench-804",
+   "schedbench-809",
+   "schedbench-813",
+   "schedbench-815",
+   "schedbench-816",
+   "schedbench-817",
+   "schedbench-819",
+   "schedbench-823",
+   "schedbench-834",
+   "schedbench-843",
+   "schedbench-845",
+   "schedbench-847",
+   "schedbench-849",
+   "schedbench-851",
+   "schedbench-858",
+   "schedbench-864",
+   "schedbench-865",
+   "schedbench-866",
+   "schedbench-867",
+   "schedbench-873",
+   "schedbench-876",
+   "schedbench-879",
+   "schedbench-882",
+   "schedbench-885",
+   "schedbench-888",
+   "schedbench-893",
+   "schedbench-894",
+   "schedbench-905",
+   "schedbench-909",
+   "schedbench-917",
+   "schedbench-919",
+   "schedbench-925",
+   "schedbench-931",
+   "schedbench-936",
+   "schedbench-942",
+   "schedbench-946",
+   "schedbench-947",
+   "schedbench-965",
+   "schedbench-972",
+   "schedbench-973",
+   "schedbench-975",
+   "schedbench-978",
+   "schedbench-981",
+   "schedbench-985",
+   "schedbench-991",
+   "schedbench-993",
+   "schedbench-994",
+   "schedbench-997",
+   "schedbench-1003",
+   "schedbench-1007",
+   "schedbench-1009",
+   "schedbench-1022",
+   "schedbench-1035",
+   "schedbench-1037",
+   "schedbench-1038",
+   "schedbench-1040",
+   "schedbench-1042",
+   "schedbench-1047",
+   "schedbench-1049",
+   "schedbench-1052",
+   "schedbench-1058",
+   "schedbench-1066",
+   "schedbench-1067",
+   "schedbench-1068",
+   "schedbench-1071",
+   "schedbench-1080",
+   "schedbench-1087",
+   "schedbench-1091",
+   "schedbench-1094",
+   "schedbench-1099",
+   "schedbench-1105",
+   "schedbench-1106",
+   "schedbench-1117",
+   "schedbench-1120",
+   "schedbench-1123",
+   "schedbench-1125",
+   "schedbench-1127",
+   "schedbench-1132"
+  ]
+ },
+ "totals": {
+  "dev": 342,
+  "diagnostic": 80,
+  "heldout": 240
+ }
+}
