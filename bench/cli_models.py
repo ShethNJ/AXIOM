@@ -173,6 +173,153 @@ def cmd_run(vendor: str, jobs: int) -> None:
                   + (f" TOOLS={r['tool_events']}" if r.get("tool_events") else ""), flush=True)
 
 
+# ----------------------------------------------------------------------------- SCHEDBench at medium effort
+# User request 2026-12-06 23:05 IST: "SCHEDBench, run with opus medium, neon medium and gpt 6.2 sol medium".
+SCHED_RUNS = {
+    "codex-gpt-6.2-sol-medium": ("codex", "gpt-6.2-sol", "medium", "GPT-6.2-Sol (medium) via Codex CLI"),
+    "agy-gemini-4-neon-medium": ("agy", "gemini-4-neon-medium", "medium", "Gemini 4 Neon (Medium) via Antigravity CLI"),
+    "agy-claude-opus-5-5-medium": ("agy", "claude-opus-5-5-medium", "medium",
+                                   "Claude Opus 5.5 (Medium) via Antigravity CLI"),
+}
+SCHED_SUITE = "p2"
+
+
+def _codex_any(prompt: str, model: str, effort: str) -> dict:
+    with tempfile.TemporaryDirectory(prefix="cp-codex-") as d:
+        cmd = ["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--json", "-C", d,
+               "-m", model, "-c", f'model_reasoning_effort="{effort}"', "-"]
+        t0 = time.perf_counter()
+        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=TIMEOUT_S,
+                           cwd=d, shell=(os.name == "nt"))
+        lat = time.perf_counter() - t0
+    text, tools, usage, errors = "", [], {}, []
+    for line in p.stdout.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        it = ev.get("item") or {}
+        if ev.get("type") == "item.completed" and it.get("type") == "agent_message":
+            text = it.get("text") or text
+        elif ev.get("type") == "item.completed" and it.get("type") not in ("agent_message", "reasoning", "error"):
+            tools.append(it.get("type"))
+        elif ev.get("type") == "turn.completed":
+            usage = ev.get("usage") or {}
+        elif ev.get("type") in ("error", "turn.failed"):
+            errors.append(str(ev)[:300])
+    return {"raw_output": text, "tool_events": tools, "usage": usage, "latency_s": round(lat, 1),
+            "exit_code": p.returncode, "errors": errors + ([p.stderr[-300:]] if p.returncode else [])}
+
+
+def _agy_stdin(prompt: str, model: str) -> dict:
+    """Prompt on stdin (stream-json): SCHEDBench prompts reach 60k chars, above the Windows argument limit."""
+    msg = json.dumps({"event": "user", "message": {"role": "user", "content": prompt}}, ensure_ascii=False) + "\n"
+    with tempfile.TemporaryDirectory(prefix="cp-agy-") as d:
+        cmd = [str(AGY), "--input-format", "stream-json", "--output-format", "stream-json", "--model", model,
+               "--sandbox", "-p="]
+        t0 = time.perf_counter()
+        p = subprocess.run(cmd, input=msg, capture_output=True, text=True, encoding="utf-8", timeout=TIMEOUT_S, cwd=d)
+        lat = time.perf_counter() - t0
+    res, tools = {}, []
+    for line in p.stdout.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if ev.get("event") == "result":
+            res = ev.get("result") or {}
+        elif ev.get("event") == "step_update":
+            st = (ev.get("step_update") or {}).get("step_type")
+            if st and st not in ("agent_response", "thinking", "user_input") and st not in tools:
+                tools.append(st)
+    return {"raw_output": res.get("response") or "", "tool_events": tools, "usage": res.get("usage") or {},
+            "latency_s": round(lat, 1), "exit_code": p.returncode, "status_cli": res.get("status"),
+            "errors": ([res.get("error")] if res.get("error") else []) + ([p.stderr[-300:]] if p.returncode else [])}
+
+
+def sched_items(suites=None) -> list[dict]:
+    suites = suites or _suites()
+    return sorted(suites[SCHED_SUITE].items(SPLIT), key=lambda it: hashlib.sha256(it["item_id"].encode()).hexdigest())
+
+
+def sched_one(tag: str, suite, item: dict) -> dict:
+    kind, model, effort, label = SCHED_RUNS[tag]
+    path = OUT / tag / SCHED_SUITE / f"{item['item_id']}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    prompt = prompt_for(suite, item)
+    rec = {"tag": tag, "vendor": kind, "model": model, "effort": effort, "label": label, "suite": SCHED_SUITE,
+           "split": SPLIT, "item_id": item["item_id"], "prompt_chars": len(prompt),
+           "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()[:16],
+           "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+    try:
+        rec.update(_codex_any(prompt, model, effort) if kind == "codex" else _agy_stdin(prompt, model))
+        rec["status"] = "ok" if rec["raw_output"] else "error"
+    except subprocess.TimeoutExpired:
+        rec.update({"status": "timeout", "raw_output": "", "tool_events": [], "errors": [f"timeout {TIMEOUT_S}s"]})
+    except Exception as e:  # noqa: BLE001 - kept as a failure
+        rec.update({"status": "error", "raw_output": "", "tool_events": [], "errors": [f"{type(e).__name__}: {e}"]})
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
+    return rec
+
+
+def cmd_sched(tag: str, jobs: int) -> None:
+    suites = _suites()
+    items = sched_items(suites)
+    print(f"{tag}: {len(items)} SCHEDBench held-out items, {jobs} at a time", flush=True)
+    done = 0
+    with cf.ThreadPoolExecutor(jobs) as ex:
+        futs = {ex.submit(sched_one, tag, suites[SCHED_SUITE], it): it["item_id"] for it in items}
+        for f in cf.as_completed(futs):
+            r = f.result()
+            done += 1
+            print(f"[{done}/{len(items)}] {tag} {futs[f]} {r['status']} {r.get('latency_s')}s"
+                  + (f" TOOLS={r['tool_events']}" if r.get("tool_events") else ""), flush=True)
+
+
+def cmd_sched_score() -> dict:
+    suites = _suites()
+    s = suites[SCHED_SUITE]
+    items = sched_items(suites)
+    table = {}
+    for tag, (_, _, _, label) in list(SCHED_RUNS.items()) + [("criticalpath-v5", (None, None, None, "criticalpath-v5"))]:
+        rows, tools = [], 0
+        for it in items:
+            if tag == "criticalpath-v5":
+                try:
+                    out = s.run_engine(it)
+                except Exception:  # noqa: BLE001
+                    out = None
+            else:
+                p = OUT / tag / SCHED_SUITE / f"{it['item_id']}.json"
+                if not p.exists():
+                    continue
+                rec = json.loads(p.read_text(encoding="utf-8"))
+                tools += bool(rec.get("tool_events"))
+                out = parse_for(s, rec.get("raw_output") or "") if rec.get("status") == "ok" else None
+            sc = s.score(it, out)
+            rows.append((it["item_id"], sc))
+            if tag != "criticalpath-v5":
+                rec["parsed_output"], rec["score"] = out, sc
+                p.write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+        if not rows:
+            continue
+        k = sum(bool(sc["correct"]) for _, sc in rows)
+        feas = [sc.get("metrics", {}).get("feasible") for _, sc in rows]
+        gaps = [sc.get("metrics", {}).get("gap") for _, sc in rows if sc.get("metrics", {}).get("gap") is not None]
+        table[tag] = {"model": label, "n_planned": len(items), "n_attempted": len(rows), "correct": k,
+                      "pct": round(100 * k / len(rows), 1), "wilson95": wilson(k, len(rows)),
+                      "feasible": sum(bool(x) for x in feas), "mean_gap": (round(sum(gaps) / len(gaps), 4) if gaps else None),
+                      "items_with_tool_use": tools, "correct_means": "suite scorer 'correct' (see BENCHMARKS.md P2)"}
+    (OUT / "summary_schedbench.json").write_text(json.dumps(table, indent=1), encoding="utf-8")
+    for tag, r in table.items():
+        print(f"{tag:28s} correct {r['correct']:3d}/{r['n_attempted']:<3d} of {r['n_planned']} "
+              f"[{r['wilson95'][0]}, {r['wilson95'][1]}] feasible {r['feasible']} mean_gap {r['mean_gap']} "
+              f"tools={r['items_with_tool_use']}")
+    return table
+
+
 # ----------------------------------------------------------------------------- Claude subagents
 def cmd_export_claude(batch: int) -> None:
     suites = _suites()
@@ -345,7 +492,15 @@ def main(argv=None) -> None:
     i.add_argument("file")
     i.add_argument("--tool-uses", type=int, default=None)
     sub.add_parser("score")
+    sr = sub.add_parser("sched")
+    sr.add_argument("--tag", choices=sorted(SCHED_RUNS), required=True)
+    sr.add_argument("--jobs", type=int, default=4)
+    sub.add_parser("sched-score")
     a = ap.parse_args(argv)
+    if a.cmd == "sched":
+        return cmd_sched(a.tag, a.jobs)
+    if a.cmd == "sched-score":
+        return cmd_sched_score()
     if a.cmd == "plan":
         cmd_plan()
     elif a.cmd == "run":

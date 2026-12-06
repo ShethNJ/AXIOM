@@ -59,3 +59,18 @@ Two post-hoc diagnostic columns, applied identically to every row and labelled "
   "Wednesday, December 21, 2011" first and the schedule after. Diagnostic: also read written dates, prefer the
   first sentence's date. This is a limitation of OUR extractor, not of the model.
 The official/pre-registered score remains the headline number.
+
+## Amendment 4 (23:12 IST, before any SCHEDBench model call): SCHEDBench at medium effort (user request)
+User request: "SCHEDBench, run with opus medium, neon medium and gpt 6.2 sol medium."
+| Tag | Called through | Model id | Effort |
+| --- | --- | --- | --- |
+| codex-gpt-6.2-sol-medium | Codex CLI, read-only sandbox, empty temp dir | gpt-6.2-sol | medium |
+| agy-gemini-4-neon-medium | Antigravity CLI, --sandbox, prompt on stdin (stream-json), empty temp dir | gemini-4-neon-medium | medium |
+| agy-claude-opus-5-5-medium | Antigravity CLI (same as above) | claude-opus-5-5-medium | medium |
+Opus goes through the Antigravity CLI (not Claude Code subagents) so that every SCHEDBench row gets one fresh
+session per item and the same transport. Items: ALL 80 P2 held-out items (40 JSPLib + 40 RCPSP-SM), official prompt
+from suite.direct_prompt with the same guard line, official response format parsed by suite.parse_direct.
+Score: suite scorer unchanged ("correct" = feasible under our checker AND gap <= 5% vs best known solution), plus
+feasible count and mean gap. RCPSP-SM text can drop precedence arcs (BENCHMARKS.md finding): feasibility is
+"feasible for the text". Timeouts (900 s), errors and unparseable outputs are failures. Each item attempted once.
+These rows are medium effort by request and are labelled so; they are not the xhigh rows of the other suites.
