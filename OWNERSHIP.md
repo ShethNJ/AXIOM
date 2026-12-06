@@ -27,3 +27,4 @@
 - wA-engine (A1–A6, B1–B6, oracle findings F1/F2): cpath/engine/{stn,checker,certs,optimize,counterfactual,scheduler}.py, cpath/analyzers/{diagnose,recover}.py, cpath/checkers/schedule_checks.py, tests/test_engine.py, tests/test_stn_props.py, tests/test_optimize.py
 - H1 keeps: schemas.py, registry.py, llm.py, dispatch.py, ir/compile.py (until wF starts), demo.py, check.py, DEMO_SPEC, INTERFACES, README, pyproject
 - wC-evidence (C1–C7): cpath/evidence/** , tests/test_evidence.py, tests/fixtures/evidence/**
+- R-math (review, read-only on production): tests/review/** , review/REVIEW_MATH.md

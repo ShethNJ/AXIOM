@@ -27,3 +27,9 @@ known limitations; what H1 must integrate (exact changes to H1 files, if any); b
 The 22:05 hard stop no longer applies. Correctness and completeness over speed. Finish your CURRENT task to its
 acceptance criteria (do not cut corners to hit a time), commit, and hand off. Your next task will come from
 orchestration/PLAN.md (full-scope plan, on master). Keep commits small so H1 can merge incrementally.
+
+## UPDATE 22:05 IST — integration rule (two merges were rolled back for this)
+Before EVERY handoff: `git merge master` into your branch, then run the WHOLE `python check.py` (not only your
+tests). Other workers' modules depend on yours; if you change the shape of anything another module reads,
+keep the old shape working (add, do not rename) and document the stable API in your module docstring.
+H1 merges only branches that are green against the current master; a red merge is undone immediately.
