@@ -97,16 +97,21 @@ export function isNotAccepted(verdict: string | undefined): boolean {
   return !!verdict && verdict.toLowerCase().startsWith("not accepted");
 }
 
-/** Plans to mark on the frontier: the deterministic plan and every accepted / not-accepted claim. */
+/**
+ * Plans to mark on the frontier: the deterministic plan (with its 95% CI) and every accepted / not-accepted
+ * claim (validated estimate, whisker down to the one-sided lower bound).
+ */
 export function frontierHighlights(risk: RiskResult): FrontierHighlight[] {
   const out: FrontierHighlight[] = [];
   const det = risk.deterministic_plan;
   if (det && det.cost_usd !== undefined)
     out.push({
       key: "det",
-      label: "deterministic plan",
+      label: "On time on paper",
       cost_usd: det.cost_usd,
       p_on_time: det.p_on_time,
+      lo: det.p_on_time_ci95?.[0],
+      hi: det.p_on_time_ci95?.[1],
       lever_ids: det.lever_ids ?? [],
       kind: "deterministic",
       source: "risk.result.deterministic_plan",
@@ -116,10 +121,10 @@ export function frontierHighlights(risk: RiskResult): FrontierHighlight[] {
     if (!ok && !isNotAccepted(c.verdict)) continue;
     out.push({
       key: `claim-${c.rank}`,
-      label: ok ? "accepted" : "not accepted",
+      label: ok ? "Cheapest reliable plan" : "Not accepted",
       cost_usd: c.cost_usd,
       p_on_time: c.validation.p_hat,
-      lcb: c.validation.lcb,
+      lo: c.validation.lcb,
       lever_ids: c.lever_ids,
       kind: ok ? "accepted" : "rejected",
       source: `risk.result.chance.claims[rank ${c.rank}]`,

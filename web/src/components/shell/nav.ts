@@ -5,6 +5,7 @@ import {
   FileSearch,
   FlaskConical,
   Gauge,
+  Newspaper,
   SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
@@ -16,9 +17,13 @@ export interface NavItem {
   description: string;
 }
 
-/** The 7 pages. Routes are stable: other workers and tests link to them. */
+/**
+ * The pages. Routes are stable: other workers and tests link to them. "/" is the Briefing (the story, in
+ * pitch order); the Control Tower moved to /control-tower.
+ */
 export const NAV: NavItem[] = [
-  { to: "/", label: "Control Tower", icon: Gauge, description: "Health, reliability, schedule and recovery" },
+  { to: "/", label: "Briefing", icon: Newspaper, description: "The story in six findings, each with its proof" },
+  { to: "/control-tower", label: "Control Tower", icon: Gauge, description: "Health, reliability, schedule and recovery" },
   { to: "/workspace", label: "AI Workspace", icon: Bot, description: "Natural-language jobs, compiled and run" },
   { to: "/decision", label: "Decision Intelligence", icon: BrainCircuit, description: "Why, ask, reserve, spend, verify, act" },
   { to: "/judge", label: "Judge Mode", icon: SlidersHorizontal, description: "Change the inputs, watch the decision move" },

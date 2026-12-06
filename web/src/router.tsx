@@ -3,6 +3,7 @@ import { createBrowserRouter, type RouteObject } from "react-router-dom";
 import { AppShell } from "@/components/shell/AppShell";
 import { NotFound } from "@/components/NotFound";
 
+const Briefing = lazy(() => import("@/pages/briefing"));
 const ControlTower = lazy(() => import("@/pages/control-tower"));
 const Workspace = lazy(() => import("@/pages/workspace"));
 const Decision = lazy(() => import("@/pages/decision"));
@@ -17,7 +18,8 @@ export const routes: RouteObject[] = [
     path: "/",
     element: <AppShell />,
     children: [
-      { index: true, element: <ControlTower /> },
+      { index: true, element: <Briefing /> },
+      { path: "control-tower", element: <ControlTower /> },
       { path: "workspace", element: <Workspace /> },
       { path: "decision", element: <Decision /> },
       { path: "judge", element: <Judge /> },

@@ -2,6 +2,8 @@ import { Menu, X } from "lucide-react";
 import { Suspense, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useMeta } from "@/api/hooks";
+import { dayToDate } from "@/lib/derive";
+import { useScrollToHash } from "@/lib/useScrollToHash";
 import { LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,10 +18,7 @@ function Brand() {
         <rect width="32" height="32" rx="6" className="fill-fg" />
         <path d="M6 22h6l4-12 4 12h6" fill="none" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <div className="leading-tight">
-        <div className="text-sm font-semibold">Amber CriticalPath</div>
-        <div className="text-2xs text-fg-subtle uppercase tracking-wide">Control tower</div>
-      </div>
+      <div className="text-sm font-semibold leading-tight">Amber CriticalPath</div>
     </div>
   );
 }
@@ -52,6 +51,7 @@ export function AppShell() {
   const meta = useMeta();
   const [open, setOpen] = useState(false);
   const loc = useLocation();
+  useScrollToHash();
   const current = NAV.find((n) => (n.to === "/" ? loc.pathname === "/" : loc.pathname.startsWith(n.to)));
   return (
     <div className="flex h-full min-h-screen">
@@ -85,11 +85,11 @@ export function AppShell() {
             <div className="truncate text-sm font-semibold" data-testid="project-name">
               {meta.data ? meta.data.project_name : meta.isError ? "Project unavailable" : "Loading project"}
             </div>
-            <div className="truncate text-2xs text-fg-subtle">
+            <div className="truncate text-xs text-fg-muted" title={meta.data ? `project id ${meta.data.project_id}` : undefined}>
               {current?.label}
               {meta.data && (
                 <>
-                  {" "}· {meta.data.project_id} · today = day {meta.data.today} (day 0 = {meta.data.day0_date})
+                  {" "}· today is {dayToDate(meta.data.today, meta.data.day0_date) ?? `day ${meta.data.today}`} (project day {meta.data.today})
                 </>
               )}
             </div>

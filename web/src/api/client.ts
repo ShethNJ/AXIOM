@@ -135,6 +135,22 @@ export async function recordedPosts(path: string): Promise<unknown[]> {
   return (m.posts ?? []).filter((p) => p.path === path).map((p) => p.body);
 }
 
+/**
+ * Replay only: the recorded responses of a POST endpoint, read from the fixtures (no request is made, nothing
+ * changes). Live mode returns [] so callers never trigger a state-changing POST just to display a result.
+ */
+export async function recordedResponses<T>(path: string): Promise<{ body: unknown; response: T }[]> {
+  if (!isReplay()) return [];
+  const m = await loadManifest();
+  const hits = (m.posts ?? []).filter((p) => p.path === path);
+  const out: { body: unknown; response: T }[] = [];
+  for (const h of hits) {
+    const res = await fetch(`${REPLAY_BASE}${h.file}`);
+    if (res.ok) out.push({ body: h.body, response: (await res.json()) as T });
+  }
+  return out;
+}
+
 export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
   if (isReplay()) return replayGet<T>(path);
   const res = await fetch(`${API_BASE}${path.replace(/^\/api/, "")}`, {

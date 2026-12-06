@@ -672,6 +672,22 @@ export interface JobDetail {
   [extra: string]: unknown;
 }
 
+/** POST /api/jobs/{id}/restart: crash the job's event log copy mid-run and resume it (simulation). */
+export interface RestartResponse {
+  job_id: string;
+  mode?: string;
+  crash_step: number;
+  killed: boolean;
+  resumed_at_step: number;
+  final_status: string;
+  mailbox_messages: number;
+  duplicate_messages: number;
+  faithful: boolean;
+  identical: boolean;
+  note?: string;
+  [extra: string]: unknown;
+}
+
 export interface ApproveResponse {
   approved: boolean;
   job_store: string;
