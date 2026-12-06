@@ -37,8 +37,18 @@ def lever_effect(state: ProjectState, sched: stn.Schedule, m, lv: Lever) -> Leve
     verb = "shortening it" if lv.kind == "shorten" else "moving its release earlier"
     if gained == 0:
         path = " -> ".join(stn.chain_activities(new_sched, m.activity))
-        reason = (f"{lv.target} has {tf:+d} days float; {verb} by {lv.effect_days} days cannot move {m.id} "
-                  f"(binding chain stays {path})")
+        binder = _parallel_binder(state, new_sched, lv.target) if tf <= 0 else None
+        if binder is not None:
+            b, succ = binder
+            bd = new_sched.ef[b] - new_sched.es[b]
+            reason = (f"Alone it gains 0 days: {b} ({bd} d) still finishes after {lv.target}, so {succ} doesn't "
+                      f"move and {m.id} stays at day {old}.")
+        elif tf <= 0:
+            reason = (f"Alone it gains 0 days: {lv.target} is on a near-critical parallel branch ({tf:+d} days float) "
+                      f"but the binding chain stays {path}.")
+        else:
+            reason = (f"{lv.target} has {tf:+d} days float; {verb} by {lv.effect_days} days cannot move {m.id} "
+                      f"(binding chain stays {path})")
         cert = Certificate(
             kind="zero_impact",
             claim=(f"Applying {lv.id} ({lv.kind} {lv.target} by {lv.effect_days} days) leaves {m.id} earliest "
@@ -50,6 +60,45 @@ def lever_effect(state: ProjectState, sched: stn.Schedule, m, lv: Lever) -> Leve
         cert = None
     return LeverEffect(lever_id=lv.id, name=lv.name, cost_usd=lv.cost_usd, days_gained=gained,
                        zero_impact=gained == 0, reason=reason, certificate=cert)
+
+
+def _parallel_binder(state: ProjectState, new_sched: stn.Schedule, target: str):
+    """With the lever applied, find a successor of `target` whose start is still bound by another branch.
+    Returns (binding_predecessor, successor) or None."""
+    for p in state.precedences:
+        if p.before != target:
+            continue
+        kind, bp = new_sched.binding[p.after]
+        if kind == "precedence" and bp.before != target:
+            return bp.before, p.after
+    return None
+
+
+def add_synergy(state: ProjectState, m, effects: list[LeverEffect], partners: list[Lever]) -> None:
+    """For zero-gain levers on a non-positive-float branch, find a partner lever whose pair gains more than the
+    sum of the singles; append it to the reason and tag the certificate claim with {synergy_with: ...}."""
+    old = stn.compute_schedule(state).ef[m.activity]
+    gains = {e.lever_id: e.days_gained for e in effects}
+    sched = stn.compute_schedule(state)
+    for e in effects:
+        lv = state.lever(e.lever_id)
+        if e.days_gained != 0 or sched.total_float[lv.target] > 0:
+            continue
+        best = None
+        for q in partners:
+            if q.id == lv.id or not _compatible((lv, q)):
+                continue
+            pair = old - stn.compute_schedule(stn.apply_levers(state, [lv, q])).ef[m.activity]
+            extra = pair - (gains.get(q.id, 0) + e.days_gained)
+            if extra > 0 and (best is None or extra > best[0]):
+                best = (extra, q, pair)
+        if best is None:
+            continue
+        _, q, pair = best
+        e.reason += (f" Combined with {q.id} it gains {pair} days instead of {gains.get(q.id, 0)}"
+                     f" (it pays off only together with {q.id}).")
+        if e.certificate is not None:
+            e.certificate.claim += f" {{synergy_with: {q.id}}}"
 
 
 def best_plan(state: ProjectState, m, required: int, max_usd: Optional[float] = None):
@@ -97,12 +146,13 @@ class RecoverAnalyzer:
             required = m.required_day
         old = sched.ef[m.activity]
         effects = [lever_effect(state, sched, m, lv) for lv in state.levers]
+        best, best_all, avail = best_plan(state, m, required, budget.max_usd if budget else None)
+        partners = [state.lever(i) for i in best[0]] if best is not None else avail
+        add_synergy(state, m, effects, partners)
         unavailable = {lv.id for lv in state.levers} - {lv.id for lv in available_levers(state)}
         for e in effects:
             if e.lever_id in unavailable:
                 e.reason += f" [expired: valid until day {state.lever(e.lever_id).valid_until_day}]"
-
-        best, best_all, avail = best_plan(state, m, required, budget.max_usd if budget else None)
         plan = None
         infeasible_reason = None
         if best is not None:

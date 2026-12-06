@@ -142,6 +142,13 @@ def test_recover():
     assert eff["L-UPS-AIR"].zero_impact and eff["L-UPS-AIR"].certificate.kind == "zero_impact"
     assert "+30 days float" in eff["L-UPS-AIR"].reason
     assert eff["L-CS-FAST"].zero_impact and not eff["L-SD-FAST"].zero_impact
+    cs = eff["L-CS-FAST"].reason
+    assert "float; shortening" not in cs  # negative float must not read as "has float, cannot move"
+    assert "SUB-SWGR-SD-REV (10 d) still finishes after SUB-SWGR-CS-REV" in cs and "SWGR-FAB" in cs
+    assert "Combined with L-SD-FAST it gains 4 days instead of 3" in cs
+    assert "{synergy_with: L-SD-FAST}" in eff["L-CS-FAST"].certificate.claim
+    assert "synergy" not in eff["L-UPS-AIR"].certificate.claim and "Combined" not in eff["L-UPS-AIR"].reason
+    assert verify_certificate(eff["L-CS-FAST"].certificate, st).passed
     p = res.best_plan
     assert p is not None and sorted(p.lever_ids) == ["L-CS-FAST", "L-SD-FAST", "L-SWGR-CREW"]
     assert p.cost_usd == 13000 and p.new_earliest_day == 95 and p.feasible
