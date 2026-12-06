@@ -223,3 +223,22 @@ def test_verify_constraints_and_counterfactuals():
     assert mcp_tools.counterfactuals(lever_ids_json='["NOPE"]')["needs_human"] is True
     rq = mcp_tools.rank_questions()
     assert rq["analyzer"] == "ask"
+
+
+def test_verify_certificate_tool_accepts_the_new_certificate_kinds():
+    rec = mcp_server._analyzer_tool("recover")("")
+    diag = mcp_server._analyzer_tool("diagnose")("")
+    opt, joint = rec["result"].get("optimality"), diag["result"].get("joint_relaxation")
+    assert opt and opt["kind"] == "optimal_over_candidates"
+    assert joint and joint["kind"] == "min_relaxation"
+    for cert in (opt, joint):
+        v = mcp_server.verify_certificate(json.dumps(cert))
+        assert v["passed"] is True, v
+    # tampered certificates are rejected, not crashed
+    bad = json.loads(json.dumps(opt))
+    bad["chosen_cost_usd"] = 9000.0  # claims a cheaper plan than the levers cost
+    assert mcp_server.verify_certificate(json.dumps(bad))["passed"] is False
+    bad = json.loads(json.dumps(joint))
+    bad["delta"] = 3  # claims a smaller relaxation than the network needs
+    assert mcp_server.verify_certificate(json.dumps(bad))["passed"] is False
+    assert mcp_server.verify_certificate("[1, 2]")["passed"] is False
