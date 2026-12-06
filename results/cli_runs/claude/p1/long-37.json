@@ -1,0 +1,15 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-37",
+ "raw_output": "2021-11-24. Anya compiles the data on Sun Nov 21; then Ben does the 3-day statistical analysis Mon Nov 22 - Wed Nov 24 while Anya does the 2-day correlational study Mon Nov 22 - Tue Nov 23.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_01",
+ "tool_uses_reported": 2,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+}

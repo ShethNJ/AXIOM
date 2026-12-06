@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p3",
+ "split": "heldout",
+ "item_id": "calendar_scheduling_example_937",
+ "prompt_sha256": "fc1d926bb2ea05e8",
+ "started": "2026-12-06T22:47:19+0530",
+ "raw_output": "Wednesday, 10:00–10:30.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 22557,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 25,
+  "reasoning_output_tokens": 8
+ },
+ "latency_s": 8.1,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "Wednesday, 10:00–10:30."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "solved": 0.0
+  },
+  "detail": "official compute_solve_rate; gold=Here is the proposed time: Wednesday, 10:00 - 10:30"
+ }
+}

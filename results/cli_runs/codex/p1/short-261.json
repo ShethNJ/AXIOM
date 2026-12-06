@@ -1,0 +1,24 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-261",
+ "prompt_sha256": "d083c64d79a2d60e",
+ "started": "2026-12-06T22:48:06+0530",
+ "raw_output": "**07:00 GMT on 17 January 2023**, assuming Sarah can pause data gathering for lunch. She confirms the commodities from 00:00–02:00, gathers prices from 02:00–04:00 and 05:00–06:00, then completes the chart and observations from 06:00–07:00.\n\nIf each task must be uninterrupted, the earliest finish is **08:00 GMT**. Sarah can gather prices from 00:00–03:00, confirm the commodities from 05:00–07:00, and complete the chart and observations from 07:00–08:00.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20344,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 679,
+  "reasoning_output_tokens": 539
+ },
+ "latency_s": 24.7,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

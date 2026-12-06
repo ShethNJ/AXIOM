@@ -1,0 +1,15 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-144",
+ "raw_output": "2023-01-20 13:00 GMT. David does 'Gather Springfield Utility Bills & Minimum Wage Data' 07:00-10:00 GMT, Sarah does 'Calculate Yearly Work Hours' 10:00-12:00 GMT and 'Draft Trend Summary' 12:00-13:00 GMT.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_02",
+ "tool_uses_reported": 4,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+}

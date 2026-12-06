@@ -1,0 +1,24 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-241",
+ "prompt_sha256": "e93a5708ddda6874",
+ "started": "2026-12-06T22:48:54+0530",
+ "raw_output": "**Wednesday, May 3, 2017.** Prof. Sharma can analyze the radio coverage on Saturday and Sunday, April 29–30. Ben can prepare the podcast episodes on Monday, May 1. Tuesday is too early for either person to start synthesis. By Wednesday, Prof. Sharma has had her required two days off and Ben has had his required one, so either can complete the one-day synthesis.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20304,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 192,
+  "reasoning_output_tokens": 101
+ },
+ "latency_s": 14.0,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

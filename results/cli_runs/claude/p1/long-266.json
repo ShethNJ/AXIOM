@@ -1,0 +1,15 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-266",
+ "raw_output": "2023-02-25. Sarah finalizes load specs Thu Feb 23 - Fri Feb 24 while Ben selects the bearing type Thu Feb 23 - Fri Feb 24; Sarah then does the load rating calculation and shortlist on Sat Feb 25.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_01",
+ "tool_uses_reported": 2,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+}

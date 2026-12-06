@@ -1,0 +1,15 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-244",
+ "raw_output": "2011-10-27. Dr. Vance does the crisis selection on Oct 23 and the social media scrape on Oct 24 (2 consecutive days); Ben, fresh, does the 3-day comparative analysis Oct 25 - Oct 27.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_01",
+ "tool_uses_reported": 2,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+}

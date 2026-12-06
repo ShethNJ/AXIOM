@@ -1,0 +1,15 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-183",
+ "raw_output": "2021-03-21 08:00 GMT. Sarah sketches 00:00-02:00 GMT, Ben does CAD modelling 02:00-06:00 GMT, Sarah prepares slicer settings/G-code 07:00-08:00 GMT (after her lunch).",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_02",
+ "tool_uses_reported": 4,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+}

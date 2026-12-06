@@ -1,0 +1,15 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-144",
+ "raw_output": "2013-08-12. Mark finalizes specs on Wed Aug 7, Sarah calculates components Aug 8-9, Sarah takes Aug 10 off and runs the SPICE simulation and ripple analysis Aug 11-12.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_02",
+ "tool_uses_reported": 4,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+}

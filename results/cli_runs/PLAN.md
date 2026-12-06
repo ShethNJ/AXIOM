@@ -44,3 +44,9 @@ Write its answers to results/cli_runs/claude_answers/batch_NN.json. It is told n
 held-out answer files exist on the same disk (bench/construction/data/answers/), so this row is less isolated than
 the Codex/Antigravity rows (empty temp directory); the subagents' reported tool-use counts are recorded.
 Batch size 25 (4 subagents).
+
+## Amendment 2 (23:00 IST, after the first Claude batches returned; no answer re-drawn or discarded)
+The Read tool truncates files above ~25k tokens. Batches 00 and 02 re-read their own file in parts (3 and 4 tool
+calls, all on their own batch file; recorded as tool_uses_reported). Batches 01 and 03 answered only the items
+they saw (16 and 8). The 26 unanswered items were re-batched in 7s (results/cli_runs/claude_batches_r2/) and given
+to fresh subagents, which may Read their own file in parts. Answers already written are kept as they are.

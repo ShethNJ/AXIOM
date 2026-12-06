@@ -1,0 +1,18 @@
+[
+ {"suite": "p3", "item_id": "calendar_scheduling_example_393", "answer": "Here is the proposed time: Monday, 12:00 - 12:30"},
+ {"suite": "p3", "item_id": "calendar_scheduling_example_486", "answer": "Here is the proposed time: Monday, 14:30 - 15:00"},
+ {"suite": "p3", "item_id": "calendar_scheduling_example_669", "answer": "Here is the proposed time: Monday, 11:30 - 12:00"},
+ {"suite": "p3", "item_id": "calendar_scheduling_example_338", "answer": "Here is the proposed time: Monday, 12:30 - 13:00"},
+ {"suite": "p3", "item_id": "calendar_scheduling_example_553", "answer": "Here is the proposed time: Monday, 9:00 - 9:30"},
+ {"suite": "p1", "item_id": "long-133", "answer": "2015-03-31. Michael does the consultation on Thu Mar 26, Sarah maps the workflow on Fri Mar 27, and Michael does the 2-day design/guide task on Mon Mar 30 - Tue Mar 31 (weekdays only, with at least 2 days between each person's tasks)."},
+ {"suite": "p1", "item_id": "long-248", "answer": "2015-08-24. Ben recruits patients Fri Aug 21 - Sun Aug 23 (3 days), Dr. Vance finalizes materials on Fri Aug 21, and Dr. Vance delivers the initial modules on Mon Aug 24."},
+ {"suite": "p1", "item_id": "long-244", "answer": "2011-10-27. Dr. Vance does the crisis selection on Oct 23 and the social media scrape on Oct 24 (2 consecutive days); Ben, fresh, does the 3-day comparative analysis Oct 25 - Oct 27."},
+ {"suite": "p1", "item_id": "long-170", "answer": "2021-02-04. Liam does risk identification Sun Jan 31 - Mon Feb 1, Maya develops the response steps/templates on Tue Feb 2, and Liam sets up the channels Wed Feb 3 - Thu Feb 4."},
+ {"suite": "p1", "item_id": "long-37", "answer": "2021-11-24. Anya compiles the data on Sun Nov 21; then Ben does the 3-day statistical analysis Mon Nov 22 - Wed Nov 24 while Anya does the 2-day correlational study Mon Nov 22 - Tue Nov 23."},
+ {"suite": "p1", "item_id": "long-266", "answer": "2023-02-25. Sarah finalizes load specs Thu Feb 23 - Fri Feb 24 while Ben selects the bearing type Thu Feb 23 - Fri Feb 24; Sarah then does the load rating calculation and shortlist on Sat Feb 25."},
+ {"suite": "p1", "item_id": "short-181", "answer": "2017-03-06 06:00 GMT. David (11:00-19:00 NZST = 23:00-07:00 GMT, meal 03:00-04:00 GMT) does 'Identify Potential Misinformation' 00:00-03:00 GMT, 'Develop Core Messaging' 04:00-05:00 GMT, and 'Drafting Response Snippets' 05:00-06:00 GMT."},
+ {"suite": "p1", "item_id": "short-282", "answer": "2014-11-14 11:00 GMT. David (02:00-10:00 GMT, lunch 06:00-07:00 GMT) defines boundaries 02:00-04:00 GMT and does the data collection 07:00-08:00 GMT (after his 2-hour gap); Olivia (09:00-17:00 GMT) drafts the report 09:00-11:00 GMT."},
+ {"suite": "p1", "item_id": "long-166", "answer": "2012-02-16. Dr. Sharma finalizes the stimuli on Sun Feb 12, Ben recruits and runs trials Mon Feb 13 - Tue Feb 14, and Dr. Sharma analyzes data and drafts the report Wed Feb 15 - Thu Feb 16."},
+ {"suite": "p1", "item_id": "short-50", "answer": "2021-10-07 07:00 GMT. Dr. Sharma (23:00-07:00 GMT, webinar 03:00-05:00 GMT) finalizes the protocol 00:00-03:00 GMT and does the dry run 05:00-06:00 GMT; Ben (06:00-14:00 GMT) prepares the sign-up sheets and recruitment email 06:00-07:00 GMT."},
+ {"suite": "p1", "item_id": "short-215", "answer": "2020-03-18 10:00 GMT. Ben (01:00-09:00 GMT, lunch 05:00-07:00 GMT) does one 4-hour task 01:00-05:00 GMT, Dr. Sharma (05:00-13:00 GMT, lunch 10:00-12:00 GMT) does the other 4-hour task 05:00-09:00 GMT, then Dr. Sharma does the microscope setup and pilot test 09:00-10:00 GMT."}
+]

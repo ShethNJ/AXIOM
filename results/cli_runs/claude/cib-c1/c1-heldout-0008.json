@@ -1,0 +1,15 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "cib-c1",
+ "split": "heldout",
+ "item_id": "c1-heldout-0008",
+ "raw_output": "{\"feasible\": false, \"slip_days\": 9, \"binding_chain\": [\"A01\", \"A02\", \"A03\", \"A06\", \"A08\", \"A09\"]}",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_02",
+ "tool_uses_reported": 4,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+}

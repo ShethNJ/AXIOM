@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-50",
+ "prompt_sha256": "4f7c9ea6754daa40",
+ "started": "2026-12-06T22:47:45+0530",
+ "raw_output": "**07:00 GMT on 7 October 2021.** Dr. Sharma can finish the protocol and materials from 00:00 to 03:00 GMT. After her 03:00–05:00 webinar, she can prepare the sign-up sheets and finalize the recruitment email from 05:00 to 06:00. Ben’s workday starts at 06:00 GMT, so they can complete the dry run together from 06:00 to 07:00.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20404,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 573,
+  "reasoning_output_tokens": 466
+ },
+ "latency_s": 21.9,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**07:00 GMT on 7 October 2021.** Dr. Sharma can finish the protocol and materials from 00:00 to 03:00 GMT. After her 03:00–05:00 webinar, she can prepare the sign-up sheets and finalize the recruitment email from 05:00 to 06:00. Ben’s workday starts at 06:00 GMT, so they can complete the dry run together from 06:00 to 07:00."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2021-10-07 13:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

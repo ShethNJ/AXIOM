@@ -1,0 +1,15 @@
+{
+ "vendor": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "label": "Claude Opus 5.5 via Claude Code subagents",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-170",
+ "raw_output": "2021-02-04. Liam does risk identification Sun Jan 31 - Mon Feb 1, Maya develops the response steps/templates on Tue Feb 2, and Liam sets up the channels Wed Feb 3 - Thu Feb 4.",
+ "tool_events": [],
+ "status": "ok",
+ "batch": "batch_01",
+ "tool_uses_reported": 2,
+ "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"
+}

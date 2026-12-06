@@ -1,0 +1,24 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-144",
+ "prompt_sha256": "9ac34c06672ae97b",
+ "started": "2026-12-06T22:48:47+0530",
+ "raw_output": "**Monday, August 12, 2013** is the earliest completion date.\n\n- **Wed, Aug 7:** Mark finalizes the specifications.\n- **Thu–Fri, Aug 8–9:** Sarah calculates the components and selects the MOSFET and diode.\n- **Sat, Aug 10:** Sarah takes her required one-day break.\n- **Sun–Mon, Aug 11–12:** Sarah runs the SPICE simulation and analyzes the output ripple.\n\nA Sunday finish would require working all five days from Wednesday through Sunday. Only Sarah can handle the final Saturday–Sunday phase, so Mark would have to handle the preceding Thursday–Friday phase. His Thursday training rules that out.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20263,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 296,
+  "reasoning_output_tokens": 149
+ },
+ "latency_s": 17.4,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

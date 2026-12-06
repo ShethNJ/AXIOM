@@ -1,0 +1,24 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "cib-c1",
+ "split": "heldout",
+ "item_id": "c1-heldout-0016",
+ "prompt_sha256": "92ef14340419c34b",
+ "started": "2026-12-06T22:49:26+0530",
+ "raw_output": "{\"feasible\":true,\"slip_days\":0,\"binding_chain\":[\"A01\",\"A03\",\"A04\",\"A05\",\"A07\",\"A09\"]}",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20901,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 113,
+  "reasoning_output_tokens": 73
+ },
+ "latency_s": 11.6,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

@@ -1,0 +1,24 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-298",
+ "prompt_sha256": "15f735170d55f760",
+ "started": "2026-12-06T22:48:34+0530",
+ "raw_output": "The earliest completion date is **Thursday, December 8, 2022**. Ben can compile the wage data and select the states on December 3–4. Dr. Sharma can gather the employment data on December 5–6 while Ben rests. With both stages complete, Ben can run the DiD regression and draft the preliminary report on December 7–8.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20376,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 970,
+  "reasoning_output_tokens": 888
+ },
+ "latency_s": 34.8,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

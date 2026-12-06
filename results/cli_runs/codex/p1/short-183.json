@@ -1,0 +1,24 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-183",
+ "prompt_sha256": "33539ccb176c6fc2",
+ "started": "2026-12-06T22:48:30+0530",
+ "raw_output": "The earliest completion is **08:00 GMT on 21 March 2021** (4:00 PM in Shanghai).\n\n| Task | Assignee | Time (GMT) |\n|---|---|---|\n| Sketch finger kinematics and actuation concepts | Sarah | 00:00–02:00 |\n| Model the gripper and actuation system in CAD | Ben | 02:00–06:00 |\n| Prepare slicer settings and export G-code | Sarah | 07:00–08:00 |\n\nCAD can finish at 06:00 GMT at the earliest. Sarah’s lunch runs from 05:00 to 07:00 GMT, so Ben must handle CAD to finish it that early. His required three-hour break makes Sarah the first person available for the final hour, at 07:00 GMT.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20404,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 553,
+  "reasoning_output_tokens": 376
+ },
+ "latency_s": 23.9,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

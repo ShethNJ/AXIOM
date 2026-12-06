@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-181",
+ "prompt_sha256": "f506dcc2e485d8f4",
+ "started": "2026-12-06T22:47:43+0530",
+ "raw_output": "**2017-03-06 06:00 GMT**, assuming either person can complete a phase. David can identify misinformation and key platforms from 00:00 to 03:00 GMT, take his meal break from 03:00 to 04:00, develop the messaging from 04:00 to 05:00, and draft the response snippets and alert protocol from 05:00 to 06:00. Sarah starts at 07:00 GMT, so she cannot cover his break.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20386,
+  "cached_input_tokens": 7552,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 220,
+  "reasoning_output_tokens": 110
+ },
+ "latency_s": 13.3,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "**2017-03-06 06:00 GMT**, assuming either person can complete a phase. David can identify misinformation and key platforms from 00:00 to 03:00 GMT, take his meal break from 03:00 to 04:00, develop the messaging from 04:00 to 05:00, and draft the response snippets and alert protocol from 05:00 to 06:00. Sarah starts at 07:00 GMT, so she cannot cover his break."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "short gold=2017-03-06 14:00 GMT scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

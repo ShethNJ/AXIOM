@@ -1,0 +1,34 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "long-166",
+ "prompt_sha256": "c41d2bcf4f2f4347",
+ "started": "2026-12-06T22:47:45+0530",
+ "raw_output": "The earliest possible completion date is **Thursday, February 16, 2012**.\n\n- **Sunday, February 12:** Dr. Sharma finalizes the stimuli set and response protocol.\n- **Monday–Tuesday, February 13–14:** Ben recruits participants and conducts the recognition trials.\n- **Wednesday–Thursday, February 15–16:** Dr. Sharma analyzes the data and drafts the summary report.\n\nThe tasks require five days in sequence. This schedule uses all five without delay, gives Dr. Sharma two full days between her tasks, and gives Ben Wednesday off after two consecutive workdays.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20294,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 173,
+  "reasoning_output_tokens": 46
+ },
+ "latency_s": 11.2,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "answer": "The earliest possible completion date is **Thursday, February 16, 2012**.\n\n- **Sunday, February 12:** Dr. Sharma finalizes the stimuli set and response protocol.\n- **Monday–Tuesday, February 13–14:** Ben recruits participants and conducts the recognition trials.\n- **Wednesday–Thursday, February 15–16:** Dr. Sharma analyzes the data and drafts the summary report.\n\nThe tasks require five days in sequence. This schedule uses all five without delay, gives Dr. Sharma two full days between her tasks, and gives Ben Wednesday off after two consecutive workdays."
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "exact": 0.0
+  },
+  "detail": "long gold=2012-02-16 scorer=ours(stamp exact match; paper metric=accuracy)"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-51",
+ "prompt_sha256": "d79fea41d1b5b3e7",
+ "started": "2026-12-06T22:48:12+0530",
+ "raw_output": "**The earliest possible finish is 11:00 GMT on 26 January 2024**, assuming Ben and Sarah can share the guideline review. Using the stated NZST (GMT+12), Ben reviews from 00:00–01:00 and 03:00–04:00 GMT. Sarah completes the third review hour from 08:00–09:00, then drafts the two sections from 09:00–11:00.\n\nIf one person must complete each task, the earliest finish is **15:00 GMT that day**. Sarah completes the review from 08:00–11:00, drafts the first section from 11:00–12:00, and drafts the second after lunch from 14:00–15:00.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20556,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 658,
+  "reasoning_output_tokens": 495
+ },
+ "latency_s": 22.8,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

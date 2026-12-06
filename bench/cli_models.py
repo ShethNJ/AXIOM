@@ -186,12 +186,15 @@ def cmd_export_claude(batch: int) -> None:
     print(f"{len(todo)} items in {((len(todo) - 1) // batch) + 1 if todo else 0} batches -> {d}")
 
 
-def cmd_import_claude(path: str, batch_meta: str = "") -> None:
+def cmd_import_claude(path: str, batch_meta: str = "", tool_uses: int | None = None) -> None:
+    """Protocol reads of the agent's own batch file and the one Write are not 'tool use' for the answer; the
+    reported total is stored as `tool_uses_reported` so a reader can check it."""
     rows = json.loads(Path(path).read_text(encoding="utf-8"))
     for r in rows:
         rec = {"vendor": "claude", **VENDORS["claude"], "suite": r["suite"], "split": SPLIT, "item_id": r["item_id"],
                "raw_output": r.get("answer") or "", "tool_events": r.get("tool_events") or [],
                "status": "ok" if r.get("answer") else "error", "batch": batch_meta or Path(path).stem,
+               "tool_uses_reported": tool_uses,
                "protocol": "Claude Code general-purpose subagent, batched items, harness system prompt present"}
         p = _rec_path("claude", r["suite"], r["item_id"])
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -233,6 +236,24 @@ def cmd_score() -> dict:
                 table[f"{vendor}/{name}"] = {"model": VENDORS[vendor]["label"], "suite": name, "n_planned": len(items),
                                              "n_attempted": att, "correct": k, "pct": round(100 * k / att, 1),
                                              "wilson95": wilson(k, att), "items_with_tool_use": tools}
+    # same items through the engine and the reference (oracle) answers, same scorers
+    for label, fn_name in (("criticalpath-v5", "run_engine"), ("oracle", "oracle_output")):
+        for name, items in smp.items():
+            s_ = suites[name]
+            if fn_name == "oracle_output" and getattr(s_, "oracle_available", True) is False:
+                continue
+            k = att = 0
+            for it in items:
+                try:
+                    out = getattr(s_, fn_name)(it)
+                except Exception:  # noqa: BLE001 - an engine error is a failure
+                    out = None
+                att += 1
+                k += bool(s_.score(it, out)["correct"])
+            note = {"p1": " (gold-structure diagnostic, not end-to-end)"}.get(name, "") if label != "oracle" else ""
+            table[f"{label}/{name}"] = {"model": label + note, "suite": name, "n_planned": len(items),
+                                        "n_attempted": att, "correct": k, "pct": round(100 * k / att, 1),
+                                        "wilson95": wilson(k, att), "items_with_tool_use": 0}
     (OUT / "summary.json").write_text(json.dumps(table, indent=1), encoding="utf-8")
     for key, r in table.items():
         print(f"{key:18s} {r['correct']:3d}/{r['n_attempted']:<3d} of {r['n_planned']:<3d} {r['pct']:5.1f}% "
@@ -260,6 +281,7 @@ def main(argv=None) -> None:
     e.add_argument("--batch", type=int, default=25)
     i = sub.add_parser("import-claude")
     i.add_argument("file")
+    i.add_argument("--tool-uses", type=int, default=None)
     sub.add_parser("score")
     a = ap.parse_args(argv)
     if a.cmd == "plan":
@@ -269,7 +291,7 @@ def main(argv=None) -> None:
     elif a.cmd == "export-claude":
         cmd_export_claude(a.batch)
     elif a.cmd == "import-claude":
-        cmd_import_claude(a.file)
+        cmd_import_claude(a.file, tool_uses=a.tool_uses)
     else:
         cmd_score()
 

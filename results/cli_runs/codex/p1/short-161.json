@@ -1,0 +1,24 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-161",
+ "prompt_sha256": "cdc86b7dc69d5093",
+ "started": "2026-12-06T22:49:04+0530",
+ "raw_output": "The earliest completion is **12:00 GMT on 2017-12-10**.\n\n- **00:00–03:00 GMT** — Sarah identifies the headline and link HTML structures.\n- **03:00–06:00 GMT** — Sarah takes her required three-hour gap, including her meal break from 03:00 to 04:00 GMT.\n- **06:00–08:00 GMT** — Sarah builds and tests the scraper.\n- **10:00–12:00 GMT** — David implements the CSV export as soon as his workday begins.\n\nSarah’s shift ends at 08:00 GMT, and David needs two hours for the export, so noon is the earliest possible finish.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20385,
+  "cached_input_tokens": 7552,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 272,
+  "reasoning_output_tokens": 118
+ },
+ "latency_s": 14.2,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}

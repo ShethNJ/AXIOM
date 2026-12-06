@@ -1,0 +1,24 @@
+{
+ "vendor": "codex",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+ "suite": "p1",
+ "split": "heldout",
+ "item_id": "short-170",
+ "prompt_sha256": "2920c9def6e6627f",
+ "started": "2026-12-06T22:48:21+0530",
+ "raw_output": "The earliest completion time is **09:00 GMT on 29 September 2019**. Mei can complete all three tasks in order during her shift.\n\n| Time (GMT) | Activity |\n|---|---|\n| 02:00–03:00 | Calibrate the TMP36 sensor and Arduino ADC readings |\n| 03:00–06:00 | Develop the temperature-to-PWM firmware |\n| 06:00–07:00 | Take the required break after four consecutive hours, which coincides with Mei’s meal break |\n| 07:00–09:00 | Assemble the fan driver circuit and test the full system |\n\nDavid’s shift starts at 10:00 GMT, so he cannot help finish the project earlier.",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 20544,
+  "cached_input_tokens": 19072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 215,
+  "reasoning_output_tokens": 57
+ },
+ "latency_s": 11.5,
+ "exit_code": 0,
+ "errors": [],
+ "status": "ok"
+}
