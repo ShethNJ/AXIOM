@@ -202,6 +202,11 @@ def _reliability(pos_state: ProjectState, mids: list[str], n: int, seed: int):
         from cpath.engine import stochastic as sto
     except Exception as e:  # noqa: BLE001
         return None, f"not computed: stochastic engine unavailable ({e})"
+    # the sequencing arcs already keep every resource within capacity for any durations (verify_sequence), so
+    # the sampler evaluates the partial order with resource usage removed
+    pos_state = pos_state.model_copy(deep=True)
+    for a in pos_state.activities:
+        a.resources = {}
     why = sto.unsupported(pos_state)
     if why:
         return None, "not computed: " + "; ".join(why)
