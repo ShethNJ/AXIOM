@@ -1,0 +1,824 @@
+{
+ "schema_version": 1,
+ "project_id": "c8-dev-0010",
+ "name": "CIB c8-dev-0010 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A06 finishes and must be reached by project day 77.\n\nDelay to milestone M1 costs $310 per day late.\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 BMS points - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (BMS points) will take 5 days once it starts.\nA01 (BMS points) cannot start before project day 7.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Fire alarm - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Fire alarm) will take 22 days once it starts.\nA02 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 UPS install - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (UPS install) will take 19 days once it starts.\nA03 (UPS install) cannot start before project day 34.\nA03 can only start after A02 is finished.\nA03 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 Cooling plant - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (Cooling plant) will take 3 days once it starts.\nA04 can only start after A02 is finished.\nA04 can only start after A03 is finished plus a 4-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A05",
+   "kind": "email",
+   "sender": "Package lead 5 <lead5@example.invalid>",
+   "sent_day": -5,
+   "subject": "A05 Cable tray - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA05 (Cable tray) will take 5 days once it starts.\nA05 (Cable tray) cannot start before project day 11.\nA05 can only start after A01 is finished plus a 4-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A06",
+   "kind": "email",
+   "sender": "Package lead 6 <lead6@example.invalid>",
+   "sent_day": -6,
+   "subject": "A06 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA06 (Energization) will take 18 days once it starts.\nA06 can only start after A04 is finished.\nA06 can only start after A05 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-OPTIONS",
+   "kind": "email",
+   "sender": "Recovery coordinator <recovery@example.invalid>",
+   "sent_day": -1,
+   "subject": "Recovery options",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOption O1: we can shorten A01 by 1 days for $300.0.\nOption O2: we can shorten A06 by 5 days for $1,650.0.\n\n"
+  },
+  {
+   "doc_id": "D-AMBIG",
+   "kind": "email",
+   "sender": "Document control <control@example.invalid>",
+   "sent_day": 0,
+   "subject": "Items that can be read more than one way",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nThe engineering review status gating A02 (Fire alarm) is unclear: approved means 22 days; approved as noted (rework) means 28 days.\nThe engineering review status gating A01 (BMS points) is unclear: approved means 5 days; approved as noted (rework) means 7 days.\nA03 (UPS install) delivery is written as an ambiguous date; it reads as 2027-02-07 (project day 34) or 2027-01-11 (project day 7).\nThe engineering review status gating A06 (Energization) is unclear: approved means 18 days; approved as noted (rework) means 26 days.\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 5,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 131,
+    "quote": "A01 (BMS points) will take 5 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-rel",
+   "value": 7,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 132,
+    "end": 183,
+    "quote": "A01 (BMS points) cannot start before project day 7."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": 22,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 132,
+    "quote": "A02 (Fire alarm) will take 22 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 133,
+    "end": 174,
+    "quote": "A02 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": 19,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 133,
+    "quote": "A03 (UPS install) will take 19 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-rel",
+   "value": 34,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 134,
+    "end": 187,
+    "quote": "A03 (UPS install) cannot start before project day 34."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A03",
+   "value": {
+    "before": "A02",
+    "after": "A03",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 188,
+    "end": 229,
+    "quote": "A03 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 230,
+    "end": 271,
+    "quote": "A03 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": 3,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 134,
+    "quote": "A04 (Cooling plant) will take 3 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A04",
+   "value": {
+    "before": "A02",
+    "after": "A04",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 135,
+    "end": 176,
+    "quote": "A04 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A04",
+   "value": {
+    "before": "A03",
+    "after": "A04",
+    "lag_days": 4
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 177,
+    "end": 246,
+    "quote": "A04 can only start after A03 is finished plus a 4-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-dur",
+   "value": 5,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 82,
+    "end": 131,
+    "quote": "A05 (Cable tray) will take 5 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-rel",
+   "value": 11,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 132,
+    "end": 184,
+    "quote": "A05 (Cable tray) cannot start before project day 11."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A05",
+   "value": {
+    "before": "A01",
+    "after": "A05",
+    "lag_days": 4
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 185,
+    "end": 254,
+    "quote": "A05 can only start after A01 is finished plus a 4-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A06-dur",
+   "value": 18,
+   "source": {
+    "doc_id": "D-A06",
+    "start": 82,
+    "end": 134,
+    "quote": "A06 (Energization) will take 18 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-A06",
+   "value": {
+    "before": "A04",
+    "after": "A06",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 135,
+    "end": 176,
+    "quote": "A06 can only start after A04 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-A06",
+   "value": {
+    "before": "A05",
+    "after": "A06",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 177,
+    "end": 218,
+    "quote": "A06 can only start after A05 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 77,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 179,
+    "quote": "Milestone M1 (Hall energized) is reached when A06 finishes and must be reached by project day 77."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O1",
+   "value": {
+    "kind": "shorten",
+    "target": "A01",
+    "effect_days": 1,
+    "cost_usd": 300.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 82,
+    "end": 133,
+    "quote": "Option O1: we can shorten A01 by 1 days for $300.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O2",
+   "value": {
+    "kind": "shorten",
+    "target": "A06",
+    "effect_days": 5,
+    "cost_usd": 1650.0
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 134,
+    "end": 187,
+    "quote": "Option O2: we can shorten A06 by 5 days for $1,650.0."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-DELAY",
+   "value": {
+    "kind": "delay_cost",
+    "milestone": "M1",
+    "usd_per_day": 310.0
+   },
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 181,
+    "end": 227,
+    "quote": "Delay to milestone M1 costs $310 per day late."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-AMB1",
+   "value": {
+    "status": "approved",
+    "duration_days": 22
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 82,
+    "end": 213,
+    "quote": "The engineering review status gating A02 (Fire alarm) is unclear: approved means 22 days; approved as noted (rework) means 28 days."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.712,
+   "alternatives": [
+    {
+     "value": {
+      "status": "approved",
+      "duration_days": 22
+     },
+     "probability": 0.712,
+     "note": "approved"
+    },
+    {
+     "value": {
+      "status": "approved as noted (rework)",
+      "duration_days": 28
+     },
+     "probability": 0.288,
+     "note": "approved as noted (rework)"
+    }
+   ],
+   "subject": "A02.status",
+   "attribute": "status",
+   "mandatory_verification": true
+  },
+  {
+   "id": "F-AMB2",
+   "value": {
+    "status": "approved",
+    "duration_days": 5
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 214,
+    "end": 343,
+    "quote": "The engineering review status gating A01 (BMS points) is unclear: approved means 5 days; approved as noted (rework) means 7 days."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.659,
+   "alternatives": [
+    {
+     "value": {
+      "status": "approved",
+      "duration_days": 5
+     },
+     "probability": 0.659,
+     "note": "approved"
+    },
+    {
+     "value": {
+      "status": "approved as noted (rework)",
+      "duration_days": 7
+     },
+     "probability": 0.341,
+     "note": "approved as noted (rework)"
+    }
+   ],
+   "subject": "A01.status",
+   "attribute": "status",
+   "mandatory_verification": true
+  },
+  {
+   "id": "F-AMB3",
+   "value": {
+    "release_day": 34,
+    "date": "2027-02-07"
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 344,
+    "end": 474,
+    "quote": "A03 (UPS install) delivery is written as an ambiguous date; it reads as 2027-02-07 (project day 34) or 2027-01-11 (project day 7)."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.634,
+   "alternatives": [
+    {
+     "value": {
+      "release_day": 34,
+      "date": "2027-02-07"
+     },
+     "probability": 0.634,
+     "note": "2027-02-07"
+    },
+    {
+     "value": {
+      "release_day": 7,
+      "date": "2027-01-11"
+     },
+     "probability": 0.366,
+     "note": "2027-01-11"
+    }
+   ],
+   "subject": "A03.delivery",
+   "attribute": "date",
+   "mandatory_verification": false
+  },
+  {
+   "id": "F-AMB4",
+   "value": {
+    "status": "approved",
+    "duration_days": 18
+   },
+   "source": {
+    "doc_id": "D-AMBIG",
+    "start": 475,
+    "end": 608,
+    "quote": "The engineering review status gating A06 (Energization) is unclear: approved means 18 days; approved as noted (rework) means 26 days."
+   },
+   "role": "forecast",
+   "authority": "document control",
+   "confidence": 0.602,
+   "alternatives": [
+    {
+     "value": {
+      "status": "approved",
+      "duration_days": 18
+     },
+     "probability": 0.602,
+     "note": "approved"
+    },
+    {
+     "value": {
+      "status": "approved as noted (rework)",
+      "duration_days": 26
+     },
+     "probability": 0.398,
+     "note": "approved as noted (rework)"
+    }
+   ],
+   "subject": "A06.status",
+   "attribute": "status",
+   "mandatory_verification": true
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "BMS points",
+   "package": "",
+   "duration": {
+    "nominal_days": 5
+   },
+   "release_day": 7,
+   "fact_ids": [
+    "F-A01-dur",
+    "F-A01-rel",
+    "F-AMB2"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Fire alarm",
+   "package": "",
+   "duration": {
+    "nominal_days": 22
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A02-dur",
+    "F-AMB1"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "UPS install",
+   "package": "",
+   "duration": {
+    "nominal_days": 19
+   },
+   "release_day": 34,
+   "fact_ids": [
+    "F-A03-dur",
+    "F-A03-rel",
+    "F-AMB3"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "Cooling plant",
+   "package": "",
+   "duration": {
+    "nominal_days": 3
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A04-dur"
+   ]
+  },
+  {
+   "id": "A05",
+   "name": "Cable tray",
+   "package": "",
+   "duration": {
+    "nominal_days": 5
+   },
+   "release_day": 11,
+   "fact_ids": [
+    "F-A05-dur",
+    "F-A05-rel"
+   ]
+  },
+  {
+   "id": "A06",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 18
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A06-dur",
+    "F-AMB4"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A03",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A03"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A04",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A04"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A04",
+   "lag_days": 4,
+   "fact_ids": [
+    "F-A03-A04"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A05",
+   "lag_days": 4,
+   "fact_ids": [
+    "F-A01-A05"
+   ]
+  },
+  {
+   "before": "A04",
+   "after": "A06",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A04-A06"
+   ]
+  },
+  {
+   "before": "A05",
+   "after": "A06",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A05-A06"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A06",
+   "required_day": 77,
+   "fact_ids": [
+    "F-M1"
+   ]
+  }
+ ],
+ "levers": [
+  {
+   "id": "O1",
+   "name": "shorten A01 by 1 d",
+   "kind": "shorten",
+   "target": "A01",
+   "effect_days": 1,
+   "cost_usd": 300.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O1"
+   ]
+  },
+  {
+   "id": "O2",
+   "name": "shorten A06 by 5 d",
+   "kind": "shorten",
+   "target": "A06",
+   "effect_days": 5,
+   "cost_usd": 1650.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O2"
+   ]
+  }
+ ],
+ "submittals": [],
+ "questions": [
+  {
+   "id": "Q-F-AMB1-human",
+   "latent": "F-AMB1",
+   "cost_usd": 240.0,
+   "delay_days": 1,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.972,
+     0.028000000000000025
+    ],
+    [
+     0.028000000000000025,
+     0.972
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB2-human",
+   "latent": "F-AMB2",
+   "cost_usd": 90.0,
+   "delay_days": 0,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.978,
+     0.02200000000000002
+    ],
+    [
+     0.02200000000000002,
+     0.978
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB3-check",
+   "latent": "F-AMB3",
+   "cost_usd": 0.0,
+   "delay_days": 0,
+   "owner_role": "calendar / weekday consistency check",
+   "reliability": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.28,
+     0.72
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB3-human",
+   "latent": "F-AMB3",
+   "cost_usd": 190.0,
+   "delay_days": 1,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.968,
+     0.03200000000000003
+    ],
+    [
+     0.03200000000000003,
+     0.968
+    ]
+   ]
+  },
+  {
+   "id": "Q-F-AMB4-human",
+   "latent": "F-AMB4",
+   "cost_usd": 135.0,
+   "delay_days": 1,
+   "owner_role": "project engineer",
+   "reliability": [
+    [
+     0.969,
+     0.031000000000000028
+    ],
+    [
+     0.031000000000000028,
+     0.969
+    ]
+   ]
+  }
+ ]
+}

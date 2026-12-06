@@ -3,7 +3,7 @@
   "split": "heldout",
   "seed_base": 7700000,
   "phrasing": "B",
-  "sizes": {"c1": 200, "c3": 200, "c4": 150, "c5": 150, "c6": 100},
+  "sizes": {"c1": 200, "c3": 200, "c4": 150, "c5": 150, "c6": 100, "c8": 150},
   "c1": {"n_acts": [9, 12], "p_two_preds": 0.4},
   "c3": {"n_acts": [9, 12], "n_levers": [5, 7], "p_two_preds": 0.4},
   "c4": {"n_acts": [7, 9], "p_two_preds": 0.4, "n_uncertain": [3, 4], "n_outcomes": [2, 3], "n_factors": [1, 2],
@@ -15,5 +15,11 @@
   "c6": {"n_submittals": [4, 7], "n_batches": [6, 10], "overdue_days": [0, 3, 7], "p_crash": 0.4,
          "p_crash_before_persist": 0.25, "p_transport_fail": 0.35,
          "ops": {"approve_current": 3, "approve_stale": 2, "approve_then_revoke": 1, "reply": 2, "email": 2,
-                 "advance_day": 2, "duplicate_same_seq": 1, "duplicate_new_seq": 2}}
+                 "advance_day": 2, "duplicate_same_seq": 1, "duplicate_new_seq": 2}},
+  "c8": {"n_acts": [5, 7], "p_two_preds": 0.4, "n_facts": [3, 5], "p_three_readings": 0.35, "n_levers": [2, 4],
+         "p_perishable": 0.4, "p_exclusion": 0.3, "rate_usd_per_day": [200, 4000], "req_offset": [-6, 4],
+         "p0": [0.5, 0.9], "p_stakeholder": 0.7, "p_check_date": 0.5, "human_delays": [0, 1, 2],
+         "stakeholder_delays": [1, 3], "p_mandatory_status": 0.5, "p_mandatory_contract": 0.7, "p_contract": 0.35,
+         "budget_factor": [0.25, 1.5], "misspecification": ["overconfident", "underconfident", "random"],
+         "max_attempts": 60}
 }

@@ -14,7 +14,8 @@ from gen import generator as G
 ROOT = Path(__file__).resolve().parent.parent
 HIDDEN_KEYS = ["optimal_plans", "binding_chains", "opt_cost_usd", "true_model", "expectimax",
                "realised_world", "first_action_kind", "\"delivered\"", "final_status", "subsets",
-               "hindsight", "greedy_gap", "misspecification"]
+               "hindsight", "greedy_gap", "misspecification", "gold_selection", "true_probabilities", "gold_v_",
+               "tied_optimal"]
 
 
 @pytest.mark.parametrize("track", G.TRACKS)
@@ -139,6 +140,135 @@ def test_c6_reference_agrees_with_runtime_on_dev_streams():
 
 
 def test_pending_tracks_report_pending():
-    for su in (S.SUITE_C2, S.SUITE_C7, S.SUITE_C8):
+    for su in (S.SUITE_C2, S.SUITE_C7):
         assert su.status.startswith("pending: depends on")
         assert su.items("dev") == []
+
+
+# =========================================================================== C8 decision-critical verification
+
+
+def _naive_c8_value(m, sel) -> tuple[float, float]:
+    """Independent re-statement of the C8 semantics by plain loops: every profile, every individual answer vector
+    (no merging of answers), every commit-now set, every lever set."""
+    import itertools
+    import math as _m
+
+    import numpy as np
+
+    sel = sorted(set(sel))
+    ops = [m.opts[o] for o in sel]
+    delay = max([o["delay_days"] for o in ops] or [0])
+    cost = sum(o["cost_usd"] for o in ops)
+    perish = sorted(lv["id"] for lv in m.levers
+                    if delay > 0 and lv.get("valid_until_day") is not None and lv["valid_until_day"] < 1 + delay)
+    answers = list(itertools.product(*[range(len(o["R"][0])) for o in ops]))
+
+    def lik(y, prof):
+        return _m.prod(o["R"][prof[m.fids.index(o["fact_id"])]][yj] for o, yj in zip(ops, y))
+
+    best = None
+    for n in range(len(perish) + 1):
+        for A0 in itertools.combinations(perish, n):
+            cols = [i for i, c in enumerate(m.sets) if set(c) & set(perish) == set(A0)]
+            if not cols:
+                continue
+            tot_p, tot_q = 0.0, 0.0
+            for y in answers:
+                w = np.array([m.p[i] * lik(y, pr) for i, pr in enumerate(m.profiles)])
+                wq = np.array([m.q[i] * lik(y, pr) for i, pr in enumerate(m.profiles)])
+                vals = [float(w @ m.L[:, c]) for c in cols]
+                j = int(np.argmin(vals))
+                tot_p += vals[j]
+                tot_q += float(wq @ m.L[:, cols[j]])
+            if best is None or tot_p < best[0] - 1e-9:
+                best = (tot_p, tot_q)
+    return cost + best[0], cost + best[1]
+
+
+def test_c8_gold_matches_naive_enumeration():
+    import random as _r
+
+    from gen import c8 as GC8
+
+    su = S.SUITE_C8
+    for it in su.items("dev", 6):
+        m = su._model(it)
+        a = su._answer(it)
+        rng = _r.Random(it["seed"])
+        sels = [a["gold_selection"], []] + [rng.sample(sorted(m.opts), rng.randint(1, min(4, len(m.opts))))
+                                            for _ in range(4)]
+        for sel in sels:
+            v = m.value(sorted(set(sel)))
+            vp, vq = _naive_c8_value(m, sel)
+            assert v["v_stated"] == pytest.approx(vp, abs=1e-6), (it["item_id"], sel)
+            assert v["v_true"] == pytest.approx(vq, abs=1e-6), (it["item_id"], sel)
+        # the gold is the best budget-feasible, floor-meeting selection
+        assert a["gold_v_stated"] == pytest.approx(min(m.value(s)["v_stated"] for s in
+                                                       m.enumerate_selections(m.budget)), abs=1e-9)
+        assert GC8.TIE_USD > 0
+
+
+def test_c8_gold_agrees_with_production_single_fact_values():
+    """Semantics check (no shared code): with every other fact collapsed to its recorded reading, the gold's value
+    of one verification method on one fact equals verify_alloc's net value for it (timing, commit-now, latency)."""
+    import copy
+
+    from cpath.engine import verify_alloc as va
+    from cpath.schemas import ProjectState
+    from bench.construction import c8 as BC8
+    from gen import c8 as GC8
+
+    su = S.SUITE_C8
+    n = 0
+    for it in su.items("dev", 8):
+        project, options = BC8._files(it)
+        res = BC8._with_model_option(lambda: va.analyse(ProjectState.model_validate(project), budget_usd=None))
+        for x in res["items"]:
+            o2 = copy.deepcopy(options)
+            for f in o2["facts"]:
+                if f["fact_id"] != x["fact_id"]:
+                    for j, r in enumerate(f["readings"]):
+                        r["probability"] = 1.0 if j == 0 else 0.0
+            m = GC8.C8Model(project, o2)
+            v0 = m.value(())["v_stated"]
+            for mm in x["methods"]:
+                if mm["method"] == "code check":
+                    continue
+                oid = (f"{x['fact_id']}/model" if mm["method"] == va.MODEL_REREAD["method"]
+                       else f"{x['fact_id']}/" + mm["method"].rsplit("-", 1)[1])
+                assert v0 - m.value((oid,))["v_stated"] == pytest.approx(mm["net_usd"], abs=0.011), oid
+                n += 1
+    assert n > 20
+
+
+def test_c8_systems_run_and_reference_has_zero_regret():
+    su = S.SUITE_C8
+    for it in su.items("dev", 4):
+        s = su.score(it, su.oracle_output(it))
+        assert s["correct"] and abs(s["metrics"]["regret_usd"]) < 1e-9 and s["metrics"]["selection_match"] == 1.0
+        out = su.run_engine(it)
+        assert set(out["selection"]) <= set(su._model(it).opts)
+        su.score(it, out)
+        for sid in ("baseline-verify-all", "baseline-most-uncertain-first", "baseline-verify-nothing",
+                    "baseline-random-k"):
+            m = su.score(it, su.run_system(sid, it))["metrics"]
+            assert m["mandatory_violation"] == 0.0 and m["budget_violation"] == 0.0, sid
+            assert m["stated_regret_usd"] >= -1e-9, sid
+
+
+def test_c8_mandatory_floor_is_enforced_by_the_scorer():
+    su = S.SUITE_C8
+    it = next(i for i in su.items("dev") if "mandatory-present" in i["tags"])
+    s = su.score(it, {"selection": []})
+    assert not s["correct"] and s["metrics"]["mandatory_violation"] == 1.0
+    assert s["metrics"]["stated_regret_usd"] >= -1e-9  # skipping the floor never beats the gold
+    assert not su.score(it, {"selection": ["NOPE"]})["correct"]
+    assert not su.score(it, None)["correct"]
+
+
+def test_c8_case_mix_covers_required_cases():
+    mix = S.SUITE_C8.case_mix("dev")
+    for tag in ("high-uncertainty-irrelevant-fact", "low-uncertainty-decisive-fact", "budget-binding",
+                "nothing-worth-verifying", "mandatory-binds", "misspecified-probabilities"):
+        assert mix.get(tag, 0) > 0, tag

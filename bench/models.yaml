@@ -175,7 +175,7 @@
       "price_in": 0.0,
       "price_out": 0.0,
       "price_estimated": false,
-      "_note": "C5: cpath.engine.policies 'most-uncertain-first'"
+      "_note": "C5: cpath.engine.policies 'most-uncertain-first'. C8: mandatory floor, then facts by stated entropy (highest first), each with its most reliable option that still fits the budget"
     },
     "baseline-critical-path-first": {
       "kind": "system",
@@ -275,6 +275,61 @@
       "price_out": 0.0,
       "price_estimated": false,
       "_note": "C5: cpath.engine.policies 'two-step' (first action of the two-step lookahead)"
+    },
+    "ablation-allocate-only": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C8: cpath.engine.verify_alloc.allocate(state, budget) alone, without the mandatory floor"
+    },
+    "ablation-exact-per-fact": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C8: mandatory floor + cpath.engine.verify_alloc.allocate_bruteforce (cpath's exact subset search under its per-fact value model)"
+    },
+    "baseline-verify-all": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C8: mandatory floor, then each fact in document order gets its most reliable option that still fits the budget"
+    },
+    "baseline-verify-nothing": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C8: the mandatory floor only (cheapest human-level option per mandatory fact)"
+    },
+    "baseline-random-k": {
+      "kind": "system",
+      "vendor": null,
+      "api_model_id": null,
+      "tier": "deterministic",
+      "reasoning": null,
+      "price_in": 0.0,
+      "price_out": 0.0,
+      "price_estimated": false,
+      "_note": "C8: mandatory floor, then k ~ U{1..#facts} random affordable options (seeded by the item seed)"
     }
   }
 }

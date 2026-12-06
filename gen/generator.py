@@ -49,7 +49,10 @@ def load_config(split: str) -> dict:
 # Dev and held-out configurations differ in structure (gen/configs). Seeds are frozen here and in
 # bench/PREREGISTRATION.md: seed = seed_base(split) + TRACK_OFFSET[track] + index.
 CONFIGS = {s: load_config(s) for s in ("dev", "heldout")}
-TRACK_OFFSET = {"c1": 0, "c3": 500_000, "c4": 1_000_000, "c5": 1_500_000, "c6": 2_000_000}
+TRACK_OFFSET = {"c1": 0, "c3": 500_000, "c4": 1_000_000, "c5": 1_500_000, "c6": 2_000_000, "c8": 2_500_000}
+# Per-track generator version (recorded in each manifest). Tracks added or changed after v2 carry cib-gen-0.3; the
+# c1-c5 data are byte-identical to cib-gen-0.2 and keep that version.
+TRACK_VERSION = {"c8": "cib-gen-0.3"}
 TRACKS = tuple(TRACK_OFFSET)
 DEFAULT_N = {s: CONFIGS[s]["sizes"] for s in CONFIGS}
 
@@ -974,6 +977,10 @@ def generate_item(track: str, split: str, index: int) -> dict:
     """{item_id, seed, tags, complexity, visible: {relpath: text}, answer} for any track."""
     if track in ("c1", "c3"):
         return _item_c1c3(track, split, index)
+    if track == "c8":
+        from gen import c8
+
+        return c8.generate(split, index, track_cfg("c8", split), seed_for("c8", split, index))
     return {"c4": _item_c4, "c5": _item_c5, "c6": _item_c6}[track](split, index)
 
 
@@ -1004,7 +1011,7 @@ def write(track: str, split: str, n: int | None = None, out: Path | None = None)
     for it in items:
         for t in it["tags"]:
             mix[t] = mix.get(t, 0) + 1
-    manifest = {"generator_version": GENERATOR_VERSION, "track": track, "split": split, "n": n,
+    manifest = {"generator_version": TRACK_VERSION.get(track, GENERATOR_VERSION), "track": track, "split": split, "n": n,
                 "config": {"seed_base": CONFIGS[split]["seed_base"], "track_offset": TRACK_OFFSET[track],
                            **track_cfg(track, split)},
                 "seeds": seeds, "dataset_sha256": digest, "case_mix": dict(sorted(mix.items())),

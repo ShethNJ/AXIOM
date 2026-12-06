@@ -1,0 +1,377 @@
+{
+ "track": "c8",
+ "budget_usd": 280.0,
+ "approval_latency_days": 1,
+ "today": 0,
+ "milestone": "M1",
+ "delay_cost_usd_per_day": 790.0,
+ "levers_valid_today_only": [],
+ "mandatory_facts": [
+  "F-AMB3"
+ ],
+ "facts": [
+  {
+   "fact_id": "F-AMB1",
+   "kind": "date",
+   "target": "A04",
+   "field": "release_day",
+   "readings": [
+    {
+     "label": "2027-01-28",
+     "value": 24,
+     "probability": 0.767
+    },
+    {
+     "label": "2027-01-07",
+     "value": 3,
+     "probability": 0.071
+    },
+    {
+     "label": "2027-02-08",
+     "value": 35,
+     "probability": 0.162
+    }
+   ],
+   "mandatory": false
+  },
+  {
+   "fact_id": "F-AMB2",
+   "kind": "date",
+   "target": "A03",
+   "field": "release_day",
+   "readings": [
+    {
+     "label": "2027-01-08",
+     "value": 4,
+     "probability": 0.517
+    },
+    {
+     "label": "2027-01-05",
+     "value": 1,
+     "probability": 0.283
+    },
+    {
+     "label": "2027-01-20",
+     "value": 16,
+     "probability": 0.2
+    }
+   ],
+   "mandatory": false
+  },
+  {
+   "fact_id": "F-AMB3",
+   "kind": "status",
+   "target": "A05",
+   "field": "duration_days",
+   "readings": [
+    {
+     "label": "approved",
+     "value": 2,
+     "probability": 0.672
+    },
+    {
+     "label": "approved as noted (rework)",
+     "value": 4,
+     "probability": 0.163
+    },
+    {
+     "label": "revise and resubmit",
+     "value": 14,
+     "probability": 0.165
+    }
+   ],
+   "mandatory": true
+  }
+ ],
+ "options": [
+  {
+   "option_id": "F-AMB1/check",
+   "fact_id": "F-AMB1",
+   "method": "check",
+   "level": "check",
+   "by": "calendar / weekday consistency check",
+   "cost_usd": 0.0,
+   "delay_days": 0,
+   "R": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.28,
+     0.72
+    ],
+    [
+     0.24,
+     0.76
+    ]
+   ],
+   "question_id": "Q-F-AMB1-check"
+  },
+  {
+   "option_id": "F-AMB1/model",
+   "fact_id": "F-AMB1",
+   "method": "model",
+   "level": "model",
+   "by": "second model (re-read)",
+   "cost_usd": 0.01,
+   "delay_days": 0,
+   "R": [
+    [
+     0.9,
+     0.04999999999999999,
+     0.04999999999999999
+    ],
+    [
+     0.04999999999999999,
+     0.9,
+     0.04999999999999999
+    ],
+    [
+     0.04999999999999999,
+     0.04999999999999999,
+     0.9
+    ]
+   ]
+  },
+  {
+   "option_id": "F-AMB1/human",
+   "fact_id": "F-AMB1",
+   "method": "human",
+   "level": "human",
+   "by": "project engineer",
+   "cost_usd": 225.0,
+   "delay_days": 0,
+   "R": [
+    [
+     0.95,
+     0.025000000000000022,
+     0.025000000000000022
+    ],
+    [
+     0.025000000000000022,
+     0.95,
+     0.025000000000000022
+    ],
+    [
+     0.025000000000000022,
+     0.025000000000000022,
+     0.95
+    ]
+   ],
+   "question_id": "Q-F-AMB1-human"
+  },
+  {
+   "option_id": "F-AMB1/stakeholder",
+   "fact_id": "F-AMB1",
+   "method": "stakeholder",
+   "level": "stakeholder",
+   "by": "supplier",
+   "cost_usd": 15.0,
+   "delay_days": 2,
+   "R": [
+    [
+     0.843,
+     0.07850000000000001,
+     0.07850000000000001
+    ],
+    [
+     0.07850000000000001,
+     0.843,
+     0.07850000000000001
+    ],
+    [
+     0.07850000000000001,
+     0.07850000000000001,
+     0.843
+    ]
+   ],
+   "question_id": "Q-F-AMB1-stakeholder"
+  },
+  {
+   "option_id": "F-AMB2/check",
+   "fact_id": "F-AMB2",
+   "method": "check",
+   "level": "check",
+   "by": "calendar / weekday consistency check",
+   "cost_usd": 0.0,
+   "delay_days": 0,
+   "R": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.14,
+     0.86
+    ],
+    [
+     0.12,
+     0.88
+    ]
+   ],
+   "question_id": "Q-F-AMB2-check"
+  },
+  {
+   "option_id": "F-AMB2/model",
+   "fact_id": "F-AMB2",
+   "method": "model",
+   "level": "model",
+   "by": "second model (re-read)",
+   "cost_usd": 0.01,
+   "delay_days": 0,
+   "R": [
+    [
+     0.9,
+     0.04999999999999999,
+     0.04999999999999999
+    ],
+    [
+     0.04999999999999999,
+     0.9,
+     0.04999999999999999
+    ],
+    [
+     0.04999999999999999,
+     0.04999999999999999,
+     0.9
+    ]
+   ]
+  },
+  {
+   "option_id": "F-AMB2/human",
+   "fact_id": "F-AMB2",
+   "method": "human",
+   "level": "human",
+   "by": "project engineer",
+   "cost_usd": 190.0,
+   "delay_days": 0,
+   "R": [
+    [
+     0.965,
+     0.017500000000000016,
+     0.017500000000000016
+    ],
+    [
+     0.017500000000000016,
+     0.965,
+     0.017500000000000016
+    ],
+    [
+     0.017500000000000016,
+     0.017500000000000016,
+     0.965
+    ]
+   ],
+   "question_id": "Q-F-AMB2-human"
+  },
+  {
+   "option_id": "F-AMB2/stakeholder",
+   "fact_id": "F-AMB2",
+   "method": "stakeholder",
+   "level": "stakeholder",
+   "by": "supplier",
+   "cost_usd": 35.0,
+   "delay_days": 1,
+   "R": [
+    [
+     0.93,
+     0.034999999999999976,
+     0.034999999999999976
+    ],
+    [
+     0.034999999999999976,
+     0.93,
+     0.034999999999999976
+    ],
+    [
+     0.034999999999999976,
+     0.034999999999999976,
+     0.93
+    ]
+   ],
+   "question_id": "Q-F-AMB2-stakeholder"
+  },
+  {
+   "option_id": "F-AMB3/model",
+   "fact_id": "F-AMB3",
+   "method": "model",
+   "level": "model",
+   "by": "second model (re-read)",
+   "cost_usd": 0.01,
+   "delay_days": 0,
+   "R": [
+    [
+     0.9,
+     0.04999999999999999,
+     0.04999999999999999
+    ],
+    [
+     0.04999999999999999,
+     0.9,
+     0.04999999999999999
+    ],
+    [
+     0.04999999999999999,
+     0.04999999999999999,
+     0.9
+    ]
+   ]
+  },
+  {
+   "option_id": "F-AMB3/human",
+   "fact_id": "F-AMB3",
+   "method": "human",
+   "level": "human",
+   "by": "project engineer",
+   "cost_usd": 65.0,
+   "delay_days": 1,
+   "R": [
+    [
+     0.953,
+     0.02350000000000002,
+     0.02350000000000002
+    ],
+    [
+     0.02350000000000002,
+     0.953,
+     0.02350000000000002
+    ],
+    [
+     0.02350000000000002,
+     0.02350000000000002,
+     0.953
+    ]
+   ],
+   "question_id": "Q-F-AMB3-human"
+  },
+  {
+   "option_id": "F-AMB3/stakeholder",
+   "fact_id": "F-AMB3",
+   "method": "stakeholder",
+   "level": "stakeholder",
+   "by": "engineer of record",
+   "cost_usd": 80.0,
+   "delay_days": 2,
+   "R": [
+    [
+     0.941,
+     0.029500000000000026,
+     0.029500000000000026
+    ],
+    [
+     0.029500000000000026,
+     0.941,
+     0.029500000000000026
+    ],
+    [
+     0.029500000000000026,
+     0.029500000000000026,
+     0.941
+    ]
+   ],
+   "question_id": "Q-F-AMB3-stakeholder"
+  }
+ ],
+ "note": "SYNTHETIC. R[r][y] = probability of answer y when reading r is true; readings are in the order of the fact's alternatives. The model option is the platform's built-in second-model re-read (accuracy 0.90, USD 0.01, no delay)."
+}

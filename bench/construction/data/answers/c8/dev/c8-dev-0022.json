@@ -1,0 +1,93 @@
+{
+ "track": "c8",
+ "budget_usd": 175.0,
+ "gold_selection": [
+  "F-AMB1/stakeholder",
+  "F-AMB2/check",
+  "F-AMB4/stakeholder"
+ ],
+ "gold_v_stated": 11666.032400000002,
+ "gold_v_true": 11666.032400000002,
+ "gold_cost": 85.0,
+ "gold_commit_now": [],
+ "gold_delay_days": 1,
+ "n_tied_optimal": 4,
+ "tied_optimal_selections": [
+  [
+   "F-AMB1/stakeholder",
+   "F-AMB2/check",
+   "F-AMB4/stakeholder"
+  ],
+  [
+   "F-AMB1/model",
+   "F-AMB1/stakeholder",
+   "F-AMB2/check",
+   "F-AMB4/stakeholder"
+  ],
+  [
+   "F-AMB1/stakeholder",
+   "F-AMB2/check",
+   "F-AMB3/model",
+   "F-AMB4/stakeholder"
+  ],
+  [
+   "F-AMB1/stakeholder",
+   "F-AMB2/check",
+   "F-AMB4/model",
+   "F-AMB4/stakeholder"
+  ]
+ ],
+ "nothing_v_stated": 11581.0324,
+ "nothing_v_true": 11581.0324,
+ "no_floor_best_v_stated": 11581.032400000002,
+ "evpi_usd": {
+  "F-AMB1": 0.0,
+  "F-AMB2": -1.8189894035458565e-12,
+  "F-AMB3": -1.8189894035458565e-12,
+  "F-AMB4": 0.0
+ },
+ "evpi_all_usd": -1.8189894035458565e-12,
+ "unaffordable_valuable_options": [],
+ "n_candidate_selections": 64,
+ "true_probabilities": {
+  "F-AMB1": [
+   0.812,
+   0.188
+  ],
+  "F-AMB2": [
+   0.787,
+   0.213
+  ],
+  "F-AMB3": [
+   0.63,
+   0.37
+  ],
+  "F-AMB4": [
+   0.54,
+   0.46
+  ]
+ },
+ "misspecification": null,
+ "method": "gen.c8 brute force: every budget-feasible selection meeting the mandatory floor x every joint reading profile x every joint answer x every commit-now set x every compatible lever set",
+ "stratum": "mandatory-binds",
+ "attempt": 0,
+ "tags": [
+  "high-uncertainty-irrelevant-fact",
+  "mandatory-binds",
+  "mandatory-present",
+  "nothing-worth-verifying",
+  "perishable-lever"
+ ],
+ "complexity": {
+  "n_activities": 6,
+  "n_precedences": 7,
+  "n_levers": 3,
+  "n_uncertain": 0,
+  "n_questions": 8,
+  "n_documents": 9,
+  "n_facts": 4,
+  "n_options": 12,
+  "n_profiles": 16,
+  "budget_usd": 175.0
+ }
+}
