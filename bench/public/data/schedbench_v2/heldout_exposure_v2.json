@@ -1,0 +1,60 @@
+{
+ "declared": "2026-12-07, received by wOPT-C at 01:16 IST (+0530), before any v2 held-out run",
+ "disclosure_relayed_verbatim": "wOPT-A has disclosed that 10 sealed held-out JSPLib items were in its earlier tuning set, chosen before the split existed. It saw solver gaps on them while comparing global tabu settings; no per-instance tuning was done. The ids are 2, 69, 70, 200, 295, 378, 386, 576, 606 and 712.",
+ "exposed": {
+  "schedbench-2": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "la",
+   "source_instance": "la36"
+  },
+  "schedbench-200": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "ta",
+   "source_instance": "ta48js"
+  },
+  "schedbench-295": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "dmu",
+   "source_instance": "dmu19"
+  },
+  "schedbench-378": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "dmu",
+   "source_instance": "dmu07"
+  },
+  "schedbench-386": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "ta",
+   "source_instance": "ta49js"
+  },
+  "schedbench-576": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "ta",
+   "source_instance": "ta70js"
+  },
+  "schedbench-606": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "ta",
+   "source_instance": "ta55js"
+  },
+  "schedbench-69": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "dmu",
+   "source_instance": "dmu59"
+  },
+  "schedbench-70": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "ta",
+   "source_instance": "ta39js"
+  },
+  "schedbench-712": {
+   "exposed_to": "wOPT-A jobshop engine (global tabu-setting comparison)",
+   "family": "dmu",
+   "source_instance": "dmu39"
+  }
+ },
+ "label": "exposed to the v2 jobshop engine during development",
+ "rule": "split and seal unchanged; PRIMARY JSPLib H1 analysis = the 110 unexposed held-out JSPLib items; the full 120 are reported as SECONDARY with the exposure disclosed",
+ "source": "wOPT-A disclosure to H1, relayed to wOPT-C by H1 (SendMessage). wOPT-C did not see wOPT-A's original message; H1's relay is recorded verbatim.",
+ "splits_manifest_sha256": "4a9377aa60dd6d146ed1c78fe7311cc48ca6c8cf29692d74960dcf4f8d8058b9"
+}

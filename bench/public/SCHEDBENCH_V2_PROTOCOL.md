@@ -375,3 +375,136 @@ python -m bench.public.schedbench_v2 summarise <e2e jsonl> --legacy-jsonl <legac
 - Family-clustered intervals have few clusters: 9 for JSPLib, 4 for RCPSP-SM.
 - The paper is quoted from an unpinned arXiv HTML copy (2608.00991v2).
 - RCPSP-MM, ITC, INRC and NSPLib are out of scope.
+
+---
+
+## Amendment 1 (requested by H1; committed before any v2 held-out run)
+
+**Why.** The original protocol (commit `1dd5186`) let the RCPSP-SM rendering defect (§1.3) credit an engine for
+nothing. On a lossy text, an exact solver finds schedules shorter than the source optimum. Those score gap < 0 and
+count as "joint", which rewards an under-constrained text, not better optimisation. Separately, wOPT-A disclosed that
+it had seen solver gaps on 10 held-out JSPLib items during development.
+
+This amendment changes only analysis rules:
+- the split, the split seal (`4a9377aa…58b9`, commit `f55e20b`) and the checkers are unchanged, and a test pins all
+  three;
+- where this amendment conflicts with §§5–7, it takes precedence.
+
+New sealed files (text-derived or declared before any run; no engine output was read to make them):
+
+| File | sha256 | Content |
+| --- | --- | --- |
+| `data/schedbench_v2/rcpsp_sm_lossy_flags_v2.json` | `ac9d5870f2a6bd2c1808b10cdfdad63d5a5241383a0eab74bc026a5727b5ba5d` | per RCPSP-SM item, the number of lossy-shape sentences in its TEXT (`LOSSY_SHAPE`) |
+| `data/schedbench_v2/heldout_exposure_v2.json` | `b1f4e655b31ed51a92f5b7144f96b20fa0b849208ceec71ef29fedbea238c98a` | the 10 exposed held-out JSPLib items + the disclosure, verbatim |
+
+### A1.1 Artifacts are counted and listed
+
+Every scored record gets three fields (`annotate`):
+- `below_bks`: makespan < BKS;
+- `bks_proven_optimal`: true only for RCPSP-SM j30 (the Datagen BKS code reads `j30opt.sm`); JSPLib and j60–j120
+  BKS count as "best known", since their optimality cannot be verified offline;
+- `below_proven_optimal`: `below_bks` and `bks_proven_optimal`.
+
+`summarise` lists, per benchmark family:
+- the items below BKS ("below best-known");
+- the items below a proven-optimal BKS ("below proven optimum"; for RCPSP-SM this certainly means a lossy text);
+- the same lists for the legacy row.
+
+Every report shows the counts and the ids.
+
+### A1.2 RCPSP-SM is reported two ways
+
+- **(a) As scored**: our unchanged checker, with "feasible" meaning feasible for the text. All 120 held-out items.
+- **(b) Clean-text sensitivity**: only items whose text contains **no** sentence of the lossy shape
+  `{predecessor} must finish before {successor_lower} can start.`
+  - The shape is detected from the TEXT alone (`lossy_text_lines`). It agrees with the parser's `LOSSY_TEMPLATE`
+    count on all 400 RCPSP-SM items (0 disagreements; regression test on the diagnostic items).
+  - The subsets were sealed before any run:
+    - held-out clean = **6 of 120**: j30 5, j60 1, j90 0, j120 0; ids 52, 285, 847, 864, 936, 1094;
+    - dev clean = 12 of 240;
+    - diagnostic clean = 1 of 40.
+  - The exclusion is conservative: a single-successor sentence in this shape loses nothing, but cannot be told apart
+    from a lossy one.
+
+**Consequence, stated now.** With n = 6, (b) cannot support any confirmatory claim. RCPSP-SM optimisation-quality
+statements will therefore be **descriptive only**:
+- (b) is reported with Wilson intervals and the paired counts;
+- (a) is reported with its artifact lists;
+- no "CP-SAT improves RCPSP-SM quality" claim will be made from (a).
+
+Feasibility claims on RCPSP-SM use (a) with the wording in A1.4.
+
+### A1.3 The same rules apply to every row
+
+- Legacy and model rows are annotated and summarised by the same functions (`annotate` / `summarise` take any record
+  with an `item_id`). Their artifacts and (a)/(b) splits are reported side by side with the engine's.
+- The old 80-item model and legacy results stay as reported (§9). If they are ever shown next to v2 numbers, they
+  are annotated, not re-scored.
+
+### A1.4 H2 wording
+
+H2 now reads:
+
+> Wherever the text parses, the E2E row returns a schedule that our checker accepts on 100 % of parsed items. For
+> RCPSP-SM, "feasible" means **feasible for the text**. The text may be missing precedence constraints of the source
+> instance (§1.3), so RCPSP-SM feasibility is not feasibility for the source. The conservative "verified" column
+> (text-feasible and no lossy-shape sentence) is reported beside it.
+
+The hard falsifier is unchanged: any returned schedule that our checker rejects.
+
+### A1.5 Tuning rule
+
+- wOPT-A/B tune on **dev and diagnostic only**. H1 reminds them.
+- wOPT-D checks that their commits do not reference held-out ids.
+- Any further exposure must be disclosed. It is then handled as in A1.6, by an appended amendment, and the split is
+  never re-drawn.
+
+### A1.6 Held-out JSPLib items exposed during development
+
+**Disclosure.** H1 relayed it to wOPT-C via SendMessage. wOPT-C received it on 2026-12-07 at 01:16 IST (+0530) and
+did not see wOPT-A's original message. H1's relay, verbatim:
+
+> wOPT-A has disclosed that 10 sealed held-out JSPLib items were in its earlier tuning set, chosen before the split
+> existed. It saw solver gaps on them while comparing global tabu settings; no per-instance tuning was done. The ids
+> are 2, 69, 70, 200, 295, 378, 386, 576, 606 and 712.
+
+All 10 are held-out JSPLib items in the sealed manifest. They are labelled **"exposed to the v2 jobshop engine during
+development"** (`exposed_to_engine_dev`):
+
+| Item | Source instance | Family |
+| --- | --- | --- |
+| schedbench-2 | la36 | la |
+| schedbench-69 | dmu59 | dmu |
+| schedbench-70 | ta39js | ta |
+| schedbench-200 | ta48js | ta |
+| schedbench-295 | dmu19 | dmu |
+| schedbench-378 | dmu07 | dmu |
+| schedbench-386 | ta49js | ta |
+| schedbench-576 | ta70js | ta |
+| schedbench-606 | ta55js | ta |
+| schedbench-712 | dmu39 | dmu |
+
+How the analysis treats them:
+- **Primary JSPLib analysis**: the **110 unexposed** held-out JSPLib items (`primary_unexposed` in `summarise`).
+- **Secondary**: the full 120, labelled with the exposure.
+- The split and the seal are unchanged. The exclusion is a pre-declared analysis rule, not a re-draw.
+
+### A1.7 Revised H1 decision rule (replaces §7 H1 and the Holm clause of §6)
+
+**Primary test.** There is one: JSPLib, on the 110 unexposed held-out items, at the primary configuration (5 s,
+8 workers, seed 0), at α = 0.05. With a single primary test, no multiplicity correction is applied.
+
+H1 is **supported** if all three hold:
+- joint(E2E) > joint(legacy);
+- the exact McNemar p < 0.05;
+- the family-clustered 95 % CI of the paired gap difference lies entirely below 0.
+
+H1 is **partially supported** if only one of the two criteria (McNemar, gap CI) holds, and **not supported**
+otherwise. A worse E2E row is reported as a negative result with the same prominence.
+
+**Secondary, all descriptive.** The full 120 JSPLib items (exposure disclosed), RCPSP-SM (a) and (b), the other
+budgets, and seeds 1–2.
+
+**Artifacts.** A JSPLib makespan below BKS is listed as below best-known and checked by hand, never silently counted
+as an improvement. The JSPLib text showed no loss (§1.3), so such a result would most likely point to a checker or
+parser fault.

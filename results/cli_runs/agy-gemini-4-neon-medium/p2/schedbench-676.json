@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-676",
+ "prompt_chars": 4897,
+ "prompt_sha256": "15e937a8969fab5b",
+ "started": "2026-12-07T00:18:48+0530",
+ "raw_output": "Scene Franklin step 1: start=0\nScene Franklin step 2: start=304\nScene Franklin step 3: start=398\nScene Franklin step 4: start=490\nScene Franklin step 5: start=581\nScene Carlton step 1: start=0\nScene Carlton step 2: start=19\nScene Carlton step 3: start=30\nScene Carlton step 4: start=398\nScene Carlton step 5: start=470\nScene Grant step 1: start=19\nScene Grant step 2: start=33\nScene Grant step 3: start=113\nScene Grant step 4: start=202\nScene Grant step 5: start=419\nScene Pleasant step 1: start=135\nScene Pleasant step 2: start=230\nScene Pleasant step 3: start=323\nScene Pleasant step 4: start=384\nScene Pleasant step 5: start=450\nScene Millbrook step 1: start=33\nScene Millbrook step 2: start=107\nScene Millbrook step 3: start=113\nScene Millbrook step 4: start=308\nScene Millbrook step 5: start=439\nScene Lakeview step 1: start=30\nScene Lakeview step 2: start=115\nScene Lakeview step 3: start=170\nScene Lakeview step 4: start=296\nScene Lakeview step 5: start=397\nScene Springfield step 1: start=230\nScene Springfield step 2: start=309\nScene Springfield step 3: start=418\nScene Springfield step 4: start=490\nScene Springfield step 5: start=581\nScene Oakwood step 1: start=78\nScene Oakwood step 2: start=166\nScene Oakwood step 3: start=246\nScene Oakwood step 4: start=384\nScene Oakwood step 5: start=482\nScene Kingston step 1: start=0\nScene Kingston step 2: start=96\nScene Kingston step 3: start=108\nScene Kingston step 4: start=170\nScene Kingston step 5: start=294\nScene Westport step 1: start=61\nScene Westport step 2: start=218\nScene Westport step 3: start=235\nScene Westport step 4: start=294\nScene Westport step 5: start=330\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 11547,
+  "output_tokens": 52198,
+  "thinking_tokens": 51598,
+  "cache_read_tokens": 0,
+  "total_tokens": 63745
+ },
+ "latency_s": 434.4,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Scene Franklin step 1: start=0\nScene Franklin step 2: start=304\nScene Franklin step 3: start=398\nScene Franklin step 4: start=490\nScene Franklin step 5: start=581\nScene Carlton step 1: start=0\nScene Carlton step 2: start=19\nScene Carlton step 3: start=30\nScene Carlton step 4: start=398\nScene Carlton step 5: start=470\nScene Grant step 1: start=19\nScene Grant step 2: start=33\nScene Grant step 3: start=113\nScene Grant step 4: start=202\nScene Grant step 5: start=419\nScene Pleasant step 1: start=135\nScene Pleasant step 2: start=230\nScene Pleasant step 3: start=323\nScene Pleasant step 4: start=384\nScene Pleasant step 5: start=450\nScene Millbrook step 1: start=33\nScene Millbrook step 2: start=107\nScene Millbrook step 3: start=113\nScene Millbrook step 4: start=308\nScene Millbrook step 5: start=439\nScene Lakeview step 1: start=30\nScene Lakeview step 2: start=115\nScene Lakeview step 3: start=170\nScene Lakeview step 4: start=296\nScene Lakeview step 5: start=397\nScene Springfield step 1: start=230\nScene Springfield step 2: start=309\nScene Springfield step 3: start=418\nScene Springfield step 4: start=490\nScene Springfield step 5: start=581\nScene Oakwood step 1: start=78\nScene Oakwood step 2: start=166\nScene Oakwood step 3: start=246\nScene Oakwood step 4: start=384\nScene Oakwood step 5: start=482\nScene Kingston step 1: start=0\nScene Kingston step 2: start=96\nScene Kingston step 3: start=108\nScene Kingston step 4: start=170\nScene Kingston step 5: start=294\nScene Westport step 1: start=61\nScene Westport step 2: start=218\nScene Westport step 3: start=235\nScene Westport step 4: start=294\nScene Westport step 5: start=330\n"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "JSPLib bks=590 makespan=590 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

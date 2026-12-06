@@ -1,0 +1,38 @@
+{
+ "tag": "agy-gemini-4-neon-medium",
+ "vendor": "agy",
+ "model": "gemini-4-neon-medium",
+ "effort": "medium",
+ "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-238",
+ "prompt_chars": 20886,
+ "prompt_sha256": "2254943fcafc654f",
+ "started": "2026-12-06T23:13:13+0530",
+ "raw_output": "Equipment Return: 1\nTrailer Assembly: 91\nProp Coordination: 66\nTitle Sequence Prep: 89\nDialogue Cleanup: 38\nPrint Mastering: 21\nArchive Export: 93\nAsset Ingest: 0\nADR Scheduling: 49\nRehearsal Session: 36\nSound Mix Prep: 83\nFinal Delivery: 102\nBlocking Review: 86\nStage Setup: 21\nLighting Design: 78\nRelease Packaging: 46\nArchiving and Logging: 66\nContinuity Logging: 25\nFootage Review: 58\nEditorial Assembly: 36\nVendor Coordination: 15\nVisual Cleanup: 18\nSubtitle Timing: 76\nCamera Positioning: 3\nInitial Greenlight: 0\nGrip Rigging: 46\nStunt Coordination: 44\nLens Package Check: 65\nDailies Transfer: 73\nSchedule Lock: 58\nPickup Planning: 3\nQC Playback: 8\nShot Planning: 8\nScript Clearance: 36\nDelivery Format Check: 92\nCall Sheet Assembly: 41\nMusic Spotting: 66\nProduction Briefing: 13\nStoryboard Revision: 36\nSound Capture: 55\nBackup Validation: 0\nEquipment Calibration: 28\nEffects Compositing: 76\nFinal Quality Review: 38\nMakeup Scheduling: 59\nContract Finalization: 65\nLocation Scouting: 86\nDistribution Handoff: 44\nFootage Rendering: 29\nWardrobe Prep: 56\nMarketing Still Review: 90\nSet Dressing: 39\nCrew Briefing: 33\nCasting Review: 29\nReshoot Coordination: 10\nPrincipal Photography: 78\nHair Styling Prep: 69\nColor Grading: 38\nMetadata Review: 0\nRights Verification: 94\nFestival Cut Review: 12\nFoley Session: 52\n",
+ "tool_events": [],
+ "usage": {
+  "input_tokens": 6621,
+  "output_tokens": 70159,
+  "thinking_tokens": 69707,
+  "cache_read_tokens": 8226,
+  "total_tokens": 76780
+ },
+ "latency_s": 479.5,
+ "exit_code": 0,
+ "status_cli": "SUCCESS",
+ "errors": [],
+ "status": "ok",
+ "parsed_output": {
+  "schedule": "Equipment Return: 1\nTrailer Assembly: 91\nProp Coordination: 66\nTitle Sequence Prep: 89\nDialogue Cleanup: 38\nPrint Mastering: 21\nArchive Export: 93\nAsset Ingest: 0\nADR Scheduling: 49\nRehearsal Session: 36\nSound Mix Prep: 83\nFinal Delivery: 102\nBlocking Review: 86\nStage Setup: 21\nLighting Design: 78\nRelease Packaging: 46\nArchiving and Logging: 66\nContinuity Logging: 25\nFootage Review: 58\nEditorial Assembly: 36\nVendor Coordination: 15\nVisual Cleanup: 18\nSubtitle Timing: 76\nCamera Positioning: 3\nInitial Greenlight: 0\nGrip Rigging: 46\nStunt Coordination: 44\nLens Package Check: 65\nDailies Transfer: 73\nSchedule Lock: 58\nPickup Planning: 3\nQC Playback: 8\nShot Planning: 8\nScript Clearance: 36\nDelivery Format Check: 92\nCall Sheet Assembly: 41\nMusic Spotting: 66\nProduction Briefing: 13\nStoryboard Revision: 36\nSound Capture: 55\nBackup Validation: 0\nEquipment Calibration: 28\nEffects Compositing: 76\nFinal Quality Review: 38\nMakeup Scheduling: 59\nContract Finalization: 65\nLocation Scouting: 86\nDistribution Handoff: 44\nFootage Rendering: 29\nWardrobe Prep: 56\nMarketing Still Review: 90\nSet Dressing: 39\nCrew Briefing: 33\nCasting Review: 29\nReshoot Coordination: 10\nPrincipal Photography: 78\nHair Styling Prep: 69\nColor Grading: 38\nMetadata Review: 0\nRights Verification: 94\nFestival Cut Review: 12\nFoley Session: 52\n"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0851063829787234
+  },
+  "detail": "RCPSP-SM bks=94 makespan=102 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}
