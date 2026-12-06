@@ -188,7 +188,8 @@ def greedy_levers(state, required: int, milestone) -> Optional[list[str]]:
     while fin > required:
         best = None
         for lv in state.levers:
-            if lv.id in chosen or any(x in chosen for x in lv.excludes) or                     any(lv.id in state.lever(c).excludes for c in chosen):
+            if lv.id in chosen or any(x in chosen for x in lv.excludes) or \
+                    any(lv.id in state.lever(c).excludes for c in chosen):
                 continue
             f = stn.compute_schedule(stn.apply_levers(state, chosen + [lv.id])).ef[milestone.activity]
             gain = fin - f

@@ -162,6 +162,9 @@ def _num(v) -> bool:
     return isinstance(v, (int, float)) and not (isinstance(v, float) and math.isnan(v))
 
 
+REGRET_SLICES = {"cib-c5": ["reservation-available"]}  # preregistered (PREREGISTRATION v2.4, H3)
+
+
 def summarise(records: list[dict], reference: str = "criticalpath-v5") -> list[dict]:
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for r in records:
@@ -228,6 +231,23 @@ def summarise(records: list[dict], reference: str = "criticalpath-v5") -> list[d
         if a:
             row["diff_vs_reference"] = {"reference": reference, **paired_bootstrap(a, b)}
             row["mcnemar_vs_reference"] = {"reference": reference, **mcnemar(a, b)}
+        # $ regret (C5, preregistered H2/H3): paired bootstrap of item regret (this system - reference) overall and
+        # on the preregistered tag slices; positive = this system loses more money than the reference.
+        for tag in [None] + REGRET_SLICES.get(row["suite"], []):
+            ra, rb = [], []
+            for (s, sp, m, it), r in sorted(by.items()):
+                if (s, sp, m) != (row["suite"], row["split"], row["model_id"]) or (s, sp, reference, it) not in by:
+                    continue
+                if tag is not None and tag not in (r.get("tags") or []):
+                    continue
+                x = (r.get("metrics") or {}).get("regret_usd")
+                y = (by[(s, sp, reference, it)].get("metrics") or {}).get("regret_usd")
+                if _num(x) and _num(y):
+                    ra.append(float(x))
+                    rb.append(float(y))
+            if ra:
+                row.setdefault("regret_diff_vs_reference", {})["all" if tag is None else tag] = {
+                    "reference": reference, **paired_bootstrap(ra, rb)}
     return rows
 
 
@@ -265,6 +285,8 @@ def markdown(rows: list[dict], figure_notes: Optional[dict] = None) -> str:
             parts = [f"{k}={_g(v['mean'])} [{_g(v['lo'])}, {_g(v['hi'])}]" for k, v in sorted(r["metric_ci"].items())]
             if "brier" in r:
                 parts.append(f"brier={_g(r['brier'])}")
+            for k, v in sorted((r.get("regret_diff_vs_reference") or {}).items()):
+                parts.append(f"regret-vs-criticalpath-v5[{k}]={_g(v['diff'])} [{_g(v['lo'])}, {_g(v['hi'])}] (n={v['n']})")
             mm = "; ".join(parts)
             d = r.get("diff_vs_reference")
             ds = f"{100 * d['diff']:+.1f} pp [{100 * d['lo']:+.1f}, {100 * d['hi']:+.1f}]" if d else ""
