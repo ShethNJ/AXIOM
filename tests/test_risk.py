@@ -453,21 +453,68 @@ def _maxlag_state(levers=None) -> ProjectState:
     return s
 
 
-def test_max_lag_violation_counts_as_failure():
+def test_max_lag_least_feasible_schedule():
+    """Max lags use the least feasible schedule per sample (as the STN): A {2,4} -> B (release 4), max lag 1.
+    A=2 must END no earlier than day 3 (B cannot start before 4), so A runs 1-3 and B 4-7: on time, no failure."""
     s = _maxlag_state(levers=[LEVERS[0]])
     assert st.max_lags(s) == [("A", "B", 1)]
     ex = st.enumerate_exact(s)
-    ss = st.evaluate(s, ex)
-    # A=2: B starts day 4, gap 2 > 1 -> violated; A=4: gap 0 -> fine. Finish is 7 either way (<= 10).
-    stats = st.milestone_stats(ss.finish["M"], 10, ex.weights, violated=ss.violated)
-    assert stats["p_on_time"] == pytest.approx(0.5) and stats["p_max_lag_violation"] == pytest.approx(0.5)
-    assert "conservative" in stats["max_lag_note"]
-    # shortening A makes it WORSE (non-monotone): branch-and-bound must be refused, exhaustive still exact
-    ss2 = st.evaluate(s, ex, ["L1"])
-    assert st.milestone_stats(ss2.finish["M"], 10, ex.weights, violated=ss2.violated)["p_on_time"] == 0.0
+    for ids in ([], ["L1"]):
+        ss = st.evaluate(s, ex, ids)
+        stats = st.milestone_stats(ss.finish["M"], 10, ex.weights, violated=ss.violated)
+        assert stats["p_on_time"] == pytest.approx(1.0) and stats["p_max_lag_violation"] == 0.0
+        assert "least feasible" in stats["max_lag_note"]
+        a_idx = ss.activity_ids.index("A")
+        for k in range(ex.n):  # per scenario: equals the deterministic STN with the sampled durations
+            t = stn.apply_levers(s, ids)
+            t.activities[0].duration.nominal_days = max(0, int(ex.base[k, 0]) - (2 if ids else 0))
+            t.activities[0].duration.outcomes = t.activities[0].duration.probs = None
+            sched = stn.compute_schedule(t)
+            assert sched.ef["B"] == ss.finish["M"][k] and sched.ef["A"] == ss.ef[k, a_idx]
+    # with max lags branch-and-bound is refused (monotonicity is not proven); exhaustive search still runs
     assert chance.min_cost_for_reliability(s, "M", 0.4, method="bnb")["needs_human"]
     r = chance.min_cost_for_reliability(s, "M", 0.4)
     assert r["accepted"]["lever_ids"] == [] and r["max_lag_note"]
+
+
+def test_max_lag_contradiction_is_failure_and_loss_undefined():
+    """lag 3 but max lag 1 between A and B: no schedule exists in any scenario."""
+    s = _maxlag_state()
+    s.precedences = [PrecedenceV2(before="A", after="B", lag_days=3, max_lag_days=1)]
+    ss = st.sample(s, 300, seed=0)
+    assert ss.violated.all() and not ss.on_time("M", 100).any()
+    r = chance.min_expected_loss(s, "M", 1000.0, n_search=200, n_valid=300)
+    assert r["needs_human"] and "no feasible schedule" in r["reason"]
+    stats = st.milestone_stats(ss.finish["M"], 100, violated=ss.violated, loss=chance.make_delay_loss(10.0)[0])
+    assert stats["expected_loss_usd"] is None
+
+
+def test_sampler_equals_stn_with_random_max_lags():
+    rng = np.random.default_rng(5)
+    checked = 0
+    for _ in range(30):
+        s = _random_instance(rng, 0)
+        precs = list(s.precedences)
+        if not precs:
+            continue
+        i = int(rng.integers(0, len(precs)))
+        p0 = precs[i]
+        precs[i] = PrecedenceV2(before=p0.before, after=p0.after, lag_days=0, max_lag_days=int(rng.integers(0, 3)))
+        s.precedences = precs
+        d = st.draw(s, 40, seed=int(rng.integers(0, 1000)))
+        ss = st.evaluate(s, d)
+        for k in range(d.n):
+            t = s.model_copy(deep=True)
+            for j, a in enumerate(t.activities):
+                a.duration = Duration(nominal_days=int(d.base[k, j]))
+            try:
+                ef = stn.compute_schedule(t).ef[s.milestones[0].activity]
+            except Exception:  # noqa: BLE001  (inconsistent network)
+                assert ss.violated[k]
+                continue
+            assert not ss.violated[k] and ss.finish["M"][k] == ef
+            checked += 1
+    assert checked > 200
 
 
 def test_prerequisites_and_nonmonotone_flag():
@@ -665,3 +712,46 @@ def test_property_12_via_judge_mode_on_alpha():
     assert ch["accepted"]["cost_usd"] == 59500
     env = RiskAnalyzer().run(s)
     assert env.result["minimum"] == 0.9 and env.result["demo_properties"]["9"]["holds"]
+
+
+# --------------------------------------------------------------------------- R-MATH-1 / R-MATH-8 regression
+
+
+def test_job_deadline_day_drives_reliability_and_check():
+    from cpath import dispatch
+    from cpath.schemas import Deadline
+
+    s = ProjectState(project_id="d", name="d", day0_date="2026-12-07",
+                     activities=[Activity(id="X", name="X", release_day=0,
+                                          duration=Duration(nominal_days=6, outcomes=[6, 9], probs=[0.5, 0.5]))],
+                     milestones=[Milestone(id="M", name="M", activity="X", required_day=10)],
+                     levers=[_Lever(id="E", name="E", kind="shorten", target="X", effect_days=3, cost_usd=1000)])
+    job = JobProgram(job_id="j", raw_text="t", objective="max_p_on_time",
+                     constraints=[Deadline(milestone="M", day=8), Probability(milestone="M", minimum=0.9)])
+    env = RiskAnalyzer().run(s, job)
+    r = env.result
+    assert not env.needs_human, env.reason
+    assert r["required_day"] == 8 and r["contract_required_day"] == 10 and r["required_day_source"] == "job deadline"
+    assert r["best_plan"]["lever_ids"] == ["E"] and r["best_plan"]["validation"]["required_day"] == 8
+    assert r["nominal"]["p_on_time"] == pytest.approx(0.5, abs=0.03)
+    assert all(v.passed for v in dispatch.check_all(job, s, r))
+    # a claim validated against the contract day is rejected when the job asks for day 8
+    wrong = {**r, "best_plan": {**r["best_plan"],
+                                "validation": {**r["best_plan"]["validation"], "required_day": 10}}}
+    assert not check_probability(Probability(milestone="M", minimum=0.9), s, wrong).passed
+    prog = {**wrong, "job_deadline_day": None, "program": job.model_dump()}
+    assert not check_probability(Probability(milestone="M", minimum=0.9), s, prog).passed
+
+
+def test_checker_enforces_bonferroni_k():
+    s = tiny(series=True, levers=LEVERS)
+    r = chance.min_cost_for_reliability(s, "M", 0.95)
+    acc = r["accepted"]
+    ok = check_probability(Probability(milestone="M", minimum=0.95), s, r)
+    assert ok.passed, ok.detail
+    k = r["k_claims"]
+    if k > 1:
+        lax = {**r, "accepted": {**acc, "validation": {**acc["validation"], "z": st.Z95_ONE, "alpha": 0.05,
+                                                        "lcb": st.wilson_lower(acc["validation"]["successes"],
+                                                                               acc["validation"]["n"])}}}
+        assert not check_probability(Probability(milestone="M", minimum=0.95), s, lax).passed

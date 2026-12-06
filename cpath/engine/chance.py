@@ -63,6 +63,9 @@ SEARCH_STREAM = 0
 REPORT_STREAM = 1000
 LOSS_STREAM = 2000
 
+STREAMS_NOTE = ("Validation streams are fixed per rank (stream 1 + rank - 1 for this seed). A re-run with a re-tuned "
+                "target or deadline re-uses the same validation samples, so such interactive re-selection is "
+                "ADAPTIVE: only the first, pre-registered query's acceptance is a clean held-out test.")
 POLICY_NOTE = ("Reliability of the FIXED lever set chosen today, not of an adaptive policy that could react to "
                "later information. Probabilities are modeled under the stated synthetic distributions: "
                "statistical estimates, not forecasts or guarantees.")
@@ -324,7 +327,11 @@ def _search_tensor(state, m, required, T: Tensor, minimum: Optional[float], k: i
     late = np.maximum(0, F - required)
     p = on.mean(axis=1)
     edl = late.mean(axis=1)
-    el = loss(late).mean(axis=1) if loss is not None else None
+    el = None
+    if loss is not None:
+        el = loss(late).mean(axis=1)
+        if T.violated is not None:  # no feasible schedule in some sample: lateness (and loss) undefined
+            el = np.where(T.violated.any(axis=1), np.inf, el)
     rows = [{"lever_ids": ids, "cost_usd": float(T.costs[i]), "p_on_time": float(p[i]), "successes": int(on[i].sum()),
              "expected_days_late": float(edl[i]), "_i": i,
              **({"expected_loss_usd": float(T.costs[i] + el[i])} if el is not None else {})}
@@ -356,7 +363,7 @@ def _eval_set(state, m, required, draws, ids, net, loss=None) -> dict:
     r = {"lever_ids": list(ids), "p_on_time": float(on.mean()), "successes": int(on.sum()),
          "expected_days_late": float(late.mean()), "_row": on}
     if loss is not None:
-        r["_eloss"] = float(loss(late).mean())
+        r["_eloss"] = float(loss(late).mean()) if viol is None or not viol.any() else float("inf")
     return r
 
 
@@ -502,6 +509,17 @@ def _strip(r: dict) -> dict:
     return {k: v for k, v in r.items() if not k.startswith("_")}
 
 
+def _validate(state, m, required, ids, n, seed, stream, net) -> tuple[int, np.ndarray, Optional[np.ndarray]]:
+    """(# on time, finish days, infeasible mask) of a lever set on fresh samples (seed, stream)."""
+    vd = st.draw(state, n, seed, stream)
+    fin, _, viol = st.forward(state, vd.base, ids, net)
+    f = fin[m.id]
+    on = f <= required
+    if viol is not None:
+        on &= ~viol
+    return int(on.sum()), f, viol
+
+
 def min_cost_for_reliability(state: ProjectState, milestone: str, minimum: float, n_search: int = 2000,
                              n_valid: int = 10000, seed: int = 0, job=None, max_usd: Optional[float] = None,
                              max_claims: int = 3, alpha: float = 0.05, required_day: Optional[int] = None,
@@ -537,7 +555,7 @@ def min_cost_for_reliability(state: ProjectState, milestone: str, minimum: float
         best = {**_strip(b), "cost_usd": sum(price(lv, state.today) for lv in avail),
                 "scope": "all available levers together (upper bound by monotonicity, may be an invalid set)"}
     best["new_earliest_day"] = _nominal_finish(state, m, best["lever_ids"], net)
-    best["p_on_time_lcb_search"] = wilson_lower(best["successes"], n_search)
+    best["p_on_time_search_label"] = "search-sample estimate (the sample used to select it), not validated"
     cands = res.get("candidates") or []
     base = {
         "label": "modeled", "milestone_id": m.id, "required_day": required, "minimum": minimum,
@@ -548,28 +566,29 @@ def min_cost_for_reliability(state: ProjectState, milestone: str, minimum: float
                    **({"bnb": res["bnb"]} if "bnb" in res else {})},
         "candidates_meeting_point_estimate": res.get("n_candidates"),
         "best_achievable": best,
-        "max_lag_note": ("max-lag violations on the as-soon-as-possible schedule count as failures (conservative)"
-                         if st.max_lags(state) else None),
+        "max_lag_note": ("least feasible schedule per sample (max lags enforced); samples with no feasible "
+                         "schedule count as failures" if st.max_lags(state) else None),
+        "streams_note": STREAMS_NOTE,
     }
     if not cands:
+        vstream = SEARCH_STREAM + 1  # unused by any claim in this call: fresh relative to the search set
+        x, _, _ = _validate(state, m, required, best["lever_ids"], n_valid, seed, vstream, net)
+        best["validation"] = {"seed": seed, "stream": vstream, "n": n_valid, "successes": x, "p_hat": x / n_valid,
+                              "lcb": wilson_lower(x, n_valid), "z": st.Z95_ONE, "alpha": 0.05, "k": 1,
+                              "weighted": False, "required_day": required,
+                              "label": "fresh independent samples (not a claim of meeting the target)"}
         return {**base, "status": "unreachable", "needs_human": True, "accepted": None, "claims": [], "notes": [],
-                "reason": (f"No combination of available levers reaches {minimum:.0%} modeled P(on time) for {m.id}: "
-                           f"the best ({', '.join(best['lever_ids']) or 'no levers'}, ${best['cost_usd']:,.0f}) reaches "
-                           f"{best['p_on_time']:.1%} on the search set (lower bound "
-                           f"{best['p_on_time_lcb_search']:.1%}).")}
+                "reason": (f"No combination of available levers reaches {minimum:.0%} modeled P(on time) for {m.id} "
+                           f"by day {required}: the best on the search set ({', '.join(best['lever_ids']) or 'no levers'}"
+                           f", ${best['cost_usd']:,.0f}) reaches {best['p_on_time']:.1%} there; on fresh samples "
+                           f"{x / n_valid:.1%} (one-sided 95% lower bound {best['validation']['lcb']:.1%}).")}
     k = len(cands)  # = min(max_claims, #distinct candidates), fixed before validation
     a_k = alpha / k
     z = _z(a_k)
     claims = []
     for i, c in enumerate(cands):
         stream = SEARCH_STREAM + 1 + i
-        vd = st.draw(state, n_valid, seed, stream)
-        fin, _, viol = st.forward(state, vd.base, c["lever_ids"], net)
-        f = fin[m.id]
-        on = f <= required
-        if viol is not None:
-            on &= ~viol
-        x = int(on.sum())
+        x, f, _ = _validate(state, m, required, c["lever_ids"], n_valid, seed, stream, net)
         lcb = wilson_lower(x, n_valid, z)
         passed = lcb >= minimum
         claims.append({"rank": i + 1, "lever_ids": c["lever_ids"], "cost_usd": c["cost_usd"],
@@ -577,7 +596,7 @@ def min_cost_for_reliability(state: ProjectState, milestone: str, minimum: float
                        "new_earliest_day": _nominal_finish(state, m, c["lever_ids"], net),
                        "validation": {"seed": seed, "stream": stream, "n": n_valid, "successes": x,
                                       "p_hat": x / n_valid, "lcb": lcb, "z": z, "alpha": a_k, "k": k,
-                                      "weighted": False,
+                                      "weighted": False, "required_day": required,
                                       "expected_days_late": float(np.maximum(0, f - required).mean())},
                        "passed": passed})
     acc = next((c for c in claims if c["passed"]), None)
@@ -645,9 +664,15 @@ def min_expected_loss(state: ProjectState, milestone: str, usd_per_day=None, n_s
         bestr, mname, n_eval = pick(rows), "exhaustive (streaming)", len(rows)
     if bestr is None:
         return _needs_human("no lever set within the budget")
+    if not np.isfinite(bestr["expected_loss_usd"]):
+        return _needs_human("every lever set has scenarios with no feasible schedule (contradictory max lags): "
+                            "delay loss is undefined")
     vd = st.draw(state, n_valid, seed, LOSS_STREAM)
     fin, _, viol = st.forward(state, vd.base, bestr["lever_ids"], net)
     stats = st.milestone_stats(fin[m.id], required, violated=viol, loss=dl)
+    if stats["expected_loss_usd"] is None:
+        return _needs_human(f"{', '.join(bestr['lever_ids']) or 'no levers'}: some fresh validation scenarios have "
+                            "no feasible schedule (contradictory max lags): delay loss is undefined")
     return {"status": "ok", "needs_human": False, "label": "modeled", "milestone_id": m.id,
             "usd_per_day": dl.usd_per_day, "delay_loss": dl.describe(),
             "lever_ids": bestr["lever_ids"], "cost_usd": bestr["cost_usd"],
