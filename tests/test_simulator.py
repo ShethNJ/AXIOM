@@ -354,17 +354,15 @@ WAIT_FINDING = ("FINDING F5 (minor): production Q_wait has no 'reserve and wait 
 
 def test_production_voi_equals_one_step_reference_on_trap():
     pytest.importorskip("cpath.engine.voi")
-    assert exact(greedy_trap(), sim.view_policy(_voi_decide)) == pytest.approx(30000)
+    assert exact(greedy_trap(), sim.view_policy(_voi_decide)) == pytest.approx(28700)  # F4 fixed: two-step rule
     assert exact(greedy_trap(), ex.GreedyOneStep) == pytest.approx(30000)
 
 
-@pytest.mark.xfail(strict=True, reason=TRAP_FINDING)
 def test_production_voi_closed_loop_trap_is_optimal():
     pytest.importorskip("cpath.engine.voi")
     assert exact(greedy_trap(), sim.view_policy(_voi_decide)) == pytest.approx(28700, abs=1)
 
 
-@pytest.mark.xfail(strict=True, reason=WAIT_FINDING)
 def test_production_voi_reserve_and_wait():
     pytest.importorskip("cpath.engine.voi")
     for with_q in (False, True):

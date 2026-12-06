@@ -16,12 +16,14 @@ from mcp.server.mcpserver import MCPServer
 
 from cpath import registry
 from cpath.project import DEMO_PROJECT, ROOT, load_project, new_run_id
-from cpath.schemas import Certificate, Envelope
+from cpath.schemas import Envelope
 
 INSTRUCTIONS = (
     "CriticalPath diagnoses why a construction milestone is late, proves it with a checkable certificate, "
     "finds the cheapest certified recovery, and runs procurement jobs (e.g. chasing late submittals) with "
-    "human approval. All outputs are JSON envelopes with sources (exact quotes), confidence and needs_human."
+    "human approval. All outputs are JSON envelopes with sources (exact quotes), confidence and needs_human. "
+    "No tool here can approve a consequential action: request_approval asks a human, who approves with "
+    "`python -m cpath.cli approve <job_store> <plan_hash>` or the local web UI."
 )
 
 
@@ -43,6 +45,7 @@ def _needs_human(analyzer: str, reason: str) -> dict[str, Any]:
 def _analyzer_tool(name: str) -> Callable[[str], dict[str, Any]]:
     def tool(project_path: str = "") -> dict[str, Any]:
         try:
+            registry.load_plugins()
             state = load_project(_resolve_project(project_path))
             return registry.ANALYZERS[name].run(state).model_dump()
         except Exception as e:  # never crash the caller; hand off instead
@@ -67,13 +70,16 @@ def compile_job(text: str) -> dict[str, Any]:
 
 
 def verify_certificate(certificate_json: str, project_path: str = "") -> dict[str, Any]:
-    """Independently re-check a certificate returned by diagnose/recover against the project's raw data."""
+    """Independently re-check any certificate returned by diagnose/recover (infeasible, feasible, zero_impact,
+    min_relaxation, optimal_over_candidates) against the project's raw data."""
     try:
-        from cpath.engine.checker import verify_certificate as _verify
+        from cpath.engine.checker import verify_any
 
         state = load_project(_resolve_project(project_path))
-        cert = Certificate.model_validate(json.loads(certificate_json))
-        return _verify(cert, state).model_dump()
+        cert = json.loads(certificate_json)
+        if not isinstance(cert, dict):
+            raise ValueError("certificate_json must be a JSON object")
+        return verify_any(cert, state).model_dump()
     except Exception as e:
         return {"check": "verify_certificate", "passed": False, "detail": f"{type(e).__name__}: {e}"}
 

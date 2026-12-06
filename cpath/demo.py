@@ -26,7 +26,7 @@ from cpath.project import DEMO_PROJECT, ROOT, load_project, quote_ok
 from cpath.schemas import Envelope, Event, ProjectState, SourceRef
 
 JOB_TEXT = "Chase every submittal more than a week late"
-APPROVER = "Procurement manager (demo user)"
+APPROVER = "Procurement manager (simulated human, scripted demo)"
 DEFAULT_OUT = ROOT / "out" / "decision_card.html"
 FOCUS = "ENERGIZE-H2"
 SCENE_SUBMITTAL = "SUB-SWGR-CS"
@@ -267,7 +267,8 @@ def drive_chase(state: ProjectState, jobs, program, store_dir: Path, scene: str 
     say(f"  -> waiting for approval of plan {_short(cr.first_hash)}: {len(env.result.get('awaiting_approval') or [])} "
         f"emails drafted, none sent")
     events = [Event(seq=1, day=state.today, kind="approval_given",
-                    payload={"action_id": "*", "plan_hash": cr.first_hash, "approved_by": APPROVER})]
+                    payload={"action_id": "*", "plan_hash": cr.first_hash, "approved_by": APPROVER,
+                             "channel": "cli:simulated", "simulated_human": True})]
     if scene == "days":
         events.append(Event(seq=2, day=state.today, kind="email_received",
                             payload={"document": scene_email(state), "submittal_id": SCENE_SUBMITTAL}))
@@ -278,7 +279,8 @@ def drive_chase(state: ProjectState, jobs, program, store_dir: Path, scene: str 
             f"{len(env.result.get('invalidated_approvals') or [])} approval(s) invalidated; "
             f"emails sent so far: {env.result.get('contacts_made')}")
         events.append(Event(seq=3, day=state.today, kind="approval_given",
-                            payload={"action_id": "*", "plan_hash": h2, "approved_by": APPROVER}))
+                            payload={"action_id": "*", "plan_hash": h2, "approved_by": APPROVER,
+                                     "channel": "cli:simulated", "simulated_human": True}))
         env = go(events, f"{APPROVER} approves the NEW plan {_short(h2)}")
     else:
         env = go(events, f"{APPROVER} approves plan {_short(cr.first_hash)}")
@@ -575,6 +577,19 @@ def verify(run: DemoRun) -> list[tuple[bool, str]]:
         rule(act is not None and dec.get("value") is not None
              and abs((act - dec["value"]) - (dec.get("saving_vs_act") or 0)) < 0.01,
              "ask: saving = value(act now) - value(decision)")
+
+    ev = run.envelopes.get("evidence")
+    if ev is None:
+        rule(False, "evidence envelope present")
+    else:  # the ambiguous 03/04 date keeps BOTH readings (never silently resolved)
+        amb = [x for x in ev.result.get("ambiguous") or [] if x.get("doc_id") == "D-BUSWAY-02"]
+        rd = sorted(((r["value"].get("date"), r["probability"]) for r in (amb[0]["readings"] if amb else [])),
+                    key=lambda t: -t[1])
+        rule(len(rd) == 2 and abs(sum(p for _, p in rd) - 1) < 1e-9 and rd[0][0] == "2027-03-04"
+             and rd[1][0] == "2027-04-03",
+             f"evidence: '03/04' in D-BUSWAY-02 keeps both readings {rd}")
+        rule(not ev.result.get("conflicts"), f"evidence: {len(ev.result.get('conflicts') or [])} unresolved conflicts "
+                                             "on Alpha == 0")
 
     # --- scene 5 "days, not minutes": stale approval + kill after every step
     loaded = _load_chase(DemoRun(state=st))

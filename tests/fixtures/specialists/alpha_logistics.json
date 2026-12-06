@@ -1,0 +1,60 @@
+{
+ "_note": "SYNTHETIC logistics data: crane usage and Monday booking windows (day 0 = Monday 7 Dec 2026).",
+ "documents": [
+  {
+   "doc_id": "D-LOGI-01",
+   "kind": "note",
+   "sender": "Marlow Electrical site logistics (synthetic)",
+   "sent_day": -1,
+   "subject": "Crane and bookings",
+   "text": "Project Alpha (SYNTHETIC) - site logistics note. One 60 t mobile crane is on site for Hall 2 equipment setting; the switchgear, the transformer and the standby generator each need the crane while they are set. Crane bookings start on Mondays only."
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-LOGI-CRANE",
+   "doc": "D-LOGI-01",
+   "quote": "One 60 t mobile crane is on site for Hall 2 equipment setting",
+   "role": "committed",
+   "authority": "electrical subcontractor",
+   "value": {
+    "kind": "resource_capacity",
+    "resource": "crane",
+    "capacity": 1
+   }
+  },
+  {
+   "id": "F-LOGI-MONDAYS",
+   "doc": "D-LOGI-01",
+   "quote": "Crane bookings start on Mondays only",
+   "role": "committed",
+   "authority": "electrical subcontractor",
+   "value": {
+    "kind": "booking_windows",
+    "every_days": 7,
+    "first_day": 0
+   }
+  }
+ ],
+ "resources": {
+  "SWGR-INST": {
+   "crane": 1
+  },
+  "XFMR-INST": {
+   "crane": 1
+  },
+  "GEN-INST": {
+   "crane": 1
+  }
+ },
+ "booking_windows": {
+  "activities": [
+   "SWGR-INST",
+   "XFMR-INST",
+   "GEN-INST"
+  ],
+  "every_days": 7,
+  "first_day": 0,
+  "until_day": 182
+ }
+}

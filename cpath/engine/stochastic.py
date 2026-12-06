@@ -15,9 +15,10 @@ Model (INTERFACES.md, KICKOFF_v5 section 3):
   (target, days) pairs are applied with the lever's kind.
 - Each sample is one forward pass (max over predecessors + lag, release floor, + duration) in topological
   order: exact per sample for this class (monotone event-time functions).
-- Maximum lags (contract v2 `Precedence.max_lag_days`, read with getattr): checked per sample on the
-  as-soon-as-possible schedule; a violated sample counts as a FAILURE (not on time). That is the reliability of
-  the ASAP policy, a conservative number (a policy that delays the successor could do better).
+- Maximum lags (contract v2 `Precedence.max_lag_days`, read with getattr): each sample uses the LEAST FEASIBLE
+  schedule (the earliest schedule satisfying every min and max lag, as cpath.engine.stn), so P(on time), finish
+  days and delay loss all follow the same rule. A sample with NO feasible schedule (contradictory max lags)
+  counts as a FAILURE for P(on time), and its delay loss is undefined (expected loss: needs_human / excluded).
 
 Common random numbers: the uniforms depend only on (seed, stream, n) and the project's uncertainty structure,
 never on the lever set, so lever comparisons are paired sample by sample.
@@ -59,7 +60,8 @@ EXACT_CAP = 59049  # 3^10 joint scenarios (factors x items), v5 section 3
 PROB_TOL = 1e-6
 Z95_ONE = 1.6448536269514722  # one-sided 95 %
 Z95_TWO = 1.959963984540054  # two-sided 95 %
-TIMING_MODEL = "asap-forward-pass/v2 (release floor 0, FS lags, shorten=max(0,d-e), max-lag violation=failure)"
+TIMING_MODEL = ("least-feasible-schedule/v3 (release floor 0, FS lags, shorten=max(0,d-e), max lags pushed "
+                "Bellman-Ford style, infeasible sample=failure)")
 
 
 # --------------------------------------------------------------------------- model extraction
@@ -261,8 +263,13 @@ def _levers(state: ProjectState, lever_ids: Iterable) -> list[Lever]:
 
 def forward(state: ProjectState, durations: np.ndarray, lever_ids: Iterable = (),
             net: Optional[_Net] = None) -> tuple[dict[str, np.ndarray], np.ndarray, Optional[np.ndarray]]:
-    """Forward pass for a (n, n_activities) matrix of base durations (before levers).
-    Returns ({milestone_id: finish days}, early-finish matrix, max-lag violated mask (n,) or None)."""
+    """Least feasible (earliest) schedule per sample for a (n, n_activities) matrix of base durations (before
+    levers): a topological forward pass, plus, when maximum lags exist, Bellman-Ford style rounds that push a
+    predecessor's start later until every max lag holds (the least solution of the difference constraints, the
+    same schedule cpath.engine.stn computes). A simple longest path uses each max-lag edge at most once, so a
+    feasible sample is stable after |max lags| + 1 rounds; a sample still moving is infeasible (positive cycle).
+    Returns ({milestone_id: finish days}, early-finish matrix, infeasible mask (n,) or None without max lags).
+    Finish days of infeasible samples are meaningless; they count as failures."""
     net = net or _net(state)
     durations = np.asarray(durations, dtype=np.int64)
     if durations.ndim == 1:
@@ -279,17 +286,31 @@ def forward(state: ProjectState, durations: np.ndarray, lever_ids: Iterable = ()
                 if r is not None:
                     release[target] = r - days
     dur = np.maximum(0, durations - cut[None, :])
+    floor = np.array([stn.release_floor(release[a]) for a in net.ids], dtype=np.int64)
+    lb = np.tile(floor, (n, 1))  # lower bounds on each start (release floor, raised by max-lag pushes)
     ef = np.empty((n, len(net.ids)), dtype=np.int64)
-    for j in net.order:
-        es = np.full(n, stn.release_floor(release[net.ids[j]]), dtype=np.int64)
-        for b, lag in net.preds[j]:
-            np.maximum(es, ef[:, b] + lag, out=es)
-        ef[:, j] = es + dur[:, j]
     violated = None
-    if net.max_lags:
-        violated = np.zeros(n, dtype=bool)
+    rounds = len(net.max_lags) + 2
+    for it in range(rounds):
+        for j in net.order:
+            es = lb[:, j].copy()
+            for b, lag in net.preds[j]:
+                np.maximum(es, ef[:, b] + lag, out=es)
+            ef[:, j] = es + dur[:, j]
+        if not net.max_lags:
+            break
+        bad = np.zeros(n, dtype=bool)
         for b, a, m in net.max_lags:
-            violated |= (ef[:, a] - dur[:, a]) - ef[:, b] > m
+            need = (ef[:, a] - dur[:, a]) - m - dur[:, b]  # start of b so that b.f >= a.s - max_lag
+            push = need > ef[:, b] - dur[:, b]
+            if push.any():
+                bad |= push
+                lb[:, b] = np.where(push, np.maximum(lb[:, b], need), lb[:, b])
+        if not bad.any():
+            violated = np.zeros(n, dtype=bool)
+            break
+        if it == rounds - 1:
+            violated = bad  # still moving after |max lags| + 1 pushes: positive cycle, no feasible schedule
     fin = {m.id: ef[:, net.idx[m.activity]] for m in state.milestones}
     return fin, ef, violated
 
@@ -426,7 +447,7 @@ class SampleSet:
     stream: Optional[int]
     exact: bool = False
     weights: Optional[np.ndarray] = None
-    violated: Optional[np.ndarray] = None  # max-lag violated on the ASAP schedule (counts as failure)
+    violated: Optional[np.ndarray] = None  # no feasible schedule (contradictory max lags): counts as failure
     outcome_idx: dict[str, np.ndarray] = field(default_factory=dict)
     factor_state: dict[str, np.ndarray] = field(default_factory=dict)
     kind: str = "mc"  # "mc" | "exact" | "exploration"
@@ -515,7 +536,8 @@ def milestone_stats(finish: np.ndarray, required_day: int, weights: Optional[np.
     """P(on time), expected days late, P50, P90 (+ expected delay loss if `loss` is given).
     kind "mc": two-sided 95 % Wilson interval and one-sided 95 % lower bound. kind "exact" (weights from
     enumeration): exact under the model. kind "exploration" (posterior weights): point estimates only, no interval.
-    A max-lag violation (ASAP schedule) counts as not on time."""
+    A sample with no feasible schedule (`violated`) counts as not on time; with a `loss`, the expected loss is
+    then undefined (None) because lateness is undefined."""
     finish = np.asarray(finish)
     kind = kind or ("mc" if weights is None else "exact")
     on = finish <= required_day
@@ -525,7 +547,9 @@ def milestone_stats(finish: np.ndarray, required_day: int, weights: Optional[np.
     extra: dict = {}
     if violated is not None:
         extra["p_max_lag_violation"] = float(violated.mean() if weights is None else np.sum(weights * violated) / np.sum(weights))
-        extra["max_lag_note"] = "max-lag violations on the as-soon-as-possible schedule count as failures (conservative)"
+        extra["max_lag_note"] = ("least feasible schedule per sample (max lags enforced); samples with no feasible "
+                                 "schedule count as failures")
+    loss_undefined = loss is not None and violated is not None and bool(np.any(violated))
     if weights is not None:
         w = np.asarray(weights, dtype=float) / float(np.sum(weights))
         order = np.argsort(finish, kind="stable")
@@ -534,7 +558,7 @@ def milestone_stats(finish: np.ndarray, required_day: int, weights: Optional[np.
         edl = float(np.sum(w * late))
         p50, p90 = _quantile(xs, 0.5, cw), _quantile(xs, 0.9, cw)
         if loss is not None:
-            extra["expected_loss_usd"] = float(np.sum(w * loss(late)))
+            extra["expected_loss_usd"] = None if loss_undefined else float(np.sum(w * loss(late)))
         if kind == "exploration":
             return {"p_on_time": p, "p_on_time_ci95": None, "p_on_time_lcb": None, "expected_days_late": edl,
                     "expected_days_late_ci95": None, "p50_day": p50, "p90_day": p90, "p50_ci95": None,
@@ -552,7 +576,11 @@ def milestone_stats(finish: np.ndarray, required_day: int, weights: Optional[np.
     edl = float(late.mean())
     se = float(late.std(ddof=1) / math.sqrt(n)) if n > 1 else 0.0
     lo, hi = wilson_interval(x, n)
-    if loss is not None:
+    if loss_undefined:
+        extra["expected_loss_usd"] = None
+        extra["expected_loss_ci95"] = None
+        extra["loss_note"] = "undefined: some samples have no feasible schedule"
+    elif loss is not None:
         lv = loss(late)
         lse = float(lv.std(ddof=1) / math.sqrt(n)) if n > 1 else 0.0
         extra["expected_loss_usd"] = float(lv.mean())

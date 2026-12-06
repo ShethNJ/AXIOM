@@ -440,6 +440,7 @@ class Event(BaseModel):
     day: int
     kind: str  # registered in cpath.registry.EVENT_KINDS
     payload: dict = {}
+    external_id: Optional[str] = None  # sender-side id (e.g. email Message-ID); the runtime ignores repeats
 
 
 class OutboxMessage(BaseModel):
