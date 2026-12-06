@@ -289,16 +289,90 @@ def job_detail(job_store: str) -> dict:
            "specialist_calls": env.get("specialist_calls") or [],
            "needs_human": env.get("needs_human"), "reason": env.get("reason"),
            "checks": env.get("checks") or [], "envelope": env or None,
-           "pending_approval": None, "invalidated_approvals": [], "rejected_approvals": []}
+           "pending_approval": None, "invalidated_approvals": [], "rejected_approvals": [],
+           "approved_awaiting_dispatch": [], "dispatch": None}
     if js.program.objective == "chase" and data.get("plan"):
         p = pending_approval(job_store)
         out["pending_approval"] = p if p["actions"] else None
+        out["approved_awaiting_dispatch"] = staged_approvals(job_store)
+        out["dispatch"] = "pending" if out["approved_awaiting_dispatch"] else None
         keys = ("action_id", "plan_hash", "approved_by", "day", "reason", "channel")
-        out["invalidated_approvals"] = [{k: r.get(k) for k in keys} for r in data.get("approvals", [])
-                                        if r.get("status") == "invalidated"]
+        out["invalidated_approvals"] = [{k: r.get(k) for k in keys}
+                                        for r in staged_approvals(job_store, "invalidated")]
+        out["invalidated_approvals"] += [{k: r.get(k) for k in keys} for r in data.get("approvals", [])
+                                         if r.get("status") == "invalidated"]
         out["rejected_approvals"] = [{k: r.get(k) for k in keys} for r in data.get("approvals", [])
                                      if r.get("status") == "rejected"]
     return out
+
+
+STAGED_KEY = "staged_approvals"  # store meta: human approvals recorded by the API, not yet dispatched
+
+
+def _public(rec: dict) -> dict:
+    p = rec.get("payload") or {}
+    return {"id": rec.get("id"), "action_id": p.get("action_id"), "plan_hash": p.get("plan_hash"),
+            "approved_by": p.get("approved_by"), "channel": p.get("channel"), "day": rec.get("day"),
+            "status": rec.get("status"), "reason": rec.get("reason")}
+
+
+def staged_approvals(job_store: str, status: Optional[str] = "staged") -> list[dict]:
+    """Approvals recorded through the API and not dispatched yet (status 'staged'), without signatures."""
+    st, _ = open_job(job_store)
+    return [_public(r) for r in st.get_meta(STAGED_KEY) or [] if status is None or r.get("status") == status]
+
+
+def _invalidate_stale(st, current: str, why: str) -> list[dict]:
+    """Staged approvals whose plan hash is no longer the job's current plan -> invalidated (never sent)."""
+    staged = list(st.get_meta(STAGED_KEY) or [])
+    out = []
+    for r in staged:
+        if r.get("status") == "staged" and (r.get("payload") or {}).get("plan_hash") != current:
+            r["status"] = "invalidated"
+            r["reason"] = (f"the plan changed ({str((r.get('payload') or {}).get('plan_hash'))[:10]} -> "
+                           f"{str(current)[:10]}) after this approval and before dispatch: {why}")
+            out.append(_public(r))
+    if out:
+        st.set_meta(STAGED_KEY, staged)
+    return out
+
+
+def advance(job_store: str) -> dict:
+    """The explicit dispatch step. Staged human approvals are revalidated against the job's CURRENT plan hash
+    immediately before they are delivered (a stale one is invalidated, never delivered); the job then runs
+    forward, and the runtime checks each approval's signature and plan hash again before anything is sent."""
+    from collections import Counter
+
+    st, js = open_job(job_store)
+    if js.program.objective != "chase":
+        raise ServiceError(f"objective {js.program.objective!r} has no dispatch step")
+    data = js.data or {}
+    before = js.plan_hash or (data.get("plan") or {}).get("hash")
+    n_inv = sum(1 for r in data.get("approvals", []) if r.get("status") == "invalidated")
+    n_mail = len(jobs.mailbox(st.dir))
+    stale = _invalidate_stale(st, before, "revalidated at dispatch")
+    staged = list(st.get_meta(STAGED_KEY) or [])
+    deliver = [r for r in staged if r.get("status") == "staged"]
+    if deliver:
+        append_events(st, [{"kind": "approval_given", "day": r["day"], "payload": r["payload"]} for r in deliver],
+                      int(data.get("today", 0)), allow_human_only=True)
+        for r in deliver:
+            r["status"] = "dispatched"
+        st.set_meta(STAGED_KEY, staged)
+    env = resume(job_store, signed_only=True)
+    _, js2 = open_job(job_store)
+    mail = jobs.mailbox(st.dir)
+    keys = [m.get("key") for m in mail]
+    inv = [r for r in js2.data.get("approvals", []) if r.get("status") == "invalidated"][n_inv:]
+    pend = pending_approval(job_store)
+    return {"job_id": st.dir.name, "status": js2.status, "step": js2.step, "plan_hash_before": before,
+            "plan_hash_after": js2.plan_hash or (js2.data.get("plan") or {}).get("hash"),
+            "approvals_consumed": [_public(r) for r in deliver], "dispatched": len(mail) - n_mail,
+            "mailbox_messages": len(mail),
+            "duplicate_messages": sum(c - 1 for c in Counter(keys).values() if c > 1),
+            "invalidated_approvals": stale + [{k: r.get(k) for k in ("action_id", "plan_hash", "reason")}
+                                              for r in inv],
+            "awaiting_approval": bool(pend["actions"]), "envelope": env}
 
 
 def job_events(job_store: str) -> dict:
@@ -328,9 +402,12 @@ def inject_event(job_store: str, event: dict) -> dict:
     env = resume(job_store, signed_only=True)
     _, js2 = open_job(job_store)
     inv = [r for r in js2.data.get("approvals", []) if r.get("status") == "invalidated"][n_inv:]
+    after = js2.plan_hash or (js2.data.get("plan") or {}).get("hash") or env["result"].get("plan_hash")
+    staged_inv = _invalidate_stale(st, after, f"new {event.get('kind')} event") if after else []
     return {"job_id": st.dir.name, "plan_hash_before": before, "plan_hash_after": env["result"].get("plan_hash"),
             "replanned": before != env["result"].get("plan_hash"),
-            "invalidated_approvals": [{k: r.get(k) for k in ("action_id", "plan_hash", "reason")} for r in inv],
+            "invalidated_approvals": staged_inv + [{k: r.get(k) for k in ("action_id", "plan_hash", "reason")}
+                                                   for r in inv],
             "envelope": env}
 
 

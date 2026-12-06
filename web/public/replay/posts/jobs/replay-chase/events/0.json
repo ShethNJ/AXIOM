@@ -5,13 +5,18 @@
  "replanned": true,
  "invalidated_approvals": [
   {
+   "id": 1,
    "action_id": "*",
    "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-   "reason": "plan changed: email_received (seq 2) about SUB-SWGR-CS"
+   "approved_by": "simulated human (replay recorder; scripted, not a person)",
+   "channel": "cli:simulated",
+   "day": 0,
+   "status": "invalidated",
+   "reason": "the plan changed (9d39a9f83c -> a1efb92a8b) after this approval and before dispatch: new email_received event"
   }
  ],
  "envelope": {
-  "run_id": "f492e1229d1b",
+  "run_id": "af3b429410ba",
   "analyzer": "job:chase",
   "result": {
    "job_id": "job-641ee4fbda",
@@ -208,15 +213,7 @@
      "body": "Hello Sentra Life Safety team,\n\nOur submittal log for Project Alpha (synthetic) shows SUB-FA \"Fire alarm\" was due on 2026-11-17 and is now 20 days late.\nIt gates \"Engineer review: fire alarm\" (SUB-FA-REV): that work cannot start until this submittal is approved.\n\nPlease send the submittal, or reply with a firm submission date.\n\nThank you."
     }
    ],
-   "invalidated_approvals": [
-    {
-     "action_id": "*",
-     "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
-     "approved_by": "simulated human (replay recorder; scripted, not a person)",
-     "day": 0,
-     "reason": "plan changed: email_received (seq 2) about SUB-SWGR-CS"
-    }
-   ],
+   "invalidated_approvals": [],
    "rejected_approvals": [],
    "signed_approvals_only": true,
    "plan_diff": {
