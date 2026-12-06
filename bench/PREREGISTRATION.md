@@ -449,3 +449,36 @@ The generator was adjusted on dev only before this seal:
 - facts and levers weighted towards the nominal critical chains;
 - the budget range of the budget-binding stratum;
 - `max_attempts` raised from 30 to 60.
+
+### Amendment 4 (2026-12-06, before the C6 re-run): C6 gold fix, `cib-gen-0.3`
+
+This is the fix announced in Amendment 2. The task brief called it "Amendment 3"; that number had already gone to the
+C8 preregistration.
+
+**The defect.** `gen.generator.C6Reference` applied a `day_advanced` event even when it moved the day backwards. Such
+events occur when the stream generator's `duplicate_new_seq` re-delivers an old day event. This contradicts the
+documented semantics, "ignored: time does not move backwards" (`cpath/runtime/jobs.py`). The defect was found while
+inspecting a held-out failure and was disclosed in Amendment 2 before this fix. The cib-gen-0.2 results stay reported
+as measured.
+
+**The fix** (commit `0ba367a`). A day event now changes the day only if it is later than the current day. Track C6 now
+carries generator version `cib-gen-0.3` (`gen.generator.TRACK_VERSION`). Instances and streams are unchanged byte for
+byte. Only hidden answers differ.
+
+| Split | n | Seeds | dataset sha256 | Change against cib-gen-0.2 |
+| --- | --- | --- | --- | --- |
+| dev | 30 | 2001000–2001029 | `3848df958c4fbede7a8a9f888821012483e31ce75cee04d3cce13a3a5f60041c` (unchanged) | none (no dev stream has a backwards day event) |
+| held-out (new seal `sealed_manifest_c6_heldout.json`) | 100 | 9700000–9700099 | `ea7886e99b3d145326c2014b5545c66345a026bce8ebf91b8753ee16a0bb34ad` | 4 answer files: `c6-heldout-0041` (gold delivered S2, S5 becomes S1, S2, S5, S7), plus `final_today` only in `-0028`, `-0075` and `-0097` |
+
+- The old seal is kept as `sealed_manifest_c6_heldout_cib-gen-0.2.json`, with sha256 `47b5b943…` as in v2.1.
+- The case mix is identical.
+- Of the six streams named in Amendment 2, `-0035` and `-0092` produce the same answers under both versions.
+
+**Re-run.** Every C6 row that ran on held-out is run again once on the new seal: `criticalpath-v5`,
+`ablation-no-persistent-memory`, `reference-policy` and `oracle`. The direct-model rows are re-recorded as n/a. Metrics
+and the decision rule (H5, v2.4) are unchanged.
+
+**Records.** The cib-gen-0.2 run records are not deleted: `...171132Z-...-42c8d5`, `...171903Z-...-8d0a47`,
+`...171903Z-...-d63833` and `...172051Z-...-f473ba`. `bench/report.py` now keys held-out records by generator version and
+shows the older version as split `heldout (superseded cib-gen-0.2)`. Both sets of results therefore appear in the
+leaderboard.
