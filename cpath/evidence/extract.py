@@ -46,7 +46,8 @@ ROLE_KEYWORDS: list[tuple[str, re.Pattern]] = [
         r"installed|completed|loaded|returned)\b|\b(?:shipped|dispatched|despatched|delivered|arrived|received|"
         r"loaded)\s+(?:on|at|yesterday|today|this morning|last)\b|\b(?:has|have)\s+(?:shipped|arrived|left)\b|"
         r"\bwe (?:shipped|delivered|received|dispatched)\b|\b(?:shipped|delivered|received|arrived|dispatched)\s*:|"
-        r"\bactual(?:ly)?\b|\bleft (?:the|our) (?:factory|works|plant)\b|\bproof of delivery\b", re.I)),
+        r"\bactual(?:ly)?\b|\bleft (?:the|our) (?:factory|works|plant)\b|\bproof of delivery\b|\bpassed\b|"
+        r"\bcompleted on\b", re.I)),
     ("required", re.compile(
         r"\brequired\b|\bmust\b|\bno later than\b|\bnot later than\b|\bneed(?:ed|s)?\s+(?:it\s+|them\s+|on site\s+)?"
         r"(?:by|on|before)\b|\bdeadline\b|\bat the latest\b|\brequires?\b", re.I)),
@@ -109,7 +110,7 @@ _PERCENT = re.compile(r"(?P<p>\d{1,3}(?:\.\d+)?)\s*%(?=[^.;]{0,25}\b(?:chance|pr
                       r"certain\w*|reliab\w*))", re.I)
 _INCOTERM = re.compile(
     r"\b(?P<t>EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP)\b(?:\s+(?P<place>(?:our|your|the)\s+site|site|"
-    r"[A-Z][a-z]+(?:\s[A-Z][a-z]+)?))?|\b(?P<w>ex[- ]works|free on board|free carrier|delivered duty paid|"
+    r"(?-i:[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)))?|\b(?P<w>ex[- ]works|free on board|free carrier|delivered duty paid|"
     r"delivered at place|cost,? insurance and freight)\b", re.I)
 INCOTERM_WORDS = {"ex works": "EXW", "ex-works": "EXW", "free on board": "FOB", "free carrier": "FCA",
                   "delivered duty paid": "DDP", "delivered at place": "DAP", "cost insurance and freight": "CIF",
@@ -140,6 +141,9 @@ _GENERIC_NP = {"unit", "units", "order", "equipment", "goods", "material", "mate
                "lineup", "it", "they", "everything", "items", "item", "consignment", "package", "load", "loads",
                "balance", "rest", "remainder", "parts", "kit", "truck", "vessel", "container", "crate", "crates",
                "first", "second", "last", "next", "lot", "batch", "release"}
+_POINT_EVENT = re.compile(r"\bship\w*|\bdeliver\w*|\barriv\w*|\bready\b|\bdispatch\w*|\bon site\b|\bETA\b|"
+                          r"\bleav\w*|\bcomplet\w*|\bfinish\w*", re.I)
+_MODAL_BEFORE = re.compile(r"\b(?:will|to|be|being|shall|should|can|could|would|may|might|must)\s+(?:be\s+)?$", re.I)
 _IF_CLAUSE = re.compile(r"\b(?:if|unless|when|once)\b[^,;]*?(?=,|;|\s(?:it|then|we|they)\b|$)", re.I)
 _CLAUSE_SPLIT = re.compile(r"[;,]|\s(?:and|but|while|whereas)\s", re.I)
 _TO_LINE = re.compile(r"^[ \t]*To[ \t]*:(.*)$", re.M | re.I)
@@ -216,8 +220,11 @@ class Claim:
 
     @property
     def needs_human_if_decision_relevant(self) -> bool:
-        """C6: a semantic check did not confirm the claim; V4 decides whether the decision depends on it."""
-        return not self.semantic_ok or len(self.fact.alternatives) > 1
+        """C6: a semantic check refuted the claim (value does not parse back, subject not named, inconsistent),
+        or the value has several readings. V4 decides whether the decision depends on it. 'unclear' checks
+        (subject from context, role from a default rule) only lower the confidence."""
+        refuted = any(v.verdict == "refuted" for v in self.fact.verification if v.level == "code")
+        return refuted or len(self.fact.alternatives) > 1
 
     def to_dict(self) -> dict:
         d = self.fact.model_dump()
@@ -590,8 +597,8 @@ class _DocWork:
         if strict and re.search(r"\btakes?\b|\binstead of\b|\bcalendar days\b|\breview\b|\bturnaround\b|\bbuilt in\b|"
                      r"\blead[- ]?time\b|\breply\b|\breport\b|\bdelivers in\b", seg, re.I):
             return False
-        return bool(re.search(r"\bship\w*|\bdeliver\w*|\barriv\w*|\bready\b|\bdispatch\w*|\bon site\b|\bETA\b|"
-                              r"\bleav\w*|\bcomplet\w*|\bfinish\w*", seg, re.I))
+        ca, cb = _clause_bounds(self.text, sent, v.start)
+        return bool(_POINT_EVENT.search(self.text[ca:cb]))
 
     # ------------------------------------------------------------------ decisions
     def modality(self, sent: Sentence, v: _Value) -> str:
@@ -679,7 +686,7 @@ class _DocWork:
                     break
                 if np_.split()[-1].lower() in _GENERIC_NP or len(np_) < 3:
                     break
-                ctx_key = self._best(al.mentions(subj), event, None, None, 1, False)
+                ctx_key = self._best(al.mentions(subj), event, None, None, 1, True)
                 if ctx_key:
                     notes.append(f"the document subject names {ctx_key}, but the sentence names "
                                  f"'{np_}', which is not a tracked subject")
@@ -764,6 +771,8 @@ class _DocWork:
             for m in rx.finditer(t, sent.start, sent.end):
                 if v.start <= m.start() < v.end:
                     continue
+                if role == "actual" and _MODAL_BEFORE.search(t[max(sent.start, m.start() - 20):m.start()]):
+                    continue  # "will be delivered on" is a plan, not an actual
                 hits.append((role, m.start(), m.end(), m.group(0)))
         in_clause = [h for h in hits if ca <= h[1] < cb]
         if in_clause:

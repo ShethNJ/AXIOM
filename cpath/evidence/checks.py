@@ -41,7 +41,8 @@ def _date_set(value: dict, alternatives) -> set:
 
 def parse_back(kind_value: dict, span_text: str, anchor: dt.date, prior: LocalePrior):
     """Re-parse the span on its own; returns a comparable object or None."""
-    from cpath.evidence import extract as ex
+    from cpath.evidence.extract import (parse_duration_text, parse_incoterm_text, parse_money_text, parse_po_text,
+                                        parse_probability_text, parse_status_text)
 
     k = kind_value.get("kind")
     if k in ("date", "date_range"):
@@ -52,17 +53,17 @@ def parse_back(kind_value: dict, span_text: str, anchor: dt.date, prior: LocaleP
     if k in ("duration", "duration_range"):
         if re.fullmatch(r"\s*\d+\s*", span_text):
             return {"kind": "duration", "days": int(span_text)}
-        return ex.parse_duration_text(span_text)
+        return parse_duration_text(span_text)
     if k == "money":
-        return ex.parse_money_text(span_text)
+        return parse_money_text(span_text)
     if k == "status":
-        return ex.parse_status_text(span_text)
+        return parse_status_text(span_text)
     if k == "incoterm":
-        return ex.parse_incoterm_text(span_text)
+        return parse_incoterm_text(span_text)
     if k == "po":
-        return ex.parse_po_text(span_text)
+        return parse_po_text(span_text)
     if k == "probability":
-        return ex.parse_probability_text(span_text)
+        return parse_probability_text(span_text)
     return None
 
 
