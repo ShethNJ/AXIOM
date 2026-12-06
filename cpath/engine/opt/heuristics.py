@@ -3,6 +3,7 @@
 Registered engines (cpath.engine.opt.dispatch):
 - "heuristic-gt": Giffler-Thompson active-schedule generation with the MWKR priority rule. Disjunctive
   (job-shop-like) problems only: every task holds at most one capacity-1 resource, 1 unit.
+- "heuristic-ts": "heuristic", then (job-shop chains, makespan objective) the N5 tabu search for the budget.
 - "heuristic": best of several priority rules. Disjunctive problems -> Giffler-Thompson with each rule in
   GT_RULES; any other single- or multi-mode renewable-resource problem -> serial schedule-generation scheme
   (SGS) with each rule in SGS_RULES. The schedule with the best objective (that also meets every hard
@@ -385,6 +386,203 @@ def serial_sgs(ins: Inst, rule: str = "lft") -> list[int]:
     return starts
 
 
+# ---------------------------------------------------------------- tabu search (job shop, makespan)
+
+def tabu_applicable(ins: Inst) -> bool:
+    """The tabu search below handles: disjunctive problems where every task holds one machine, precedences
+    form job chains (<= 1 predecessor / successor) with zero lags, makespan objective, no hard deadlines and
+    no horizon (releases are fine)."""
+    return (ins.unary and ins.objective == "makespan" and ins.horizon is None
+            and all(m is not None for m in ins.machine)
+            and all(d is None for d in ins.deadline)
+            and all(len(s) <= 1 and all(lag == 0 for _, lag in s) for s in ins.succs)
+            and all(len(x) <= 1 for x in ins.preds))
+
+
+def tabu_search(ins: Inst, starts: list[int], time_limit: float, seed: int = 0,
+                max_iter: Optional[int] = None, stop: Optional[Callable[[], bool]] = None,
+                on_improve: Optional[Callable[[list[int], int], None]] = None,
+                tenure: Optional[tuple[int, int]] = None, stall_limit: Optional[int] = None,
+                kick: tuple[int, int] = (4, 12), kick_from_best: bool = True) -> tuple[list[int], int, int]:
+    """Tabu search on machine sequences with the N5 neighbourhood (swap the first / last two operations of a
+    critical block; Nowicki & Smutnicki 1996) and the standard O(1) makespan estimate of a swap (Taillard
+    1994). Every visited sequence is acyclic (swaps of adjacent critical operations), and the returned starts
+    are the semi-active schedule of the best sequence found, so it is feasible whenever `starts` is.
+    Returns (starts, makespan, iterations). Deterministic for a given max_iter if the time limit and `stop`
+    do not cut it short. `stop()` is polled every 16 iterations; `on_improve(starts, makespan)` is called on
+    every new best.
+    """
+    if not tabu_applicable(ins):
+        raise ValueError("tabu_search needs a job-shop chain problem with makespan objective")
+    import random as _random
+    t_end = time.perf_counter() + max(0.0, time_limit)
+    rng = _random.Random(seed)
+    n = ins.n
+    p = ins.dur
+    rel = [max(0, r) for r in ins.release]
+    jp, jn = [-1] * n, [-1] * n
+    for i in range(n):
+        for j, _ in ins.succs[i]:
+            jn[i], jp[j] = j, i
+    topo_pos = {i: k for k, i in enumerate(ins.topo)}
+    seqs: dict[str, list[int]] = {}
+    for i in range(n):
+        seqs.setdefault(ins.machine[i], []).append(i)
+    seq_list = [sorted(s, key=lambda i: (starts[i], topo_pos[i])) for s in seqs.values()]
+    mp, mn = [-1] * n, [-1] * n
+    for s in seq_list:
+        for a, b in zip(s, s[1:]):
+            mn[a], mp[b] = b, a
+    n_jobs = sum(1 for i in range(n) if jp[i] < 0)
+    n_mach = len(seq_list)
+    base = 10 + n_jobs // max(1, n_mach)
+    t_lo, t_hi = tenure or (base, base + base // 2 + 2)
+
+    def evaluate():
+        r = list(rel)
+        indeg = [(jp[o] >= 0) + (mp[o] >= 0) for o in range(n)]
+        order = [o for o in range(n) if not indeg[o]]
+        for o in order:
+            e = r[o] + p[o]
+            s = jn[o]
+            if s >= 0:
+                if e > r[s]:
+                    r[s] = e
+                indeg[s] -= 1
+                if not indeg[s]:
+                    order.append(s)
+            s = mn[o]
+            if s >= 0:
+                if e > r[s]:
+                    r[s] = e
+                indeg[s] -= 1
+                if not indeg[s]:
+                    order.append(s)
+        if len(order) != n:
+            return None
+        q = [0] * n
+        for o in reversed(order):
+            t = 0
+            s = jn[o]
+            if s >= 0:
+                t = q[s] + p[s]
+            s = mn[o]
+            if s >= 0 and q[s] + p[s] > t:
+                t = q[s] + p[s]
+            q[o] = t
+        cmax = max(r[o] + p[o] for o in range(n)) if n else 0
+        return r, q, cmax
+
+    def blocks(r, q, cmax):
+        o = next(o for o in range(n) if q[o] == 0 and r[o] + p[o] == cmax)
+        path = [o]
+        while True:
+            a, b = mp[o], jp[o]
+            if a >= 0 and r[a] + p[a] == r[o]:
+                o = a
+            elif b >= 0 and r[b] + p[b] == r[o]:
+                o = b
+            else:
+                break
+            path.append(o)
+        path.reverse()
+        out, cur = [], [path[0]]
+        for a, b in zip(path, path[1:]):
+            if mn[a] == b:
+                cur.append(b)
+            else:
+                out.append(cur)
+                cur = [b]
+        out.append(cur)
+        return out
+
+    res = evaluate()
+    if res is None:
+        raise ValueError("starting schedule induces a cyclic machine order")
+    r, q, cmax = res
+    best_c, best_r = cmax, list(r)
+    best_mp, best_mn = list(mp), list(mn)
+    tabu: dict[tuple[int, int], int] = {}
+    it = stall = 0
+    stall_limit = stall_limit or max(1000, 2 * n)
+    while (max_iter is None or it < max_iter) and (
+            it & 15 or (time.perf_counter() < t_end and not (stop is not None and stop()))):
+        it += 1
+        bl = blocks(r, q, cmax)
+        moves = []
+        nb = len(bl)
+        for k, b in enumerate(bl):
+            if len(b) < 2:
+                continue
+            if k > 0 or nb == 1:  # N5: not the first pair of the first block
+                moves.append((b[0], b[1]))
+            if k < nb - 1 or nb == 1:  # N5: not the last pair of the last block
+                moves.append((b[-2], b[-1]))
+        moves = list(dict.fromkeys(moves))
+        if not moves:
+            break  # a single critical block spanning the path: no N5 move can shorten it
+        best_mv, best_est, fallback = None, None, None
+        for u, v in moves:
+            a, b2 = mp[u], mn[v]
+            x = jp[v]
+            rv = max(rel[v], r[x] + p[x] if x >= 0 else 0, r[a] + p[a] if a >= 0 else 0)
+            x = jp[u]
+            ru = max(rel[u], r[x] + p[x] if x >= 0 else 0, rv + p[v])
+            x = jn[u]
+            qu = max(q[x] + p[x] if x >= 0 else 0, q[b2] + p[b2] if b2 >= 0 else 0)
+            x = jn[v]
+            qv = max(q[x] + p[x] if x >= 0 else 0, qu + p[u])
+            est = max(rv + p[v] + qv, ru + p[u] + qu)
+            key = (est, rng.random())
+            if tabu.get((v, u), 0) > it and est >= best_c:  # tabu unless it aspires below the best
+                if fallback is None or tabu[(v, u)] < fallback[0]:
+                    fallback = (tabu[(v, u)], (u, v))
+                continue
+            if best_est is None or key < best_est:
+                best_mv, best_est = (u, v), key
+        if best_mv is None:
+            best_mv = fallback[1]
+        u, v = best_mv
+        a, b2 = mp[u], mn[v]  # a u v b  ->  a v u b
+        if a >= 0:
+            mn[a] = v
+        mp[v], mn[v] = a, u
+        mp[u], mn[u] = v, b2
+        if b2 >= 0:
+            mp[b2] = u
+        tabu[(u, v)] = it + rng.randint(t_lo, t_hi)
+        r, q, cmax = evaluate()
+        if cmax < best_c:
+            best_c, best_r, best_mp, best_mn = cmax, list(r), list(mp), list(mn)
+            stall = 0
+            if on_improve is not None:
+                on_improve(list(best_r), best_c)
+        else:
+            stall += 1
+            if stall >= stall_limit:  # restart from the best sequence with a few random critical swaps
+                if kick_from_best:
+                    mp, mn = list(best_mp), list(best_mn)
+                    r, q, cmax = evaluate()
+                for _ in range(rng.randint(*kick)):
+                    bl = [b for b in blocks(r, q, cmax) if len(b) >= 2]
+                    if not bl:
+                        break
+                    b = rng.choice(bl)
+                    k = rng.randrange(len(b) - 1)
+                    u, v = b[k], b[k + 1]
+                    a, b2 = mp[u], mn[v]
+                    if a >= 0:
+                        mn[a] = v
+                    mp[v], mn[v] = a, u
+                    mp[u], mn[u] = v, b2
+                    if b2 >= 0:
+                        mp[b2] = u
+                    r, q, cmax = evaluate()
+                tabu.clear()
+                stall = 0
+    return best_r, best_c, it
+
+
 # ---------------------------------------------------------------- rule portfolio + registered engines
 
 def rules_for(ins: Inst) -> tuple[str, Callable[[Inst, str], list[int]], tuple[str, ...]]:
@@ -451,5 +649,24 @@ def solve_best(p: SchedProblem, budget_s: float = 10.0, workers: int = 1, seed: 
     return _solve(p, None, "heuristic", need_unary=False)
 
 
+def solve_ts(p: SchedProblem, budget_s: float = 10.0, workers: int = 1, seed: int = 0,
+             warm_start: bool = True) -> SchedSolution:
+    """Best rule, then (job-shop chains, makespan) N5 tabu search for the rest of the budget. No OR-Tools."""
+    t0 = time.perf_counter()
+    sol = _solve(p, None, "heuristic", need_unary=False)
+    if sol.status != "feasible":
+        return sol
+    ins = prepare(p)
+    if not tabu_applicable(ins):
+        sol.notes.append("tabu search not applicable (needs job chains, makespan, no deadlines/horizon)")
+        return sol
+    st0 = [sol.starts[i] for i in ins.ids]
+    st, c, it = tabu_search(ins, st0, budget_s - (time.perf_counter() - t0), seed=seed)
+    sol2 = to_solution(p, ins, Cand("heuristic-ts", st, c, True), "heuristic-ts", ins.notes)
+    sol2.notes.append(f"tabu search from {sol.solver}: {objective_of(ins, st0)} -> {c} in {it} iterations")
+    return sol2
+
+
 dispatch.register("heuristic-gt", solve_gt)
 dispatch.register("heuristic", solve_best)
+dispatch.register("heuristic-ts", solve_ts)

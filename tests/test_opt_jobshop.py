@@ -268,3 +268,91 @@ def test_jobshop_reasons_empty_iff_is_jobshop():
 def test_lower_bound_never_exceeds_proved_optimum():
     p = jsp(FT06)
     assert H.lower_bound(H.prepare(p)) <= FT06_OPT
+
+
+# ---------------------------------------------------------------- hybrid (CP-SAT + tabu), cold engine, telemetry
+
+
+def test_cold_engine_uses_no_heuristic():
+    p = jsp(FT06)
+    sol = D.solve(p, budget_s=30, engine="cpsat-jobshop-cold", workers=2, seed=0)
+    assert_valid(p, sol)
+    assert sol.solver.startswith("cpsat-jobshop-cold/")
+    assert (sol.status, sol.objective) == ("optimal", FT06_OPT)
+    assert sol.warm_start is None and sol.fallback is None
+    assert sol.horizon_used == sum(d for job in FT06 for _, d in job)  # safe bound, not a heuristic makespan
+    assert not any("heuristic" in x or "tabu" in x for x in sol.notes)
+    assert sol.deterministic_time is not None and sol.deterministic_time >= 0
+    assert sol.first_solution_s is not None and sol.first_solution_s <= sol.time_s + 1e-6
+
+
+def test_cold_engine_without_solution_is_unknown_not_a_heuristic():
+    p = random_jsp(50, 20, seed=2)
+    sol = D.solve(p, budget_s=0.01, engine="cpsat-jobshop-cold", workers=1, seed=0)
+    assert sol.fallback is None
+    assert sol.status in ("unknown", "feasible")
+    assert_valid(p, sol)
+
+
+def test_telemetry_fields_filled():
+    p = jsp(FT06)
+    sol = D.solve(p, budget_s=30, engine="cpsat-jobshop", workers=2, seed=0)
+    assert sol.deterministic_time is not None and sol.deterministic_time >= 0
+    assert sol.first_solution_s is not None
+    assert sol.fallback is None
+
+
+def test_fallback_named_when_cpsat_has_no_schedule():
+    p = random_jsp(50, 20, seed=1)
+    sol = D.solve(p, budget_s=0.0, engine="cpsat-jobshop", workers=1, seed=0)
+    assert sol.status == "feasible"
+    assert_valid(p, sol)
+    assert sol.fallback is not None and sol.fallback.startswith(("heuristic-gt-", "tabu-search"))
+
+
+def test_hybrid_medium_instance_short_budget_feasible_and_improves_on_rules():
+    p = random_jsp(15, 10, seed=4)
+    rules = D.solve(p, engine="heuristic")
+    sol = D.solve(p, budget_s=2.0, engine="cpsat-jobshop", workers=2, seed=0)
+    assert_valid(p, sol)
+    assert sol.objective <= rules.objective
+    assert sol.bound is not None and sol.bound <= sol.objective
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_tabu_search_keeps_feasibility_and_never_worsens(seed):
+    p = random_jsp(8, 6, seed)
+    ins = H.prepare(p)
+    start = H.run_rules(ins)[0]
+    st, c, it = H.tabu_search(ins, start.starts, time_limit=5.0, seed=seed, max_iter=300)
+    assert it <= 300 and c <= start.objective
+    sol = H.to_solution(p, ins, H.Cand("ts", st, c, True), "ts", [])
+    ok, detail, obj = D.check(p, sol)
+    assert ok, detail
+    assert obj == c
+
+
+def test_tabu_search_deterministic_for_fixed_iterations():
+    p = random_jsp(10, 5, 9)
+    ins = H.prepare(p)
+    s0 = H.run_rules(ins)[0].starts
+    assert H.tabu_search(ins, s0, 30.0, seed=3, max_iter=200) == H.tabu_search(ins, s0, 30.0, seed=3, max_iter=200)
+
+
+def test_heuristic_ts_engine():
+    p = jsp(FT06)
+    sol = D.solve(p, budget_s=1.0, engine="heuristic-ts")
+    assert_valid(p, sol)
+    assert FT06_OPT <= sol.objective <= D.solve(p, engine="heuristic").objective
+    q = _rcpsp(0)  # not a job shop: rules only, still feasible
+    s2 = D.solve(q, budget_s=0.5, engine="heuristic-ts")
+    assert_valid(q, s2)
+
+
+def test_tabu_not_applied_with_deadlines_or_other_objectives():
+    p = jsp(FT06)
+    assert H.tabu_applicable(H.prepare(p))
+    p2 = jsp(FT06, objective="sum_finish")
+    assert not H.tabu_applicable(H.prepare(p2))
+    p3 = jsp(FT06, horizon=100)
+    assert not H.tabu_applicable(H.prepare(p3))
