@@ -36,3 +36,11 @@ Rule: sort the held-out items by sha256(item_id), take the first N. Never re-dra
 - Each item attempted once (a CLI crash before any answer may be retried once; the retry is recorded).
 - Report correct / attempted / planned with Wilson 95% intervals. N is small: at n=30 the half-width is about ±17 points.
 - criticalpath-v5 and oracle rows on the same items come from the existing harness, same scorers.
+
+## Amendment 1 (22:47 IST, before any Claude answer existed)
+The four Claude batches are 78–138 KB of prompts, too large to paste into a subagent prompt. Each Claude subagent
+therefore uses exactly two tool calls: Read its own batch file (results/cli_runs/claude_batches/batch_NN.json) and
+Write its answers to results/cli_runs/claude_answers/batch_NN.json. It is told not to open any other file. The
+held-out answer files exist on the same disk (bench/construction/data/answers/), so this row is less isolated than
+the Codex/Antigravity rows (empty temp directory); the subagents' reported tool-use counts are recorded.
+Batch size 25 (4 subagents).
