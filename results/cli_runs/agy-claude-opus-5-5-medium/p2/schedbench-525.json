@@ -1,0 +1,32 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-525",
+ "prompt_chars": 42379,
+ "prompt_sha256": "55166e941c8aba10",
+ "started": "2026-12-07T00:29:24+0530",
+ "raw_output": "",
+ "tool_events": [
+  "error_message"
+ ],
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "thinking_tokens": 0,
+  "cache_read_tokens": 0,
+  "total_tokens": 0
+ },
+ "latency_s": 6.2,
+ "exit_code": 3,
+ "status_cli": "ERROR",
+ "errors": [
+  "Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 3h39m32s.",
+  "RESOURCE_EXHAUSTED (code 429): Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 3h39m32s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"error_code\":429,\"code_kind\":\"http\",\"retryable\":true,\"error_id\":\"4c35a969-55d5-447d-80c1-2b915600b463-1\"}\n"
+ ],
+ "status": "error"
+}

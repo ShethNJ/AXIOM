@@ -1,0 +1,19 @@
+{
+ "tag": "agy-claude-opus-5-5-medium",
+ "vendor": "agy",
+ "model": "claude-opus-5-5-medium",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-703",
+ "prompt_chars": 24418,
+ "prompt_sha256": "2487c747925ea47d",
+ "started": "2026-12-07T00:18:28+0530",
+ "status": "timeout",
+ "raw_output": "",
+ "tool_events": [],
+ "errors": [
+  "timeout 900s"
+ ]
+}
