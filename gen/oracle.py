@@ -292,7 +292,13 @@ def delta_star_lp(project: dict, milestone_id: Optional[str] = None) -> float:
 # --------------------------------------------------------------------------- total float: all-pairs longest paths
 
 
-def total_floats(project: dict) -> dict[str, Optional[int]]:
+def total_floats(project: dict, sink_anchor: Optional[str] = None) -> dict[str, Optional[int]]:
+    """Total float relative to milestone required days (module conventions).
+
+    sink_anchor (alternative convention, used only to characterise production behaviour):
+    "nonmilestone" also anchors every sink activity (no successors) that is not a milestone activity at the
+    project horizon T = max(max earliest finish, max required_day); "all" anchors every sink at T.
+    """
     acts = _activities(project)
     ids = list(acts)
     k = {a: i for i, a in enumerate(ids)}
@@ -306,13 +312,20 @@ def total_floats(project: dict) -> dict[str, Optional[int]]:
     for m in range(n):  # max-plus Floyd-Warshall
         L = np.maximum(L, L[:, m:m + 1] + L[m:m + 1, :])
     es = earliest_starts(project)
+    anchors = [(m["activity"], int(m["required_day"])) for m in project["milestones"]]
+    if sink_anchor is not None:
+        T = max([es[a] + _duration(acts[a]) for a in ids] + [day for _, day in anchors])
+        has_succ = {p["before"] for p in project.get("precedences", [])}
+        m_acts = {m["activity"] for m in project["milestones"]}
+        for s in ids:
+            if s not in has_succ and (sink_anchor == "all" or s not in m_acts):
+                anchors.append((s, T))
     out: dict[str, Optional[int]] = {}
     for a in ids:
         ls = INF
-        for m in project["milestones"]:
-            t = m["activity"]
+        for t, day in anchors:
             if L[k[a], k[t]] > NEG:
-                ls = min(ls, int(m["required_day"]) - (L[k[a], k[t]] + _duration(acts[t])))
+                ls = min(ls, day - (L[k[a], k[t]] + _duration(acts[t])))
         out[a] = None if ls == INF else int(ls - es[a])
     return out
 
