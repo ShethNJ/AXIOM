@@ -138,13 +138,19 @@ def _sgs(state: ProjectState, dur: dict[str, int], topo: list[str], prio: dict[s
 
 
 def sequence(state: ProjectState, capacities: list[ResourceCapacity], milestone_ids: Optional[list[str]] = None,
-             max_contending: int = 8, reliability_samples: int = 2000, seed: int = 0) -> dict:
+             max_contending: int = 8, reliability_samples: int = 2000, seed: int = 0, scenario: str = "p50",
+             latest_start: Optional[dict[str, int]] = None) -> dict:
+    """scenario "p50" (default) or "nominal" (the deterministic durations diagnose/recover use).
+    latest_start {activity: day}: start windows; orders are ranked first by total days past these windows."""
     caps = list(capacities)
     cap: dict[str, int] = {}
     for c in caps:
         cap[c.resource] = min(cap.get(c.resource, c.capacity), c.capacity)
     mids = milestone_ids or [m.id for m in state.milestones]
-    base = {"scenario": "P50", "capacities": cap, "policy_note": POLICY_NOTE}
+    if scenario not in ("p50", "nominal"):
+        raise ValueError(f"unknown scenario {scenario}")
+    latest_start = dict(latest_start or {})
+    base = {"scenario": "P50" if scenario == "p50" else "nominal", "capacities": cap, "policy_note": POLICY_NOTE}
     bad = _unsupported(state, caps)
     if bad:
         return {**base, "status": "unsupported", "reason": "; ".join(bad)}
@@ -153,7 +159,7 @@ def sequence(state: ProjectState, capacities: list[ResourceCapacity], milestone_
     if len(contending) > max_contending:
         return {**base, "status": "unsupported_scale", "contending": contending,
                 "reason": f"{len(contending)} contending activities > {max_contending}: exhaustive ordering not run"}
-    dur = p50_durations(state)
+    dur = p50_durations(state) if scenario == "p50" else {a.id: a.duration.nominal_days for a in state.activities}
     topo = stn.topo_order(state)
     req = {m: state.milestone(m).required_day for m in mids}
     mact = {m: state.milestone(m).activity for m in mids}
@@ -166,7 +172,8 @@ def sequence(state: ProjectState, capacities: list[ResourceCapacity], milestone_
         if sched is None:
             continue
         fins = {m: sched[mact[m]][1] for m in mids}
-        key = (max([fins[m] - req[m] for m in mids] + [-10**9]), sum(fins.values()), k)
+        over = sum(max(0, sched[a][0] - d) for a, d in latest_start.items() if a in sched)
+        key = (over, max([fins[m] - req[m] for m in mids] + [-10**9]), sum(fins.values()), k)
         if best is None or key < best[0]:
             best = (key, perm, sched, fins)
     if best is None:
@@ -184,7 +191,8 @@ def sequence(state: ProjectState, capacities: list[ResourceCapacity], milestone_
               "order": list(perm), "n_orders": n_orders, "durations": dur,
               "schedule": {a: list(v) for a, v in sched.items()}, "finish": fins, "required": req,
               "arcs": [list(x) for x in arcs], "optimality_scope":
-              f"exact over the {n_orders} priority orders of {len(contending)} contending activities, P50 scenario"}
+              f"exact over the {n_orders} priority orders of {len(contending)} contending activities, "
+              f"{base['scenario']} scenario"}
     result["reliability"], result["reliability_note"] = _reliability(pos_state, mids, reliability_samples, seed)
     return result
 

@@ -1,0 +1,593 @@
+{
+ "_note": "SYNTHETIC procurement data for the specialists (quotes, spec sheet). Fictional vendors. Spans are computed by the loader from the quoted text.",
+ "documents": [
+  {
+   "doc_id": "D-SPEC-SWGR-01",
+   "kind": "spec_sheet",
+   "sender": "Fennwick Engineering (engineer of record, synthetic)",
+   "sent_day": -30,
+   "subject": "Spec 26 23 00 low-voltage switchgear (synthetic)",
+   "text": "Project Alpha (SYNTHETIC) - Specification section 26 23 00, low-voltage switchgear for Hall 2. The switchgear shall be rated 480 V, 3-phase, 4-wire. Minimum short-circuit interrupting rating: 65 kA. The assembly shall be UL 1558 listed. Preferred enclosure: NEMA 1 indoor."
+  },
+  {
+   "doc_id": "D-Q-SWGR-NB",
+   "kind": "quote",
+   "sender": "Northbridge Switchgear sales (synthetic)",
+   "sent_day": -3,
+   "subject": "Quotation Q-SWGR-NB",
+   "text": "Quotation Q-SWGR-NB (SYNTHETIC) from Northbridge Switchgear for the Project Alpha 480 V switchgear lineup. Price: USD 48,500. Lead time: 75 days after approved drawings, delivered to site. Rating: 480 V. Interrupting rating 65 kA. Listing: UL 1558. Enclosure: NEMA 1. This quotation is valid until 27 December 2026."
+  },
+  {
+   "doc_id": "D-Q-SWGR-CAL",
+   "kind": "quote",
+   "sender": "Calder Electric sales (synthetic)",
+   "sent_day": -3,
+   "subject": "Quotation Q-SWGR-CAL",
+   "text": "Quotation Q-SWGR-CAL (SYNTHETIC) from Calder Electric for the Project Alpha 480 V switchgear lineup. Price: USD 44,000. Lead time: 62 days after approved drawings, delivered to site. Rating: 480 V. Interrupting rating 42 kA. Listing: UL 1558. Enclosure: NEMA 1. This quotation is valid until 27 December 2026."
+  },
+  {
+   "doc_id": "D-Q-SWGR-WES",
+   "kind": "quote",
+   "sender": "Westmere Power sales (synthetic)",
+   "sent_day": -3,
+   "subject": "Quotation Q-SWGR-WES",
+   "text": "Quotation Q-SWGR-WES (SYNTHETIC) from Westmere Power for the Project Alpha 480 V switchgear lineup. Price: USD 49,900. Lead time: 64 days after approved drawings, delivered to site. Rating: 480 V. Interrupting rating 65 kA. Listing: UL 1558. Enclosure: NEMA 1. This quotation is valid until 12 December 2026."
+  },
+  {
+   "doc_id": "D-Q-SWGR-ORR",
+   "kind": "quote",
+   "sender": "Orrin Gear sales (synthetic)",
+   "sent_day": -3,
+   "subject": "Quotation Q-SWGR-ORR",
+   "text": "Quotation Q-SWGR-ORR (SYNTHETIC) from Orrin Gear for the Project Alpha 480 V switchgear lineup. Price: USD 39,000. Lead time: 58 days after approved drawings, delivered to site. Rating: 480 V. Interrupting rating 65 kA. Listing: UL 1558. Enclosure: NEMA 1. This quotation is valid until 5 December 2026."
+  },
+  {
+   "doc_id": "D-Q-SWGR-HAL",
+   "kind": "quote",
+   "sender": "Halvard Systems sales (synthetic)",
+   "sent_day": -3,
+   "subject": "Quotation Q-SWGR-HAL",
+   "text": "Quotation Q-SWGR-HAL (SYNTHETIC) from Halvard Systems for the Project Alpha 480 V switchgear lineup. Price: USD 57,000. Lead time: 50 days after approved drawings, delivered to site. Rating: 480 V. Interrupting rating 85 kA. Listing: UL 1558. Enclosure: NEMA 3R. This quotation is valid until 27 December 2026."
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-SPEC-SWGR-V",
+   "doc": "D-SPEC-SWGR-01",
+   "quote": "rated 480 V",
+   "role": "required",
+   "authority": "engineer of record",
+   "value": {
+    "kind": "spec_requirement",
+    "package": "480V switchgear",
+    "attribute": "voltage_v",
+    "op": "==",
+    "value": 480,
+    "unit": "V",
+    "mandatory": true
+   }
+  },
+  {
+   "id": "F-SPEC-SWGR-KA",
+   "doc": "D-SPEC-SWGR-01",
+   "quote": "Minimum short-circuit interrupting rating: 65 kA",
+   "role": "required",
+   "authority": "engineer of record",
+   "value": {
+    "kind": "spec_requirement",
+    "package": "480V switchgear",
+    "attribute": "interrupting_ka",
+    "op": ">=",
+    "value": 65,
+    "unit": "kA",
+    "mandatory": true
+   }
+  },
+  {
+   "id": "F-SPEC-SWGR-UL",
+   "doc": "D-SPEC-SWGR-01",
+   "quote": "UL 1558 listed",
+   "role": "required",
+   "authority": "engineer of record",
+   "value": {
+    "kind": "spec_requirement",
+    "package": "480V switchgear",
+    "attribute": "listing",
+    "op": "==",
+    "value": "UL 1558",
+    "unit": "",
+    "mandatory": true
+   }
+  },
+  {
+   "id": "F-SPEC-SWGR-ENCL",
+   "doc": "D-SPEC-SWGR-01",
+   "quote": "Preferred enclosure: NEMA 1 indoor",
+   "role": "other",
+   "authority": "engineer of record",
+   "value": {
+    "kind": "spec_requirement",
+    "package": "480V switchgear",
+    "attribute": "enclosure",
+    "op": "in",
+    "value": [
+     "NEMA 1"
+    ],
+    "unit": "",
+    "mandatory": false
+   }
+  },
+  {
+   "id": "F-Q-SWGR-NB-PRICE",
+   "doc": "D-Q-SWGR-NB",
+   "quote": "Price: USD 48,500",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-NB",
+   "attribute": "price_usd",
+   "value": 48500
+  },
+  {
+   "id": "F-Q-SWGR-NB-LEAD",
+   "doc": "D-Q-SWGR-NB",
+   "quote": "Lead time: 75 days after approved drawings",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-NB",
+   "attribute": "lead_time_days",
+   "value": 75
+  },
+  {
+   "id": "F-Q-SWGR-NB-V",
+   "doc": "D-Q-SWGR-NB",
+   "quote": "Rating: 480 V",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-NB",
+   "attribute": "voltage_v",
+   "value": 480
+  },
+  {
+   "id": "F-Q-SWGR-NB-KA",
+   "doc": "D-Q-SWGR-NB",
+   "quote": "Interrupting rating 65 kA",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-NB",
+   "attribute": "interrupting_ka",
+   "value": 65
+  },
+  {
+   "id": "F-Q-SWGR-NB-UL",
+   "doc": "D-Q-SWGR-NB",
+   "quote": "Listing: UL 1558",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-NB",
+   "attribute": "listing",
+   "value": "UL 1558"
+  },
+  {
+   "id": "F-Q-SWGR-NB-ENCL",
+   "doc": "D-Q-SWGR-NB",
+   "quote": "Enclosure: NEMA 1",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-NB",
+   "attribute": "enclosure",
+   "value": "NEMA 1"
+  },
+  {
+   "id": "F-Q-SWGR-NB-VALID",
+   "doc": "D-Q-SWGR-NB",
+   "quote": "valid until 27 December 2026",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-NB",
+   "attribute": "valid_until_day",
+   "value": 20
+  },
+  {
+   "id": "F-Q-SWGR-CAL-PRICE",
+   "doc": "D-Q-SWGR-CAL",
+   "quote": "Price: USD 44,000",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-CAL",
+   "attribute": "price_usd",
+   "value": 44000
+  },
+  {
+   "id": "F-Q-SWGR-CAL-LEAD",
+   "doc": "D-Q-SWGR-CAL",
+   "quote": "Lead time: 62 days after approved drawings",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-CAL",
+   "attribute": "lead_time_days",
+   "value": 62
+  },
+  {
+   "id": "F-Q-SWGR-CAL-V",
+   "doc": "D-Q-SWGR-CAL",
+   "quote": "Rating: 480 V",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-CAL",
+   "attribute": "voltage_v",
+   "value": 480
+  },
+  {
+   "id": "F-Q-SWGR-CAL-KA",
+   "doc": "D-Q-SWGR-CAL",
+   "quote": "Interrupting rating 42 kA",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-CAL",
+   "attribute": "interrupting_ka",
+   "value": 42
+  },
+  {
+   "id": "F-Q-SWGR-CAL-UL",
+   "doc": "D-Q-SWGR-CAL",
+   "quote": "Listing: UL 1558",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-CAL",
+   "attribute": "listing",
+   "value": "UL 1558"
+  },
+  {
+   "id": "F-Q-SWGR-CAL-ENCL",
+   "doc": "D-Q-SWGR-CAL",
+   "quote": "Enclosure: NEMA 1",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-CAL",
+   "attribute": "enclosure",
+   "value": "NEMA 1"
+  },
+  {
+   "id": "F-Q-SWGR-CAL-VALID",
+   "doc": "D-Q-SWGR-CAL",
+   "quote": "valid until 27 December 2026",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-CAL",
+   "attribute": "valid_until_day",
+   "value": 20
+  },
+  {
+   "id": "F-Q-SWGR-WES-PRICE",
+   "doc": "D-Q-SWGR-WES",
+   "quote": "Price: USD 49,900",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-WES",
+   "attribute": "price_usd",
+   "value": 49900
+  },
+  {
+   "id": "F-Q-SWGR-WES-LEAD",
+   "doc": "D-Q-SWGR-WES",
+   "quote": "Lead time: 64 days after approved drawings",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-WES",
+   "attribute": "lead_time_days",
+   "value": 64
+  },
+  {
+   "id": "F-Q-SWGR-WES-V",
+   "doc": "D-Q-SWGR-WES",
+   "quote": "Rating: 480 V",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-WES",
+   "attribute": "voltage_v",
+   "value": 480
+  },
+  {
+   "id": "F-Q-SWGR-WES-KA",
+   "doc": "D-Q-SWGR-WES",
+   "quote": "Interrupting rating 65 kA",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-WES",
+   "attribute": "interrupting_ka",
+   "value": 65
+  },
+  {
+   "id": "F-Q-SWGR-WES-UL",
+   "doc": "D-Q-SWGR-WES",
+   "quote": "Listing: UL 1558",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-WES",
+   "attribute": "listing",
+   "value": "UL 1558"
+  },
+  {
+   "id": "F-Q-SWGR-WES-ENCL",
+   "doc": "D-Q-SWGR-WES",
+   "quote": "Enclosure: NEMA 1",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-WES",
+   "attribute": "enclosure",
+   "value": "NEMA 1"
+  },
+  {
+   "id": "F-Q-SWGR-WES-VALID",
+   "doc": "D-Q-SWGR-WES",
+   "quote": "valid until 12 December 2026",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-WES",
+   "attribute": "valid_until_day",
+   "value": 5
+  },
+  {
+   "id": "F-Q-SWGR-ORR-PRICE",
+   "doc": "D-Q-SWGR-ORR",
+   "quote": "Price: USD 39,000",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-ORR",
+   "attribute": "price_usd",
+   "value": 39000
+  },
+  {
+   "id": "F-Q-SWGR-ORR-LEAD",
+   "doc": "D-Q-SWGR-ORR",
+   "quote": "Lead time: 58 days after approved drawings",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-ORR",
+   "attribute": "lead_time_days",
+   "value": 58
+  },
+  {
+   "id": "F-Q-SWGR-ORR-V",
+   "doc": "D-Q-SWGR-ORR",
+   "quote": "Rating: 480 V",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-ORR",
+   "attribute": "voltage_v",
+   "value": 480
+  },
+  {
+   "id": "F-Q-SWGR-ORR-KA",
+   "doc": "D-Q-SWGR-ORR",
+   "quote": "Interrupting rating 65 kA",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-ORR",
+   "attribute": "interrupting_ka",
+   "value": 65
+  },
+  {
+   "id": "F-Q-SWGR-ORR-UL",
+   "doc": "D-Q-SWGR-ORR",
+   "quote": "Listing: UL 1558",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-ORR",
+   "attribute": "listing",
+   "value": "UL 1558"
+  },
+  {
+   "id": "F-Q-SWGR-ORR-ENCL",
+   "doc": "D-Q-SWGR-ORR",
+   "quote": "Enclosure: NEMA 1",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-ORR",
+   "attribute": "enclosure",
+   "value": "NEMA 1"
+  },
+  {
+   "id": "F-Q-SWGR-ORR-VALID",
+   "doc": "D-Q-SWGR-ORR",
+   "quote": "valid until 5 December 2026",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-ORR",
+   "attribute": "valid_until_day",
+   "value": -2
+  },
+  {
+   "id": "F-Q-SWGR-HAL-PRICE",
+   "doc": "D-Q-SWGR-HAL",
+   "quote": "Price: USD 57,000",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-HAL",
+   "attribute": "price_usd",
+   "value": 57000
+  },
+  {
+   "id": "F-Q-SWGR-HAL-LEAD",
+   "doc": "D-Q-SWGR-HAL",
+   "quote": "Lead time: 50 days after approved drawings",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-HAL",
+   "attribute": "lead_time_days",
+   "value": 50
+  },
+  {
+   "id": "F-Q-SWGR-HAL-V",
+   "doc": "D-Q-SWGR-HAL",
+   "quote": "Rating: 480 V",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-HAL",
+   "attribute": "voltage_v",
+   "value": 480
+  },
+  {
+   "id": "F-Q-SWGR-HAL-KA",
+   "doc": "D-Q-SWGR-HAL",
+   "quote": "Interrupting rating 85 kA",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-HAL",
+   "attribute": "interrupting_ka",
+   "value": 85
+  },
+  {
+   "id": "F-Q-SWGR-HAL-UL",
+   "doc": "D-Q-SWGR-HAL",
+   "quote": "Listing: UL 1558",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-HAL",
+   "attribute": "listing",
+   "value": "UL 1558"
+  },
+  {
+   "id": "F-Q-SWGR-HAL-ENCL",
+   "doc": "D-Q-SWGR-HAL",
+   "quote": "Enclosure: NEMA 3R",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-HAL",
+   "attribute": "enclosure",
+   "value": "NEMA 3R"
+  },
+  {
+   "id": "F-Q-SWGR-HAL-VALID",
+   "doc": "D-Q-SWGR-HAL",
+   "quote": "valid until 27 December 2026",
+   "role": "committed",
+   "authority": "vendor",
+   "subject": "Q-SWGR-HAL",
+   "attribute": "valid_until_day",
+   "value": 20
+  }
+ ],
+ "quotes": [
+  {
+   "id": "Q-SWGR-NB",
+   "vendor": "Northbridge Switchgear",
+   "package": "480V switchgear",
+   "price_usd": 48500.0,
+   "lead_time_days": 75,
+   "valid_until_day": 20,
+   "attributes": {
+    "voltage_v": 480,
+    "interrupting_ka": 65,
+    "listing": "UL 1558",
+    "enclosure": "NEMA 1",
+    "replaces": "SWGR-FAB,SWGR-FAT,SWGR-SHIP"
+   },
+   "fact_ids": [
+    "F-Q-SWGR-NB-PRICE",
+    "F-Q-SWGR-NB-LEAD",
+    "F-Q-SWGR-NB-V",
+    "F-Q-SWGR-NB-KA",
+    "F-Q-SWGR-NB-UL",
+    "F-Q-SWGR-NB-ENCL",
+    "F-Q-SWGR-NB-VALID"
+   ]
+  },
+  {
+   "id": "Q-SWGR-CAL",
+   "vendor": "Calder Electric",
+   "package": "480V switchgear",
+   "price_usd": 44000.0,
+   "lead_time_days": 62,
+   "valid_until_day": 20,
+   "attributes": {
+    "voltage_v": 480,
+    "interrupting_ka": 42,
+    "listing": "UL 1558",
+    "enclosure": "NEMA 1",
+    "replaces": "SWGR-FAB,SWGR-FAT,SWGR-SHIP"
+   },
+   "fact_ids": [
+    "F-Q-SWGR-CAL-PRICE",
+    "F-Q-SWGR-CAL-LEAD",
+    "F-Q-SWGR-CAL-V",
+    "F-Q-SWGR-CAL-KA",
+    "F-Q-SWGR-CAL-UL",
+    "F-Q-SWGR-CAL-ENCL",
+    "F-Q-SWGR-CAL-VALID"
+   ]
+  },
+  {
+   "id": "Q-SWGR-WES",
+   "vendor": "Westmere Power",
+   "package": "480V switchgear",
+   "price_usd": 49900.0,
+   "lead_time_days": 64,
+   "valid_until_day": 5,
+   "attributes": {
+    "voltage_v": 480,
+    "interrupting_ka": 65,
+    "listing": "UL 1558",
+    "enclosure": "NEMA 1",
+    "replaces": "SWGR-FAB,SWGR-FAT,SWGR-SHIP"
+   },
+   "fact_ids": [
+    "F-Q-SWGR-WES-PRICE",
+    "F-Q-SWGR-WES-LEAD",
+    "F-Q-SWGR-WES-V",
+    "F-Q-SWGR-WES-KA",
+    "F-Q-SWGR-WES-UL",
+    "F-Q-SWGR-WES-ENCL",
+    "F-Q-SWGR-WES-VALID"
+   ]
+  },
+  {
+   "id": "Q-SWGR-ORR",
+   "vendor": "Orrin Gear",
+   "package": "480V switchgear",
+   "price_usd": 39000.0,
+   "lead_time_days": 58,
+   "valid_until_day": -2,
+   "attributes": {
+    "voltage_v": 480,
+    "interrupting_ka": 65,
+    "listing": "UL 1558",
+    "enclosure": "NEMA 1",
+    "replaces": "SWGR-FAB,SWGR-FAT,SWGR-SHIP"
+   },
+   "fact_ids": [
+    "F-Q-SWGR-ORR-PRICE",
+    "F-Q-SWGR-ORR-LEAD",
+    "F-Q-SWGR-ORR-V",
+    "F-Q-SWGR-ORR-KA",
+    "F-Q-SWGR-ORR-UL",
+    "F-Q-SWGR-ORR-ENCL",
+    "F-Q-SWGR-ORR-VALID"
+   ]
+  },
+  {
+   "id": "Q-SWGR-HAL",
+   "vendor": "Halvard Systems",
+   "package": "480V switchgear",
+   "price_usd": 57000.0,
+   "lead_time_days": 50,
+   "valid_until_day": 20,
+   "attributes": {
+    "voltage_v": 480,
+    "interrupting_ka": 85,
+    "listing": "UL 1558",
+    "enclosure": "NEMA 3R",
+    "replaces": "SWGR-FAB,SWGR-FAT,SWGR-SHIP"
+   },
+   "fact_ids": [
+    "F-Q-SWGR-HAL-PRICE",
+    "F-Q-SWGR-HAL-LEAD",
+    "F-Q-SWGR-HAL-V",
+    "F-Q-SWGR-HAL-KA",
+    "F-Q-SWGR-HAL-UL",
+    "F-Q-SWGR-HAL-ENCL",
+    "F-Q-SWGR-HAL-VALID"
+   ]
+  }
+ ]
+}

@@ -63,6 +63,12 @@ def check_budget(primitive, state: ProjectState, plan: dict) -> Verdict:
         return Verdict(check="budget", passed=False, detail=f"unknown levers {unknown}")
     day = state.today
     own = sum(_price_on(levers[i], day) for i in ids)
+    qid = plan.get("chosen_quote_id") if isinstance(plan, dict) else None
+    if qid is not None:  # a quotation purchase (procurement specialist): its quoted price, read from the project
+        q = next((x for x in state.quotes if x.id == qid), None)
+        if q is None:
+            return Verdict(check="budget", passed=False, detail=f"unknown quotation {qid}")
+        own += float(q.price_usd)
     stated = p.get("cost_usd")
     if stated is not None and abs(float(stated) - own) > 0.005:
         return Verdict(check="budget", passed=False,
