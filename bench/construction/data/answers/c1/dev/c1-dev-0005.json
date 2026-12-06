@@ -1,0 +1,19 @@
+{
+ "track": "c1",
+ "milestone": "M1",
+ "earliest_day": 123,
+ "required_day": 111,
+ "feasible": false,
+ "slip_days": 12,
+ "binding_chains": [
+  [
+   "A01",
+   "A02",
+   "A03",
+   "A06",
+   "A07",
+   "A09"
+  ]
+ ],
+ "method": "brute-force enumeration of every chain into the milestone activity"
+}

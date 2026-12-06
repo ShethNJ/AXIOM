@@ -1,0 +1,9 @@
+From: Package lead 4 <lead4@example.invalid>
+Subject: A04 Foundation pour - schedule input
+Sent: project day -4
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A04 (Foundation pour) will take 6 days once it starts.
+A04 can only start after A02 is finished.
+

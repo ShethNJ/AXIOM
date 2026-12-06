@@ -1,0 +1,53 @@
+{
+  "_format": "JSON-compatible YAML (no PyYAML in the venv; bench/run.py loads it with json). Edit model ids and prices here.",
+  "_price_note": "USD per 1M tokens. Claude prices: Anthropic first-party rates from the claude-api model table (cached 2026-11-03), not re-checked live on run day. OpenAI and Google prices are NOT filled: copy them from the vendor pricing page on the day (null = unknown; cost is then reported as unknown, never guessed). Every cost in results is ESTIMATED = tokens x price.",
+  "_id_note": "OpenAI and Google ids are placeholders (FILL-ME): copy the exact ids from the vendor docs on the day; do not guess. Claude ids come from the same cached model table: id_verified=false until a live call succeeds.",
+  "models": {
+    "claude-opus-5-5": {
+      "kind": "direct", "vendor": "anthropic", "api_model_id": "claude-opus-5-5", "tier": "frontier",
+      "reasoning": {"effort": "high"}, "max_tokens": 16000,
+      "price_in": 4.00, "price_out": 20.00, "price_estimated": true, "id_verified": false
+    },
+    "gpt-frontier": {
+      "kind": "direct", "vendor": "openai", "api_model_id": "gpt-FILL-ME-frontier", "tier": "frontier",
+      "reasoning": {"effort": "high"}, "max_tokens": 16000,
+      "price_in": null, "price_out": null, "price_estimated": true, "id_verified": false
+    },
+    "gemini-frontier": {
+      "kind": "direct", "vendor": "google", "api_model_id": "gemini-FILL-ME-frontier", "tier": "frontier",
+      "reasoning": {"thinking_budget": 8192}, "max_tokens": 16000,
+      "price_in": null, "price_out": null, "price_estimated": true, "id_verified": false
+    },
+    "claude-haiku-5-5": {
+      "kind": "direct", "vendor": "anthropic", "api_model_id": "claude-haiku-5-5", "tier": "lightweight",
+      "reasoning": {"effort": "medium"}, "max_tokens": 16000,
+      "price_in": 0.10, "price_out": 0.50, "price_estimated": true, "id_verified": false,
+      "_price_note": "rate for prompts up to 100K tokens ($0.50/$2.50 beyond); CIB prompts are far below 100K"
+    },
+    "gpt-light": {
+      "kind": "direct", "vendor": "openai", "api_model_id": "gpt-FILL-ME-light", "tier": "lightweight",
+      "reasoning": {"effort": "low"}, "max_tokens": 16000,
+      "price_in": null, "price_out": null, "price_estimated": true, "id_verified": false
+    },
+    "gemini-light": {
+      "kind": "direct", "vendor": "google", "api_model_id": "gemini-FILL-ME-light", "tier": "lightweight",
+      "reasoning": {"thinking_budget": 1024}, "max_tokens": 16000,
+      "price_in": null, "price_out": null, "price_estimated": true, "id_verified": false
+    },
+    "claude-haiku-5-5+sandbox": {
+      "kind": "sandbox", "vendor": "anthropic", "api_model_id": "claude-haiku-5-5", "tier": "lightweight",
+      "reasoning": {"effort": "medium"}, "max_tokens": 16000, "max_steps": 15,
+      "price_in": 0.10, "price_out": 0.50, "price_estimated": true, "id_verified": false
+    },
+    "criticalpath-v5": {
+      "kind": "engine", "vendor": null, "api_model_id": null, "tier": "deterministic",
+      "reasoning": null, "price_in": 0.0, "price_out": 0.0, "price_estimated": false,
+      "_note": "deterministic engine, no model; reads the STRUCTURED instance (project.json), not the documents"
+    },
+    "oracle": {
+      "kind": "oracle", "vendor": null, "api_model_id": null, "tier": "reference",
+      "reasoning": null, "price_in": 0.0, "price_out": 0.0, "price_estimated": false,
+      "_note": "returns the hidden brute-force answer; a sanity ceiling, must score 100%"
+    }
+  }
+}

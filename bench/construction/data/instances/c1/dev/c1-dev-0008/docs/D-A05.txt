@@ -1,0 +1,10 @@
+From: Package lead 5 <lead5@example.invalid>
+Subject: A05 Switchgear fabrication - schedule input
+Sent: project day -5
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A05 (Switchgear fabrication) will take 28 days once it starts.
+A05 can only start after A04 is finished.
+A05 can only start after A02 is finished plus a 4-day waiting period.
+

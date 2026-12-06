@@ -1,0 +1,10 @@
+From: Package lead 7 <lead7@example.invalid>
+Subject: A07 Lighting fixtures - schedule input
+Sent: project day -7
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A07 (Lighting fixtures) will take 18 days once it starts.
+A07 can only start after A02 is finished plus a 1-day waiting period.
+A07 can only start after A06 is finished plus a 5-day waiting period.
+

@@ -1,0 +1,706 @@
+{
+ "schema_version": 1,
+ "project_id": "c3-dev-0048",
+ "name": "CIB c3-dev-0048 (synthetic)",
+ "day0_date": "2027-01-04",
+ "today": 0,
+ "documents": [
+  {
+   "doc_id": "D-OWNER",
+   "kind": "email",
+   "sender": "Owner's representative <owner@example.invalid>",
+   "sent_day": -10,
+   "subject": "Milestone date",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nMilestone M1 (Hall energized) is reached when A07 finishes and must be reached by project day 52.\n\n"
+  },
+  {
+   "doc_id": "D-A01",
+   "kind": "email",
+   "sender": "Package lead 1 <lead1@example.invalid>",
+   "sent_day": -1,
+   "subject": "A01 Controls wiring - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA01 (Controls wiring) will take 5 days once it starts.\nA01 (Controls wiring) cannot start before project day 6.\n\n"
+  },
+  {
+   "doc_id": "D-A02",
+   "kind": "email",
+   "sender": "Package lead 2 <lead2@example.invalid>",
+   "sent_day": -2,
+   "subject": "A02 Lighting fixtures - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA02 (Lighting fixtures) will take 7 days once it starts.\nA02 can only start after A01 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A03",
+   "kind": "email",
+   "sender": "Package lead 3 <lead3@example.invalid>",
+   "sent_day": -3,
+   "subject": "A03 Commissioning prep - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA03 (Commissioning prep) will take 14 days once it starts.\nA03 can only start after A01 is finished plus a 2-day waiting period.\nA03 can only start after A02 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A04",
+   "kind": "email",
+   "sender": "Package lead 4 <lead4@example.invalid>",
+   "sent_day": -4,
+   "subject": "A04 BMS points - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA04 (BMS points) will take 12 days once it starts.\nA04 can only start after A03 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A05",
+   "kind": "email",
+   "sender": "Package lead 5 <lead5@example.invalid>",
+   "sent_day": -5,
+   "subject": "A05 Steel erection - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA05 (Steel erection) will take 21 days once it starts.\nA05 can only start after A02 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-A06",
+   "kind": "email",
+   "sender": "Package lead 6 <lead6@example.invalid>",
+   "sent_day": -6,
+   "subject": "A06 Switchgear fabrication - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA06 (Switchgear fabrication) will take 20 days once it starts.\nA06 can only start after A01 is finished plus a 3-day waiting period.\n\n"
+  },
+  {
+   "doc_id": "D-A07",
+   "kind": "email",
+   "sender": "Package lead 7 <lead7@example.invalid>",
+   "sent_day": -7,
+   "subject": "A07 Energization - schedule input",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nA07 (Energization) will take 18 days once it starts.\nA07 can only start after A04 is finished.\nA07 can only start after A05 is finished plus a 3-day waiting period.\nA07 can only start after A06 is finished.\n\n"
+  },
+  {
+   "doc_id": "D-OPTIONS",
+   "kind": "email",
+   "sender": "Recovery coordinator <recovery@example.invalid>",
+   "sent_day": -1,
+   "subject": "Recovery options",
+   "text": "SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.\n\nOption O1: we can shorten A06 by 10 days for $5,000.\nOption O2: we can shorten A06 by 2 days for $38,000.\nOption O3: we can shorten A03 by 5 days for $38,500.\nOption O4: we can shorten A07 by 8 days for $44,000.\nOption O5: we can shorten A05 by 4 days for $5,000.\nOptions O4 and O5 cannot both be used.\n\n"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F-A01-dur",
+   "value": 5,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 82,
+    "end": 136,
+    "quote": "A01 (Controls wiring) will take 5 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-rel",
+   "value": 6,
+   "source": {
+    "doc_id": "D-A01",
+    "start": 137,
+    "end": 193,
+    "quote": "A01 (Controls wiring) cannot start before project day 6."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-dur",
+   "value": 7,
+   "source": {
+    "doc_id": "D-A02",
+    "start": 82,
+    "end": 138,
+    "quote": "A02 (Lighting fixtures) will take 7 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A02",
+   "value": {
+    "before": "A01",
+    "after": "A02",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A02",
+    "start": 139,
+    "end": 180,
+    "quote": "A02 can only start after A01 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-dur",
+   "value": 14,
+   "source": {
+    "doc_id": "D-A03",
+    "start": 82,
+    "end": 140,
+    "quote": "A03 (Commissioning prep) will take 14 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A03",
+   "value": {
+    "before": "A01",
+    "after": "A03",
+    "lag_days": 2
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 141,
+    "end": 210,
+    "quote": "A03 can only start after A01 is finished plus a 2-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A03",
+   "value": {
+    "before": "A02",
+    "after": "A03",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A03",
+    "start": 211,
+    "end": 252,
+    "quote": "A03 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-dur",
+   "value": 12,
+   "source": {
+    "doc_id": "D-A04",
+    "start": 82,
+    "end": 132,
+    "quote": "A04 (BMS points) will take 12 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A03-A04",
+   "value": {
+    "before": "A03",
+    "after": "A04",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A04",
+    "start": 133,
+    "end": 174,
+    "quote": "A04 can only start after A03 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-dur",
+   "value": 21,
+   "source": {
+    "doc_id": "D-A05",
+    "start": 82,
+    "end": 136,
+    "quote": "A05 (Steel erection) will take 21 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A02-A05",
+   "value": {
+    "before": "A02",
+    "after": "A05",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A05",
+    "start": 137,
+    "end": 178,
+    "quote": "A05 can only start after A02 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A06-dur",
+   "value": 20,
+   "source": {
+    "doc_id": "D-A06",
+    "start": 82,
+    "end": 144,
+    "quote": "A06 (Switchgear fabrication) will take 20 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A01-A06",
+   "value": {
+    "before": "A01",
+    "after": "A06",
+    "lag_days": 3
+   },
+   "source": {
+    "doc_id": "D-A06",
+    "start": 145,
+    "end": 214,
+    "quote": "A06 can only start after A01 is finished plus a 3-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A07-dur",
+   "value": 18,
+   "source": {
+    "doc_id": "D-A07",
+    "start": 82,
+    "end": 134,
+    "quote": "A07 (Energization) will take 18 days once it starts."
+   },
+   "role": "forecast",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A04-A07",
+   "value": {
+    "before": "A04",
+    "after": "A07",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A07",
+    "start": 135,
+    "end": 176,
+    "quote": "A07 can only start after A04 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A05-A07",
+   "value": {
+    "before": "A05",
+    "after": "A07",
+    "lag_days": 3
+   },
+   "source": {
+    "doc_id": "D-A07",
+    "start": 177,
+    "end": 246,
+    "quote": "A07 can only start after A05 is finished plus a 3-day waiting period."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-A06-A07",
+   "value": {
+    "before": "A06",
+    "after": "A07",
+    "lag_days": 0
+   },
+   "source": {
+    "doc_id": "D-A07",
+    "start": 247,
+    "end": 288,
+    "quote": "A07 can only start after A06 is finished."
+   },
+   "role": "committed",
+   "authority": "package lead",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-M1",
+   "value": 52,
+   "source": {
+    "doc_id": "D-OWNER",
+    "start": 82,
+    "end": 179,
+    "quote": "Milestone M1 (Hall energized) is reached when A07 finishes and must be reached by project day 52."
+   },
+   "role": "required",
+   "authority": "owner",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O1",
+   "value": {
+    "kind": "shorten",
+    "target": "A06",
+    "effect_days": 10,
+    "cost_usd": 5000
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 82,
+    "end": 134,
+    "quote": "Option O1: we can shorten A06 by 10 days for $5,000."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O2",
+   "value": {
+    "kind": "shorten",
+    "target": "A06",
+    "effect_days": 2,
+    "cost_usd": 38000
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 135,
+    "end": 187,
+    "quote": "Option O2: we can shorten A06 by 2 days for $38,000."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O3",
+   "value": {
+    "kind": "shorten",
+    "target": "A03",
+    "effect_days": 5,
+    "cost_usd": 38500
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 188,
+    "end": 240,
+    "quote": "Option O3: we can shorten A03 by 5 days for $38,500."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O4",
+   "value": {
+    "kind": "shorten",
+    "target": "A07",
+    "effect_days": 8,
+    "cost_usd": 44000
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 241,
+    "end": 293,
+    "quote": "Option O4: we can shorten A07 by 8 days for $44,000."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-O5",
+   "value": {
+    "kind": "shorten",
+    "target": "A05",
+    "effect_days": 4,
+    "cost_usd": 5000
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 294,
+    "end": 345,
+    "quote": "Option O5: we can shorten A05 by 4 days for $5,000."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  },
+  {
+   "id": "F-X-O4-O5",
+   "value": {
+    "excludes": [
+     "O4",
+     "O5"
+    ]
+   },
+   "source": {
+    "doc_id": "D-OPTIONS",
+    "start": 346,
+    "end": 384,
+    "quote": "Options O4 and O5 cannot both be used."
+   },
+   "role": "other",
+   "authority": "recovery coordinator",
+   "confidence": 1.0
+  }
+ ],
+ "activities": [
+  {
+   "id": "A01",
+   "name": "Controls wiring",
+   "package": "",
+   "duration": {
+    "nominal_days": 5
+   },
+   "release_day": 6,
+   "fact_ids": [
+    "F-A01-dur",
+    "F-A01-rel"
+   ]
+  },
+  {
+   "id": "A02",
+   "name": "Lighting fixtures",
+   "package": "",
+   "duration": {
+    "nominal_days": 7
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A02-dur"
+   ]
+  },
+  {
+   "id": "A03",
+   "name": "Commissioning prep",
+   "package": "",
+   "duration": {
+    "nominal_days": 14
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A03-dur"
+   ]
+  },
+  {
+   "id": "A04",
+   "name": "BMS points",
+   "package": "",
+   "duration": {
+    "nominal_days": 12
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A04-dur"
+   ]
+  },
+  {
+   "id": "A05",
+   "name": "Steel erection",
+   "package": "",
+   "duration": {
+    "nominal_days": 21
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A05-dur"
+   ]
+  },
+  {
+   "id": "A06",
+   "name": "Switchgear fabrication",
+   "package": "",
+   "duration": {
+    "nominal_days": 20
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A06-dur"
+   ]
+  },
+  {
+   "id": "A07",
+   "name": "Energization",
+   "package": "",
+   "duration": {
+    "nominal_days": 18
+   },
+   "release_day": null,
+   "fact_ids": [
+    "F-A07-dur"
+   ]
+  }
+ ],
+ "precedences": [
+  {
+   "before": "A01",
+   "after": "A02",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A01-A02"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A03",
+   "lag_days": 2,
+   "fact_ids": [
+    "F-A01-A03"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A03",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A03"
+   ]
+  },
+  {
+   "before": "A03",
+   "after": "A04",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A03-A04"
+   ]
+  },
+  {
+   "before": "A02",
+   "after": "A05",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A02-A05"
+   ]
+  },
+  {
+   "before": "A01",
+   "after": "A06",
+   "lag_days": 3,
+   "fact_ids": [
+    "F-A01-A06"
+   ]
+  },
+  {
+   "before": "A04",
+   "after": "A07",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A04-A07"
+   ]
+  },
+  {
+   "before": "A05",
+   "after": "A07",
+   "lag_days": 3,
+   "fact_ids": [
+    "F-A05-A07"
+   ]
+  },
+  {
+   "before": "A06",
+   "after": "A07",
+   "lag_days": 0,
+   "fact_ids": [
+    "F-A06-A07"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Hall energized",
+   "activity": "A07",
+   "required_day": 52,
+   "fact_ids": [
+    "F-M1"
+   ]
+  }
+ ],
+ "levers": [
+  {
+   "id": "O1",
+   "name": "shorten A06 by 10 d",
+   "kind": "shorten",
+   "target": "A06",
+   "effect_days": 10,
+   "cost_usd": 5000.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O1"
+   ]
+  },
+  {
+   "id": "O2",
+   "name": "shorten A06 by 2 d",
+   "kind": "shorten",
+   "target": "A06",
+   "effect_days": 2,
+   "cost_usd": 38000.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O2"
+   ]
+  },
+  {
+   "id": "O3",
+   "name": "shorten A03 by 5 d",
+   "kind": "shorten",
+   "target": "A03",
+   "effect_days": 5,
+   "cost_usd": 38500.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [],
+   "fact_ids": [
+    "F-O3"
+   ]
+  },
+  {
+   "id": "O4",
+   "name": "shorten A07 by 8 d",
+   "kind": "shorten",
+   "target": "A07",
+   "effect_days": 8,
+   "cost_usd": 44000.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [
+    "O5"
+   ],
+   "fact_ids": [
+    "F-O4"
+   ]
+  },
+  {
+   "id": "O5",
+   "name": "shorten A05 by 4 d",
+   "kind": "shorten",
+   "target": "A05",
+   "effect_days": 4,
+   "cost_usd": 5000.0,
+   "owner_role": "recovery coordinator",
+   "excludes": [
+    "O4"
+   ],
+   "fact_ids": [
+    "F-O5"
+   ]
+  }
+ ],
+ "submittals": [],
+ "questions": []
+}

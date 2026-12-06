@@ -1,0 +1,29 @@
+{
+ "track": "c3",
+ "milestone": "M1",
+ "earliest_day": 54,
+ "required_day": 43,
+ "slip_days": 11,
+ "recoverable": true,
+ "opt_cost_usd": 138000.0,
+ "optimal_plans": [
+  [
+   "O2",
+   "O3",
+   "O5"
+  ]
+ ],
+ "best_reachable_day": 42,
+ "lever_gains": {
+  "O1": 0,
+  "O2": 0,
+  "O3": 3,
+  "O4": 3,
+  "O5": 3
+ },
+ "zero_impact": [
+  "O1",
+  "O2"
+ ],
+ "method": "brute-force enumeration of every admissible lever subset x every chain"
+}

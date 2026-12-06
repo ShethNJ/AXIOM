@@ -1,0 +1,13 @@
+From: Recovery coordinator <recovery@example.invalid>
+Subject: Recovery options
+Sent: project day -1
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+Option O1: we can shorten A06 by 7 days for $44,500.
+Option O2: we can shorten A04 by 7 days for $8,000.
+Option O3: we can shorten A09 by 2 days for $34,000.
+Option O4: we can move the stated earliest start day of A07 19 days earlier for $58,500.
+Option O5: we can shorten A04 by 8 days for $24,500.
+Option O6: we can shorten A01 by 1 days for $48,000.
+

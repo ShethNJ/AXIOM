@@ -1,0 +1,9 @@
+From: Package lead 1 <lead1@example.invalid>
+Subject: A01 Site survey - schedule input
+Sent: project day -1
+
+SYNTHETIC BENCHMARK DATA (ConstructionIntervene-Bench). All names are fictional.
+
+A01 (Site survey) will take 5 days once it starts.
+A01 (Site survey) cannot start before project day 13.
+
