@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Optional
 
 from cpath.checkers.ask_checks import run_ask_checks
-from cpath.engine import stn, voi
+from cpath.engine import chance, stn, voi
 from cpath.project import new_run_id
 from cpath.registry import register_analyzer
 from cpath.schemas import Budget, ContactPolicy, Deadline, DelayCost, Envelope, JobProgram, ProjectState
@@ -63,9 +63,16 @@ class AskAnalyzer:
                             reason=(f"No delay cost known for {m.id}: give a DelayCost (USD per day late) or a "
                                     f"delay_cost fact; the value of asking cannot be computed without it."))
         try:
+            dl, dl_probs = chance.delay_loss_from(state, job, m.id)
+            if dl_probs:
+                return Envelope(run_id=new_run_id(), analyzer=self.name,
+                                result={"milestone_id": m.id, "delay_cost_usd_per_day": usd}, needs_human=True,
+                                reason="delay cost cannot be used: " + "; ".join(dl_probs))
+            if dl is not None and abs(dl.usd_per_day - usd) > 1e-9:
+                dl = None  # the job's DelayCost (a plain rate) overrides the fact
             res = voi.rank_questions(state, m.id, usd, required_day=req,
                                      max_usd=budget.max_usd if budget else None,
-                                     approval_latency_days=APPROVAL_LATENCY_DAYS)
+                                     approval_latency_days=APPROVAL_LATENCY_DAYS, delay_loss=dl)
         except Exception as e:  # noqa: BLE001 - surfaced to a human, never swallowed silently
             return Envelope(run_id=new_run_id(), analyzer=self.name,
                             result={"milestone_id": m.id, "delay_cost_usd_per_day": usd},
@@ -91,6 +98,8 @@ class AskAnalyzer:
                          "detail": f"Monte Carlo posterior too thin (effective sample size {x['ess']:.0f} < "
                                    f"{voi.MIN_ESS}); the weighted estimate is not reliable"}
                         for x in res.get("belief", {}).get("low_ess", [])]
+        if res.get("needs_human_reason"):
+            unsupported.append({"question_id": "levers", "detail": res["needs_human_reason"]})
         checks = run_ask_checks(state, res)
         failed = [v for v in checks if not v.passed]
         unsupported += [{"question_id": v.check, "detail": f"independent check failed: {v.detail}"} for v in failed]

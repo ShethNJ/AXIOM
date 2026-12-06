@@ -60,7 +60,8 @@ def buyable(lv: Lever, day: int) -> bool:
 
 
 def relevant_levers(state: ProjectState, activity_id: str) -> list[Lever]:
-    """Levers whose target is the milestone activity or one of its predecessors (others cannot move it)."""
+    """Levers acting (target or v2 `effects`) on the milestone activity or one of its predecessors, plus the
+    prerequisites of those levers (others cannot move the milestone)."""
     preds: dict[str, list[str]] = {}
     for p in state.precedences:
         preds.setdefault(p.after, []).append(p.before)
@@ -70,7 +71,15 @@ def relevant_levers(state: ProjectState, activity_id: str) -> list[Lever]:
             if b not in seen:
                 seen.add(b)
                 stack.append(b)
-    return [lv for lv in state.levers if lv.target in seen]
+    keep = {lv.id for lv in state.levers if any(t in seen for t, _ in stochastic.lever_targets(lv))}
+    by_id = {lv.id: lv for lv in state.levers}
+    stack = list(keep)
+    while stack:
+        for pr in getattr(by_id[stack.pop()], "prerequisites", None) or []:
+            if pr in by_id and pr not in keep:
+                keep.add(pr)
+                stack.append(pr)
+    return [lv for lv in state.levers if lv.id in keep]
 
 
 # --------------------------------------------------------------------------- core context
@@ -582,6 +591,7 @@ def chase_report(state: ProjectState, ranking: dict, policy: ContactPolicy, toda
 
 EXACT_CAP = 20000
 MAX_TENSOR = 4_000_000  # lever subsets x scenarios kept in memory
+MAX_ENUM_LEVERS = 14
 MC_SIZES = (4000, 16000, 32000)
 MIN_ESS = 500
 MIN_BRANCH_P = 0.01
@@ -663,33 +673,69 @@ class Joint:
     draws: object = None
     p: np.ndarray = None
     method: str = ""
+    loss_fn: object = None            # delay loss of days late (chance.DelayLoss: rate, cap, steps); None = rate
 
     def __post_init__(self) -> None:
         n = len(self.levers)
         self.nA = 1 << n
         idx = {lv.id: i for i, lv in enumerate(self.levers)}
-        excl = [0] * n
+        excl, need = [0] * n, [0] * n
+        missing_prereq = 0
         for i, lv in enumerate(self.levers):
             for x in lv.excludes:
                 if x in idx:
                     excl[i] |= 1 << idx[x]
                     excl[idx[x]] |= 1 << i
-        self.compat = np.array([all(not (A >> i & 1) or not (A & excl[i]) for i in range(n))
-                                for A in range(self.nA)], dtype=bool)
+            for pr in getattr(lv, "prerequisites", None) or []:
+                if pr in idx:
+                    need[i] |= 1 << idx[pr]
+                elif pr not in self.committed:
+                    missing_prereq |= 1 << i  # its prerequisite is not on offer: never buyable
+        # excl_ok: no two mutually exclusive levers (used for partial commitments A0);
+        # compat: a complete lever set (also every prerequisite included, Lever.prerequisites v2)
+        self.excl_ok = np.array([all(not (A >> i & 1) or not (A & excl[i]) for i in range(n))
+                                 for A in range(self.nA)], dtype=bool)
+        self.compat = self.excl_ok & np.array([all(not (A >> i & 1) or ((A & need[i]) == need[i]
+                                                                         and not (missing_prereq >> i & 1))
+                                                   for i in range(n)) for A in range(self.nA)], dtype=bool)
         self.bits = np.arange(self.nA)
         self.bitmat = np.array([[bool(A >> i & 1) for i in range(n)] for A in range(self.nA)], dtype=bool).reshape(
             self.nA, n)
         self._cost: dict[int, np.ndarray] = {}
         self._best: dict = {}
+        if self.loss_fn is None:
+            self.loss_fn = lambda late: self.usd_per_day * np.asarray(late, dtype=float)
         net = stochastic._net(self.state)
         fixed = [self.state.lever(x) for x in self.committed]
         L = np.empty((self.nA, self.draws.n), dtype=float)
+        self.max_lag_repaired = 0
         for A in range(self.nA):
-            fin, _ = stochastic.finish_days(self.state, self.draws.base, fixed + [self.levers[i] for i in range(n)
-                                                                                if A >> i & 1], net)
-            L[A] = self.usd_per_day * np.maximum(0, fin[self.milestone_id] - self.required_day)
+            chosen = fixed + [self.levers[i] for i in range(n) if A >> i & 1]
+            fin_d, _, viol = stochastic.forward(self.state, self.draws.base, chosen, net)
+            fin = np.asarray(fin_d[self.milestone_id], dtype=np.int64).copy()
+            if viol is not None and viol.any():
+                # The ASAP pass broke a maximum lag: the real earliest finish comes from the full STN
+                # (same network semantics as diagnose); an infeasible scenario is refused, never treated as on time.
+                for s_ in np.flatnonzero(viol):
+                    fin[s_] = self._stn_finish(self.draws.base[s_], tuple(lv.id for lv in chosen))
+                    self.max_lag_repaired += 1
+            L[A] = self.loss_fn(np.maximum(0, fin - self.required_day))
         self.L = L  # L[A, s]: delay loss of lever subset A in scenario s
         self._lik: dict = {}
+
+    def _stn_finish(self, durations, lever_ids: tuple) -> int:
+        key = (tuple(int(x) for x in durations), lever_ids)
+        cache = self.__dict__.setdefault("_stn_cache", {})
+        if key not in cache:
+            st = self.state.model_copy(deep=True)
+            for a, d in zip(st.activities, key[0]):
+                a.duration.nominal_days = int(d)
+            try:
+                cache[key] = int(stn.compute_schedule(stn.apply_levers(st, list(lever_ids))).ef[self.activity])
+            except Exception as e:  # noqa: BLE001
+                raise ValueError(f"maximum-lag constraints cannot be met in some scenario ({e}); "
+                                 "the value of information is undefined") from None
+        return cache[key]
 
     # ------------------------------------------------------------------ helpers
     def ids(self, A: int) -> list[str]:
@@ -785,7 +831,7 @@ class Joint:
                     and te + lv.reservation.hold_days >= tb and t_ans <= self.horizon_day):
                 reservable |= 1 << i
         for A0 in _submasks(perish):
-            if not self.compat[A0 | bought]:
+            if not self.excl_ok[A0 | bought]:
                 continue
             for R in _submasks(reservable & ~A0):
                 yield A0, R
@@ -833,7 +879,7 @@ class Joint:
 
 def make_joint(state: ProjectState, milestone: str, usd_per_day: float, today: int, required_day: int,
                levers: list[Lever], committed: list[str], latency: int, horizon_day: int, budget: Optional[float],
-               n_mc: Optional[int] = None, seed: int = 0) -> Joint:
+               n_mc: Optional[int] = None, seed: int = 0, loss_fn=None) -> Joint:
     m = state.milestone(milestone)
     draws = None if n_mc else stochastic.enumerate_exact(state, cap=EXACT_CAP)
     if draws is not None:
@@ -842,11 +888,16 @@ def make_joint(state: ProjectState, milestone: str, usd_per_day: float, today: i
         n = n_mc or MC_SIZES[0]
         draws = stochastic.draw(state, n, seed)
         p, method = np.full(n, 1.0 / n), f"monte carlo (n={n}, seed={seed}, common random numbers)"
-    cap = int(max(4, min(10, np.floor(np.log2(MAX_TENSOR / max(1, draws.n))))))
-    if len(levers) > cap:
+    cap = lever_cap(draws.n)
+    if len(levers) > cap:  # never silent: rank_questions reports the dropped levers and the analyzer refuses
         levers = sorted(levers, key=lambda lv: (price(lv, today), lv.id))[:cap]
     return Joint(state, m.id, m.activity, required_day, float(usd_per_day), today, levers, committed, latency,
-                 horizon_day, budget, draws=draws, p=np.asarray(p, dtype=float), method=method)
+                 horizon_day, budget, draws=draws, p=np.asarray(p, dtype=float), method=method, loss_fn=loss_fn)
+
+
+def lever_cap(n_scenarios: int) -> int:
+    """How many levers can be enumerated exactly (2^n subsets x scenarios kept in memory)."""
+    return int(max(4, min(MAX_ENUM_LEVERS, np.floor(np.log2(MAX_TENSOR / max(1, n_scenarios))))))
 
 
 def _ess(W: np.ndarray) -> float:
@@ -938,13 +989,15 @@ def rank_questions(state: ProjectState, milestone: str, delay_cost_usd_per_day: 
                    required_day: Optional[int] = None, max_usd: Optional[float] = None,
                    events: Optional[list[dict]] = None, horizon: Optional[int] = None, two_step: bool = True,
                    approval_latency_days: int = 0, committed: Iterable[str] = (), spent_usd: float = 0.0,
-                   n_mc: Optional[int] = None, seed: int = 0) -> dict:
+                   n_mc: Optional[int] = None, seed: int = 0, delay_loss=None) -> dict:
     """Act / ask / reserve+ask / wait under the JOINT belief (INTERFACES.md: cpath.engine.voi).
 
     horizon: last decision day (absolute; default max(required_day, today)). committed: lever ids already bought
     (sunk). spent_usd: already spent against the Budget max_usd (the remaining budget binds every branch).
     approval_latency_days: added to every purchase and reservation (engine default 0 = INTERFACES timing,
-    as in gen.expectimax; the ask analyzer passes APPROVAL_LATENCY_DAYS = 1). n_mc forces Monte Carlo."""
+    as in gen.expectimax; the ask analyzer passes APPROVAL_LATENCY_DAYS = 1). n_mc forces Monte Carlo.
+    delay_loss: a chance.DelayLoss (rate + cap_usd + steps, as the risk engine uses); default = the plain rate.
+    If the relevant levers are too many to enumerate exactly, the result says so in `needs_human_reason`."""
     m = state.milestone(milestone)
     t = state.today if today is None else today
     req = m.required_day if required_day is None else required_day
@@ -968,7 +1021,7 @@ def rank_questions(state: ProjectState, milestone: str, delay_cost_usd_per_day: 
         ([n_mc] if n_mc else list(MC_SIZES))
     for n in sizes:
         J = make_joint(state, m.id, delay_cost_usd_per_day, t, req, rel, committed, approval_latency_days, hz,
-                       budget, n_mc=n, seed=seed)
+                       budget, n_mc=n, seed=seed, loss_fn=delay_loss)
         evals, bad, uevals = {}, [], {}
         for q in state.questions:
             try:
@@ -988,8 +1041,17 @@ def rank_questions(state: ProjectState, milestone: str, delay_cost_usd_per_day: 
     rel = J.levers
     assumptions = list(JOINT_ASSUMPTIONS)
     assumptions.append(f"Belief: {J.method} over {J.draws.n} scenarios.")
+    needs_human_reason = None
     if truncated:
+        needs_human_reason = (f"{len(rel) + len(truncated)} relevant levers are too many to enumerate exactly "
+                              f"(limit {len(rel)} for {J.draws.n} scenarios); the decision could depend on the "
+                              f"ignored ones: {truncated}")
         assumptions.append(f"Only the {len(rel)} cheapest relevant levers were enumerated; ignored: {truncated}.")
+    if J.max_lag_repaired:
+        assumptions.append(f"{J.max_lag_repaired} scenario x lever-set finishes broke a maximum lag on the "
+                           "as-soon-as-possible pass and were re-solved on the full temporal network.")
+    if delay_loss is not None and (getattr(delay_loss, "cap_usd", None) is not None or getattr(delay_loss, "steps", ())):
+        assumptions.append(f"Delay loss with cap/steps: {delay_loss.describe()}.")
     if budget is not None:
         assumptions.append(f"Remaining budget ${budget:,.0f} binds every branch (question + reservations + levers).")
     if committed:
@@ -1203,6 +1265,9 @@ def rank_questions(state: ProjectState, milestone: str, delay_cost_usd_per_day: 
         "dont_chase": dont_chase, "comparison": comparison, "expiring": expiring, "pairs": pairs,
         "sequential": sequential, "two_step": two_step_value,
         "best_plan": best_plan, "levers_considered": [lv.id for lv in rel], "assumptions": assumptions,
+        "levers_ignored": truncated, "needs_human_reason": needs_human_reason,
+        "delay_loss": delay_loss.describe() if delay_loss is not None and hasattr(delay_loss, "describe")
+        else {"usd_per_day": float(delay_cost_usd_per_day), "cap_usd": None, "steps": []},
     }
 
 
