@@ -229,17 +229,15 @@ def run_job(
         if crash_before_persist == step:
             raise CrashForTest(f"killed during step {step} ({kind}) before persisting")
         js.step = step
-        store.save_state(js)
-        store.log_action(step, kind, detail)
+        store.commit_step(js, kind, detail, expect_step=step - 1)  # one transaction on SQLite
         if crash_after_step == step:
             raise CrashForTest(f"killed after step {step} ({kind})")
 
     result = _report(state, program, data)
     js.status = result["status"]
     js.plan_hash = result["plan_hash"]
-    store.save_state(js)
-    store.log_action(js.step, "report", {"status": js.status, "contacts_made": result["contacts_made"],
-                                         "at_risk_count": result["at_risk_count"]})
+    store.commit_step(js, "report", {"status": js.status, "contacts_made": result["contacts_made"],
+                                     "at_risk_count": result["at_risk_count"]}, expect_step=js.step)
 
     checks = _run_checks(program, state, result)
     waiting = result["awaiting_approval"]
@@ -302,7 +300,7 @@ def _next_step(state, program, data, events, store, transport, floats_fn, run_at
         return "ingest_event", {"seq": nxt.seq, "kind": nxt.kind, **detail}
 
     cur = data["plan"]["hash"]
-    ob = Outbox(data["outbox"], transport, store.outbox_path)
+    ob = Outbox(data["outbox"], transport, store.log_outbox)
 
     # 5. deliver a recorded intent (reconcile -> approval re-check -> deliver)
     for aid in ob.pending():

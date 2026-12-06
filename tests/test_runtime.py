@@ -33,6 +33,16 @@ CHASED = {"SUB-SWGR-SD", "SUB-SWGR-CS", "SUB-XFMR", "SUB-BUSWAY", "SUB-TRAY", "S
 AT_RISK = {"SUB-SWGR-SD", "SUB-SWGR-CS", "SUB-XFMR"}
 
 
+@pytest.fixture(autouse=True, params=["jsonl", "sqlite"])
+def backend(request, monkeypatch):
+    """Every runtime test runs against BOTH store backends (new stores use DEFAULT_BACKEND)."""
+    import cpath.runtime.store as store_mod
+
+    monkeypatch.setattr(store_mod, "DEFAULT_BACKEND", request.param)
+    monkeypatch.delenv(store_mod.BACKEND_ENV, raising=False)
+    return request.param
+
+
 @pytest.fixture
 def tmp_path():
     """Own temp dir (pytest's shared basetemp is not writable in some sandboxes); cleaned up afterwards."""
@@ -84,9 +94,10 @@ def assert_mailbox_clean(d, n=7):
 # --------------------------------------------------------------------------- 1.1
 
 
-def test_waits_for_approval_then_sends_all_seven(state, program, tmp_path):
+def test_waits_for_approval_then_sends_all_seven(state, program, tmp_path, backend):
     d = tmp_path / "job"
     env = run_job(state, program, [], d, floats_fn=floats_stub)
+    assert Store(d).backend == backend
     r = env.result
     assert {c["id"] for c in r["chased"]} == CHASED and len(r["chased"]) == 7
     assert {c["id"] for c in r["chased"] if c["at_risk"]} == AT_RISK and r["at_risk_count"] == 3

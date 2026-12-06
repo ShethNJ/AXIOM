@@ -59,14 +59,16 @@ class MailboxTransport:
 class Outbox:
     """Outbox state lives in a dict (persisted by the caller inside JobState.data) + an audit jsonl."""
 
-    def __init__(self, records: dict, transport: MailboxTransport, audit_path: Optional[Path] = None):
+    def __init__(self, records: dict, transport: MailboxTransport, audit=None):
         self.records = records  # action_id -> {"msg": {...}, "state": "intent"|"delivered", ...}
         self.transport = transport
-        self.audit_path = audit_path
+        self.audit = audit  # a callable (Store.log_outbox) or a jsonl Path
 
     def _audit(self, rec: dict) -> None:
-        if self.audit_path is not None:
-            _append_jsonl(self.audit_path, rec)
+        if callable(self.audit):
+            self.audit(rec)
+        elif self.audit is not None:
+            _append_jsonl(Path(self.audit), rec)
 
     def record_intent(self, msg: OutboxMessage, plan_hash: str, approval: dict) -> dict:
         if msg.action_id in self.records:
