@@ -105,3 +105,8 @@ it; its tool use is not machine-audited); latency is not recorded. The Antigravi
 (`agy-claude-opus-5-5-medium`, 48/80 attempted) is kept unchanged and reported separately. Each item is attempted
 once; a subagent that fails to write an answer file is a failure, unless it stopped on a usage limit
 (amendment 5 rule: not attempted, retried).
+Addendum to amendment 7 (2026-12-08, user instruction "do 15 minute timeout", given while the last 10 subagents
+were still running; no answer of theirs had been seen): the same 900 s per-item limit as every other SCHED row.
+A subagent still running at about 15 minutes is stopped and scored as a timeout (failure). Two subagents (items
+107 and 1092) were stopped by a safety classifier after reading their prompt, wrote no answer, and are scored as
+failures (amendment 7 rule), with the reason recorded.
