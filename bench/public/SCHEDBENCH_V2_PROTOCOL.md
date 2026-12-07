@@ -508,3 +508,23 @@ budgets, and seeds 1–2.
 **Artifacts.** A JSPLib makespan below BKS is listed as below best-known and checked by hand, never silently counted
 as an improvement. The JSPLib text showed no loss (§1.3), so such a result would most likely point to a checker or
 parser fault.
+
+## Amendment 2 (H1, 2026-12-08 01:05 IST; committed before any v2 held-out run)
+
+**Execution environment only. The split, the seals, the checkers, the scorer, the budgets, the workers, the seeds
+and the primary test (A1.7) are unchanged.**
+
+1. **Throttling.** This machine EcoQoS-throttles background Python processes, which slows CP-SAT 15-40x: a 5 s
+   wall-clock budget buys about 0.3 s of solver work. Every v2 run (dev, diagnostic, held-out) is therefore launched
+   through `bench/public/run_unthrottled.py`, which opts the process out of execution-speed throttling
+   (`SetProcessInformation(ProcessPowerThrottling)`, process-level, no system setting) and then runs
+   `bench.public.schedbench_v2` with its arguments unchanged. Each launch is logged, with whether the opt-out
+   applied, to `results/schedbench_v2/_environment.jsonl`. A run whose opt-out did not apply is reported as such.
+2. **Engine under test.** The E2E row is master at the commit recorded in each record's provenance: `dispatch.solve`
+   with engine "auto" (cpsat-jobshop for job-shop structure, cpsat-rcpsp otherwise; wOPT-A da19376, wOPT-B 7b12085,
+   merged at dac1eab). The engines passed wOPT-D's independent verification (OPT-1..7 fixed; 5560 tests GREEN).
+3. **Order of runs.** The primary configuration runs first (`--budgets 5 --seeds 0`, legacy and e2e), then budgets
+   1, 30 and 60, then seeds 1 and 2 at 5 s. No other heavy job runs on the machine during a held-out run; the load
+   is sampled before each run and reported.
+4. **No re-runs.** Each (system, budget, seed) file is run once. A crashed or interrupted run is resumed for the
+   missing items only (the runner is append-only); nothing already written is re-drawn or overwritten.

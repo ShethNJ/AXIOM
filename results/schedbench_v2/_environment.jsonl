@@ -1,0 +1,1 @@
+{"applied": true, "detail": "SetProcessInformation(ProcessPowerThrottling, EXECUTION_SPEED off) ok", "time": "2026-12-08T01:02:40+0530", "target": "bench.public.schedbench_v2", "argv": ["verify-seal"]}
