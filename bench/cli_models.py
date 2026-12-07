@@ -180,6 +180,9 @@ SCHED_RUNS = {
     "agy-gemini-4-neon-medium": ("agy", "gemini-4-neon-medium", "medium", "Gemini 4 Neon (Medium) via Antigravity CLI"),
     "agy-claude-opus-5-5-medium": ("agy", "claude-opus-5-5-medium", "medium",
                                    "Claude Opus 5.5 (Medium) via Antigravity CLI"),
+    # User request 2026-12-08 ~01:25 IST: "run the opus 5.5 medium runs on claude code" (amendment 7)
+    "cc-claude-opus-5-5-medium": ("claude-code", "claude-opus-5-5", "medium",
+                                  "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item"),
 }
 SCHED_SUITE = "p2"
 
@@ -249,6 +252,8 @@ def sched_one(tag: str, suite, item: dict) -> dict:
         old = json.loads(path.read_text(encoding="utf-8"))
         if old.get("status") != "quota_exhausted":  # a vendor quota stop is not an attempt: retried later
             return old
+    if kind == "claude-code":
+        raise ValueError("claude-code rows are produced by subagents: use sched-export-cc / sched-import-cc")
     prompt = prompt_for(suite, item)
     rec = {"tag": tag, "vendor": kind, "model": model, "effort": effort, "label": label, "suite": SCHED_SUITE,
            "split": SPLIT, "item_id": item["item_id"], "prompt_chars": len(prompt),
@@ -298,6 +303,46 @@ def relabel_quota_stops(tag: str) -> int:
         if changed:
             p.write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
     return n
+
+
+def cmd_sched_export_cc(tag: str, d: str) -> None:
+    """One prompt file per item without a record (official prompt incl. guard line, as for every SCHED row)."""
+    suites = _suites()
+    pd = Path(d) / "prompts"
+    (Path(d) / "answers").mkdir(parents=True, exist_ok=True)
+    pd.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for it in sched_items(suites):
+        if (OUT / tag / SCHED_SUITE / f"{it['item_id']}.json").exists():
+            continue
+        (pd / f"{it['item_id']}.txt").write_text(prompt_for(suites[SCHED_SUITE], it), encoding="utf-8")
+        n += 1
+    print(f"{n} prompts -> {pd}")
+
+
+def cmd_sched_import_cc(tag: str, d: str) -> None:
+    """Answer files written by the subagents -> records (missing answer file = no record, item not yet run)."""
+    kind, model, effort, label = SCHED_RUNS[tag]
+    suites = _suites()
+    n = 0
+    for it in sched_items(suites):
+        a = Path(d) / "answers" / f"{it['item_id']}.txt"
+        if not a.exists():
+            continue
+        prompt = prompt_for(suites[SCHED_SUITE], it)
+        raw = a.read_text(encoding="utf-8").strip()
+        rec = {"tag": tag, "vendor": kind, "model": model, "effort": effort, "label": label, "suite": SCHED_SUITE,
+               "split": SPLIT, "item_id": it["item_id"], "prompt_chars": len(prompt),
+               "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()[:16],
+               "answer_written": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(a.stat().st_mtime)),
+               "raw_output": raw, "tool_events": [], "latency_s": None, "status": "ok" if raw else "error",
+               "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read "
+                           "its prompt file and wrote its answer file only; harness system prompt present"}
+        path = OUT / tag / SCHED_SUITE / f"{it['item_id']}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
+        n += 1
+    print(f"imported {n} answers for {tag}")
 
 def cmd_sched(tag: str, jobs: int) -> None:
     suites = _suites()
@@ -534,7 +579,15 @@ def main(argv=None) -> None:
     sr.add_argument("--tag", choices=sorted(SCHED_RUNS), required=True)
     sr.add_argument("--jobs", type=int, default=4)
     sub.add_parser("sched-score")
+    for nm in ("sched-export-cc", "sched-import-cc"):
+        x = sub.add_parser(nm)
+        x.add_argument("--tag", default="cc-claude-opus-5-5-medium")
+        x.add_argument("--dir", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "sched-export-cc":
+        return cmd_sched_export_cc(a.tag, a.dir)
+    if a.cmd == "sched-import-cc":
+        return cmd_sched_import_cc(a.tag, a.dir)
     if a.cmd == "sched":
         return cmd_sched(a.tag, a.jobs)
     if a.cmd == "sched-score":

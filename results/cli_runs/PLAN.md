@@ -92,3 +92,16 @@ a CLI error step, not a tool call; it is now recorded under `error_events`, and 
 every raw field; each relabelled record carries a `relabelled` note. Rule: `bench.cli_models.is_quota_stop` (no
 output AND a quota marker in the CLI error). No item with model output was relabelled. Gemini 4 Neon (same CLI)
 completed all 80 items before the quota stop.
+
+## Amendment 7 (2026-12-08 ~01:30 IST, user request "run the opus 5.5 medium runs on claude code"; written before any answer of this row existed)
+New row `cc-claude-opus-5-5-medium`: Claude Opus 5.5 at medium effort through **Claude Code subagents**
+(general-purpose subagent, model opus, effort medium), **one fresh subagent per item**, all 80 P2 items. Each
+subagent gets the same official prompt as every SCHED row (suite.direct_prompt + guard line), as a file outside the
+repository; it is told to solve by reasoning only, to Read only its prompt file and to Write only its answer file
+(no code execution, no other file). The answer file is imported verbatim (`sched-import-cc`) and scored by the
+unchanged scorer. Disclosed differences from the other rows: the Claude Code harness system prompt is present; the
+subagent technically has file and shell access on the machine that holds the answer keys (instructed not to use
+it; its tool use is not machine-audited); latency is not recorded. The Antigravity Opus row
+(`agy-claude-opus-5-5-medium`, 48/80 attempted) is kept unchanged and reported separately. Each item is attempted
+once; a subagent that fails to write an answer file is a failure, unless it stopped on a usage limit
+(amendment 5 rule: not attempted, retried).
