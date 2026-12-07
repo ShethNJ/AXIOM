@@ -49,3 +49,13 @@ NOTE (H1, real clock 22:05 IST): log times above from 22:40 onward were written 
   wOPT-D verdict: merge after OPT-7 (fixed, confirmed by H1 on the minimal instance; D re-running its sweep).
   RCPSP-SM diagnostic 40: 40/40 feasible, 32 proved optimal, mean gap 0.005 @60 s (3 below-BKS = text artifact).
 - wOPT-A: fixing OPT-4/5/6 (+ horizon check per OPT-7). Not merged.
+
+### H1 01:10 IST 8 Dec
+- aaef065 merged wOPT-D (independent reference + adversarial suite; OPT-1..7 all fixed). dac1eab merged wOPT-A
+  (cpsat-jobshop hybrid etc.): gate GREEN 5560 passed, demo 115/115. JSPLib diagnostic 37/40 joint @60 s (was 7/40).
+- 6c59aba protocol Amendment 2: runs via bench/public/run_unthrottled.py (EcoQoS opt-out, logged). Committed
+  before any held-out run.
+- PRIMARY held-out run started 01:10 (legacy + e2e, 5 s, 8 workers, seed 0, 240 items). Load 6/24 cores busy.
+- wOPT-E resumed after a rate-limit stop; holding its timing runs until the primary run finishes.
+- Open with the user: quota re-runs (Opus 32, Codex 74), a stray vite :5199 (H1 not permitted to stop it),
+  frontend paused.
