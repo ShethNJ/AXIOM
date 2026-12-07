@@ -528,3 +528,20 @@ and the primary test (A1.7) are unchanged.**
    is sampled before each run and reported.
 4. **No re-runs.** Each (system, budget, seed) file is run once. A crashed or interrupted run is resumed for the
    missing items only (the runner is append-only); nothing already written is re-drawn or overwritten.
+
+## Amendment 3 (H1, 2026-12-08 01:15 IST; deviation at the user's request, written after the stop)
+
+The user asked to "run for 100 problems". The primary run (legacy + e2e, 5 s, 8 workers, seed 0) was stopped at
+01:13 with legacy 240/240 and e2e 124/240 done. The analysis covers **the first 100 e2e records in run order**
+(the runner's manifest order, fixed before the run, mixing families), paired with legacy on the same 100 items. No
+item was chosen, dropped or re-run on the basis of any result. The 24 later e2e records are kept in the file and
+not analysed; the remaining 116 items are not run.
+
+Consequences:
+- The primary test (A1.7) ran on the **44 unexposed JSPLib items among the first 100**, not 110. Its decision rule
+  is unchanged: joint(E2E) > joint(legacy), exact McNemar p < 0.05, and a family-clustered 95% CI of the paired gap
+  difference lying entirely below 0. With n = 44 the result is a reduced-sample result and is labelled as such.
+- Secondary budgets (1, 30, 60 s) and seeds 1-2 were not run.
+- Summary: `results/schedbench_v2/heldout/summary_first100_b5_s0.json` (from `summarise`, unchanged).
+- Also recorded: the run's `--authorised-by` text says 01:10 IST, but the run started at 01:04 IST (see
+  `_environment.jsonl`); H1 wrote the label with an estimated time.
