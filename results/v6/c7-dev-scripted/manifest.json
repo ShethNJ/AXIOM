@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "run_id": "c7-dev-scripted",
+  "git_commit": "72960ff9aa38d269767f45c6f44e75e193632ee6",
+  "working_tree_dirty": true,
+  "frozen_protocol": null,
+  "benchmark": "c7",
+  "split": "dev",
+  "dataset_version": "4378a887b21460b558f7671031e07194fc5968405190992eea84d7ec8ef47ad0",
+  "mode": "scripted",
+  "limits": {
+    "wall_seconds": 120,
+    "model_calls": 24,
+    "tool_calls": 12,
+    "output_tokens": 4096,
+    "model_usd": 0
+  },
+  "authorized_budget_usd": "0",
+  "cli_providers_enabled": false,
+  "sandbox_image": null,
+  "systems": {
+    "direct": "scripted",
+    "python": "scripted",
+    "conductor": "scripted",
+    "v5": null,
+    "v6-no-voc": "scripted",
+    "v6": "scripted"
+  },
+  "items": {
+    "c7-dev-0001": null,
+    "c7-dev-0002": null,
+    "c7-dev-0003": null
+  },
+  "bootstrap_seed": 20261208,
+  "c7_harness_sha256": "275788ab088d37d4d9a28866f1dcb298e5eb13f62c6dddd1de1504003025fce6",
+  "fixture_seed": "axiom-c7-dev-v1"
+}
