@@ -2,6 +2,8 @@
  * Research Lab figure gallery: manifest loading, split and validation badges, missing-figure states, the CSV-driven
  * interactive views. All inputs are the labelled fixtures in ../__fixtures__/lab (made-up values, never results).
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -228,17 +230,15 @@ describe("Research Lab figure gallery", () => {
     expect(screen.getByTestId("cost-facts")).toHaveTextContent("never shown as spend");
   });
 
-  it("interactive models: lazy slots that say plainly when a model is not in this build", async () => {
-    stubFetch(allFiles);
+  it("interactive models: I1-I3 read their replay JSON; a missing file is stated, never drawn", async () => {
+    // the committed engine output for I1 (web/public/research/interactive); I2 and I3 are left out (404)
+    const frontier = JSON.parse(readFileSync(join(process.cwd(), "public/research/interactive/frontier.json"), "utf-8"));
+    stubFetch({ ...allFiles, "/research/interactive/frontier.json": frontier });
     open();
-    const present = import.meta.glob(["./interactive/*.tsx", "!./interactive/*.test.tsx"]);
     const slots = await screen.findAllByTestId("interactive-slot");
     expect(slots.map((s) => s.dataset.figure)).toEqual(["I1", "I2", "I3"]);
-    const names = { I1: "I1Frontier", I2: "I2DecisionMap", I3: "I3Timeline" } as const;
-    for (const s of slots) {
-      const has = `./interactive/${names[s.dataset.figure as keyof typeof names]}.tsx` in present;
-      expect(s).toHaveAttribute("data-available", String(has));
-      if (!has) expect(s).toHaveTextContent("is not in this build");
-    }
+    expect(await within(slots[0]).findByRole("region", { name: "Engine answer at the target" }, { timeout: 5000 })).toBeInTheDocument();
+    expect(await within(slots[1]).findByText("I2 data is not in this build")).toBeInTheDocument();
+    expect(await within(slots[2]).findByText("I3 data is not in this build")).toBeInTheDocument();
   });
 });

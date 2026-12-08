@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { researchUrl } from "../schema";
 import type { InteractiveDataMap, InteractiveName } from "./types";
 
 /** Schema id each replay file must carry (written by bench/research_lab/interactive). */
@@ -8,12 +9,15 @@ export const SCHEMAS: Record<InteractiveName, string> = {
   timeline: "axiom.research.interactive.timeline/v1",
 };
 
-/** Static replay path of one view's JSON (served from web/public; works with no backend). */
-export function interactiveUrl(name: InteractiveName, base: string = import.meta.env.BASE_URL ?? "/"): string {
+/** Static path of one view's JSON (web/public/research/interactive; served the same in live and replay mode). */
+export function interactiveUrl(name: InteractiveName, base?: string): string {
+  if (base === undefined) return researchUrl(`interactive/${name}.json`);
   return `${base.endsWith("/") ? base : `${base}/`}research/interactive/${name}.json`;
 }
 
 export class InteractiveDataError extends Error {}
+/** The replay file is not in this build (404, or the single-page-app fallback HTML). */
+export class InteractiveMissingError extends InteractiveDataError {}
 
 /** Throws InteractiveDataError unless `raw` is the named view's JSON with provenance. */
 export function parseInteractive<K extends InteractiveName>(name: K, raw: unknown): InteractiveDataMap[K] {
@@ -30,11 +34,26 @@ export function parseInteractive<K extends InteractiveName>(name: K, raw: unknow
 export async function loadInteractive<K extends InteractiveName>(name: K, init?: RequestInit, base?: string): Promise<InteractiveDataMap[K]> {
   const url = interactiveUrl(name, base);
   const res = await fetch(url, init);
-  if (!res.ok) throw new InteractiveDataError(`GET ${url}: HTTP ${res.status} (run python -m bench.research_lab.interactive)`);
-  return parseInteractive(name, await res.json());
+  const hint = "(run python -m bench.research_lab.interactive)";
+  if (res.status === 404) throw new InteractiveMissingError(`${url} is not in this build ${hint}`);
+  if (!res.ok) throw new InteractiveDataError(`GET ${url}: HTTP ${res.status} ${hint}`);
+  const text = await res.text();
+  if ((res.headers.get("content-type") ?? "").includes("text/html") || /^\s*<!doctype html/i.test(text))
+    throw new InteractiveMissingError(`${url} is not in this build ${hint}`);
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    throw new InteractiveDataError(`${url} is not valid JSON`);
+  }
+  return parseInteractive(name, raw);
 }
 
-export type InteractiveState<T> = { status: "loading" } | { status: "error"; error: Error } | { status: "ready"; data: T };
+export type InteractiveState<T> =
+  | { status: "loading" }
+  | { status: "missing"; error: Error }
+  | { status: "error"; error: Error }
+  | { status: "ready"; data: T };
 
 /** React hook: the named view's data (replay file), with loading and error states. */
 export function useInteractiveData<K extends InteractiveName>(name: K, base?: string): InteractiveState<InteractiveDataMap[K]> {
@@ -45,7 +64,9 @@ export function useInteractiveData<K extends InteractiveName>(name: K, base?: st
     loadInteractive(name, { signal: ctl.signal }, base).then(
       (data) => setGot({ key, state: { status: "ready", data } }),
       (error: unknown) => {
-        if (!ctl.signal.aborted) setGot({ key, state: { status: "error", error: error instanceof Error ? error : new Error(String(error)) } });
+        if (ctl.signal.aborted) return;
+        const e = error instanceof Error ? error : new Error(String(error));
+        setGot({ key, state: { status: e instanceof InteractiveMissingError ? "missing" : "error", error: e } });
       },
     );
     return () => ctl.abort();

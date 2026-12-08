@@ -1,29 +1,20 @@
-import { Component, Suspense, lazy, type ComponentType, type ErrorInfo, type LazyExoticComponent, type ReactNode } from "react";
-import { EmptyState, LoadingState } from "@/components/states";
+import { Component, Suspense, lazy, type ErrorInfo, type ReactNode } from "react";
+import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { INTERACTIVE } from "./interactiveSpec";
+import { interactiveUrl, useInteractiveData } from "./interactive/loader";
+import type { InteractiveName } from "./interactive/types";
 
 /**
- * The interactive models I1–I3 live in ./interactive/ (owned by wRL-INT, merged by H1). They are discovered with
- * import.meta.glob, so this page builds and runs whether or not that directory exists yet; each one is lazy-loaded
- * behind an error boundary, so a failing model never takes the Research Lab down with it. A module may export the
- * component as default or under its own name (I1Frontier, I2DecisionMap, I3Timeline).
+ * The interactive models I1–I3 (./interactive). Each reads its replay JSON from research/interactive/<name>.json,
+ * written by `python -m bench.research_lab.interactive` from the real engines. A missing file says so plainly
+ * (nothing is drawn in its place); each model is lazy-loaded behind an error boundary, so a failing model never
+ * takes the Research Lab down with it.
  */
-type Mod = Record<string, unknown>;
-const MODULES = import.meta.glob<Mod>(["./interactive/*.tsx", "!./interactive/*.test.tsx"]);
+const I1Frontier = lazy(() => import("./interactive/I1Frontier").then((m) => ({ default: m.I1Frontier })));
+const I2DecisionMap = lazy(() => import("./interactive/I2DecisionMap").then((m) => ({ default: m.I2DecisionMap })));
+const I3Timeline = lazy(() => import("./interactive/I3Timeline").then((m) => ({ default: m.I3Timeline })));
 
-
-function resolve(name: string): LazyExoticComponent<ComponentType> | null {
-  const imp = MODULES[`./interactive/${name}.tsx`];
-  if (!imp) return null;
-  return lazy(async () => {
-    const m = await imp();
-    const C = (m.default ?? m[name]) as ComponentType | undefined;
-    if (typeof C !== "function" && (typeof C !== "object" || C === null)) throw new Error(`./interactive/${name}.tsx exports no component`);
-    return { default: C };
-  });
-}
-
-const LOADED = Object.fromEntries(INTERACTIVE.map((i) => [i.id, resolve(i.name)])) as Record<string, LazyExoticComponent<ComponentType> | null>;
+const FILE: Record<string, InteractiveName> = { I1: "frontier", I2: "decision", I3: "timeline" };
 
 export class LabErrorBoundary extends Component<{ children: ReactNode; label: string }, { error: Error | null }> {
   state = { error: null as Error | null };
@@ -44,17 +35,41 @@ export class LabErrorBoundary extends Component<{ children: ReactNode; label: st
   }
 }
 
-/** One interactive model, or a plain statement that it is not part of this build. */
+function Model({ id }: { id: string }) {
+  const name = FILE[id];
+  const st = useInteractiveData(name);
+  if (st.status === "loading") return <LoadingState label={`Loading ${interactiveUrl(name)}`} />;
+  if (st.status === "missing")
+    return (
+      <EmptyState
+        title={`${id} data is not in this build`}
+        reason={`${interactiveUrl(name)} is missing: run python -m bench.research_lab.interactive. Nothing is drawn in its place.`}
+      />
+    );
+  if (st.status === "error") return <ErrorState error={st.error} />;
+  const d = st.data;
+  return (
+    <Suspense fallback={<LoadingState label={`Loading ${id}`} />}>
+      {d.schema === "axiom.research.interactive.frontier/v1" ? (
+        <I1Frontier data={d} />
+      ) : d.schema === "axiom.research.interactive.decision/v1" ? (
+        <I2DecisionMap data={d} />
+      ) : (
+        <I3Timeline data={d} />
+      )}
+    </Suspense>
+  );
+}
+
+/** One interactive model with its title and what it shows. */
 export function InteractiveSlot({ id }: { id: string }) {
   const spec = INTERACTIVE.find((i) => i.id === id)!;
-  const C = LOADED[id];
   return (
     <article
       id={`fig-${id}`}
       className="flex scroll-mt-20 flex-col gap-3 rounded-lg border border-border bg-surface p-4"
       data-testid="interactive-slot"
       data-figure={id}
-      data-available={C ? "true" : "false"}
     >
       <header className="flex flex-col gap-1">
         <div className="flex flex-wrap items-baseline gap-2">
@@ -63,18 +78,9 @@ export function InteractiveSlot({ id }: { id: string }) {
         </div>
         <p className="max-w-3xl text-xs text-fg-muted">{spec.what}</p>
       </header>
-      {C ? (
-        <LabErrorBoundary label={`${id} (${spec.name})`}>
-          <Suspense fallback={<LoadingState label={`Loading ${id}`} />}>
-            <C />
-          </Suspense>
-        </LabErrorBoundary>
-      ) : (
-        <EmptyState
-          title={`${id} is not in this build`}
-          reason="The interactive model has not been merged into this branch yet. Nothing is drawn in its place."
-        />
-      )}
+      <LabErrorBoundary label={`${id} (${spec.name})`}>
+        <Model id={id} />
+      </LabErrorBoundary>
     </article>
   );
 }
