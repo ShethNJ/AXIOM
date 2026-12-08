@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "test:integration": "tsc -p tests/tsconfig.json --noEmit && vitest run -c vitest.integration.config.ts",
     "e2e": "tsc -p e2e/tsconfig.json --noEmit && playwright test",
+    "sync:research": "node scripts/sync-research.mjs",
     "gen:types": "npx --yes openapi-typescript@7 public/replay/openapi.json -o src/api/openapi.gen.ts"
   },
   "dependencies": {

@@ -1,0 +1,9 @@
+figure_id,panel,series,x,metric,value,ci_lo,ci_hi,n,unit,split,ci_method,source_ids
+F08,fixture stacks,e2e,near-optimal,count,3,,,10,items,diagnostic,,results/schedbench_v2/fixture.jsonl
+F08,fixture stacks,e2e,feasible-suboptimal,count,5,,,10,items,diagnostic,,results/schedbench_v2/fixture.jsonl
+F08,fixture stacks,e2e,invalid,count,2,,,10,items,diagnostic,,results/schedbench_v2/fixture.jsonl
+F08,fixture stacks,legacy,near-optimal,count,1,,,10,items,diagnostic,,results/schedbench_v2/fixture.jsonl
+F08,fixture stacks,legacy,feasible-suboptimal,count,9,,,10,items,diagnostic,,results/schedbench_v2/fixture.jsonl
+F08,fixture stacks,Gemini fixture model,near-optimal,count,2,,,10,items,diagnostic,,results/cli_runs/fixture.json
+F08,fixture stacks,Gemini fixture model,no answer (timeout),count,4,,,10,items,diagnostic,,results/cli_runs/fixture.json
+F08,fixture stacks,Gemini fixture model,not attempted (quota),count,4,,,10,items,diagnostic,,results/cli_runs/fixture.json
