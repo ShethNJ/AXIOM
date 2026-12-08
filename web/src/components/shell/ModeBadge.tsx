@@ -23,7 +23,7 @@ export function ModeBadge() {
 
   if (isLoading) {
     return (
-      <Badge variant="neutral" aria-live="polite">
+      <Badge variant="neutral" aria-live="polite" className="shrink-0">
         {replay ? "REPLAY" : "Connecting"}
       </Badge>
     );
@@ -32,7 +32,7 @@ export function ModeBadge() {
     return (
       <Tooltip>
         <TooltipTrigger asChild>
-          <Badge variant="danger" tabIndex={0} data-testid="mode-badge">
+          <Badge variant="danger" tabIndex={0} data-testid="mode-badge" className="max-w-24 truncate sm:max-w-none">
             {replay ? "REPLAY · no recording found" : "OFFLINE · backend unreachable"}
           </Badge>
         </TooltipTrigger>
@@ -50,9 +50,9 @@ export function ModeBadge() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Badge variant={replay ? "accent" : "success"} tabIndex={0} data-testid="mode-badge" data-mode={replay ? "replay" : "live"} className="normal-case tracking-normal">
-          <span aria-hidden className={replay ? "size-1.5 rounded-full bg-accent" : "size-1.5 rounded-full bg-success"} />
-          {text}
+        <Badge variant={replay ? "accent" : "success"} tabIndex={0} data-testid="mode-badge" data-mode={replay ? "replay" : "live"} className="max-w-24 shrink-0 normal-case tracking-normal md:max-w-none">
+          <span aria-hidden className={replay ? "size-1.5 shrink-0 rounded-full bg-accent" : "size-1.5 shrink-0 rounded-full bg-success"} />
+          <span className="truncate">{text}</span>
         </Badge>
       </TooltipTrigger>
       <TooltipContent>

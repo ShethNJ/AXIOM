@@ -26,7 +26,7 @@ export function Named({
   );
 }
 
-/** "day 95 (12 Mar 2027)": the project day via <Num> plus its calendar date from the project's day-0 date. */
+/** Format the supplied project day and its corresponding calendar date. */
 export function DayDate({
   day,
   source,

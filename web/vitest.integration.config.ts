@@ -7,12 +7,15 @@
 import { defineConfig } from "vite";
 import base from "./vite.config.ts";
 
-export default defineConfig({
-  ...base,
-  test: {
-    ...base.test,
-    include: ["tests/**/*.test.{ts,tsx}"],
-    restoreMocks: true,
-    unstubGlobals: true,
-  },
+export default defineConfig((env) => {
+  const config = base(env);
+  return {
+    ...config,
+    test: {
+      ...config.test,
+      include: ["tests/**/*.test.{ts,tsx}"],
+      restoreMocks: true,
+      unstubGlobals: true,
+    },
+  };
 });

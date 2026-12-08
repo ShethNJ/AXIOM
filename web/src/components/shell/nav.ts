@@ -2,10 +2,14 @@ import {
   Activity,
   Bot,
   BrainCircuit,
+  Crosshair,
   FileSearch,
   FlaskConical,
   Gauge,
+  GanttChartSquare,
   Newspaper,
+  RadioTower,
+  ShieldCheck,
   SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
@@ -16,6 +20,15 @@ export interface NavItem {
   icon: LucideIcon;
   description: string;
 }
+
+export const MISSION_NAV: NavItem[] = [
+  { to: "/missions", label: "Mission Control", icon: Crosshair, description: "Objectives, agent execution, and human review" },
+  { to: "/digital-twin", label: "Digital Twin", icon: GanttChartSquare, description: "Equipment schedules, recovery, and dependencies" },
+  { to: "/decision-intelligence", label: "Decision boundaries", icon: BrainCircuit, description: "Decision Intelligence, action values, and counterfactuals" },
+  { to: "/risk-lab", label: "Risk & Optimization Lab", icon: FlaskConical, description: "Modeled completion dates and the cost–reliability frontier" },
+  { to: "/trust-center", label: "Evidence & Trust Center", icon: ShieldCheck, description: "Source evidence, world graph, and independent checks" },
+  { to: "/judge-mode", label: "Mission judge", icon: RadioTower, description: "Judge Mode with backend events and replanning" },
+];
 
 /**
  * The pages. Routes are stable: other workers and tests link to them. "/" is the Briefing (the story, in

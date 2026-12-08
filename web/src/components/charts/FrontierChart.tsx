@@ -31,6 +31,8 @@ interface Props {
   height?: number;
   /** Smaller labels for a preview (Briefing). */
   compact?: boolean;
+  /** Dense views can keep labels in the legend, point inspector and accessible table. */
+  showHighlightLabels?: boolean;
 }
 
 const M = { top: 20, right: 28, bottom: 40, left: 52 };
@@ -64,7 +66,7 @@ interface Hover {
  *
  * Shared: import { FrontierChart } from "@/components/charts/FrontierChart".
  */
-export function FrontierChart({ frontier, highlights, target, project, source, height = 340, compact }: Props) {
+export function FrontierChart({ frontier, highlights, target, project, source, height = 340, compact, showHighlightLabels = true }: Props) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const [hover, setHover] = useState<Hover | null>(null);
   const namer = makeNamer(project);
@@ -272,12 +274,12 @@ export function FrontierChart({ frontier, highlights, target, project, source, h
                   ) : (
                     <circle cx={cx} cy={cy} r={7} fill={color} stroke={CHART.surface} strokeWidth={2} />
                   )}
-                  <text x={right ? cx + 12 : cx - 12} y={ly} textAnchor={right ? "start" : "end"} className={compact ? "text-[11px]" : "text-[12px]"}>
+                  {showHighlightLabels && <text x={right ? cx + 12 : cx - 12} y={ly} textAnchor={right ? "start" : "end"} className={compact ? "text-[11px]" : "text-[12px]"}>
                     <tspan className="fill-fg font-semibold">{h.label}</tspan>
                     <tspan x={right ? cx + 12 : cx - 12} dy={15} className="fill-fg-muted tabular">
                       {formatValue(h.cost_usd, "usd")} · {formatValue(h.p_on_time, "prob", 0)} on time
                     </tspan>
-                  </text>
+                  </text>}
                 </g>
               );
             })}

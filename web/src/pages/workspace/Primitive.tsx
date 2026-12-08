@@ -112,7 +112,7 @@ const ACTION: Record<string, string> = {
 const list = (xs: unknown) =>
   Array.isArray(xs) && xs.length ? xs.map(String).join(", ") : null;
 
-/** One typed constraint as a plain-English line: "Deadline: Hall 2 energization (ENERGIZE-H2) by day 95 (12 Mar 2027)". */
+/** Render a typed constraint using its compiled values. */
 export function PrimitiveSentence({
   p,
   source,

@@ -11,6 +11,12 @@ const Judge = lazy(() => import("@/pages/judge"));
 const Evidence = lazy(() => import("@/pages/evidence"));
 const Research = lazy(() => import("@/pages/research"));
 const Activity = lazy(() => import("@/pages/activity"));
+const MissionControl = lazy(() => import("@/pages/mission/control"));
+const DigitalTwin = lazy(() => import("@/pages/mission/twin"));
+const DecisionIntelligence = lazy(() => import("@/pages/mission/decision"));
+const RiskLab = lazy(() => import("@/pages/mission/risk"));
+const TrustCenter = lazy(() => import("@/pages/mission/trust"));
+const MissionJudge = lazy(() => import("@/pages/mission/judge"));
 
 /** Route table: paths match components/shell/nav.ts. */
 export const routes: RouteObject[] = [
@@ -19,6 +25,12 @@ export const routes: RouteObject[] = [
     element: <AppShell />,
     children: [
       { index: true, element: <Briefing /> },
+      { path: "missions", element: <MissionControl /> },
+      { path: "digital-twin", element: <DigitalTwin /> },
+      { path: "decision-intelligence", element: <DecisionIntelligence /> },
+      { path: "risk-lab", element: <RiskLab /> },
+      { path: "trust-center", element: <TrustCenter /> },
+      { path: "judge-mode", element: <MissionJudge /> },
       { path: "control-tower", element: <ControlTower /> },
       { path: "workspace", element: <Workspace /> },
       { path: "decision", element: <Decision /> },

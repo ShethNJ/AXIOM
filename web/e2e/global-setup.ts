@@ -9,5 +9,5 @@ import path from "node:path";
 export default function globalSetup() {
   const web = path.resolve(import.meta.dirname, "..");
   if (process.env.E2E_SKIP_BUILD === "1" && existsSync(path.join(web, "dist", "index.html"))) return;
-  execSync("npx vite build", { cwd: web, stdio: "inherit" });
+  execSync("npx vite build --configLoader native", { cwd: web, stdio: "inherit" });
 }

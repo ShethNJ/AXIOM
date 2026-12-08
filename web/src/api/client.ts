@@ -110,6 +110,9 @@ async function readJson(res: Response, path: string): Promise<unknown> {
 
 async function replayGet<T>(path: string): Promise<T> {
   const m = await loadManifest();
+  if (path.startsWith("/api/v6/") && path.includes("?") && !m.gets?.[path]) {
+    throw new ReplayMissError(path, []);
+  }
   const file = m.gets?.[path] ?? replayFileFor(path);
   const res = await fetch(`${REPLAY_BASE}${file}`);
   if (!res.ok) throw new ReplayMissError(path, []);
