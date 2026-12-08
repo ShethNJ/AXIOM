@@ -178,3 +178,16 @@ def test_sweep_and_errors():
     mid = S.create_mission(RECOVER).mission_id
     with pytest.raises(ValueError):
         S.inject_event(mid, "launch_missiles", {})
+
+
+def test_capability_composition_resolves_goals_against_registry():
+    from cpath.v6.conductor import compose_capabilities
+
+    v = S.create_mission(RECOVER)
+    plan = next(t for t in v.trace if t.summary.startswith("capability composition"))
+    steps = {x["capability"]: x for g in plan.detail["plan_dag"]["goals"] for x in g["steps"]}
+    assert {"diagnose_delay", "min_expected_loss_recovery", "value_of_information"} <= set(steps)
+    assert all(x["kind"] == "deterministic" for x in steps.values())  # no model budget: no model specialists
+    c = v.contract.model_copy(update={"goals": [v.contract.goals[0].model_copy(
+        update={"required_capabilities": ["chase_overdue", "no_such_capability"]})]})
+    assert compose_capabilities(c)["goals"][0]["unresolved"] == ["chase_overdue", "no_such_capability"]

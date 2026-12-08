@@ -279,7 +279,53 @@ def _interpret(m: Mission, w: World, requester=None) -> None:
         m.reason = "; ".join(a.question for a in c.ambiguities if a.consequential and not a.resolution)
     else:
         m.status, m.reason = "planning", ""
+        _compose(m)
     m.needs_reinterpret = False
+
+
+# contract capability -> registry capability names tried when the registry has no direct entry (D may add these)
+CAPABILITY_ALIASES = {"min_expected_loss_recovery": ("min_expected_loss", "chance.min_expected_loss"),
+                      "value_of_information": ("question_value", "voi.evaluate_questions"),
+                      "chase_overdue": ()}  # chase sub-jobs need the authorized runtime: unresolved here
+
+
+def compose_capabilities(contract: GoalContract, model_budget_usd: float = 0.0) -> dict:
+    """Capability composition: each goal's required capabilities resolved against the specialist registry (D) by
+    capability name, preferring deterministic specialists and admitting model specialists only with a model budget.
+    -> {"goals": [{"goal", "objective", "steps": [{"capability", "specialist", "kind"}], "unresolved": [...]}]}"""
+    try:
+        from cpath.v6.specialists import Registry
+
+        reg = Registry()
+    except Exception as e:  # registry unavailable: the deterministic routes still run
+        return {"error": f"specialist registry unavailable: {type(e).__name__}", "goals": []}
+    out = []
+    for g in contract.goals:
+        steps, missing = [], []
+        for cap in g.required_capabilities:
+            found = list(reg.find(cap)) or [x for a in CAPABILITY_ALIASES.get(cap, ()) for x in reg.find(a)]
+            found = list({x.name: x for x in found}.values())
+            specs = [x for x in found if x.kind == "deterministic" or (x.kind == "llm" and model_budget_usd > 0)]
+            specs.sort(key=lambda x: (x.kind != "deterministic", x.consequential, x.name))
+            if specs:
+                steps.append({"capability": cap, "specialist": specs[0].name, "kind": specs[0].kind,
+                              "alternatives": [x.name for x in specs[1:4]]})
+            else:
+                missing.append(cap)
+        out.append({"goal": g.id, "objective": g.objective, "depends_on": g.depends_on, "steps": steps,
+                    "unresolved": missing})
+    return {"goals": out}
+
+
+def _compose(m: Mission) -> None:
+    dag = compose_capabilities(m.contract, m.model_budget_usd)
+    parts = []
+    for g in dag.get("goals", []):
+        chain = " -> ".join(f"{x['capability']}:{x['specialist']}" for x in g["steps"]) or "deterministic route"
+        miss = f" (unresolved: {', '.join(g['unresolved'])})" if g["unresolved"] else ""
+        parts.append(f"{g['goal']} {chain}{miss}")
+    _trace(m, "plan", "deterministic", "capability composition: " + ("; ".join(parts) or dag.get("error", "none")),
+           {"plan_dag": dag})
 
 
 def list_missions() -> list[MissionView]:
