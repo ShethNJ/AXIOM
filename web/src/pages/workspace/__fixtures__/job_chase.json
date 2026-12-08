@@ -1,0 +1,107 @@
+{
+ "job_id": "job-641ee4fbda",
+ "envelope": {
+  "run_id": "7bd58df0c6d9",
+  "analyzer": "job:chase",
+  "result": {
+   "job_id": "job-641ee4fbda",
+   "objective": "chase",
+   "status": "waiting_approval",
+   "plan_hash": "9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7",
+   "chased": [
+    {
+     "id": "SUB-SWGR-SD",
+     "vendor": "Northbridge Switchgear",
+     "to": "submittals@northbridge-switchgear.example",
+     "action_id": "chase:SUB-SWGR-SD",
+     "days_late": 12,
+     "gates": "SUB-SWGR-SD-REV",
+     "float": -7,
+     "at_risk": true,
+     "reason": "gates SUB-SWGR-SD-REV with total float -7 days (<= 5): a further slip here moves a required milestone",
+     "sent": false,
+     "approval": null,
+     "sent_plan_hash": null,
+     "log_status": "open",
+     "replies": []
+    },
+    {
+     "id": "SUB-SWGR-CS",
+     "vendor": "Northbridge Switchgear",
+     "to": "submittals@northbridge-switchgear.example",
+     "action_id": "chase:SUB-SWGR-CS",
+     "days_late": 9,
+     "gates": "SUB-SWGR-CS-REV",
+     "float": -4,
+     "at_risk": true,
+     "reason": "gates SUB-SWGR-CS-REV with total float -4 days (<= 5): a further slip here moves a required milestone",
+     "sent": false,
+     "approval": null,
+     "sent_plan_hash": null,
+     "log_status": "open",
+     "replies": []
+    }
+   ],
+   "awaiting_approval": [
+    "chase:SUB-SWGR-SD",
+    "chase:SUB-SWGR-CS",
+    "chase:SUB-XFMR",
+    "chase:SUB-BUSWAY",
+    "chase:SUB-TRAY",
+    "chase:SUB-LIGHT",
+    "chase:SUB-FA"
+   ],
+   "summary": "7 submittals more than 7 days late; 0 chase emails sent, 7 awaiting approval. 3 put the schedule at risk: SUB-SWGR-SD (float -7), SUB-SWGR-CS (float -4), SUB-XFMR (float +3).",
+   "program": {
+    "job_id": "job-641ee4fbda",
+    "raw_text": "Chase every submittal more than a week late",
+    "objective": "chase",
+    "constraints": [
+     {
+      "type": "contact_policy",
+      "rule": "all_overdue",
+      "overdue_days": 7
+     },
+     {
+      "type": "approval_required",
+      "action_kind": "send_email"
+     }
+    ],
+    "confidence": 1.0,
+    "compiler": "rules",
+    "sub_jobs": []
+   },
+   "job_store": "job-641ee4fbda"
+  },
+  "sources": [],
+  "confidence": 1.0,
+  "needs_human": true,
+  "reason": "approval required: send 7 chase email(s); approve plan_hash 9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7 a human approves with `python -m cpath.cli approve <job_store> 9d39a9f83cf3c38879a90e6fd537381f332535e1513f276c323b2b30919713a7`",
+  "checks": [
+   {
+    "check": "contact_policy",
+    "passed": true,
+    "detail": "0 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)"
+   },
+   {
+    "check": "approval_required",
+    "passed": true,
+    "detail": "all 0 sent message(s) had an approval bound to their plan hash"
+   },
+   {
+    "check": "contact_policy",
+    "passed": true,
+    "detail": "0 message(s) sent, 7 chased, all consistent with rule 'all_overdue' (overdue > 7 days)"
+   },
+   {
+    "check": "approval_required",
+    "passed": true,
+    "detail": "all 0 sent message(s) had an approval bound to their plan hash"
+   }
+  ],
+  "usage": [],
+  "assumptions": [],
+  "optimality_scope": "",
+  "specialist_calls": []
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "job_id": "job-aeca57b967",
+ "text": "Monitor the approved Hall 2 plan and alert me if P(on time) drops below 80%",
+ "objective": "monitor",
+ "status": "needs_human",
+ "step": 1,
+ "plan_hash": null,
+ "program": {
+  "job_id": "job-aeca57b967",
+  "raw_text": "Monitor the approved Hall 2 plan and alert me if P(on time) drops below 80%",
+  "objective": "monitor",
+  "constraints": [
+   {
+    "type": "trigger",
+    "metric": "p_on_time",
+    "milestone": "ENERGIZE-H2",
+    "op": "<",
+    "threshold": 0.8
+   }
+  ],
+  "confidence": 1.0,
+  "compiler": "rules",
+  "sub_jobs": []
+ },
+ "steps": [
+  {
+   "n": 1,
+   "step": 1,
+   "kind": "analyzed",
+   "detail": {
+    "analyzer": "monitor",
+    "checks": [
+     {
+      "check": "trigger",
+      "detail": "p_on_time of ENERGIZE-H2 = 0 < 0.8: fired (re-evaluated by the runtime metric function)",
+      "passed": true
+     }
+    ],
+    "needs_human": true,
+    "reason": "trigger fired: p_on_time of ENERGIZE-H2 = 0 < 0.8 is true. Re-plan needs approval.",
+    "run_id": "a09f426f9d28"
+   }
+  }
+ ],
+ "specialist_calls": [
+  {
+   "input_hash": "848056b9b882a0e2",
+   "latency_ms": 2468,
+   "model": "none",
+   "output_hash": "c4f601dced464633",
+   "specialist": "monitor"
+  }
+ ],
+ "pending_approval": null,
+ "invalidated_approvals": [],
+ "rejected_approvals": [],
+ "updated_at": "2026-12-06T17:58:34+00:00",
+ "created_at": "2026-12-06T17:58:34+00:00",
+ "project_path": "demo/project_alpha/project.json",
+ "backend": "sqlite",
+ "needs_human": true,
+ "reason": "trigger fired: p_on_time of ENERGIZE-H2 = 0 < 0.8 is true. Re-plan needs approval.",
+ "checks": [
+  {
+   "check": "trigger",
+   "detail": "p_on_time of ENERGIZE-H2 = 0 < 0.8: fired (re-evaluated by the runtime metric function)",
+   "passed": true
+  }
+ ],
+ "envelope": {
+  "analyzer": "monitor",
+  "assumptions": [
+   "modelled probabilities under the stated synthetic distributions"
+  ],
+  "checks": [
+   {
+    "check": "trigger",
+    "detail": "p_on_time of ENERGIZE-H2 = 0 < 0.8: fired (re-evaluated by the runtime metric function)",
+    "passed": true
+   }
+  ],
+  "confidence": 1.0,
+  "needs_human": true,
+  "optimality_scope": "",
+  "reason": "trigger fired: p_on_time of ENERGIZE-H2 = 0 < 0.8 is true. Re-plan needs approval.",
+  "result": {
+   "approval_note": "a trigger fired: the re-plan needs a new approval; approvals bound to another plan fingerprint are void",
+   "decision_day": 0,
+   "fired": true,
+   "job_store": "job-aeca57b967",
+   "metrics": {
+    "ENERGIZE-H2": {
+     "p_on_time": 0.0
+    }
+   },
+   "program": {
+    "compiler": "rules",
+    "confidence": 1.0,
+    "constraints": [
+     {
+      "metric": "p_on_time",
+      "milestone": "ENERGIZE-H2",
+      "op": "<",
+      "threshold": 0.8,
+      "type": "trigger"
+     }
+    ],
+    "job_id": "job-aeca57b967",
+    "objective": "monitor",
+    "raw_text": "Monitor the approved Hall 2 plan and alert me if P(on time) drops below 80%",
+    "sub_jobs": []
+   },
+   "replan": {
+    "cost_usd": 13000.0,
+    "lever_ids": [
+     "L-SWGR-CREW",
+     "L-SD-FAST",
+     "L-CS-FAST"
+    ],
+    "new_earliest_day": 95,
+    "plan_fingerprint": "a5977200a54372ebd378bf2ec649cc3f074445279c83d4b870cbebd331183ca1",
+    "plan_hash_kind": "cpath.runtime.approvals.plan_hash",
+    "reason": null,
+    "status": "optimal"
+   },
+   "triggers": [
+    {
+     "detail": "p_on_time of ENERGIZE-H2 = 0 < 0.8 is true",
+     "metric": "p_on_time",
+     "milestone": "ENERGIZE-H2",
+     "note": "modelled under the stated synthetic distributions (risk analyzer, no levers)",
+     "op": "<",
+     "status": "fired",
+     "threshold": 0.8,
+     "value": 0.0
+    }
+   ]
+  },
+  "run_id": "a09f426f9d28",
+  "sources": [],
+  "specialist_calls": [
+   {
+    "input_hash": "848056b9b882a0e2",
+    "latency_ms": 2468,
+    "model": "none",
+    "output_hash": "c4f601dced464633",
+    "specialist": "monitor"
+   }
+  ],
+  "usage": []
+ }
+}

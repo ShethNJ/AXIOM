@@ -1,0 +1,224 @@
+{
+ "job_id": "job-69929cac46",
+ "text": "Why is Hall 2 late?",
+ "objective": "diagnose_only",
+ "status": "done",
+ "step": 1,
+ "plan_hash": null,
+ "program": {
+  "job_id": "job-69929cac46",
+  "raw_text": "Why is Hall 2 late?",
+  "objective": "diagnose_only",
+  "constraints": [
+   {
+    "type": "scope",
+    "packages": [],
+    "halls": [
+     "Hall 2"
+    ]
+   }
+  ],
+  "confidence": 1.0,
+  "compiler": "rules",
+  "sub_jobs": []
+ },
+ "steps": [
+  {
+   "n": 1,
+   "step": 1,
+   "kind": "analyzed",
+   "detail": {
+    "analyzer": "diagnose",
+    "checks": [
+     {
+      "check": "certificate:infeasible:ENERGIZE-H2",
+      "detail": "13-edge cycle, total -7 < 0, tight; chain and 102 days re-derived",
+      "passed": true
+     },
+     {
+      "check": "certificate:min_relaxation:ENERGIZE-H2",
+      "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7",
+      "passed": true
+     },
+     {
+      "check": "certificate:min_relaxation:joint",
+      "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7",
+      "passed": true
+     },
+     {
+      "check": "certificate:infeasible:conflict1",
+      "detail": "13-edge cycle, total -7 < 0",
+      "passed": true
+     },
+     {
+      "check": "scope",
+      "detail": "scope halls=['Hall 2'] packages=[] all in project",
+      "passed": true
+     }
+    ],
+    "needs_human": false,
+    "reason": null,
+    "run_id": "becf52e10a4d"
+   }
+  }
+ ],
+ "specialist_calls": [],
+ "pending_approval": null,
+ "invalidated_approvals": [],
+ "rejected_approvals": [],
+ "updated_at": "2026-12-06T17:58:31+00:00",
+ "created_at": "2026-12-06T17:58:31+00:00",
+ "project_path": "demo/project_alpha/project.json",
+ "backend": "sqlite",
+ "needs_human": false,
+ "reason": null,
+ "checks": [
+  {
+   "check": "certificate:infeasible:ENERGIZE-H2",
+   "detail": "13-edge cycle, total -7 < 0, tight; chain and 102 days re-derived",
+   "passed": true
+  },
+  {
+   "check": "certificate:min_relaxation:ENERGIZE-H2",
+   "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7",
+   "passed": true
+  },
+  {
+   "check": "certificate:min_relaxation:joint",
+   "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7",
+   "passed": true
+  },
+  {
+   "check": "certificate:infeasible:conflict1",
+   "detail": "13-edge cycle, total -7 < 0",
+   "passed": true
+  },
+  {
+   "check": "scope",
+   "detail": "scope halls=['Hall 2'] packages=[] all in project",
+   "passed": true
+  }
+ ],
+ "envelope": {
+  "analyzer": "diagnose",
+  "assumptions": [
+   "deterministic nominal durations",
+   "float is relative to milestone required days; activities with no path to a milestone are unconstrained"
+  ],
+  "checks": [
+   {
+    "check": "certificate:infeasible:ENERGIZE-H2",
+    "detail": "13-edge cycle, total -7 < 0, tight; chain and 102 days re-derived",
+    "passed": true
+   },
+   {
+    "check": "certificate:min_relaxation:ENERGIZE-H2",
+    "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7",
+    "passed": true
+   },
+   {
+    "check": "certificate:min_relaxation:joint",
+    "detail": "relaxing by 6 leaves a cycle of weight -1 (infeasible); the schedule meets every deadline + 7: minimum relaxation = 7",
+    "passed": true
+   },
+   {
+    "check": "certificate:infeasible:conflict1",
+    "detail": "13-edge cycle, total -7 < 0",
+    "passed": true
+   },
+   {
+    "check": "scope",
+    "detail": "scope halls=['Hall 2'] packages=[] all in project",
+    "passed": true
+   }
+  ],
+  "confidence": 1.0,
+  "needs_human": false,
+  "optimality_scope": "",
+  "reason": null,
+  "result": {
+   "program": {
+    "compiler": "rules",
+    "confidence": 1.0,
+    "constraints": [
+     {
+      "halls": [
+       "Hall 2"
+      ],
+      "packages": [],
+      "type": "scope"
+     }
+    ],
+    "job_id": "job-69929cac46",
+    "objective": "diagnose_only",
+    "raw_text": "Why is Hall 2 late?",
+    "sub_jobs": []
+   }
+  },
+  "run_id": "becf52e10a4d",
+  "sources": [
+   {
+    "doc_id": "D-EOR-01",
+    "end": 464,
+    "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days",
+    "start": 402
+   },
+   {
+    "doc_id": "D-EOR-01",
+    "end": 834,
+    "quote": "no review can start before Monday 7 December 2026",
+    "start": 785
+   },
+   {
+    "doc_id": "D-SWGR-01",
+    "end": 520,
+    "quote": "starts only after we hold both the approved shop drawings and the approved breaker coordination study",
+    "start": 419
+   },
+   {
+    "doc_id": "D-SWGR-01",
+    "end": 414,
+    "quote": "Fabrication takes 8 weeks (56 calendar days)",
+    "start": 370
+   },
+   {
+    "doc_id": "D-SWGR-01",
+    "end": 602,
+    "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication",
+    "start": 525
+   },
+   {
+    "doc_id": "D-SWGR-01",
+    "end": 668,
+    "quote": "Road freight to site: 14 calendar days after a successful FAT",
+    "start": 607
+   },
+   {
+    "doc_id": "D-ELEC-01",
+    "end": 440,
+    "quote": "Each installation starts when its equipment is delivered to site.",
+    "start": 375
+   },
+   {
+    "doc_id": "D-ELEC-01",
+    "end": 504,
+    "quote": "Install and terminate the 480 V switchgear: 10 calendar days",
+    "start": 444
+   },
+   {
+    "doc_id": "D-ELEC-01",
+    "end": 963,
+    "quote": "It can start only when the switchgear, transformer, UPS, busway, cable tray, lighting, fire alarm, BMS integration and standby generator are all complete.",
+    "start": 809
+   },
+   {
+    "doc_id": "D-ELEC-01",
+    "end": 808,
+    "quote": "Hall 2 energization and commissioning takes 7 calendar days.",
+    "start": 748
+   }
+  ],
+  "specialist_calls": [],
+  "usage": []
+ }
+}
