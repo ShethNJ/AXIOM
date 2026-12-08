@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/input";
 import { ErrorState } from "@/components/states";
+import { C7Benchmark } from "./c7";
 import { Candidates } from "./candidates";
 import { HumanReview } from "./human";
 import { ExecutionTrace } from "./trace";
@@ -134,6 +135,9 @@ export default function MissionControl() {
         </Panel>
         <Panel title="Human review" detail="Clarifications and approvals bound to the current plan.">
           {mission ? <HumanReview key={mission.mission_id} mission={mission} apply={apply} /> : <Empty title="No approval or clarification requests">Review requests are created by the mission runtime.</Empty>}
+        </Panel>
+        <Panel title="C7 unseen-workflow benchmark" detail="60 sealed held-out simulated multi-day workflows, run once.">
+          <C7Benchmark />
         </Panel>
         {mission && <Panel title="Mission ledger" detail="Recorded use and modeled project spend.">
           <dl className="space-y-2 text-xs">

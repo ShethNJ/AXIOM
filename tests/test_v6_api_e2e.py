@@ -107,3 +107,47 @@ def test_specialists_endpoint_and_mcp_request_approval(client):
     out = mcp_server.mission_request_approval(v["mission_id"])
     assert out["needs_human"]
     assert all(a["status"] == "requested" for a in out["result"]["pending_approvals"])
+
+
+def test_verify_certificate_endpoint(client):
+    from cpath.v6 import conductor
+
+    v = client.post("/api/v6/missions", json={"objective": OBJECTIVE}).json()
+    mid = v["mission_id"]
+    v = client.post(f"/api/v6/missions/{mid}/run", json={}).json()
+    csrf = client.post("/api/session", json={"token": LOGIN}).json()["csrf"]
+    ap = _requested(v)
+    client.post(f"/api/v6/missions/{mid}/approvals/{ap['id']}", json={"plan_hash_prefix": ap["plan_hash"][:12]},
+                headers={"X-CSRF": csrf})
+    v = client.post(f"/api/v6/missions/{mid}/run", json={}).json()
+    cert = v["certificates"][0]
+    ok = client.post("/api/v6/verify_certificate", json={"mission_id": mid, "certificate": cert}).json()
+    assert ok["passed"], ok
+    bad = client.post("/api/v6/verify_certificate",
+                      json={"mission_id": mid, "certificate": {**cert, "expires_day": 999}}).json()
+    assert not bad["passed"] and "hash" in bad["detail"]
+    assert conductor.verify_certificate(mid, {"x": 1})["passed"] is False
+
+
+def test_judge_mode_event_payloads_as_the_frontend_sends_them(client):
+    """web/src/pages/mission/judge.tsx payload shapes, against the real conductor."""
+    v = client.post("/api/v6/missions", json={"objective": OBJECTIVE}).json()
+    mid = v["mission_id"]
+    client.post(f"/api/v6/missions/{mid}/run", json={})
+    events = [
+        {"kind": "supplier_delay", "payload": {"activity": "XFMR-FAB", "days": 30}},
+        {"kind": "tool_failed", "payload": {"tool": "planner", "error": "timeout", "times": 1}},
+        {"kind": "day_advanced", "payload": {"days": 2}},
+        {"kind": "question_answered", "payload": {"question_id": "Q-XFMR-WITNESS", "answer": 0}},
+        {"kind": "document_ingested", "payload": {"document": {
+            "doc_id": "judge-0b6f6c1e-6f1d-4f7e-9d43-1c1f7b0e2a11", "kind": "email", "sender": "pm@owner.example",
+            "sent_day": 0, "subject": "Update", "text": "The switchgear vendor confirms shipment as planned."}}},
+        {"kind": "restart", "payload": {}},
+    ]
+    for ev in events:
+        r = client.post(f"/api/v6/missions/{mid}/events", json=ev)
+        assert r.status_code == 200, (ev["kind"], r.text)
+        v = client.post(f"/api/v6/missions/{mid}/step").json()
+        assert v["status"] != "failed", (ev["kind"], v["reason"])
+    summaries = " | ".join(t["summary"] for t in v["trace"])
+    assert "restart #1" in summaries and "planner tool failed" in summaries

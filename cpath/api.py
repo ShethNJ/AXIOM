@@ -389,6 +389,11 @@ class MissionClarifyIn(BaseModel):
     answer: str = Field(min_length=1)
 
 
+class MissionVerifyIn(BaseModel):
+    mission_id: str
+    certificate: dict
+
+
 class MissionApproveIn(BaseModel):
     plan_hash_prefix: str = Field(pattern=r"^[0-9a-fA-F]{8,64}$")
 
@@ -834,6 +839,11 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
         if list_specialists is None:
             raise HTTPException(status_code=503, detail="mission service does not yet expose specialist stats")
         return _mission_call(list_specialists)
+
+    @app.post("/api/v6/verify_certificate")
+    def mission_verify_certificate(body: MissionVerifyIn) -> dict:
+        return _mission_call(missions.verify_certificate, _mission_call(mission_input.plain_id, body.mission_id),
+                             body.certificate)
 
     @app.get("/api/v6/decision/sweep")
     def mission_sweep(param_x: str, param_y: str, fixed: str = "{}", n: int = Query(default=21, ge=2, le=101)) -> dict:

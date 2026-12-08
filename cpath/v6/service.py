@@ -102,3 +102,10 @@ def request_approval(mission_id: str) -> MissionView:
     from cpath.v6 import conductor
 
     return conductor.request_approval(mission_id)
+
+
+def verify_certificate(mission_id: str, certificate: dict) -> dict:
+    """-> Verdict json {check, passed, detail}: hash, issuance by this mission, and the signed human approval."""
+    from cpath.v6 import conductor
+
+    return conductor.verify_certificate(mission_id, certificate)

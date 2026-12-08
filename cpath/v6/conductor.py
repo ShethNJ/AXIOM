@@ -938,3 +938,38 @@ def request_approval(mission_id: str) -> MissionView:
     """Idempotent: runs the loop until it blocks; an already-requested approval is shown, not re-requested. The
     loop can only *request* approvals; granting needs the verified human channel (`approve`)."""
     return run_until_blocked(mission_id)
+
+
+def verify_certificate(mission_id: str, certificate: dict) -> dict:
+    """Independent recheck of an action certificate shown in the UI -> Verdict json {check, passed, detail}.
+    Checks: content hash, that this mission issued exactly this certificate, and the human-signed approval it
+    cites (signature, consumed, bound to the same plan hash). Does not re-run the planner."""
+    from cpath.runtime.approvals import BoundApproval
+    from cpath.runtime.human import verify_bound_signature
+
+    with _LOCK:
+        m, _ = _load(mission_id)
+    try:
+        cert = ActionCertificate.model_validate(certificate)
+    except Exception:
+        return {"check": "action_certificate", "passed": False, "detail": "not a well-formed action certificate"}
+    fails = []
+    if cert.hash != canonical_hash(cert.model_dump(mode="json", exclude={"hash"})):
+        fails.append("hash differs from its content")
+    if not any(c.hash == cert.hash for c in m.certificates):
+        fails.append("this mission did not issue this certificate")
+    raw = m.bound_approvals.get(str(cert.authorization.get("approval_id", "")))
+    if cert.authorization.get("required"):
+        if raw is None:
+            fails.append("no human-signed approval on record")
+        else:
+            rec = BoundApproval.model_validate(raw)
+            if not verify_bound_signature(rec):
+                fails.append("approval signature invalid")
+            if rec.binding.plan_hash != cert.authorization.get("plan_hash"):
+                fails.append("approval was for a different plan")
+            if rec.status != "used":
+                fails.append(f"approval is {rec.status}, not consumed by this dispatch")
+    detail = "; ".join(fails) or (f"hash, issuance and human approval ({raw['channel']} channel, signed) verified"
+                                  if raw else "hash and issuance verified")
+    return {"check": "action_certificate", "passed": not fails, "detail": detail}

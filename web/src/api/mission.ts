@@ -129,12 +129,13 @@ export interface WorldGraph {
   edges: { from: string; to: string; kind: string }[];
 }
 export type MissionEvent =
-  | { kind: "supplier_delay"; payload: { activity_id: string; delay_days: number } }
+  | { kind: "supplier_delay"; payload: { activity: string; days: number } }
   | { kind: "document_ingested"; payload: { document: Document } }
   | { kind: "option_expired"; payload: { lever_id: string } }
-  | { kind: "tool_failed"; payload: { tool: string; error: string } }
+  | { kind: "tool_failed"; payload: { tool: string; error: string; times: number } }
   | { kind: "restart"; payload: Record<string, never> }
-  | { kind: "day_advanced"; payload: { day: number } };
+  | { kind: "day_advanced"; payload: { days: number } }
+  | { kind: "question_answered"; payload: { question_id: string; answer: number } };
 
 // The facade returns a dict for sweeps. Keep the wire adapter here until E publishes its response schema.
 export interface SweepCell {

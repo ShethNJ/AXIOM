@@ -23,6 +23,7 @@ const eventLabels: Record<MissionEvent["kind"], string> = {
   tool_failed: "Tool failure",
   restart: "Runtime restart",
   day_advanced: "Advance project day",
+  question_answered: "Question answered",
 };
 
 export function EventForm({ project, mission, pending, send }: {
@@ -38,6 +39,9 @@ export function EventForm({ project, mission, pending, send }: {
   const [sender, setSender] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState("0");
+  const targetQuestion = question || project?.questions[0]?.id || "";
   const targetActivity = activity || project?.activities[0]?.id || "";
   const targetLever = lever || project?.levers.find((l) => l.valid_until_day != null)?.id || "";
   function submit(e: FormEvent) {
@@ -45,19 +49,22 @@ export function EventForm({ project, mission, pending, send }: {
     if (pending) return;
     switch (kind) {
       case "supplier_delay":
-        if (targetActivity && Number.isInteger(Number(delay)) && Number(delay) > 0) send({ kind, payload: { activity_id: targetActivity, delay_days: Number(delay) } });
+        if (targetActivity && Number.isInteger(Number(delay)) && Number(delay) > 0) send({ kind, payload: { activity: targetActivity, days: Number(delay) } });
         break;
       case "option_expired":
         if (targetLever) send({ kind, payload: { lever_id: targetLever } });
         break;
       case "tool_failed":
-        if (tool.trim() && failure.trim()) send({ kind, payload: { tool: tool.trim(), error: failure.trim() } });
+        if (tool.trim() && failure.trim()) send({ kind, payload: { tool: tool.trim(), error: failure.trim(), times: 1 } });
         break;
       case "day_advanced":
-        if (day.trim() && Number.isInteger(Number(day)) && Number(day) > mission.day) send({ kind, payload: { day: Number(day) } });
+        if (day.trim() && Number.isInteger(Number(day)) && Number(day) > mission.day) send({ kind, payload: { days: Number(day) - mission.day } });
         break;
       case "restart":
         send({ kind, payload: {} });
+        break;
+      case "question_answered":
+        if (targetQuestion && Number.isInteger(Number(answer)) && Number(answer) >= 0) send({ kind, payload: { question_id: targetQuestion, answer: Number(answer) } });
         break;
       case "document_ingested":
         if (sender.trim() && subject.trim() && message.trim()) send({ kind, payload: { document: {
@@ -97,6 +104,15 @@ export function EventForm({ project, mission, pending, send }: {
       <label className="block space-y-1 text-xs font-medium">Subject<Input value={subject} onChange={(e) => setSubject(e.target.value)} required /></label>
       <label className="block space-y-1 text-xs font-medium">Evidence text<Textarea value={message} onChange={(e) => setMessage(e.target.value)} required rows={4} /></label>
       <p className="text-xs text-fg-muted">The runtime interprets this synthetic document as evidence for a new constraint or conflicting claim.</p>
+    </>}
+    {kind === "question_answered" && <>
+      <label className="block space-y-1 text-xs font-medium">Question
+        {project?.questions.length ? <select className={selectClass + " block w-full"} value={targetQuestion} onChange={(e) => setQuestion(e.target.value)} required>
+          {project.questions.map((q) => <option value={q.id} key={q.id}>{q.id} · {q.owner_role}</option>)}
+        </select> : <Input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Question ID" required />}
+      </label>
+      <label className="block space-y-1 text-xs font-medium">Answer (index of the reported outcome)<Input type="number" min={0} step={1} value={answer} onChange={(e) => setAnswer(e.target.value)} required /></label>
+      <p className="text-xs text-fg-muted">The runtime updates its belief with this answer (Bayes) and replans.</p>
     </>}
     {kind === "restart" && <p className="text-xs text-fg-muted">Ask the mission runtime to resume the persisted objective and audit trail.</p>}
     <Button type="submit" variant="accent" disabled={pending}>{pending ? "Submitting event" : "Inject event"}</Button>
