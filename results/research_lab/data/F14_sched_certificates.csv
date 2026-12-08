@@ -1,0 +1,385 @@
+figure_id,panel,series,x,metric,value,ci_lo,ci_hi,n,unit,split,ci_method,source_ids
+F14,A certificate JSPLib,Axiom,schedbench-60,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-60,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-66,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-66,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-130,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-130,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-149,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-149,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-168,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-168,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-213,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-213,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-224,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-224,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-231,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-231,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-249,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-249,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-349,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-349,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-381,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-381,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-396,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-396,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-421,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-421,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-429,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-429,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-464,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-464,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-333,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-333,makespan_over_bks,1.0177304964539007,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-55,bound_over_bks,0.9970260223048327,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-55,makespan_over_bks,1.0275092936802974,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-73,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-73,makespan_over_bks,1.0344202898550725,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-2,bound_over_bks,0.9660883280757098,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-2,makespan_over_bks,1.0118296529968454,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-49,bound_over_bks,0.9908536585365854,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-49,makespan_over_bks,1.041158536585366,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-70,bound_over_bks,0.9977715877437325,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-70,makespan_over_bks,1.0518105849582173,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-311,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-311,makespan_over_bks,1.0615471485036703,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-480,bound_over_bks,0.9943946188340808,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-480,makespan_over_bks,1.0818385650224216,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-12,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-12,makespan_over_bks,1.0877478945938603,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-300,bound_over_bks,0.902127659574468,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-300,makespan_over_bks,1.0093617021276595,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-235,bound_over_bks,0.9240972733971997,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-235,makespan_over_bks,1.0434782608695652,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-169,bound_over_bks,0.9110294117647059,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-169,makespan_over_bks,1.0323529411764707,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-180,bound_over_bks,0.9200896191187453,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-180,makespan_over_bks,1.0440627333831218,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-161,bound_over_bks,0.9521857923497268,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-161,makespan_over_bks,1.0792349726775956,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-295,bound_over_bks,0.9697130712008502,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-295,makespan_over_bks,1.0977683315621678,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-100,bound_over_bks,0.9136636636636637,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-100,makespan_over_bks,1.0533033033033032,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-200,bound_over_bks,0.9452762003097573,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-200,makespan_over_bks,1.096024780588539,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-145,bound_over_bks,0.8858344113842174,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-145,makespan_over_bks,1.0413971539456663,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-345,bound_over_bks,0.8290113452188006,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-345,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-302,bound_over_bks,0.8631221719457014,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-302,makespan_over_bks,1.0350678733031675,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-351,bound_over_bks,0.8288557213930349,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-351,makespan_over_bks,1.0059701492537314,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-378,bound_over_bks,0.8788575180564675,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-378,makespan_over_bks,1.072225869993434,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-386,bound_over_bks,0.9357142857142857,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-386,makespan_over_bks,1.131122448979592,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-42,bound_over_bks,0.9628933771723814,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-42,makespan_over_bks,1.1754344762799436,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-10,bound_over_bks,0.8383838383838383,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-10,makespan_over_bks,1.0606060606060606,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-473,bound_over_bks,0.8971218616044091,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-473,makespan_over_bks,1.1246172688303735,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-268,bound_over_bks,0.9061410565835345,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-268,makespan_over_bks,1.1386430678466077,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-460,bound_over_bks,0.9946164199192463,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-460,makespan_over_bks,1.2516823687752354,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-258,bound_over_bks,0.8510532837670384,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-258,makespan_over_bks,1.120446096654275,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-211,bound_over_bks,0.9452505320177984,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-211,makespan_over_bks,1.257883536467402,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-57,bound_over_bks,0.9359236537150648,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-57,makespan_over_bks,1.2586912065439673,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-356,bound_over_bks,0.9700030147723847,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-356,makespan_over_bks,1.3124811576725957,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-440,bound_over_bks,0.9672425032594524,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-440,makespan_over_bks,1.311277705345502,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-69,bound_over_bks,0.9114391143911439,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-69,makespan_over_bks,1.2726286086390275,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-167,bound_over_bks,0.9507929450125981,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-167,makespan_over_bks,1.3130280124499778,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-468,bound_over_bks,0.9635825314581792,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate JSPLib,Axiom,schedbench-468,makespan_over_bks,1.340340488527017,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-28,bound_over_bks,0.821917808219178,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-28,makespan_over_bks,0.821917808219178,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-417,bound_over_bks,0.9183673469387755,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-417,makespan_over_bks,0.9183673469387755,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-330,bound_over_bks,0.9295774647887324,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-330,makespan_over_bks,0.9295774647887324,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-127,bound_over_bks,0.9814814814814815,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-127,makespan_over_bks,0.9814814814814815,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-430,bound_over_bks,0.9855072463768116,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-430,makespan_over_bks,0.9855072463768116,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-24,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-24,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-41,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-41,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-51,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-51,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-52,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-52,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-84,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-84,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-92,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-92,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-131,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-131,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-135,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-135,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-155,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-155,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-165,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-165,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-166,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-166,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-174,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-174,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-181,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-181,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-229,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-229,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-250,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-250,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-259,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-259,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-285,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-285,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-301,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-301,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-306,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-306,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-335,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-335,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-343,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-343,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-382,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-382,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-433,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-433,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-434,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-434,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-436,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-436,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-444,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-444,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-448,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-448,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-452,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-452,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-471,bound_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-471,makespan_over_bks,1.0,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-114,bound_over_bks,0.9772727272727273,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-114,makespan_over_bks,1.0227272727272727,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-411,bound_over_bks,0.9886363636363636,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-411,makespan_over_bks,1.0340909090909092,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-172,bound_over_bks,0.967032967032967,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-172,makespan_over_bks,1.032967032967033,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-404,bound_over_bks,0.9642857142857143,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-404,makespan_over_bks,1.0357142857142858,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-370,bound_over_bks,0.9666666666666667,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-370,makespan_over_bks,1.0416666666666667,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-318,bound_over_bks,0.9150943396226415,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-318,makespan_over_bks,1.009433962264151,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-98,bound_over_bks,0.96,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-98,makespan_over_bks,1.064,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-102,bound_over_bks,0.9709302325581395,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-102,makespan_over_bks,1.0930232558139534,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-403,bound_over_bks,0.9302325581395349,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-403,makespan_over_bks,1.054263565891473,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-31,bound_over_bks,0.9117647058823529,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-31,makespan_over_bks,1.0490196078431373,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-58,bound_over_bks,0.9444444444444444,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-58,makespan_over_bks,1.0864197530864197,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-447,bound_over_bks,0.9117647058823529,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-447,makespan_over_bks,1.1127450980392157,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-88,bound_over_bks,0.9227467811158798,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-88,makespan_over_bks,1.1244635193133048,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-275,bound_over_bks,0.9,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-275,makespan_over_bks,1.1111111111111112,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-327,bound_over_bks,0.8978102189781022,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,A certificate RCPSP-SM,Axiom,schedbench-327,makespan_over_bks,1.1167883211678833,,,1,ratio to BKS,held-out,,results/public;results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,B proved-optimal share,Axiom JSPLib,heldout,proved_optimal_share,0.29411764705882354,0.1870872642013547,0.4299907557568642,51,share of items,held-out,Wilson score 95% (z=1.959963984540054),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,B proved-optimal share,Axiom JSPLib,diagnostic,proved_optimal_share,0.275,0.16108016247667337,0.42834955806210573,40,share of items,diagnostic (items exposed during development),Wilson score 95% (z=1.959963984540054),results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,B proved-optimal share,Axiom RCPSP-SM,heldout,proved_optimal_share,0.6938775510204082,0.5547210644108935,0.8048450873199342,49,share of items,held-out,Wilson score 95% (z=1.959963984540054),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,B proved-optimal share,Axiom RCPSP-SM,diagnostic,proved_optimal_share,0.775,0.6249690325768998,0.8768390867645927,40,share of items,diagnostic (items exposed during development),Wilson score 95% (z=1.959963984540054),results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-2,gap_proven,0.045207,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-10,gap_proven,0.209524,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-12,gap_proven,0.080669,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-42,gap_proven,0.180819,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-49,gap_proven,0.048316,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-55,gap_proven,0.029667,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-57,gap_proven,0.256431,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-60,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-66,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-69,gap_proven,0.283814,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-70,gap_proven,0.051377,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-73,gap_proven,0.033275,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-100,gap_proven,0.132573,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-130,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-145,gap_proven,0.149379,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-149,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-161,gap_proven,0.117722,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-167,gap_proven,0.275878,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-168,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-169,gap_proven,0.117521,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-180,gap_proven,0.118741,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-200,gap_proven,0.137541,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-211,gap_proven,0.248539,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-213,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-224,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-231,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-235,gap_proven,0.114407,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-249,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-258,gap_proven,0.240434,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-268,gap_proven,0.204192,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-295,gap_proven,0.116651,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-300,gap_proven,0.106239,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-302,gap_proven,0.16612,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-311,gap_proven,0.057979,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-333,gap_proven,0.017422,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-345,gap_proven,0.170989,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-349,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-351,gap_proven,0.176063,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-356,gap_proven,0.260939,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-378,gap_proven,0.180343,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-381,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-386,gap_proven,0.172756,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-396,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-421,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-429,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-440,gap_proven,0.262366,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-460,gap_proven,0.205376,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-464,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-468,gap_proven,0.281091,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-473,gap_proven,0.202287,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-480,gap_proven,0.080829,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-85,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-93,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-133,gap_proven,0.122102,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-139,gap_proven,0.161392,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-173,gap_proven,0.16171,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-178,gap_proven,0.125972,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-252,gap_proven,0.162528,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-293,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-316,gap_proven,0.087672,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-350,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-364,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-400,gap_proven,0.18675,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-550,gap_proven,0.074878,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-561,gap_proven,0.096367,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-590,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-598,gap_proven,0.049387,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-619,gap_proven,0.062699,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-662,gap_proven,0.033646,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-676,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-701,gap_proven,0.292478,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-710,gap_proven,0.181039,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-719,gap_proven,0.139665,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-764,gap_proven,0.159915,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-784,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-822,gap_proven,0.095829,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-852,gap_proven,0.127675,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-872,gap_proven,0.086922,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-906,gap_proven,0.057432,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-923,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-949,gap_proven,0.021635,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-955,gap_proven,0.290307,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-1006,gap_proven,0.034149,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-1013,gap_proven,0.170557,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-1026,gap_proven,0.218049,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-1032,gap_proven,0.075949,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-1076,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-1081,gap_proven,0.07244,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-1083,gap_proven,0.25471,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-1086,gap_proven,0.155587,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom JSPLib,schedbench-1109,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-24,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-28,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-31,gap_proven,0.130841,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-41,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-51,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-52,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-58,gap_proven,0.130682,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-84,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-88,gap_proven,0.179389,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-92,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-98,gap_proven,0.097744,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-102,gap_proven,0.111702,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-114,gap_proven,0.044444,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-127,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-131,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-135,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-155,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-165,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-166,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-172,gap_proven,0.06383,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-174,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-181,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-229,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-250,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-259,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-275,gap_proven,0.19,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-285,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-301,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-306,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-318,gap_proven,0.093458,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-327,gap_proven,0.196078,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-330,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-335,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-343,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-370,gap_proven,0.072,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-382,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-403,gap_proven,0.117647,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-404,gap_proven,0.068966,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-411,gap_proven,0.043956,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-417,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-430,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-433,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-434,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-436,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-444,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-447,gap_proven,0.180617,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-448,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-452,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-471,gap_proven,0.0,,,1,fraction of makespan,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-59,gap_proven,0.108696,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-107,gap_proven,0.141631,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-138,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-151,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-152,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-238,gap_proven,0.090909,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-244,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-331,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-352,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-388,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-398,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-428,gap_proven,0.152672,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-450,gap_proven,0.156398,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-454,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-466,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-488,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-525,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-528,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-568,gap_proven,0.086207,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-589,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-611,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-637,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-694,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-703,gap_proven,0.055556,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-716,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-756,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-761,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-801,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-821,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-830,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-857,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-884,gap_proven,0.214876,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-896,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-904,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-938,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-1002,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-1024,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-1050,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-1082,gap_proven,0.0,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F14,C proved gap ECDF,Axiom RCPSP-SM,schedbench-1092,gap_proven,0.065934,,,1,fraction of makespan,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl

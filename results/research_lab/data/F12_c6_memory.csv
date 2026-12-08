@@ -1,0 +1,229 @@
+figure_id,panel,series,x,metric,value,ci_lo,ci_hi,n,unit,split,ci_method,source_ids
+F12,A accuracy,Axiom,held-out,fully_correct_share,1.0,0.9630065017930143,1.0,100,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Ablation: no persistent memory,held-out,fully_correct_share,1.0,0.9630065017930143,1.0,100,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Reference policy,held-out,fully_correct_share,1.0,0.9630065017930143,1.0,100,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Oracle,held-out,fully_correct_share,1.0,0.9630065017930143,1.0,100,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Axiom,"held-out, superseded gold (cib-gen-0.2)",fully_correct_share,0.99,0.9455138038212946,0.9982325679358593,100,share of items,"held-out, superseded gold (cib-gen-0.2)",Wilson score 95% (z=1.959963984540054),20261206T172051Z-cib-c6-heldout-run-f473ba
+F12,A accuracy,Axiom,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170838Z-cib-c6-dev-run-42c8d5
+F12,A accuracy,Ablation: no persistent memory,"held-out, superseded gold (cib-gen-0.2)",fully_correct_share,0.99,0.9455138038212946,0.9982325679358593,100,share of items,"held-out, superseded gold (cib-gen-0.2)",Wilson score 95% (z=1.959963984540054),20261206T171903Z-cib-c6-heldout-run-8d0a47
+F12,A accuracy,Ablation: no persistent memory,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170838Z-cib-c6-dev-run-42c8d5
+F12,A accuracy,Claude Haiku 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Claude Opus 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Gemini frontier (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Gemini light (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,GPT frontier (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,GPT light (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Axiom vs no persistent memory,fully correct,mcnemar_b,0,,,100,items,held-out,exact two-sided McNemar (binomial on discordant pairs),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Axiom vs no persistent memory,fully correct,mcnemar_c,0,,,100,items,held-out,exact two-sided McNemar (binomial on discordant pairs),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,A accuracy,Axiom vs no persistent memory,fully correct,mcnemar_p,1.0,,,100,p-value,held-out,exact two-sided McNemar (binomial on discordant pairs),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0000,latency_s,1.79,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0001,latency_s,2.992,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0002,latency_s,1.892,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0003,latency_s,3.25,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0004,latency_s,3.538,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0005,latency_s,3.682,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0006,latency_s,4.096,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0007,latency_s,1.626,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0008,latency_s,2.369,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0009,latency_s,1.723,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0010,latency_s,2.276,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0011,latency_s,2.106,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0012,latency_s,1.24,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0013,latency_s,2.299,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0014,latency_s,3.173,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0015,latency_s,3.617,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0016,latency_s,2.593,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0017,latency_s,5.61,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0018,latency_s,2.749,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0019,latency_s,2.767,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0020,latency_s,3.889,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0021,latency_s,2.98,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0022,latency_s,3.12,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0023,latency_s,2.892,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0024,latency_s,3.564,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0025,latency_s,3.62,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0026,latency_s,2.056,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0027,latency_s,2.431,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0028,latency_s,2.586,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0029,latency_s,4.538,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0030,latency_s,2.387,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0031,latency_s,3.784,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0032,latency_s,2.744,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0033,latency_s,4.811,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0034,latency_s,3.374,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0035,latency_s,3.089,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0036,latency_s,4.724,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0037,latency_s,3.026,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0038,latency_s,3.054,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0039,latency_s,4.339,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0040,latency_s,2.193,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0041,latency_s,4.165,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0042,latency_s,4.04,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0043,latency_s,3.231,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0044,latency_s,3.602,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0045,latency_s,3.588,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0046,latency_s,2.162,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0047,latency_s,3.167,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0048,latency_s,2.376,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0049,latency_s,2.048,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0050,latency_s,2.923,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0051,latency_s,2.662,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0052,latency_s,2.325,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0053,latency_s,4.182,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0054,latency_s,2.204,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0055,latency_s,2.287,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0056,latency_s,4.931,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0057,latency_s,2.435,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0058,latency_s,2.31,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0059,latency_s,2.724,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0060,latency_s,1.73,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0061,latency_s,1.655,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0062,latency_s,1.181,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0063,latency_s,2.51,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0064,latency_s,2.29,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0065,latency_s,2.369,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0066,latency_s,1.51,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0067,latency_s,2.173,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0068,latency_s,2.251,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0069,latency_s,1.972,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0070,latency_s,2.289,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0071,latency_s,1.531,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0072,latency_s,1.574,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0073,latency_s,2.139,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0074,latency_s,2.244,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0075,latency_s,3.063,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0076,latency_s,2.078,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0077,latency_s,1.417,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0078,latency_s,2.996,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0079,latency_s,1.334,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0080,latency_s,3.038,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0081,latency_s,1.797,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0082,latency_s,2.791,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0083,latency_s,2.647,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0084,latency_s,1.835,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0085,latency_s,2.625,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0086,latency_s,1.29,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0087,latency_s,1.739,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0088,latency_s,3.361,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0089,latency_s,1.376,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0090,latency_s,1.905,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0091,latency_s,2.806,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0092,latency_s,2.011,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0093,latency_s,3.756,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0094,latency_s,3.967,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0095,latency_s,2.327,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0096,latency_s,4.333,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0097,latency_s,3.267,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0098,latency_s,3.311,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,c6-heldout-0099,latency_s,3.386,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,mean,mean_latency_s,2.7582500000000003,2.5820725,2.9425737499999998,100,s per item,held-out,"cluster bootstrap 95% by source_instance, B=10000, seed 20261208, percentile",20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Axiom,median,median_latency_s,2.636,,,100,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0000,latency_s,7.907,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0001,latency_s,13.008,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0002,latency_s,8.242,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0003,latency_s,11.018,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0004,latency_s,13.287,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0005,latency_s,18.752,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0006,latency_s,14.711,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0007,latency_s,6.649,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0008,latency_s,10.13,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0009,latency_s,6.764,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0010,latency_s,13.195,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0011,latency_s,11.012,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0012,latency_s,7.229,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0013,latency_s,8.971,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0014,latency_s,11.848,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0015,latency_s,13.17,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0016,latency_s,12.431,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0017,latency_s,9.922,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0018,latency_s,8.724,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0019,latency_s,8.544,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0020,latency_s,19.523,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0021,latency_s,16.492,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0022,latency_s,13.449,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0023,latency_s,17.439,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0024,latency_s,14.056,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0025,latency_s,13.829,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0026,latency_s,10.403,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0027,latency_s,11.783,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0028,latency_s,8.159,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0029,latency_s,11.476,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0030,latency_s,9.279,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0031,latency_s,7.724,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0032,latency_s,9.77,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0033,latency_s,10.498,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0034,latency_s,5.491,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0035,latency_s,6.982,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0036,latency_s,14.42,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0037,latency_s,8.642,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0038,latency_s,11.747,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0039,latency_s,13.435,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0040,latency_s,10.406,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0041,latency_s,15.981,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0042,latency_s,17.493,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0043,latency_s,11.317,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0044,latency_s,23.556,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0045,latency_s,17.925,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0046,latency_s,10.662,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0047,latency_s,18.617,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0048,latency_s,15.695,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0049,latency_s,9.558,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0050,latency_s,13.132,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0051,latency_s,16.83,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0052,latency_s,9.029,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0053,latency_s,14.962,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0054,latency_s,12.39,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0055,latency_s,9.089,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0056,latency_s,14.197,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0057,latency_s,9.027,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0058,latency_s,13.734,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0059,latency_s,14.675,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0060,latency_s,15.454,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0061,latency_s,9.525,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0062,latency_s,8.315,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0063,latency_s,13.814,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0064,latency_s,16.534,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0065,latency_s,9.027,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0066,latency_s,8.683,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0067,latency_s,13.972,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0068,latency_s,9.988,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0069,latency_s,8.349,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0070,latency_s,8.794,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0071,latency_s,15.446,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0072,latency_s,7.871,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0073,latency_s,8.855,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0074,latency_s,11.254,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0075,latency_s,11.648,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0076,latency_s,15.645,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0077,latency_s,5.938,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0078,latency_s,12.571,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0079,latency_s,8.168,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0080,latency_s,15.511,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0081,latency_s,7.601,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0082,latency_s,19.77,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0083,latency_s,20.308,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0084,latency_s,15.96,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0085,latency_s,17.386,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0086,latency_s,15.218,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0087,latency_s,21.29,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0088,latency_s,26.813,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0089,latency_s,9.126,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0090,latency_s,17.067,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0091,latency_s,15.765,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0092,latency_s,11.169,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0093,latency_s,9.137,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0094,latency_s,18.443,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0095,latency_s,11.594,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0096,latency_s,32.377,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0097,latency_s,20.199,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0098,latency_s,18.157,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,c6-heldout-0099,latency_s,21.986,,,1,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,mean,mean_latency_s,12.931140000000001,12.0437555,13.851488000000002,100,s per item,held-out,"cluster bootstrap 95% by source_instance, B=10000, seed 20261208, percentile",20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,Ablation: no persistent memory,median,median_latency_s,12.119,,,100,s per item,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,B latency,no persistent memory − Axiom,mean,mean_latency_diff_s,10.17289,9.33479825,11.056952250000002,100,s per item,held-out,"paired cluster bootstrap 95% by source_instance (A-B per item), B=10000, seed 20261208, percentile",20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,C execution errors,Axiom,duplicates,total_duplicates,0.0,,,100,count over items,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,C execution errors,Axiom,unexpected sends,total_unexpected_sends,0.0,,,100,count over items,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,C execution errors,Axiom,missed sends,total_missed_sends,0.0,,,100,count over items,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,C execution errors,Ablation: no persistent memory,duplicates,total_duplicates,0.0,,,100,count over items,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,C execution errors,Ablation: no persistent memory,unexpected sends,total_unexpected_sends,0.0,,,100,count over items,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F12,C execution errors,Ablation: no persistent memory,missed sends,total_missed_sends,0.0,,,100,count over items,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5

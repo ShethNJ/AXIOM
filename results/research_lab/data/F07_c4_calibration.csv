@@ -1,0 +1,521 @@
+figure_id,panel,series,x,metric,value,ci_lo,ci_hi,n,unit,split,ci_method,source_ids
+F07,A claimed vs exact,Axiom,c4-heldout-0001,claimed_p,0.9372,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0001,exact_p,0.9355406,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0002,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0002,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0003,claimed_p,0.9174,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0003,exact_p,0.9152496,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0004,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0004,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0005,claimed_p,0.9824,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0005,exact_p,0.98056,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0006,claimed_p,0.8557,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0006,exact_p,0.85558396,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0007,claimed_p,0.9546,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0007,exact_p,0.953356,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0008,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0008,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0009,claimed_p,0.9693,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0009,exact_p,0.9687150560000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0014,claimed_p,0.8383,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0014,exact_p,0.8356424,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0015,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0015,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0016,claimed_p,0.9471,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0016,exact_p,0.9490645503999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0017,claimed_p,0.8822,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0017,exact_p,0.8770132815999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0019,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0019,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0020,claimed_p,0.9912,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0020,exact_p,0.99090784,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0021,claimed_p,0.881,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0021,exact_p,0.883372672,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0022,claimed_p,0.935,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0022,exact_p,0.935712,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0024,claimed_p,0.9729,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0024,exact_p,0.9734280000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0025,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0025,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0026,claimed_p,0.8358,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0026,exact_p,0.8382285504,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0027,claimed_p,0.9202,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0027,exact_p,0.91527944528,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0029,claimed_p,0.9936,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0029,exact_p,0.993728,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0030,claimed_p,0.9501,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0030,exact_p,0.95043,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0031,claimed_p,0.9786,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0031,exact_p,0.978496,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0033,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0033,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0034,claimed_p,0.8648,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0034,exact_p,0.8727180400000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0035,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0035,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0036,claimed_p,0.8771,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0036,exact_p,0.88,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0037,claimed_p,0.9557,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0037,exact_p,0.9541024,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0039,claimed_p,0.9208,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0039,exact_p,0.9250500800000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0042,claimed_p,0.9737,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0042,exact_p,0.9683991999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0043,claimed_p,0.8133,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0043,exact_p,0.8111,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0044,claimed_p,0.9807,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0044,exact_p,0.9815295759999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0046,claimed_p,0.941,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0046,exact_p,0.9381474784,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0047,claimed_p,0.9173,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0047,exact_p,0.92,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0048,claimed_p,0.9784,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0048,exact_p,0.9777862,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0049,claimed_p,0.9612,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0049,exact_p,0.96080896,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0050,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0050,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0051,claimed_p,0.9476,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0051,exact_p,0.9466143040000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0052,claimed_p,0.9785,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0052,exact_p,0.9769,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0055,claimed_p,0.9722,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0055,exact_p,0.9744999999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0056,claimed_p,0.9767,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0056,exact_p,0.97540768,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0057,claimed_p,0.9097,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0057,exact_p,0.909571,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0058,claimed_p,0.9792,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0058,exact_p,0.9783779125000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0059,claimed_p,0.9834,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0059,exact_p,0.983396,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0060,claimed_p,0.9215,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0060,exact_p,0.9212800000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0061,claimed_p,0.8552,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0061,exact_p,0.8582500000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0065,claimed_p,0.9807,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0065,exact_p,0.9803440000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0066,claimed_p,0.9235,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0066,exact_p,0.9241800000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0067,claimed_p,0.8319,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0067,exact_p,0.82878,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0068,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0068,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0072,claimed_p,0.9286,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0072,exact_p,0.926644999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0073,claimed_p,0.9762,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0073,exact_p,0.974,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0074,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0074,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0075,claimed_p,0.8233,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0075,exact_p,0.8221121862,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0076,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0076,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0077,claimed_p,0.9947,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0077,exact_p,0.9943552,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0079,claimed_p,0.9564,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0079,exact_p,0.9555161,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0080,claimed_p,0.84,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0080,exact_p,0.8357,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0082,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0082,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0083,claimed_p,0.9432,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0083,exact_p,0.9398342799999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0084,claimed_p,0.9106,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0084,exact_p,0.9098999999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0085,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0085,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0086,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0086,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0088,claimed_p,0.933,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0088,exact_p,0.932955,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0090,claimed_p,0.8987,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0090,exact_p,0.8919999999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0091,claimed_p,0.9184,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0091,exact_p,0.920008,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0093,claimed_p,0.9918,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0093,exact_p,0.9904528,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0094,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0094,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0098,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0098,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0099,claimed_p,0.8742,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0099,exact_p,0.8745503616000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0100,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0100,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0101,claimed_p,0.9526,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0101,exact_p,0.9529550484000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0102,claimed_p,0.9865,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0102,exact_p,0.986125,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0103,claimed_p,0.8862,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0103,exact_p,0.8847550000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0105,claimed_p,0.995,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0105,exact_p,0.99565,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0106,claimed_p,0.9704,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0106,exact_p,0.9691708800000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0107,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0107,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0108,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0108,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0109,claimed_p,0.8305,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0109,exact_p,0.832672,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0112,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0112,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0113,claimed_p,0.9427,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0113,exact_p,0.9421999999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0115,claimed_p,0.9595,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0115,exact_p,0.9616,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0118,claimed_p,0.9847,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0118,exact_p,0.9847,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0120,claimed_p,0.9018,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0120,exact_p,0.90091648,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0121,claimed_p,0.9113,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0121,exact_p,0.91231072,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0122,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0122,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0124,claimed_p,0.8266,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0124,exact_p,0.82424,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0125,claimed_p,0.9116,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0125,exact_p,0.910112,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0127,claimed_p,0.9874,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0127,exact_p,0.987712,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0130,claimed_p,0.9495,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0130,exact_p,0.9479859199999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0132,claimed_p,0.8505,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0132,exact_p,0.8527632399999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0134,claimed_p,0.9758,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0134,exact_p,0.974103,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0137,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0137,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0138,claimed_p,0.9657,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0138,exact_p,0.9672505000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0141,claimed_p,0.8091,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0141,exact_p,0.8050257120000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0142,claimed_p,0.8438,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0142,exact_p,0.8460991200000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0143,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0143,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0144,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0144,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0146,claimed_p,0.82,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0146,exact_p,0.8181474700000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0147,claimed_p,0.9646,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0147,exact_p,0.9652240000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0149,claimed_p,0.9247,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,Axiom,c4-heldout-0149,exact_p,0.9259310432000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,Axiom,"[0.8,0.9)",bin_mean_claimed_p,0.8494380952380954,,,21,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,Axiom,"[0.8,0.9)",bin_observed_on_time_share,0.9047619047619048,0.7108586092608176,0.9734812325619255,21,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,Axiom,"[0.9,1.0]",bin_mean_claimed_p,0.9689888888888889,,,81,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,Axiom,"[0.9,1.0]",bin_observed_on_time_share,0.9753086419753086,0.9143727407780347,0.9932024125763359,81,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171056Z-cib-c4-heldout-run-92554c
+F07,scores,Axiom,accepted plans,brier_claimed_vs_realised,0.036411325588235295,,,102,Brier score,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,scores,Axiom,accepted plans,mae_claimed_vs_exact,0.001297119186470595,,,102,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0000,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0000,exact_p,0.177326976,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0001,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0001,exact_p,0.5236074000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0002,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0002,exact_p,0.910738,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0003,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0003,exact_p,0.9152496,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0004,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0004,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0005,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0005,exact_p,0.7888712000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0006,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0006,exact_p,0.607919225,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0007,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0007,exact_p,0.7541439999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0008,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0008,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0009,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0009,exact_p,0.643859584,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0010,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0010,exact_p,0.0727818,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0011,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0011,exact_p,0.7462,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0012,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0012,exact_p,0.36302799999999996,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0013,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0013,exact_p,0.10332690163199999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0014,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0014,exact_p,0.3277288,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0015,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0015,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0016,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0016,exact_p,0.7342429696,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0017,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0017,exact_p,0.5816184496,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0018,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0018,exact_p,0.22609272000000002,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0019,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0019,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0020,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0020,exact_p,0.31025436,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0021,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0021,exact_p,0.1959936,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0022,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0022,exact_p,0.44308800000000004,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0023,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0023,exact_p,0.24636980839999997,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0024,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0024,exact_p,0.863808,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0025,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0025,exact_p,0.5800000000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0026,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0026,exact_p,0.23352136319999997,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0027,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0027,exact_p,0.21836303999999998,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0028,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0028,exact_p,0.8879,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0029,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0029,exact_p,0.63,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0030,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0030,exact_p,0.33274499999999996,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0031,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0031,exact_p,0.263296,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0032,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0032,exact_p,0.132825,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0033,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0033,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0034,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0034,exact_p,0.17408424,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0035,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0035,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0036,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0036,exact_p,0.68,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0037,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0037,exact_p,0.9541024,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0038,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0038,exact_p,0.31741912,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0039,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0039,exact_p,0.9250500800000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0040,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0040,exact_p,0.1803829248,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0041,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0041,exact_p,0.552691936,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0042,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0042,exact_p,0.4151707999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0043,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0043,exact_p,0.6763800000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0044,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0044,exact_p,0.8843092159999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0045,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0045,exact_p,0.4653788,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0046,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0046,exact_p,0.9381474784,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0047,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0047,exact_p,0.92,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0048,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0048,exact_p,0.43823750000000006,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0049,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0049,exact_p,0.8577510400000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0050,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0050,exact_p,0.771412,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0051,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0051,exact_p,0.19985472,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0052,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0052,exact_p,0.9769,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0053,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0053,exact_p,0.32284261000000003,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0054,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0054,exact_p,0.13104000000000002,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0055,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0055,exact_p,0.4545199999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0056,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0056,exact_p,0.8886291199999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0057,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0057,exact_p,0.82585,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0058,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0058,exact_p,0.3185,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0059,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0059,exact_p,0.306504,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0060,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0060,exact_p,0.587408,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0061,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0061,exact_p,0.8582500000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0062,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0062,exact_p,0.26488000000000006,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0063,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0063,exact_p,0.186592,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0064,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0064,exact_p,0.25047,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0065,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0065,exact_p,0.9356000000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0066,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0066,exact_p,0.4491396000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0067,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0067,exact_p,0.5255719999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0068,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0068,exact_p,0.8918999999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0069,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0069,exact_p,0.5800000000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0070,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0070,exact_p,0.40800000000000003,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0071,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0071,exact_p,0.17890733000000003,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0072,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0072,exact_p,0.5805438555,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0073,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0073,exact_p,0.82112,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0074,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0074,exact_p,0.57414,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0075,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0075,exact_p,0.42657215039999996,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0076,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0076,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0077,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0077,exact_p,0.26434079999999993,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0078,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0078,exact_p,0.30079999999999996,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0079,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0079,exact_p,0.8833542499999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0080,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0080,exact_p,0.31963008,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0081,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0081,exact_p,0.34747056000000004,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0082,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0082,exact_p,0.739280592,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0083,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0083,exact_p,0.63716144,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0084,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0084,exact_p,0.765145,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0085,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0085,exact_p,0.7229664800000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0086,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0086,exact_p,0.7825859600000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0087,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0087,exact_p,0.12022668000000003,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0088,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0088,exact_p,0.653645,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0089,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0089,exact_p,0.30577602276,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0090,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0090,exact_p,0.584905,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0091,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0091,exact_p,0.920008,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0092,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0092,exact_p,0.47526635520000005,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0093,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0093,exact_p,0.09088716000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0094,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0094,exact_p,0.9064000000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0095,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0095,exact_p,0.418283082,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0096,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0096,exact_p,0.20465125401599998,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0097,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0097,exact_p,0.7501698086999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0098,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0098,exact_p,0.38386600000000004,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0099,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0099,exact_p,0.5390125536000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0100,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0100,exact_p,0.61504768,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0101,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0101,exact_p,0.8436959224000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0102,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0102,exact_p,0.401625,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0103,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0103,exact_p,0.6335200000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0104,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0104,exact_p,0.15286500000000003,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0105,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0105,exact_p,0.31513019999999997,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0106,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0106,exact_p,0.83916844,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0107,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0107,exact_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0108,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0108,exact_p,0.871414,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0109,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0109,exact_p,0.5028864000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0110,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0110,exact_p,0.302161,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0111,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0111,exact_p,0.27108835727999997,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0112,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0112,exact_p,0.65,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0113,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0113,exact_p,0.9421999999999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0114,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0114,exact_p,0.103827612,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0115,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0115,exact_p,0.53616,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0116,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0116,exact_p,0.4238612,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0117,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0117,exact_p,0.08167644288,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0118,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0118,exact_p,0.9847,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0119,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0119,exact_p,0.20337408,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0120,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0120,exact_p,0.90091648,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0121,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0121,exact_p,0.35298144000000004,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0122,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0122,exact_p,0.43,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0123,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0123,exact_p,0.350036756212,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0124,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0124,exact_p,0.82424,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0125,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0125,exact_p,0.6868,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0126,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0126,exact_p,0.2652,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0127,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0127,exact_p,0.8583168000000001,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0128,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0128,exact_p,0.2288928576,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0129,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0129,exact_p,0.4489885,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0130,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0130,exact_p,0.78936032,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0131,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0131,exact_p,0.24960000000000002,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0132,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0132,exact_p,0.199365288,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0133,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0133,exact_p,0.17892072,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0134,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0134,exact_p,0.974103,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0135,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0135,exact_p,0.25469600000000003,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0136,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0136,exact_p,0.22368045600000003,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0137,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0137,exact_p,0.41000000000000003,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0138,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0138,exact_p,0.7661955,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0139,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0139,exact_p,0.1546452,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0140,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0140,exact_p,0.21346370112000002,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0141,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0141,exact_p,0.49470866726400003,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0142,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0142,exact_p,0.6362728799999999,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0143,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0143,exact_p,0.65014,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0144,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0144,exact_p,0.5940416,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0145,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0145,exact_p,0.3680556,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0146,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0146,exact_p,0.7464193,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0147,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0147,exact_p,0.54,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0148,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0148,exact_p,0.43825944,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0149,claimed_p,1.0,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,A claimed vs exact,v3 (no stochastic layer),c4-heldout-0149,exact_p,0.6856500876,,,1,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,v3 (no stochastic layer),"[0.9,1.0]",bin_mean_claimed_p,1.0,,,150,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,v3 (no stochastic layer),"[0.9,1.0]",bin_observed_on_time_share,0.5666666666666667,0.4866798706275503,0.6433240967900394,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171056Z-cib-c4-heldout-run-92554c
+F07,scores,v3 (no stochastic layer),accepted plans,brier_claimed_vs_realised,0.43333333333333335,,,150,Brier score,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,scores,v3 (no stochastic layer),accepted plans,mae_claimed_vs_exact,0.45591108849890666,,,150,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,Oracle (exact enumeration),"[0.8,0.9)",bin_mean_claimed_p,0.8458395451727274,,,22,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,Oracle (exact enumeration),"[0.8,0.9)",bin_observed_on_time_share,0.9090909090909091,0.7218505315839417,0.9747045710090046,22,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,Oracle (exact enumeration),"[0.9,1.0]",bin_mean_claimed_p,0.9651658478696387,,,83,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,C reliability,Oracle (exact enumeration),"[0.9,1.0]",bin_observed_on_time_share,0.9759036144578314,0.916336907565837,0.9933668338592725,83,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171056Z-cib-c4-heldout-run-92554c
+F07,scores,Oracle (exact enumeration),accepted plans,brier_claimed_vs_realised,0.03636519385470592,,,105,Brier score,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F07,scores,Oracle (exact enumeration),accepted plans,mae_claimed_vs_exact,0.0,,,105,probability,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
