@@ -85,3 +85,7 @@ The gate passes: 5754 tests passed.
 - The v6 C5 track is not implemented.
 - The Research Lab figure numbers are not yet validated.
 - Playwright e2e has not been run.
+
+- Flagship site implemented with three Three.js scenes, recorded and live mission experiences, regenerated Research Lab figures and an architecture explorer. Build, focused backend checks and Chromium journeys passed. The full Windows gate retained environment errors. See `FRONTEND_CONTEXT.md`.
+- Landing page rebuilt around a live two-delivery comparison and a procedural emerald bridge with pointer-driven particles and single-bounce GPU reflections.
+- Added diagonal spotlighting, traced floor reflections and shadows, and more than doubled the bridge particle counts.

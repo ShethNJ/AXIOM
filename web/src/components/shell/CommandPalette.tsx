@@ -3,7 +3,7 @@ import { ArrowUpRight, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { NAV, MISSION_NAV } from "./nav";
+import { NAV, MISSION_NAV, PRIMARY_NAV } from "./nav";
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -12,7 +12,7 @@ export function CommandPalette() {
   const options = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
-  const routes = [...MISSION_NAV, ...NAV].filter((n) => (n.label + " " + n.description).toLowerCase().includes(filter.trim().toLowerCase()));
+  const routes = [...PRIMARY_NAV, ...MISSION_NAV, ...NAV].filter((n) => (n.label + " " + n.description).toLowerCase().includes(filter.trim().toLowerCase()));
 
   function changeOpen(value: boolean) {
     setOpen(value);

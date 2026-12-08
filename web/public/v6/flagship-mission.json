@@ -1,0 +1,1273 @@
+{
+  "objective": "Protect Hall 2 energization. Two suppliers flagged delays. Delay costs $20,000 per day.",
+  "event": {
+    "kind": "supplier_delay",
+    "payload": {
+      "activity": "XFMR-FAB",
+      "days": 10
+    }
+  },
+  "mode": "deterministic",
+  "terms": [
+    {
+      "id": "T-milestone",
+      "kind": "scope",
+      "subject": "ENERGIZE-H2",
+      "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+      },
+      "text": "Hall 2 energization",
+      "source": "user",
+      "source_refs": [],
+      "confidence": 1.0,
+      "consequential": true
+    },
+    {
+      "id": "T-delay-1",
+      "kind": "delay_cost",
+      "subject": "ENERGIZE-H2",
+      "params": {
+        "milestone": "ENERGIZE-H2",
+        "usd_per_day": 20000.0
+      },
+      "text": "$20,000 per day",
+      "source": "user",
+      "source_refs": [],
+      "confidence": 1.0,
+      "consequential": true
+    },
+    {
+      "id": "T-deadline-project",
+      "kind": "deadline",
+      "subject": "ENERGIZE-H2",
+      "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+      },
+      "text": "",
+      "source": "project_default",
+      "source_refs": [],
+      "confidence": 1.0,
+      "consequential": true
+    },
+    {
+      "id": "T-scope-entities",
+      "kind": "scope",
+      "subject": "",
+      "params": {
+        "entities": [
+          "ENERGIZE"
+        ],
+        "halls": []
+      },
+      "text": "Hall 2 energization",
+      "source": "user",
+      "source_refs": [],
+      "confidence": 1.0,
+      "consequential": false
+    }
+  ],
+  "first": {
+    "status": "waiting_approval",
+    "worldVersion": 0,
+    "choice": "ask:Q-XFMR-WITNESS",
+    "candidates": [
+      {
+        "id": "act_now",
+        "kind": "execute",
+        "target": "L-SWGR-AIR+L-SD-FAST+L-CS-FAST",
+        "params": {
+          "lever_ids": [
+            "L-SWGR-AIR",
+            "L-SD-FAST",
+            "L-CS-FAST"
+          ],
+          "option": "act now"
+        },
+        "direct_cost_usd": {
+          "value": 30000.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "lever prices today"
+        },
+        "latency_days": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 26273.75,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[delay loss] exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": true
+      },
+      {
+        "id": "do_nothing",
+        "kind": "escalate",
+        "target": "accept the expected delay",
+        "params": {
+          "option": "do nothing"
+        },
+        "direct_cost_usd": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "latency_days": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 194000.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[delay loss] with no recovery action, exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": false
+      },
+      {
+        "id": "ask:Q-XFMR-WITNESS",
+        "kind": "reserve",
+        "target": "Q-XFMR-WITNESS",
+        "params": {
+          "question_id": "Q-XFMR-WITNESS",
+          "reserve": [
+            "L-XFMR-EXPRESS"
+          ],
+          "commit_now": [],
+          "then": [
+            {
+              "answer": "answer says XFMR-FAB 60 d",
+              "p_answer": 0.745,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            },
+            {
+              "answer": "answer says XFMR-FAB 67 d",
+              "p_answer": 0.255,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST",
+                "L-XFMR-EXPRESS"
+              ]
+            }
+          ],
+          "answer_day": 5
+        },
+        "direct_cost_usd": {
+          "value": 5000.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "question cost + reservation fee + levers bought now"
+        },
+        "latency_days": {
+          "value": 5.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "prior",
+          "n": 0,
+          "note": "answer latency (in the model: no extra latency cost)"
+        },
+        "expected_loss_usd": {
+          "value": 43620.09,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss] after acting on the answer, exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": {
+          "value": 7653.66,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss | act now] - E[loss | ask, then act]; net of cost and delay"
+        },
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": true
+      },
+      {
+        "id": "ask:Q-UPS-ETA",
+        "kind": "investigate",
+        "target": "Q-UPS-ETA",
+        "params": {
+          "question_id": "Q-UPS-ETA",
+          "reserve": [],
+          "commit_now": [],
+          "then": [
+            {
+              "answer": "answer says UPS-SHIP 14 d",
+              "p_answer": 0.26125,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            },
+            {
+              "answer": "answer says UPS-SHIP 20 d",
+              "p_answer": 0.4375,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            },
+            {
+              "answer": "answer says UPS-SHIP 30 d",
+              "p_answer": 0.30125,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            }
+          ],
+          "answer_day": 2
+        },
+        "direct_cost_usd": {
+          "value": 150.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "question cost + reservation fee + levers bought now"
+        },
+        "latency_days": {
+          "value": 2.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "prior",
+          "n": 0,
+          "note": "answer latency (in the model: no extra latency cost)"
+        },
+        "expected_loss_usd": {
+          "value": 56273.75,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss] after acting on the answer, exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": {
+          "value": -150.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss | act now] - E[loss | ask, then act]; net of cost and delay"
+        },
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": true
+      },
+      {
+        "id": "wait",
+        "kind": "wait",
+        "target": "one day",
+        "params": {
+          "until_day": 1
+        },
+        "direct_cost_usd": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "latency_days": {
+          "value": 1.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 48620.09,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "the same expectimax re-solved at day + 1 (prices, expiries)"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": false
+      }
+    ],
+    "trace": [
+      {
+        "phase": "observe",
+        "actor": "environment",
+        "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+        "detail": {
+          "world_version": 0
+        }
+      },
+      {
+        "phase": "interpret",
+        "actor": "deterministic",
+        "summary": "contract validated: protect the milestone (4 terms, 1 goals, 0 open questions; interpreter rules)",
+        "detail": {
+          "contract_hash": "9cb336ae3f7d60d40aeb37c8884848f18112440e73a487b755536c07e84bc5e2",
+          "llm": {
+            "ok": false,
+            "error": "rules only (no interpreter model requested)",
+            "mode": "deterministic"
+          },
+          "errors": []
+        }
+      },
+      {
+        "phase": "plan",
+        "actor": "deterministic",
+        "summary": "capability composition: G1 diagnose_delay:diagnose -> min_expected_loss_recovery:chance.min_expected_loss -> value_of_information:voi.evaluate_questions -> monitor:monitor",
+        "detail": {
+          "plan_dag": {
+            "goals": [
+              {
+                "goal": "G1",
+                "objective": "min_expected_loss",
+                "depends_on": [],
+                "steps": [
+                  {
+                    "capability": "diagnose_delay",
+                    "specialist": "diagnose",
+                    "kind": "deterministic",
+                    "alternatives": [
+                      "stn.diagnose"
+                    ]
+                  },
+                  {
+                    "capability": "min_expected_loss_recovery",
+                    "specialist": "chance.min_expected_loss",
+                    "kind": "deterministic",
+                    "alternatives": [
+                      "risk"
+                    ]
+                  },
+                  {
+                    "capability": "value_of_information",
+                    "specialist": "voi.evaluate_questions",
+                    "kind": "deterministic",
+                    "alternatives": [
+                      "ask"
+                    ]
+                  },
+                  {
+                    "capability": "monitor",
+                    "specialist": "monitor",
+                    "kind": "deterministic",
+                    "alternatives": []
+                  }
+                ],
+                "unresolved": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "phase": "plan",
+        "actor": "deterministic",
+        "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'reserve+ask' at 48,620 USD expected (modeled)",
+        "detail": {
+          "engine_decision": {
+            "choice": "reserve+ask",
+            "lever_ids_now": [],
+            "value": 48620.09,
+            "question_id": "Q-XFMR-WITNESS",
+            "reserve": [
+              "L-XFMR-EXPRESS"
+            ],
+            "option": "reserve+ask",
+            "rule": "one-step",
+            "saving_vs_act": 7653.66,
+            "executes_day": 1
+          },
+          "act": {
+            "value": 56273.75,
+            "lever_ids": [
+              "L-SWGR-AIR",
+              "L-SD-FAST",
+              "L-CS-FAST"
+            ],
+            "nothing": 194000.0,
+            "latent": "joint"
+          }
+        }
+      },
+      {
+        "phase": "select",
+        "actor": "deterministic",
+        "summary": "exact_expectimax: chose ask:Q-XFMR-WITNESS (reserve); Chose ask:Q-XFMR-WITNESS (reserve): expected loss + cost 48,620 USD; next best wait at 48,620 USD (+0); value of information 7,654 USD.",
+        "detail": {
+          "candidates": 5,
+          "inadmissible": 0
+        }
+      },
+      {
+        "phase": "verify",
+        "actor": "deterministic",
+        "summary": "3 checks passed for ask:Q-XFMR-WITNESS",
+        "detail": {
+          "checks": [
+            {
+              "check": "option L-XFMR-EXPRESS still open after approval latency",
+              "passed": true
+            },
+            {
+              "check": "within contract budget",
+              "passed": true,
+              "detail": "5,000 of no cap"
+            },
+            {
+              "check": "STN: schedule consistent with the levers",
+              "passed": true,
+              "detail": "nominal earliest finish day 102 vs required 95"
+            }
+          ],
+          "schedule_projection": {
+            "milestone_id": "ENERGIZE-H2",
+            "earliest_day": 102,
+            "required_day": 95,
+            "with_proposed_levers": false
+          }
+        }
+      },
+      {
+        "phase": "request_approval",
+        "actor": "deterministic",
+        "summary": "approval requested (AP-DEC-0-1): reserve Q-XFMR-WITNESS for 5,000 USD (modeled); plan a84a092651e6; expires day 2",
+        "detail": {
+          "plan": {
+            "decision": "DEC-0-1",
+            "kind": "reserve",
+            "candidate_id": "ask:Q-XFMR-WITNESS",
+            "levers": [
+              "L-XFMR-EXPRESS"
+            ],
+            "question": "Q-XFMR-WITNESS",
+            "cost_usd": 5000.0,
+            "contract": "9cb336ae3f7d60d40aeb37c8884848f18112440e73a487b755536c07e84bc5e2",
+            "evidence": "13add42091195c178c93418d9915884f536e7a00f3c3d46bcdcf16525fc27a57",
+            "world_version": 0
+          },
+          "plan_hash": "a84a092651e62b089497ff21275975af981b68a1e09dd04b98682bb78314c88d"
+        }
+      }
+    ]
+  },
+  "authorized": {
+    "status": "waiting_event",
+    "worldVersion": 0,
+    "choice": "execute:DEC-0-1",
+    "candidates": [
+      {
+        "id": "act_now",
+        "kind": "execute",
+        "target": "L-SWGR-AIR+L-SD-FAST+L-CS-FAST",
+        "params": {
+          "lever_ids": [
+            "L-SWGR-AIR",
+            "L-SD-FAST",
+            "L-CS-FAST"
+          ],
+          "option": "act now"
+        },
+        "direct_cost_usd": {
+          "value": 30000.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "lever prices today"
+        },
+        "latency_days": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 26273.75,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[delay loss] exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": true
+      },
+      {
+        "id": "do_nothing",
+        "kind": "escalate",
+        "target": "accept the expected delay",
+        "params": {
+          "option": "do nothing"
+        },
+        "direct_cost_usd": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "latency_days": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 194000.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[delay loss] with no recovery action, exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": false
+      },
+      {
+        "id": "ask:Q-XFMR-WITNESS",
+        "kind": "reserve",
+        "target": "Q-XFMR-WITNESS",
+        "params": {
+          "question_id": "Q-XFMR-WITNESS",
+          "reserve": [
+            "L-XFMR-EXPRESS"
+          ],
+          "commit_now": [],
+          "then": [
+            {
+              "answer": "answer says XFMR-FAB 60 d",
+              "p_answer": 0.745,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            },
+            {
+              "answer": "answer says XFMR-FAB 67 d",
+              "p_answer": 0.255,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST",
+                "L-XFMR-EXPRESS"
+              ]
+            }
+          ],
+          "answer_day": 5
+        },
+        "direct_cost_usd": {
+          "value": 5000.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "question cost + reservation fee + levers bought now"
+        },
+        "latency_days": {
+          "value": 5.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "prior",
+          "n": 0,
+          "note": "answer latency (in the model: no extra latency cost)"
+        },
+        "expected_loss_usd": {
+          "value": 43620.09,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss] after acting on the answer, exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": {
+          "value": 7653.66,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss | act now] - E[loss | ask, then act]; net of cost and delay"
+        },
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": true
+      },
+      {
+        "id": "ask:Q-UPS-ETA",
+        "kind": "investigate",
+        "target": "Q-UPS-ETA",
+        "params": {
+          "question_id": "Q-UPS-ETA",
+          "reserve": [],
+          "commit_now": [],
+          "then": [
+            {
+              "answer": "answer says UPS-SHIP 14 d",
+              "p_answer": 0.26125,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            },
+            {
+              "answer": "answer says UPS-SHIP 20 d",
+              "p_answer": 0.4375,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            },
+            {
+              "answer": "answer says UPS-SHIP 30 d",
+              "p_answer": 0.30125,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            }
+          ],
+          "answer_day": 2
+        },
+        "direct_cost_usd": {
+          "value": 150.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "question cost + reservation fee + levers bought now"
+        },
+        "latency_days": {
+          "value": 2.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "prior",
+          "n": 0,
+          "note": "answer latency (in the model: no extra latency cost)"
+        },
+        "expected_loss_usd": {
+          "value": 56273.75,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss] after acting on the answer, exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": {
+          "value": -150.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss | act now] - E[loss | ask, then act]; net of cost and delay"
+        },
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": true
+      },
+      {
+        "id": "wait",
+        "kind": "wait",
+        "target": "one day",
+        "params": {
+          "until_day": 1
+        },
+        "direct_cost_usd": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "latency_days": {
+          "value": 1.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 48620.09,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "the same expectimax re-solved at day + 1 (prices, expiries)"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": false
+      },
+      {
+        "id": "execute:DEC-0-1",
+        "kind": "execute",
+        "target": "DEC-0-1",
+        "params": {
+          "decision_id": "DEC-0-1",
+          "approval_id": "AP-DEC-0-1",
+          "lever_ids": [
+            "L-XFMR-EXPRESS"
+          ],
+          "question_id": "Q-XFMR-WITNESS"
+        },
+        "direct_cost_usd": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "latency_days": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 48620.09,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "the approved plan"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": false
+      }
+    ],
+    "trace": [
+      {
+        "phase": "request_approval",
+        "actor": "human",
+        "summary": "human (web session) approved AP-DEC-0-1 (plan a84a092651e6) via the web channel",
+        "detail": {
+          "channel": "web"
+        }
+      },
+      {
+        "phase": "plan",
+        "actor": "deterministic",
+        "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'reserve+ask' at 48,620 USD expected (modeled)",
+        "detail": {
+          "engine_decision": {
+            "choice": "reserve+ask",
+            "lever_ids_now": [],
+            "value": 48620.09,
+            "question_id": "Q-XFMR-WITNESS",
+            "reserve": [
+              "L-XFMR-EXPRESS"
+            ],
+            "option": "reserve+ask",
+            "rule": "one-step",
+            "saving_vs_act": 7653.66,
+            "executes_day": 1
+          },
+          "act": {
+            "value": 56273.75,
+            "lever_ids": [
+              "L-SWGR-AIR",
+              "L-SD-FAST",
+              "L-CS-FAST"
+            ],
+            "nothing": 194000.0,
+            "latent": "joint"
+          }
+        }
+      },
+      {
+        "phase": "select",
+        "actor": "deterministic",
+        "summary": "rule_override: chose execute:DEC-0-1 (execute); Mandatory rule: execute DEC-0-1 comes before any economic choice.",
+        "detail": {
+          "candidates": 6,
+          "inadmissible": 0
+        }
+      },
+      {
+        "phase": "execute",
+        "actor": "deterministic",
+        "summary": "SIMULATED execution of DEC-0-1: reserve_option L-XFMR-EXPRESS, send_message Q-XFMR-WITNESS (5,000 USD modeled)",
+        "detail": {
+          "idempotency_key": "967218559895b806b540a4c2",
+          "effects": [
+            {
+              "kind": "reserve_option",
+              "lever": "L-XFMR-EXPRESS",
+              "usd": 2000.0
+            },
+            {
+              "kind": "send_message",
+              "question": "Q-XFMR-WITNESS",
+              "to": "general contractor QA inspector (Oakridge Build Group)"
+            }
+          ],
+          "certificate": "691482f42dfce2c445773c7b968b629933667636404af2611375cb995ff187ce"
+        }
+      }
+    ]
+  },
+  "revised": {
+    "status": "waiting_approval",
+    "worldVersion": 1,
+    "choice": "act_now",
+    "candidates": [
+      {
+        "id": "act_now",
+        "kind": "execute",
+        "target": "L-SWGR-AIR+L-SD-FAST+L-CS-FAST",
+        "params": {
+          "lever_ids": [
+            "L-SWGR-AIR",
+            "L-SD-FAST",
+            "L-CS-FAST"
+          ],
+          "option": "act now"
+        },
+        "direct_cost_usd": {
+          "value": 30000.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "lever prices today"
+        },
+        "latency_days": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 5315.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[delay loss] exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": true
+      },
+      {
+        "id": "do_nothing",
+        "kind": "escalate",
+        "target": "accept the expected delay",
+        "params": {
+          "option": "do nothing"
+        },
+        "direct_cost_usd": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "latency_days": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 194000.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[delay loss] with no recovery action, exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": false
+      },
+      {
+        "id": "ask:Q-UPS-ETA",
+        "kind": "investigate",
+        "target": "Q-UPS-ETA",
+        "params": {
+          "question_id": "Q-UPS-ETA",
+          "reserve": [],
+          "commit_now": [],
+          "then": [
+            {
+              "answer": "answer says UPS-SHIP 14 d",
+              "p_answer": 0.26125,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            },
+            {
+              "answer": "answer says UPS-SHIP 20 d",
+              "p_answer": 0.4375,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            },
+            {
+              "answer": "answer says UPS-SHIP 30 d",
+              "p_answer": 0.30125,
+              "then_buy": [
+                "L-SWGR-AIR",
+                "L-SD-FAST",
+                "L-CS-FAST"
+              ]
+            }
+          ],
+          "answer_day": 2
+        },
+        "direct_cost_usd": {
+          "value": 150.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "question cost + reservation fee + levers bought now"
+        },
+        "latency_days": {
+          "value": 2.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "prior",
+          "n": 0,
+          "note": "answer latency (in the model: no extra latency cost)"
+        },
+        "expected_loss_usd": {
+          "value": 35315.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss] after acting on the answer, exact enumeration over 192 scenarios"
+        },
+        "value_of_information_usd": {
+          "value": -150.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "E[loss | act now] - E[loss | ask, then act]; net of cost and delay"
+        },
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": true
+      },
+      {
+        "id": "wait",
+        "kind": "wait",
+        "target": "one day",
+        "params": {
+          "until_day": 1
+        },
+        "direct_cost_usd": {
+          "value": 0.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "latency_days": {
+          "value": 1.0,
+          "lo": null,
+          "hi": null,
+          "unit": "days",
+          "source": "measured",
+          "n": 0,
+          "note": ""
+        },
+        "expected_loss_usd": {
+          "value": 35315.0,
+          "lo": null,
+          "hi": null,
+          "unit": "USD",
+          "source": "measured",
+          "n": 0,
+          "note": "the same expectimax re-solved at day + 1 (prices, expiries)"
+        },
+        "value_of_information_usd": null,
+        "value_of_computation_usd": null,
+        "admissible": true,
+        "inadmissible_reasons": [],
+        "requires_approval": false
+      }
+    ],
+    "trace": [
+      {
+        "phase": "observe",
+        "actor": "environment",
+        "summary": "event queued: supplier_delay",
+        "detail": {
+          "payload_keys": [
+            "activity",
+            "days"
+          ]
+        }
+      },
+      {
+        "phase": "observe",
+        "actor": "environment",
+        "summary": "simulated supplier delay ingested: 3 beliefs/constraints changed, 0 invalidated",
+        "detail": {
+          "version": 1,
+          "added": [
+            "D:SIM-XFMR-FAB-1:v1",
+            "EV:SIM-XFMR-FAB-1:v1:92-99:duration_days:XFMR.fabrication"
+          ],
+          "changed": [
+            "B:XFMR.fabrication:duration_days:best",
+            "B:XFMR.fabrication:duration_days:committed",
+            "K:dur:XFMR-FAB"
+          ],
+          "invalidated": [],
+          "preserved": [],
+          "reason": "ingested SIM-XFMR-FAB-1 v1 on day 0"
+        }
+      },
+      {
+        "phase": "plan",
+        "actor": "deterministic",
+        "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'act now' at 35,315 USD expected (modeled)",
+        "detail": {
+          "engine_decision": {
+            "choice": "act now",
+            "lever_ids_now": [
+              "L-SWGR-AIR",
+              "L-SD-FAST",
+              "L-CS-FAST"
+            ],
+            "value": 35315.0,
+            "question_id": null,
+            "reserve": [],
+            "option": "act now",
+            "rule": "one-step",
+            "saving_vs_act": 0.0,
+            "executes_day": 1
+          },
+          "act": {
+            "value": 35315.0,
+            "lever_ids": [
+              "L-SWGR-AIR",
+              "L-SD-FAST",
+              "L-CS-FAST"
+            ],
+            "nothing": 194000.0,
+            "latent": "joint"
+          }
+        }
+      },
+      {
+        "phase": "select",
+        "actor": "deterministic",
+        "summary": "exact_expectimax: chose act_now (execute); Chose act_now (execute): expected loss + cost 35,315 USD; next best wait at 35,315 USD (+0).",
+        "detail": {
+          "candidates": 4,
+          "inadmissible": 0
+        }
+      },
+      {
+        "phase": "verify",
+        "actor": "deterministic",
+        "summary": "5 checks passed for act_now",
+        "detail": {
+          "checks": [
+            {
+              "check": "option L-SWGR-AIR still open after approval latency",
+              "passed": true
+            },
+            {
+              "check": "option L-SD-FAST still open after approval latency",
+              "passed": true
+            },
+            {
+              "check": "option L-CS-FAST still open after approval latency",
+              "passed": true
+            },
+            {
+              "check": "within contract budget",
+              "passed": true,
+              "detail": "35,000 of no cap"
+            },
+            {
+              "check": "STN: schedule consistent with the levers",
+              "passed": true,
+              "detail": "nominal earliest finish day 89 vs required 95"
+            }
+          ],
+          "schedule_projection": {
+            "milestone_id": "ENERGIZE-H2",
+            "earliest_day": 89,
+            "required_day": 95,
+            "with_proposed_levers": true
+          }
+        }
+      },
+      {
+        "phase": "request_approval",
+        "actor": "deterministic",
+        "summary": "approval requested (AP-DEC-0-2): execute L-SWGR-AIR+L-SD-FAST+L-CS-FAST for 30,000 USD (modeled); plan cdfc91f7b51e; expires day 9",
+        "detail": {
+          "plan": {
+            "decision": "DEC-0-2",
+            "kind": "execute",
+            "candidate_id": "act_now",
+            "levers": [
+              "L-SWGR-AIR",
+              "L-SD-FAST",
+              "L-CS-FAST"
+            ],
+            "question": null,
+            "cost_usd": 30000.0,
+            "contract": "9cb336ae3f7d60d40aeb37c8884848f18112440e73a487b755536c07e84bc5e2",
+            "evidence": "ec1d2f268ecbfe9225a427ea7f1ee216b91a08d28aebbde4a19dc89b209a5f8f",
+            "world_version": 1
+          },
+          "plan_hash": "cdfc91f7b51e5a30a0979e40f01d23aa325ab2e94a2c218c80bd7c873e3d4409"
+        }
+      }
+    ]
+  },
+  "certificateVerdict": {
+    "check": "action_certificate",
+    "passed": true,
+    "detail": "hash, issuance and human approval (web channel, signed) verified"
+  }
+}

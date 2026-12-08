@@ -1,0 +1,255 @@
+.ax-scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+
+.ax-scene--core {
+  height: clamp(22rem, 35.5vw, 36rem);
+  color: #ecf9f1;
+  background: radial-gradient(ellipse at 52% 62%, #24644b25 0, #0c28210a 54%, transparent 72%);
+}
+
+.ax-scene-canvas,
+.ax-scene-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ax-scene-canvas {
+  display: block;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ax-scene[data-webgl="ready"] .ax-scene-canvas {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ax-scene--core .ax-scene-canvas { transition: opacity 240ms ease; }
+.ax-bridge-poster { width: 100%; height: 100%; object-fit: contain; }
+.ax-bridge-toggle, .ax-bridge-hint { display: none; }
+.ax-scene[data-webgl="ready"] .ax-bridge-toggle {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: .49rem;
+  right: .3rem;
+  bottom: .4rem;
+  min-height: 2.65rem;
+  padding: .5rem .72rem;
+  border: 1px solid #6dbf9c66;
+  border-radius: .35rem;
+  background: #101e19e8;
+  color: #e3f7ea;
+  font-size: .75rem;
+  font-weight: 720;
+  cursor: pointer;
+}
+.ax-bridge-toggle:hover, .ax-bridge-toggle[aria-pressed="true"] { background: #244138; }
+.ax-bridge-toggle svg { color: #a4edc0; }
+.ax-scene[data-webgl="ready"] .ax-bridge-hint {
+  display: block;
+  position: absolute;
+  bottom: 1.15rem;
+  left: .3rem;
+  user-select: none;
+  pointer-events: none;
+  margin: 0;
+  color: #bfd3c8;
+  font-size: .72rem;
+}
+
+.ax-core-labels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid #305344;
+  margin-top: .66rem;
+}
+.ax-core-labels button {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: .46rem;
+  min-height: 42px;
+  padding: .55rem .28rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #b9cec2;
+  text-align: center;
+  font-size: .76rem;
+  font-weight: 740;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.ax-core-labels button + button { border-left: 1px solid #305344; }
+.ax-core-labels button[data-stage="evidence"] { --node-tone: #ffc67d; }
+.ax-core-labels button[data-stage="specialists"] { --node-tone: #71eac0; }
+.ax-core-labels button[data-stage="decision"] { --node-tone: #b5ffd5; }
+.ax-core-labels button[data-highlight="true"] {
+  color: #f4fff6;
+  background: #25453766;
+  box-shadow: inset 0 -2px var(--node-tone);
+}
+.ax-core-labels button i,
+.ax-scene-legend i,
+.ax-scene-schedule i {
+  display: inline-block;
+  width: .43rem;
+  height: .43rem;
+  flex: 0 0 auto;
+  border-radius: 1px;
+  background: var(--node-tone, #699b87);
+}
+.ax-core-labels button i { transform: rotate(45deg); }
+
+
+.ax-analytical-scene {
+  --scene-border: #315446;
+  --scene-surface: #0e2a22;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--scene-border);
+  border-radius: 0.45rem;
+  background: #0a211b;
+  color: #e8f6eb;
+}
+
+.ax-scene--twin,
+.ax-scene--landscape,
+.ax-scene--flat {
+  height: clamp(15rem, 30vw, 26rem);
+  background: radial-gradient(ellipse at 50% 40%, #102c24, #0a211b);
+}
+
+.ax-scene-statusbar,
+.ax-scene-foot,
+.ax-twin-inspector {
+  padding: 0.66rem 0.85rem;
+  border-color: var(--scene-border);
+  background: var(--scene-surface);
+}
+
+.ax-scene-statusbar,
+.ax-scene-foot {
+  display: flex;
+  gap: 0.55rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: #b7d3c3;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.ax-scene-statusbar { border-bottom: 1px solid var(--scene-border); }
+.ax-scene-foot { border-top: 1px solid var(--scene-border); }
+.ax-scene-foot p { margin: 0; }
+
+.ax-scene-legend { display: flex; align-items: center; gap: 0.45rem 0.85rem; flex-wrap: wrap; }
+.ax-scene-legend span { display: inline-flex; gap: 0.4rem; align-items: center; }
+.ax-scene-legend [data-tone="binding"],
+.ax-scene-schedule [data-tone="binding"] { --node-tone: #8ae6b3; }
+.ax-scene-legend [data-tone="late"],
+.ax-scene-schedule [data-tone="late"] { --node-tone: #f4b66c; }
+
+.ax-scene-controls { display: flex; align-items: center; gap: 0.27rem; }
+.ax-scene-controls button {
+  display: inline-flex;
+  min-height: 1.95rem;
+  min-width: 1.95rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  padding: 0.3rem;
+  border: 1px solid #456657;
+  border-radius: 0.22rem;
+  color: #d7ecdf;
+  cursor: pointer;
+}
+
+.ax-scene-controls button:hover { background: #254d3d; }
+.ax-scene-controls button:disabled { opacity: 0.42; cursor: default; }
+.ax-scene-controls button svg { width: 0.88rem; height: 0.88rem; }
+.ax-scene-controls .ax-scene-view-toggle { padding-inline: 0.46rem; margin-right: 0.18rem; font-size: 0.75rem; }
+.ax-scene-reset { height: 0.64rem; width: 0.64rem; border: 1px solid currentColor; outline: 1px dotted currentColor; outline-offset: 2px; }
+
+.ax-twin-inspector {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 0.65rem 1.15rem;
+  min-height: 4rem;
+  border-top: 1px solid var(--scene-border);
+}
+
+.ax-twin-inspector small,
+.ax-twin-inspector dt { display: block; color: #afcaba; font-size: 0.72rem; }
+.ax-twin-inspector small { text-transform: capitalize; }
+.ax-twin-inspector strong { display: block; color: #edf9ef; font-size: 0.94rem; font-weight: 550; }
+.ax-twin-inspector dl { margin: 0; display: flex; gap: 0.42rem 0.85rem; flex-wrap: wrap; }
+.ax-twin-inspector dd { margin: 0; font: 500 0.76rem/1.45 var(--font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+.ax-twin-inspector dd[data-tone="late"] { color: #ffd395; }
+.ax-twin-inspector p { grid-column: 1 / -1; margin: 0; color: #bbd4c5; font-size: 0.78rem; }
+
+.ax-scene-schedule,
+.ax-landscape-grid { height: 100%; overflow: auto; overscroll-behavior: contain; padding: 0.8rem; }
+.ax-scene-schedule { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); align-content: start; gap: 0.9rem 1.2rem; }
+.ax-scene-schedule h3 { margin: 0 0 0.35rem; font-size: 0.83rem; color: #9bc4b1; }
+.ax-scene-schedule ul { display: grid; gap: 0.25rem; margin: 0; list-style: none; padding: 0; }
+.ax-scene-schedule button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 0.42rem;
+  width: 100%;
+  padding: 0.4rem;
+  background: #173a2f;
+  border: 1px solid #45665755;
+  color: #e0eee4;
+  border-radius: 0.22rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.ax-scene-schedule button[aria-pressed="true"] { border-color: #9cdbb9; }
+.ax-scene-schedule small { margin-left: auto; white-space: nowrap; }
+.ax-landscape-grid table { width: max-content; min-width: 100%; color: #d9e9df; border-spacing: 0.2rem; border-collapse: separate; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.ax-landscape-grid th { font-weight: 450; color: #bcd5c8; text-align: center; padding-inline: 0.3rem; }
+.ax-landscape-grid caption { color: #bcd5c8; text-align: left; margin: 0.3rem 0 0.5rem; }
+.ax-landscape-grid button {
+  display: block;
+  width: 100%;
+  min-width: 1.8rem;
+  height: 1.58rem;
+  color: #061a12;
+  background: var(--cell-tone);
+  border: 1px solid transparent;
+  border-radius: 0.18rem;
+  cursor: pointer;
+}
+.ax-landscape-grid button[aria-pressed="true"] { border-color: #061a12; outline: 1px solid #eaffea; }
+.ax-scene-empty { min-height: 10rem; display: grid; place-content: center; border: 1px solid #355747; border-radius: 0.4rem; background: #0e2a22; color: #cbdfd2; }
+
+.ax-core-labels button:focus-visible,
+.ax-scene-controls button:focus-visible,
+.ax-scene-schedule button:focus-visible,
+.ax-landscape-grid button:focus-visible { outline: 2px solid #d8f4e5; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .ax-scene--core { height: clamp(16rem, 83vw, 23rem); }
+  .ax-scene[data-webgl="ready"] .ax-bridge-hint { display: none; }
+  .ax-twin-inspector { grid-template-columns: 1fr; }
+  .ax-scene-controls button { min-width: 2.1rem; min-height: 2.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-scene--core .ax-scene-canvas { transition: none; }
+  .ax-scene[data-webgl="ready"] .ax-bridge-hint { display: none; }
+}

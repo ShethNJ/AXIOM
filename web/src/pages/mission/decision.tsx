@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useDebounced } from "@/lib/useDebounced";
 import { formatValue } from "@/lib/format";
+import { DecisionExperience } from "@/pages/flagship/DecisionExperience";
 import { Candidates } from "./candidates";
 import { Empty, humanize, missionLink, MissionPicker, Panel, selectClass, SourceState, useMissionSelection, Workspace, WorkLink } from "./shared";
 
@@ -145,6 +146,7 @@ export default function DecisionIntelligence() {
   const optionList = ask?.expiring ?? [];
   const candidates: Candidate[] | undefined = mission?.next_actions;
   return <Workspace title="Decision Intelligence" description="Explore decision boundaries and compare the expected cost of acting, asking, reserving, or waiting." icon={BrainCircuit} actions={<MissionPicker selection={selection} />}>
+    <DecisionExperience embedded />
     {(id || mission) && <Panel title="Latest mission decision" detail="Candidate estimates and hard admissibility rules.">
       <SourceState subject="Mission decision" error={decision.error} loading={decision.isPending && !mission} />
       <Candidates decision={decision.data ?? mission?.last_decision} candidates={decision.data?.candidates ?? mission?.last_decision?.candidates ?? candidates} />
@@ -190,7 +192,7 @@ export default function DecisionIntelligence() {
     <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
       <Panel title="Project policy comparison" detail="Modeled expected loss from the project’s value-of-information analysis."
         action={!!recorded.data?.length && <label className="flex items-center gap-2 text-xs">Scenario
-          <select value={scenario} onChange={(e) => setScenario(e.target.value)} className={selectClass}>
+          <select aria-label="Scenario" value={scenario} onChange={(e) => setScenario(e.target.value)} className={selectClass}>
             <option value="">Recorded baseline</option>
             {recorded.data.map(({ body }, i) => {
               const b = body as RecomputeRequest;

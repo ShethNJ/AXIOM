@@ -573,6 +573,8 @@ export interface Card {
 }
 
 export interface RecomputeRequest {
+  activity_delays?: Record<string, number>;
+  analyzers?: string[];
   deadline_day?: number;
   target?: number;
   levers_off?: string[];

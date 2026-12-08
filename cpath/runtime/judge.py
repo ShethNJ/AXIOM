@@ -7,6 +7,7 @@ Overrides (all optional), applied to the copy only:
   levers_off     levers removed from the candidate set (and from other levers' exclusion lists)
   lever_prices   lever id -> USD (replaces that lever's price schedule)
   delay_cost     {usd_per_day, cap_usd?}: the milestone's delay_cost fact (added if missing, labelled)
+  activity_delays activity id -> additional days, applied to nominal and modeled durations
   documents      extra Document objects (e.g. a vendor email): the evidence compiler and everything reading
                  documents sees them
 Then the decision-card analyzers (diagnose, recover, risk, ask, verify, evidence) re-run on the copy, and
@@ -17,7 +18,7 @@ from __future__ import annotations
 import json
 import threading
 from pathlib import Path
-from typing import Any, Optional
+from typing import Annotated, Any, Optional
 
 from pydantic import BaseModel, Field
 
@@ -43,6 +44,7 @@ class JudgeOverrides(BaseModel):
     levers_off: list[str] = []
     lever_prices: dict[str, float] = {}
     delay_cost: Optional[DelayCostOverride] = None
+    activity_delays: dict[str, Annotated[int, Field(ge=0, le=60)]] = Field(default_factory=dict, max_length=30)
     documents: list[dict[str, Any]] = []
     analyzers: list[str] = []  # default: the decision card (CARD)
 
@@ -82,6 +84,10 @@ def apply_overrides(state: ProjectState, ov: JudgeOverrides) -> tuple[ProjectSta
     for lid, usd in ov.lever_prices.items():
         if usd < 0:
             problems.append(f"lever price for {lid} must be >= 0")
+    activities = {activity.id: activity for activity in s.activities}
+    for activity_id in ov.activity_delays:
+        if activity_id not in activities:
+            problems.append(f"unknown activity {activity_id!r}")
     docs = []
     known_docs = {d.doc_id for d in s.documents}
     for raw in ov.documents:
@@ -109,6 +115,15 @@ def apply_overrides(state: ProjectState, ov: JudgeOverrides) -> tuple[ProjectSta
         if ov.delay_cost.cap_usd is not None:
             val["cap_usd"] = float(ov.delay_cost.cap_usd)
         applied.append(_override_fact(s, "delay_cost", ms, val, "F-JUDGE-DELAY-COST"))
+    for activity_id, days in ov.activity_delays.items():
+        if not days:
+            continue
+        activity = activities[activity_id]
+        for duration in (activity.duration, *(mode.duration for mode in activity.modes)):
+            duration.nominal_days += days
+            if duration.outcomes is not None:
+                duration.outcomes = [outcome + days for outcome in duration.outcomes]
+        applied.append(f"{activity_id} hypothetical duration increased by {days} days")
     for lv in s.levers:
         if lv.id in ov.lever_prices:
             applied.append(f"lever {lv.id} price {lv.cost_usd:g} -> {ov.lever_prices[lv.id]:g} (schedule cleared)")

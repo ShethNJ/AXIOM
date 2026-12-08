@@ -1,114 +1,75 @@
-import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, X } from "lucide-react";
+﻿import { Menu, X } from "lucide-react";
 import { Suspense, useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useMeta } from "@/api/hooks";
-import { dayToDate } from "@/lib/derive";
 import { useScrollToHash } from "@/lib/useScrollToHash";
 import { LoadingState } from "@/components/states";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { ModeBadge } from "./ModeBadge";
-import { MISSION_NAV, NAV } from "./nav";
-import { ThemeToggle } from "./ThemeToggle";
 import { CommandPalette } from "./CommandPalette";
+import { ModeBadge } from "./ModeBadge";
+import { MISSION_NAV, NAV, PRIMARY_NAV } from "./nav";
+import { ThemeToggle } from "./ThemeToggle";
 
 function Brand() {
-  return (
-    <div className="flex items-center gap-2.5 px-4 py-4">
-      <svg viewBox="0 0 32 32" className="size-8 shrink-0" aria-hidden>
-        <rect width="32" height="32" rx="6" className="fill-fg" />
-        <path d="M6 22h6l4-12 4 12h6" fill="none" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <div className="leading-tight"><div className="text-base font-semibold tracking-tight">Axiom</div><div className="text-2xs text-fg-muted">CriticalPath</div></div>
-    </div>
-  );
+  return <Link to="/" className="fx-brand" aria-label="Axiom home">
+    <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
+      <rect width="34" height="34" rx="8" fill="currentColor" />
+      <path d="M8 24 17 8l9 16M12 19h10" fill="none" stroke="var(--fx-bg)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    <span>axiom<span aria-hidden="true">.</span></span>
+  </Link>;
 }
 
-function NavList({ onNavigate }: { onNavigate?: () => void }) {
-  const loc = useLocation();
-  const selected = new URLSearchParams(loc.search).get("mission");
-  return (
-    <nav aria-label="Primary" className="flex flex-col gap-0.5 px-2 pb-4">
-      {[...MISSION_NAV, ...NAV].map((n) => (
-        <NavLink
-          key={n.to}
-          to={selected && MISSION_NAV.includes(n) ? { pathname: n.to, search: new URLSearchParams({ mission: selected }).toString() } : n.to}
-          end={n.to === "/"}
-          onClick={onNavigate}
-          className={({ isActive }) =>
-            cn(
-              "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg",
-              n.to === "/" && "mt-3 border-t border-border pt-3",
-              isActive && "bg-surface-2 font-medium text-fg shadow-[inset_2px_0_0_var(--accent-fill)]",
-            )
-          }
-        >
-          <n.icon className="size-4 shrink-0" aria-hidden />
-          {n.label}
-        </NavLink>
-      ))}
-    </nav>
-  );
+function MissionTools() {
+  const { pathname, search } = useLocation();
+  const meta = useMeta();
+  const isMission = MISSION_NAV.some((item) => item.to === pathname);
+  const links = isMission ? MISSION_NAV : NAV.filter((item) => item.to !== "/briefing" && item.to !== "/research/lab");
+  const selection = new URLSearchParams(search).get("mission");
+  return <div className="fx-tool-bar">
+    <div className="fx-wrap fx-tool-inner">
+      <span className="fx-workspace-project" data-testid="project-name">{meta.data?.project_name ?? (meta.isError ? "Project unavailable" : "Loading project")}</span>
+      <nav aria-label="Workspace tools">
+        {links.map(({ to, label }) => <NavLink key={to} to={{ pathname: to, search: isMission && selection ? new URLSearchParams({ mission: selection }).toString() : "" }}>{label}</NavLink>)}
+      </nav>
+      <ModeBadge />
+    </div>
+  </div>;
 }
 
 export function AppShell() {
-  const meta = useMeta();
-  const [open, setOpen] = useState(false);
-  const loc = useLocation();
+  const [menuPath, setMenuPath] = useState<string>();
+  const { pathname, search } = useLocation();
+  const open = menuPath === pathname;
+  const workspace = [...MISSION_NAV, ...NAV].some((item) => item.to === pathname) && pathname !== "/research/lab";
+  const mission = new URLSearchParams(search).get("mission");
+  const missionUrl = mission ? "/missions?mission=" + encodeURIComponent(mission) : "/missions";
   useScrollToHash();
-  const current = [...MISSION_NAV, ...NAV].find((n) => n.to === loc.pathname);
-  return (
-    <div className="flex h-full min-h-screen">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2">
-        Skip to content
-      </a>
-      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col overflow-y-auto border-r border-border bg-surface lg:flex">
+  return <div className="fx-shell">
+    <a href="#main" className="fx-skip">Skip to content</a>
+    <header className="fx-header">
+      <div className="fx-wrap fx-header-inner">
         <Brand />
-        <NavList />
-      </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-1.5 border-b border-border bg-surface/95 px-2 backdrop-blur-sm sm:gap-3 sm:px-4">
-          <Dialog.Root open={open} onOpenChange={setOpen}>
-            <Dialog.Trigger asChild>
-              <Button variant="ghost" size="icon" className="shrink-0 lg:hidden" aria-label="Open navigation"><Menu /></Button>
-            </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
-              <Dialog.Content className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col overflow-y-auto border-r border-border bg-surface">
-                <Dialog.Title className="sr-only">Navigation</Dialog.Title>
-                <Dialog.Description className="sr-only">Choose an Axiom workspace.</Dialog.Description>
-                <div className="flex items-center justify-between pr-2">
-                  <Brand />
-                  <Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close navigation"><X /></Button></Dialog.Close>
-                </div>
-                <NavList onNavigate={() => setOpen(false)} />
-              </Dialog.Content>
-            </Dialog.Portal>
-          </Dialog.Root>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-semibold" data-testid="project-name">
-              {meta.data ? meta.data.project_name : meta.isError ? "Project unavailable" : "Loading project"}
-            </div>
-            <div className="truncate text-xs text-fg-muted" title={meta.data ? `project id ${meta.data.project_id}` : undefined}>
-              {current?.label}
-              {meta.data && (
-                <>
-                  {" "}· today is {dayToDate(meta.data.today, meta.data.day0_date) ?? `day ${meta.data.today}`} (project day {meta.data.today})
-                </>
-              )}
-            </div>
-          </div>
-          <ModeBadge />
+        <nav id="primary-navigation" className={"fx-primary" + (open ? " fx-primary-open" : "")} aria-label="Primary">
+          {PRIMARY_NAV.map(({ to, label }) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setMenuPath(undefined)}>{label}</NavLink>)}
+        </nav>
+        <div className="fx-header-tools">
           <CommandPalette />
           <ThemeToggle />
-        </header>
-        <main id="main" className="min-w-0 flex-1 px-4 py-5 lg:px-8">
-          <Suspense fallback={<LoadingState label="Loading page" />}>
-            <Outlet />
-          </Suspense>
-        </main>
+          <Link to={missionUrl} className="fx-header-launch">Launch mission</Link>
+          <button type="button" className="fx-menu" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setMenuPath(open ? undefined : pathname)}>{open ? <X size={19} /> : <Menu size={19} />}</button>
+        </div>
       </div>
-    </div>
-  );
+      {workspace ? <MissionTools /> : <span className="sr-only"><ModeBadge /></span>}
+    </header>
+    <main id="main" className={workspace || pathname === "/research/lab" ? "fx-wrap fx-workspace-content" : undefined}>
+      <Suspense fallback={<div className="fx-wrap fx-page-loading"><LoadingState label="Loading page" /></div>}>
+        <Outlet />
+      </Suspense>
+    </main>
+    <footer className="fx-footer"><div className="fx-wrap fx-footer-inner">
+      <Brand />
+      <small>Decision intelligence for complex projects.</small>
+      <nav aria-label="Footer"><Link to="/try">Try it yourself</Link><Link to="/research">Research</Link><Link to="/under-the-hood">Under the hood</Link></nav>
+    </div></footer>
+  </div>;
 }

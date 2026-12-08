@@ -34,7 +34,7 @@ export const EXAMPLE_PROMPTS: readonly ExamplePrompt[] = [
   },
   {
     text: "Get the 480 V switchgear package for Project Alpha ordered by 2027-03-15 within budget $50k",
-    kind: "order (Kaya example)",
+    kind: "order (supplier quote example)",
   },
   {
     text: "Book the crane for Tuesday and buy lunch for the crew",

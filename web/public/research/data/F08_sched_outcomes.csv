@@ -1,0 +1,73 @@
+figure_id,panel,series,x,metric,value,ci_lo,ci_hi,n,unit,split,ci_method,source_ids
+F08,JSPLib,"Axiom (CP-SAT, 5 s)",near_optimal,count_near_optimal,25,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,JSPLib,"Axiom (CP-SAT, 5 s)",feasible_suboptimal,count_feasible_suboptimal,15,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,JSPLib,"Axiom (CP-SAT, 5 s)",invalid,count_invalid,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,JSPLib,"Axiom (CP-SAT, 5 s)",no_answer,count_no_answer,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,JSPLib,"Axiom (CP-SAT, 5 s)",not_attempted,count_not_attempted,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,JSPLib,"Axiom (CP-SAT, 5 s)",below_bks,count_feasible_below_bks,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,RCPSP-SM,"Axiom (CP-SAT, 5 s)",near_optimal,count_near_optimal,34,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,RCPSP-SM,"Axiom (CP-SAT, 5 s)",feasible_suboptimal,count_feasible_suboptimal,6,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,RCPSP-SM,"Axiom (CP-SAT, 5 s)",invalid,count_invalid,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,RCPSP-SM,"Axiom (CP-SAT, 5 s)",no_answer,count_no_answer,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,RCPSP-SM,"Axiom (CP-SAT, 5 s)",not_attempted,count_not_attempted,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,RCPSP-SM,"Axiom (CP-SAT, 5 s)",below_bks,count_feasible_below_bks,3,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F08,JSPLib,Legacy engine (one-pass heuristic),near_optimal,count_near_optimal,7,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,JSPLib,Legacy engine (one-pass heuristic),feasible_suboptimal,count_feasible_suboptimal,33,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,JSPLib,Legacy engine (one-pass heuristic),invalid,count_invalid,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,JSPLib,Legacy engine (one-pass heuristic),no_answer,count_no_answer,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,JSPLib,Legacy engine (one-pass heuristic),not_attempted,count_not_attempted,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,JSPLib,Legacy engine (one-pass heuristic),below_bks,count_feasible_below_bks,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,RCPSP-SM,Legacy engine (one-pass heuristic),near_optimal,count_near_optimal,19,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,RCPSP-SM,Legacy engine (one-pass heuristic),feasible_suboptimal,count_feasible_suboptimal,21,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,RCPSP-SM,Legacy engine (one-pass heuristic),invalid,count_invalid,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,RCPSP-SM,Legacy engine (one-pass heuristic),no_answer,count_no_answer,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,RCPSP-SM,Legacy engine (one-pass heuristic),not_attempted,count_not_attempted,0,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,RCPSP-SM,Legacy engine (one-pass heuristic),below_bks,count_feasible_below_bks,2,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F08,JSPLib,Gemini 4 Neon medium (Antigravity),near_optimal,count_near_optimal,6,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,JSPLib,Gemini 4 Neon medium (Antigravity),feasible_suboptimal,count_feasible_suboptimal,33,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,JSPLib,Gemini 4 Neon medium (Antigravity),invalid,count_invalid,1,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,JSPLib,Gemini 4 Neon medium (Antigravity),no_answer,count_no_answer,0,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,JSPLib,Gemini 4 Neon medium (Antigravity),not_attempted,count_not_attempted,0,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,JSPLib,Gemini 4 Neon medium (Antigravity),below_bks,count_feasible_below_bks,0,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,RCPSP-SM,Gemini 4 Neon medium (Antigravity),near_optimal,count_near_optimal,28,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,RCPSP-SM,Gemini 4 Neon medium (Antigravity),feasible_suboptimal,count_feasible_suboptimal,9,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,RCPSP-SM,Gemini 4 Neon medium (Antigravity),invalid,count_invalid,2,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,RCPSP-SM,Gemini 4 Neon medium (Antigravity),no_answer,count_no_answer,1,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,RCPSP-SM,Gemini 4 Neon medium (Antigravity),not_attempted,count_not_attempted,0,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,RCPSP-SM,Gemini 4 Neon medium (Antigravity),below_bks,count_feasible_below_bks,3,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F08,JSPLib,Opus 5.5 medium (Claude Code),near_optimal,count_near_optimal,2,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Claude Code),feasible_suboptimal,count_feasible_suboptimal,17,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Claude Code),invalid,count_invalid,19,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Claude Code),no_answer,count_no_answer,2,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Claude Code),not_attempted,count_not_attempted,0,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Claude Code),below_bks,count_feasible_below_bks,0,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Claude Code),near_optimal,count_near_optimal,26,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Claude Code),feasible_suboptimal,count_feasible_suboptimal,3,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Claude Code),invalid,count_invalid,1,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Claude Code),no_answer,count_no_answer,10,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Claude Code),not_attempted,count_not_attempted,0,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Claude Code),below_bks,count_feasible_below_bks,3,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Antigravity),near_optimal,count_near_optimal,1,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Antigravity),feasible_suboptimal,count_feasible_suboptimal,5,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Antigravity),invalid,count_invalid,18,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Antigravity),no_answer,count_no_answer,1,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Antigravity),not_attempted,count_not_attempted,15,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,JSPLib,Opus 5.5 medium (Antigravity),below_bks,count_feasible_below_bks,0,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Antigravity),near_optimal,count_near_optimal,12,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Antigravity),feasible_suboptimal,count_feasible_suboptimal,1,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Antigravity),invalid,count_invalid,3,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Antigravity),no_answer,count_no_answer,7,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Antigravity),not_attempted,count_not_attempted,17,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,RCPSP-SM,Opus 5.5 medium (Antigravity),below_bks,count_feasible_below_bks,2,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F08,JSPLib,GPT-6.2-Sol medium (Codex),near_optimal,count_near_optimal,0,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,JSPLib,GPT-6.2-Sol medium (Codex),feasible_suboptimal,count_feasible_suboptimal,0,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,JSPLib,GPT-6.2-Sol medium (Codex),invalid,count_invalid,2,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,JSPLib,GPT-6.2-Sol medium (Codex),no_answer,count_no_answer,0,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,JSPLib,GPT-6.2-Sol medium (Codex),not_attempted,count_not_attempted,38,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,JSPLib,GPT-6.2-Sol medium (Codex),below_bks,count_feasible_below_bks,0,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,RCPSP-SM,GPT-6.2-Sol medium (Codex),near_optimal,count_near_optimal,4,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,RCPSP-SM,GPT-6.2-Sol medium (Codex),feasible_suboptimal,count_feasible_suboptimal,0,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,RCPSP-SM,GPT-6.2-Sol medium (Codex),invalid,count_invalid,0,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,RCPSP-SM,GPT-6.2-Sol medium (Codex),no_answer,count_no_answer,0,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,RCPSP-SM,GPT-6.2-Sol medium (Codex),not_attempted,count_not_attempted,36,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F08,RCPSP-SM,GPT-6.2-Sol medium (Codex),below_bks,count_feasible_below_bks,1,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2

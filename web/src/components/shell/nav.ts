@@ -21,6 +21,13 @@ export interface NavItem {
   description: string;
 }
 
+export const PRIMARY_NAV: NavItem[] = [
+  { to: "/", label: "Home", icon: Newspaper, description: "Explore Axiom decision intelligence" },
+  { to: "/try", label: "Try it yourself", icon: SlidersHorizontal, description: "Project Alpha walkthrough, digital twin and decision landscape" },
+  { to: "/research", label: "Research", icon: FlaskConical, description: "Research findings and evaluation methods" },
+  { to: "/under-the-hood", label: "Under the hood", icon: BrainCircuit, description: "Explore the architecture, engines and integrations" },
+];
+
 export const MISSION_NAV: NavItem[] = [
   { to: "/missions", label: "Mission Control", icon: Crosshair, description: "Objectives, agent execution, and human review" },
   { to: "/digital-twin", label: "Digital Twin", icon: GanttChartSquare, description: "Equipment schedules, recovery, and dependencies" },
@@ -30,17 +37,13 @@ export const MISSION_NAV: NavItem[] = [
   { to: "/judge-mode", label: "Mission judge", icon: RadioTower, description: "Judge Mode with backend events and replanning" },
 ];
 
-/**
- * The pages. Routes are stable: other workers and tests link to them. "/" is the Briefing (the story, in
- * pitch order); the Control Tower moved to /control-tower.
- */
 export const NAV: NavItem[] = [
-  { to: "/", label: "Briefing", icon: Newspaper, description: "The story in six findings, each with its proof" },
+  { to: "/briefing", label: "Briefing", icon: Newspaper, description: "The project in six findings, each with its proof" },
   { to: "/control-tower", label: "Control Tower", icon: Gauge, description: "Health, reliability, schedule and recovery" },
   { to: "/workspace", label: "AI Workspace", icon: Bot, description: "Natural-language jobs, compiled and run" },
   { to: "/decision", label: "Decision Intelligence", icon: BrainCircuit, description: "Why, ask, reserve, spend, verify, act" },
   { to: "/judge", label: "Judge Mode", icon: SlidersHorizontal, description: "Change the inputs, watch the decision move" },
   { to: "/evidence", label: "Evidence Explorer", icon: FileSearch, description: "Documents, claims, ambiguity, certificates" },
-  { to: "/research", label: "Research Lab", icon: FlaskConical, description: "Benchmarks, ablations, limitations" },
+  { to: "/research/lab", label: "Research Lab", icon: FlaskConical, description: "Benchmarks, ablations, limitations" },
   { to: "/activity", label: "Activity & Approvals", icon: Activity, description: "Jobs, events, approvals, outbox" },
 ];

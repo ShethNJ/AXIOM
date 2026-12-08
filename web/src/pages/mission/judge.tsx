@@ -12,8 +12,9 @@ import { Input, Textarea } from "@/components/ui/input";
 import { ErrorState } from "@/components/states";
 import { Candidates } from "./candidates";
 import { Composer } from "./control";
+import { checkedStatus, statusLabels } from "./status";
 import { ExecutionTrace } from "./trace";
-import { Empty, humanize, Metric, Metrics, missionLabels, missionLink, MissionPicker, Panel, selectClass, SourceState, unavailable, useMissionSelection, Workspace, WorkLink } from "./shared";
+import { Empty, Metric, Metrics, missionLabels, missionLink, MissionPicker, Panel, selectClass, SourceState, unavailable, useMissionSelection, Workspace, WorkLink } from "./shared";
 import { useMissionActions } from "./useActions";
 
 const eventLabels: Record<MissionEvent["kind"], string> = {
@@ -151,18 +152,23 @@ export default function JudgeMode() {
   const op = useMissionActions();
   const replay = isReplay() || mission?.mode === "replay";
   const [before, setBefore] = useState<MissionView>();
-  const [event, setEvent] = useState<MissionEvent["kind"]>();
+  const [event, setEvent] = useState<{ kind: MissionEvent["kind"]; queuedSeq: number }>();
   const previous = before?.mission_id === id ? before : undefined;
+  const receipt = previous && event && mission?.trace.find((step) => step.seq > event.queuedSeq && step.phase === "observe");
   const inject = (request: MissionEvent) => {
     if (!mission) return;
-    op.mutate(() => missions.event(mission.mission_id, request), {
-      onSuccess: () => { setBefore(mission); setEvent(request.kind); },
+    op.mutate(async (publish) => {
+      const queued = await missions.event(mission.mission_id, request);
+      publish(queued);
+      setBefore(mission);
+      setEvent({ kind: request.kind, queuedSeq: queued.trace.at(-1)?.seq ?? 0 });
+      return missions.run(mission.mission_id);
     });
   };
   return <Workspace title="Judge Mode" description="Give the agent a new objective, change its environment, and observe the persisted response." icon={RadioTower} actions={<MissionPicker selection={selection} />}>
     {mission && <Metrics>
       <Metric label="Environment" detail="Mission response">{missionLabels[mission.mode]}</Metric>
-      <Metric label="Runtime status"><span className="capitalize">{humanize(mission.status)}</span></Metric>
+      <Metric label="Runtime status">{statusLabels[checkedStatus(mission)]}</Metric>
       <Metric label="Project day"><Num value={mission.day} unit="count" source="mission.day" /></Metric>
       <Metric label="World version"><Num value={mission.world_version} unit="count" source="mission.world_version" /></Metric>
     </Metrics>}
@@ -183,15 +189,16 @@ export default function JudgeMode() {
         {view.isError && <SourceState error={view.error} subject="Mission trace" />}
         {previous && event && mission && (
           <div role="status" className="mb-3 rounded-lg border border-border bg-bg p-3 text-xs">
-            <p className="font-medium">{eventLabels[event]} accepted</p>
-            <p className="mt-1 text-fg-muted">World version <Num value={previous.world_version} unit="count" source="pre-event mission.world_version" /> → <Num value={mission.world_version} unit="count" source="post-event mission.world_version" /> · {humanize(previous.status)} → {humanize(mission.status)}</p>
+            <p className="font-medium">{eventLabels[event.kind]} {receipt?.summary.includes("rejected") ? "rejected" : receipt ? "processed" : "queued"}</p>
+            {receipt && <p className="mt-1 text-fg-muted">{receipt.summary}</p>}
+            <p className="mt-1 text-fg-muted">World version <Num value={previous.world_version} unit="count" source="pre-event mission.world_version" /> → <Num value={mission.world_version} unit="count" source="post-event mission.world_version" /> · {statusLabels[checkedStatus(previous)]} → {statusLabels[checkedStatus(mission)]}</p>
           </div>
         )}
         <ExecutionTrace key={id} trace={mission?.trace ?? []} />
       </Panel>
     </div>
-    {mission && <Panel title="Decision after event" detail="Compare the controller’s rationale and candidate values against the pre-event decision.">
-      <Candidates decision={mission.last_decision} candidates={mission.last_decision?.candidates ?? mission.next_actions} previous={previous?.last_decision?.candidates} />
+    {mission && <Panel title={receipt ? "Decision after event" : "Current decision"} detail="Inspect the controller’s rationale and the recorded candidate values.">
+      <Candidates decision={mission.last_decision} candidates={mission.last_decision?.candidates ?? mission.next_actions} previous={receipt ? previous?.last_decision?.candidates : undefined} />
     </Panel>}
     {isReplay() ? <RecordedScenario /> : <WorkLink to="/judge">Open project constraint and document sandbox</WorkLink>}
     <WorkLink to={missionLink("/missions", id)}>Open mission and authorization details</WorkLink>

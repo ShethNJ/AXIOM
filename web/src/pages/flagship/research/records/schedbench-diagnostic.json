@@ -1,0 +1,288 @@
+{
+ "JSPLib": {
+  "status": "scored",
+  "n": 40,
+  "parsed": {
+   "k": 40,
+   "rate": 1.0,
+   "wilson95": [
+    0.9123783988027135,
+    1.0
+   ]
+  },
+  "feasible": {
+   "k": 40,
+   "rate": 1.0,
+   "wilson95": [
+    0.9123783988027135,
+    1.0
+   ]
+  },
+  "verified": {
+   "k": 40,
+   "rate": 1.0,
+   "wilson95": [
+    0.9123783988027135,
+    1.0
+   ]
+  },
+  "joint": {
+   "k": 25,
+   "rate": 0.625,
+   "wilson95": [
+    0.47032439137301096,
+    0.7577702083276673
+   ]
+  },
+  "proved_optimal": {
+   "k": 11,
+   "rate": 0.275,
+   "wilson95": [
+    0.16108016247667337,
+    0.42834955806210573
+   ]
+  },
+  "below_bks": {
+   "k": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.08762160119728664
+   ]
+  },
+  "below_proven_optimal": {
+   "k": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.08762160119728664
+   ]
+  },
+  "gap_mean_on_feasible": 0.06143291905163054,
+  "gap_median_on_feasible": 0.03535651149086624,
+  "paired_vs_legacy": {
+   "n_pairs": 40,
+   "joint": {
+    "system_only": 18,
+    "legacy_only": 0,
+    "mcnemar_exact_p": 7.62939453125e-06
+   },
+   "feasible": {
+    "system_only": 0,
+    "legacy_only": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "gap_diff": {
+    "n_both_feasible": 40,
+    "mean": -0.21736277640321022,
+    "cluster_bootstrap95_by_family": [
+     -0.2762659914433013,
+     -0.13255199959916264
+    ],
+    "cluster_bootstrap95_by_generator_group": [
+     -0.2693456867096841,
+     -0.16060257924734483
+    ],
+    "n_clusters_family": 9,
+    "n_clusters_group": 24
+   }
+  },
+  "artifacts": {
+   "below_bks": [],
+   "below_proven_optimal": [],
+   "legacy_below_bks": []
+  }
+ },
+ "RCPSP-SM": {
+  "status": "scored",
+  "n": 40,
+  "parsed": {
+   "k": 40,
+   "rate": 1.0,
+   "wilson95": [
+    0.9123783988027135,
+    1.0
+   ]
+  },
+  "feasible": {
+   "k": 40,
+   "rate": 1.0,
+   "wilson95": [
+    0.9123783988027135,
+    1.0
+   ]
+  },
+  "verified": {
+   "k": 1,
+   "rate": 0.025,
+   "wilson95": [
+    0.0044268315026814095,
+    0.1288136896347409
+   ]
+  },
+  "joint": {
+   "k": 34,
+   "rate": 0.85,
+   "wilson95": [
+    0.709276756335103,
+    0.9293881228267964
+   ]
+  },
+  "proved_optimal": {
+   "k": 31,
+   "rate": 0.775,
+   "wilson95": [
+    0.6249690325768998,
+    0.8768390867645927
+   ]
+  },
+  "below_bks": {
+   "k": 3,
+   "rate": 0.075,
+   "wilson95": [
+    0.025836025774588198,
+    0.19864233524310543
+   ]
+  },
+  "below_proven_optimal": {
+   "k": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.08762160119728664
+   ]
+  },
+  "gap_mean_on_feasible": 0.010880342876174825,
+  "gap_median_on_feasible": 0.0,
+  "paired_vs_legacy": {
+   "n_pairs": 40,
+   "joint": {
+    "system_only": 15,
+    "legacy_only": 0,
+    "mcnemar_exact_p": 6.103515625e-05
+   },
+   "feasible": {
+    "system_only": 0,
+    "legacy_only": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "gap_diff": {
+    "n_both_feasible": 40,
+    "mean": -0.06396533353392436,
+    "cluster_bootstrap95_by_family": [
+     -0.07519404274935834,
+     -0.05444098876183189
+    ],
+    "cluster_bootstrap95_by_generator_group": [
+     -0.08558578812428533,
+     -0.04048461054751009
+    ],
+    "n_clusters_family": 4,
+    "n_clusters_group": 28
+   }
+  },
+  "artifacts": {
+   "below_bks": [
+    "schedbench-388",
+    "schedbench-1024",
+    "schedbench-1050"
+   ],
+   "below_proven_optimal": [],
+   "legacy_below_bks": [
+    "schedbench-388",
+    "schedbench-1024"
+   ]
+  },
+  "scoring": "(a) as scored by our unchanged checker (feasible = feasible for the text)",
+  "clean_text_subset": {
+   "scoring": "(b) sensitivity: items whose text has no lossy-shape sentence",
+   "n_excluded_lossy": 39,
+   "n": 1,
+   "parsed": {
+    "k": 1,
+    "rate": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "feasible": {
+    "k": 1,
+    "rate": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "verified": {
+    "k": 1,
+    "rate": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "joint": {
+    "k": 1,
+    "rate": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "proved_optimal": {
+    "k": 1,
+    "rate": 1.0,
+    "wilson95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "below_bks": {
+    "k": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.7934506856227626
+    ]
+   },
+   "below_proven_optimal": {
+    "k": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.7934506856227626
+    ]
+   },
+   "gap_mean_on_feasible": 0.0,
+   "gap_median_on_feasible": 0.0,
+   "paired_vs_legacy": {
+    "n_pairs": 1,
+    "joint": {
+     "system_only": 0,
+     "legacy_only": 0,
+     "mcnemar_exact_p": 1.0
+    },
+    "feasible": {
+     "system_only": 0,
+     "legacy_only": 0,
+     "mcnemar_exact_p": 1.0
+    },
+    "gap_diff": {
+     "n_both_feasible": 1,
+     "mean": -0.015873015873015872,
+     "cluster_bootstrap95_by_family": [
+      -0.015873015873015872,
+      -0.015873015873015872
+     ],
+     "cluster_bootstrap95_by_generator_group": [
+      -0.015873015873015872,
+      -0.015873015873015872
+     ],
+     "n_clusters_family": 1,
+     "n_clusters_group": 1
+    }
+   }
+  }
+ }
+}

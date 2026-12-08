@@ -1,4 +1,6 @@
-# Axiom frontend: what is there today and how to make it simple
+# Axiom frontend
+
+The implemented site and its run, reproduction and verification commands are in [FRONTEND_CONTEXT.md](../FRONTEND_CONTEXT.md). The original frontend inventory and implementation proposal follow for project history.
 
 This document has three parts:
 

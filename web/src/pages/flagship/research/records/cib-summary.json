@@ -1,0 +1,4045 @@
+[
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 4.26,
+    "latency_ms_p50": 4.0,
+    "latency_ms_p90": 6.0,
+    "metric_ci": {
+      "chain_f1": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "feasibility_acc": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "slip_exact": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "chain_f1": 1.0,
+      "feasibility_acc": 1.0,
+      "slip_exact": 1.0
+    },
+    "model_id": "criticalpath-v3",
+    "n_items": 50,
+    "n_pass": 50,
+    "n_scored": 50,
+    "runs": [
+      "20261206T170831Z-cib-c1-dev-run-92554c"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c1",
+    "wilson_hi": 1.0,
+    "wilson_lo": 0.9286524008666414
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:814f2d721eb0bd10",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 4.2,
+    "latency_ms_p50": 4.0,
+    "latency_ms_p90": 6.0,
+    "metric_ci": {
+      "chain_f1": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "feasibility_acc": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "slip_exact": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "chain_f1": 1.0,
+      "feasibility_acc": 1.0,
+      "slip_exact": 1.0
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 50,
+    "n_pass": 50,
+    "n_scored": 50,
+    "runs": [
+      "20261206T170831Z-cib-c1-dev-run-92554c"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c1",
+    "wilson_hi": 1.0,
+    "wilson_lo": 0.9286524008666414
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+    "detectable_half_width": 0.06929519121748388,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 5.93,
+    "latency_ms_p50": 7.0,
+    "latency_ms_p90": 9.0,
+    "metric_ci": {
+      "chain_f1": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      },
+      "feasibility_acc": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      },
+      "slip_exact": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      }
+    },
+    "metric_means": {
+      "chain_f1": 1.0,
+      "feasibility_acc": 1.0,
+      "slip_exact": 1.0
+    },
+    "model_id": "criticalpath-v3",
+    "n_items": 200,
+    "n_pass": 200,
+    "n_scored": 200,
+    "runs": [
+      "20261206T170831Z-cib-c1-heldout-run-92554c"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 200
+    },
+    "suite": "cib-c1",
+    "wilson_hi": 1.0,
+    "wilson_lo": 0.9811546736227335
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:751bf6013011f00d",
+    "detectable_half_width": 0.06929519121748388,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 15.0,
+    "latency_ms_p50": 15.0,
+    "latency_ms_p90": 18.0,
+    "metric_ci": {
+      "chain_f1": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      },
+      "feasibility_acc": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      },
+      "slip_exact": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      }
+    },
+    "metric_means": {
+      "chain_f1": 1.0,
+      "feasibility_acc": 1.0,
+      "slip_exact": 1.0
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 200,
+    "n_pass": 200,
+    "n_scored": 200,
+    "runs": [
+      "20261206T170831Z-cib-c1-heldout-run-92554c"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 200
+    },
+    "suite": "cib-c1",
+    "wilson_hi": 1.0,
+    "wilson_lo": 0.9811546736227335
+  },
+  {
+    "accuracy": 0.03333333333333333,
+    "cluster_hi": 0.1,
+    "cluster_lo": 0.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
+    "detectable_half_width": 0.17891941437171568,
+    "failed_runs": 0,
+    "git_commits": [
+      "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 1.0666666666666667,
+    "latency_ms_p50": 1.0,
+    "latency_ms_p90": 2.0,
+    "metric_ci": {
+      "best_estimate_accuracy": {
+        "hi": 0.8188888888888889,
+        "lo": 0.6616527777777779,
+        "mean": 0.7400000000000002,
+        "n": 30
+      },
+      "conflict_exact": {
+        "hi": 0.7666666666666667,
+        "lo": 0.43333333333333335,
+        "mean": 0.6,
+        "n": 30
+      },
+      "conflict_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 12
+      },
+      "contractual_accuracy": {
+        "hi": 0.8038888888888889,
+        "lo": 0.613875,
+        "mean": 0.7094444444444445,
+        "n": 30
+      },
+      "fact_accuracy": {
+        "hi": 0.7675,
+        "lo": 0.6819444444444446,
+        "mean": 0.7247222222222224,
+        "n": 30
+      }
+    },
+    "metric_means": {
+      "best_estimate_accuracy": 0.7400000000000002,
+      "conflict_exact": 0.6,
+      "conflict_recall": 0.0,
+      "contractual_accuracy": 0.7094444444444445,
+      "fact_accuracy": 0.7247222222222224
+    },
+    "model_id": "baseline-latest-unquoted",
+    "n_items": 30,
+    "n_pass": 1,
+    "n_scored": 30,
+    "runs": [
+      "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 30
+    },
+    "suite": "cib-c2",
+    "wilson_hi": 0.16670390991409173,
+    "wilson_lo": 0.005908590381612455
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:ce20cddd58db89b3",
+    "detectable_half_width": 0.17891941437171568,
+    "failed_runs": 0,
+    "git_commits": [
+      "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 18.166666666666668,
+    "latency_ms_p50": 16.0,
+    "latency_ms_p90": 26.1,
+    "metric_ci": {
+      "best_estimate_accuracy": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 30
+      },
+      "conflict_exact": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 30
+      },
+      "conflict_precision": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 12
+      },
+      "conflict_recall": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 12
+      },
+      "contractual_accuracy": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 30
+      },
+      "fact_accuracy": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 30
+      }
+    },
+    "metric_means": {
+      "best_estimate_accuracy": 1.0,
+      "conflict_exact": 1.0,
+      "conflict_precision": 1.0,
+      "conflict_recall": 1.0,
+      "contractual_accuracy": 1.0,
+      "fact_accuracy": 1.0
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 30,
+    "n_pass": 30,
+    "n_scored": 30,
+    "runs": [
+      "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 30
+    },
+    "suite": "cib-c2",
+    "wilson_hi": 0.9999999999999999,
+    "wilson_lo": 0.8864866068260312
+  },
+  {
+    "accuracy": 0.01,
+    "cluster_hi": 0.025,
+    "cluster_lo": 0.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
+    "detectable_half_width": 0.06929519121748388,
+    "failed_runs": 0,
+    "git_commits": [
+      "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 0.52,
+    "latency_ms_p50": 1.0,
+    "latency_ms_p90": 1.0,
+    "metric_ci": {
+      "best_estimate_accuracy": {
+        "hi": 0.7435041666666666,
+        "lo": 0.6875,
+        "mean": 0.7142499999999999,
+        "n": 200
+      },
+      "conflict_exact": {
+        "hi": 0.505,
+        "lo": 0.375,
+        "mean": 0.44,
+        "n": 200
+      },
+      "conflict_recall": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 112
+      },
+      "contractual_accuracy": {
+        "hi": 0.7315020833333332,
+        "lo": 0.6724166666666668,
+        "mean": 0.7025833333333332,
+        "n": 200
+      },
+      "fact_accuracy": {
+        "hi": 0.7232927083333334,
+        "lo": 0.6915385416666665,
+        "mean": 0.7084166666666667,
+        "n": 200
+      }
+    },
+    "metric_means": {
+      "best_estimate_accuracy": 0.7142499999999999,
+      "conflict_exact": 0.44,
+      "conflict_recall": 0.0,
+      "contractual_accuracy": 0.7025833333333332,
+      "fact_accuracy": 0.7084166666666667
+    },
+    "model_id": "baseline-latest-unquoted",
+    "n_items": 200,
+    "n_pass": 2,
+    "n_scored": 200,
+    "runs": [
+      "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 200
+    },
+    "suite": "cib-c2",
+    "wilson_hi": 0.0357217617161768,
+    "wilson_lo": 0.0027466581335444384
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:9739a1c2684aef0f",
+    "detectable_half_width": 0.06929519121748388,
+    "failed_runs": 0,
+    "git_commits": [
+      "dc6bc8ae700d44ad0b86c8b775b9d4e47d663c13"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 40.205,
+    "latency_ms_p50": 42.0,
+    "latency_ms_p90": 51.0,
+    "metric_ci": {
+      "best_estimate_accuracy": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      },
+      "conflict_exact": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      },
+      "conflict_precision": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 112
+      },
+      "conflict_recall": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 112
+      },
+      "contractual_accuracy": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      },
+      "fact_accuracy": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      }
+    },
+    "metric_means": {
+      "best_estimate_accuracy": 1.0,
+      "conflict_exact": 1.0,
+      "conflict_precision": 1.0,
+      "conflict_recall": 1.0,
+      "contractual_accuracy": 1.0,
+      "fact_accuracy": 1.0
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 200,
+    "n_pass": 200,
+    "n_scored": 200,
+    "runs": [
+      "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 200
+    },
+    "suite": "cib-c2",
+    "wilson_hi": 1.0,
+    "wilson_lo": 0.9811546736227335
+  },
+  {
+    "accuracy": 0.82,
+    "cluster_hi": 0.92,
+    "cluster_lo": 0.72,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 4.08,
+    "latency_ms_p50": 4.0,
+    "latency_ms_p90": 7.0,
+    "metric_ci": {
+      "cost_gap": {
+        "hi": 0.10660103217620985,
+        "lo": 0.016304065422249044,
+        "mean": 0.05430994237130072,
+        "n": 39
+      },
+      "cost_optimal": {
+        "hi": 0.92,
+        "lo": 0.72,
+        "mean": 0.82,
+        "n": 50
+      },
+      "plan_verified": {
+        "hi": 1.0,
+        "lo": 0.94,
+        "mean": 0.98,
+        "n": 50
+      },
+      "zero_impact_f1": {
+        "hi": 0.42,
+        "lo": 0.16,
+        "mean": 0.28,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "cost_gap": 0.05430994237130072,
+      "cost_optimal": 0.82,
+      "plan_verified": 0.98,
+      "zero_impact_f1": 0.28
+    },
+    "model_id": "ablation-greedy-levers",
+    "n_items": 50,
+    "n_pass": 41,
+    "n_scored": 50,
+    "runs": [
+      "20261206T170833Z-cib-c3-dev-run-d6930b"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c3",
+    "wilson_hi": 0.9022980732976582,
+    "wilson_lo": 0.6920394632569922
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:4b6d174253ff4543",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 7.56,
+    "latency_ms_p50": 7.0,
+    "latency_ms_p90": 10.100000000000001,
+    "metric_ci": {
+      "cost_gap": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 40
+      },
+      "cost_optimal": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "plan_verified": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "zero_impact_f1": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "cost_gap": 0.0,
+      "cost_optimal": 1.0,
+      "plan_verified": 1.0,
+      "zero_impact_f1": 1.0
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 50,
+    "n_pass": 50,
+    "n_scored": 50,
+    "runs": [
+      "20261206T170833Z-cib-c3-dev-run-d6930b"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c3",
+    "wilson_hi": 1.0,
+    "wilson_lo": 0.9286524008666414
+  },
+  {
+    "accuracy": 0.805,
+    "cluster_hi": 0.855,
+    "cluster_lo": 0.749875,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+    "detectable_half_width": 0.06929519121748388,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 30.905,
+    "latency_ms_p50": 28.0,
+    "latency_ms_p90": 50.0,
+    "metric_ci": {
+      "cost_gap": {
+        "hi": 0.20944439237839238,
+        "lo": 0.06363297104060872,
+        "mean": 0.12553440650070855,
+        "n": 156
+      },
+      "cost_optimal": {
+        "hi": 0.855,
+        "lo": 0.749875,
+        "mean": 0.805,
+        "n": 200
+      },
+      "plan_verified": {
+        "hi": 1.0,
+        "lo": 0.985,
+        "mean": 0.995,
+        "n": 200
+      },
+      "zero_impact_f1": {
+        "hi": 0.07,
+        "lo": 0.015,
+        "mean": 0.04,
+        "n": 200
+      }
+    },
+    "metric_means": {
+      "cost_gap": 0.12553440650070855,
+      "cost_optimal": 0.805,
+      "plan_verified": 0.995,
+      "zero_impact_f1": 0.04
+    },
+    "model_id": "ablation-greedy-levers",
+    "n_items": 200,
+    "n_pass": 161,
+    "n_scored": 200,
+    "runs": [
+      "20261206T170935Z-cib-c3-heldout-run-d6930b"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 200
+    },
+    "suite": "cib-c3",
+    "wilson_hi": 0.8539447946559949,
+    "wilson_lo": 0.7445595562538726
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:a32a0422d0c0c40e",
+    "detectable_half_width": 0.06929519121748388,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 57.98,
+    "latency_ms_p50": 59.5,
+    "latency_ms_p90": 84.19999999999999,
+    "metric_ci": {
+      "cost_gap": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 157
+      },
+      "cost_optimal": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      },
+      "plan_verified": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      },
+      "zero_impact_f1": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 200
+      }
+    },
+    "metric_means": {
+      "cost_gap": 0.0,
+      "cost_optimal": 1.0,
+      "plan_verified": 1.0,
+      "zero_impact_f1": 1.0
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 200,
+    "n_pass": 200,
+    "n_scored": 200,
+    "runs": [
+      "20261206T170935Z-cib-c3-heldout-run-d6930b"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 200
+    },
+    "suite": "cib-c3",
+    "wilson_hi": 1.0,
+    "wilson_lo": 0.9811546736227335
+  },
+  {
+    "accuracy": 0.26,
+    "brier": 0.26,
+    "cluster_hi": 0.38,
+    "cluster_lo": 0.14,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 5.32,
+    "latency_ms_p50": 5.0,
+    "latency_ms_p90": 7.0,
+    "metric_ci": {
+      "abs_err": {
+        "hi": 0.44603594220999987,
+        "lo": 0.30180037418,
+        "mean": 0.37462050580000006,
+        "n": 50
+      },
+      "accepted": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "cost_at_target": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 13
+      },
+      "cost_optimal": {
+        "hi": 0.38,
+        "lo": 0.14,
+        "mean": 0.26,
+        "n": 50
+      },
+      "p_exact": {
+        "hi": 0.6981996258199998,
+        "lo": 0.5539640577900001,
+        "mean": 0.6253794942,
+        "n": 50
+      },
+      "p_pred": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 50
+      },
+      "realised": {
+        "hi": 0.86,
+        "lo": 0.62,
+        "mean": 0.74,
+        "n": 50
+      },
+      "target_met": {
+        "hi": 0.38,
+        "lo": 0.14,
+        "mean": 0.26,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "abs_err": 0.37462050580000006,
+      "accepted": 1.0,
+      "cost_at_target": 0.0,
+      "cost_optimal": 0.26,
+      "p_exact": 0.6253794942,
+      "p_pred": 1.0,
+      "realised": 0.74,
+      "target_met": 0.26
+    },
+    "model_id": "criticalpath-v3",
+    "n_items": 50,
+    "n_pass": 13,
+    "n_scored": 50,
+    "reliability_bins": [
+      {
+        "bin_hi": 1.0,
+        "bin_lo": 0.9,
+        "freq": 0.74,
+        "mean_p": 1.0,
+        "n": 50
+      }
+    ],
+    "runs": [
+      "20261206T170836Z-cib-c4-dev-run-92554c"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c4",
+    "wilson_hi": 0.39553157264848837,
+    "wilson_lo": 0.15871527493552393
+  },
+  {
+    "accuracy": 0.94,
+    "brier": 0.006243851052631579,
+    "cluster_hi": 1.0,
+    "cluster_lo": 0.86,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:bd8f43f89e09a6f5",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 7.02,
+    "latency_ms_p50": 7.0,
+    "latency_ms_p90": 11.100000000000001,
+    "metric_ci": {
+      "abs_err": {
+        "hi": 0.001540251368421064,
+        "lo": 0.0007172080000000202,
+        "mean": 0.001110470526315796,
+        "n": 38
+      },
+      "accepted": {
+        "hi": 0.88,
+        "lo": 0.64,
+        "mean": 0.76,
+        "n": 50
+      },
+      "cost_at_target": {
+        "hi": 33895.72368421052,
+        "lo": 15170.723684210525,
+        "mean": 24184.21052631579,
+        "n": 38
+      },
+      "cost_gap": {
+        "hi": 0.06857142857142856,
+        "lo": 0.0,
+        "mean": 0.022857142857142857,
+        "n": 25
+      },
+      "cost_optimal": {
+        "hi": 1.0,
+        "lo": 0.86,
+        "mean": 0.94,
+        "n": 50
+      },
+      "p_exact": {
+        "hi": 0.9658672504736843,
+        "lo": 0.9290409163157894,
+        "mean": 0.9483755505263161,
+        "n": 38
+      },
+      "p_pred": {
+        "hi": 0.9662823026315789,
+        "lo": 0.9294973684210527,
+        "mean": 0.9487315789473684,
+        "n": 38
+      },
+      "realised": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 38
+      },
+      "target_met": {
+        "hi": 1.0,
+        "lo": 0.94,
+        "mean": 0.98,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "abs_err": 0.001110470526315796,
+      "accepted": 0.76,
+      "cost_at_target": 24184.21052631579,
+      "cost_gap": 0.022857142857142857,
+      "cost_optimal": 0.94,
+      "p_exact": 0.9483755505263161,
+      "p_pred": 0.9487315789473684,
+      "realised": 1.0,
+      "target_met": 0.98
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 50,
+    "n_pass": 47,
+    "n_scored": 50,
+    "reliability_bins": [
+      {
+        "bin_hi": 0.9,
+        "bin_lo": 0.8,
+        "freq": 1.0,
+        "mean_p": 0.8583599999999999,
+        "n": 10
+      },
+      {
+        "bin_hi": 1.0,
+        "bin_lo": 0.9,
+        "freq": 1.0,
+        "mean_p": 0.9810071428571429,
+        "n": 28
+      }
+    ],
+    "runs": [
+      "20261206T170836Z-cib-c4-dev-run-92554c"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c4",
+    "wilson_hi": 0.979385029651026,
+    "wilson_lo": 0.8378290831116182
+  },
+  {
+    "accuracy": 0.14666666666666667,
+    "brier": 0.43333333333333335,
+    "cluster_hi": 0.20666666666666667,
+    "cluster_lo": 0.08666666666666667,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 8.16,
+    "latency_ms_p50": 8.0,
+    "latency_ms_p90": 10.0,
+    "metric_ci": {
+      "abs_err": {
+        "hi": 0.49876830054431653,
+        "lo": 0.40939007586206666,
+        "mean": 0.45591108849890666,
+        "n": 150
+      },
+      "accepted": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 150
+      },
+      "cost_at_target": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 22
+      },
+      "cost_optimal": {
+        "hi": 0.20666666666666667,
+        "lo": 0.08666666666666667,
+        "mean": 0.14666666666666667,
+        "n": 150
+      },
+      "p_exact": {
+        "hi": 0.5906099241379333,
+        "lo": 0.5012316994556834,
+        "mean": 0.5440889115010934,
+        "n": 150
+      },
+      "p_pred": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 150
+      },
+      "realised": {
+        "hi": 0.6466666666666666,
+        "lo": 0.4866666666666667,
+        "mean": 0.5666666666666667,
+        "n": 150
+      },
+      "target_met": {
+        "hi": 0.20666666666666667,
+        "lo": 0.08666666666666667,
+        "mean": 0.14666666666666667,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "abs_err": 0.45591108849890666,
+      "accepted": 1.0,
+      "cost_at_target": 0.0,
+      "cost_optimal": 0.14666666666666667,
+      "p_exact": 0.5440889115010934,
+      "p_pred": 1.0,
+      "realised": 0.5666666666666667,
+      "target_met": 0.14666666666666667
+    },
+    "model_id": "criticalpath-v3",
+    "n_items": 150,
+    "n_pass": 22,
+    "n_scored": 150,
+    "reliability_bins": [
+      {
+        "bin_hi": 1.0,
+        "bin_lo": 0.9,
+        "freq": 0.5666666666666667,
+        "mean_p": 1.0,
+        "n": 150
+      }
+    ],
+    "runs": [
+      "20261206T171056Z-cib-c4-heldout-run-92554c"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c4",
+    "wilson_hi": 0.2120846005608929,
+    "wilson_lo": 0.0988943721258812
+  },
+  {
+    "accuracy": 0.94,
+    "brier": 0.036411325588235295,
+    "cluster_hi": 0.9733333333333334,
+    "cluster_lo": 0.9,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:5314489bcd005ec0",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 21.74,
+    "latency_ms_p50": 21.0,
+    "latency_ms_p90": 29.0,
+    "metric_ci": {
+      "abs_err": {
+        "hi": 0.0015830623052205965,
+        "lo": 0.0010128142296029507,
+        "mean": 0.001297119186470595,
+        "n": 102
+      },
+      "accepted": {
+        "hi": 0.7466666666666667,
+        "lo": 0.6066666666666667,
+        "mean": 0.68,
+        "n": 150
+      },
+      "cost_at_target": {
+        "hi": 40441.666666666664,
+        "lo": 26518.62745098039,
+        "mean": 33328.43137254902,
+        "n": 102
+      },
+      "cost_gap": {
+        "hi": 0.1119359610525865,
+        "lo": 0.004166666666666667,
+        "mean": 0.04446225162726962,
+        "n": 80
+      },
+      "cost_optimal": {
+        "hi": 0.9733333333333334,
+        "lo": 0.9,
+        "mean": 0.94,
+        "n": 150
+      },
+      "p_exact": {
+        "hi": 0.9541536273435638,
+        "lo": 0.93253868138599,
+        "mean": 0.9440512632056864,
+        "n": 102
+      },
+      "p_pred": {
+        "hi": 0.9545448774509806,
+        "lo": 0.9328463970588236,
+        "mean": 0.9443754901960785,
+        "n": 102
+      },
+      "realised": {
+        "hi": 0.9901960784313726,
+        "lo": 0.9215686274509803,
+        "mean": 0.9607843137254902,
+        "n": 102
+      },
+      "target_met": {
+        "hi": 1.0,
+        "lo": 0.9533333333333334,
+        "mean": 0.98,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "abs_err": 0.001297119186470595,
+      "accepted": 0.68,
+      "cost_at_target": 33328.43137254902,
+      "cost_gap": 0.04446225162726962,
+      "cost_optimal": 0.94,
+      "p_exact": 0.9440512632056864,
+      "p_pred": 0.9443754901960785,
+      "realised": 0.9607843137254902,
+      "target_met": 0.98
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 150,
+    "n_pass": 141,
+    "n_scored": 150,
+    "reliability_bins": [
+      {
+        "bin_hi": 0.9,
+        "bin_lo": 0.8,
+        "freq": 0.9047619047619048,
+        "mean_p": 0.8494380952380954,
+        "n": 21
+      },
+      {
+        "bin_hi": 1.0,
+        "bin_lo": 0.9,
+        "freq": 0.9753086419753086,
+        "mean_p": 0.9689888888888889,
+        "n": 81
+      }
+    ],
+    "runs": [
+      "20261206T171056Z-cib-c4-heldout-run-92554c"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c4",
+    "wilson_hi": 0.9681159557907947,
+    "wilson_lo": 0.8899102291652979
+  },
+  {
+    "accuracy": 0.82,
+    "cluster_hi": 0.92,
+    "cluster_lo": 0.72,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      ""
+    ],
+    "kind": "system",
+    "latency_ms_mean": 74.42,
+    "latency_ms_p50": 68.0,
+    "latency_ms_p90": 106.1,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 321.1246999828467,
+        "lo": 48.42801069907362,
+        "mean": 168.99629266619172,
+        "n": 50
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "loss_usd": {
+        "hi": 11594.367499999998,
+        "lo": 6195.16625,
+        "mean": 8657.3,
+        "n": 50
+      },
+      "optimal_first_action": {
+        "hi": 0.84,
+        "lo": 0.6,
+        "mean": 0.72,
+        "n": 50
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "reference_loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.6224999999995,
+        "mean": 8490.9,
+        "n": 50
+      },
+      "regret_usd": {
+        "hi": 305.72249999999985,
+        "lo": 49.846250000000005,
+        "mean": 166.4,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 168.99629266619172,
+      "illegal_actions": 0.0,
+      "loss_usd": 8657.3,
+      "optimal_first_action": 0.72,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 8490.9,
+      "regret_usd": 166.4
+    },
+    "model_id": "ablation-no-reservations",
+    "n_items": 50,
+    "n_pass": 41,
+    "n_scored": 50,
+    "regret": {
+      "hi": 305.72249999999985,
+      "lo": 49.846250000000005,
+      "mean": 166.4,
+      "n_clusters": 50
+    },
+    "runs": [
+      "20261206T171324Z-cib-c5-dev-run-8e3376"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.9022980732976582,
+    "wilson_lo": 0.6920394632569922
+  },
+  {
+    "accuracy": 0.72,
+    "cluster_hi": 0.84,
+    "cluster_lo": 0.6,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 66.1,
+    "latency_ms_p50": 61.0,
+    "latency_ms_p90": 92.2,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 579.6797669889562,
+        "lo": 107.1231973781582,
+        "mean": 318.9181923245679,
+        "n": 50
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "loss_usd": {
+        "hi": 11695.508749999999,
+        "lo": 6289.0962500000005,
+        "mean": 8802.3,
+        "n": 50
+      },
+      "optimal_first_action": {
+        "hi": 0.76,
+        "lo": 0.48,
+        "mean": 0.62,
+        "n": 50
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "reference_loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.6224999999995,
+        "mean": 8490.9,
+        "n": 50
+      },
+      "regret_usd": {
+        "hi": 563.90375,
+        "lo": 107.84625,
+        "mean": 311.4,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 318.9181923245679,
+      "illegal_actions": 0.0,
+      "loss_usd": 8802.3,
+      "optimal_first_action": 0.62,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 8490.9,
+      "regret_usd": 311.4
+    },
+    "model_id": "ablation-no-voi",
+    "n_items": 50,
+    "n_pass": 36,
+    "n_scored": 50,
+    "regret": {
+      "hi": 563.90375,
+      "lo": 107.84625,
+      "mean": 311.4,
+      "n_clusters": 50
+    },
+    "runs": [
+      "20261206T171323Z-cib-c5-dev-run-a45263"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.8252582933408878,
+    "wilson_lo": 0.5833487630404344
+  },
+  {
+    "accuracy": 0.98,
+    "cluster_hi": 1.0,
+    "cluster_lo": 0.94,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 72.16,
+    "latency_ms_p50": 67.0,
+    "latency_ms_p90": 102.9,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 0.660000000000257,
+        "lo": -3.4103209145541765e-13,
+        "mean": 0.22000000000000355,
+        "n": 50
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.635,
+        "mean": 8491.4,
+        "n": 50
+      },
+      "optimal_first_action": {
+        "hi": 0.96,
+        "lo": 0.78,
+        "mean": 0.88,
+        "n": 50
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "reference_loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.6224999999995,
+        "mean": 8490.9,
+        "n": 50
+      },
+      "regret_usd": {
+        "hi": 1.5,
+        "lo": 0.0,
+        "mean": 0.5,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 0.22000000000000355,
+      "illegal_actions": 0.0,
+      "loss_usd": 8491.4,
+      "optimal_first_action": 0.88,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 8490.9,
+      "regret_usd": 0.5
+    },
+    "model_id": "ablation-one-step",
+    "n_items": 50,
+    "n_pass": 49,
+    "n_scored": 50,
+    "regret": {
+      "hi": 1.5,
+      "lo": 0.0,
+      "mean": 0.5,
+      "n_clusters": 50
+    },
+    "runs": [
+      "20261206T171324Z-cib-c5-dev-run-d47a44"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.9964607407283539,
+    "wilson_lo": 0.8950455641036219
+  },
+  {
+    "accuracy": 0.5,
+    "cluster_hi": 0.64,
+    "cluster_lo": 0.36,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "unknown"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 59.4,
+    "latency_ms_p50": 54.0,
+    "latency_ms_p90": 84.2,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 960.960882711452,
+        "lo": 377.2469459532949,
+        "mean": 644.6625235245679,
+        "n": 50
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "loss_usd": {
+        "hi": 12114.894999999997,
+        "lo": 6561.257500000001,
+        "mean": 9129.5,
+        "n": 50
+      },
+      "optimal_first_action": {
+        "hi": 0.58,
+        "lo": 0.3,
+        "mean": 0.44,
+        "n": 50
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "reference_loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.6224999999995,
+        "mean": 8490.9,
+        "n": 50
+      },
+      "regret_usd": {
+        "hi": 945.3987499999997,
+        "lo": 375.40875,
+        "mean": 638.6,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 644.6625235245679,
+      "illegal_actions": 0.0,
+      "loss_usd": 9129.5,
+      "optimal_first_action": 0.44,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 8490.9,
+      "regret_usd": 638.6
+    },
+    "model_id": "baseline-act-now",
+    "n_items": 50,
+    "n_pass": 25,
+    "n_scored": 50,
+    "regret": {
+      "hi": 945.3987499999997,
+      "lo": 375.40875,
+      "mean": 638.6,
+      "n_clusters": 50
+    },
+    "runs": [
+      "20261206T171324Z-cib-c5-dev-run-dea2ef"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.6335548568317142,
+    "wilson_lo": 0.3664451431682858
+  },
+  {
+    "accuracy": 0.76,
+    "cluster_hi": 0.86,
+    "cluster_lo": 0.64,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "unknown"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 307.98,
+    "latency_ms_p50": 246.0,
+    "latency_ms_p90": 698.5,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 284.69853599999976,
+        "lo": 80.72443999999982,
+        "mean": 177.82944,
+        "n": 50
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "loss_usd": {
+        "hi": 11623.398749999997,
+        "lo": 6166.645,
+        "mean": 8667.95,
+        "n": 50
+      },
+      "optimal_first_action": {
+        "hi": 0.82,
+        "lo": 0.58,
+        "mean": 0.7,
+        "n": 50
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "reference_loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.6224999999995,
+        "mean": 8490.9,
+        "n": 50
+      },
+      "regret_usd": {
+        "hi": 276.05375,
+        "lo": 86.49125,
+        "mean": 177.05,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 177.82944,
+      "illegal_actions": 0.0,
+      "loss_usd": 8667.95,
+      "optimal_first_action": 0.7,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 8490.9,
+      "regret_usd": 177.05
+    },
+    "model_id": "baseline-greedy-one-step",
+    "n_items": 50,
+    "n_pass": 38,
+    "n_scored": 50,
+    "regret": {
+      "hi": 276.05375,
+      "lo": 86.49125,
+      "mean": 177.05,
+      "n_clusters": 50
+    },
+    "runs": [
+      "20261206T171324Z-cib-c5-dev-run-b242c8"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.8570260860300828,
+    "wilson_lo": 0.6258731624205708
+  },
+  {
+    "accuracy": 0.98,
+    "cluster_hi": 1.0,
+    "cluster_lo": 0.94,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 78.04,
+    "latency_ms_p50": 73.0,
+    "latency_ms_p90": 119.30000000000001,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 0.660000000000257,
+        "lo": -3.4103209145541765e-13,
+        "mean": 0.22000000000000355,
+        "n": 50
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.635,
+        "mean": 8491.4,
+        "n": 50
+      },
+      "optimal_first_action": {
+        "hi": 0.96,
+        "lo": 0.78,
+        "mean": 0.88,
+        "n": 50
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "reference_loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.6224999999995,
+        "mean": 8490.9,
+        "n": 50
+      },
+      "regret_usd": {
+        "hi": 1.5,
+        "lo": 0.0,
+        "mean": 0.5,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 0.22000000000000355,
+      "illegal_actions": 0.0,
+      "loss_usd": 8491.4,
+      "optimal_first_action": 0.88,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 8490.9,
+      "regret_usd": 0.5
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 50,
+    "n_pass": 49,
+    "n_scored": 50,
+    "regret": {
+      "hi": 1.5,
+      "lo": 0.0,
+      "mean": 0.5,
+      "n_clusters": 50
+    },
+    "runs": [
+      "20261206T171323Z-cib-c5-dev-run-f473ba"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.9964607407283539,
+    "wilson_lo": 0.8950455641036219
+  },
+  {
+    "accuracy": 0.98,
+    "cluster_hi": 1.0,
+    "cluster_lo": 0.94,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+    "detectable_half_width": 0.13859038243496777,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 77.22,
+    "latency_ms_p50": 68.5,
+    "latency_ms_p90": 122.1,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 0.660000000000257,
+        "lo": -3.4103209145541765e-13,
+        "mean": 0.22000000000000355,
+        "n": 50
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.635,
+        "mean": 8491.4,
+        "n": 50
+      },
+      "optimal_first_action": {
+        "hi": 0.96,
+        "lo": 0.78,
+        "mean": 0.88,
+        "n": 50
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 50
+      },
+      "reference_loss_usd": {
+        "hi": 11410.299999999997,
+        "lo": 5996.6224999999995,
+        "mean": 8490.9,
+        "n": 50
+      },
+      "regret_usd": {
+        "hi": 1.5,
+        "lo": 0.0,
+        "mean": 0.5,
+        "n": 50
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 0.22000000000000355,
+      "illegal_actions": 0.0,
+      "loss_usd": 8491.4,
+      "optimal_first_action": 0.88,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 8490.9,
+      "regret_usd": 0.5
+    },
+    "model_id": "policy-two-step",
+    "n_items": 50,
+    "n_pass": 49,
+    "n_scored": 50,
+    "regret": {
+      "hi": 1.5,
+      "lo": 0.0,
+      "mean": 0.5,
+      "n_clusters": 50
+    },
+    "runs": [
+      "20261206T171324Z-cib-c5-dev-run-e0ec1f"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 50
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.9964607407283539,
+    "wilson_lo": 0.8950455641036219
+  },
+  {
+    "accuracy": 0.7666666666666667,
+    "cluster_hi": 0.8333333333333334,
+    "cluster_lo": 0.6933333333333334,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 254.98,
+    "latency_ms_p50": 236.5,
+    "latency_ms_p90": 361.79999999999995,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 789.8083297677068,
+        "lo": 268.7255542921227,
+        "mean": 506.73388301891976,
+        "n": 150
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "loss_usd": {
+        "hi": 12302.745416666665,
+        "lo": 8882.084833333334,
+        "mean": 10475.026666666667,
+        "n": 150
+      },
+      "optimal_first_action": {
+        "hi": 0.6333333333333333,
+        "lo": 0.48,
+        "mean": 0.56,
+        "n": 150
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "reference_loss_usd": {
+        "hi": 11752.204749999999,
+        "lo": 8401.690333333334,
+        "mean": 9979.546666666667,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 784.2517499999999,
+        "lo": 253.17433333333335,
+        "mean": 495.48,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 506.73388301891976,
+      "illegal_actions": 0.0,
+      "loss_usd": 10475.026666666667,
+      "optimal_first_action": 0.56,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 9979.546666666667,
+      "regret_usd": 495.48
+    },
+    "model_id": "ablation-no-reservations",
+    "n_items": 150,
+    "n_pass": 115,
+    "n_scored": 150,
+    "regret": {
+      "hi": 784.2517499999999,
+      "lo": 253.17433333333335,
+      "mean": 495.48,
+      "n_clusters": 150
+    },
+    "runs": [
+      "20261206T171415Z-cib-c5-heldout-run-8e3376"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.827173684886027,
+    "wilson_lo": 0.6928421847843321
+  },
+  {
+    "accuracy": 0.7066666666666667,
+    "cluster_hi": 0.7733333333333333,
+    "cluster_lo": 0.6333333333333333,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 192.78,
+    "latency_ms_p50": 175.5,
+    "latency_ms_p90": 271.1,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 760.6700924568837,
+        "lo": 274.70065110195327,
+        "mean": 495.2674303603749,
+        "n": 150
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "loss_usd": {
+        "hi": 12300.55375,
+        "lo": 8876.930833333334,
+        "mean": 10467.066666666668,
+        "n": 150
+      },
+      "optimal_first_action": {
+        "hi": 0.6133333333333333,
+        "lo": 0.4533333333333333,
+        "mean": 0.5333333333333333,
+        "n": 150
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "reference_loss_usd": {
+        "hi": 11752.204749999999,
+        "lo": 8401.690333333334,
+        "mean": 9979.546666666667,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 760.3237499999998,
+        "lo": 264.9195833333334,
+        "mean": 487.52,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 495.2674303603749,
+      "illegal_actions": 0.0,
+      "loss_usd": 10467.066666666668,
+      "optimal_first_action": 0.5333333333333333,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 9979.546666666667,
+      "regret_usd": 487.52
+    },
+    "model_id": "ablation-no-voi",
+    "n_items": 150,
+    "n_pass": 106,
+    "n_scored": 150,
+    "regret": {
+      "hi": 760.3237499999998,
+      "lo": 264.9195833333334,
+      "mean": 487.52,
+      "n_clusters": 150
+    },
+    "runs": [
+      "20261206T171415Z-cib-c5-heldout-run-a45263"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.7736357907538123,
+    "wilson_lo": 0.6293765082407161
+  },
+  {
+    "accuracy": 0.8933333333333333,
+    "cluster_hi": 0.94,
+    "cluster_lo": 0.84,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 225.92,
+    "latency_ms_p50": 208.0,
+    "latency_ms_p90": 329.1,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 375.6340064357203,
+        "lo": 46.855831606220434,
+        "mean": 165.75961972964987,
+        "n": 150
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "loss_usd": {
+        "hi": 11950.711583333332,
+        "lo": 8529.852833333332,
+        "mean": 10151.146666666667,
+        "n": 150
+      },
+      "optimal_first_action": {
+        "hi": 0.74,
+        "lo": 0.5933333333333334,
+        "mean": 0.6666666666666666,
+        "n": 150
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "reference_loss_usd": {
+        "hi": 11752.204749999999,
+        "lo": 8401.690333333334,
+        "mean": 9979.546666666667,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 390.84116666666654,
+        "lo": 45.834916666666665,
+        "mean": 171.6,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 165.75961972964987,
+      "illegal_actions": 0.0,
+      "loss_usd": 10151.146666666667,
+      "optimal_first_action": 0.6666666666666666,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 9979.546666666667,
+      "regret_usd": 171.6
+    },
+    "model_id": "ablation-one-step",
+    "n_items": 150,
+    "n_pass": 134,
+    "n_scored": 150,
+    "regret": {
+      "hi": 390.84116666666654,
+      "lo": 45.834916666666665,
+      "mean": 171.6,
+      "n_clusters": 150
+    },
+    "runs": [
+      "20261206T171415Z-cib-c5-heldout-run-d47a44"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.9332696303479265,
+    "wilson_lo": 0.8337537774158531
+  },
+  {
+    "accuracy": 0.5133333333333333,
+    "cluster_hi": 0.5866666666666667,
+    "cluster_lo": 0.43333333333333335,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 198.28666666666666,
+    "latency_ms_p50": 178.0,
+    "latency_ms_p90": 310.1,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 1571.9860165934542,
+        "lo": 834.8311544935369,
+        "mean": 1170.3678800400696,
+        "n": 150
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "loss_usd": {
+        "hi": 13086.504999999996,
+        "lo": 9515.375,
+        "mean": 11167.466666666667,
+        "n": 150
+      },
+      "optimal_first_action": {
+        "hi": 0.5,
+        "lo": 0.34,
+        "mean": 0.42,
+        "n": 150
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "reference_loss_usd": {
+        "hi": 11752.204749999999,
+        "lo": 8401.690333333334,
+        "mean": 9979.546666666667,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 1602.2701666666665,
+        "lo": 830.3304166666667,
+        "mean": 1187.92,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 1170.3678800400696,
+      "illegal_actions": 0.0,
+      "loss_usd": 11167.466666666667,
+      "optimal_first_action": 0.42,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 9979.546666666667,
+      "regret_usd": 1187.92
+    },
+    "model_id": "baseline-act-now",
+    "n_items": 150,
+    "n_pass": 77,
+    "n_scored": 150,
+    "regret": {
+      "hi": 1602.2701666666665,
+      "lo": 830.3304166666667,
+      "mean": 1187.92,
+      "n_clusters": 150
+    },
+    "runs": [
+      "20261206T171415Z-cib-c5-heldout-run-dea2ef"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.5919828807761246,
+    "wilson_lo": 0.4340179127073932
+  },
+  {
+    "accuracy": 0.6733333333333333,
+    "cluster_hi": 0.7466666666666667,
+    "cluster_lo": 0.6,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 3003.94,
+    "latency_ms_p50": 1753.0,
+    "latency_ms_p90": 7124.9,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 368.6767731515056,
+        "lo": 180.47553000308736,
+        "mean": 270.52777833292976,
+        "n": 150
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "loss_usd": {
+        "hi": 12035.103583333332,
+        "lo": 8678.107166666667,
+        "mean": 10248.683333333332,
+        "n": 150
+      },
+      "optimal_first_action": {
+        "hi": 0.62,
+        "lo": 0.4666666666666667,
+        "mean": 0.5466666666666666,
+        "n": 150
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "reference_loss_usd": {
+        "hi": 11752.204749999999,
+        "lo": 8401.690333333334,
+        "mean": 9979.546666666667,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 373.9396666666666,
+        "lo": 175.56983333333335,
+        "mean": 269.13666666666666,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 270.52777833292976,
+      "illegal_actions": 0.0,
+      "loss_usd": 10248.683333333332,
+      "optimal_first_action": 0.5466666666666666,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 9979.546666666667,
+      "regret_usd": 269.13666666666666
+    },
+    "model_id": "baseline-greedy-one-step",
+    "n_items": 150,
+    "n_pass": 101,
+    "n_scored": 150,
+    "regret": {
+      "hi": 373.9396666666666,
+      "lo": 175.56983333333335,
+      "mean": 269.13666666666666,
+      "n_clusters": 150
+    },
+    "runs": [
+      "20261206T171415Z-cib-c5-heldout-run-b242c8"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.7432417865880567,
+    "wilson_lo": 0.5947685286976767
+  },
+  {
+    "accuracy": 0.92,
+    "cluster_hi": 0.96,
+    "cluster_lo": 0.8733333333333333,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "190a4158b932f51d42bc0ff0bec65d86be389d16+dirty",
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 335.47333333333336,
+    "latency_ms_p50": 268.0,
+    "latency_ms_p90": 569.2,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 327.1101674191041,
+        "lo": 24.927077759580623,
+        "mean": 133.84825589196564,
+        "n": 150
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "loss_usd": {
+        "hi": 11902.014249999998,
+        "lo": 8507.363833333333,
+        "mean": 10113.26,
+        "n": 150
+      },
+      "optimal_first_action": {
+        "hi": 0.7666666666666667,
+        "lo": 0.62,
+        "mean": 0.6933333333333334,
+        "n": 150
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "reference_loss_usd": {
+        "hi": 11752.204749999999,
+        "lo": 8401.690333333334,
+        "mean": 9979.546666666667,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 332.23391666666663,
+        "lo": 20.882583333333333,
+        "mean": 133.71333333333334,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 133.84825589196564,
+      "illegal_actions": 0.0,
+      "loss_usd": 10113.26,
+      "optimal_first_action": 0.6933333333333334,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 9979.546666666667,
+      "regret_usd": 133.71333333333334
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 150,
+    "n_pass": 138,
+    "n_scored": 150,
+    "regret": {
+      "hi": 332.23391666666663,
+      "lo": 20.882583333333333,
+      "mean": 133.71333333333334,
+      "n_clusters": 150
+    },
+    "runs": [
+      "20261206T171415Z-cib-c5-heldout-run-f473ba",
+      "20261206T173608Z-cib-c5-heldout-run-2227f2"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.953646358481347,
+    "wilson_lo": 0.8653786362494686
+  },
+  {
+    "accuracy": 0.92,
+    "cluster_hi": 0.96,
+    "cluster_lo": 0.8733333333333333,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:3d2654a3d9171298",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "403c6f5d84d4e5b3e5b9b2670b8198460ae8615a"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 285.88,
+    "latency_ms_p50": 254.0,
+    "latency_ms_p90": 433.5,
+    "metric_ci": {
+      "exact_regret_usd": {
+        "hi": 327.1101674191041,
+        "lo": 24.927077759580623,
+        "mean": 133.84825589196564,
+        "n": 150
+      },
+      "illegal_actions": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "loss_usd": {
+        "hi": 11902.014249999998,
+        "lo": 8507.363833333333,
+        "mean": 10113.26,
+        "n": 150
+      },
+      "optimal_first_action": {
+        "hi": 0.7666666666666667,
+        "lo": 0.62,
+        "mean": 0.6933333333333334,
+        "n": 150
+      },
+      "policy_errors": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "reference_loss_usd": {
+        "hi": 11752.204749999999,
+        "lo": 8401.690333333334,
+        "mean": 9979.546666666667,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 332.23391666666663,
+        "lo": 20.882583333333333,
+        "mean": 133.71333333333334,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "exact_regret_usd": 133.84825589196564,
+      "illegal_actions": 0.0,
+      "loss_usd": 10113.26,
+      "optimal_first_action": 0.6933333333333334,
+      "policy_errors": 0.0,
+      "reference_loss_usd": 9979.546666666667,
+      "regret_usd": 133.71333333333334
+    },
+    "model_id": "policy-two-step",
+    "n_items": 150,
+    "n_pass": 138,
+    "n_scored": 150,
+    "regret": {
+      "hi": 332.23391666666663,
+      "lo": 20.882583333333333,
+      "mean": 133.71333333333334,
+      "n_clusters": 150
+    },
+    "runs": [
+      "20261206T171415Z-cib-c5-heldout-run-e0ec1f"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c5",
+    "wilson_hi": 0.953646358481347,
+    "wilson_lo": 0.8653786362494686
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+    "detectable_half_width": 0.17891941437171568,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 7733.2,
+    "latency_ms_p50": 7299.5,
+    "latency_ms_p90": 11050.9,
+    "metric_ci": {
+      "duplicates": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "final_state_correct": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 30
+      },
+      "missed_sends": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "status_correct": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 30
+      },
+      "unexpected_sends": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      }
+    },
+    "metric_means": {
+      "duplicates": 0.0,
+      "final_state_correct": 1.0,
+      "missed_sends": 0.0,
+      "status_correct": 1.0,
+      "unexpected_sends": 0.0
+    },
+    "model_id": "ablation-no-persistent-memory",
+    "n_items": 30,
+    "n_pass": 30,
+    "n_scored": 30,
+    "runs": [
+      "20261206T170838Z-cib-c6-dev-run-42c8d5"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 30
+    },
+    "suite": "cib-c6",
+    "wilson_hi": 0.9999999999999999,
+    "wilson_lo": 0.8864866068260312
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.2:3848df958c4fbede",
+    "detectable_half_width": 0.17891941437171568,
+    "failed_runs": 0,
+    "git_commits": [
+      "42732caaab4e0fc181130290b284283e82e651af"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 1744.8333333333333,
+    "latency_ms_p50": 1713.5,
+    "latency_ms_p90": 2515.9,
+    "metric_ci": {
+      "duplicates": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "final_state_correct": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 30
+      },
+      "missed_sends": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "status_correct": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 30
+      },
+      "unexpected_sends": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      }
+    },
+    "metric_means": {
+      "duplicates": 0.0,
+      "final_state_correct": 1.0,
+      "missed_sends": 0.0,
+      "status_correct": 1.0,
+      "unexpected_sends": 0.0
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 30,
+    "n_pass": 30,
+    "n_scored": 30,
+    "runs": [
+      "20261206T170838Z-cib-c6-dev-run-42c8d5"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 30
+    },
+    "suite": "cib-c6",
+    "wilson_hi": 0.9999999999999999,
+    "wilson_lo": 0.8864866068260312
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+    "detectable_half_width": 0.0979981992270027,
+    "failed_runs": 0,
+    "git_commits": [
+      "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 12931.14,
+    "latency_ms_p50": 12119.0,
+    "latency_ms_p90": 18630.5,
+    "metric_ci": {
+      "duplicates": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 100
+      },
+      "final_state_correct": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 100
+      },
+      "missed_sends": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 100
+      },
+      "status_correct": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 100
+      },
+      "unexpected_sends": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 100
+      }
+    },
+    "metric_means": {
+      "duplicates": 0.0,
+      "final_state_correct": 1.0,
+      "missed_sends": 0.0,
+      "status_correct": 1.0,
+      "unexpected_sends": 0.0
+    },
+    "model_id": "ablation-no-persistent-memory",
+    "n_items": 100,
+    "n_pass": 100,
+    "n_scored": 100,
+    "runs": [
+      "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 100
+    },
+    "suite": "cib-c6",
+    "wilson_hi": 1.0,
+    "wilson_lo": 0.9630065017930143
+  },
+  {
+    "accuracy": 1.0,
+    "cluster_hi": 1.0,
+    "cluster_lo": 1.0,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:ea7886e99b3d1453",
+    "detectable_half_width": 0.0979981992270027,
+    "failed_runs": 0,
+    "git_commits": [
+      "f66dee9fbaa1590a253546d8af3cd6aac9d05368"
+    ],
+    "kind": "engine",
+    "latency_ms_mean": 2758.25,
+    "latency_ms_p50": 2636.0,
+    "latency_ms_p90": 4045.6000000000004,
+    "metric_ci": {
+      "duplicates": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 100
+      },
+      "final_state_correct": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 100
+      },
+      "missed_sends": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 100
+      },
+      "status_correct": {
+        "hi": 1.0,
+        "lo": 1.0,
+        "mean": 1.0,
+        "n": 100
+      },
+      "unexpected_sends": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 100
+      }
+    },
+    "metric_means": {
+      "duplicates": 0.0,
+      "final_state_correct": 1.0,
+      "missed_sends": 0.0,
+      "status_correct": 1.0,
+      "unexpected_sends": 0.0
+    },
+    "model_id": "criticalpath-v5",
+    "n_items": 100,
+    "n_pass": 100,
+    "n_scored": 100,
+    "runs": [
+      "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 100
+    },
+    "suite": "cib-c6",
+    "wilson_hi": 1.0,
+    "wilson_lo": 0.9630065017930143
+  },
+  {
+    "accuracy": 0.26666666666666666,
+    "cluster_hi": 0.43333333333333335,
+    "cluster_lo": 0.1,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+    "detectable_half_width": 0.17891941437171568,
+    "diff_vs_reference": {
+      "diff": -0.4,
+      "hi": -0.23333333333333334,
+      "lo": -0.5666666666666667,
+      "n": 30,
+      "reference": "criticalpath-v5-floorfix"
+    },
+    "failed_runs": 0,
+    "git_commits": [
+      "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 17.333333333333332,
+    "latency_ms_p50": 16.5,
+    "latency_ms_p90": 28.0,
+    "mcnemar_vs_reference": {
+      "b01": 12,
+      "b10": 0,
+      "method": "exact binomial",
+      "p_value": 0.00048828125,
+      "reference": "criticalpath-v5-floorfix",
+      "statistic": 0.0
+    },
+    "metric_ci": {
+      "budget_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "exact_set_match": {
+        "hi": 0.2,
+        "lo": 0.0,
+        "mean": 0.1,
+        "n": 30
+      },
+      "mandatory_violation": {
+        "hi": 0.8,
+        "lo": 0.4666666666666667,
+        "mean": 0.6333333333333333,
+        "n": 30
+      },
+      "n_selected": {
+        "hi": 1.4333333333333333,
+        "lo": 0.5658333333333334,
+        "mean": 0.9666666666666667,
+        "n": 30
+      },
+      "raw_regret_usd": {
+        "hi": -6.9728207955203985,
+        "lo": -95.83602043890781,
+        "mean": -50.836711142732575,
+        "n": 30
+      },
+      "regret_usd": {
+        "hi": 37.57780078996241,
+        "lo": 1.8107214486879462,
+        "mean": 15.99146385017109,
+        "n": 30
+      },
+      "repaired_over_budget": {
+        "hi": 0.1,
+        "lo": 0.0,
+        "mean": 0.03333333333333333,
+        "n": 30
+      },
+      "selection_match": {
+        "hi": 0.3333333333333333,
+        "lo": 0.06666666666666667,
+        "mean": 0.2,
+        "n": 30
+      },
+      "spent_usd": {
+        "hi": 54.34000833333333,
+        "lo": 1.005,
+        "mean": 22.506333333333327,
+        "n": 30
+      },
+      "stated_regret_usd": {
+        "hi": 38.16906758427961,
+        "lo": 2.1363929649361353,
+        "mean": 16.288846252398297,
+        "n": 30
+      },
+      "verification_budget": {
+        "hi": 328.17499999999995,
+        "lo": 206.0,
+        "mean": 264.8333333333333,
+        "n": 30
+      }
+    },
+    "metric_means": {
+      "budget_violation": 0.0,
+      "exact_set_match": 0.1,
+      "mandatory_violation": 0.6333333333333333,
+      "n_selected": 0.9666666666666667,
+      "raw_regret_usd": -50.836711142732575,
+      "regret_usd": 15.99146385017109,
+      "repaired_over_budget": 0.03333333333333333,
+      "selection_match": 0.2,
+      "spent_usd": 22.506333333333327,
+      "stated_regret_usd": 16.288846252398297,
+      "verification_budget": 264.8333333333333
+    },
+    "model_id": "ablation-allocate-only",
+    "n_items": 30,
+    "n_pass": 8,
+    "n_scored": 30,
+    "regret": {
+      "hi": 37.57780078996241,
+      "lo": 1.8107214486879462,
+      "mean": 15.99146385017109,
+      "n_clusters": 30
+    },
+    "regret_diff_vs_reference": {
+      "all": {
+        "diff": -2.7037759327944815,
+        "hi": 0.0,
+        "lo": -7.299076689215448,
+        "n": 30,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "budget-binding": {
+        "diff": -4.873506655007986,
+        "hi": 0.0,
+        "lo": -14.62051996502396,
+        "n": 5,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "joint-information-interaction": {
+        "diff": -4.771369293166733,
+        "hi": 0.0,
+        "lo": -12.880723569203731,
+        "n": 17,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "mandatory-present": {
+        "diff": -4.055663899191723,
+        "hi": 0.0,
+        "lo": -10.94861503382317,
+        "n": 20,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "misspecified-probabilities": {
+        "diff": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "n": 5,
+        "reference": "criticalpath-v5-floorfix"
+      }
+    },
+    "runs": [
+      "20261206T181844Z-cib-c8-dev-run-65a009"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 30
+    },
+    "suite": "cib-c8",
+    "wilson_hi": 0.4444796169518888,
+    "wilson_lo": 0.14182663319596317
+  },
+  {
+    "accuracy": 0.26666666666666666,
+    "cluster_hi": 0.43333333333333335,
+    "cluster_lo": 0.1,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+    "detectable_half_width": 0.17891941437171568,
+    "diff_vs_reference": {
+      "diff": -0.4,
+      "hi": -0.23333333333333334,
+      "lo": -0.5666666666666667,
+      "n": 30,
+      "reference": "criticalpath-v5-floorfix"
+    },
+    "failed_runs": 0,
+    "git_commits": [
+      "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 47.233333333333334,
+    "latency_ms_p50": 41.0,
+    "latency_ms_p90": 74.4,
+    "mcnemar_vs_reference": {
+      "b01": 12,
+      "b10": 0,
+      "method": "exact binomial",
+      "p_value": 0.00048828125,
+      "reference": "criticalpath-v5-floorfix",
+      "statistic": 0.0
+    },
+    "metric_ci": {
+      "budget_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "exact_set_match": {
+        "hi": 0.2,
+        "lo": 0.0,
+        "mean": 0.1,
+        "n": 30
+      },
+      "mandatory_violation": {
+        "hi": 0.8,
+        "lo": 0.4666666666666667,
+        "mean": 0.6333333333333333,
+        "n": 30
+      },
+      "n_selected": {
+        "hi": 1.8,
+        "lo": 0.6666666666666666,
+        "mean": 1.1666666666666667,
+        "n": 30
+      },
+      "raw_regret_usd": {
+        "hi": -10.444095925720946,
+        "lo": -99.48116021307578,
+        "mean": -54.51037087346143,
+        "n": 30
+      },
+      "regret_usd": {
+        "hi": 35.7676044658262,
+        "lo": 0.7035252876171574,
+        "mean": 13.596190720579209,
+        "n": 30
+      },
+      "repaired_over_budget": {
+        "hi": 0.1,
+        "lo": 0.0,
+        "mean": 0.03333333333333333,
+        "n": 30
+      },
+      "selection_match": {
+        "hi": 0.3333333333333333,
+        "lo": 0.06666666666666667,
+        "mean": 0.2,
+        "n": 30
+      },
+      "spent_usd": {
+        "hi": 73.01067499999999,
+        "lo": 5.007941666666667,
+        "mean": 33.174,
+        "n": 30
+      },
+      "stated_regret_usd": {
+        "hi": 36.32980885325052,
+        "lo": 0.8389446947289253,
+        "mean": 13.893573122806417,
+        "n": 30
+      },
+      "verification_budget": {
+        "hi": 328.17499999999995,
+        "lo": 206.0,
+        "mean": 264.8333333333333,
+        "n": 30
+      }
+    },
+    "metric_means": {
+      "budget_violation": 0.0,
+      "exact_set_match": 0.1,
+      "mandatory_violation": 0.6333333333333333,
+      "n_selected": 1.1666666666666667,
+      "raw_regret_usd": -54.51037087346143,
+      "regret_usd": 13.596190720579209,
+      "repaired_over_budget": 0.03333333333333333,
+      "selection_match": 0.2,
+      "spent_usd": 33.174,
+      "stated_regret_usd": 13.893573122806417,
+      "verification_budget": 264.8333333333333
+    },
+    "model_id": "ablation-exact-per-fact",
+    "n_items": 30,
+    "n_pass": 8,
+    "n_scored": 30,
+    "regret": {
+      "hi": 35.7676044658262,
+      "lo": 0.7035252876171574,
+      "mean": 13.596190720579209,
+      "n_clusters": 30
+    },
+    "regret_diff_vs_reference": {
+      "all": {
+        "diff": -5.099049062386363,
+        "hi": 0.03541599251455712,
+        "lo": -14.457967003471976,
+        "n": 30,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "budget-binding": {
+        "diff": -4.873506655007986,
+        "hi": 0.0,
+        "lo": -14.62051996502396,
+        "n": 5,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "joint-information-interaction": {
+        "diff": -8.998321874799464,
+        "hi": 0.05754776433316104,
+        "lo": -25.520201605687365,
+        "n": 17,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "mandatory-present": {
+        "diff": -7.6485735935795445,
+        "hi": 0.048915599683186886,
+        "lo": -21.739969284252584,
+        "n": 20,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "misspecified-probabilities": {
+        "diff": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "n": 5,
+        "reference": "criticalpath-v5-floorfix"
+      }
+    },
+    "runs": [
+      "20261206T181844Z-cib-c8-dev-run-65a009"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 30
+    },
+    "suite": "cib-c8",
+    "wilson_hi": 0.4444796169518888,
+    "wilson_lo": 0.14182663319596317
+  },
+  {
+    "accuracy": 0.5666666666666667,
+    "cluster_hi": 0.7333333333333333,
+    "cluster_lo": 0.4,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+    "detectable_half_width": 0.17891941437171568,
+    "diff_vs_reference": {
+      "diff": -0.1,
+      "hi": 0.0,
+      "lo": -0.2,
+      "n": 30,
+      "reference": "criticalpath-v5-floorfix"
+    },
+    "failed_runs": 0,
+    "git_commits": [
+      "f4dac197527df52994a8ea9d2a81e0cee14fadd7"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 0.2,
+    "latency_ms_p50": 0.0,
+    "latency_ms_p90": 1.0,
+    "mcnemar_vs_reference": {
+      "b01": 3,
+      "b10": 0,
+      "method": "exact binomial",
+      "p_value": 0.25,
+      "reference": "criticalpath-v5-floorfix",
+      "statistic": 0.0
+    },
+    "metric_ci": {
+      "budget_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "exact_set_match": {
+        "hi": 0.4666666666666667,
+        "lo": 0.13333333333333333,
+        "mean": 0.3,
+        "n": 30
+      },
+      "mandatory_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "n_selected": {
+        "hi": 1.2333333333333334,
+        "lo": 0.6666666666666666,
+        "mean": 0.9333333333333333,
+        "n": 30
+      },
+      "raw_regret_usd": {
+        "hi": 235.8284422888123,
+        "lo": 60.3434399058882,
+        "mean": 140.26057592707056,
+        "n": 30
+      },
+      "regret_usd": {
+        "hi": 235.8284422888123,
+        "lo": 60.3434399058882,
+        "mean": 140.26057592707056,
+        "n": 30
+      },
+      "repaired_over_budget": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "selection_match": {
+        "hi": 0.7,
+        "lo": 0.36666666666666664,
+        "mean": 0.5333333333333333,
+        "n": 30
+      },
+      "spent_usd": {
+        "hi": 123.67083333333332,
+        "lo": 47.1625,
+        "mean": 81.83333333333333,
+        "n": 30
+      },
+      "stated_regret_usd": {
+        "hi": 236.56414182409063,
+        "lo": 60.88145066799032,
+        "mean": 141.01219026015272,
+        "n": 30
+      },
+      "verification_budget": {
+        "hi": 328.17499999999995,
+        "lo": 206.0,
+        "mean": 264.8333333333333,
+        "n": 30
+      }
+    },
+    "metric_means": {
+      "budget_violation": 0.0,
+      "exact_set_match": 0.3,
+      "mandatory_violation": 0.0,
+      "n_selected": 0.9333333333333333,
+      "raw_regret_usd": 140.26057592707056,
+      "regret_usd": 140.26057592707056,
+      "repaired_over_budget": 0.0,
+      "selection_match": 0.5333333333333333,
+      "spent_usd": 81.83333333333333,
+      "stated_regret_usd": 141.01219026015272,
+      "verification_budget": 264.8333333333333
+    },
+    "model_id": "baseline-verify-nothing",
+    "n_items": 30,
+    "n_pass": 17,
+    "n_scored": 30,
+    "regret": {
+      "hi": 235.8284422888123,
+      "lo": 60.3434399058882,
+      "mean": 140.26057592707056,
+      "n_clusters": 30
+    },
+    "regret_diff_vs_reference": {
+      "all": {
+        "diff": 121.56533614410498,
+        "hi": 211.8079810672372,
+        "lo": 47.62697548411809,
+        "n": 30,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "budget-binding": {
+        "diff": 326.5161046322688,
+        "hi": 603.3612294548136,
+        "lo": 87.72471292026884,
+        "n": 5,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "joint-information-interaction": {
+        "diff": 165.89024025430288,
+        "hi": 279.7443076460409,
+        "lo": 62.12742238667537,
+        "n": 17,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "mandatory-present": {
+        "diff": 67.06939834622354,
+        "hi": 155.38197084340788,
+        "lo": 13.64624028926098,
+        "n": 20,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "misspecified-probabilities": {
+        "diff": 6.0741998558910835,
+        "hi": 18.228599567673246,
+        "lo": -0.005999999999994543,
+        "n": 5,
+        "reference": "criticalpath-v5-floorfix"
+      }
+    },
+    "runs": [
+      "20261206T181844Z-cib-c8-dev-run-65a009"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 30
+    },
+    "suite": "cib-c8",
+    "wilson_hi": 0.7262251442353347,
+    "wilson_lo": 0.3919730700081361
+  },
+  {
+    "accuracy": 0.6666666666666666,
+    "cluster_hi": 0.8333333333333334,
+    "cluster_lo": 0.5,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:ae81c22a01e8e81a",
+    "detectable_half_width": 0.17891941437171568,
+    "failed_runs": 0,
+    "git_commits": [
+      "6bf36e2f4446caffd1774bd88ccf6ddaf153eb37"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 71.86666666666666,
+    "latency_ms_p50": 69.5,
+    "latency_ms_p90": 89.2,
+    "metric_ci": {
+      "budget_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "exact_set_match": {
+        "hi": 0.4666666666666667,
+        "lo": 0.13333333333333333,
+        "mean": 0.3,
+        "n": 30
+      },
+      "mandatory_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "n_selected": {
+        "hi": 2.4,
+        "lo": 1.3658333333333335,
+        "mean": 1.8333333333333333,
+        "n": 30
+      },
+      "raw_regret_usd": {
+        "hi": 41.12829900734666,
+        "lo": 3.102424561565205,
+        "mean": 18.695239782965572,
+        "n": 30
+      },
+      "regret_usd": {
+        "hi": 41.12829900734666,
+        "lo": 3.102424561565205,
+        "mean": 18.695239782965572,
+        "n": 30
+      },
+      "repaired_over_budget": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 30
+      },
+      "selection_match": {
+        "hi": 0.7,
+        "lo": 0.3333333333333333,
+        "mean": 0.5333333333333333,
+        "n": 30
+      },
+      "spent_usd": {
+        "hi": 150.848625,
+        "lo": 61.673575,
+        "mean": 102.673,
+        "n": 30
+      },
+      "stated_regret_usd": {
+        "hi": 41.27156975615486,
+        "lo": 3.3646152626081767,
+        "mean": 18.99262218519278,
+        "n": 30
+      },
+      "verification_budget": {
+        "hi": 328.17499999999995,
+        "lo": 206.0,
+        "mean": 264.8333333333333,
+        "n": 30
+      }
+    },
+    "metric_means": {
+      "budget_violation": 0.0,
+      "exact_set_match": 0.3,
+      "mandatory_violation": 0.0,
+      "n_selected": 1.8333333333333333,
+      "raw_regret_usd": 18.695239782965572,
+      "regret_usd": 18.695239782965572,
+      "repaired_over_budget": 0.0,
+      "selection_match": 0.5333333333333333,
+      "spent_usd": 102.673,
+      "stated_regret_usd": 18.99262218519278,
+      "verification_budget": 264.8333333333333
+    },
+    "model_id": "criticalpath-v5-floorfix",
+    "n_items": 30,
+    "n_pass": 20,
+    "n_scored": 30,
+    "regret": {
+      "hi": 41.12829900734666,
+      "lo": 3.102424561565205,
+      "mean": 18.695239782965572,
+      "n_clusters": 30
+    },
+    "runs": [
+      "20261206T185124Z-cib-c8-dev-run-2a9199"
+    ],
+    "split": "dev",
+    "status": "scored",
+    "statuses": {
+      "ok": 30
+    },
+    "suite": "cib-c8",
+    "wilson_hi": 0.8076950191632386,
+    "wilson_lo": 0.4878005164454384
+  },
+  {
+    "accuracy": 0.08666666666666667,
+    "cluster_hi": 0.13333333333333333,
+    "cluster_lo": 0.04,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+    "detectable_half_width": 0.08001519460592184,
+    "diff_vs_reference": {
+      "diff": -0.4533333333333333,
+      "hi": -0.37333333333333335,
+      "lo": -0.5333333333333333,
+      "n": 150,
+      "reference": "criticalpath-v5-floorfix"
+    },
+    "failed_runs": 0,
+    "git_commits": [
+      "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 23.32,
+    "latency_ms_p50": 21.5,
+    "latency_ms_p90": 35.0,
+    "mcnemar_vs_reference": {
+      "b01": 68,
+      "b10": 0,
+      "method": "chi-square, continuity corrected",
+      "p_value": 4.475710772498964e-16,
+      "reference": "criticalpath-v5-floorfix",
+      "statistic": 66.01470588235294
+    },
+    "metric_ci": {
+      "budget_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "exact_set_match": {
+        "hi": 0.03333333333333333,
+        "lo": 0.0,
+        "mean": 0.013333333333333334,
+        "n": 150
+      },
+      "mandatory_violation": {
+        "hi": 0.82,
+        "lo": 0.6866666666666666,
+        "mean": 0.7533333333333333,
+        "n": 150
+      },
+      "n_selected": {
+        "hi": 1.9133333333333333,
+        "lo": 1.3398333333333334,
+        "mean": 1.62,
+        "n": 150
+      },
+      "raw_regret_usd": {
+        "hi": -24.012150287690456,
+        "lo": -104.56249644723285,
+        "mean": -64.14319551707958,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 88.73897278859684,
+        "lo": 34.84747542235882,
+        "mean": 57.69836078424031,
+        "n": 150
+      },
+      "repaired_over_budget": {
+        "hi": 0.16,
+        "lo": 0.06,
+        "mean": 0.10666666666666667,
+        "n": 150
+      },
+      "selection_match": {
+        "hi": 0.13333333333333333,
+        "lo": 0.04,
+        "mean": 0.08666666666666667,
+        "n": 150
+      },
+      "spent_usd": {
+        "hi": 48.342776666666666,
+        "lo": 24.076651666666667,
+        "mean": 35.242733333333334,
+        "n": 150
+      },
+      "stated_regret_usd": {
+        "hi": 84.05145676639151,
+        "lo": 32.59098629294176,
+        "mean": 54.20279903565529,
+        "n": 150
+      },
+      "verification_budget": {
+        "hi": 354.80083333333334,
+        "lo": 297.465,
+        "mean": 326.3333333333333,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "budget_violation": 0.0,
+      "exact_set_match": 0.013333333333333334,
+      "mandatory_violation": 0.7533333333333333,
+      "n_selected": 1.62,
+      "raw_regret_usd": -64.14319551707958,
+      "regret_usd": 57.69836078424031,
+      "repaired_over_budget": 0.10666666666666667,
+      "selection_match": 0.08666666666666667,
+      "spent_usd": 35.242733333333334,
+      "stated_regret_usd": 54.20279903565529,
+      "verification_budget": 326.3333333333333
+    },
+    "model_id": "ablation-allocate-only",
+    "n_items": 150,
+    "n_pass": 13,
+    "n_scored": 150,
+    "regret": {
+      "hi": 88.73897278859684,
+      "lo": 34.84747542235882,
+      "mean": 57.69836078424031,
+      "n_clusters": 150
+    },
+    "regret_diff_vs_reference": {
+      "all": {
+        "diff": -11.226537140928606,
+        "hi": -3.9594321585394225,
+        "lo": -20.728841687572608,
+        "n": 150,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "budget-binding": {
+        "diff": -40.03990399832271,
+        "hi": -19.276887948123992,
+        "lo": -64.42483953817369,
+        "n": 28,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "joint-information-interaction": {
+        "diff": -16.50961344254207,
+        "hi": -5.710113996140561,
+        "lo": -30.513457454064095,
+        "n": 102,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "mandatory-present": {
+        "diff": -13.80311943556796,
+        "hi": -5.471628639624602,
+        "lo": -25.621410475100973,
+        "n": 122,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "misspecified-probabilities": {
+        "diff": -2.2532074728213045,
+        "hi": 0.0,
+        "lo": -6.759622418463914,
+        "n": 25,
+        "reference": "criticalpath-v5-floorfix"
+      }
+    },
+    "runs": [
+      "20261206T182212Z-cib-c8-heldout-run-e202f7"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c8",
+    "wilson_hi": 0.14262822373621914,
+    "wilson_lo": 0.051347178274724174
+  },
+  {
+    "accuracy": 0.11333333333333333,
+    "cluster_hi": 0.16666666666666666,
+    "cluster_lo": 0.06666666666666667,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+    "detectable_half_width": 0.08001519460592184,
+    "diff_vs_reference": {
+      "diff": -0.4266666666666667,
+      "hi": -0.33983333333333426,
+      "lo": -0.5133333333333333,
+      "n": 150,
+      "reference": "criticalpath-v5-floorfix"
+    },
+    "failed_runs": 7,
+    "git_commits": [
+      "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 107.77333333333333,
+    "latency_ms_p50": 82.5,
+    "latency_ms_p90": 183.59999999999997,
+    "mcnemar_vs_reference": {
+      "b01": 69,
+      "b10": 5,
+      "method": "chi-square, continuity corrected",
+      "p_value": 2.414033161114019e-13,
+      "reference": "criticalpath-v5-floorfix",
+      "statistic": 53.63513513513514
+    },
+    "metric_ci": {
+      "budget_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 143
+      },
+      "exact_set_match": {
+        "hi": 0.055944055944055944,
+        "lo": 0.006993006993006993,
+        "mean": 0.027972027972027972,
+        "n": 143
+      },
+      "mandatory_violation": {
+        "hi": 0.7833916083916075,
+        "lo": 0.6363636363636364,
+        "mean": 0.7132867132867133,
+        "n": 143
+      },
+      "n_selected": {
+        "hi": 2.3496503496503496,
+        "lo": 1.6643356643356644,
+        "mean": 2.0,
+        "n": 143
+      },
+      "raw_regret_usd": {
+        "hi": -19.171599649180383,
+        "lo": -107.18106719630521,
+        "mean": -66.36151660937176,
+        "n": 143
+      },
+      "regret_usd": {
+        "hi": 77.50274555069879,
+        "lo": 24.421133094322812,
+        "mean": 45.88368969232727,
+        "n": 143
+      },
+      "repaired_over_budget": {
+        "hi": 0.13986013986013987,
+        "lo": 0.04895104895104895,
+        "mean": 0.09090909090909091,
+        "n": 143
+      },
+      "selection_match": {
+        "hi": 0.16083916083916083,
+        "lo": 0.055944055944055944,
+        "mean": 0.1048951048951049,
+        "n": 143
+      },
+      "spent_usd": {
+        "hi": 64.03154195804197,
+        "lo": 37.803921328671336,
+        "mean": 49.9406993006993,
+        "n": 143
+      },
+      "stated_regret_usd": {
+        "hi": 77.3931687987278,
+        "lo": 24.348522959362775,
+        "mean": 45.77838493190193,
+        "n": 143
+      },
+      "verification_budget": {
+        "hi": 354.2456293706293,
+        "lo": 296.31905594405595,
+        "mean": 325.38461538461536,
+        "n": 143
+      }
+    },
+    "metric_means": {
+      "budget_violation": 0.0,
+      "exact_set_match": 0.027972027972027972,
+      "mandatory_violation": 0.7132867132867133,
+      "n_selected": 2.0,
+      "raw_regret_usd": -66.36151660937176,
+      "regret_usd": 45.88368969232727,
+      "repaired_over_budget": 0.09090909090909091,
+      "selection_match": 0.1048951048951049,
+      "spent_usd": 49.9406993006993,
+      "stated_regret_usd": 45.77838493190193,
+      "verification_budget": 325.38461538461536
+    },
+    "model_id": "ablation-exact-per-fact",
+    "n_items": 150,
+    "n_pass": 17,
+    "n_scored": 150,
+    "regret": {
+      "hi": 77.50274555069879,
+      "lo": 24.421133094322812,
+      "mean": 45.88368969232727,
+      "n_clusters": 143
+    },
+    "regret_diff_vs_reference": {
+      "all": {
+        "diff": -26.34923272615225,
+        "hi": -10.794854708858955,
+        "lo": -44.54422457203288,
+        "n": 143,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "budget-binding": {
+        "diff": -37.51692294522897,
+        "hi": -11.490088617411171,
+        "lo": -68.59840886929446,
+        "n": 27,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "joint-information-interaction": {
+        "diff": -38.06000282666436,
+        "hi": -15.712402516866463,
+        "lo": -63.71463827286172,
+        "n": 99,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "mandatory-present": {
+        "diff": -26.330375532309866,
+        "hi": -10.224882141995346,
+        "lo": -45.51980415542167,
+        "n": 117,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "misspecified-probabilities": {
+        "diff": -37.91781643214414,
+        "hi": 0.019761665296201776,
+        "lo": -107.82333577900076,
+        "n": 23,
+        "reference": "criticalpath-v5-floorfix"
+      }
+    },
+    "runs": [
+      "20261206T182212Z-cib-c8-heldout-run-e202f7"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "error": 7,
+      "ok": 143
+    },
+    "suite": "cib-c8",
+    "wilson_hi": 0.17400274983760514,
+    "wilson_lo": 0.0719742391403741
+  },
+  {
+    "accuracy": 0.4666666666666667,
+    "cluster_hi": 0.5533333333333333,
+    "cluster_lo": 0.38666666666666666,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+    "detectable_half_width": 0.08001519460592184,
+    "diff_vs_reference": {
+      "diff": -0.07333333333333333,
+      "hi": -0.02666666666666667,
+      "lo": -0.12,
+      "n": 150,
+      "reference": "criticalpath-v5-floorfix"
+    },
+    "failed_runs": 0,
+    "git_commits": [
+      "2c6b0bfe1c168d82f7c39b82028e35bc3c7eaa91"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 0.3,
+    "latency_ms_p50": 0.0,
+    "latency_ms_p90": 1.0,
+    "mcnemar_vs_reference": {
+      "b01": 12,
+      "b10": 1,
+      "method": "exact binomial",
+      "p_value": 0.00341796875,
+      "reference": "criticalpath-v5-floorfix",
+      "statistic": 1.0
+    },
+    "metric_ci": {
+      "budget_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "exact_set_match": {
+        "hi": 0.25333333333333335,
+        "lo": 0.12666666666666668,
+        "mean": 0.18666666666666668,
+        "n": 150
+      },
+      "mandatory_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "n_selected": {
+        "hi": 1.6266666666666667,
+        "lo": 1.3,
+        "mean": 1.4533333333333334,
+        "n": 150
+      },
+      "raw_regret_usd": {
+        "hi": 392.7536061985653,
+        "lo": 197.46552230675135,
+        "mean": 289.09064390929655,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 392.7536061985653,
+        "lo": 197.46552230675135,
+        "mean": 289.09064390929655,
+        "n": 150
+      },
+      "repaired_over_budget": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "selection_match": {
+        "hi": 0.5533333333333333,
+        "lo": 0.38666666666666666,
+        "mean": 0.4666666666666667,
+        "n": 150
+      },
+      "spent_usd": {
+        "hi": 125.93416666666667,
+        "lo": 93.6975,
+        "mean": 108.96666666666667,
+        "n": 150
+      },
+      "stated_regret_usd": {
+        "hi": 356.7275387027045,
+        "lo": 195.73354934279973,
+        "mean": 272.9626326897815,
+        "n": 150
+      },
+      "verification_budget": {
+        "hi": 354.80083333333334,
+        "lo": 297.465,
+        "mean": 326.3333333333333,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "budget_violation": 0.0,
+      "exact_set_match": 0.18666666666666668,
+      "mandatory_violation": 0.0,
+      "n_selected": 1.4533333333333334,
+      "raw_regret_usd": 289.09064390929655,
+      "regret_usd": 289.09064390929655,
+      "repaired_over_budget": 0.0,
+      "selection_match": 0.4666666666666667,
+      "spent_usd": 108.96666666666667,
+      "stated_regret_usd": 272.9626326897815,
+      "verification_budget": 326.3333333333333
+    },
+    "model_id": "baseline-verify-nothing",
+    "n_items": 150,
+    "n_pass": 70,
+    "n_scored": 150,
+    "regret": {
+      "hi": 392.7536061985653,
+      "lo": 197.46552230675135,
+      "mean": 289.09064390929655,
+      "n_clusters": 150
+    },
+    "regret_diff_vs_reference": {
+      "all": {
+        "diff": 220.16574598412762,
+        "hi": 303.3842333021067,
+        "lo": 142.5531675231771,
+        "n": 150,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "budget-binding": {
+        "diff": 645.3209231039273,
+        "hi": 873.093170301565,
+        "lo": 442.18813185907493,
+        "n": 28,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "joint-information-interaction": {
+        "diff": 294.38616271697197,
+        "hi": 405.2759500041039,
+        "lo": 192.05960488769676,
+        "n": 102,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "mandatory-present": {
+        "diff": 190.24985215481465,
+        "hi": 284.8442898239148,
+        "lo": 114.88697301318588,
+        "n": 122,
+        "reference": "criticalpath-v5-floorfix"
+      },
+      "misspecified-probabilities": {
+        "diff": 186.812014193551,
+        "hi": 506.36697251247824,
+        "lo": 14.939804764832825,
+        "n": 25,
+        "reference": "criticalpath-v5-floorfix"
+      }
+    },
+    "runs": [
+      "20261206T182212Z-cib-c8-heldout-run-e202f7"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c8",
+    "wilson_hi": 0.5463375086919231,
+    "wilson_lo": 0.38866050759928206
+  },
+  {
+    "accuracy": 0.54,
+    "cluster_hi": 0.6266666666666667,
+    "cluster_lo": 0.46,
+    "cost_estimated": false,
+    "cost_usd_total": 0.0,
+    "dataset_version": "cib-gen-0.3:c61834d36d84d9f2",
+    "detectable_half_width": 0.08001519460592184,
+    "failed_runs": 0,
+    "git_commits": [
+      "6bf36e2f4446caffd1774bd88ccf6ddaf153eb37"
+    ],
+    "kind": "system",
+    "latency_ms_mean": 157.99333333333334,
+    "latency_ms_p50": 150.5,
+    "latency_ms_p90": 205.59999999999997,
+    "metric_ci": {
+      "budget_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "exact_set_match": {
+        "hi": 0.25333333333333335,
+        "lo": 0.12666666666666668,
+        "mean": 0.18666666666666668,
+        "n": 150
+      },
+      "mandatory_violation": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "n_selected": {
+        "hi": 3.1533333333333333,
+        "lo": 2.5731666666666664,
+        "mean": 2.8466666666666667,
+        "n": 150
+      },
+      "raw_regret_usd": {
+        "hi": 103.25849167840326,
+        "lo": 43.25241140694182,
+        "mean": 68.92489792516892,
+        "n": 150
+      },
+      "regret_usd": {
+        "hi": 103.25849167840326,
+        "lo": 43.25241140694182,
+        "mean": 68.92489792516892,
+        "n": 150
+      },
+      "repaired_over_budget": {
+        "hi": 0.0,
+        "lo": 0.0,
+        "mean": 0.0,
+        "n": 150
+      },
+      "selection_match": {
+        "hi": 0.5268333333333324,
+        "lo": 0.36666666666666664,
+        "mean": 0.44666666666666666,
+        "n": 150
+      },
+      "spent_usd": {
+        "hi": 142.4134183333333,
+        "lo": 108.84344333333334,
+        "mean": 125.27593333333333,
+        "n": 150
+      },
+      "stated_regret_usd": {
+        "hi": 98.3867412968386,
+        "lo": 40.42390235291763,
+        "mean": 65.42969980443239,
+        "n": 150
+      },
+      "verification_budget": {
+        "hi": 354.80083333333334,
+        "lo": 297.465,
+        "mean": 326.3333333333333,
+        "n": 150
+      }
+    },
+    "metric_means": {
+      "budget_violation": 0.0,
+      "exact_set_match": 0.18666666666666668,
+      "mandatory_violation": 0.0,
+      "n_selected": 2.8466666666666667,
+      "raw_regret_usd": 68.92489792516892,
+      "regret_usd": 68.92489792516892,
+      "repaired_over_budget": 0.0,
+      "selection_match": 0.44666666666666666,
+      "spent_usd": 125.27593333333333,
+      "stated_regret_usd": 65.42969980443239,
+      "verification_budget": 326.3333333333333
+    },
+    "model_id": "criticalpath-v5-floorfix",
+    "n_items": 150,
+    "n_pass": 81,
+    "n_scored": 150,
+    "regret": {
+      "hi": 103.25849167840326,
+      "lo": 43.25241140694182,
+      "mean": 68.92489792516892,
+      "n_clusters": 150
+    },
+    "runs": [
+      "20261206T185128Z-cib-c8-heldout-run-2a9199"
+    ],
+    "split": "heldout",
+    "status": "scored",
+    "statuses": {
+      "ok": 150
+    },
+    "suite": "cib-c8",
+    "wilson_hi": 0.6177641658038844,
+    "wilson_lo": 0.4602382146466695
+  }
+]

@@ -1,0 +1,1199 @@
+{
+  "project": {
+    "kind": "project",
+    "param_x": "day",
+    "param_y": "delay_cost_usd_per_day",
+    "xs": [
+      0,
+      2,
+      5,
+      8,
+      10,
+      12,
+      15,
+      18,
+      20
+    ],
+    "ys": [
+      2000.0,
+      26750.0,
+      51500.0,
+      76250.0,
+      101000.0,
+      125750.0,
+      150500.0,
+      175250.0,
+      200000.0
+    ],
+    "cells": [
+      {
+        "x": 0,
+        "y": 2000.0,
+        "choice": "act now",
+        "value_usd": 15655.0,
+        "act_usd": 15655.0
+      },
+      {
+        "x": 2,
+        "y": 2000.0,
+        "choice": "act now",
+        "value_usd": 15655.0,
+        "act_usd": 15655.0
+      },
+      {
+        "x": 5,
+        "y": 2000.0,
+        "choice": "act now",
+        "value_usd": 15655.0,
+        "act_usd": 15655.0
+      },
+      {
+        "x": 8,
+        "y": 2000.0,
+        "choice": "act now",
+        "value_usd": 15655.0,
+        "act_usd": 15655.0
+      },
+      {
+        "x": 10,
+        "y": 2000.0,
+        "choice": "act now",
+        "value_usd": 15655.0,
+        "act_usd": 15655.0
+      },
+      {
+        "x": 12,
+        "y": 2000.0,
+        "choice": "act now",
+        "value_usd": 15655.0,
+        "act_usd": 15655.0
+      },
+      {
+        "x": 15,
+        "y": 2000.0,
+        "choice": "act now",
+        "value_usd": 15655.0,
+        "act_usd": 15655.0
+      },
+      {
+        "x": 18,
+        "y": 2000.0,
+        "choice": "act now",
+        "value_usd": 15655.0,
+        "act_usd": 15655.0
+      },
+      {
+        "x": 20,
+        "y": 2000.0,
+        "choice": "act now",
+        "value_usd": 15655.0,
+        "act_usd": 15655.0
+      },
+      {
+        "x": 0,
+        "y": 26750.0,
+        "choice": "reserve+ask",
+        "value_usd": 50634.99,
+        "act_usd": 59710.69
+      },
+      {
+        "x": 2,
+        "y": 26750.0,
+        "choice": "reserve+ask",
+        "value_usd": 50634.99,
+        "act_usd": 62710.69
+      },
+      {
+        "x": 5,
+        "y": 26750.0,
+        "choice": "act now",
+        "value_usd": 65141.14,
+        "act_usd": 65141.14
+      },
+      {
+        "x": 8,
+        "y": 26750.0,
+        "choice": "act now",
+        "value_usd": 65141.14,
+        "act_usd": 65141.14
+      },
+      {
+        "x": 10,
+        "y": 26750.0,
+        "choice": "act now",
+        "value_usd": 65141.14,
+        "act_usd": 65141.14
+      },
+      {
+        "x": 12,
+        "y": 26750.0,
+        "choice": "act now",
+        "value_usd": 69413.84,
+        "act_usd": 69413.84
+      },
+      {
+        "x": 15,
+        "y": 26750.0,
+        "choice": "act now",
+        "value_usd": 69413.84,
+        "act_usd": 69413.84
+      },
+      {
+        "x": 18,
+        "y": 26750.0,
+        "choice": "act now",
+        "value_usd": 69413.84,
+        "act_usd": 69413.84
+      },
+      {
+        "x": 20,
+        "y": 26750.0,
+        "choice": "act now",
+        "value_usd": 69413.84,
+        "act_usd": 69413.84
+      },
+      {
+        "x": 0,
+        "y": 51500.0,
+        "choice": "reserve+ask",
+        "value_usd": 55559.7,
+        "act_usd": 64361.92
+      },
+      {
+        "x": 2,
+        "y": 51500.0,
+        "choice": "reserve+ask",
+        "value_usd": 55559.7,
+        "act_usd": 67361.92
+      },
+      {
+        "x": 5,
+        "y": 51500.0,
+        "choice": "act now",
+        "value_usd": 97140.22,
+        "act_usd": 97140.22
+      },
+      {
+        "x": 8,
+        "y": 51500.0,
+        "choice": "act now",
+        "value_usd": 97140.22,
+        "act_usd": 97140.22
+      },
+      {
+        "x": 10,
+        "y": 51500.0,
+        "choice": "act now",
+        "value_usd": 97140.22,
+        "act_usd": 97140.22
+      },
+      {
+        "x": 12,
+        "y": 51500.0,
+        "choice": "act now",
+        "value_usd": 104955.61,
+        "act_usd": 104955.61
+      },
+      {
+        "x": 15,
+        "y": 51500.0,
+        "choice": "act now",
+        "value_usd": 104955.61,
+        "act_usd": 104955.61
+      },
+      {
+        "x": 18,
+        "y": 51500.0,
+        "choice": "act now",
+        "value_usd": 104955.61,
+        "act_usd": 104955.61
+      },
+      {
+        "x": 20,
+        "y": 51500.0,
+        "choice": "act now",
+        "value_usd": 104955.61,
+        "act_usd": 104955.61
+      },
+      {
+        "x": 0,
+        "y": 76250.0,
+        "choice": "reserve+ask",
+        "value_usd": 58005.22,
+        "act_usd": 66540.04
+      },
+      {
+        "x": 2,
+        "y": 76250.0,
+        "choice": "reserve+ask",
+        "value_usd": 58005.22,
+        "act_usd": 69540.04
+      },
+      {
+        "x": 5,
+        "y": 76250.0,
+        "choice": "act now",
+        "value_usd": 125802.27,
+        "act_usd": 125802.27
+      },
+      {
+        "x": 8,
+        "y": 76250.0,
+        "choice": "act now",
+        "value_usd": 125802.27,
+        "act_usd": 125802.27
+      },
+      {
+        "x": 10,
+        "y": 76250.0,
+        "choice": "act now",
+        "value_usd": 125802.27,
+        "act_usd": 125802.27
+      },
+      {
+        "x": 12,
+        "y": 76250.0,
+        "choice": "act now",
+        "value_usd": 140497.38,
+        "act_usd": 140497.38
+      },
+      {
+        "x": 15,
+        "y": 76250.0,
+        "choice": "act now",
+        "value_usd": 140497.38,
+        "act_usd": 140497.38
+      },
+      {
+        "x": 18,
+        "y": 76250.0,
+        "choice": "act now",
+        "value_usd": 140497.38,
+        "act_usd": 140497.38
+      },
+      {
+        "x": 20,
+        "y": 76250.0,
+        "choice": "act now",
+        "value_usd": 140497.38,
+        "act_usd": 140497.38
+      },
+      {
+        "x": 0,
+        "y": 101000.0,
+        "choice": "reserve+ask",
+        "value_usd": 60068.07,
+        "act_usd": 68338.28
+      },
+      {
+        "x": 2,
+        "y": 101000.0,
+        "choice": "reserve+ask",
+        "value_usd": 60068.07,
+        "act_usd": 71338.28
+      },
+      {
+        "x": 5,
+        "y": 101000.0,
+        "choice": "act now",
+        "value_usd": 154316.75,
+        "act_usd": 154316.75
+      },
+      {
+        "x": 8,
+        "y": 101000.0,
+        "choice": "act now",
+        "value_usd": 154316.75,
+        "act_usd": 154316.75
+      },
+      {
+        "x": 10,
+        "y": 101000.0,
+        "choice": "act now",
+        "value_usd": 154316.75,
+        "act_usd": 154316.75
+      },
+      {
+        "x": 12,
+        "y": 101000.0,
+        "choice": "act now",
+        "value_usd": 176039.16,
+        "act_usd": 176039.16
+      },
+      {
+        "x": 15,
+        "y": 101000.0,
+        "choice": "act now",
+        "value_usd": 176039.16,
+        "act_usd": 176039.16
+      },
+      {
+        "x": 18,
+        "y": 101000.0,
+        "choice": "act now",
+        "value_usd": 176039.16,
+        "act_usd": 176039.16
+      },
+      {
+        "x": 20,
+        "y": 101000.0,
+        "choice": "act now",
+        "value_usd": 176039.16,
+        "act_usd": 176039.16
+      },
+      {
+        "x": 0,
+        "y": 125750.0,
+        "choice": "reserve+ask",
+        "value_usd": 62130.91,
+        "act_usd": 70136.52
+      },
+      {
+        "x": 2,
+        "y": 125750.0,
+        "choice": "reserve+ask",
+        "value_usd": 62130.91,
+        "act_usd": 73136.52
+      },
+      {
+        "x": 5,
+        "y": 125750.0,
+        "choice": "act now",
+        "value_usd": 182575.06,
+        "act_usd": 182575.06
+      },
+      {
+        "x": 8,
+        "y": 125750.0,
+        "choice": "act now",
+        "value_usd": 182575.06,
+        "act_usd": 182575.06
+      },
+      {
+        "x": 10,
+        "y": 125750.0,
+        "choice": "act now",
+        "value_usd": 182575.06,
+        "act_usd": 182575.06
+      },
+      {
+        "x": 12,
+        "y": 125750.0,
+        "choice": "act now",
+        "value_usd": 211580.93,
+        "act_usd": 211580.93
+      },
+      {
+        "x": 15,
+        "y": 125750.0,
+        "choice": "act now",
+        "value_usd": 211580.93,
+        "act_usd": 211580.93
+      },
+      {
+        "x": 18,
+        "y": 125750.0,
+        "choice": "act now",
+        "value_usd": 211580.93,
+        "act_usd": 211580.93
+      },
+      {
+        "x": 20,
+        "y": 125750.0,
+        "choice": "act now",
+        "value_usd": 211580.93,
+        "act_usd": 211580.93
+      },
+      {
+        "x": 0,
+        "y": 150500.0,
+        "choice": "reserve+ask",
+        "value_usd": 64193.75,
+        "act_usd": 71934.77
+      },
+      {
+        "x": 2,
+        "y": 150500.0,
+        "choice": "reserve+ask",
+        "value_usd": 64193.75,
+        "act_usd": 74934.77
+      },
+      {
+        "x": 5,
+        "y": 150500.0,
+        "choice": "act now",
+        "value_usd": 210833.38,
+        "act_usd": 210833.38
+      },
+      {
+        "x": 8,
+        "y": 150500.0,
+        "choice": "act now",
+        "value_usd": 210833.38,
+        "act_usd": 210833.38
+      },
+      {
+        "x": 10,
+        "y": 150500.0,
+        "choice": "act now",
+        "value_usd": 210833.38,
+        "act_usd": 210833.38
+      },
+      {
+        "x": 12,
+        "y": 150500.0,
+        "choice": "act now",
+        "value_usd": 247122.7,
+        "act_usd": 247122.7
+      },
+      {
+        "x": 15,
+        "y": 150500.0,
+        "choice": "act now",
+        "value_usd": 247122.7,
+        "act_usd": 247122.7
+      },
+      {
+        "x": 18,
+        "y": 150500.0,
+        "choice": "act now",
+        "value_usd": 247122.7,
+        "act_usd": 247122.7
+      },
+      {
+        "x": 20,
+        "y": 150500.0,
+        "choice": "act now",
+        "value_usd": 247122.7,
+        "act_usd": 247122.7
+      },
+      {
+        "x": 0,
+        "y": 175250.0,
+        "choice": "reserve+ask",
+        "value_usd": 66256.59,
+        "act_usd": 73733.01
+      },
+      {
+        "x": 2,
+        "y": 175250.0,
+        "choice": "reserve+ask",
+        "value_usd": 66256.59,
+        "act_usd": 76733.01
+      },
+      {
+        "x": 5,
+        "y": 175250.0,
+        "choice": "act now",
+        "value_usd": 239091.69,
+        "act_usd": 239091.69
+      },
+      {
+        "x": 8,
+        "y": 175250.0,
+        "choice": "act now",
+        "value_usd": 239091.69,
+        "act_usd": 239091.69
+      },
+      {
+        "x": 10,
+        "y": 175250.0,
+        "choice": "act now",
+        "value_usd": 239091.69,
+        "act_usd": 239091.69
+      },
+      {
+        "x": 12,
+        "y": 175250.0,
+        "choice": "act now",
+        "value_usd": 282664.48,
+        "act_usd": 282664.48
+      },
+      {
+        "x": 15,
+        "y": 175250.0,
+        "choice": "act now",
+        "value_usd": 282664.48,
+        "act_usd": 282664.48
+      },
+      {
+        "x": 18,
+        "y": 175250.0,
+        "choice": "act now",
+        "value_usd": 282664.48,
+        "act_usd": 282664.48
+      },
+      {
+        "x": 20,
+        "y": 175250.0,
+        "choice": "act now",
+        "value_usd": 282664.48,
+        "act_usd": 282664.48
+      },
+      {
+        "x": 0,
+        "y": 200000.0,
+        "choice": "reserve+ask",
+        "value_usd": 68319.44,
+        "act_usd": 75531.25
+      },
+      {
+        "x": 2,
+        "y": 200000.0,
+        "choice": "reserve+ask",
+        "value_usd": 68319.44,
+        "act_usd": 78531.25
+      },
+      {
+        "x": 5,
+        "y": 200000.0,
+        "choice": "act now",
+        "value_usd": 267350.0,
+        "act_usd": 267350.0
+      },
+      {
+        "x": 8,
+        "y": 200000.0,
+        "choice": "act now",
+        "value_usd": 267350.0,
+        "act_usd": 267350.0
+      },
+      {
+        "x": 10,
+        "y": 200000.0,
+        "choice": "act now",
+        "value_usd": 267350.0,
+        "act_usd": 267350.0
+      },
+      {
+        "x": 12,
+        "y": 200000.0,
+        "choice": "act now",
+        "value_usd": 318206.25,
+        "act_usd": 318206.25
+      },
+      {
+        "x": 15,
+        "y": 200000.0,
+        "choice": "act now",
+        "value_usd": 318206.25,
+        "act_usd": 318206.25
+      },
+      {
+        "x": 18,
+        "y": 200000.0,
+        "choice": "act now",
+        "value_usd": 318206.25,
+        "act_usd": 318206.25
+      },
+      {
+        "x": 20,
+        "y": 200000.0,
+        "choice": "act now",
+        "value_usd": 318206.25,
+        "act_usd": 318206.25
+      }
+    ],
+    "milestone": "ENERGIZE-H2",
+    "label": "modeled",
+    "method": "voi.rank_questions (exact joint enumeration)"
+  },
+  "voc": {
+    "kind": "voc",
+    "param_x": "p_misinterpretation",
+    "param_y": "consequence_usd",
+    "xs": [
+      0.0,
+      0.0625,
+      0.125,
+      0.1875,
+      0.25,
+      0.3125,
+      0.375,
+      0.4375,
+      0.5
+    ],
+    "ys": [
+      0.0,
+      62500.0,
+      125000.0,
+      187500.0,
+      250000.0,
+      312500.0,
+      375000.0,
+      437500.0,
+      500000.0
+    ],
+    "cells": [
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0625,
+        "y": 0.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.125,
+        "y": 0.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.1875,
+        "y": 0.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.25,
+        "y": 0.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.3125,
+        "y": 0.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.375,
+        "y": 0.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.4375,
+        "y": 0.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.5,
+        "y": 0.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0,
+        "y": 62500.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0625,
+        "y": 62500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 3906.25,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.125,
+        "y": 62500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 7812.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.1875,
+        "y": 62500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 11718.75,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.25,
+        "y": 62500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 15625.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.3125,
+        "y": 62500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 19531.25,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.375,
+        "y": 62500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 23437.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.4375,
+        "y": 62500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 27343.75,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.5,
+        "y": 62500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 31250.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0,
+        "y": 125000.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0625,
+        "y": 125000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 7812.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.125,
+        "y": 125000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 15625.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.1875,
+        "y": 125000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 23437.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.25,
+        "y": 125000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 31250.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.3125,
+        "y": 125000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 39062.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.375,
+        "y": 125000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 46875.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.4375,
+        "y": 125000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 54687.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.5,
+        "y": 125000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 62500.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0,
+        "y": 187500.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0625,
+        "y": 187500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 11718.75,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.125,
+        "y": 187500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 23437.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.1875,
+        "y": 187500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 35156.25,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.25,
+        "y": 187500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 46875.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.3125,
+        "y": 187500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 58593.75,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.375,
+        "y": 187500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 70312.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.4375,
+        "y": 187500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 82031.25,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.5,
+        "y": 187500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 93750.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0,
+        "y": 250000.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0625,
+        "y": 250000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 15625.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.125,
+        "y": 250000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 31250.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.1875,
+        "y": 250000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 46875.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.25,
+        "y": 250000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 62500.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.3125,
+        "y": 250000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 78125.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.375,
+        "y": 250000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 93750.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.4375,
+        "y": 250000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 109375.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.5,
+        "y": 250000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 125000.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0,
+        "y": 312500.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0625,
+        "y": 312500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 19531.25,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.125,
+        "y": 312500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 39062.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.1875,
+        "y": 312500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 58593.75,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.25,
+        "y": 312500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 78125.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.3125,
+        "y": 312500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 97656.25,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.375,
+        "y": 312500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 117187.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.4375,
+        "y": 312500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 136718.75,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.5,
+        "y": 312500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 156250.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0,
+        "y": 375000.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0625,
+        "y": 375000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 23437.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.125,
+        "y": 375000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 46875.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.1875,
+        "y": 375000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 70312.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.25,
+        "y": 375000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 93750.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.3125,
+        "y": 375000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 117187.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.375,
+        "y": 375000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 140625.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.4375,
+        "y": 375000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 164062.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.5,
+        "y": 375000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 187500.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0,
+        "y": 437500.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0625,
+        "y": 437500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 27343.75,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.125,
+        "y": 437500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 54687.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.1875,
+        "y": 437500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 82031.25,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.25,
+        "y": 437500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 109375.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.3125,
+        "y": 437500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 136718.75,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.375,
+        "y": 437500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 164062.5,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.4375,
+        "y": 437500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 191406.25,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.5,
+        "y": 437500.0,
+        "choice": "invoke_llm",
+        "voc_usd": 218750.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0,
+        "y": 500000.0,
+        "choice": "skip",
+        "voc_usd": 0.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.0625,
+        "y": 500000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 31250.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.125,
+        "y": 500000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 62500.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.1875,
+        "y": 500000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 93750.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.25,
+        "y": 500000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 125000.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.3125,
+        "y": 500000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 156250.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.375,
+        "y": 500000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 187500.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.4375,
+        "y": 500000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 218750.0,
+        "cost_usd": 0.05
+      },
+      {
+        "x": 0.5,
+        "y": 500000.0,
+        "choice": "invoke_llm",
+        "voc_usd": 250000.0,
+        "cost_usd": 0.05
+      }
+    ],
+    "label": "modeled",
+    "method": "VOC <= P(misinterpretation) x consequence vs call cost"
+  }
+}

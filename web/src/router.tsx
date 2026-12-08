@@ -2,8 +2,13 @@ import { lazy } from "react";
 import { createBrowserRouter, type RouteObject } from "react-router-dom";
 import { AppShell } from "@/components/shell/AppShell";
 import { NotFound } from "@/components/NotFound";
+import { DecisionExperience } from "@/pages/flagship/DecisionExperience";
 
 const Briefing = lazy(() => import("@/pages/briefing"));
+const Home = lazy(() => import("@/pages/flagship/Home"));
+const Try = lazy(() => import("@/pages/flagship/Try"));
+const FlagshipResearch = lazy(() => import("@/pages/flagship/research"));
+const Architecture = lazy(() => import("@/pages/flagship/architecture"));
 const ControlTower = lazy(() => import("@/pages/control-tower"));
 const Workspace = lazy(() => import("@/pages/workspace"));
 const Decision = lazy(() => import("@/pages/decision"));
@@ -24,7 +29,10 @@ export const routes: RouteObject[] = [
     path: "/",
     element: <AppShell />,
     children: [
-      { index: true, element: <Briefing /> },
+      { index: true, element: <Home /> },
+      { path: "try", element: <Try /> },
+      { path: "under-the-hood", element: <Architecture landscape={<DecisionExperience />} /> },
+      { path: "briefing", element: <Briefing /> },
       { path: "missions", element: <MissionControl /> },
       { path: "digital-twin", element: <DigitalTwin /> },
       { path: "decision-intelligence", element: <DecisionIntelligence /> },
@@ -36,7 +44,8 @@ export const routes: RouteObject[] = [
       { path: "decision", element: <Decision /> },
       { path: "judge", element: <Judge /> },
       { path: "evidence", element: <Evidence /> },
-      { path: "research", element: <Research /> },
+      { path: "research", element: <FlagshipResearch /> },
+      { path: "research/lab", element: <Research /> },
       { path: "activity", element: <Activity /> },
       { path: "*", element: <NotFound /> },
     ],

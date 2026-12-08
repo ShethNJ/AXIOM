@@ -10,7 +10,7 @@ import { Num } from "@/components/Num";
 import { LoadingState, ErrorState } from "@/components/states";
 
 export const missionLabels: Record<MissionMode, string> = {
-  live: "Live inference", cache: "Cached inference", replay: "Cached replay", deterministic: "Simulated environment · deterministic",
+  live: "Live inference", cache: "Cached inference", replay: "Recorded replay", deterministic: "Deterministic engines",
 };
 export const humanize = (s: string) => s.replaceAll("_", " ");
 export const selectClass = "h-9 max-w-full rounded-md border border-border-strong bg-surface px-2.5 text-sm text-fg";
@@ -31,7 +31,8 @@ export function useMissionSelection() {
     queryFn: ({ signal }) => missions.list(signal),
     retry: false,
   });
-  const id = params.get("mission") ?? list.data?.[0]?.mission_id ?? "";
+  const objective = params.get("objective") ?? "";
+  const id = params.get("mission") ?? (params.has("objective") ? "" : list.data?.[0]?.mission_id ?? "");
   const view = useQuery({
     queryKey: [mode(), "v6", "mission", id],
     queryFn: ({ signal }) => missions.view(id, signal),
@@ -39,34 +40,35 @@ export function useMissionSelection() {
     retry: false,
     refetchInterval: mode() === "live" ? 5000 : false,
   });
-  const select = (next: string) => setParams((current) => {
+  const select = (next: string, clearObjective = false) => setParams((current) => {
     const updated = new URLSearchParams(current);
     if (next) updated.set("mission", next);
     else updated.delete("mission");
+    if (clearObjective) updated.delete("objective");
     return updated;
   });
-  return { list, view, id, select, mission: view.data ?? list.data?.find((m) => m.mission_id === id) };
+  return { list, view, id, objective, select, mission: view.data ?? list.data?.find((m) => m.mission_id === id) };
 }
 
-export function MissionPicker({ selection }: { selection: ReturnType<typeof useMissionSelection> }) {
+export function MissionPicker({ selection, disabled = false }: { selection: ReturnType<typeof useMissionSelection>; disabled?: boolean }) {
   if (!selection.list.data?.length) return null;
   return (
     <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-fg-muted">
       Active mission
-      <select value={selection.id} onChange={(e) => selection.select(e.target.value)} className={selectClass + " w-full max-w-xs"}>
-        {!selection.list.data.some((m) => m.mission_id === selection.id) && <option value={selection.id}>{selection.id}</option>}
+      <select value={selection.id} onChange={(e) => selection.select(e.target.value)} className={selectClass + " w-full max-w-xs"} disabled={disabled}>
+        {!selection.list.data.some((m) => m.mission_id === selection.id) && <option value={selection.id}>{selection.id || "Choose an existing mission"}</option>}
         {selection.list.data.map((m) => <option value={m.mission_id} key={m.mission_id}>{m.contract.summary || m.contract.objective_text}</option>)}
       </select>
     </label>
   );
 }
 
-export function Workspace({ title, description, icon: Icon, actions, children }: {
-  title: string; description: string; icon: LucideIcon; actions?: ReactNode; children: ReactNode;
+export function Workspace({ title, description, icon: Icon, actions, children, className = "" }: {
+  title: string; description: string; icon: LucideIcon; actions?: ReactNode; children: ReactNode; className?: string;
 }) {
   return (
-    <div className="mission-workspace mx-auto flex max-w-[1440px] flex-col gap-4 pb-10 lg:gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5 pt-2">
+    <div className={"mission-workspace mx-auto flex max-w-[1440px] flex-col gap-4 pb-10 lg:gap-5 " + className}>
+      <div className="mission-title flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5 pt-2">
         <div className="min-w-0">
           <div className="mb-3 grid size-10 place-items-center rounded-lg border border-border-strong bg-surface text-accent"><Icon size={20} aria-hidden /></div>
           <h1 className="text-[1.85rem] font-semibold leading-tight tracking-tight sm:text-4xl">{title}</h1>

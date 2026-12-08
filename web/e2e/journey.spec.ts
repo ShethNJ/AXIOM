@@ -9,10 +9,9 @@
 import type { Page, Response } from "@playwright/test";
 import { CHASE, advanceViaCliChannel, approveViaCliChannel, createChaseJob, expect, test } from "./fixtures";
 
-const nav = (page: Page) => page.getByRole("navigation", { name: "Primary" });
-
 async function go(page: Page, label: RegExp, url: RegExp) {
-  await nav(page).getByRole("link", { name: label }).click();
+  await page.getByRole("button", { name: "Open command palette" }).click();
+  await page.getByRole("dialog", { name: "Command palette" }).getByRole("button", { name: new RegExp(`^${label.source}`, label.flags) }).click();
   await expect(page).toHaveURL(url);
 }
 
@@ -43,7 +42,7 @@ test.describe("journey (live)", () => {
     ];
     expect(chainIds.length).toBeGreaterThan(0);
 
-    await page.goto("/");
+    await page.goto("/control-tower");
     await expect(page.getByTestId("mode-badge")).toHaveText(/^LIVE · backend/);
     await expect(page.getByRole("heading", { name: /control tower/i }).first()).toBeVisible();
     // Δ* with the API's slip next to it
@@ -108,7 +107,7 @@ test.describe("journey (live)", () => {
     await go(page, /Judge Mode/, /\/judge$/);
     const slider = page.getByRole("slider", { name: /deadline/i });
     await expect(slider).toBeVisible();
-    const rec = page.waitForResponse(isPost("/api/recompute"));
+    const rec = page.waitForResponse((response) => isPost("/api/recompute")(response) && typeof response.request().postDataJSON()?.deadline_day === "number");
     await slider.focus();
     for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
     const r = await rec;
@@ -187,7 +186,7 @@ test.describe("journey (live)", () => {
     await openJob(page, jobId);
     const table = page.getByRole("table", { name: /invalidated/i });
     await expect(table.getByRole("row").filter({ hasText: planHash.slice(0, 8) }), "Activity lists the invalidated approval").toBeVisible();
-    await expect(page.getByRole("main").getByText(newHash.slice(0, 8)).first(), "the new plan is pending").toBeVisible();
+    await expect(page.getByRole("main").getByText(newHash.slice(0, 8)).filter({ visible: true }).first(), "the new plan is pending").toBeVisible();
     // the old prefix can no longer approve
     const stale = await api.post(`/api/jobs/${jobId}/approve`, {
       data: { plan_hash: planHash.slice(0, 8), approved_by: "e2e set-up (CLI channel)" },
@@ -218,7 +217,7 @@ test.describe("journey (live)", () => {
     expect(newHash).not.toBe(planHash);
     await openJob(page, jobId);
     const panel = page.getByRole("main");
-    await expect(panel.getByText(newHash.slice(0, 8)).first(), "the pending plan shown is the new one").toBeVisible();
+    await expect(panel.getByText(newHash.slice(0, 8)).filter({ visible: true }).first(), "the pending plan shown is the new one").toBeVisible();
     await page.getByRole("textbox", { name: /plan hash|hash prefix|first 8/i }).fill(planHash.slice(0, 8));
     await expect(page.getByRole("button", { name: /^approve/i }), "the old prefix cannot approve").toBeDisabled();
     // and the server agrees (no session needed to see that nothing was sent)
@@ -252,7 +251,7 @@ test.describe("journey (replay)", () => {
       if (u.pathname.startsWith("/api/")) live.push(`${req.method()} ${u.pathname}`);
     });
     await page.goto("/?replay=1");
-    await expect(page.getByTestId("mode-badge")).toHaveText(/^REPLAY/);
+    await expect(page.locator("#delay-demo").getByText("Recorded baseline", { exact: true })).toBeVisible();
     await go(page, /Activity/, /\/activity/);
     await expect(page.getByTestId("mode-badge"), "replay survives in-app navigation").toHaveText(/^REPLAY/);
     await expect(page.getByText(/replay.*(cannot|can.t|nobody can|disabled).*(approve|log in)/i).first()).toBeVisible();

@@ -1,0 +1,615 @@
+figure_id,panel,series,x,metric,value,ci_lo,ci_hi,n,unit,split,ci_method,source_ids
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1006,gap,0.03535651149086624,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1013,gap,0.044375,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1026,gap,0.1191969887076537,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1032,gap,0.0821917808219178,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1076,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1081,gap,0.042534722222222224,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1083,gap,0.2783052039381153,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1086,gap,0.05997001499250375,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1109,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-133,gap,0.015698587127158554,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-139,gap,0.048672566371681415,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-173,gap,0.11908476339053563,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-178,gap,0.03485254691689008,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-252,gap,0.1940700808625337,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-293,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-316,gap,0.09609662173989147,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-350,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-364,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-400,gap,0.22963459604425077,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-550,gap,0.08093829247675402,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-561,gap,0.017684887459807074,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-590,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-598,gap,0.051952580195258016,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-619,gap,0.006417112299465241,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-662,gap,0.034817813765182185,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-676,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-701,gap,0.26696447564348014,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-710,gap,0.06638246041412911,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-719,gap,0.05604719764011799,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-764,gap,0.037641154328732745,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-784,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-822,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-85,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-852,gap,0.0573546625048771,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-872,gap,0.022004889975550123,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-906,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-923,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-93,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-949,gap,0.012165450121654502,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-955,gap,0.34690580061399257,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,"Axiom (CP-SAT, 5 s)",feasible,n_feasible_outputs,40,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-1006,gap,0.29787860931054805,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-1013,gap,0.29625,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-1026,gap,0.3833124215809285,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-1032,gap,0.2741505070272194,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-1076,gap,0.01549365419482446,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-1081,gap,0.2760416666666667,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-1083,gap,0.46853023909985936,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-1086,gap,0.36881559220389803,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-1109,gap,0.013447432762836185,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-133,gap,0.239403453689168,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-139,gap,0.290929203539823,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-173,gap,0.36817472698907955,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-178,gap,0.25368632707774796,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-252,gap,0.43497304582210244,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-293,gap,0.009592114328110371,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-316,gap,0.31559600910204794,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-350,gap,0.17149478563151796,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-364,gap,0.3665236051502146,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-400,gap,0.507877975192759,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-550,gap,0.341927303465765,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-561,gap,0.2942122186495177,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-590,gap,0.007430154780183901,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-598,gap,0.26673640167364016,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-619,gap,0.3165775401069519,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-662,gap,0.2688259109311741,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-676,gap,0.3847457627118644,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-701,gap,0.5090406296532652,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-710,gap,0.30633373934226554,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-719,gap,0.3687315634218289,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-764,gap,0.41060225846925974,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-784,gap,0.009280039898827972,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-822,gap,0.31228861330326946,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-85,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-852,gap,0.37143971907920403,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-872,gap,0.25509372453137735,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-906,gap,0.23198198198198197,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-923,gap,0.3370411568409344,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-93,gap,0.013109492210040392,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-949,gap,0.2360097323600973,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,schedbench-955,gap,0.5582485054128292,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Legacy engine,feasible,n_feasible_outputs,40,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-1006,gap,0.1567472009428403,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-1013,gap,0.325625,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-1026,gap,0.19259723964868256,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-1032,gap,1.3122220245507916,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-1076,gap,8.292639598556855,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-1081,gap,0.1605902777777778,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-1083,gap,0.6657876230661041,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-1086,gap,0.1934032983508246,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-1109,gap,0.44797209837480223,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-133,gap,0.20957613814756673,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-139,gap,0.18584070796460178,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-178,gap,0.2717828418230563,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-252,gap,0.3433288409703504,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-293,gap,0.8893638820682224,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-316,gap,0.3430771923682829,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-350,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-364,gap,0.022317596566523604,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-400,gap,0.30606771706335906,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-550,gap,1.3879966187658495,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-561,gap,0.13906752411575563,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-590,gap,7.807151303365631,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-598,gap,1.2667364016736402,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-619,gap,0.1304812834224599,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-662,gap,0.16761133603238867,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-676,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-701,gap,0.585832801531589,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-710,gap,0.1967113276492083,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-719,gap,0.27876106194690264,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-764,gap,0.21016311166875784,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-784,gap,0.07080260767339959,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-822,gap,0.10710259301014656,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-85,gap,0.010146955913226032,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-852,gap,0.23293015996878658,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-872,gap,0.18092909535452323,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-906,gap,0.037162162162162164,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-923,gap,0.020022246941045607,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-93,gap,0.5883763704558569,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-949,gap,0.21654501216545013,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),schedbench-955,gap,0.7876878332525449,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Gemini 4 Neon medium (AGY),feasible,n_feasible_outputs,39,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-1032,gap,0.4684219889699342,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-1076,gap,0.877076351116239,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-1083,gap,0.8407172995780591,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-133,gap,0.22841444270015698,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-173,gap,0.5418616744669786,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-252,gap,0.3706199460916442,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-293,gap,8.026373898143405,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-316,gap,0.45982846140381584,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-550,gap,0.4628064243448859,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-590,gap,7.807151303365631,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-598,gap,1.6642259414225942,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-662,gap,0.2720647773279352,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-676,gap,0.013559322033898305,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-701,gap,0.7592001701765582,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-764,gap,0.455771643663739,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-872,gap,0.17114914425427874,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-906,gap,0.04054054054054054,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-93,gap,8.142563473744952,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),schedbench-949,gap,0.13381995133819952,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (Claude Code),feasible,n_feasible_outputs,19,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (AGY),schedbench-1076,gap,8.292639598556855,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (AGY),schedbench-1081,gap,0.1605902777777778,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (AGY),schedbench-1109,gap,0.5956781245505537,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (AGY),schedbench-676,gap,0.022033898305084745,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (AGY),schedbench-784,gap,8.03330839656585,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (AGY),schedbench-923,gap,0.10567296996662959,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,Opus 5.5 medium (AGY),feasible,n_feasible_outputs,6,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF JSPLib,GPT-6.2-Sol medium (Codex),feasible,n_feasible_outputs,0,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1006,runtime_s,5.199,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1013,runtime_s,5.158,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1026,runtime_s,5.101,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1032,runtime_s,6.125,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1076,runtime_s,3.747,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1081,runtime_s,5.084,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1083,runtime_s,5.688,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1086,runtime_s,5.14,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-1109,runtime_s,3.276,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-133,runtime_s,5.116,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-139,runtime_s,5.193,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-173,runtime_s,5.319,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-178,runtime_s,5.169,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-252,runtime_s,5.266,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-293,runtime_s,3.806,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-316,runtime_s,5.529,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-350,runtime_s,0.267,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-364,runtime_s,2.881,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-400,runtime_s,5.248,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-550,runtime_s,5.368,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-561,runtime_s,5.118,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-590,runtime_s,1.514,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-598,runtime_s,5.684,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-619,runtime_s,5.067,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-662,runtime_s,5.106,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-676,runtime_s,0.456,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-701,runtime_s,5.305,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-710,runtime_s,5.281,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-719,runtime_s,5.13,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-764,runtime_s,5.146,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-784,runtime_s,3.096,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-822,runtime_s,5.055,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-85,runtime_s,1.021,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-852,runtime_s,5.16,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-872,runtime_s,5.079,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-906,runtime_s,5.043,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-923,runtime_s,2.51,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-93,runtime_s,2.14,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-949,runtime_s,5.13,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",schedbench-955,runtime_s,5.454,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,"Axiom (CP-SAT, 5 s)",median,median_runtime_s,5.1240000000000006,,,40,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-1006,runtime_s,0.028,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-1013,runtime_s,0.024,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-1026,runtime_s,0.014,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-1032,runtime_s,0.081,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-1076,runtime_s,0.046,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-1081,runtime_s,0.011,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-1083,runtime_s,0.077,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-1086,runtime_s,0.018,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-1109,runtime_s,0.203,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-133,runtime_s,0.01,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-139,runtime_s,0.018,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-173,runtime_s,0.028,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-178,runtime_s,0.025,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-252,runtime_s,0.023,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-293,runtime_s,0.025,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-316,runtime_s,0.058,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-350,runtime_s,0.004,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-364,runtime_s,0.004,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-400,runtime_s,0.026,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-550,runtime_s,0.057,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-561,runtime_s,0.011,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-590,runtime_s,0.038,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-598,runtime_s,0.092,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-619,runtime_s,0.007,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-662,runtime_s,0.011,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-676,runtime_s,0.002,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-701,runtime_s,0.045,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-710,runtime_s,0.021,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-719,runtime_s,0.017,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-764,runtime_s,0.022,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-784,runtime_s,0.144,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-822,runtime_s,0.005,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-85,runtime_s,0.133,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-852,runtime_s,0.018,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-872,runtime_s,0.01,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-906,runtime_s,0.005,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-923,runtime_s,0.005,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-93,runtime_s,0.03,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-949,runtime_s,0.011,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,schedbench-955,runtime_s,0.068,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Legacy engine,median,median_runtime_s,0.0225,,,40,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-1006,runtime_s,381.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-1013,runtime_s,361.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-1026,runtime_s,404.0,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-1032,runtime_s,338.2,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-1076,runtime_s,513.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-1081,runtime_s,229.8,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-1083,runtime_s,666.0,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-1086,runtime_s,327.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-1109,runtime_s,315.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-133,runtime_s,251.7,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-139,runtime_s,366.1,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-173,runtime_s,349.7,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-178,runtime_s,284.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-252,runtime_s,364.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-293,runtime_s,320.2,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-316,runtime_s,482.9,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-350,runtime_s,166.1,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-364,runtime_s,306.8,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-400,runtime_s,337.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-550,runtime_s,315.0,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-561,runtime_s,249.7,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-590,runtime_s,443.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-598,runtime_s,313.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-619,runtime_s,221.8,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-662,runtime_s,273.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-676,runtime_s,434.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-701,runtime_s,333.1,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-710,runtime_s,404.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-719,runtime_s,332.0,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-764,runtime_s,383.5,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-784,runtime_s,477.7,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-822,runtime_s,563.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-85,runtime_s,409.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-852,runtime_s,313.9,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-872,runtime_s,246.8,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-906,runtime_s,144.0,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-923,runtime_s,343.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-93,runtime_s,535.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-949,runtime_s,265.2,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),schedbench-955,runtime_s,380.2,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Gemini 4 Neon medium (AGY),median,median_runtime_s,337.9,,,40,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-1026,runtime_s,175.1,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-1032,runtime_s,503.2,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-1076,runtime_s,205.8,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-1081,runtime_s,576.0,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-1083,runtime_s,353.6,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-1109,runtime_s,868.9,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-133,runtime_s,213.7,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-139,runtime_s,208.6,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-173,runtime_s,279.6,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-178,runtime_s,195.4,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-252,runtime_s,353.3,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-364,runtime_s,282.3,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-400,runtime_s,506.1,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-561,runtime_s,174.2,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-619,runtime_s,100.7,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-676,runtime_s,375.6,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-719,runtime_s,250.8,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-764,runtime_s,315.3,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-784,runtime_s,178.9,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-822,runtime_s,224.3,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-872,runtime_s,149.9,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-923,runtime_s,320.6,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-949,runtime_s,308.0,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),schedbench-955,runtime_s,659.3,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,Opus 5.5 medium (AGY),median,median_runtime_s,280.95000000000005,,,24,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime JSPLib,GPT-6.2-Sol medium (Codex),schedbench-1109,runtime_s,71.5,,,1,s,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,B runtime JSPLib,GPT-6.2-Sol medium (Codex),schedbench-955,runtime_s,38.9,,,1,s,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,B runtime JSPLib,GPT-6.2-Sol medium (Codex),median,median_runtime_s,55.2,,,2,s,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1002,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1024,gap,-0.10619469026548672,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1050,gap,-0.015384615384615385,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-107,gap,0.09389671361502347,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1082,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1092,gap,0.03409090909090909,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-138,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-151,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-152,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-238,gap,0.05319148936170213,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-244,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-331,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-352,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-388,gap,-0.036036036036036036,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-398,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-428,gap,0.056451612903225805,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-450,gap,0.08762886597938144,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-454,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-466,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-488,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-525,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-528,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-568,gap,0.06422018348623854,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-589,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-59,gap,0.045454545454545456,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-611,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-637,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-694,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-703,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-716,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-756,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-761,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-801,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-821,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-830,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-857,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-884,gap,0.15789473684210525,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-896,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-904,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-938,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,"Axiom (CP-SAT, 5 s)",feasible,n_feasible_outputs,40,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-1002,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-1024,gap,-0.05309734513274336,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-1050,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-107,gap,0.24413145539906103,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-1082,gap,0.0963855421686747,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-1092,gap,0.125,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-138,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-151,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-152,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-238,gap,0.22340425531914893,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-244,gap,0.015873015873015872,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-331,gap,0.05319148936170213,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-352,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-388,gap,-0.036036036036036036,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-398,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-428,gap,0.1532258064516129,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-450,gap,0.2422680412371134,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-454,gap,0.06818181818181818,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-466,gap,0.10344827586206896,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-488,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-525,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-528,gap,0.10714285714285714,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-568,gap,0.1559633027522936,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-589,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-59,gap,0.2159090909090909,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-611,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-637,gap,0.04,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-694,gap,0.17,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-703,gap,0.125,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-716,gap,0.1111111111111111,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-756,gap,0.053763440860215055,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-761,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-801,gap,0.014285714285714285,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-821,gap,0.06153846153846154,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-830,gap,0.12195121951219512,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-857,gap,0.16,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-884,gap,0.2822966507177033,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-896,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-904,gap,0.0,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,schedbench-938,gap,0.1388888888888889,,,1,fraction of BKS,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Legacy engine,feasible,n_feasible_outputs,40,,,40,items,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1002,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1024,gap,-0.10619469026548672,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1050,gap,-0.015384615384615385,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-107,gap,0.1784037558685446,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1082,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1092,gap,0.07954545454545454,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-138,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-151,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-152,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-238,gap,0.0851063829787234,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-244,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-331,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-352,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-388,gap,-0.036036036036036036,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-398,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-428,gap,0.11290322580645161,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-454,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-466,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-488,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-525,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-528,gap,0.017857142857142856,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-568,gap,0.12844036697247707,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-59,gap,0.06818181818181818,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-611,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-637,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-694,gap,0.03,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-703,gap,0.06944444444444445,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-716,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-756,gap,0.053763440860215055,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-761,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-801,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-821,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-830,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-884,gap,0.24401913875598086,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-896,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-904,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-938,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Gemini 4 Neon medium (AGY),feasible,n_feasible_outputs,37,,,40,items,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-1002,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-1024,gap,-0.10619469026548672,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-1050,gap,-0.015384615384615385,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-1082,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-138,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-151,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-152,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-238,gap,0.0851063829787234,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-244,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-352,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-388,gap,-0.036036036036036036,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-398,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-454,gap,0.011363636363636364,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-466,gap,0.034482758620689655,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-488,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-525,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-528,gap,0.017857142857142856,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-568,gap,0.11926605504587157,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-59,gap,0.10227272727272728,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-611,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-637,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-716,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-761,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-801,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-821,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-830,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-896,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-904,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),schedbench-938,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (Claude Code),feasible,n_feasible_outputs,29,,,40,items,held-out,,results/cli_runs/cc-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-1024,gap,-0.10619469026548672,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-1050,gap,-0.015384615384615385,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-1082,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-138,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-152,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-238,gap,0.10638297872340426,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-331,gap,0.010638297872340425,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-466,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-589,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-611,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-761,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-904,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),schedbench-938,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,Opus 5.5 medium (AGY),feasible,n_feasible_outputs,13,,,40,items,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,A gap ECDF RCPSP-SM,GPT-6.2-Sol medium (Codex),schedbench-1024,gap,-0.10619469026548672,,,1,fraction of BKS,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,A gap ECDF RCPSP-SM,GPT-6.2-Sol medium (Codex),schedbench-138,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,A gap ECDF RCPSP-SM,GPT-6.2-Sol medium (Codex),schedbench-761,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,A gap ECDF RCPSP-SM,GPT-6.2-Sol medium (Codex),schedbench-904,gap,0.0,,,1,fraction of BKS,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,A gap ECDF RCPSP-SM,GPT-6.2-Sol medium (Codex),feasible,n_feasible_outputs,4,,,40,items,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1002,runtime_s,0.124,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1024,runtime_s,0.533,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1050,runtime_s,0.515,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-107,runtime_s,6.473,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1082,runtime_s,0.672,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-1092,runtime_s,6.303,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-138,runtime_s,0.16,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-151,runtime_s,0.134,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-152,runtime_s,0.579,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-238,runtime_s,5.372,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-244,runtime_s,0.261,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-331,runtime_s,0.656,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-352,runtime_s,0.653,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-388,runtime_s,1.28,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-398,runtime_s,0.349,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-428,runtime_s,5.826,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-450,runtime_s,6.646,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-454,runtime_s,2.107,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-466,runtime_s,0.206,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-488,runtime_s,0.82,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-525,runtime_s,1.223,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-528,runtime_s,0.214,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-568,runtime_s,6.655,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-589,runtime_s,0.758,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-59,runtime_s,5.546,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-611,runtime_s,0.335,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-637,runtime_s,0.223,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-694,runtime_s,1.52,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-703,runtime_s,5.476,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-716,runtime_s,1.0,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-756,runtime_s,2.001,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-761,runtime_s,0.101,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-801,runtime_s,0.171,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-821,runtime_s,0.698,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-830,runtime_s,0.193,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-857,runtime_s,0.35,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-884,runtime_s,6.402,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-896,runtime_s,0.474,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-904,runtime_s,0.826,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",schedbench-938,runtime_s,0.439,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,"Axiom (CP-SAT, 5 s)",median,median_runtime_s,0.664,,,40,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/e2e_b5.0_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-1002,runtime_s,0.106,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-1024,runtime_s,0.539,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-1050,runtime_s,0.35,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-107,runtime_s,0.968,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-1082,runtime_s,0.529,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-1092,runtime_s,1.408,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-138,runtime_s,0.118,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-151,runtime_s,0.068,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-152,runtime_s,0.325,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-238,runtime_s,0.347,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-244,runtime_s,0.063,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-331,runtime_s,0.511,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-352,runtime_s,0.602,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-388,runtime_s,0.924,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-398,runtime_s,0.169,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-428,runtime_s,0.564,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-450,runtime_s,1.232,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-454,runtime_s,1.57,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-466,runtime_s,0.11,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-488,runtime_s,0.657,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-525,runtime_s,1.112,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-528,runtime_s,0.068,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-568,runtime_s,1.244,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-589,runtime_s,0.48,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-59,runtime_s,0.321,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-611,runtime_s,0.38,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-637,runtime_s,0.095,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-694,runtime_s,0.435,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-703,runtime_s,0.545,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-716,runtime_s,0.785,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-756,runtime_s,1.686,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-761,runtime_s,0.101,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-801,runtime_s,0.08,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-821,runtime_s,0.39,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-830,runtime_s,0.12,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-857,runtime_s,0.12,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-884,runtime_s,1.321,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-896,runtime_s,0.412,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-904,runtime_s,0.757,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,schedbench-938,runtime_s,0.289,,,1,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Legacy engine,median,median_runtime_s,0.4235,,,40,s,diagnostic (items exposed during development),,results/schedbench_v2/diagnostic/legacy_bNone_w8_s0.jsonl
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1002,runtime_s,107.1,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1024,runtime_s,318.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1050,runtime_s,288.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-107,runtime_s,345.9,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1082,runtime_s,254.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-1092,runtime_s,732.5,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-138,runtime_s,114.0,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-151,runtime_s,107.8,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-152,runtime_s,138.2,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-238,runtime_s,479.5,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-244,runtime_s,147.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-331,runtime_s,282.1,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-352,runtime_s,247.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-388,runtime_s,473.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-398,runtime_s,153.0,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-428,runtime_s,338.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-450,runtime_s,479.8,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-454,runtime_s,767.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-466,runtime_s,218.4,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-488,runtime_s,360.9,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-525,runtime_s,431.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-528,runtime_s,834.7,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-568,runtime_s,684.7,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-589,runtime_s,343.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-59,runtime_s,339.9,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-611,runtime_s,133.2,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-637,runtime_s,794.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-694,runtime_s,698.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-703,runtime_s,566.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-716,runtime_s,269.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-756,runtime_s,817.6,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-761,runtime_s,125.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-801,runtime_s,107.8,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-821,runtime_s,248.1,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-830,runtime_s,183.2,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-884,runtime_s,516.8,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-896,runtime_s,192.0,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-904,runtime_s,202.5,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),schedbench-938,runtime_s,349.3,,,1,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Gemini 4 Neon medium (AGY),median,median_runtime_s,318.4,,,39,s,held-out,,results/cli_runs/agy-gemini-4-neon-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-1024,runtime_s,314.1,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-1050,runtime_s,189.4,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-1082,runtime_s,232.2,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-138,runtime_s,65.5,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-152,runtime_s,60.8,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-238,runtime_s,258.4,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-331,runtime_s,602.0,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-466,runtime_s,276.7,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-589,runtime_s,889.8,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-611,runtime_s,63.3,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-637,runtime_s,734.4,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-761,runtime_s,46.1,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-821,runtime_s,219.6,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-857,runtime_s,727.1,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-904,runtime_s,72.7,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),schedbench-938,runtime_s,287.6,,,1,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,Opus 5.5 medium (AGY),median,median_runtime_s,245.29999999999998,,,16,s,held-out,,results/cli_runs/agy-claude-opus-5-5-medium/p2
+F10,B runtime RCPSP-SM,GPT-6.2-Sol medium (Codex),schedbench-1024,runtime_s,171.2,,,1,s,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,B runtime RCPSP-SM,GPT-6.2-Sol medium (Codex),schedbench-138,runtime_s,54.4,,,1,s,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,B runtime RCPSP-SM,GPT-6.2-Sol medium (Codex),schedbench-761,runtime_s,36.7,,,1,s,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,B runtime RCPSP-SM,GPT-6.2-Sol medium (Codex),schedbench-904,runtime_s,72.5,,,1,s,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2
+F10,B runtime RCPSP-SM,GPT-6.2-Sol medium (Codex),median,median_runtime_s,63.45,,,4,s,held-out,,results/cli_runs/codex-gpt-6.2-sol-medium/p2

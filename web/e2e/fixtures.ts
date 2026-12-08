@@ -56,6 +56,7 @@ async function startBackend(): Promise<{ backend: Backend; stop: () => void }> {
       PYTHONUNBUFFERED: "1",
       PYTHONIOENCODING: "utf-8",
       CPATH_JOBS_DIR: path.join(tmp, "jobs"),
+      CPATH_V6_MISSIONS: path.join(tmp, "missions"),
       CPATH_HUMAN_TOKEN_FILE: path.join(tmp, "human_token"),
     },
     stdio: ["ignore", "pipe", "pipe"],

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { api, humanSession } from "@/api/client";
 import { isReplay } from "@/api/config";
 import { missions, type Approval, type GoalContract, type MissionView } from "@/api/mission";
+import { Num } from "@/components/Num";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ErrorState } from "@/components/states";
@@ -26,6 +27,7 @@ export function HumanReview({ mission, apply }: {
   if (!clarifications.length && !approvals.length) return <Empty title="No review requested">Clarifications and approvals appear here when the agent needs human input.</Empty>;
   const active = session.data?.authenticated === true;
   return <div className="space-y-4">
+    <p className="text-sm text-fg-muted">The mission records every approved action in the simulated project. Approvals apply to one plan and can expire when the world changes.</p>
     {replay ? <Empty title="Read-only review">A human session on a running backend is required to submit answers or approvals.</Empty> : active ? (
       <div className="flex items-center justify-between gap-2 text-xs">
         <span className="font-medium text-success">Human session active</span>
@@ -84,6 +86,7 @@ function Approve({ approval, active, send }: { approval: Approval; active: boole
   }}>
     <p className="text-xs uppercase tracking-wide text-fg-muted">Approval request</p>
     <p className="font-medium break-all">{approval.decision_id}</p>
+    {approval.expires_day !== null && <p className="text-xs text-fg-muted">Expires on project <Num value={approval.expires_day} unit="day" source="mission.pending_approvals.expires_day" />.</p>}
     <code className="block break-all text-xs text-fg-muted">{approval.plan_hash}</code>
     <label className="block text-xs font-medium">
       Type the first eight characters of this plan hash

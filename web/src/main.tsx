@@ -1,7 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "@/App";
+import "@fontsource-variable/manrope";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@/styles/index.css";
+import "@/styles/flagship.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

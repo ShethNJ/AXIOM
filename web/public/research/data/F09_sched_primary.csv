@@ -1,0 +1,119 @@
+figure_id,panel,series,x,metric,value,ci_lo,ci_hi,n,unit,split,ci_method,source_ids
+F09,A paired joint,"JSPLib, 44 unexposed (PRIMARY)",both,count_joint_both,2,,,44,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,A paired joint,"JSPLib, 44 unexposed (PRIMARY)",e2e_only,count_joint_e2e_only,25,,,44,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,A paired joint,"JSPLib, 44 unexposed (PRIMARY)",legacy_only,count_joint_legacy_only,0,,,44,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,A paired joint,"JSPLib, 44 unexposed (PRIMARY)",neither,count_joint_neither,17,,,44,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,A paired joint,"JSPLib, 44 unexposed (PRIMARY) | Axiom",joint,joint_share,0.6136363636363636,0.4662357539237828,0.7427879724947443,44,share of items,held-out,Wilson score 95% (z=1.959963984540054),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,A paired joint,"JSPLib, 44 unexposed (PRIMARY) | Legacy engine",joint,joint_share,0.045454545454545456,0.012555109949594967,0.15134998437629657,44,share of items,held-out,Wilson score 95% (z=1.959963984540054),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,A paired joint,"JSPLib, 44 unexposed (PRIMARY)",Axiom vs legacy,mcnemar_b,25,,,44,items,held-out,exact two-sided McNemar (binomial on discordant pairs),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,A paired joint,"JSPLib, 44 unexposed (PRIMARY)",Axiom vs legacy,mcnemar_c,0,,,44,items,held-out,exact two-sided McNemar (binomial on discordant pairs),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,A paired joint,"JSPLib, 44 unexposed (PRIMARY)",Axiom vs legacy,mcnemar_p,5.960464477539063e-08,,,44,p-value,held-out,exact two-sided McNemar (binomial on discordant pairs),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C gap difference,"JSPLib, 44 unexposed (PRIMARY)",Axiom - legacy,mean_paired_gap_difference,-0.21775412868044838,-0.23697456061708316,-0.19694447454578598,44,fraction of BKS (gap points),held-out,"paired cluster bootstrap 95% by source_instance (A-B per item), B=10000, seed 20261208, percentile (cluster = item_id: one rendering per source instance)",results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"JSPLib, all incl. exposed (secondary)",both,count_joint_both,2,,,51,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"JSPLib, all incl. exposed (secondary)",e2e_only,count_joint_e2e_only,26,,,51,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"JSPLib, all incl. exposed (secondary)",legacy_only,count_joint_legacy_only,0,,,51,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"JSPLib, all incl. exposed (secondary)",neither,count_joint_neither,23,,,51,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"JSPLib, all incl. exposed (secondary) | Axiom",joint,joint_share,0.5490196078431373,0.41384708550368815,0.6773248145062598,51,share of items,held-out,Wilson score 95% (z=1.959963984540054),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"JSPLib, all incl. exposed (secondary) | Legacy engine",joint,joint_share,0.0392156862745098,0.010821083352867085,0.13216305655362268,51,share of items,held-out,Wilson score 95% (z=1.959963984540054),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"JSPLib, all incl. exposed (secondary)",Axiom vs legacy,mcnemar_b,26,,,51,items,held-out,exact two-sided McNemar (binomial on discordant pairs),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"JSPLib, all incl. exposed (secondary)",Axiom vs legacy,mcnemar_c,0,,,51,items,held-out,exact two-sided McNemar (binomial on discordant pairs),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"JSPLib, all incl. exposed (secondary)",Axiom vs legacy,mcnemar_p,2.9802322387695312e-08,,,51,p-value,held-out,exact two-sided McNemar (binomial on discordant pairs),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C gap difference,"JSPLib, all incl. exposed (secondary)",Axiom - legacy,mean_paired_gap_difference,-0.22009000897704592,-0.23733988846484916,-0.2017248023801648,51,fraction of BKS (gap points),held-out,"paired cluster bootstrap 95% by source_instance (A-B per item), B=10000, seed 20261208, percentile (cluster = item_id: one rendering per source instance)",results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"RCPSP-SM, text-feasible (descriptive)",both,count_joint_both,29,,,49,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"RCPSP-SM, text-feasible (descriptive)",e2e_only,count_joint_e2e_only,12,,,49,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"RCPSP-SM, text-feasible (descriptive)",legacy_only,count_joint_legacy_only,0,,,49,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"RCPSP-SM, text-feasible (descriptive)",neither,count_joint_neither,8,,,49,items,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"RCPSP-SM, text-feasible (descriptive) | Axiom",joint,joint_share,0.8367346938775511,0.7096366156608317,0.9148730162927116,49,share of items,held-out,Wilson score 95% (z=1.959963984540054),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"RCPSP-SM, text-feasible (descriptive) | Legacy engine",joint,joint_share,0.5918367346938775,0.4524731939184714,0.7178476147961312,49,share of items,held-out,Wilson score 95% (z=1.959963984540054),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"RCPSP-SM, text-feasible (descriptive)",Axiom vs legacy,mcnemar_b,12,,,49,items,held-out,exact two-sided McNemar (binomial on discordant pairs),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"RCPSP-SM, text-feasible (descriptive)",Axiom vs legacy,mcnemar_c,0,,,49,items,held-out,exact two-sided McNemar (binomial on discordant pairs),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C secondary,"RCPSP-SM, text-feasible (descriptive)",Axiom vs legacy,mcnemar_p,0.00048828125,,,49,p-value,held-out,exact two-sided McNemar (binomial on discordant pairs),results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,C gap difference,"RCPSP-SM, text-feasible (descriptive)",Axiom - legacy,mean_paired_gap_difference,-0.049219270252656856,-0.06420601927803768,-0.034305691113120866,49,fraction of BKS (gap points),held-out,"paired cluster bootstrap 95% by source_instance (A-B per item), B=10000, seed 20261208, percentile (cluster = item_id: one rendering per source instance)",results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl;results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-349,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-349,gap,0.003977724741447892,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-149,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-149,gap,0.025900246841875998,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-396,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-396,gap,0.07692307692307693,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-429,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-429,gap,0.13717834960070985,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-464,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-464,gap,0.15498154981549817,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-231,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-231,gap,0.17044793484584062,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-381,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-381,gap,0.17232808616404308,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-345,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-345,gap,0.17585089141004862,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-66,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-66,gap,0.1812899477048228,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-60,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-60,gap,0.18603831237513221,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-213,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-213,gap,0.19103773584905662,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-224,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-224,gap,0.21818181818181817,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-168,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-168,gap,0.22269807280513917,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-249,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-249,gap,0.22496686347752742,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-130,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-130,gap,0.28994708994708995,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-421,gap,0.0,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-421,gap,0.31297709923664124,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-351,gap,0.005970149253731343,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-351,gap,0.24477611940298508,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-300,gap,0.009361702127659575,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-300,gap,0.28,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-333,gap,0.01773049645390071,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-333,gap,0.18900709219858156,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-55,gap,0.0275092936802974,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-55,gap,0.24907063197026022,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-169,gap,0.03235294117647059,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-169,gap,0.29044117647058826,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-73,gap,0.034420289855072464,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-73,gap,0.32862318840579713,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-302,gap,0.03506787330316742,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-302,gap,0.24434389140271492,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-49,gap,0.041158536585365856,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-49,gap,0.2149390243902439,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-145,gap,0.04139715394566624,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-145,gap,0.25097024579560157,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-235,gap,0.043478260869565216,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-235,gap,0.3235077376565954,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-180,gap,0.044062733383121735,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-180,gap,0.33756534727408516,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-100,gap,0.0533033033033033,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-100,gap,0.3108108108108108,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-10,gap,0.06060606060606061,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-10,gap,0.27714646464646464,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-311,gap,0.06154714850367024,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-311,gap,0.326369282891022,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-161,gap,0.07923497267759563,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-161,gap,0.36065573770491804,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-480,gap,0.08183856502242152,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-480,gap,0.34080717488789236,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-12,gap,0.08774789459386037,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-12,gap,0.31323010051616407,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-258,gap,0.1204460966542751,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-258,gap,0.3858736059479554,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-473,gap,0.12461726883037355,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-473,gap,0.39406001224739745,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-268,gap,0.13864306784660768,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-268,gap,0.31214802896218824,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-42,gap,0.17543447627994363,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-42,gap,0.5105683419445749,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-460,gap,0.25168236877523553,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-460,gap,0.5161507402422612,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-211,gap,0.2578835364674018,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-211,gap,0.5761269104275488,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-57,gap,0.25869120654396727,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-57,gap,0.48551465576005454,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-440,gap,0.311277705345502,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-440,gap,0.5117340286831812,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-356,gap,0.3124811576725957,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-356,gap,0.5396442568586072,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-167,gap,0.31302801244997774,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-167,gap,0.5365347561879353,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl
+F09,B per-item gap,Axiom,schedbench-468,gap,0.34034048852701704,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/e2e_b5.0_w8_s0.jsonl
+F09,B per-item gap,Legacy engine,schedbench-468,gap,0.5471502590673575,,,1,fraction of BKS,held-out,,results/schedbench_v2/heldout/legacy_bNone_w8_s0.jsonl

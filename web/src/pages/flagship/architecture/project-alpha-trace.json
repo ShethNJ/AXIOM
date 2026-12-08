@@ -1,0 +1,244 @@
+{
+  "objective": "Recover Hall 2 energization by day 95 at minimum expected cost; delay costs $50,000 per day; budget $80,000.",
+  "mode": "deterministic",
+  "status": "done",
+  "spend": 42500.0,
+  "execution": "simulated",
+  "terms": [
+    {
+      "kind": "scope",
+      "text": "Hall 2 energization",
+      "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+      }
+    },
+    {
+      "kind": "delay_cost",
+      "text": "$50,000 per day",
+      "params": {
+        "milestone": "ENERGIZE-H2",
+        "usd_per_day": 50000.0
+      }
+    },
+    {
+      "kind": "budget",
+      "text": "$80,000",
+      "params": {
+        "usd": 80000.0
+      }
+    },
+    {
+      "kind": "deadline",
+      "text": "day 95",
+      "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+      }
+    },
+    {
+      "kind": "scope",
+      "text": "Hall 2 energization",
+      "params": {
+        "entities": [
+          "ENERGIZE"
+        ],
+        "halls": []
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "check": "action_certificate",
+      "passed": true
+    },
+    {
+      "check": "action_certificate",
+      "passed": true
+    }
+  ],
+  "decisions": [
+    {
+      "method": "exact_expectimax",
+      "chosen": "ask:Q-XFMR-WITNESS",
+      "rationale": "Chose ask:Q-XFMR-WITNESS (reserve): expected loss + cost 55,402 USD; next best wait at 55,402 USD (+0); value of information 8,818 USD."
+    },
+    {
+      "method": "exact_expectimax",
+      "chosen": "act_now",
+      "rationale": "Chose act_now (execute): expected loss + cost 41,274 USD; next best wait at 41,274 USD (+0)."
+    }
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims"
+    },
+    {
+      "seq": 2,
+      "day": 0,
+      "phase": "interpret",
+      "actor": "deterministic",
+      "summary": "contract validated: recover the milestone (5 terms, 1 goals, 0 open questions; interpreter rules)"
+    },
+    {
+      "seq": 3,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "capability composition: G1 diagnose_delay:diagnose -> min_expected_loss_recovery:chance.min_expected_loss -> value_of_information:voi.evaluate_questions"
+    },
+    {
+      "seq": 4,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'reserve+ask' at 55,402 USD expected (modeled)"
+    },
+    {
+      "seq": 5,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "exact_expectimax: chose ask:Q-XFMR-WITNESS (reserve); Chose ask:Q-XFMR-WITNESS (reserve): expected loss + cost 55,402 USD; next best wait at 55,402 USD (+0); value of information 8,818 USD."
+    },
+    {
+      "seq": 6,
+      "day": 0,
+      "phase": "verify",
+      "actor": "deterministic",
+      "summary": "3 checks passed for ask:Q-XFMR-WITNESS"
+    },
+    {
+      "seq": 7,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "deterministic",
+      "summary": "approval requested (AP-DEC-0-1): reserve Q-XFMR-WITNESS for 5,000 USD (modeled); plan [digest]; expires day 2"
+    },
+    {
+      "seq": 8,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "human",
+      "summary": "human (web session) approved AP-DEC-0-1 (plan [digest]) via the web channel"
+    },
+    {
+      "seq": 9,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'reserve+ask' at 55,402 USD expected (modeled)"
+    },
+    {
+      "seq": 10,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "rule_override: chose execute:DEC-0-1 (execute); Mandatory rule: execute DEC-0-1 comes before any economic choice."
+    },
+    {
+      "seq": 11,
+      "day": 0,
+      "phase": "execute",
+      "actor": "deterministic",
+      "summary": "SIMULATED execution of DEC-0-1: reserve_option L-XFMR-EXPRESS, send_message Q-XFMR-WITNESS (5,000 USD modeled)"
+    },
+    {
+      "seq": 12,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "event queued: question_answered"
+    },
+    {
+      "seq": 13,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "answer to Q-XFMR-WITNESS: outcome index 0 (Bayesian update)"
+    },
+    {
+      "seq": 14,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'act now' at 41,274 USD expected (modeled)"
+    },
+    {
+      "seq": 15,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "exact_expectimax: chose act_now (execute); Chose act_now (execute): expected loss + cost 41,274 USD; next best wait at 41,274 USD (+0)."
+    },
+    {
+      "seq": 16,
+      "day": 0,
+      "phase": "verify",
+      "actor": "deterministic",
+      "summary": "5 checks passed for act_now"
+    },
+    {
+      "seq": 17,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "deterministic",
+      "summary": "approval requested (AP-DEC-0-2): execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST for 37,500 USD (modeled); plan [digest]; expires day 9"
+    },
+    {
+      "seq": 18,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "human",
+      "summary": "human (web session) approved AP-DEC-0-2 (plan [digest]) via the web channel"
+    },
+    {
+      "seq": 19,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'act now' at 41,274 USD expected (modeled)"
+    },
+    {
+      "seq": 20,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "rule_override: chose execute:DEC-0-2 (execute); Mandatory rule: execute DEC-0-2 comes before any economic choice."
+    },
+    {
+      "seq": 21,
+      "day": 0,
+      "phase": "execute",
+      "actor": "deterministic",
+      "summary": "SIMULATED execution of DEC-0-2: place_order L-SWGR-AIR, place_order L-SWGR-CREW, place_order L-SD-FAST (37,500 USD modeled)"
+    },
+    {
+      "seq": 22,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'act now' at 3,774 USD expected (modeled)"
+    },
+    {
+      "seq": 23,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "rule_override: chose complete (complete); Mandatory rule: complete mission comes before any economic choice."
+    },
+    {
+      "seq": 24,
+      "day": 0,
+      "phase": "monitor",
+      "actor": "deterministic",
+      "summary": "mission complete: a recovery plan is approved and executed, and no further action has positive expected value"
+    }
+  ]
+}

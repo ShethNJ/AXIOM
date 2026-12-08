@@ -1,0 +1,183 @@
+figure_id,panel,series,x,metric,value,ci_lo,ci_hi,n,unit,split,ci_method,source_ids
+F01,cib-c1,Claude Haiku 5.5 (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,Claude Haiku 5.5 + sandbox,pending: no isolation,not_run,,,,200,,held-out,,20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,Claude Opus 5.5 (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,v3 (no stochastic layer),heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,Axiom,heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,Gemini frontier (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,Gemini light (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,GPT frontier (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,GPT light (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,Oracle,heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,Reference policy,heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T170831Z-cib-c1-heldout-run-92554c
+F01,cib-c1,Claude Haiku 5.5 (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,Claude Haiku 5.5 + sandbox,pending: no isolation,not_run,,,,50,,dev,,20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,Claude Opus 5.5 (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,v3 (no stochastic layer),dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,Axiom,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,Gemini frontier (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,Gemini light (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,GPT frontier (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,GPT light (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,Oracle,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c1,Reference policy,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170831Z-cib-c1-dev-run-92554c
+F01,cib-c2,Baseline: latest mention,heldout,fully_correct_share,0.005,0.0008831687156009814,0.02777370439789293,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,Baseline: latest unquoted,heldout,fully_correct_share,0.01,0.0027466581335444384,0.0357217617161768,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,Claude Haiku 5.5 (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,Claude Opus 5.5 (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,Axiom,heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,Gemini frontier (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,Gemini light (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,GPT frontier (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,GPT light (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,Oracle,heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,Reference policy,heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T183149Z-cib-c2-heldout-run-6d8d0f
+F01,cib-c2,Baseline: latest mention,dev,fully_correct_share,0.0,0.0,0.11351339317396876,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,Baseline: latest unquoted,dev,fully_correct_share,0.03333333333333333,0.005908590381612455,0.16670390991409173,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,Claude Haiku 5.5 (API),pending: no credentials,not_run,,,,30,,dev,,20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,Claude Opus 5.5 (API),pending: no credentials,not_run,,,,30,,dev,,20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,Axiom,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,Gemini frontier (API),pending: no credentials,not_run,,,,30,,dev,,20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,Gemini light (API),pending: no credentials,not_run,,,,30,,dev,,20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,GPT frontier (API),pending: no credentials,not_run,,,,30,,dev,,20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,GPT light (API),pending: no credentials,not_run,,,,30,,dev,,20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,Oracle,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c2,Reference policy,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T183145Z-cib-c2-dev-run-6d8d0f
+F01,cib-c3,Ablation: greedy levers,heldout,fully_correct_share,0.805,0.7445595562538726,0.8539447946559949,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,Claude Haiku 5.5 (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,Claude Haiku 5.5 + sandbox,pending: no isolation,not_run,,,,200,,held-out,,20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,Claude Opus 5.5 (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,v3 (no stochastic layer),heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,Axiom,heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,Gemini frontier (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,Gemini light (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,GPT frontier (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,GPT light (API),pending: no credentials,not_run,,,,200,,held-out,,20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,Oracle,heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,Reference policy,heldout,fully_correct_share,1.0,0.9811546736227335,1.0,200,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T170935Z-cib-c3-heldout-run-d6930b
+F01,cib-c3,Ablation: greedy levers,dev,fully_correct_share,0.82,0.6920394632569922,0.9022980732976582,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,Claude Haiku 5.5 (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,Claude Haiku 5.5 + sandbox,pending: no isolation,not_run,,,,50,,dev,,20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,Claude Opus 5.5 (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,v3 (no stochastic layer),dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,Axiom,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,Gemini frontier (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,Gemini light (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,GPT frontier (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,GPT light (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,Oracle,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c3,Reference policy,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170833Z-cib-c3-dev-run-d6930b
+F01,cib-c4,Claude Haiku 5.5 (API),pending: no credentials,not_run,,,,150,,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,Claude Haiku 5.5 + sandbox,pending: no isolation,not_run,,,,150,,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,Claude Opus 5.5 (API),pending: no credentials,not_run,,,,150,,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,v3 (no stochastic layer),heldout,fully_correct_share,0.14666666666666667,0.0988943721258812,0.2120846005608929,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,Axiom,heldout,fully_correct_share,0.94,0.8899102291652979,0.9681159557907947,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,Gemini frontier (API),pending: no credentials,not_run,,,,150,,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,Gemini light (API),pending: no credentials,not_run,,,,150,,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,GPT frontier (API),pending: no credentials,not_run,,,,150,,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,GPT light (API),pending: no credentials,not_run,,,,150,,held-out,,20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,Oracle,heldout,fully_correct_share,1.0,0.9750297556319235,1.0,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,Reference policy,heldout,fully_correct_share,1.0,0.9750297556319235,1.0,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171056Z-cib-c4-heldout-run-92554c
+F01,cib-c4,Claude Haiku 5.5 (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,Claude Haiku 5.5 + sandbox,pending: no isolation,not_run,,,,50,,dev,,20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,Claude Opus 5.5 (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,v3 (no stochastic layer),dev,fully_correct_share,0.26,0.15871527493552393,0.39553157264848837,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,Axiom,dev,fully_correct_share,0.94,0.8378290831116182,0.979385029651026,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,Gemini frontier (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,Gemini light (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,GPT frontier (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,GPT light (API),pending: no credentials,not_run,,,,50,,dev,,20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,Oracle,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c4,Reference policy,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170836Z-cib-c4-dev-run-92554c
+F01,cib-c5,Ablation: no reservations,heldout,fully_correct_share,0.7666666666666667,0.6928421847843321,0.827173684886027,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-8e3376
+F01,cib-c5,Ablation: no VOI,heldout,fully_correct_share,0.7066666666666667,0.6293765082407161,0.7736357907538123,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-a45263
+F01,cib-c5,Ablation: one-step,heldout,fully_correct_share,0.8933333333333333,0.8337537774158531,0.9332696303479265,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-d47a44
+F01,cib-c5,Baseline: act now,heldout,fully_correct_share,0.5133333333333333,0.4340179127073932,0.5919828807761246,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-dea2ef
+F01,cib-c5,Baseline: chase all,heldout,fully_correct_share,0.006666666666666667,0.0011778013350174366,0.03679283977481815,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-078c9d
+F01,cib-c5,Baseline: critical path first,heldout,fully_correct_share,0.03333333333333333,0.01432043189809255,0.07565179617877894,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-0e3e04
+F01,cib-c5,Baseline: greedy one-step,heldout,fully_correct_share,0.6733333333333333,0.5947685286976767,0.7432417865880567,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-b242c8
+F01,cib-c5,Baseline: most uncertain first,heldout,fully_correct_share,0.013333333333333334,0.0036641291512270503,0.04730690870036751,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-3ed29d
+F01,cib-c5,Claude Haiku 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,150,,held-out,,20261206T171415Z-cib-c5-heldout-run-d63833
+F01,cib-c5,Claude Opus 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,150,,held-out,,20261206T171415Z-cib-c5-heldout-run-d63833
+F01,cib-c5,v3 (no stochastic layer),heldout,fully_correct_share,0.30666666666666664,0.23847004316661521,0.3845184513223743,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-d44297
+F01,cib-c5,Axiom,heldout,fully_correct_share,0.92,0.8653786362494686,0.953646358481347,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-f473ba;20261206T173608Z-cib-c5-heldout-run-2227f2
+F01,cib-c5,Gemini frontier (API),n/a: no direct-model protocol for this track,not_run,,,,150,,held-out,,20261206T171415Z-cib-c5-heldout-run-d63833
+F01,cib-c5,Gemini light (API),n/a: no direct-model protocol for this track,not_run,,,,150,,held-out,,20261206T171415Z-cib-c5-heldout-run-d63833
+F01,cib-c5,GPT frontier (API),n/a: no direct-model protocol for this track,not_run,,,,150,,held-out,,20261206T171415Z-cib-c5-heldout-run-d63833
+F01,cib-c5,GPT light (API),n/a: no direct-model protocol for this track,not_run,,,,150,,held-out,,20261206T171415Z-cib-c5-heldout-run-d63833
+F01,cib-c5,Oracle,heldout,fully_correct_share,1.0,0.9750297556319235,1.0,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-d63833
+F01,cib-c5,Two-step policy,heldout,fully_correct_share,0.92,0.8653786362494686,0.953646358481347,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-e0ec1f
+F01,cib-c5,Reference policy,heldout,fully_correct_share,1.0,0.9750297556319235,1.0,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-heldout-run-d63833
+F01,cib-c5,Ablation: no reservations,dev,fully_correct_share,0.82,0.6920394632569922,0.9022980732976582,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171324Z-cib-c5-dev-run-8e3376
+F01,cib-c5,Ablation: no VOI,dev,fully_correct_share,0.72,0.5833487630404344,0.8252582933408878,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171323Z-cib-c5-dev-run-a45263
+F01,cib-c5,Ablation: one-step,dev,fully_correct_share,0.98,0.8950455641036219,0.9964607407283539,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171324Z-cib-c5-dev-run-d47a44
+F01,cib-c5,Baseline: act now,dev,fully_correct_share,0.5,0.3664451431682858,0.6335548568317142,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171324Z-cib-c5-dev-run-dea2ef
+F01,cib-c5,Baseline: chase all,dev,fully_correct_share,0.08,0.03154951408859298,0.18838246918342838,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T172025Z-cib-c5-dev-run-078c9d
+F01,cib-c5,Baseline: critical path first,dev,fully_correct_share,0.14,0.06950833427016294,0.2618619371058554,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171324Z-cib-c5-dev-run-0e3e04
+F01,cib-c5,Baseline: greedy one-step,dev,fully_correct_share,0.76,0.6258731624205708,0.8570260860300828,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171324Z-cib-c5-dev-run-b242c8
+F01,cib-c5,Baseline: most uncertain first,dev,fully_correct_share,0.16,0.08337420678033404,0.2851421606303499,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171324Z-cib-c5-dev-run-3ed29d
+F01,cib-c5,Claude Haiku 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,50,,dev,,20261206T171415Z-cib-c5-dev-run-d63833
+F01,cib-c5,Claude Opus 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,50,,dev,,20261206T171415Z-cib-c5-dev-run-d63833
+F01,cib-c5,v3 (no stochastic layer),dev,fully_correct_share,0.26,0.15871527493552393,0.39553157264848837,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171323Z-cib-c5-dev-run-d44297
+F01,cib-c5,Axiom,dev,fully_correct_share,0.98,0.8950455641036219,0.9964607407283539,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171323Z-cib-c5-dev-run-f473ba
+F01,cib-c5,Gemini frontier (API),n/a: no direct-model protocol for this track,not_run,,,,50,,dev,,20261206T171415Z-cib-c5-dev-run-d63833
+F01,cib-c5,Gemini light (API),n/a: no direct-model protocol for this track,not_run,,,,50,,dev,,20261206T171415Z-cib-c5-dev-run-d63833
+F01,cib-c5,GPT frontier (API),n/a: no direct-model protocol for this track,not_run,,,,50,,dev,,20261206T171415Z-cib-c5-dev-run-d63833
+F01,cib-c5,GPT light (API),n/a: no direct-model protocol for this track,not_run,,,,50,,dev,,20261206T171415Z-cib-c5-dev-run-d63833
+F01,cib-c5,Oracle,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-dev-run-d63833
+F01,cib-c5,Two-step policy,dev,fully_correct_share,0.98,0.8950455641036219,0.9964607407283539,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171324Z-cib-c5-dev-run-e0ec1f
+F01,cib-c5,Reference policy,dev,fully_correct_share,1.0,0.9286524008666414,1.0,50,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T171415Z-cib-c5-dev-run-d63833
+F01,cib-c6,Ablation: no persistent memory,heldout,fully_correct_share,1.0,0.9630065017930143,1.0,100,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,Claude Haiku 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,Claude Opus 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,Axiom,heldout,fully_correct_share,1.0,0.9630065017930143,1.0,100,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,Gemini frontier (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,Gemini light (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,GPT frontier (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,GPT light (API),n/a: no direct-model protocol for this track,not_run,,,,100,,held-out,,20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,Oracle,heldout,fully_correct_share,1.0,0.9630065017930143,1.0,100,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,Reference policy,heldout,fully_correct_share,1.0,0.9630065017930143,1.0,100,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182430Z-cib-c6-heldout-run-42c8d5
+F01,cib-c6,Ablation: no persistent memory,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c6,Claude Haiku 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,30,,dev,,20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c6,Claude Opus 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,30,,dev,,20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c6,Axiom,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c6,Gemini frontier (API),n/a: no direct-model protocol for this track,not_run,,,,30,,dev,,20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c6,Gemini light (API),n/a: no direct-model protocol for this track,not_run,,,,30,,dev,,20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c6,GPT frontier (API),n/a: no direct-model protocol for this track,not_run,,,,30,,dev,,20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c6,GPT light (API),n/a: no direct-model protocol for this track,not_run,,,,30,,dev,,20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c6,Oracle,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c6,Reference policy,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T170838Z-cib-c6-dev-run-42c8d5
+F01,cib-c8,Ablation: allocate only,heldout,fully_correct_share,0.08666666666666667,0.051347178274724174,0.14262822373621914,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182212Z-cib-c8-heldout-run-e202f7
+F01,cib-c8,Ablation: exact per-fact,heldout,fully_correct_share,0.11333333333333333,0.0719742391403741,0.17400274983760514,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182212Z-cib-c8-heldout-run-e202f7
+F01,cib-c8,Baseline: most uncertain first,heldout,fully_correct_share,0.07333333333333333,0.041438815160384994,0.12653579336704038,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182212Z-cib-c8-heldout-run-e202f7
+F01,cib-c8,Baseline: random k,heldout,fully_correct_share,0.17333333333333334,0.1211206322638728,0.24185992738993722,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182212Z-cib-c8-heldout-run-e202f7
+F01,cib-c8,Baseline: verify all,heldout,fully_correct_share,0.06666666666666667,0.03661185666960744,0.11836235511605896,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182212Z-cib-c8-heldout-run-e202f7
+F01,cib-c8,Baseline: verify nothing,heldout,fully_correct_share,0.4666666666666667,0.38866050759928206,0.5463375086919231,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182212Z-cib-c8-heldout-run-e202f7
+F01,cib-c8,Claude Opus 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,150,,held-out,,20261206T182212Z-cib-c8-heldout-run-e202f7
+F01,cib-c8,Axiom,heldout,fully_correct_share,0.09333333333333334,0.05641186747708652,0.1505639312756158,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182212Z-cib-c8-heldout-run-e202f7
+F01,cib-c8,Axiom + floor fix,heldout,fully_correct_share,0.54,0.4602382146466695,0.6177641658038844,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T185128Z-cib-c8-heldout-run-2a9199
+F01,cib-c8,Reference policy,heldout,fully_correct_share,1.0,0.9750297556319235,1.0,150,share of items,held-out,Wilson score 95% (z=1.959963984540054),20261206T182212Z-cib-c8-heldout-run-e202f7
+F01,cib-c8,Ablation: allocate only,dev,fully_correct_share,0.26666666666666666,0.14182663319596317,0.4444796169518888,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T181844Z-cib-c8-dev-run-65a009
+F01,cib-c8,Ablation: exact per-fact,dev,fully_correct_share,0.26666666666666666,0.14182663319596317,0.4444796169518888,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T181844Z-cib-c8-dev-run-65a009
+F01,cib-c8,Baseline: most uncertain first,dev,fully_correct_share,0.2,0.0950510717728987,0.3730569641314825,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T181844Z-cib-c8-dev-run-65a009
+F01,cib-c8,Baseline: random k,dev,fully_correct_share,0.23333333333333334,0.11792388144489496,0.40928326158122164,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T181844Z-cib-c8-dev-run-65a009
+F01,cib-c8,Baseline: verify all,dev,fully_correct_share,0.2,0.0950510717728987,0.3730569641314825,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T181844Z-cib-c8-dev-run-65a009
+F01,cib-c8,Baseline: verify nothing,dev,fully_correct_share,0.5666666666666667,0.3919730700081361,0.7262251442353347,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T181844Z-cib-c8-dev-run-65a009
+F01,cib-c8,Claude Opus 5.5 (API),n/a: no direct-model protocol for this track,not_run,,,,30,,dev,,20261206T181815Z-cib-c8-dev-run-e202f7
+F01,cib-c8,Axiom,dev,fully_correct_share,0.26666666666666666,0.14182663319596317,0.4444796169518888,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T181844Z-cib-c8-dev-run-65a009
+F01,cib-c8,Axiom + floor fix,dev,fully_correct_share,0.6666666666666666,0.4878005164454384,0.8076950191632386,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T185124Z-cib-c8-dev-run-2a9199
+F01,cib-c8,Reference policy,dev,fully_correct_share,1.0,0.8864866068260312,0.9999999999999999,30,share of items,dev,Wilson score 95% (z=1.959963984540054),20261206T181844Z-cib-c8-dev-run-65a009
+F01,cib-c7,Claude Haiku 5.5 (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,held-out,,20261206T171416Z-cib-c7-heldout-run-e1c5be
+F01,cib-c7,Claude Opus 5.5 (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,held-out,,20261206T171416Z-cib-c7-heldout-run-e1c5be
+F01,cib-c7,Axiom,pending: depends on wF (job language / composed jobs),not_run,,,,1,,held-out,,20261206T171416Z-cib-c7-heldout-run-e1c5be
+F01,cib-c7,Gemini frontier (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,held-out,,20261206T171416Z-cib-c7-heldout-run-e1c5be
+F01,cib-c7,Gemini light (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,held-out,,20261206T171416Z-cib-c7-heldout-run-e1c5be
+F01,cib-c7,GPT frontier (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,held-out,,20261206T171416Z-cib-c7-heldout-run-e1c5be
+F01,cib-c7,GPT light (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,held-out,,20261206T171416Z-cib-c7-heldout-run-e1c5be
+F01,cib-c7,Claude Haiku 5.5 (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,dev,,20261206T171329Z-cib-c7-dev-run-e1c5be
+F01,cib-c7,Claude Opus 5.5 (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,dev,,20261206T171329Z-cib-c7-dev-run-e1c5be
+F01,cib-c7,Axiom,pending: depends on wF (job language / composed jobs),not_run,,,,1,,dev,,20261206T171329Z-cib-c7-dev-run-e1c5be
+F01,cib-c7,Gemini frontier (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,dev,,20261206T171329Z-cib-c7-dev-run-e1c5be
+F01,cib-c7,Gemini light (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,dev,,20261206T171329Z-cib-c7-dev-run-e1c5be
+F01,cib-c7,GPT frontier (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,dev,,20261206T171329Z-cib-c7-dev-run-e1c5be
+F01,cib-c7,GPT light (API),pending: depends on wF (job language / composed jobs),not_run,,,,1,,dev,,20261206T171329Z-cib-c7-dev-run-e1c5be

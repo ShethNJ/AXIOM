@@ -213,6 +213,24 @@ def test_recompute_is_a_deep_copy_with_a_diff(env):
     assert client.post("/api/recompute", json={"analyzers": ["nope"]}).status_code == 422
 
 
+def test_recompute_propagates_hypothetical_supplier_delay(env):
+    _, client = env
+    initial = client.get("/api/schedule").json()
+    body = {"activity_delays": {"XFMR-FAB": 14}, "analyzers": ["diagnose", "ask"]}
+    response = client.post("/api/recompute", json=body)
+    assert response.status_code == 200, response.text
+    adjusted = response.json()
+    before = {row["activity_id"]: row["ef"] for row in initial["schedule"]}
+    after = {row["activity_id"]: row["ef"] for row in adjusted["diagnose"]["result"]["schedule"]}
+    assert after["XFMR-INST"] == before["XFMR-INST"] + 14
+    assert after["UPS-INST"] == before["UPS-INST"]
+    assert after["ENERGIZE-H2"] > before["ENERGIZE-H2"]
+    assert adjusted["diff"]["ask"]["n_changed"] > 0
+    assert client.get("/api/schedule").json()["schedule"] == initial["schedule"]
+    assert client.post("/api/recompute", json={"activity_delays": {"UNKNOWN": 3}}).status_code == 422
+    assert client.post("/api/recompute", json={"activity_delays": {"XFMR-FAB": -1}}).status_code == 422
+
+
 def test_evidence_samples_and_preview(env):
     _, client = env
     s = client.get("/api/evidence/samples").json()
