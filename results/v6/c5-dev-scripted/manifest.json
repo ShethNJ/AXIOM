@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "c5-dev-scripted",
+  "git_commit": "72960ff9aa38d269767f45c6f44e75e193632ee6",
+  "working_tree_dirty": true,
+  "frozen_protocol": null,
+  "benchmark": "c5",
+  "split": "dev",
+  "dataset_version": "cib-gen-0.2:c1c9f59458a10d9b",
+  "mode": "scripted",
+  "limits": {
+    "wall_seconds": 120,
+    "model_calls": 1024,
+    "tool_calls": 8,
+    "output_tokens": 4096,
+    "model_usd": 0
+  },
+  "authorized_budget_usd": "0",
+  "cli_providers_enabled": false,
+  "sandbox_image": null,
+  "systems": {
+    "direct": "scripted",
+    "python": "scripted",
+    "conductor": "scripted",
+    "v5": null,
+    "v6-no-voc": "scripted",
+    "v6": "scripted"
+  },
+  "items": {
+    "c5-dev-0000": 1501000
+  },
+  "bootstrap_seed": 20261208
+}

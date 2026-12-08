@@ -75,10 +75,8 @@ def append_events(store, raws: list[dict], default_day: int, allow_human_only: b
                                f"with `python -m cpath.cli approve <job_store> <plan_hash>` or the local web UI")
     out = []
     for raw in raws:
-        seq = max((e.seq for e in external_events(store)), default=0) + 1
-        ev = Event(seq=seq, day=int(raw.get("day", default_day)), kind=raw["kind"], payload=raw.get("payload") or {})
-        store.append_event(ev)
-        out.append(ev)
+        out.append(store.new_event(int(raw.get("day", default_day)), raw["kind"], raw.get("payload") or {},
+                                   external_id=raw.get("external_id"), before_seq=jobs.RUNTIME_SEQ_BASE))
     return out
 
 

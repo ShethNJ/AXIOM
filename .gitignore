@@ -3,3 +3,6 @@ __pycache__/
 var/
 out/
 .venv/
+
+# C7 sealed scorer inputs live with the controller (C:/dev/c7-controller), never in the repo
+data/c7/sealed/

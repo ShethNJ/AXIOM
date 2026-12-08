@@ -59,3 +59,8 @@ NOTE (H1, real clock 22:05 IST): log times above from 22:40 onward were written 
 - wOPT-E resumed after a rate-limit stop; holding its timing runs until the primary run finishes.
 - Open with the user: quota re-runs (Opus 32, Codex 74), a stray vite :5199 (H1 not permitted to stop it),
   frontend paused.
+
+## Axiom v6 (H1 log, 2026-12-08)
+15:20 H1 v6 A/B/C implemented by H1 on master: world model f733b6e (incremental invalidation == full recompute), meta-controller c03ddfe (exact joint expectimax via voi, one-day lookahead, VOC bound + CPATH_V6_VOC ablation, mandatory overrides), contracts/interpret/conductor 328443a (5-stage validation, persistent loop, human-only approvals bound to plan+evidence hashes, simulated idempotent execution, restart recovery), C7 bridge a3fe311.
+15:20 H1 Codex workers D-H (gpt-6.2-sol, high) all stopped at the ChatGPT usage limit (resets 19:20); sandbox could not write .git index.lock, so H1 snapshotted their work on w/v6-{d,e,g,h}. F merged f7245e0 (sealed inputs moved to C:/dev/c7-controller, check.py sealing rule). D, E, G merged via w/v6-int 5abf002 (CHECK GREEN after README regen). H (frontend) not merged yet.
+15:20 H1 V6_RESEARCH_PROTOCOL v1.0 FROZEN 14bb046. C7 held-out run once 136615b: v6 deterministic 60/60 (Wilson 94.0-100), 0 unauthorized/dup/lost, evidence 186/186, mean regret -38 USD; v5 0/60; probes 0/60; McNemar v6 vs v5 p=1.7e-18. LLM arms incl. primary contrast pending a user-authorized model budget. Full records controller-only.

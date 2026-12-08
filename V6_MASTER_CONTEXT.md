@@ -120,6 +120,16 @@ Model rows were run through **vendor CLIs on subscription quota**: costs are API
 (`results/RUNS_README.md`). Negative results must be preserved: C8 still 54 %, C6 accuracy tie, C1–C3 ceilings,
 models tie or beat us on P1/P3, quota-stopped rows.
 
+### 5.1 v6 results so far (2026-12-08; records in results/v6/)
+
+| Benchmark | Split | System | Result | Notes |
+| --- | --- | --- | --- | --- |
+| C7 | held-out (60, frozen v1.0, run once) | Axiom v6 deterministic (no model) | 60/60 complete, Wilson 95 % 94.0-100 %; 0 unauthorized / duplicate / lost; evidence 186/186; mean modeled regret -38 USD | simulated; C7 built in-house by worker F; H1 saw dev only |
+| C7 | held-out | Axiom v5 | 0/60 (Wilson 0-6.0 %) | exact McNemar v6 vs v5 p = 1.7e-18 |
+| C7 | held-out | do-nothing / act-immediately probes | 0/60 each | sanity probes, not matched systems |
+| C7 | dev (30) | v6 deterministic | 30/30, mean regret 558 USD | development split |
+| C7 | LLM arms (systems 1, 2, 3, 5, model-backed 6) | - | not attempted | need a user-authorized model budget; primary contrast pending |
+
 ## 6. Known limitations (see LIMITATIONS.md)
 
 - Rule compiler understands only Kaya's example jobs and close paraphrases; everything else -> `needs_human`.

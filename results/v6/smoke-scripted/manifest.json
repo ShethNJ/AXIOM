@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "run_id": "smoke-scripted",
+  "git_commit": "72960ff9aa38d269767f45c6f44e75e193632ee6",
+  "working_tree_dirty": true,
+  "frozen_protocol": null,
+  "benchmark": "c7-fake",
+  "split": "fake",
+  "dataset_version": "fake-c7-v1",
+  "mode": "scripted",
+  "limits": {
+    "wall_seconds": 120,
+    "model_calls": 12,
+    "tool_calls": 8,
+    "output_tokens": 4096,
+    "model_usd": 0
+  },
+  "authorized_budget_usd": "0",
+  "cli_providers_enabled": false,
+  "sandbox_image": null,
+  "systems": {
+    "direct": "scripted",
+    "python": "scripted",
+    "conductor": "scripted",
+    "v5": null,
+    "v6-no-voc": "scripted",
+    "v6": "scripted"
+  },
+  "items": {
+    "fake-c7-1": 1,
+    "fake-c7-2": 2,
+    "fake-c7-3": 3
+  },
+  "bootstrap_seed": 20261208
+}

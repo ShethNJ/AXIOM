@@ -35,6 +35,14 @@ except Exception as e:  # noqa: BLE001
 for path in list((ROOT / "gen").rglob("*.py")) + list((ROOT / "bench").glob("oracle*.py")):
     bad = re.search(r"^\s*(from|import)\s+cpath", path.read_text(encoding="utf-8"), re.M)
     rule(not bad, f"independence: {path.relative_to(ROOT)} does not import cpath")
+try:  # sealed benchmark inputs (C7 held-out truth) are controller-only: never tracked in the shared repository
+    import subprocess
+
+    tracked = subprocess.run(["git", "ls-files", "data/c7/sealed"], cwd=ROOT, capture_output=True, text=True,
+                             timeout=60).stdout.strip()
+    rule(not tracked, "sealing: no C7 sealed file is tracked in git")
+except (OSError, subprocess.SubprocessError) as e:
+    rule(True, f"sealing: git unavailable ({type(e).__name__}); rule skipped")
 chk = ROOT / "cpath" / "engine" / "checker.py"
 if chk.exists():
     bad = re.search(r"^\s*(from|import)\s+cpath\.engine\.(stn|solver)", chk.read_text(encoding="utf-8"), re.M)

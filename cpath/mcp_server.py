@@ -9,6 +9,7 @@ Run:  python -m cpath.mcp_server          (stdio transport)
 from __future__ import annotations
 
 import json
+from importlib.util import find_spec
 from pathlib import Path
 from typing import Any, Callable
 
@@ -16,7 +17,10 @@ from mcp.server.mcpserver import MCPServer
 
 from cpath import registry
 from cpath.project import DEMO_PROJECT, ROOT, load_project, new_run_id
+from cpath.runtime import mission_input
 from cpath.schemas import Envelope
+from cpath.v6 import service as missions
+from cpath.v6.interfaces import MissionView
 
 INSTRUCTIONS = (
     "CriticalPath diagnoses why a construction milestone is late, proves it with a checkable certificate, "
@@ -105,6 +109,61 @@ def do_job(job_text: str, project_path: str = "") -> dict[str, Any]:
         return _needs_human("do_job", f"{type(e).__name__}: {e}")
 
 
+def _mission_result(name: str, view: MissionView) -> dict[str, Any]:
+    needs_human = view.status in {"needs_clarification", "waiting_approval", "needs_human", "failed"}
+    return Envelope(run_id=new_run_id(), analyzer=name, result=view.model_dump(mode="json"),
+                    needs_human=needs_human, reason=view.reason or None).model_dump()
+
+
+def mission_create(objective: str, project_path: str = "") -> dict[str, Any]:
+    """Create a mission from a construction objective. The model budget defaults to zero."""
+    try:
+        view = mission_input.call(missions.create_mission, objective, mission_input.public_project(project_path))
+        return _mission_result("mission_create", view)
+    except Exception as error:
+        return _needs_human("mission_create", str(error))
+
+
+def mission_status(mission_id: str) -> dict[str, Any]:
+    """Read a mission's durable status, trace, decision and pending human requests."""
+    try:
+        return _mission_result("mission_status", mission_input.call(missions.get_view, mission_input.plain_id(mission_id)))
+    except Exception as error:
+        return _needs_human("mission_status", str(error))
+
+
+def mission_step(mission_id: str) -> dict[str, Any]:
+    """Advance a mission by one iteration, respecting the mission's authorization gate."""
+    try:
+        return _mission_result("mission_step", mission_input.call(missions.step, mission_input.plain_id(mission_id)))
+    except Exception as error:
+        return _needs_human("mission_step", str(error))
+
+
+def mission_inject_event(mission_id: str, kind: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Submit a supported environment event. Documents are ingested as data."""
+    try:
+        view = mission_input.call(missions.inject_event, mission_input.plain_id(mission_id),
+                                  mission_input.event_kind(kind), payload)
+        return _mission_result("mission_inject_event", view)
+    except Exception as error:
+        return _needs_human("mission_inject_event", str(error))
+
+
+def mission_request_approval(mission_id: str) -> dict[str, Any]:
+    """Show the conductor's pending requests so a human can act through the CLI or local UI."""
+    try:
+        request = getattr(missions, "request_approval", missions.get_view)
+        view = mission_input.call(request, mission_input.plain_id(mission_id))
+        requests = [item.model_dump(mode="json") for item in view.pending_approvals if item.status == "requested"]
+        reason = ("Use the mission CLI or local UI to respond to the pending requests." if requests
+                  else "The conductor has no pending human approval request for this mission.")
+        return Envelope(run_id=new_run_id(), analyzer="mission_request_approval", needs_human=bool(requests),
+                        reason=reason, result={"mission_id": view.mission_id, "pending_approvals": requests}).model_dump()
+    except Exception as error:
+        return _needs_human("mission_request_approval", str(error))
+
+
 def build_server() -> MCPServer:
     registry.load_plugins()
     server = MCPServer(name="criticalpath", instructions=INSTRUCTIONS, version="0.1.0")
@@ -113,6 +172,9 @@ def build_server() -> MCPServer:
     server.add_tool(do_job, name="do_job")
     server.add_tool(compile_job, name="compile_job")
     server.add_tool(verify_certificate, name="verify_certificate")
+    if find_spec("cpath.v6.conductor") is not None:
+        for tool in (mission_create, mission_status, mission_step, mission_inject_event, mission_request_approval):
+            server.add_tool(tool, name=tool.__name__)
     try:  # the job runner registers its MCP tools if present (W-B)
         from cpath.runtime import mcp_tools  # type: ignore
 

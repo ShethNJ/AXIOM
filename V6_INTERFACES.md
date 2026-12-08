@@ -37,3 +37,4 @@ returns `ModelReply(ok=False, error="not configured", mode="live")` or raises `N
 | Date | Change | By |
 | --- | --- | --- |
 | 2026-12-08 | v6.0 initial | H1 |
+| 2026-12-08 | `service.create_mission(..., *, evaluation_context=None)` (benchmark harnesses only; `{"track": "c7", "authority": ...}` runs the C7 bridge `cpath/v6/c7bridge.py`); event `evaluation_observation` (evaluation missions only, never API/MCP); event `question_answered {question_id, answer}` added to the environment events (API/MCP allowed list in `cpath/runtime/mission_input.py`) | H1 |

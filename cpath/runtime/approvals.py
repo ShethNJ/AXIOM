@@ -11,7 +11,9 @@ the plan changed, older approvals become stale: they are reported as invalidated
 from __future__ import annotations
 
 import hashlib
-from typing import Optional
+from typing import Literal, Optional
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from cpath.runtime.outbox import canonical_json
 
@@ -108,6 +110,75 @@ class ApprovalBook:
 
     def invalidated(self) -> list[dict]:
         return [r for r in self.records if r["status"] == "invalidated"]
+
+
+class ApprovalBinding(BaseModel):
+    """The exact v6 dispatch authorization scope. The expiry day is inclusive."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+
+    mission_id: str = Field(min_length=1)
+    action_id: str = Field(min_length=1)
+    action_payload_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    plan_version: int = Field(ge=0)
+    plan_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    evidence_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    contract_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    expires_day: int
+
+
+class BoundApproval(BaseModel):
+    """Private approval record. Only a human channel can produce its signature."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+
+    id: str = Field(min_length=1)
+    binding: ApprovalBinding
+    approved_by: str = Field(min_length=1)
+    role: Literal["human"] = "human"
+    channel: Literal["api", "web", "cli"]
+    day: int
+    signature: str = Field(pattern=r"^[0-9a-f]{64}$", repr=False)
+    status: Literal["granted", "invalidated", "expired", "used", "revoked"] = "granted"
+    reason: str = ""
+
+
+def bound_approval_failure(approval: BoundApproval, current: ApprovalBinding, day: int) -> str | None:
+    """Return the refusal reason, or None if the private record currently authorizes dispatch."""
+    from cpath.runtime.human import verify_bound_signature
+
+    if approval.status != "granted":
+        return f"approval is {approval.status}" + (f" ({approval.reason})" if approval.reason else "")
+    if approval.role != "human" or not verify_bound_signature(approval):
+        return "approval lacks a valid human signature"
+    if day < approval.day:
+        return "approval was granted on a future project day"
+    if day > approval.binding.expires_day:
+        return f"approval expired after project day {approval.binding.expires_day}"
+    changed = [name for name in ApprovalBinding.model_fields
+               if getattr(approval.binding, name) != getattr(current, name)]
+    if changed:
+        return "approval binding changed: " + ", ".join(changed)
+    return None
+
+
+def refresh_bound_approval(approval: BoundApproval, current: ApprovalBinding, day: int) -> BoundApproval:
+    """Advance a private record to a terminal state if its binding is stale or it has expired."""
+    if approval.status != "granted":
+        return approval
+    reason = bound_approval_failure(approval, current, day)
+    if reason is None:
+        return approval
+    state = "expired" if reason.startswith("approval expired") else "invalidated"
+    return approval.model_copy(update={"status": state, "reason": reason})
+
+
+def consume_bound_approval(approval: BoundApproval, current: ApprovalBinding, day: int) -> BoundApproval:
+    """Revalidate, then mark used. Commit the returned record and dispatch intent in one CAS transaction."""
+    reason = bound_approval_failure(approval, current, day)
+    if reason is not None:
+        raise ValueError(reason)
+    return approval.model_copy(update={"status": "used"})
 
 
 def plan_diff(old: Optional[dict], new: dict) -> dict:
