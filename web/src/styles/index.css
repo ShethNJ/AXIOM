@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* Dark mode is class-driven (<html class="dark">), toggled by ThemeToggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens (see web/DESIGN.md). Shared by every page and chart: import nothing, use the Tailwind
+ * colour names (bg-surface, text-warning, fill-series-1 ...) or var(--token) inside SVG.
+ *
+ * Colour jobs (dataviz method):
+ *   - Amber (--accent / --warning) = risk, late, at-risk. It is also the brand accent: one hue, one meaning.
+ *   - Green (--success, --status-good) = certified / accepted / on time.
+ *   - Red (--danger, --status-critical) = failure only (a request failed, a check failed). Never "late".
+ *   - --series-1..8 = categorical identity (model / system), fixed order, never cycled. Validated with
+ *     dataviz/scripts/validate_palette.js against --surface in both modes (light: 4 slots < 3:1, so charts
+ *     using them ship direct labels and a table view; dark: all pass).
+ *   - Text never wears a series colour: labels use --fg / --fg-muted.
+ * Every text/background pairing below meets WCAG AA (4.5:1 body text, 3:1 large text and UI).
+ */
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f5f5f4;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --fg: #1c1917;
+  --fg-muted: #57534e;
+  --fg-subtle: #6b6560;
+  --accent: #b45309; /* text, lines, focus on light surfaces (5.0:1 on white) */
+  --accent-fill: #f59e0b; /* fills behind --accent-fill-fg */
+  --accent-fill-fg: #1c1917;
+  --accent-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --ring: #b45309;
+  --chart-grid: #e7e5e4;
+  --chart-neutral: #78716c;
+  --chart-accent: #d97706; /* validated: L in band, >= 3:1 on both surfaces (dataviz validator) */
+  --chart-axis: #c2bdb9;
+  --chart-bar-muted: #d6d3d1; /* CI bars / de-emphasis fills */
+  --chart-whisker: #44403c; /* CI whiskers: darker than the bar so the interval reads */
+  --warning: #b45309; /* amber text: late / at risk (5.0:1 on white) */
+  --warning-soft: #fef3c7;
+  /* Status fills (marks and icons only, always with an icon + label) */
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-serious: #f18a59;
+  --status-critical: #dc3c3d;
+  /* Categorical (identity) slots, light steps */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --bg: #0c0a09;
+  --surface: #161412;
+  --surface-2: #1f1c1a;
+  --border: #2e2a27;
+  --border-strong: #44403c;
+  --fg: #fafaf9;
+  --fg-muted: #a8a29e;
+  --fg-subtle: #9a938d;
+  --accent: #fbbf24;
+  --accent-fill: #f59e0b;
+  --accent-fill-fg: #1c1917;
+  --accent-soft: #3a2a0a;
+  --danger: #f87171;
+  --danger-soft: #3b1414;
+  --success: #4ade80;
+  --success-soft: #0f2e1a;
+  --ring: #fbbf24;
+  --chart-grid: #2e2a27;
+  --chart-neutral: #a8a29e;
+  --chart-accent: #d97706;
+  --chart-axis: #57524d;
+  --chart-bar-muted: #44403c;
+  --chart-whisker: #e7e5e4;
+  --warning: #fbbf24;
+  --warning-soft: #3a2a0a;
+  /* Categorical slots, dark steps (selected for the dark surface, not an automatic flip) */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fill-fg: var(--accent-fill-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-ring: var(--ring);
+  --color-chart-accent: var(--chart-accent);
+  --color-chart-neutral: var(--chart-neutral);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+  --color-chart-bar-muted: var(--chart-bar-muted);
+  --color-chart-whisker: var(--chart-whisker);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-status-good: var(--status-good);
+  --color-status-warning: var(--status-warning);
+  --color-status-serious: var(--status-serious);
+  --color-status-critical: var(--status-critical);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --color-series-6: var(--series-6);
+  --color-series-7: var(--series-7);
+  --color-series-8: var(--series-8);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  /* Type scale (1.2 minor third, 14px base) */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-feature-settings: "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Tabular figures only where numbers align in columns (tables, axis ticks). */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Hero and stat-tile values: proportional figures, even when <Num> marks its span tabular. */
+  .figure,
+  .figure .tabular {
+    font-variant-numeric: proportional-nums;
+  }
+  /* Type scale: page title / section / body / caption (+ hero figure). */
+  .t-hero {
+    font-size: 3rem;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .t-stat {
+    font-size: 2rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .t-page {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .t-section {
+    font-size: 1.0625rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+  }
+  .t-caption {
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    color: var(--fg-muted);
+  }
+}
