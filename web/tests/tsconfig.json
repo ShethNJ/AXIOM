@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.test.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.tests.tsbuildinfo",
+    "paths": { "@/*": ["../src/*"] }
+  },
+  "include": [".", "../src/test-setup.ts"],
+  "exclude": []
+}
