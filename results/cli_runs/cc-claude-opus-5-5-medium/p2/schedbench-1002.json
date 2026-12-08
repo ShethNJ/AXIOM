@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-1002",
+ "prompt_chars": 12385,
+ "prompt_sha256": "0f1f2fc14faeaabd",
+ "answer_written": "2026-12-08T01:54:07+0530",
+ "raw_output": "Sealant Review: 15\nEquipment Placement: 8\nFinish Carpentry: 9\nWeather Protection Setup: 4\nFinal Handover: 57\nPipe Installation: 0\nDelivery Coordination: 17\nMaterial Receiving: 9\nCloseout Audit: 39\nOwner Orientation: 15\nTemporary Power Review: 22\nTurnover Meeting: 32\nPainting Prep: 9\nGround Preparation: 49\nInsulation Review: 0\nPermit Review: 39\ncoordination: 46\nSubcontractor Briefing: 18\nFoundation Layout: 42\nControl System Check: 8\nPunch Walk Prep: 23\nDeficiency Review: 17\nFinal Cleaning Review: 29\nStructural Framing: 29\nTesting Coordination: 8\nSite Survey: 27\nAs-Built Compilation: 17\nWarranty Package Review: 24\nWaste Removal Planning: 14\nMechanical Duct Prep: 0\nSite Notice to Proceed: 0\nTraffic Control Setup: 14",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Sealant Review: 15\nEquipment Placement: 8\nFinish Carpentry: 9\nWeather Protection Setup: 4\nFinal Handover: 57\nPipe Installation: 0\nDelivery Coordination: 17\nMaterial Receiving: 9\nCloseout Audit: 39\nOwner Orientation: 15\nTemporary Power Review: 22\nTurnover Meeting: 32\nPainting Prep: 9\nGround Preparation: 49\nInsulation Review: 0\nPermit Review: 39\ncoordination: 46\nSubcontractor Briefing: 18\nFoundation Layout: 42\nControl System Check: 8\nPunch Walk Prep: 23\nDeficiency Review: 17\nFinal Cleaning Review: 29\nStructural Framing: 29\nTesting Coordination: 8\nSite Survey: 27\nAs-Built Compilation: 17\nWarranty Package Review: 24\nWaste Removal Planning: 14\nMechanical Duct Prep: 0\nSite Notice to Proceed: 0\nTraffic Control Setup: 14"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=57 makespan=57 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

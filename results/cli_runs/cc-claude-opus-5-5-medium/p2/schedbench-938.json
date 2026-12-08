@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-938",
+ "prompt_chars": 16302,
+ "prompt_sha256": "dadcca8d57fa8fc3",
+ "answer_written": "2026-12-08T02:03:06+0530",
+ "raw_output": "Readiness Signoff: 6\nAccess Review: 52\nQueue Verification: 4\nPermission Mapping: 3\nCutover Planning: 20\nSearch Index Refresh: 20\nData Backfill: 6\nLoad Balancer Review: 13\nLatency Review: 29\nAlert Tuning: 0\nSecurity Audit: 40\nCustomer Rollout: 53\nIncident Review: 42\nLocalization Pass: 17\nBackend Stabilization: 13\nRelease Branch Prep: 31\nEntitlement Review: 4\nUser Manual Drafting: 33\nFrontend Polish: 3\nSupport Training: 4\nMigration Dry Run: 37\nAPI Contract Review: 13\nStaging Refresh: 36\nIncident Drill: 10\nCapacity Check: 24\nDashboard Setup: 0\nAnalytics Instrumentation: 0\nSecrets Rotation: 20\nRollback Planning: 13\nExperiment Review: 24\nLaunch Readiness Review: 45\nConfig Cleanup: 60\nCustomer Messaging: 24\nDependency Upgrade Review: 27\nFeature Flag Setup: 70\nOn-Call Briefing: 20\nInfra Provisioning: 2\nBug Bash: 29\nRelease Notes Drafting: 60\nSmoke Test Review: 31\nBilling Check: 36\nRelease Coordination: 38\nServer Optimization: 34\nMonitoring Setup: 55\nRegression Sweep: 61\nSchema Review: 59\nRunbook Drafting: 3\nDeployment Preparation: 55\nCache Warmup Plan: 13\nDatabase Migration: 49\nPost-Launch Review: 40\nWebhook Validation: 17\nQA Triage: 36\nLoad Testing: 40\nObservability Review: 18\nData Validation: 46\nService Hardening: 28\nAccessibility Review: 2\nIntegration Testing: 28\nAPI Documentation: 49\nProject Kickoff: 0\nLaunch Signoff: 72",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Readiness Signoff: 6\nAccess Review: 52\nQueue Verification: 4\nPermission Mapping: 3\nCutover Planning: 20\nSearch Index Refresh: 20\nData Backfill: 6\nLoad Balancer Review: 13\nLatency Review: 29\nAlert Tuning: 0\nSecurity Audit: 40\nCustomer Rollout: 53\nIncident Review: 42\nLocalization Pass: 17\nBackend Stabilization: 13\nRelease Branch Prep: 31\nEntitlement Review: 4\nUser Manual Drafting: 33\nFrontend Polish: 3\nSupport Training: 4\nMigration Dry Run: 37\nAPI Contract Review: 13\nStaging Refresh: 36\nIncident Drill: 10\nCapacity Check: 24\nDashboard Setup: 0\nAnalytics Instrumentation: 0\nSecrets Rotation: 20\nRollback Planning: 13\nExperiment Review: 24\nLaunch Readiness Review: 45\nConfig Cleanup: 60\nCustomer Messaging: 24\nDependency Upgrade Review: 27\nFeature Flag Setup: 70\nOn-Call Briefing: 20\nInfra Provisioning: 2\nBug Bash: 29\nRelease Notes Drafting: 60\nSmoke Test Review: 31\nBilling Check: 36\nRelease Coordination: 38\nServer Optimization: 34\nMonitoring Setup: 55\nRegression Sweep: 61\nSchema Review: 59\nRunbook Drafting: 3\nDeployment Preparation: 55\nCache Warmup Plan: 13\nDatabase Migration: 49\nPost-Launch Review: 40\nWebhook Validation: 17\nQA Triage: 36\nLoad Testing: 40\nObservability Review: 18\nData Validation: 46\nService Hardening: 28\nAccessibility Review: 2\nIntegration Testing: 28\nAPI Documentation: 49\nProject Kickoff: 0\nLaunch Signoff: 72"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=72 makespan=72 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

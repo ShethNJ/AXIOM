@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-637",
+ "prompt_chars": 11796,
+ "prompt_sha256": "14d436ae104ff05a",
+ "answer_written": "2026-12-08T02:09:31+0530",
+ "raw_output": "Grip Rigging: 44\nRelease Packaging: 23\nPrincipal Photography: 6\nFootage Rendering: 10\nStunt Coordination: 33\nEquipment Calibration: 2\nEditorial Assembly: 6\nProp Coordination: 7\nContract Finalization: 35\nWardrobe Prep: 17\nMakeup Scheduling: 41\nSound Capture: 2\nFootage Review: 10\nStoryboard Revision: 27\nInitial Greenlight: 0\nArchiving and Logging: 12\nStage Setup: 0\nLens Package Check: 37\nFinal Delivery: 50\nBlocking Review: 26\nLocation Scouting: 24\nSet Dressing: 35\nCamera Positioning: 36\nVisual Cleanup: 17\nHair Styling Prep: 46\nShot Planning: 0\nRehearsal Session: 27\nLighting Design: 12\nFinal Quality Review: 9\nCasting Review: 16\nCall Sheet Assembly: 20\nColor Grading: 10",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Grip Rigging: 44\nRelease Packaging: 23\nPrincipal Photography: 6\nFootage Rendering: 10\nStunt Coordination: 33\nEquipment Calibration: 2\nEditorial Assembly: 6\nProp Coordination: 7\nContract Finalization: 35\nWardrobe Prep: 17\nMakeup Scheduling: 41\nSound Capture: 2\nFootage Review: 10\nStoryboard Revision: 27\nInitial Greenlight: 0\nArchiving and Logging: 12\nStage Setup: 0\nLens Package Check: 37\nFinal Delivery: 50\nBlocking Review: 26\nLocation Scouting: 24\nSet Dressing: 35\nCamera Positioning: 36\nVisual Cleanup: 17\nHair Styling Prep: 46\nShot Planning: 0\nRehearsal Session: 27\nLighting Design: 12\nFinal Quality Review: 9\nCasting Review: 16\nCall Sheet Assembly: 20\nColor Grading: 10"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=50 makespan=50 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

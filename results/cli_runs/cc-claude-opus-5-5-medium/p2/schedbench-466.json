@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-466",
+ "prompt_chars": 11873,
+ "prompt_sha256": "ce6187d22ac637bf",
+ "answer_written": "2026-12-08T02:03:23+0530",
+ "raw_output": "Sound Mix Prep: 0\nTrailer Assembly: 21\nFinal Delivery: 60\nPrincipal Photography: 48\nAsset Ingest: 25\nVendor Coordination: 27\nMusic Spotting: 0\nSubtitle Timing: 15\nDistribution Handoff: 13\nScript Clearance: 27\nPrint Mastering: 48\nInitial Greenlight: 0\nCrew Briefing: 27\nMarketing Still Review: 17\nArchive Export: 36\nContract Finalization: 53\nBackup Validation: 9\nEffects Compositing: 10\nSchedule Lock: 40\nFestival Cut Review: 25\nShot Planning: 41\nEquipment Return: 44\nRights Verification: 9\nEquipment Calibration: 55\nQC Playback: 34\nPickup Planning: 40\nMetadata Review: 0\nProduction Briefing: 12\nReshoot Coordination: 38\nDelivery Format Check: 26\nStage Setup: 50\nTitle Sequence Prep: 10",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Sound Mix Prep: 0\nTrailer Assembly: 21\nFinal Delivery: 60\nPrincipal Photography: 48\nAsset Ingest: 25\nVendor Coordination: 27\nMusic Spotting: 0\nSubtitle Timing: 15\nDistribution Handoff: 13\nScript Clearance: 27\nPrint Mastering: 48\nInitial Greenlight: 0\nCrew Briefing: 27\nMarketing Still Review: 17\nArchive Export: 36\nContract Finalization: 53\nBackup Validation: 9\nEffects Compositing: 10\nSchedule Lock: 40\nFestival Cut Review: 25\nShot Planning: 41\nEquipment Return: 44\nRights Verification: 9\nEquipment Calibration: 55\nQC Playback: 34\nPickup Planning: 40\nMetadata Review: 0\nProduction Briefing: 12\nReshoot Coordination: 38\nDelivery Format Check: 26\nStage Setup: 50\nTitle Sequence Prep: 10"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.034482758620689655
+  },
+  "detail": "RCPSP-SM bks=58 makespan=60 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

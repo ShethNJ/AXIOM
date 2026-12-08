@@ -1,0 +1,27 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-884",
+ "prompt_chars": 42238,
+ "prompt_sha256": "37b1b2247753dec1",
+ "raw_output": "",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "timeout",
+ "errors": [
+  "stopped at the 900 s limit (amendment 7 addendum); no answer written"
+ ],
+ "parsed_output": null,
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "no schedule"
+ }
+}

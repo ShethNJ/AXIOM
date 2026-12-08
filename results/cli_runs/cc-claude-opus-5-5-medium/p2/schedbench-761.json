@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-761",
+ "prompt_chars": 11176,
+ "prompt_sha256": "6f8b1909a86ac61b",
+ "answer_written": "2026-12-08T01:59:39+0530",
+ "raw_output": "Principal Photography: 0\nFinal Quality Review: 21\nDialogue Cleanup: 36\nRehearsal Session: 29\nCamera Positioning: 28\nRelease Packaging: 25\nLighting Design: 33\nColor Grading: 17\nLens Package Check: 21\nInitial Greenlight: 0\nProp Coordination: 18\nWardrobe Prep: 12\nContinuity Logging: 66\nVisual Cleanup: 10\nStunt Coordination: 59\nFinal Delivery: 81\nStoryboard Revision: 22\nMakeup Scheduling: 43\nFootage Review: 0\nGrip Rigging: 14\nLocation Scouting: 9\nFootage Rendering: 19\nHair Styling Prep: 49\nCasting Review: 9\nDailies Transfer: 49\nADR Scheduling: 72\nCall Sheet Assembly: 36\nSet Dressing: 33\nSound Capture: 0\nArchiving and Logging: 9\nEditorial Assembly: 18\nBlocking Review: 12",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Principal Photography: 0\nFinal Quality Review: 21\nDialogue Cleanup: 36\nRehearsal Session: 29\nCamera Positioning: 28\nRelease Packaging: 25\nLighting Design: 33\nColor Grading: 17\nLens Package Check: 21\nInitial Greenlight: 0\nProp Coordination: 18\nWardrobe Prep: 12\nContinuity Logging: 66\nVisual Cleanup: 10\nStunt Coordination: 59\nFinal Delivery: 81\nStoryboard Revision: 22\nMakeup Scheduling: 43\nFootage Review: 0\nGrip Rigging: 14\nLocation Scouting: 9\nFootage Rendering: 19\nHair Styling Prep: 49\nCasting Review: 9\nDailies Transfer: 49\nADR Scheduling: 72\nCall Sheet Assembly: 36\nSet Dressing: 33\nSound Capture: 0\nArchiving and Logging: 9\nEditorial Assembly: 18\nBlocking Review: 12"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=81 makespan=81 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

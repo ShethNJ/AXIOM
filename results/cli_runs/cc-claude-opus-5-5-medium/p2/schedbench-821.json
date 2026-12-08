@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-821",
+ "prompt_chars": 22036,
+ "prompt_sha256": "7c8ccf90bc440993",
+ "answer_written": "2026-12-08T02:02:10+0530",
+ "raw_output": "Cache Warmup Plan: 49\nSchema Review: 37\nSearch Index Refresh: 59\nCustomer Rollout: 56\nServer Optimization: 28\nPermission Mapping: 49\nData Backfill: 63\nReadiness Signoff: 43\nRelease Branch Prep: 16\nCutover Planning: 55\nRelease Notes Drafting: 36\nProject Kickoff: 0\nOn-Call Briefing: 0\nObservability Review: 14\nAlert Tuning: 35\nAPI Documentation: 27\nIntegration Testing: 37\nBilling Check: 5\nPost-Launch Review: 22\nFrontend Polish: 55\nSecrets Rotation: 12\nMigration Dry Run: 33\nDependency Upgrade Review: 55\nRunbook Drafting: 0\nRegression Sweep: 22\nAccessibility Review: 53\nEntitlement Review: 5\nLoad Testing: 24\nAPI Contract Review: 51\nWebhook Validation: 49\nSecurity Audit: 52\nLaunch Signoff: 65\nDeployment Preparation: 6\nBackend Stabilization: 64\nFeature Flag Setup: 52\nConfig Cleanup: 39\nAccess Review: 43\nLocalization Pass: 59\nBug Bash: 21\nQA Triage: 12\nDatabase Migration: 10\nData Validation: 31\nRelease Coordination: 28\nCustomer Messaging: 5\nAnalytics Instrumentation: 23\nStaging Refresh: 6\nLatency Review: 13\nLaunch Readiness Review: 34\nIncident Review: 12\nMonitoring Setup: 43\nLoad Balancer Review: 6\nSmoke Test Review: 23\nQueue Verification: 46\nSupport Training: 8\nExperiment Review: 21\nCapacity Check: 21\nIncident Drill: 8\nInfra Provisioning: 51\nService Hardening: 6\nDashboard Setup: 41\nUser Manual Drafting: 37\nRollback Planning: 0",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Cache Warmup Plan: 49\nSchema Review: 37\nSearch Index Refresh: 59\nCustomer Rollout: 56\nServer Optimization: 28\nPermission Mapping: 49\nData Backfill: 63\nReadiness Signoff: 43\nRelease Branch Prep: 16\nCutover Planning: 55\nRelease Notes Drafting: 36\nProject Kickoff: 0\nOn-Call Briefing: 0\nObservability Review: 14\nAlert Tuning: 35\nAPI Documentation: 27\nIntegration Testing: 37\nBilling Check: 5\nPost-Launch Review: 22\nFrontend Polish: 55\nSecrets Rotation: 12\nMigration Dry Run: 33\nDependency Upgrade Review: 55\nRunbook Drafting: 0\nRegression Sweep: 22\nAccessibility Review: 53\nEntitlement Review: 5\nLoad Testing: 24\nAPI Contract Review: 51\nWebhook Validation: 49\nSecurity Audit: 52\nLaunch Signoff: 65\nDeployment Preparation: 6\nBackend Stabilization: 64\nFeature Flag Setup: 52\nConfig Cleanup: 39\nAccess Review: 43\nLocalization Pass: 59\nBug Bash: 21\nQA Triage: 12\nDatabase Migration: 10\nData Validation: 31\nRelease Coordination: 28\nCustomer Messaging: 5\nAnalytics Instrumentation: 23\nStaging Refresh: 6\nLatency Review: 13\nLaunch Readiness Review: 34\nIncident Review: 12\nMonitoring Setup: 43\nLoad Balancer Review: 6\nSmoke Test Review: 23\nQueue Verification: 46\nSupport Training: 8\nExperiment Review: 21\nCapacity Check: 21\nIncident Drill: 8\nInfra Provisioning: 51\nService Hardening: 6\nDashboard Setup: 41\nUser Manual Drafting: 37\nRollback Planning: 0"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=65 makespan=65 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

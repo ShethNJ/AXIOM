@@ -110,3 +110,6 @@ were still running; no answer of theirs had been seen): the same 900 s per-item 
 A subagent still running at about 15 minutes is stopped and scored as a timeout (failure). Two subagents (items
 107 and 1092) were stopped by a safety classifier after reading their prompt, wrote no answer, and are scored as
 failures (amendment 7 rule), with the reason recorded.
+Result note (after scoring): item 822 finished at 987 s, past the 900 s limit, so it is scored as a timeout. Its late
+answer is kept in the record (`raw_output_after_timeout`). Scored anyway it would be correct (gap 0.8%), giving
+29/80 instead of 28/80. Failures in this row: 10 timeouts and 2 classifier stops.

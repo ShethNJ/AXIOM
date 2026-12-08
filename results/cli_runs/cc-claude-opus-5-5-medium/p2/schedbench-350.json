@@ -1,0 +1,28 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-350",
+ "prompt_chars": 6359,
+ "prompt_sha256": "178421dea69fd52e",
+ "answer_written": "2026-12-08T01:57:50+0530",
+ "raw_output": "Cedar step 1: start=75\nCedar step 2: start=174\nCedar step 3: start=287\nCedar step 4: start=302\nCedar step 5: start=468\nWoodland step 1: start=0\nWoodland step 2: start=102\nWoodland step 3: start=465\nWoodland step 4: start=641\nWoodland step 5: start=709\nHillcrest step 1: start=0\nHillcrest step 2: start=40\nHillcrest step 3: start=131\nHillcrest step 4: start=407\nHillcrest step 5: start=556\nMonroe step 1: start=222\nMonroe step 2: start=318\nMonroe step 3: start=462\nMonroe step 4: start=520\nMonroe step 5: start=739\nGrant step 1: start=14\nGrant step 2: start=198\nGrant step 3: start=351\nGrant step 4: start=379\nGrant step 5: start=663\nFalcon step 1: start=0\nFalcon step 2: start=21\nFalcon step 3: start=514\nFalcon step 4: start=709\nFalcon step 5: start=800\nSouthgate step 1: start=0\nSouthgate step 2: start=21\nSouthgate step 3: start=139\nSouthgate step 4: start=199\nSouthgate step 5: start=287\nSpringfield step 1: start=0\nSpringfield step 2: start=57\nSpringfield step 3: start=356\nSpringfield step 4: start=443\nSpringfield step 5: start=573\nMeadow step 1: start=154\nMeadow step 2: start=367\nMeadow step 3: start=462\nMeadow step 4: start=593\nMeadow step 5: start=618\nLincoln step 1: start=38\nLincoln step 2: start=106\nLincoln step 3: start=240\nLincoln step 4: start=720\nLincoln step 5: start=773\nGeorgetown step 1: start=275\nGeorgetown step 2: start=371\nGeorgetown step 3: start=502\nGeorgetown step 4: start=514\nGeorgetown step 5: start=605\nGlenwood step 1: start=475\nGlenwood step 2: start=601\nGlenwood step 3: start=703\nGlenwood step 4: start=712\nGlenwood step 5: start=780\nQuarry step 1: start=256\nQuarry step 2: start=431\nQuarry step 3: start=565\nQuarry step 4: start=641\nQuarry step 5: start=712\nClifford step 1: start=70\nClifford step 2: start=170\nClifford step 3: start=294\nClifford step 4: start=432\nClifford step 5: start=605\nNewport step 1: start=5\nNewport step 2: start=30\nNewport step 3: start=79\nNewport step 4: start=156\nNewport step 5: start=618",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Cedar step 1: start=75\nCedar step 2: start=174\nCedar step 3: start=287\nCedar step 4: start=302\nCedar step 5: start=468\nWoodland step 1: start=0\nWoodland step 2: start=102\nWoodland step 3: start=465\nWoodland step 4: start=641\nWoodland step 5: start=709\nHillcrest step 1: start=0\nHillcrest step 2: start=40\nHillcrest step 3: start=131\nHillcrest step 4: start=407\nHillcrest step 5: start=556\nMonroe step 1: start=222\nMonroe step 2: start=318\nMonroe step 3: start=462\nMonroe step 4: start=520\nMonroe step 5: start=739\nGrant step 1: start=14\nGrant step 2: start=198\nGrant step 3: start=351\nGrant step 4: start=379\nGrant step 5: start=663\nFalcon step 1: start=0\nFalcon step 2: start=21\nFalcon step 3: start=514\nFalcon step 4: start=709\nFalcon step 5: start=800\nSouthgate step 1: start=0\nSouthgate step 2: start=21\nSouthgate step 3: start=139\nSouthgate step 4: start=199\nSouthgate step 5: start=287\nSpringfield step 1: start=0\nSpringfield step 2: start=57\nSpringfield step 3: start=356\nSpringfield step 4: start=443\nSpringfield step 5: start=573\nMeadow step 1: start=154\nMeadow step 2: start=367\nMeadow step 3: start=462\nMeadow step 4: start=593\nMeadow step 5: start=618\nLincoln step 1: start=38\nLincoln step 2: start=106\nLincoln step 3: start=240\nLincoln step 4: start=720\nLincoln step 5: start=773\nGeorgetown step 1: start=275\nGeorgetown step 2: start=371\nGeorgetown step 3: start=502\nGeorgetown step 4: start=514\nGeorgetown step 5: start=605\nGlenwood step 1: start=475\nGlenwood step 2: start=601\nGlenwood step 3: start=703\nGlenwood step 4: start=712\nGlenwood step 5: start=780\nQuarry step 1: start=256\nQuarry step 2: start=431\nQuarry step 3: start=565\nQuarry step 4: start=641\nQuarry step 5: start=712\nClifford step 1: start=70\nClifford step 2: start=170\nClifford step 3: start=294\nClifford step 4: start=432\nClifford step 5: start=605\nNewport step 1: start=5\nNewport step 2: start=30\nNewport step 3: start=79\nNewport step 4: start=156\nNewport step 5: start=618"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "JSPLib bks=863 makespan=None unknown step ('Cedar', 1) (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

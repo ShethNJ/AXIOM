@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-676",
+ "prompt_chars": 4897,
+ "prompt_sha256": "15e937a8969fab5b",
+ "answer_written": "2026-12-08T01:59:32+0530",
+ "raw_output": "Scene Franklin step 1: start=0\nScene Franklin step 2: start=156\nScene Franklin step 3: start=294\nScene Franklin step 4: start=498\nScene Franklin step 5: start=589\nScene Carlton step 1: start=0\nScene Carlton step 2: start=19\nScene Carlton step 3: start=30\nScene Carlton step 4: start=135\nScene Carlton step 5: start=323\nScene Grant step 1: start=19\nScene Grant step 2: start=33\nScene Grant step 3: start=113\nScene Grant step 4: start=207\nScene Grant step 5: start=419\nScene Pleasant step 1: start=324\nScene Pleasant step 2: start=432\nScene Pleasant step 3: start=498\nScene Pleasant step 4: start=505\nScene Pleasant step 5: start=512\nScene Millbrook step 1: start=33\nScene Millbrook step 2: start=107\nScene Millbrook step 3: start=113\nScene Millbrook step 4: start=308\nScene Millbrook step 5: start=491\nScene Lakeview step 1: start=30\nScene Lakeview step 2: start=115\nScene Lakeview step 3: start=170\nScene Lakeview step 4: start=246\nScene Lakeview step 5: start=412\nScene Springfield step 1: start=250\nScene Springfield step 2: start=324\nScene Springfield step 3: start=412\nScene Springfield step 4: start=476\nScene Springfield step 5: start=589\nScene Oakwood step 1: start=78\nScene Oakwood step 2: start=166\nScene Oakwood step 3: start=246\nScene Oakwood step 4: start=334\nScene Oakwood step 5: start=439\nScene Kingston step 1: start=0\nScene Kingston step 2: start=96\nScene Kingston step 3: start=108\nScene Kingston step 4: start=170\nScene Kingston step 5: start=386\nScene Westport step 1: start=61\nScene Westport step 2: start=202\nScene Westport step 3: start=235\nScene Westport step 4: start=294\nScene Westport step 5: start=505",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Scene Franklin step 1: start=0\nScene Franklin step 2: start=156\nScene Franklin step 3: start=294\nScene Franklin step 4: start=498\nScene Franklin step 5: start=589\nScene Carlton step 1: start=0\nScene Carlton step 2: start=19\nScene Carlton step 3: start=30\nScene Carlton step 4: start=135\nScene Carlton step 5: start=323\nScene Grant step 1: start=19\nScene Grant step 2: start=33\nScene Grant step 3: start=113\nScene Grant step 4: start=207\nScene Grant step 5: start=419\nScene Pleasant step 1: start=324\nScene Pleasant step 2: start=432\nScene Pleasant step 3: start=498\nScene Pleasant step 4: start=505\nScene Pleasant step 5: start=512\nScene Millbrook step 1: start=33\nScene Millbrook step 2: start=107\nScene Millbrook step 3: start=113\nScene Millbrook step 4: start=308\nScene Millbrook step 5: start=491\nScene Lakeview step 1: start=30\nScene Lakeview step 2: start=115\nScene Lakeview step 3: start=170\nScene Lakeview step 4: start=246\nScene Lakeview step 5: start=412\nScene Springfield step 1: start=250\nScene Springfield step 2: start=324\nScene Springfield step 3: start=412\nScene Springfield step 4: start=476\nScene Springfield step 5: start=589\nScene Oakwood step 1: start=78\nScene Oakwood step 2: start=166\nScene Oakwood step 3: start=246\nScene Oakwood step 4: start=334\nScene Oakwood step 5: start=439\nScene Kingston step 1: start=0\nScene Kingston step 2: start=96\nScene Kingston step 3: start=108\nScene Kingston step 4: start=170\nScene Kingston step 5: start=386\nScene Westport step 1: start=61\nScene Westport step 2: start=202\nScene Westport step 3: start=235\nScene Westport step 4: start=294\nScene Westport step 5: start=505"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.013559322033898305
+  },
+  "detail": "JSPLib bks=590 makespan=598 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

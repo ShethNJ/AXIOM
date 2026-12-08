@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-138",
+ "prompt_chars": 13745,
+ "prompt_sha256": "152267768a581bd0",
+ "answer_written": "2026-12-08T01:56:04+0530",
+ "raw_output": "Inspection Coordination: 11\nCrane Coordination: 25\nSite Survey: 0\nPunch List Review: 11\nFacade Layout: 29\nStructural Framing: 8\nPermit Review: 0\nStructural Steel Delivery: 13\nFinal Handover: 48\nCloseout Packaging: 11\nClient Inspection: 6\nExcavation Prep: 11\nEnvelope Installation: 10\nSafety Walkthrough: 10\nInterior Fit-Out: 3\nFoundation Layout: 7\nMaterial Staging: 6\nSystems Rough-In: 3\nCommissioning Prep: 18\nDoor Frame Prep: 45\nUtility Marking: 15\nGround Preparation: 3\nRoofing Prep: 21\nRebar Assembly: 27\nConcrete Pour Scheduling: 18\nSite Notice to Proceed: 0\nWindow Installation: 27\nFormwork Setup: 16\ncoordination: 0\nDeck Installation: 37\nDrywall Staging: 25\nMobilization Planning: 27",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Inspection Coordination: 11\nCrane Coordination: 25\nSite Survey: 0\nPunch List Review: 11\nFacade Layout: 29\nStructural Framing: 8\nPermit Review: 0\nStructural Steel Delivery: 13\nFinal Handover: 48\nCloseout Packaging: 11\nClient Inspection: 6\nExcavation Prep: 11\nEnvelope Installation: 10\nSafety Walkthrough: 10\nInterior Fit-Out: 3\nFoundation Layout: 7\nMaterial Staging: 6\nSystems Rough-In: 3\nCommissioning Prep: 18\nDoor Frame Prep: 45\nUtility Marking: 15\nGround Preparation: 3\nRoofing Prep: 21\nRebar Assembly: 27\nConcrete Pour Scheduling: 18\nSite Notice to Proceed: 0\nWindow Installation: 27\nFormwork Setup: 16\ncoordination: 0\nDeck Installation: 37\nDrywall Staging: 25\nMobilization Planning: 27"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=48 makespan=48 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

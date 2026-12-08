@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-904",
+ "prompt_chars": 30668,
+ "prompt_sha256": "ee58d14b757d23af",
+ "answer_written": "2026-12-08T01:59:59+0530",
+ "raw_output": "Data Access Approval: 40\nPilot Run: 10\nResponse Letter Drafting: 24\nFinal Archive Prep: 31\nNorth Response Letter Drafting: 69\nAppendix Drafting: 0\nProtocol Drafting: 27\nNorth Revision Planning: 37\nSurvey Deployment: 21\nData Transfer Review: 31\nNorth Compliance Review: 45\nLabel Adjudication: 16\nStatistical Analysis: 22\nError Analysis: 0\nRevision Execution: 18\nManuscript Proofing: 25\nBlind Review Prep: 37\nVersion Freeze: 31\nNorth Sample Audit: 40\nRevision Planning: 0\nNorth Submission Packaging: 35\nGrant Reporting: 22\nArtifact Review: 2\nPoster Preparation: 28\nSupplement Preparation: 17\nNorth Pilot Run: 54\nCode Packaging: 16\nMethods Audit: 37\nQuality Screening: 39\nConsent Form Review: 8\nInterrater Check: 21\nNorth Label Adjudication: 40\nNorth Reference Audit: 63\nFigure Preparation: 37\nTalk Outline Review: 24\nStudy Registration: 27\nNorth Manuscript Drafting: 47\nBaseline Replication: 8\nNorth Revision Execution: 66\nCitation Cleanup: 37\nModel Calibration: 17\nNorth Error Analysis: 52\nAnnotation Pass: 30\nNorth Recruitment Planning: 17\nNorth Supplement Preparation: 62\nStorage Audit: 23\nPreanalysis Review: 44\nTranscription Review: 29\nIRB Packet Assembly: 13\nNorth Literature Screening: 38\nNorth Measure Selection: 49\nParticipant Coordination: 47\nAblation Review: 16\nReference Audit: 30\nRecruitment Planning: 4\nData Cleaning: 10\nNorth Appendix Drafting: 39\nNorth Ablation Review: 54\nNorth Model Calibration: 54\nNorth Consent Form Review: 40\nNorth Table Assembly: 55\nAnnotation Guideline Review: 13\nSubmission Packaging: 10\nLiterature Screening: 13\nNorth IRB Packet Assembly: 29\nParticipant Follow-Up: 0\nReproducibility Check: 25\nStudy Design Review: 0\nResult Verification: 21\nNorth Annotation Guideline Review: 33\nNorth Code Packaging: 9\nData Collection: 24\nNorth Artifact Review: 62\nNorth Poster Preparation: 47\nNorth Data Cleaning: 28\nMeasure Selection: 8\nDataset Card Review: 1\nSample Audit: 19\ncoordination: 20\nCompliance Review: 0\nManuscript Drafting: 0\nTable Assembly: 16\nOutcome Review: 15\nResult Consolidation: 44\nFinal Submission: 73\nNorth Citation Cleanup: 59\nCoding Round: 23\nNorth Baseline Replication: 40\nNorth Reproducibility Check: 61\nProgram Authorization: 0\nInstrument Calibration: 29\nNorth Dataset Card Review: 55",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Data Access Approval: 40\nPilot Run: 10\nResponse Letter Drafting: 24\nFinal Archive Prep: 31\nNorth Response Letter Drafting: 69\nAppendix Drafting: 0\nProtocol Drafting: 27\nNorth Revision Planning: 37\nSurvey Deployment: 21\nData Transfer Review: 31\nNorth Compliance Review: 45\nLabel Adjudication: 16\nStatistical Analysis: 22\nError Analysis: 0\nRevision Execution: 18\nManuscript Proofing: 25\nBlind Review Prep: 37\nVersion Freeze: 31\nNorth Sample Audit: 40\nRevision Planning: 0\nNorth Submission Packaging: 35\nGrant Reporting: 22\nArtifact Review: 2\nPoster Preparation: 28\nSupplement Preparation: 17\nNorth Pilot Run: 54\nCode Packaging: 16\nMethods Audit: 37\nQuality Screening: 39\nConsent Form Review: 8\nInterrater Check: 21\nNorth Label Adjudication: 40\nNorth Reference Audit: 63\nFigure Preparation: 37\nTalk Outline Review: 24\nStudy Registration: 27\nNorth Manuscript Drafting: 47\nBaseline Replication: 8\nNorth Revision Execution: 66\nCitation Cleanup: 37\nModel Calibration: 17\nNorth Error Analysis: 52\nAnnotation Pass: 30\nNorth Recruitment Planning: 17\nNorth Supplement Preparation: 62\nStorage Audit: 23\nPreanalysis Review: 44\nTranscription Review: 29\nIRB Packet Assembly: 13\nNorth Literature Screening: 38\nNorth Measure Selection: 49\nParticipant Coordination: 47\nAblation Review: 16\nReference Audit: 30\nRecruitment Planning: 4\nData Cleaning: 10\nNorth Appendix Drafting: 39\nNorth Ablation Review: 54\nNorth Model Calibration: 54\nNorth Consent Form Review: 40\nNorth Table Assembly: 55\nAnnotation Guideline Review: 13\nSubmission Packaging: 10\nLiterature Screening: 13\nNorth IRB Packet Assembly: 29\nParticipant Follow-Up: 0\nReproducibility Check: 25\nStudy Design Review: 0\nResult Verification: 21\nNorth Annotation Guideline Review: 33\nNorth Code Packaging: 9\nData Collection: 24\nNorth Artifact Review: 62\nNorth Poster Preparation: 47\nNorth Data Cleaning: 28\nMeasure Selection: 8\nDataset Card Review: 1\nSample Audit: 19\ncoordination: 20\nCompliance Review: 0\nManuscript Drafting: 0\nTable Assembly: 16\nOutcome Review: 15\nResult Consolidation: 44\nFinal Submission: 73\nNorth Citation Cleanup: 59\nCoding Round: 23\nNorth Baseline Replication: 40\nNorth Reproducibility Check: 61\nProgram Authorization: 0\nInstrument Calibration: 29\nNorth Dataset Card Review: 55"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=73 makespan=73 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

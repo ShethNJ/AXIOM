@@ -1,0 +1,28 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-822",
+ "prompt_chars": 7681,
+ "prompt_sha256": "a77ec44a718d1ed7",
+ "raw_output": "",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "timeout",
+ "errors": [
+  "answer written at 987 s, after the 900 s limit; kept as raw_output_after_timeout, not scored"
+ ],
+ "raw_output_after_timeout": "Sample Forest step 1: start=0\nSample Forest step 2: start=23\nSample Forest step 3: start=116\nSample Forest step 4: start=164\nSample Forest step 5: start=240\nSample Forest step 6: start=253\nSample Forest step 7: start=366\nSample Forest step 8: start=464\nSample Forest step 9: start=554\nSample Forest step 10: start=564\nSample Belmont step 1: start=185\nSample Belmont step 2: start=316\nSample Belmont step 3: start=392\nSample Belmont step 4: start=485\nSample Belmont step 5: start=599\nSample Belmont step 6: start=700\nSample Belmont step 7: start=710\nSample Belmont step 8: start=736\nSample Belmont step 9: start=779\nSample Belmont step 10: start=818\nSample Springfield step 1: start=288\nSample Springfield step 2: start=371\nSample Springfield step 3: start=459\nSample Springfield step 4: start=566\nSample Springfield step 5: start=632\nSample Springfield step 6: start=715\nSample Springfield step 7: start=818\nSample Springfield step 8: start=845\nSample Springfield step 9: start=867\nSample Springfield step 10: start=873\nSample Meridian step 1: start=83\nSample Meridian step 2: start=130\nSample Meridian step 3: start=188\nSample Meridian step 4: start=267\nSample Meridian step 5: start=409\nSample Meridian step 6: start=449\nSample Meridian step 7: start=655\nSample Meridian step 8: start=715\nSample Meridian step 9: start=776\nSample Meridian step 10: start=856\nSample Oakwood step 1: start=5\nSample Oakwood step 2: start=83\nSample Oakwood step 3: start=130\nSample Oakwood step 4: start=210\nSample Oakwood step 5: start=226\nSample Oakwood step 6: start=352\nSample Oakwood step 7: start=466\nSample Oakwood step 8: start=554\nSample Oakwood step 9: start=641\nSample Oakwood step 10: start=680\nSample Southgate step 1: start=166\nSample Southgate step 2: start=237\nSample Southgate step 3: start=288\nSample Southgate step 4: start=315\nSample Southgate step 5: start=410\nSample Southgate step 6: start=506\nSample Southgate step 7: start=632\nSample Southgate step 8: start=698\nSample Southgate step 9: start=724\nSample Southgate step 10: start=744\nSample Cedar step 1: start=0\nSample Cedar step 2: start=90\nSample Cedar step 3: start=166\nSample Cedar step 4: start=240\nSample Cedar step 5: start=324\nSample Cedar step 6: start=348\nSample Cedar step 7: start=366\nSample Cedar step 8: start=449\nSample Cedar step 9: start=464\nSample Cedar step 10: start=552\nSample Rosewood step 1: start=232\nSample Rosewood step 2: start=288\nSample Rosewood step 3: start=379\nSample Rosewood step 4: start=459\nSample Rosewood step 5: start=475\nSample Rosewood step 6: start=506\nSample Rosewood step 7: start=599\nSample Rosewood step 8: start=641\nSample Rosewood step 9: start=744\nSample Rosewood step 10: start=842\nSample Laurel step 1: start=11\nSample Laurel step 2: start=116\nSample Laurel step 3: start=185\nSample Laurel step 4: start=267\nSample Laurel step 5: start=348\nSample Laurel step 6: start=425\nSample Laurel step 7: start=475\nSample Laurel step 8: start=566\nSample Laurel step 9: start=601\nSample Laurel step 10: start=635\nSample Riverview step 1: start=0\nSample Riverview step 2: start=5\nSample Riverview step 3: start=24\nSample Riverview step 4: start=44\nSample Riverview step 5: start=56\nSample Riverview step 6: start=150\nSample Riverview step 7: start=253\nSample Riverview step 8: start=601\nSample Riverview step 9: start=680\nSample Riverview step 10: start=776",
+ "parsed_output": null,
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 0.0
+  },
+  "detail": "no schedule"
+ }
+}

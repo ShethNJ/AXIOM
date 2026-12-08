@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-152",
+ "prompt_chars": 24705,
+ "prompt_sha256": "8d539f4eae5564dc",
+ "answer_written": "2026-12-08T01:56:10+0530",
+ "raw_output": "Protocol Drafting: 32\nProgram Authorization: 0\nRecruitment Planning: 44\nModel Calibration: 3\nRevision Execution: 19\nIRB Packet Assembly: 45\nFinal Archive Prep: 28\nData Access Approval: 29\nOutcome Review: 15\nInterrater Check: 14\nReproducibility Check: 8\nDataset Card Review: 13\nCompliance Review: 32\nMethods Audit: 32\nRevision Planning: 34\nAnnotation Pass: 32\nSubmission Packaging: 42\nError Analysis: 2\nResult Consolidation: 40\nSample Audit: 0\nSurvey Deployment: 25\nAblation Review: 12\nMeasure Selection: 0\nInstrument Calibration: 27\nPreanalysis Review: 21\nStudy Design Review: 32\nBaseline Replication: 8\nLabel Adjudication: 3\nPoster Preparation: 13\nParticipant Coordination: 32\nTranscription Review: 21\nData Transfer Review: 21\nGrant Reporting: 17\nArtifact Review: 18\nManuscript Drafting: 39\nAppendix Drafting: 7\nQuality Screening: 17\nCoding Round: 7\nStorage Audit: 28\nSupplement Preparation: 13\nManuscript Proofing: 12\nStatistical Analysis: 35\nTalk Outline Review: 20\nAnnotation Guideline Review: 32\nLiterature Screening: 40\nResult Verification: 12\nTable Assembly: 8\nBlind Review Prep: 20\ncoordination: 32\nFinal Submission: 54\nCode Packaging: 13\nResponse Letter Drafting: 13\nStudy Registration: 2\nParticipant Follow-Up: 13\nPilot Run: 0\nReference Audit: 19\nVersion Freeze: 21\nData Cleaning: 2\nFigure Preparation: 27\nCitation Cleanup: 13\nData Collection: 25\nConsent Form Review: 27",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Protocol Drafting: 32\nProgram Authorization: 0\nRecruitment Planning: 44\nModel Calibration: 3\nRevision Execution: 19\nIRB Packet Assembly: 45\nFinal Archive Prep: 28\nData Access Approval: 29\nOutcome Review: 15\nInterrater Check: 14\nReproducibility Check: 8\nDataset Card Review: 13\nCompliance Review: 32\nMethods Audit: 32\nRevision Planning: 34\nAnnotation Pass: 32\nSubmission Packaging: 42\nError Analysis: 2\nResult Consolidation: 40\nSample Audit: 0\nSurvey Deployment: 25\nAblation Review: 12\nMeasure Selection: 0\nInstrument Calibration: 27\nPreanalysis Review: 21\nStudy Design Review: 32\nBaseline Replication: 8\nLabel Adjudication: 3\nPoster Preparation: 13\nParticipant Coordination: 32\nTranscription Review: 21\nData Transfer Review: 21\nGrant Reporting: 17\nArtifact Review: 18\nManuscript Drafting: 39\nAppendix Drafting: 7\nQuality Screening: 17\nCoding Round: 7\nStorage Audit: 28\nSupplement Preparation: 13\nManuscript Proofing: 12\nStatistical Analysis: 35\nTalk Outline Review: 20\nAnnotation Guideline Review: 32\nLiterature Screening: 40\nResult Verification: 12\nTable Assembly: 8\nBlind Review Prep: 20\ncoordination: 32\nFinal Submission: 54\nCode Packaging: 13\nResponse Letter Drafting: 13\nStudy Registration: 2\nParticipant Follow-Up: 13\nPilot Run: 0\nReference Audit: 19\nVersion Freeze: 21\nData Cleaning: 2\nFigure Preparation: 27\nCitation Cleanup: 13\nData Collection: 25\nConsent Form Review: 27"
+ },
+ "score": {
+  "correct": true,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.0
+  },
+  "detail": "RCPSP-SM bks=54 makespan=54 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}

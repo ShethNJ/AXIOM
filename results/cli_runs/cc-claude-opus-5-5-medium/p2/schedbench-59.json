@@ -1,0 +1,29 @@
+{
+ "tag": "cc-claude-opus-5-5-medium",
+ "vendor": "claude-code",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "label": "Claude Opus 5.5 (medium) via Claude Code subagents, one fresh subagent per item",
+ "suite": "p2",
+ "split": "heldout",
+ "item_id": "schedbench-59",
+ "prompt_chars": 20020,
+ "prompt_sha256": "9f23f43b1e3d0455",
+ "answer_written": "2026-12-08T02:08:02+0530",
+ "raw_output": "Footage Rendering: 23\nColor Grading: 31\nScript Clearance: 17\nCasting Review: 29\nMetadata Review: 69\nMusic Spotting: 71\nSet Dressing: 23\nSound Capture: 29\nMakeup Scheduling: 59\nGrip Rigging: 44\nVisual Cleanup: 54\nFootage Review: 34\nCamera Positioning: 68\nStunt Coordination: 68\nTrailer Assembly: 88\nBlocking Review: 52\nRehearsal Session: 40\nLighting Design: 31\nHair Styling Prep: 34\nSchedule Lock: 91\nPrincipal Photography: 6\nContract Finalization: 2\nArchive Export: 64\nFinal Delivery: 97\nFestival Cut Review: 30\nTitle Sequence Prep: 65\nWardrobe Prep: 7\nMarketing Still Review: 13\nDialogue Cleanup: 65\nPickup Planning: 79\nInitial Greenlight: 0\nPrint Mastering: 0\nProduction Briefing: 94\nQC Playback: 8\nStage Setup: 0\nRelease Packaging: 76\nSubtitle Timing: 79\nAsset Ingest: 92\nCall Sheet Assembly: 44\nReshoot Coordination: 81\nLens Package Check: 50\nShot Planning: 10\nDistribution Handoff: 6\nStoryboard Revision: 40\nContinuity Logging: 58\nLocation Scouting: 59\nFoley Session: 85\nEquipment Calibration: 21\nEffects Compositing: 52\nSound Mix Prep: 59\nADR Scheduling: 86\nVendor Coordination: 0\nDelivery Format Check: 90\nBackup Validation: 90\nDailies Transfer: 86\nEditorial Assembly: 13\nProp Coordination: 52\nEquipment Return: 0\nCrew Briefing: 92\nFinal Quality Review: 23\nArchiving and Logging: 20\nRights Verification: 90",
+ "tool_events": [],
+ "latency_s": null,
+ "status": "ok",
+ "protocol": "Claude Code subagent (model opus, effort medium), one fresh subagent per item; it read its prompt file and wrote its answer file only; harness system prompt present",
+ "parsed_output": {
+  "schedule": "Footage Rendering: 23\nColor Grading: 31\nScript Clearance: 17\nCasting Review: 29\nMetadata Review: 69\nMusic Spotting: 71\nSet Dressing: 23\nSound Capture: 29\nMakeup Scheduling: 59\nGrip Rigging: 44\nVisual Cleanup: 54\nFootage Review: 34\nCamera Positioning: 68\nStunt Coordination: 68\nTrailer Assembly: 88\nBlocking Review: 52\nRehearsal Session: 40\nLighting Design: 31\nHair Styling Prep: 34\nSchedule Lock: 91\nPrincipal Photography: 6\nContract Finalization: 2\nArchive Export: 64\nFinal Delivery: 97\nFestival Cut Review: 30\nTitle Sequence Prep: 65\nWardrobe Prep: 7\nMarketing Still Review: 13\nDialogue Cleanup: 65\nPickup Planning: 79\nInitial Greenlight: 0\nPrint Mastering: 0\nProduction Briefing: 94\nQC Playback: 8\nStage Setup: 0\nRelease Packaging: 76\nSubtitle Timing: 79\nAsset Ingest: 92\nCall Sheet Assembly: 44\nReshoot Coordination: 81\nLens Package Check: 50\nShot Planning: 10\nDistribution Handoff: 6\nStoryboard Revision: 40\nContinuity Logging: 58\nLocation Scouting: 59\nFoley Session: 85\nEquipment Calibration: 21\nEffects Compositing: 52\nSound Mix Prep: 59\nADR Scheduling: 86\nVendor Coordination: 0\nDelivery Format Check: 90\nBackup Validation: 90\nDailies Transfer: 86\nEditorial Assembly: 13\nProp Coordination: 52\nEquipment Return: 0\nCrew Briefing: 92\nFinal Quality Review: 23\nArchiving and Logging: 20\nRights Verification: 90"
+ },
+ "score": {
+  "correct": false,
+  "metrics": {
+   "feasible": 1.0,
+   "gap": 0.10227272727272728
+  },
+  "detail": "RCPSP-SM bks=88 makespan=97 ok (checker=ours; correct = feasible and gap<=5%)"
+ }
+}
