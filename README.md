@@ -190,6 +190,15 @@ python -m cpath.cli serve                   # API + built UI on http://127.0.0.1
   source (`web/package.json`, `web/src/`) is still on the UI branches (`w/ui-shell`, `w/ui-pages`, `w/ui-test`), so
   the `npm` step works only once those are merged. Without `web/dist`, `serve` runs the API alone.
 
+### Runtime model and clean release
+
+- Missions run deterministically unless a model key and budgets are set. See [MODEL_CONFIGURATION.md](MODEL_CONFIGURATION.md)
+  (`ANTHROPIC_API_KEY` or `CLINE_API_KEY`, `CPATH_MISSION_MODEL_BUDGET_USD`, `CPATH_LLM_PROCESS_BUDGET_USD`).
+  `GET /api/v6/runtime` shows which mode applies.
+- To build a shareable archive without local state, credentials, traces or held-out answers:
+  `python -m cpath.release --out criticalpath-release.zip`. The human approval token is generated fresh on each
+  installation's first run.
+
 ### MCP server (for Amber or any agent)
 
 ```bash
@@ -334,6 +343,10 @@ properties `--verify` checks.
 | [RESEARCH.md](RESEARCH.md) | related work (verified citations); what is established, ours, or unverified |
 | [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) | the ≤ 5-minute video, scene by scene |
 | [orchestration/PLAN.md](orchestration/PLAN.md), [STATUS.md](STATUS.md) | build plan and build log |
+| [BACKEND_STATUS.md](BACKEND_STATUS.md) | v6 backend: each audit finding (fixed / partial / unresolved) with evidence; the 15 demonstrations mapped to tests |
+| [API_CONTRACTS.md](API_CONTRACTS.md) | v6 mission, events (SSE), math, scenario, research and runtime endpoints |
+| [MODEL_CONFIGURATION.md](MODEL_CONFIGURATION.md) | runtime model (Claude Opus 5.5, medium effort), providers, budgets, the Cline effort limitation |
+| [EVALUATION.md](EVALUATION.md) | v6 evaluation arms, production-workflow suite, reliability contracts; live arms pending |
 | [examples/](examples/), [tasks.py](tasks.py), [Makefile](Makefile) | MCP client + config; task runner |
 
 ## Limits (summary)

@@ -115,3 +115,52 @@ Decision problem at each step: choose a ∈ A(s) (admissible actions) minimising
 | GET | `/api/v6/missions/{id}/decision` | `decision_view` (candidates with loss/VOI/VOC/cost/admissibility) |
 | GET | `/api/v6/specialists` | registry specs + measured stats |
 | GET | `/api/v6/decision/sweep` `?param=…` | meta-controller sweep for heatmaps |
+
+## Backend revision of 2026-12-08 (additive)
+
+For status and evidence see `BACKEND_STATUS.md`; for endpoints, `API_CONTRACTS.md`; for the runtime model,
+`MODEL_CONFIGURATION.md`; for results, `EVALUATION.md`.
+
+### Loop, per step (`conductor._step`)
+
+1. **Observe**: events, new documents, day advances.
+   - New evidence invalidates affected decisions and approvals.
+   - A model reading of each new document runs next to the rules reader (`_model_reading`). It is untrusted,
+     compared with the rules reader, and never applied on its own.
+2. **Run work goals** (`_run_workflows`). Each non-economic goal (diagnose, chase, select quote, monitor,
+   coordinate windows) runs its typed `CapabilityContract` DAG (`cpath/v6/workflow.py`) through `Registry.invoke`:
+   - parallel read-only levels, bounded retries, typed failures;
+   - each goal's completion predicate is evaluated on the outputs and the persisted outbox.
+3. **Enforce the economic goal's contract.** If a reliability term exists, `_enforce_reliability` searches the
+   minimum-cost plan with P(on time) ≥ p and validates it with a one-sided Wilson bound. If none exists, the
+   mission is `infeasible` with relaxations (budget, deadline, best reliability).
+4. **Select** (`meta.decide`): the full value table over compute / investigate / verify / reserve / clarify /
+   authorize / execute / wait / escalate.
+   - Chance-constraint admissibility applies.
+   - Each candidate has a result class: `proven_optimal`, `validated_feasible`, `estimated` or `heuristic`.
+5. **Act / execute** (`_act`, `_execute`): consequential effects need a human-signed approval bound to the plan
+   hash. Delivery is at-least-once with idempotency keys and reconciliation; exactly-once is not claimed.
+6. **Settle** (`_settle`): the mission is `completed` only when every goal is completed.
+
+### States
+
+`MissionView.state` is one of: running, awaiting_clarification, awaiting_approval, awaiting_external_evidence,
+monitoring, blocked, infeasible, failed, completed, cancelled. It maps from the older `status` field
+(`interfaces.STATE_OF_STATUS`).
+
+### New modules
+
+| Module | Role |
+| --- | --- |
+| `cpath/v6/workflow.py` | Capability contracts per objective, DAG executor, completion predicates, goal-state aggregation |
+| `cpath/v6/policy.py` | Shared decision rules (reserve rule, minimum-loss route), used by both `c7bridge` and the registry |
+| `cpath/v6/runtime_model.py` | Runtime model: Claude Opus 5.5 at medium effort by default; Anthropic / Cline; budgets; no-key fallback |
+| `cpath/v6/math_api.py` | Interactive math endpoints with label, units, assumptions, ranges, result class |
+| `cpath/v6/scenario.py` | Isolated, resettable Project Alpha scenario sessions |
+| `cpath/v6/research.py` | Research protocol, arms and labelled runs; architecture description |
+| `cpath/release.py` | Clean release archive: excludes state, credentials, traces and answers; secret scan; manifest |
+
+### Certificates
+
+`verify_certificate` reports `integrity`, `authorization` and `math` checks separately. Math claims
+(`stn_projection`, `chance_validation`) are recomputed by the independent engines.

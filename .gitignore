@@ -6,3 +6,10 @@ out/
 
 # C7 sealed scorer inputs live with the controller (C:/dev/c7-controller), never in the repo
 data/c7/sealed/
+
+# local logs and locally generated held-out CIB data (answers must never be committed)
+web/debug.log
+*.log
+bench/construction/data/answers/*/heldout/
+bench/construction/data/instances/*/heldout/
+bench/construction/data/manifest_*_heldout.json
