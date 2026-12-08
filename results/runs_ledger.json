@@ -1,0 +1,2769 @@
+{
+ "vendor_cli": {
+  "codex/cib-c1": {
+   "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+   "price": "astra",
+   "n_records": 20,
+   "statuses": {
+    "ok": 20
+   },
+   "attempted": 20,
+   "correct": 20,
+   "feasible": null,
+   "latency_s": {
+    "n": 20,
+    "sum": 191.3,
+    "mean": 9.6,
+    "median": 9.4,
+    "p90": 10.9,
+    "max": 11.7
+   },
+   "tokens": {
+    "input_tokens": 420630,
+    "cached_input_tokens": 356480,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1969,
+    "reasoning_output_tokens": 1199
+   },
+   "with_usage": 20,
+   "cost_usd": 0.7346,
+   "cost_per_attempted": 0.0367,
+   "first_start": "2026-12-06T22:49:05+0530",
+   "last_start": "2026-12-06T22:49:36+0530"
+  },
+  "codex/cib-c3": {
+   "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+   "price": "astra",
+   "n_records": 20,
+   "statuses": {
+    "ok": 20
+   },
+   "attempted": 20,
+   "correct": 20,
+   "feasible": null,
+   "latency_s": {
+    "n": 20,
+    "sum": 201.3,
+    "mean": 10.1,
+    "median": 10.1,
+    "p90": 11.0,
+    "max": 12.3
+   },
+   "tokens": {
+    "input_tokens": 425295,
+    "cached_input_tokens": 363648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2275,
+    "reasoning_output_tokens": 1707
+   },
+   "with_usage": 20,
+   "cost_usd": 0.7296,
+   "cost_per_attempted": 0.0365,
+   "first_start": "2026-12-06T22:49:38+0530",
+   "last_start": "2026-12-06T22:50:08+0530"
+  },
+  "codex/p1": {
+   "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+   "price": "astra",
+   "n_records": 30,
+   "statuses": {
+    "ok": 30
+   },
+   "attempted": 30,
+   "correct": 1,
+   "feasible": null,
+   "latency_s": {
+    "n": 30,
+    "sum": 576.9,
+    "mean": 19.2,
+    "median": 17.1,
+    "p90": 31.1,
+    "max": 37.6
+   },
+   "tokens": {
+    "input_tokens": 611416,
+    "cached_input_tokens": 488064,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 12917,
+    "reasoning_output_tokens": 9154
+   },
+   "with_usage": 30,
+   "cost_usd": 1.6987,
+   "cost_per_attempted": 0.0566,
+   "first_start": "2026-12-06T22:47:31+0530",
+   "last_start": "2026-12-06T22:49:04+0530"
+  },
+  "codex/p3": {
+   "label": "GPT-6.2-Astra (xhigh) via Codex CLI",
+   "price": "astra",
+   "n_records": 30,
+   "statuses": {
+    "ok": 30
+   },
+   "attempted": 30,
+   "correct": 6,
+   "feasible": null,
+   "latency_s": {
+    "n": 30,
+    "sum": 248.0,
+    "mean": 8.3,
+    "median": 8.2,
+    "p90": 9.2,
+    "max": 10.2
+   },
+   "tokens": {
+    "input_tokens": 648367,
+    "cached_input_tokens": 360320,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 759,
+    "reasoning_output_tokens": 268
+   },
+   "with_usage": 30,
+   "cost_usd": 2.4789,
+   "cost_per_attempted": 0.0826,
+   "first_start": "2026-12-06T22:46:52+0530",
+   "last_start": "2026-12-06T22:47:27+0530"
+  },
+  "codex-gpt-6.2-sol-medium/p2": {
+   "label": "GPT-6.2-Sol (medium) via Codex CLI",
+   "price": "sol",
+   "n_records": 12,
+   "statuses": {
+    "ok": 6,
+    "quota_exhausted": 6
+   },
+   "attempted": 6,
+   "correct": 4,
+   "feasible": 4,
+   "latency_s": {
+    "n": 6,
+    "sum": 445.2,
+    "mean": 74.2,
+    "median": 63.0,
+    "p90": 72.5,
+    "max": 171.2
+   },
+   "tokens": {
+    "input_tokens": 156815,
+    "cached_input_tokens": 93184,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16561,
+    "reasoning_output_tokens": 14747
+   },
+   "with_usage": 6,
+   "cost_usd": 0.3022,
+   "cost_per_attempted": 0.0504,
+   "first_start": "2026-12-06T23:07:56+0530",
+   "last_start": "2026-12-06T23:13:52+0530"
+  },
+  "agy/cib-c1": {
+   "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+   "price": "neon",
+   "n_records": 20,
+   "statuses": {
+    "ok": 20
+   },
+   "attempted": 20,
+   "correct": 20,
+   "feasible": null,
+   "latency_s": {
+    "n": 20,
+    "sum": 899.2,
+    "mean": 45.0,
+    "median": 40.4,
+    "p90": 62.1,
+    "max": 82.4
+   },
+   "tokens": {
+    "input_tokens": 51988,
+    "output_tokens": 107325,
+    "thinking_tokens": 106394,
+    "cache_read_tokens": 180117,
+    "total_tokens": 159313
+   },
+   "with_usage": 20,
+   "cost_usd": 1.7929,
+   "cost_per_attempted": 0.0896,
+   "first_start": "2026-12-06T23:10:51+0530",
+   "last_start": "2026-12-06T23:14:06+0530"
+  },
+  "agy/cib-c3": {
+   "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+   "price": "neon",
+   "n_records": 20,
+   "statuses": {
+    "ok": 20
+   },
+   "attempted": 20,
+   "correct": 20,
+   "feasible": null,
+   "latency_s": {
+    "n": 20,
+    "sum": 1709.0,
+    "mean": 85.5,
+    "median": 82.2,
+    "p90": 115.4,
+    "max": 135.4
+   },
+   "tokens": {
+    "input_tokens": 44290,
+    "output_tokens": 229415,
+    "thinking_tokens": 228875,
+    "cache_read_tokens": 193137,
+    "total_tokens": 273705
+   },
+   "with_usage": 20,
+   "cost_usd": 3.6031,
+   "cost_per_attempted": 0.1802,
+   "first_start": "2026-12-06T23:14:12+0530",
+   "last_start": "2026-12-06T23:18:19+0530"
+  },
+  "agy/p1": {
+   "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+   "price": "neon",
+   "n_records": 30,
+   "statuses": {
+    "ok": 30
+   },
+   "attempted": 30,
+   "correct": 19,
+   "feasible": null,
+   "latency_s": {
+    "n": 30,
+    "sum": 7978.7,
+    "mean": 266.0,
+    "median": 193.3,
+    "p90": 661.1,
+    "max": 891.7
+   },
+   "tokens": {
+    "input_tokens": 95530,
+    "output_tokens": 975388,
+    "thinking_tokens": 955047,
+    "cache_read_tokens": 230033,
+    "total_tokens": 1070918
+   },
+   "with_usage": 30,
+   "cost_usd": 14.9519,
+   "cost_per_attempted": 0.4984,
+   "first_start": "2026-12-06T22:49:16+0530",
+   "last_start": "2026-12-06T23:10:03+0530"
+  },
+  "agy/p3": {
+   "label": "Gemini 4 Neon (XHigh) via Antigravity CLI",
+   "price": "neon",
+   "n_records": 30,
+   "statuses": {
+    "ok": 30
+   },
+   "attempted": 30,
+   "correct": 27,
+   "feasible": null,
+   "latency_s": {
+    "n": 30,
+    "sum": 1042.1,
+    "mean": 34.7,
+    "median": 26.9,
+    "p90": 43.7,
+    "max": 190.1
+   },
+   "tokens": {
+    "input_tokens": 244760,
+    "output_tokens": 95584,
+    "thinking_tokens": 94932,
+    "cache_read_tokens": 129865,
+    "total_tokens": 340344
+   },
+   "with_usage": 30,
+   "cost_usd": 2.1875,
+   "cost_per_attempted": 0.0729,
+   "first_start": "2026-12-06T22:46:52+0530",
+   "last_start": "2026-12-06T22:49:12+0530"
+  },
+  "agy-gemini-4-neon-medium/p2": {
+   "label": "Gemini 4 Neon (Medium) via Antigravity CLI",
+   "price": "neon",
+   "n_records": 80,
+   "statuses": {
+    "ok": 79,
+    "timeout": 1
+   },
+   "attempted": 80,
+   "correct": 34,
+   "feasible": 76,
+   "latency_s": {
+    "n": 79,
+    "sum": 28344.5,
+    "mean": 358.8,
+    "median": 337.6,
+    "p90": 566.6,
+    "max": 834.7
+   },
+   "tokens": {
+    "input_tokens": 799567,
+    "output_tokens": 4276256,
+    "thinking_tokens": 3972572,
+    "cache_read_tokens": 559056,
+    "total_tokens": 5075823
+   },
+   "with_usage": 79,
+   "cost_usd": 66.6264,
+   "cost_per_attempted": 0.8328,
+   "first_start": "2026-12-06T23:07:56+0530",
+   "last_start": "2026-12-07T01:06:40+0530"
+  },
+  "agy-claude-opus-5-5-medium/p2": {
+   "label": "Claude Opus 5.5 (Medium) via Antigravity CLI",
+   "price": "opus55",
+   "n_records": 80,
+   "statuses": {
+    "quota_exhausted": 32,
+    "ok": 40,
+    "timeout": 8
+   },
+   "attempted": 48,
+   "correct": 13,
+   "feasible": 19,
+   "latency_s": {
+    "n": 40,
+    "sum": 12818.9,
+    "mean": 320.5,
+    "median": 267.5,
+    "p90": 659.3,
+    "max": 889.8
+   },
+   "tokens": {
+    "input_tokens": 667330,
+    "output_tokens": 1597549,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 355640,
+    "total_tokens": 2264879
+   },
+   "with_usage": 72,
+   "cost_usd": 34.6914,
+   "cost_per_attempted": 0.7227,
+   "first_start": "2026-12-06T23:07:57+0530",
+   "last_start": "2026-12-07T00:31:09+0530"
+  }
+ },
+ "claude_batches": {
+  "batch_00": {
+   "items": 25,
+   "suites": {
+    "p3": 25
+   },
+   "api_calls": 4,
+   "dur_s": 56.6,
+   "input_tokens": 8,
+   "cache_read_input_tokens": 196216,
+   "cache_creation_input_tokens": 83367,
+   "output_tokens": 6759,
+   "cost_5m": 0.5913,
+   "cost_1h": 0.8414,
+   "start": "2026-12-06T17:17:32.082000+00:00"
+  },
+  "batch_01": {
+   "items": 25,
+   "suites": {
+    "p3": 5,
+    "p1": 20
+   },
+   "api_calls": 3,
+   "dur_s": 79.9,
+   "input_tokens": 6,
+   "cache_read_input_tokens": 101163,
+   "cache_creation_input_tokens": 45501,
+   "output_tokens": 9236,
+   "cost_5m": 0.4325,
+   "cost_1h": 0.569,
+   "start": "2026-12-06T17:17:32.128000+00:00"
+  },
+  "batch_02": {
+   "items": 25,
+   "suites": {
+    "p1": 10,
+    "cib-c1": 15
+   },
+   "api_calls": 5,
+   "dur_s": 115.6,
+   "input_tokens": 10,
+   "cache_read_input_tokens": 212495,
+   "cache_creation_input_tokens": 69321,
+   "output_tokens": 13740,
+   "cost_5m": 0.6639,
+   "cost_1h": 0.8719,
+   "start": "2026-12-06T17:17:32.166000+00:00"
+  },
+  "batch_03": {
+   "items": 25,
+   "suites": {
+    "cib-c1": 5,
+    "cib-c3": 20
+   },
+   "api_calls": 3,
+   "dur_s": 41.3,
+   "input_tokens": 6,
+   "cache_read_input_tokens": 97566,
+   "cache_creation_input_tokens": 37288,
+   "output_tokens": 4625,
+   "cost_5m": 0.2985,
+   "cost_1h": 0.4103,
+   "start": "2026-12-06T17:17:32.211000+00:00"
+  },
+  "batch_r2_00": {
+   "items": 7,
+   "suites": {
+    "p1": 7
+   },
+   "api_calls": 3,
+   "dur_s": 61.5,
+   "input_tokens": 6,
+   "cache_read_input_tokens": 84862,
+   "cache_creation_input_tokens": 26602,
+   "output_tokens": 6626,
+   "cost_5m": 0.2825,
+   "cost_1h": 0.3623,
+   "start": "2026-12-06T17:20:01.982000+00:00"
+  },
+  "batch_r2_01": {
+   "items": 7,
+   "suites": {
+    "p1": 2,
+    "cib-c3": 5
+   },
+   "api_calls": 3,
+   "dur_s": 45.9,
+   "input_tokens": 6,
+   "cache_read_input_tokens": 94331,
+   "cache_creation_input_tokens": 34611,
+   "output_tokens": 5166,
+   "cost_5m": 0.2953,
+   "cost_1h": 0.3991,
+   "start": "2026-12-06T17:20:02.011000+00:00"
+  },
+  "batch_r2_02": {
+   "items": 7,
+   "suites": {
+    "cib-c3": 7
+   },
+   "api_calls": 3,
+   "dur_s": 58.6,
+   "input_tokens": 6,
+   "cache_read_input_tokens": 95981,
+   "cache_creation_input_tokens": 37648,
+   "output_tokens": 6543,
+   "cost_5m": 0.3383,
+   "cost_1h": 0.4513,
+   "start": "2026-12-06T17:20:02.054000+00:00"
+  },
+  "batch_r2_03": {
+   "items": 5,
+   "suites": {
+    "cib-c3": 5
+   },
+   "api_calls": 3,
+   "dur_s": 27.8,
+   "input_tokens": 6,
+   "cache_read_input_tokens": 90524,
+   "cache_creation_input_tokens": 28567,
+   "output_tokens": 2929,
+   "cost_5m": 0.2195,
+   "cost_1h": 0.3052,
+   "start": "2026-12-06T17:20:02.099000+00:00"
+  },
+  "suite:cib-c1": {
+   "n": 20,
+   "correct": 20,
+   "items_sent": 20,
+   "input_tokens": 7,
+   "cache_read_input_tokens": 147010,
+   "cache_creation_input_tokens": 49050,
+   "output_tokens": 9169,
+   "cost_5m": 0.4581,
+   "cost_1h": 0.6052,
+   "dur_s_alloc": 77.6
+  },
+  "suite:cib-c3": {
+   "n": 20,
+   "correct": 20,
+   "items_sent": 37,
+   "input_tokens": 21,
+   "cache_read_input_tokens": 331937,
+   "cache_creation_input_tokens": 120768,
+   "output_tokens": 16862,
+   "cost_5m": 1.0075,
+   "cost_1h": 1.3699,
+   "dur_s_alloc": 152.1
+  },
+  "suite:p1": {
+   "n": 30,
+   "correct": 23,
+   "items_sent": 39,
+   "input_tokens": 17,
+   "cache_read_input_tokens": 277742,
+   "cache_creation_input_tokens": 100620,
+   "output_tokens": 20987,
+   "cost_5m": 0.9785,
+   "cost_1h": 1.2803,
+   "dur_s_alloc": 184.8
+  },
+  "suite:p3": {
+   "n": 30,
+   "correct": 28,
+   "items_sent": 30,
+   "input_tokens": 9,
+   "cache_read_input_tokens": 216449,
+   "cache_creation_input_tokens": 92467,
+   "output_tokens": 8606,
+   "cost_5m": 0.6778,
+   "cost_1h": 0.9552,
+   "dur_s_alloc": 72.5
+  }
+ },
+ "cc_p2": {
+  "correct": {
+   "n": 28,
+   "with_transcript": 28,
+   "dur_s": {
+    "n": 28,
+    "sum": 7166.9,
+    "mean": 256.0,
+    "median": 189.7,
+    "p90": 600.9,
+    "max": 728.5
+   },
+   "input_tokens": 168,
+   "cache_read_input_tokens": 2114621,
+   "cache_creation_input_tokens": 1687129,
+   "output_tokens": 868052,
+   "out_tok": {
+    "n": 28,
+    "sum": 868052,
+    "mean": 31001.9,
+    "median": 24316.0,
+    "p90": 69502,
+    "max": 89148
+   },
+   "api_calls": 84,
+   "cost_5m": 26.2203,
+   "cost_1h": 31.2817
+  },
+  "all": {
+   "n": 80,
+   "with_transcript": 80,
+   "dur_s": {
+    "n": 80,
+    "sum": 32937.9,
+    "mean": 411.7,
+    "median": 310.5,
+    "p90": 1020.3,
+    "max": 1092.3
+   },
+   "input_tokens": 470,
+   "cache_read_input_tokens": 6454619,
+   "cache_creation_input_tokens": 5703279,
+   "output_tokens": 3541302,
+   "out_tok": {
+    "n": 80,
+    "sum": 3541302,
+    "mean": 44266.3,
+    "median": 35550.5,
+    "p90": 92213,
+    "max": 128127
+   },
+   "api_calls": 235,
+   "cost_5m": 100.6352,
+   "cost_1h": 117.7451
+  },
+  "answered_wrong": {
+   "n": 40,
+   "with_transcript": 40,
+   "dur_s": {
+    "n": 40,
+    "sum": 13536.2,
+    "mean": 338.4,
+    "median": 300.6,
+    "p90": 623.6,
+    "max": 844.5
+   },
+   "input_tokens": 256,
+   "cache_read_input_tokens": 3860058,
+   "cache_creation_input_tokens": 3591617,
+   "output_tokens": 1854892,
+   "out_tok": {
+    "n": 40,
+    "sum": 1854892,
+    "mean": 46372.3,
+    "median": 42617.5,
+    "p90": 77426,
+    "max": 104928
+   },
+   "api_calls": 128,
+   "cost_5m": 55.829,
+   "cost_1h": 66.6038
+  },
+  "error": {
+   "n": 2,
+   "with_transcript": 2,
+   "dur_s": {
+    "n": 2,
+    "sum": 1776.8,
+    "mean": 888.4,
+    "median": 888.4,
+    "p90": 900.5,
+    "max": 900.5
+   },
+   "input_tokens": 12,
+   "cache_read_input_tokens": 110801,
+   "cache_creation_input_tokens": 125015,
+   "output_tokens": 197657,
+   "out_tok": {
+    "n": 2,
+    "sum": 197657,
+    "mean": 98828.5,
+    "median": 98828.5,
+    "p90": 104080,
+    "max": 104080
+   },
+   "api_calls": 6,
+   "cost_5m": 4.6004,
+   "cost_1h": 4.9755
+  },
+  "timeout": {
+   "n": 10,
+   "with_transcript": 10,
+   "dur_s": {
+    "n": 10,
+    "sum": 10458.0,
+    "mean": 1045.8,
+    "median": 1020.8,
+    "p90": 1092.1,
+    "max": 1092.3
+   },
+   "input_tokens": 34,
+   "cache_read_input_tokens": 369139,
+   "cache_creation_input_tokens": 299518,
+   "output_tokens": 620701,
+   "out_tok": {
+    "n": 10,
+    "sum": 620701,
+    "mean": 62070.1,
+    "median": 69265.0,
+    "p90": 128127,
+    "max": 128127
+   },
+   "api_calls": 17,
+   "cost_5m": 13.9856,
+   "cost_1h": 14.8841
+  },
+  "window": {
+   "first_start": "2026-12-07T20:23:32.720000+00:00",
+   "last_end": "2026-12-07T20:45:38.237000+00:00"
+  },
+  "scores": {
+   "correct": 28,
+   "feasible": 48,
+   "by_family": {
+    "JSPLib": 2,
+    "RCPSP-SM": 26
+   }
+  }
+ },
+ "engine_v2": {
+  "diagnostic/e2e_b5.0_w8_s0.jsonl": {
+   "lines": 80,
+   "analysed": 80,
+   "joint": 59,
+   "feasible": 80,
+   "proved_optimal": 42,
+   "below_bks": 3,
+   "by_family": {
+    "JSPLib": {
+     "n": 40,
+     "joint": 25
+    },
+    "RCPSP-SM": {
+     "n": 40,
+     "joint": 34
+    }
+   },
+   "wall_s": {
+    "n": 80,
+    "sum": 251.4,
+    "mean": 3.1,
+    "median": 3.5,
+    "p90": 5.7,
+    "max": 6.7
+   },
+   "solver_time_s": {
+    "n": 80,
+    "sum": 225.7,
+    "mean": 2.8,
+    "median": 3.3,
+    "p90": 5.2,
+    "max": 5.9
+   },
+   "mean_gap": 0.0362
+  },
+  "diagnostic/legacy_bNone_w8_s0.jsonl": {
+   "lines": 80,
+   "analysed": 80,
+   "joint": 26,
+   "feasible": 80,
+   "proved_optimal": 0,
+   "below_bks": 2,
+   "by_family": {
+    "JSPLib": {
+     "n": 40,
+     "joint": 7
+    },
+    "RCPSP-SM": {
+     "n": 40,
+     "joint": 19
+    }
+   },
+   "wall_s": {
+    "n": 80,
+    "sum": 23.4,
+    "mean": 0.3,
+    "median": 0.1,
+    "p90": 0.9,
+    "max": 1.7
+   },
+   "solver_time_s": null,
+   "mean_gap": 0.1768
+  },
+  "heldout/e2e_b5.0_w8_s0.jsonl": {
+   "lines": 124,
+   "analysed": 100,
+   "joint": 69,
+   "feasible": 100,
+   "proved_optimal": 49,
+   "below_bks": 5,
+   "by_family": {
+    "JSPLib": {
+     "n": 51,
+     "joint": 28
+    },
+    "RCPSP-SM": {
+     "n": 49,
+     "joint": 41
+    }
+   },
+   "wall_s": {
+    "n": 100,
+    "sum": 311.7,
+    "mean": 3.1,
+    "median": 5.0,
+    "p90": 5.9,
+    "max": 6.5
+   },
+   "solver_time_s": {
+    "n": 100,
+    "sum": 285.1,
+    "mean": 2.9,
+    "median": 5.0,
+    "p90": 5.2,
+    "max": 5.3
+   },
+   "mean_gap": 0.0472
+  },
+  "heldout/legacy_bNone_w8_s0.jsonl": {
+   "lines": 240,
+   "analysed": 240,
+   "joint": 83,
+   "feasible": 240,
+   "proved_optimal": 0,
+   "below_bks": 11,
+   "by_family": {
+    "JSPLib": {
+     "n": 120,
+     "joint": 10
+    },
+    "RCPSP-SM": {
+     "n": 120,
+     "joint": 73
+    }
+   },
+   "wall_s": {
+    "n": 240,
+    "sum": 60.2,
+    "mean": 0.3,
+    "median": 0.1,
+    "p90": 0.8,
+    "max": 1.4
+   },
+   "solver_time_s": null,
+   "mean_gap": 0.1701
+  }
+ },
+ "cib": [
+  {
+   "suite": "cib-c1",
+   "split": "dev",
+   "model_id": "criticalpath-v3",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 4.26,
+   "latency_ms_p50": 4.0,
+   "latency_ms_p90": 6.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170831Z-cib-c1-dev-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c1",
+   "split": "dev",
+   "model_id": "criticalpath-v5",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 4.2,
+   "latency_ms_p50": 4.0,
+   "latency_ms_p90": 6.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170831Z-cib-c1-dev-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c1",
+   "split": "dev",
+   "model_id": "oracle",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170831Z-cib-c1-dev-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c1",
+   "split": "dev",
+   "model_id": "reference-policy",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170831Z-cib-c1-dev-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c1",
+   "split": "heldout",
+   "model_id": "criticalpath-v3",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 5.93,
+   "latency_ms_p50": 7.0,
+   "latency_ms_p90": 9.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170831Z-cib-c1-heldout-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c1",
+   "split": "heldout",
+   "model_id": "criticalpath-v5",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 15.0,
+   "latency_ms_p50": 15.0,
+   "latency_ms_p90": 18.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170831Z-cib-c1-heldout-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c1",
+   "split": "heldout",
+   "model_id": "oracle",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170831Z-cib-c1-heldout-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c1",
+   "split": "heldout",
+   "model_id": "reference-policy",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170831Z-cib-c1-heldout-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "dev",
+   "model_id": "baseline-latest-mention",
+   "n_items": 30,
+   "n_pass": 0,
+   "accuracy": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.11351339317396876,
+   "latency_ms_mean": 1.3333333333333333,
+   "latency_ms_p50": 1.0,
+   "latency_ms_p90": 2.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "dev",
+   "model_id": "baseline-latest-unquoted",
+   "n_items": 30,
+   "n_pass": 1,
+   "accuracy": 0.03333333333333333,
+   "wilson_lo": 0.005908590381612455,
+   "wilson_hi": 0.16670390991409173,
+   "latency_ms_mean": 1.0666666666666667,
+   "latency_ms_p50": 1.0,
+   "latency_ms_p90": 2.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "dev",
+   "model_id": "criticalpath-v5",
+   "n_items": 30,
+   "n_pass": 30,
+   "accuracy": 1.0,
+   "wilson_lo": 0.8864866068260312,
+   "wilson_hi": 0.9999999999999999,
+   "latency_ms_mean": 18.166666666666668,
+   "latency_ms_p50": 16.0,
+   "latency_ms_p90": 26.1,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "dev",
+   "model_id": "oracle",
+   "n_items": 30,
+   "n_pass": 30,
+   "accuracy": 1.0,
+   "wilson_lo": 0.8864866068260312,
+   "wilson_hi": 0.9999999999999999,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "dev",
+   "model_id": "reference-policy",
+   "n_items": 30,
+   "n_pass": 30,
+   "accuracy": 1.0,
+   "wilson_lo": 0.8864866068260312,
+   "wilson_hi": 0.9999999999999999,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183145Z-cib-c2-dev-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "heldout",
+   "model_id": "baseline-latest-mention",
+   "n_items": 200,
+   "n_pass": 1,
+   "accuracy": 0.005,
+   "wilson_lo": 0.0008831687156009814,
+   "wilson_hi": 0.02777370439789293,
+   "latency_ms_mean": 0.505,
+   "latency_ms_p50": 1.0,
+   "latency_ms_p90": 1.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "heldout",
+   "model_id": "baseline-latest-unquoted",
+   "n_items": 200,
+   "n_pass": 2,
+   "accuracy": 0.01,
+   "wilson_lo": 0.0027466581335444384,
+   "wilson_hi": 0.0357217617161768,
+   "latency_ms_mean": 0.52,
+   "latency_ms_p50": 1.0,
+   "latency_ms_p90": 1.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "heldout",
+   "model_id": "criticalpath-v5",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 40.205,
+   "latency_ms_p50": 42.0,
+   "latency_ms_p90": 51.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "heldout",
+   "model_id": "oracle",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c2",
+   "split": "heldout",
+   "model_id": "reference-policy",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T183149Z-cib-c2-heldout-run-6d8d0f"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "dev",
+   "model_id": "ablation-greedy-levers",
+   "n_items": 50,
+   "n_pass": 41,
+   "accuracy": 0.82,
+   "wilson_lo": 0.6920394632569922,
+   "wilson_hi": 0.9022980732976582,
+   "latency_ms_mean": 4.08,
+   "latency_ms_p50": 4.0,
+   "latency_ms_p90": 7.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170833Z-cib-c3-dev-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "dev",
+   "model_id": "criticalpath-v3",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 7.42,
+   "latency_ms_p50": 7.0,
+   "latency_ms_p90": 10.100000000000001,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170833Z-cib-c3-dev-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "dev",
+   "model_id": "criticalpath-v5",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 7.56,
+   "latency_ms_p50": 7.0,
+   "latency_ms_p90": 10.100000000000001,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170833Z-cib-c3-dev-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "dev",
+   "model_id": "oracle",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170833Z-cib-c3-dev-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "dev",
+   "model_id": "reference-policy",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170833Z-cib-c3-dev-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "heldout",
+   "model_id": "ablation-greedy-levers",
+   "n_items": 200,
+   "n_pass": 161,
+   "accuracy": 0.805,
+   "wilson_lo": 0.7445595562538726,
+   "wilson_hi": 0.8539447946559949,
+   "latency_ms_mean": 30.905,
+   "latency_ms_p50": 28.0,
+   "latency_ms_p90": 50.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170935Z-cib-c3-heldout-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "heldout",
+   "model_id": "criticalpath-v3",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 55.625,
+   "latency_ms_p50": 51.5,
+   "latency_ms_p90": 74.1,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170935Z-cib-c3-heldout-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "heldout",
+   "model_id": "criticalpath-v5",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 57.98,
+   "latency_ms_p50": 59.5,
+   "latency_ms_p90": 84.19999999999999,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170935Z-cib-c3-heldout-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "heldout",
+   "model_id": "oracle",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170935Z-cib-c3-heldout-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c3",
+   "split": "heldout",
+   "model_id": "reference-policy",
+   "n_items": 200,
+   "n_pass": 200,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9811546736227335,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170935Z-cib-c3-heldout-run-d6930b"
+   ]
+  },
+  {
+   "suite": "cib-c4",
+   "split": "dev",
+   "model_id": "criticalpath-v3",
+   "n_items": 50,
+   "n_pass": 13,
+   "accuracy": 0.26,
+   "wilson_lo": 0.15871527493552393,
+   "wilson_hi": 0.39553157264848837,
+   "latency_ms_mean": 5.32,
+   "latency_ms_p50": 5.0,
+   "latency_ms_p90": 7.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170836Z-cib-c4-dev-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c4",
+   "split": "dev",
+   "model_id": "criticalpath-v5",
+   "n_items": 50,
+   "n_pass": 47,
+   "accuracy": 0.94,
+   "wilson_lo": 0.8378290831116182,
+   "wilson_hi": 0.979385029651026,
+   "latency_ms_mean": 7.02,
+   "latency_ms_p50": 7.0,
+   "latency_ms_p90": 11.100000000000001,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170836Z-cib-c4-dev-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c4",
+   "split": "dev",
+   "model_id": "oracle",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170836Z-cib-c4-dev-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c4",
+   "split": "dev",
+   "model_id": "reference-policy",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170836Z-cib-c4-dev-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c4",
+   "split": "heldout",
+   "model_id": "criticalpath-v3",
+   "n_items": 150,
+   "n_pass": 22,
+   "accuracy": 0.14666666666666667,
+   "wilson_lo": 0.0988943721258812,
+   "wilson_hi": 0.2120846005608929,
+   "latency_ms_mean": 8.16,
+   "latency_ms_p50": 8.0,
+   "latency_ms_p90": 10.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171056Z-cib-c4-heldout-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c4",
+   "split": "heldout",
+   "model_id": "criticalpath-v5",
+   "n_items": 150,
+   "n_pass": 141,
+   "accuracy": 0.94,
+   "wilson_lo": 0.8899102291652979,
+   "wilson_hi": 0.9681159557907947,
+   "latency_ms_mean": 21.74,
+   "latency_ms_p50": 21.0,
+   "latency_ms_p90": 29.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171056Z-cib-c4-heldout-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c4",
+   "split": "heldout",
+   "model_id": "oracle",
+   "n_items": 150,
+   "n_pass": 150,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9750297556319235,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171056Z-cib-c4-heldout-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c4",
+   "split": "heldout",
+   "model_id": "reference-policy",
+   "n_items": 150,
+   "n_pass": 150,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9750297556319235,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171056Z-cib-c4-heldout-run-92554c"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "ablation-no-reservations",
+   "n_items": 50,
+   "n_pass": 41,
+   "accuracy": 0.82,
+   "wilson_lo": 0.6920394632569922,
+   "wilson_hi": 0.9022980732976582,
+   "latency_ms_mean": 74.42,
+   "latency_ms_p50": 68.0,
+   "latency_ms_p90": 106.1,
+   "regret": {
+    "hi": 305.72249999999985,
+    "lo": 49.846250000000005,
+    "mean": 166.4,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171324Z-cib-c5-dev-run-8e3376"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "ablation-no-voi",
+   "n_items": 50,
+   "n_pass": 36,
+   "accuracy": 0.72,
+   "wilson_lo": 0.5833487630404344,
+   "wilson_hi": 0.8252582933408878,
+   "latency_ms_mean": 66.1,
+   "latency_ms_p50": 61.0,
+   "latency_ms_p90": 92.2,
+   "regret": {
+    "hi": 563.90375,
+    "lo": 107.84625,
+    "mean": 311.4,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171323Z-cib-c5-dev-run-a45263"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "ablation-one-step",
+   "n_items": 50,
+   "n_pass": 49,
+   "accuracy": 0.98,
+   "wilson_lo": 0.8950455641036219,
+   "wilson_hi": 0.9964607407283539,
+   "latency_ms_mean": 72.16,
+   "latency_ms_p50": 67.0,
+   "latency_ms_p90": 102.9,
+   "regret": {
+    "hi": 1.5,
+    "lo": 0.0,
+    "mean": 0.5,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171324Z-cib-c5-dev-run-d47a44"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "baseline-act-now",
+   "n_items": 50,
+   "n_pass": 25,
+   "accuracy": 0.5,
+   "wilson_lo": 0.3664451431682858,
+   "wilson_hi": 0.6335548568317142,
+   "latency_ms_mean": 59.4,
+   "latency_ms_p50": 54.0,
+   "latency_ms_p90": 84.2,
+   "regret": {
+    "hi": 945.3987499999997,
+    "lo": 375.40875,
+    "mean": 638.6,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171324Z-cib-c5-dev-run-dea2ef"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "baseline-chase-all",
+   "n_items": 50,
+   "n_pass": 4,
+   "accuracy": 0.08,
+   "wilson_lo": 0.03154951408859298,
+   "wilson_hi": 0.18838246918342838,
+   "latency_ms_mean": 87.86,
+   "latency_ms_p50": 81.0,
+   "latency_ms_p90": 130.3,
+   "regret": {
+    "hi": 1676.705,
+    "lo": 1082.8975,
+    "mean": 1368.5,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T172025Z-cib-c5-dev-run-078c9d"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "baseline-critical-path-first",
+   "n_items": 50,
+   "n_pass": 7,
+   "accuracy": 0.14,
+   "wilson_lo": 0.06950833427016294,
+   "wilson_hi": 0.2618619371058554,
+   "latency_ms_mean": 74.94,
+   "latency_ms_p50": 68.0,
+   "latency_ms_p90": 107.0,
+   "regret": {
+    "hi": 1317.67,
+    "lo": 825.445,
+    "mean": 1065.5,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171324Z-cib-c5-dev-run-0e3e04"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "baseline-greedy-one-step",
+   "n_items": 50,
+   "n_pass": 38,
+   "accuracy": 0.76,
+   "wilson_lo": 0.6258731624205708,
+   "wilson_hi": 0.8570260860300828,
+   "latency_ms_mean": 307.98,
+   "latency_ms_p50": 246.0,
+   "latency_ms_p90": 698.5,
+   "regret": {
+    "hi": 276.05375,
+    "lo": 86.49125,
+    "mean": 177.05,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171324Z-cib-c5-dev-run-b242c8"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "baseline-most-uncertain-first",
+   "n_items": 50,
+   "n_pass": 8,
+   "accuracy": 0.16,
+   "wilson_lo": 0.08337420678033404,
+   "wilson_hi": 0.2851421606303499,
+   "latency_ms_mean": 74.1,
+   "latency_ms_p50": 70.0,
+   "latency_ms_p90": 100.10000000000002,
+   "regret": {
+    "hi": 1361.3649999999998,
+    "lo": 809.69,
+    "mean": 1074.4,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171324Z-cib-c5-dev-run-3ed29d"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "criticalpath-v3",
+   "n_items": 50,
+   "n_pass": 13,
+   "accuracy": 0.26,
+   "wilson_lo": 0.15871527493552393,
+   "wilson_hi": 0.39553157264848837,
+   "latency_ms_mean": 63.74,
+   "latency_ms_p50": 61.0,
+   "latency_ms_p90": 84.9,
+   "regret": {
+    "hi": 2663.1225,
+    "lo": 1238.39875,
+    "mean": 1901.2,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171323Z-cib-c5-dev-run-d44297"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "criticalpath-v5",
+   "n_items": 50,
+   "n_pass": 49,
+   "accuracy": 0.98,
+   "wilson_lo": 0.8950455641036219,
+   "wilson_hi": 0.9964607407283539,
+   "latency_ms_mean": 78.04,
+   "latency_ms_p50": 73.0,
+   "latency_ms_p90": 119.30000000000001,
+   "regret": {
+    "hi": 1.5,
+    "lo": 0.0,
+    "mean": 0.5,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171323Z-cib-c5-dev-run-f473ba"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "oracle",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 235.08,
+   "latency_ms_p50": 187.5,
+   "latency_ms_p90": 443.5,
+   "regret": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-dev-run-d63833"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "policy-two-step",
+   "n_items": 50,
+   "n_pass": 49,
+   "accuracy": 0.98,
+   "wilson_lo": 0.8950455641036219,
+   "wilson_hi": 0.9964607407283539,
+   "latency_ms_mean": 77.22,
+   "latency_ms_p50": 68.5,
+   "latency_ms_p90": 122.1,
+   "regret": {
+    "hi": 1.5,
+    "lo": 0.0,
+    "mean": 0.5,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171324Z-cib-c5-dev-run-e0ec1f"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "dev",
+   "model_id": "reference-policy",
+   "n_items": 50,
+   "n_pass": 50,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9286524008666414,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 225.72,
+   "latency_ms_p50": 187.0,
+   "latency_ms_p90": 406.40000000000003,
+   "regret": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n_clusters": 50
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-dev-run-d63833"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "ablation-no-reservations",
+   "n_items": 150,
+   "n_pass": 115,
+   "accuracy": 0.7666666666666667,
+   "wilson_lo": 0.6928421847843321,
+   "wilson_hi": 0.827173684886027,
+   "latency_ms_mean": 254.98,
+   "latency_ms_p50": 236.5,
+   "latency_ms_p90": 361.79999999999995,
+   "regret": {
+    "hi": 784.2517499999999,
+    "lo": 253.17433333333335,
+    "mean": 495.48,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-8e3376"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "ablation-no-voi",
+   "n_items": 150,
+   "n_pass": 106,
+   "accuracy": 0.7066666666666667,
+   "wilson_lo": 0.6293765082407161,
+   "wilson_hi": 0.7736357907538123,
+   "latency_ms_mean": 192.78,
+   "latency_ms_p50": 175.5,
+   "latency_ms_p90": 271.1,
+   "regret": {
+    "hi": 760.3237499999998,
+    "lo": 264.9195833333334,
+    "mean": 487.52,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-a45263"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "ablation-one-step",
+   "n_items": 150,
+   "n_pass": 134,
+   "accuracy": 0.8933333333333333,
+   "wilson_lo": 0.8337537774158531,
+   "wilson_hi": 0.9332696303479265,
+   "latency_ms_mean": 225.92,
+   "latency_ms_p50": 208.0,
+   "latency_ms_p90": 329.1,
+   "regret": {
+    "hi": 390.84116666666654,
+    "lo": 45.834916666666665,
+    "mean": 171.6,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-d47a44"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "baseline-act-now",
+   "n_items": 150,
+   "n_pass": 77,
+   "accuracy": 0.5133333333333333,
+   "wilson_lo": 0.4340179127073932,
+   "wilson_hi": 0.5919828807761246,
+   "latency_ms_mean": 198.28666666666666,
+   "latency_ms_p50": 178.0,
+   "latency_ms_p90": 310.1,
+   "regret": {
+    "hi": 1602.2701666666665,
+    "lo": 830.3304166666667,
+    "mean": 1187.92,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-dea2ef"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "baseline-chase-all",
+   "n_items": 150,
+   "n_pass": 1,
+   "accuracy": 0.006666666666666667,
+   "wilson_lo": 0.0011778013350174366,
+   "wilson_hi": 0.03679283977481815,
+   "latency_ms_mean": 280.98,
+   "latency_ms_p50": 239.0,
+   "latency_ms_p90": 437.29999999999995,
+   "regret": {
+    "hi": 3114.0185833333335,
+    "lo": 2361.30425,
+    "mean": 2715.1033333333335,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-078c9d"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "baseline-critical-path-first",
+   "n_items": 150,
+   "n_pass": 5,
+   "accuracy": 0.03333333333333333,
+   "wilson_lo": 0.01432043189809255,
+   "wilson_hi": 0.07565179617877894,
+   "latency_ms_mean": 224.48666666666668,
+   "latency_ms_p50": 203.0,
+   "latency_ms_p90": 338.69999999999993,
+   "regret": {
+    "hi": 2532.009583333333,
+    "lo": 1822.85375,
+    "mean": 2148.3533333333335,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-0e3e04"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "baseline-greedy-one-step",
+   "n_items": 150,
+   "n_pass": 101,
+   "accuracy": 0.6733333333333333,
+   "wilson_lo": 0.5947685286976767,
+   "wilson_hi": 0.7432417865880567,
+   "latency_ms_mean": 3003.94,
+   "latency_ms_p50": 1753.0,
+   "latency_ms_p90": 7124.9,
+   "regret": {
+    "hi": 373.9396666666666,
+    "lo": 175.56983333333335,
+    "mean": 269.13666666666666,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-b242c8"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "baseline-most-uncertain-first",
+   "n_items": 150,
+   "n_pass": 2,
+   "accuracy": 0.013333333333333334,
+   "wilson_lo": 0.0036641291512270503,
+   "wilson_hi": 0.04730690870036751,
+   "latency_ms_mean": 227.52,
+   "latency_ms_p50": 213.0,
+   "latency_ms_p90": 324.19999999999993,
+   "regret": {
+    "hi": 2457.48825,
+    "lo": 1792.5294166666665,
+    "mean": 2101.653333333333,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-3ed29d"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "criticalpath-v3",
+   "n_items": 150,
+   "n_pass": 46,
+   "accuracy": 0.30666666666666664,
+   "wilson_lo": 0.23847004316661521,
+   "wilson_hi": 0.3845184513223743,
+   "latency_ms_mean": 189.66,
+   "latency_ms_p50": 172.0,
+   "latency_ms_p90": 274.59999999999997,
+   "regret": {
+    "hi": 3983.9779166666663,
+    "lo": 2607.5774166666665,
+    "mean": 3261.32,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-d44297"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "criticalpath-v5",
+   "n_items": 150,
+   "n_pass": 138,
+   "accuracy": 0.92,
+   "wilson_lo": 0.8653786362494686,
+   "wilson_hi": 0.953646358481347,
+   "latency_ms_mean": 335.47333333333336,
+   "latency_ms_p50": 268.0,
+   "latency_ms_p90": 569.2,
+   "regret": {
+    "hi": 332.23391666666663,
+    "lo": 20.882583333333333,
+    "mean": 133.71333333333334,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-f473ba",
+    "20261206T173608Z-cib-c5-heldout-run-2227f2"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "oracle",
+   "n_items": 150,
+   "n_pass": 150,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9750297556319235,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 904.0733333333334,
+   "latency_ms_p50": 584.5,
+   "latency_ms_p90": 1824.5999999999997,
+   "regret": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-d63833"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "policy-two-step",
+   "n_items": 150,
+   "n_pass": 138,
+   "accuracy": 0.92,
+   "wilson_lo": 0.8653786362494686,
+   "wilson_hi": 0.953646358481347,
+   "latency_ms_mean": 285.88,
+   "latency_ms_p50": 254.0,
+   "latency_ms_p90": 433.5,
+   "regret": {
+    "hi": 332.23391666666663,
+    "lo": 20.882583333333333,
+    "mean": 133.71333333333334,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-e0ec1f"
+   ]
+  },
+  {
+   "suite": "cib-c5",
+   "split": "heldout",
+   "model_id": "reference-policy",
+   "n_items": 150,
+   "n_pass": 150,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9750297556319235,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 1689.1533333333334,
+   "latency_ms_p50": 869.0,
+   "latency_ms_p90": 3809.4999999999986,
+   "regret": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171415Z-cib-c5-heldout-run-d63833"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "dev",
+   "model_id": "ablation-no-persistent-memory",
+   "n_items": 30,
+   "n_pass": 30,
+   "accuracy": 1.0,
+   "wilson_lo": 0.8864866068260312,
+   "wilson_hi": 0.9999999999999999,
+   "latency_ms_mean": 7733.2,
+   "latency_ms_p50": 7299.5,
+   "latency_ms_p90": 11050.9,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170838Z-cib-c6-dev-run-42c8d5"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "dev",
+   "model_id": "criticalpath-v5",
+   "n_items": 30,
+   "n_pass": 30,
+   "accuracy": 1.0,
+   "wilson_lo": 0.8864866068260312,
+   "wilson_hi": 0.9999999999999999,
+   "latency_ms_mean": 1744.8333333333333,
+   "latency_ms_p50": 1713.5,
+   "latency_ms_p90": 2515.9,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170838Z-cib-c6-dev-run-42c8d5"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "dev",
+   "model_id": "oracle",
+   "n_items": 30,
+   "n_pass": 30,
+   "accuracy": 1.0,
+   "wilson_lo": 0.8864866068260312,
+   "wilson_hi": 0.9999999999999999,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170838Z-cib-c6-dev-run-42c8d5"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "dev",
+   "model_id": "reference-policy",
+   "n_items": 30,
+   "n_pass": 30,
+   "accuracy": 1.0,
+   "wilson_lo": 0.8864866068260312,
+   "wilson_hi": 0.9999999999999999,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T170838Z-cib-c6-dev-run-42c8d5"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "heldout",
+   "model_id": "ablation-no-persistent-memory",
+   "n_items": 100,
+   "n_pass": 100,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9630065017930143,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 12931.14,
+   "latency_ms_p50": 12119.0,
+   "latency_ms_p90": 18630.5,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "heldout",
+   "model_id": "criticalpath-v5",
+   "n_items": 100,
+   "n_pass": 100,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9630065017930143,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 2758.25,
+   "latency_ms_p50": 2636.0,
+   "latency_ms_p90": 4045.6000000000004,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "heldout",
+   "model_id": "oracle",
+   "n_items": 100,
+   "n_pass": 100,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9630065017930143,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "heldout",
+   "model_id": "reference-policy",
+   "n_items": 100,
+   "n_pass": 100,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9630065017930143,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.4,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.10000000000000853,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182430Z-cib-c6-heldout-run-42c8d5"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "heldout (superseded cib-gen-0.2)",
+   "model_id": "ablation-no-persistent-memory",
+   "n_items": 100,
+   "n_pass": 99,
+   "accuracy": 0.99,
+   "wilson_lo": 0.9455138038212946,
+   "wilson_hi": 0.9982325679358593,
+   "latency_ms_mean": 12383.36,
+   "latency_ms_p50": 11846.0,
+   "latency_ms_p90": 18256.1,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171903Z-cib-c6-heldout-run-8d0a47"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "heldout (superseded cib-gen-0.2)",
+   "model_id": "criticalpath-v5",
+   "n_items": 100,
+   "n_pass": 99,
+   "accuracy": 0.99,
+   "wilson_lo": 0.9455138038212946,
+   "wilson_hi": 0.9982325679358593,
+   "latency_ms_mean": 3122.48,
+   "latency_ms_p50": 3023.0,
+   "latency_ms_p90": 4407.4000000000015,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T172051Z-cib-c6-heldout-run-f473ba"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "heldout (superseded cib-gen-0.2)",
+   "model_id": "oracle",
+   "n_items": 100,
+   "n_pass": 100,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9630065017930143,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171903Z-cib-c6-heldout-run-d63833"
+   ]
+  },
+  {
+   "suite": "cib-c6",
+   "split": "heldout (superseded cib-gen-0.2)",
+   "model_id": "reference-policy",
+   "n_items": 100,
+   "n_pass": 100,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9630065017930143,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 3.5,
+   "latency_ms_p50": 1.0,
+   "latency_ms_p90": 15.0,
+   "regret": null,
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T171903Z-cib-c6-heldout-run-d63833"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "dev",
+   "model_id": "ablation-allocate-only",
+   "n_items": 30,
+   "n_pass": 8,
+   "accuracy": 0.26666666666666666,
+   "wilson_lo": 0.14182663319596317,
+   "wilson_hi": 0.4444796169518888,
+   "latency_ms_mean": 17.333333333333332,
+   "latency_ms_p50": 16.5,
+   "latency_ms_p90": 28.0,
+   "regret": {
+    "hi": 37.57780078996241,
+    "lo": 1.8107214486879462,
+    "mean": 15.99146385017109,
+    "n_clusters": 30
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T181844Z-cib-c8-dev-run-65a009"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "dev",
+   "model_id": "ablation-exact-per-fact",
+   "n_items": 30,
+   "n_pass": 8,
+   "accuracy": 0.26666666666666666,
+   "wilson_lo": 0.14182663319596317,
+   "wilson_hi": 0.4444796169518888,
+   "latency_ms_mean": 47.233333333333334,
+   "latency_ms_p50": 41.0,
+   "latency_ms_p90": 74.4,
+   "regret": {
+    "hi": 35.7676044658262,
+    "lo": 0.7035252876171574,
+    "mean": 13.596190720579209,
+    "n_clusters": 30
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T181844Z-cib-c8-dev-run-65a009"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "dev",
+   "model_id": "baseline-most-uncertain-first",
+   "n_items": 30,
+   "n_pass": 6,
+   "accuracy": 0.2,
+   "wilson_lo": 0.0950510717728987,
+   "wilson_hi": 0.3730569641314825,
+   "latency_ms_mean": 0.23333333333333334,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 1.0,
+   "regret": {
+    "hi": 217.9322709603959,
+    "lo": 103.2260699766138,
+    "mean": 154.80517551274923,
+    "n_clusters": 30
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T181844Z-cib-c8-dev-run-65a009"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "dev",
+   "model_id": "baseline-random-k",
+   "n_items": 30,
+   "n_pass": 7,
+   "accuracy": 0.23333333333333334,
+   "wilson_lo": 0.11792388144489496,
+   "wilson_hi": 0.40928326158122164,
+   "latency_ms_mean": 0.3333333333333333,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 1.0,
+   "regret": {
+    "hi": 226.01513927330527,
+    "lo": 75.66420807999357,
+    "mean": 140.18755942935275,
+    "n_clusters": 30
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T181844Z-cib-c8-dev-run-65a009"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "dev",
+   "model_id": "baseline-verify-all",
+   "n_items": 30,
+   "n_pass": 6,
+   "accuracy": 0.2,
+   "wilson_lo": 0.0950510717728987,
+   "wilson_hi": 0.3730569641314825,
+   "latency_ms_mean": 0.36666666666666664,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 1.0,
+   "regret": {
+    "hi": 220.2861477715402,
+    "lo": 105.33409744036048,
+    "mean": 156.71726541803812,
+    "n_clusters": 30
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T181844Z-cib-c8-dev-run-65a009"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "dev",
+   "model_id": "baseline-verify-nothing",
+   "n_items": 30,
+   "n_pass": 17,
+   "accuracy": 0.5666666666666667,
+   "wilson_lo": 0.3919730700081361,
+   "wilson_hi": 0.7262251442353347,
+   "latency_ms_mean": 0.2,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 1.0,
+   "regret": {
+    "hi": 235.8284422888123,
+    "lo": 60.3434399058882,
+    "mean": 140.26057592707056,
+    "n_clusters": 30
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T181844Z-cib-c8-dev-run-65a009"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "dev",
+   "model_id": "criticalpath-v5",
+   "n_items": 30,
+   "n_pass": 8,
+   "accuracy": 0.26666666666666666,
+   "wilson_lo": 0.14182663319596317,
+   "wilson_hi": 0.4444796169518888,
+   "latency_ms_mean": 36.96666666666667,
+   "latency_ms_p50": 35.0,
+   "latency_ms_p90": 59.60000000000001,
+   "regret": {
+    "hi": 37.57780078996241,
+    "lo": 1.8107214486879462,
+    "mean": 15.99146385017109,
+    "n_clusters": 30
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T181844Z-cib-c8-dev-run-65a009"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "dev",
+   "model_id": "criticalpath-v5-floorfix",
+   "n_items": 30,
+   "n_pass": 20,
+   "accuracy": 0.6666666666666666,
+   "wilson_lo": 0.4878005164454384,
+   "wilson_hi": 0.8076950191632386,
+   "latency_ms_mean": 71.86666666666666,
+   "latency_ms_p50": 69.5,
+   "latency_ms_p90": 89.2,
+   "regret": {
+    "hi": 41.12829900734666,
+    "lo": 3.102424561565205,
+    "mean": 18.695239782965572,
+    "n_clusters": 30
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T185124Z-cib-c8-dev-run-2a9199"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "dev",
+   "model_id": "reference-policy",
+   "n_items": 30,
+   "n_pass": 30,
+   "accuracy": 1.0,
+   "wilson_lo": 0.8864866068260312,
+   "wilson_hi": 0.9999999999999999,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n_clusters": 30
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T181844Z-cib-c8-dev-run-65a009"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "heldout",
+   "model_id": "ablation-allocate-only",
+   "n_items": 150,
+   "n_pass": 13,
+   "accuracy": 0.08666666666666667,
+   "wilson_lo": 0.051347178274724174,
+   "wilson_hi": 0.14262822373621914,
+   "latency_ms_mean": 23.32,
+   "latency_ms_p50": 21.5,
+   "latency_ms_p90": 35.0,
+   "regret": {
+    "hi": 88.73897278859684,
+    "lo": 34.84747542235882,
+    "mean": 57.69836078424031,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182212Z-cib-c8-heldout-run-e202f7"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "heldout",
+   "model_id": "ablation-exact-per-fact",
+   "n_items": 150,
+   "n_pass": 17,
+   "accuracy": 0.11333333333333333,
+   "wilson_lo": 0.0719742391403741,
+   "wilson_hi": 0.17400274983760514,
+   "latency_ms_mean": 107.77333333333333,
+   "latency_ms_p50": 82.5,
+   "latency_ms_p90": 183.59999999999997,
+   "regret": {
+    "hi": 77.50274555069879,
+    "lo": 24.421133094322812,
+    "mean": 45.88368969232727,
+    "n_clusters": 143
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182212Z-cib-c8-heldout-run-e202f7"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "heldout",
+   "model_id": "baseline-most-uncertain-first",
+   "n_items": 150,
+   "n_pass": 11,
+   "accuracy": 0.07333333333333333,
+   "wilson_lo": 0.041438815160384994,
+   "wilson_hi": 0.12653579336704038,
+   "latency_ms_mean": 0.38666666666666666,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 1.0,
+   "regret": {
+    "hi": 299.54648312301583,
+    "lo": 213.7094000372153,
+    "mean": 252.75763171472724,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182212Z-cib-c8-heldout-run-e202f7"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "heldout",
+   "model_id": "baseline-random-k",
+   "n_items": 150,
+   "n_pass": 26,
+   "accuracy": 0.17333333333333334,
+   "wilson_lo": 0.1211206322638728,
+   "wilson_hi": 0.24185992738993722,
+   "latency_ms_mean": 0.5533333333333333,
+   "latency_ms_p50": 1.0,
+   "latency_ms_p90": 1.0,
+   "regret": {
+    "hi": 275.2754310031649,
+    "lo": 176.33716381170166,
+    "mean": 224.39386894706192,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182212Z-cib-c8-heldout-run-e202f7"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "heldout",
+   "model_id": "baseline-verify-all",
+   "n_items": 150,
+   "n_pass": 10,
+   "accuracy": 0.06666666666666667,
+   "wilson_lo": 0.03661185666960744,
+   "wilson_hi": 0.11836235511605896,
+   "latency_ms_mean": 0.6266666666666667,
+   "latency_ms_p50": 1.0,
+   "latency_ms_p90": 1.0,
+   "regret": {
+    "hi": 326.11546718062,
+    "lo": 226.7159209351267,
+    "mean": 272.64972202035113,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182212Z-cib-c8-heldout-run-e202f7"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "heldout",
+   "model_id": "baseline-verify-nothing",
+   "n_items": 150,
+   "n_pass": 70,
+   "accuracy": 0.4666666666666667,
+   "wilson_lo": 0.38866050759928206,
+   "wilson_hi": 0.5463375086919231,
+   "latency_ms_mean": 0.3,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 1.0,
+   "regret": {
+    "hi": 392.7536061985653,
+    "lo": 197.46552230675135,
+    "mean": 289.09064390929655,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182212Z-cib-c8-heldout-run-e202f7"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "heldout",
+   "model_id": "criticalpath-v5",
+   "n_items": 150,
+   "n_pass": 14,
+   "accuracy": 0.09333333333333334,
+   "wilson_lo": 0.05641186747708652,
+   "wilson_hi": 0.1505639312756158,
+   "latency_ms_mean": 96.39333333333333,
+   "latency_ms_p50": 92.0,
+   "latency_ms_p90": 131.1,
+   "regret": {
+    "hi": 94.03339649307647,
+    "lo": 35.59968683936507,
+    "mean": 60.23857518734398,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182212Z-cib-c8-heldout-run-e202f7"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "heldout",
+   "model_id": "criticalpath-v5-floorfix",
+   "n_items": 150,
+   "n_pass": 81,
+   "accuracy": 0.54,
+   "wilson_lo": 0.4602382146466695,
+   "wilson_hi": 0.6177641658038844,
+   "latency_ms_mean": 157.99333333333334,
+   "latency_ms_p50": 150.5,
+   "latency_ms_p90": 205.59999999999997,
+   "regret": {
+    "hi": 103.25849167840326,
+    "lo": 43.25241140694182,
+    "mean": 68.92489792516892,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T185128Z-cib-c8-heldout-run-2a9199"
+   ]
+  },
+  {
+   "suite": "cib-c8",
+   "split": "heldout",
+   "model_id": "reference-policy",
+   "n_items": 150,
+   "n_pass": 150,
+   "accuracy": 1.0,
+   "wilson_lo": 0.9750297556319235,
+   "wilson_hi": 1.0,
+   "latency_ms_mean": 0.0,
+   "latency_ms_p50": 0.0,
+   "latency_ms_p90": 0.0,
+   "regret": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "mean": 0.0,
+    "n_clusters": 150
+   },
+   "cost_usd_total": 0.0,
+   "runs": [
+    "20261206T182212Z-cib-c8-heldout-run-e202f7"
+   ]
+  }
+ ],
+ "dev_subagents": {
+  "n": 40,
+  "input_tokens": 7394,
+  "cache_read_input_tokens": 617658269,
+  "cache_creation_input_tokens": 16391433,
+  "output_tokens": 4224191,
+  "api_calls": 3516,
+  "dur_s": 316981,
+  "cost_5m": 290.0,
+  "cost_1h": 339.18,
+  "models": {
+   "claude-haiku-5-5": 5,
+   "claude-opus-5-5": 35,
+   "<synthetic>": 3
+  },
+  "top": [
+   {
+    "desc": "wG-runtime: approvals, SQLite, MCP",
+    "out": 305531,
+    "cost_5m": 22.43,
+    "dur_s": 13107
+   },
+   {
+    "desc": "wA-engine: STN audit + optimize",
+    "out": 303387,
+    "cost_5m": 21.88,
+    "dur_s": 6510
+   },
+   {
+    "desc": "wUI-shell: design system + shell",
+    "out": 272500,
+    "cost_5m": 18.19,
+    "dur_s": 5196
+   },
+   {
+    "desc": "wK-harness: eval harness + CIB",
+    "out": 243002,
+    "cost_5m": 17.49,
+    "dur_s": 8891
+   },
+   {
+    "desc": "wK2: CIB C8/C2 generators + C6 gold fix",
+    "out": 154038,
+    "cost_5m": 15.71,
+    "dur_s": 4665
+   },
+   {
+    "desc": "wC-evidence: extraction + truth",
+    "out": 321986,
+    "cost_5m": 15.64,
+    "dur_s": 3535
+   },
+   {
+    "desc": "wUI-pages: four frontend pages",
+    "out": 225732,
+    "cost_5m": 15.02,
+    "dur_s": 4669
+   },
+   {
+    "desc": "wUI-test: frontend integration + journey tests",
+    "out": 114379,
+    "cost_5m": 13.88,
+    "dur_s": 125957
+   },
+   {
+    "desc": "wD-risk: V1 chance-constrained",
+    "out": 196824,
+    "cost_5m": 12.52,
+    "dur_s": 4834
+   },
+   {
+    "desc": "wE-voi: V2 act/ask/reserve/wait",
+    "out": 162224,
+    "cost_5m": 10.53,
+    "dur_s": 4381
+   },
+   {
+    "desc": "wOPT-E: solver performance + SDDL research",
+    "out": 117011,
+    "cost_5m": 10.46,
+    "dur_s": 88282
+   },
+   {
+    "desc": "wOPT-D: independent schedule verifier",
+    "out": 149353,
+    "cost_5m": 9.98,
+    "dur_s": 5012
+   }
+  ]
+ }
+}

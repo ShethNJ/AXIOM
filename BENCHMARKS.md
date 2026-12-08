@@ -54,15 +54,19 @@ Protocol caveats (disclosed in PLAN.md and on every row):
 - 40 CIB held-out items (C1 and C3 samples) have now been sent to third-party CLI services and are no longer clean
   for later rounds (SCI-18).
 
-**Pending: SCHEDBench (P2) model rows at medium effort** (Amendment 4: GPT-6.2-Sol via Codex, Gemini 4 Neon and
-Claude Opus 5.5 via Antigravity, all 80 P2 held-out items). As committed:
-- `results/cli_runs/agy-claude-opus-5-5-medium/p2/`: 9 of 80 records;
-- `results/cli_runs/agy-gemini-4-neon-medium/p2/`: 5 of 80;
-- `results/cli_runs/codex-gpt-6.2-sol-medium/p2/`: 6 of 80, plus 6 marked `quota_exhausted` (the Codex usage limit,
-  Amendment 5; not counted as attempted).
+**SCHEDBench (P2) model rows at medium effort** (amendments 4–7). Source: `results/cli_runs/summary_schedbench.json`.
+Items: the 80 P2 held-out items. "Correct" means feasible and gap ≤ 5 %.
 
-Codex is paused on quota, and Gemini and Opus are partial. Nothing is scored, `summary_schedbench.json` does not
-exist, and no claim is made.
+| Row | Attempted | Correct |
+| --- | --- | --- |
+| Gemini 4 Neon medium (Antigravity) | 80 | **34/80** [32.3, 53.4] |
+| Claude Opus 5.5 medium (Claude Code, one subagent per item, 900 s limit) | 80 | **28/80** [25.5, 45.9] |
+| criticalpath-v5 legacy engine | 80 | 26/80 |
+| Claude Opus 5.5 medium (Antigravity) | 48 (32 quota-stopped) | 13/48 |
+| GPT-6.2-Sol medium (Codex) | 6 (74 not run, quota) | 4/6 |
+
+The new CP-SAT engine gets 59/80 on the same items at 5 s. That run is a diagnostic: the items were visible during
+development. Timings, tokens and API-equivalent costs for every run are in `results/RUNS_README.md`.
 
 ## Public benchmarks, deterministic pipelines
 
