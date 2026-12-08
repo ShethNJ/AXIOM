@@ -148,9 +148,13 @@ class JsonlStore:
         self._seqs.add(event.seq)
         return True
 
-    def new_event(self, day: int, kind: str, payload: dict) -> Event:
+    def new_event(self, day: int, kind: str, payload: dict, *, external_id: str | None = None,
+                  before_seq: int | None = None) -> Event:
         """Record a new input event with the next free seq."""
-        ev = Event(seq=self.max_seq() + 1, day=day, kind=kind, payload=payload)
+        seq = max((e.seq for e in self.events() if before_seq is None or e.seq < before_seq), default=0) + 1
+        if before_seq is not None and seq >= before_seq:
+            raise ValueError("input event sequence space is exhausted")
+        ev = Event(seq=seq, day=day, kind=kind, payload=payload, external_id=external_id)
         self.append_event(ev)
         return ev
 

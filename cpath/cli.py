@@ -6,6 +6,7 @@
     python -m cpath.cli approve <job_store> <plan_hash> [--approver NAME] [--action-id ID] [--yes] [--no-run]
     python -m cpath.cli replay  <job_store>
     python -m cpath.cli ingest  <document.json> [--store NAME] [--job "<job text>"] [--effective-day D]
+    python -m cpath.cli mission new|step|run|status|approve ...
 
 `approve` is a HUMAN approval channel (the MCP server has none). It shows the plan and the diff against the
 previous plan, then asks you to type the first 8 characters of the plan hash. `--yes` skips the prompt; it
@@ -146,6 +147,59 @@ def cmd_serve(args) -> int:
     return api.serve(args.port, login_token=token)
 
 
+def cmd_mission(args) -> int:
+    from cpath.runtime import mission_input
+    from cpath.v6 import service as missions
+
+    if args.mission_cmd == "new":
+        view = mission_input.call(missions.create_mission, args.objective, mission_input.public_project(args.project))
+    else:
+        mission_id = mission_input.plain_id(args.mission_id)
+        if args.mission_cmd == "step":
+            view = mission_input.call(missions.step, mission_id)
+        elif args.mission_cmd == "run":
+            if not 1 <= args.max_steps <= 1000:
+                raise ValueError("--max-steps must be between 1 and 1000")
+            view = mission_input.call(missions.run_until_blocked, mission_id, args.max_steps)
+        else:
+            view = mission_input.call(missions.get_view, mission_id)
+    print(json.dumps(view.model_dump(mode="json"), indent=1, sort_keys=True))
+    return 0
+
+
+def cmd_mission_approve(args) -> int:
+    from cpath.runtime import human, mission_input
+    from cpath.v6 import service as missions
+
+    if not human.is_interactive():
+        raise PermissionError("mission approval needs a person at an interactive terminal")
+    mission_id = mission_input.plain_id(args.mission_id)
+    view = mission_input.call(missions.get_view, mission_id)
+    pending = next((item for item in view.pending_approvals
+                    if item.id == args.approval_id and item.status == "requested"), None)
+    if pending is None:
+        raise ValueError("no pending request for that approval id")
+    decision = view.last_decision
+    action = next((item for item in decision.candidates if item.id == decision.chosen), None) if (
+        decision and pending.decision_id == decision.id) else None
+    print(json.dumps({"approval_request": pending.model_dump(mode="json"),
+                      "action": action.model_dump(mode="json") if action else None}, indent=1))
+    if len(pending.plan_hash) < CONFIRM_CHARS:
+        raise ValueError("the pending request has no valid plan hash")
+    try:
+        typed = input(f"Type the first {CONFIRM_CHARS} characters of the plan hash to approve: ").strip().lower()
+    except EOFError:
+        return 1
+    if typed != pending.plan_hash[:CONFIRM_CHARS]:
+        print("Confirmation did not match the plan hash.")
+        return 1
+    who = getpass.getuser()
+    with human._verified_mission_human(who, "cli", mission_id, approval_id=pending.id, plan_hash_prefix=typed):
+        view = mission_input.call(missions.approve, mission_id, pending.id, who, typed)
+    print(json.dumps(view.model_dump(mode="json"), indent=1, sort_keys=True))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m cpath.cli", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -182,6 +236,23 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--yes", action="store_true",
                    help="skip the confirmation prompt. TESTS / SCRIPTED DEMO ONLY: recorded as a simulated human")
     a.set_defaults(fn=cmd_approve)
+    m = sub.add_parser("mission", help="create, advance, inspect or approve a v6 mission")
+    mission = m.add_subparsers(dest="mission_cmd", required=True)
+    new = mission.add_parser("new", help="create a mission from an objective")
+    new.add_argument("objective")
+    new.add_argument("--project", default="")
+    new.set_defaults(fn=cmd_mission)
+    for command, help_text in (("step", "run one mission iteration"), ("run", "run until blocked"),
+                               ("status", "show a mission's current view")):
+        entry = mission.add_parser(command, help=help_text)
+        entry.add_argument("mission_id")
+        if command == "run":
+            entry.add_argument("--max-steps", default=50, type=int)
+        entry.set_defaults(fn=cmd_mission)
+    approve = mission.add_parser("approve", help="confirm a pending mission approval at the terminal")
+    approve.add_argument("mission_id")
+    approve.add_argument("approval_id")
+    approve.set_defaults(fn=cmd_mission_approve)
     return ap
 
 
@@ -192,11 +263,13 @@ def main(argv: Optional[list[str]] = None) -> int:
         except Exception:  # noqa: BLE001
             pass
     args = build_parser().parse_args(argv)
+    from cpath.runtime.mission_input import MissionUnavailable
     from cpath.runtime.service import ServiceError
+    from cpath.runtime.store import ConcurrentRunError
 
     try:
         return args.fn(args)
-    except (ServiceError, OSError, ValueError) as e:
+    except (ServiceError, OSError, ValueError, MissionUnavailable, ConcurrentRunError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
 
