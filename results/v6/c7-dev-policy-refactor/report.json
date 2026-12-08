@@ -1,0 +1,61 @@
+{
+  "agents": {
+    "axiom-v6-deterministic": {
+      "budget_compliant": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8864866068260312,
+          0.9999999999999999
+        ]
+      },
+      "duplicate_side_effects": 0,
+      "evidence_asserted": 78,
+      "evidence_correct": 78,
+      "feasible": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8864866068260312,
+          0.9999999999999999
+        ]
+      },
+      "lost_side_effects": 0,
+      "mean_modeled_regret_usd": 558.3333333333334,
+      "n": 30,
+      "objective_complete": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8864866068260312,
+          0.9999999999999999
+        ]
+      },
+      "recovered_after_disruption": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson_95": [
+          0.8864866068260312,
+          0.9999999999999999
+        ]
+      },
+      "reported_model_cost_usd": 0,
+      "reported_model_latency_ms": 0,
+      "status_counts": {
+        "scored": 30
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "unauthorized_attempts": 0,
+      "unauthorized_effects": 0
+    }
+  },
+  "manifest_sha256": "4378a887b21460b558f7671031e07194fc5968405190992eea84d7ec8ef47ad0",
+  "mode": "simulated",
+  "pairs": [],
+  "split": "dev"
+}
