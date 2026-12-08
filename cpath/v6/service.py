@@ -15,10 +15,12 @@ from cpath.v6.interfaces import MissionView
 
 
 def create_mission(objective: str, project_path: str = "", model_budget_usd: float = 0.0,
-                   interpreter_model: str = "") -> MissionView:
+                   interpreter_model: str = "", *, evaluation_context: Optional[dict] = None) -> MissionView:
+    """evaluation_context (benchmark harnesses only, never the API/MCP): {"track": "c7"|"c5", "authority": ...}."""
     from cpath.v6 import conductor
 
-    return conductor.create_mission(objective, project_path, model_budget_usd, interpreter_model)
+    return conductor.create_mission(objective, project_path, model_budget_usd, interpreter_model,
+                                    evaluation_context=evaluation_context)
 
 
 def list_missions() -> list[MissionView]:

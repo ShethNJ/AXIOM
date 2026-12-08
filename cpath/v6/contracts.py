@@ -145,7 +145,8 @@ def rules_interpret(text: str, state: ProjectState, world: Any = None) -> GoalCo
             terms.append(ContractTerm(id=f"T-approve-{len(terms)}", kind="authority",
                                       params={"approval_above_usd": val}, text=text[s:e]))
             authority = authority.model_copy(update={"spend_limit_usd": val})
-        elif re.search(r"budget|spend|cap|no more than|not more than|up to|at most|limit|max(?:imum)?", pre[-40:]):
+        elif re.search(r"budget|spend|cap|ceiling|no more than|not more than|up to|at most|at or below|or less|below|"
+                       r"under|limit|max(?:imum)?|commitments", pre[-40:]):
             s, e = m.start(), m.end()
             terms.append(ContractTerm(id=f"T-budget-{len(terms)}", kind="budget", params={"usd": val},
                                       text=text[s:e]))

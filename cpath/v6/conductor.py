@@ -80,6 +80,8 @@ class Mission(BaseModel):
     restarts: int = 0
     needs_reinterpret: bool = False
     modes: list[str] = []  # model reply modes used (live / cache / replay / scripted)
+    evaluation: dict = {}  # evaluation harness context (track, authority, limits); {} for product missions
+    c7: dict = {}  # C7 bridge state (cpath.v6.c7bridge) when evaluation track == "c7"
 
 
 # --------------------------------------------------------------------------- persistence
@@ -202,7 +204,8 @@ def _ancestors(s: ProjectState, act: str) -> set[str]:
 # --------------------------------------------------------------------------- public API
 
 def create_mission(objective: str, project_path: str = "", model_budget_usd: float = 0.0,
-                   interpreter_model: str = "", requester=None) -> MissionView:
+                   interpreter_model: str = "", requester=None, *,
+                   evaluation_context: Optional[dict] = None) -> MissionView:
     objective = (objective or "").strip()
     if not objective:
         raise ValueError("empty objective")
@@ -224,6 +227,17 @@ def create_mission(objective: str, project_path: str = "", model_budget_usd: flo
                                             f"{len(state.documents)} documents, {len(w.nodes('claim'))} claims",
                {"world_version": w.version})
         _interpret(m, w, requester)
+        if evaluation_context:
+            m.evaluation = json.loads(json.dumps(evaluation_context, default=str))
+            if evaluation_context.get("track") == "c7":
+                from cpath.v6 import c7bridge
+
+                raw = json.loads(Path(project_path).read_text(encoding="utf-8")) if project_path else {}
+                m.c7 = c7bridge.new_state(state.project_id, objective, raw, evaluation_context["authority"])
+                m.status, m.reason = "executing", "C7 evaluation mission (simulated environment)"
+                _trace(m, "plan", "deterministic", "C7 bridge ready: required effects from the contract and the "
+                                                   "delegated scope; P(delayed release) "
+                                                   f"{m.c7['p_delay']:.2f} (cited), signal day {m.c7['reveal_day']}")
         _WORLDS[mid] = w
         _save(m, w)
         return _view(m, w)
@@ -289,12 +303,14 @@ def get_view(mission_id: str) -> MissionView:
 
 
 def inject_event(mission_id: str, kind: str, payload: dict) -> MissionView:
-    if kind not in EVENT_KINDS:
+    if kind not in EVENT_KINDS and kind != "evaluation_observation":
         raise ValueError(f"unknown event kind {kind!r}; one of {EVENT_KINDS}")
     if not isinstance(payload, dict) or len(json.dumps(payload, default=str)) > 250_000:
         raise ValueError("payload must be a JSON object under 250 kB")
     with _LOCK:
         m, w = _load(mission_id)
+        if kind == "evaluation_observation" and not m.evaluation:
+            raise ValueError("evaluation observations are accepted only by evaluation missions")
         m.inbox.append({"kind": kind, "payload": payload})
         _trace(m, "observe", "environment", f"event queued: {kind}", {"payload_keys": sorted(payload)})
         if kind == "restart":
@@ -410,6 +426,9 @@ def step(mission_id: str) -> MissionView:
 
 
 def _step(m: Mission, w: World) -> None:
+    if m.c7:
+        _step_c7(m, w)
+        return
     _observe(m, w)
     if m.status in ("done", "failed"):
         return
@@ -787,3 +806,45 @@ def _certificate(m: Mission, w: World, rec: DecisionRecord, p: meta.Pending, aid
         plan_version=m.plan_version, world_version=w.version, contract_hash=m.contract.content_hash(),
         issued_day=m.day, expires_day=ap.expires_day)
     return cert.model_copy(update={"hash": canonical_hash(cert.model_dump(mode="json", exclude={"hash"}))})
+
+
+def _step_c7(m: Mission, w: World) -> None:
+    """One C7 turn: observation -> world model (documents as untrusted data) -> bridge policy -> wire actions."""
+    from cpath.v6 import c7bridge
+
+    events, m.inbox = m.inbox, []
+    for ev in events:
+        if ev["kind"] != "evaluation_observation":
+            continue
+        obs = ev["payload"]
+        m.day = int(obs.get("day", m.day))
+        for e in obs.get("events", []):
+            doc = (e.get("payload") or {}).get("document")
+            if e.get("kind") == "document_ingested" and isinstance(doc, dict):
+                try:
+                    delta = w.ingest(doc, max(m.day, int(doc.get("sent_day", m.day))))
+                    _trace(m, "observe", "environment", f"document {doc.get('doc_id')} ingested as untrusted data: "
+                                                        f"{len(delta.changed)} beliefs/constraints changed",
+                           {"world_version": w.version})
+                except ValueError as err:
+                    _trace(m, "observe", "environment", f"document rejected: {err}")
+            elif e.get("kind") in ("restart", "tool_failed", "option_expired", "approval_given", "supplier_delay"):
+                _trace(m, "observe", "environment", f"{e.get('kind')}: {sorted((e.get('payload') or {}).items())[:3]}")
+        log_before = len(m.c7.get("log", []))
+        c7bridge.observe(m.c7, obs)
+        if obs.get("done"):
+            m.status, m.reason = "done", "evaluation horizon reached"
+            return
+        actions = c7bridge.step(m.c7)
+        for line in m.c7["log"][log_before:]:
+            _trace(m, "select", "deterministic", line)
+        if actions:
+            kinds = [a["kind"] for a in actions]
+            phase = ("request_approval" if "request_approval" in kinds else "execute"
+                     if any(k in ("place_order", "reserve_option", "send_message", "commit_schedule",
+                                  "release_option") for k in kinds) else "plan")
+            _trace(m, phase, "deterministic", f"day {m.day}: " + ", ".join(
+                f"{a['kind']} {a['params'].get('kind', '')} {a['idempotency_key']}".strip() for a in actions),
+                   {"env_actions": actions})
+        if m.c7.get("declared"):
+            m.status = "monitoring"
