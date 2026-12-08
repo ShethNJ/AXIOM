@@ -13,3 +13,5 @@ web/debug.log
 bench/construction/data/answers/*/heldout/
 bench/construction/data/instances/*/heldout/
 bench/construction/data/manifest_*_heldout.json
+
+.env
