@@ -1,0 +1,173 @@
+{
+ "label": "live integration test (development; same five objectives as the MiniMax M2.5 test; not a benchmark split)",
+ "date": "2026-12-08",
+ "provider": "Cline API",
+ "requested_model": "deepseek/deepseek-v4.1-flash",
+ "route": "cline:deepseek/deepseek-v4.1-flash",
+ "request_shape": {
+  "stream": false,
+  "X-Response-Format": "openai"
+ },
+ "pricing_used_by_router": {
+  "input_per_mtok": 0.3,
+  "output_per_mtok": 1.2,
+  "worst_case_rates": [
+   0.6,
+   2.4
+  ],
+  "source": "OpenRouter listing checked 2026-12-08; Cline's usage.cost is recorded per reply"
+ },
+ "final_live_successes": 3,
+ "final_outcome_correct": 5,
+ "final_run": [
+  {
+   "case": "M1-interpret-reliability",
+   "covers": [
+    "objective interpretation",
+    "mathematical optimization (chance-constrained recovery)",
+    "verification (certificate math + authorization)"
+   ],
+   "objective": "Hall 2 has to be energized by day 95. I need at least 90% confidence we make it, and the spend cap is $80,000.",
+   "expected": "complete",
+   "reported_status": "done",
+   "outcome_correct": true,
+   "live_llm_success": true,
+   "fallbacks": [],
+   "tokens": {
+    "input": 1180,
+    "cached_input": 0,
+    "output": 4179,
+    "reasoning": 3855
+   },
+   "provider_reported_usd": 0.00286975,
+   "router_accounted_usd": 0.0107376,
+   "model_latency_ms": 13603,
+   "mission_wall_ms": 16299,
+   "served_models": [
+    "vmc/cw-deepseek-v41-flash-fallbacks"
+   ]
+  },
+  {
+   "case": "M2-compose-chase",
+   "covers": [
+    "objective interpretation",
+    "specialist composition (overdue -> drafts -> approval -> send)"
+   ],
+   "objective": "Please chase up every submittal that's overdue.",
+   "expected": "complete",
+   "reported_status": "done",
+   "outcome_correct": true,
+   "live_llm_success": true,
+   "fallbacks": [],
+   "tokens": {
+    "input": 1157,
+    "cached_input": 0,
+    "output": 3083,
+    "reasoning": 2838
+   },
+   "provider_reported_usd": 0.00215436,
+   "router_accounted_usd": 0.0080934,
+   "model_latency_ms": 11547,
+   "mission_wall_ms": 12762,
+   "served_models": [
+    "vmc/cw-deepseek-v41-flash-fallbacks"
+   ]
+  },
+  {
+   "case": "M3-infeasible-99",
+   "covers": [
+    "objective interpretation",
+    "mathematical optimization (infeasibility + minimal relaxation)"
+   ],
+   "objective": "Hall 2 energization by day 95 at 99% certainty; we can spend up to $80k.",
+   "expected": "infeasible",
+   "reported_status": "infeasible",
+   "outcome_correct": true,
+   "live_llm_success": true,
+   "fallbacks": [],
+   "tokens": {
+    "input": 1170,
+    "cached_input": 0,
+    "output": 4403,
+    "reasoning": 4135
+   },
+   "provider_reported_usd": 0.00301405,
+   "router_accounted_usd": 0.0112692,
+   "model_latency_ms": 14199,
+   "mission_wall_ms": 15990,
+   "served_models": [
+    "vmc/cw-deepseek-v41-flash-fallbacks"
+   ]
+  },
+  {
+   "case": "M4-document-replan",
+   "covers": [
+    "objective interpretation",
+    "document interpretation (model reading of a messy email)",
+    "replanning (supplier delay invalidates the approval)",
+    "verification"
+   ],
+   "objective": "Recover Hall 2 energization by day 95 at minimum expected cost; delay costs $50,000 per day; budget $80,000.",
+   "expected": "complete",
+   "reported_status": "done",
+   "outcome_correct": true,
+   "live_llm_success": false,
+   "fallbacks": [
+    "document reading did not run live",
+    "model call failed (extract_claims): provider returned empty content (output limit may be exhausted by reasoning)",
+    "model call failed (extract_claims): model spend cap: mission or process budget exceeded before sending"
+   ],
+   "tokens": {
+    "input": 1177,
+    "cached_input": 0,
+    "output": 3630,
+    "reasoning": 3320
+   },
+   "provider_reported_usd": 0.00251251,
+   "router_accounted_usd": 0.0509094,
+   "model_latency_ms": 46083,
+   "mission_wall_ms": 48172,
+   "served_models": [
+    "vmc/cw-deepseek-v41-flash-fallbacks"
+   ]
+  },
+  {
+   "case": "M5-diagnose",
+   "covers": [
+    "objective interpretation",
+    "specialist composition (evidence + diagnosis in parallel)"
+   ],
+   "objective": "Which late submittals are threatening Hall 2 energization, and how bad is it?",
+   "expected": "complete",
+   "reported_status": "done",
+   "outcome_correct": true,
+   "live_llm_success": false,
+   "fallbacks": [
+    "objective interpretation fell back to rules: model spend cap: mission or process budget exceeded before sending",
+    "model call failed (interpret_objective): model spend cap: mission or process budget exceeded before sending"
+   ],
+   "tokens": {
+    "input": 0,
+    "cached_input": 0,
+    "output": 0,
+    "reasoning": 0
+   },
+   "provider_reported_usd": 0,
+   "router_accounted_usd": 0,
+   "model_latency_ms": 0,
+   "mission_wall_ms": 1095,
+   "served_models": []
+  }
+ ],
+ "notes": [
+  "M1-M3: live interpretation succeeded; no fallback.",
+  "M4: the model reading of the supplier email returned HTTP 500 'empty response content' (reasoning exhausted the output limit); the router billed that attempt at its worst-case reservation, the second attempt was refused by the spend cap, and the document was read by the deterministic path. Outcome correct, but NOT counted as a live success.",
+  "M5: refused before sending because the cumulative $0.50 authorization (shared with the MiniMax test, conservative accounting) was exhausted; interpretation fell back to rules. Outcome correct, NOT a live success.",
+  "The recorded replies of M1-M4 interpretation are in cache/llm and drive REPLAY=1 (presentation) mode."
+ ],
+ "cumulative_spend_all_live_tests": {
+  "provider_reported_usd": 0.120732,
+  "router_accounted_upper_bound_usd": 0.4875,
+  "authorized_cap_usd": 0.5
+ }
+}

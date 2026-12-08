@@ -1,0 +1,429 @@
+{
+ "case": "M4-document-replan",
+ "covers": [
+  "objective interpretation",
+  "document interpretation (model reading of a messy email)",
+  "replanning (supplier delay invalidates the approval)",
+  "verification"
+ ],
+ "objective": "Recover Hall 2 energization by day 95 at minimum expected cost; delay costs $50,000 per day; budget $80,000.",
+ "expected": "complete",
+ "mission_id": "M-ec669dbcfd73",
+ "route": "cline:deepseek/deepseek-v4.1-flash",
+ "run_process_cap_usd": 0.063409,
+ "mission_model_budget_usd": 0.12,
+ "reported_status": "done",
+ "reported_state": "completed",
+ "reason": "every goal's completion condition holds",
+ "outcome_correct": true,
+ "live_llm_success": false,
+ "fallbacks": [
+  "document reading did not run live",
+  "model call failed (extract_claims): provider returned empty content (output limit may be exhausted by reasoning)",
+  "model call failed (extract_claims): model spend cap: mission or process budget exceeded before sending"
+ ],
+ "interpretation": {
+  "ok": true,
+  "mode": "live",
+  "error": "",
+  "dropped_terms": [],
+  "contract_status": "validated",
+  "contract_summary": "recover the milestone",
+  "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+  "terms": [
+   {
+    "kind": "scope",
+    "text": "Hall 2 energization",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "entities": [],
+     "halls": []
+    }
+   },
+   {
+    "kind": "delay_cost",
+    "text": "$50,000 per day",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "usd_per_day": 50000.0
+    }
+   },
+   {
+    "kind": "budget",
+    "text": "$80,000",
+    "params": {
+     "usd": 80000.0
+    }
+   },
+   {
+    "kind": "deadline",
+    "text": "day 95",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "day": 95,
+     "hard": true
+    }
+   },
+   {
+    "kind": "scope",
+    "text": "Hall 2 energization",
+    "params": {
+     "entities": [
+      "ENERGIZE"
+     ],
+     "halls": []
+    }
+   },
+   {
+    "kind": "preference",
+    "text": "minimum expected cost",
+    "params": {
+     "metric": "expected_cost",
+     "direction": "minimize"
+    }
+   }
+  ],
+  "goals": [
+   "min_expected_loss"
+  ],
+  "ambiguities": []
+ },
+ "semantic_reading": [],
+ "certificate_verification": [
+  {
+   "passed": true,
+   "checks": {
+    "integrity": [
+     {
+      "name": "hash",
+      "passed": true
+     },
+     {
+      "name": "issued_by_this_mission",
+      "passed": true
+     }
+    ],
+    "authorization": [
+     {
+      "name": "human_signed_approval",
+      "passed": true
+     }
+    ],
+    "math": [
+     {
+      "name": "stn_projection",
+      "passed": null
+     }
+    ]
+   }
+  },
+  {
+   "passed": true,
+   "checks": {
+    "integrity": [
+     {
+      "name": "hash",
+      "passed": true
+     },
+     {
+      "name": "issued_by_this_mission",
+      "passed": true
+     }
+    ],
+    "authorization": [
+     {
+      "name": "human_signed_approval",
+      "passed": true
+     }
+    ],
+    "math": [
+     {
+      "name": "stn_projection",
+      "passed": true
+     }
+    ]
+   }
+  }
+ ],
+ "extra": {
+  "old_approval_refused_after_new_evidence": true,
+  "replan_traced": true
+ },
+ "human_policy_log": [
+  "first plan awaiting approval: ['AP-DEC-0-1']",
+  "ingested the messy supplier email",
+  "simulated supplier delay: XFMR-FAB now takes 72 days (baseline 60)",
+  "approved 1 request(s) via the verified human channel",
+  "answered simulated question Q-XFMR-WITNESS with outcome 0",
+  "approved 1 request(s) via the verified human channel"
+ ],
+ "committed_levers": [
+  "L-XFMR-EXPRESS",
+  "L-SWGR-AIR",
+  "L-SD-FAST"
+ ],
+ "modeled_project_spend_usd": 53500.0,
+ "outbox_messages": 0,
+ "infeasibility": {},
+ "model_calls": [
+  {
+   "purpose": "interpret_objective",
+   "served_model": "vmc/cw-deepseek-v41-flash-fallbacks",
+   "status": "received",
+   "input_tokens": 1177,
+   "cached_input_tokens": 0,
+   "output_tokens": 3630,
+   "reasoning_tokens": 3320,
+   "provider_reported_usd": 0.00251251,
+   "router_accounted_usd": 0.0094182,
+   "latency_ms": 12377
+  },
+  {
+   "purpose": "extract_claims",
+   "served_model": null,
+   "status": "transport_error",
+   "input_tokens": null,
+   "cached_input_tokens": null,
+   "output_tokens": null,
+   "reasoning_tokens": null,
+   "provider_reported_usd": null,
+   "router_accounted_usd": 0.0414912,
+   "latency_ms": 33706
+  }
+ ],
+ "model_requests": [
+  {
+   "purpose": "interpret_objective",
+   "ok": true,
+   "mode": "live",
+   "error": "",
+   "latency_ms": 12488
+  },
+  {
+   "purpose": "extract_claims",
+   "ok": false,
+   "mode": "live",
+   "error": "provider returned empty content (output limit may be exhausted by reasoning)",
+   "latency_ms": 33719
+  },
+  {
+   "purpose": "extract_claims",
+   "ok": false,
+   "mode": "live",
+   "error": "model spend cap: mission or process budget exceeded before sending",
+   "latency_ms": 12
+  }
+ ],
+ "tokens": {
+  "input": 1177,
+  "cached_input": 0,
+  "output": 3630,
+  "reasoning": 3320
+ },
+ "provider_reported_usd": 0.00251251,
+ "router_accounted_usd": 0.0509094,
+ "model_latency_ms": 46083,
+ "mission_wall_ms": 48172,
+ "trace": [
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims"
+  },
+  {
+   "phase": "interpret",
+   "actor": "llm",
+   "summary": "contract validated: recover the milestone (6 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "capability composition: G1 diagnose_delay:diagnose -> min_expected_loss_recovery:chance.min_expected_loss -> value_of_information:voi.evaluate_questions"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'reserve+ask' at 55,402 USD expected (modeled)"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "exact_expectimax: chose ask:Q-XFMR-WITNESS (reserve); Chose ask:Q-XFMR-WITNESS (reserve): expected loss + cost 55,402 USD; next best wait at 55,402 USD (+0); value of information 8,818 USD; 1 candidate(s) inadmissible by mandatory rules."
+  },
+  {
+   "phase": "verify",
+   "actor": "deterministic",
+   "summary": "3 checks passed for ask:Q-XFMR-WITNESS"
+  },
+  {
+   "phase": "request_approval",
+   "actor": "deterministic",
+   "summary": "approval requested (AP-DEC-0-1): reserve Q-XFMR-WITNESS for 5,000 USD (modeled); plan ff1dd0a47eaf; expires day 2"
+  },
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "event queued: document_ingested"
+  },
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "document ingested: 2 beliefs/constraints changed, 0 invalidated"
+  },
+  {
+   "phase": "observe",
+   "actor": "deterministic",
+   "summary": "model reading of D-XFMR-LIVE-03 refused or unavailable: provider returned empty content (output limit may be exhausted by reasoning); rules extraction stands"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'reserve+ask' at 55,402 USD expected (modeled)"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "exact_expectimax: chose wait (wait); Chose wait (wait): expected loss + cost 55,402 USD; next best act_now at 64,220 USD (+8,818); 2 candidate(s) inadmissible by mandatory rules."
+  },
+  {
+   "phase": "monitor",
+   "actor": "deterministic",
+   "summary": "waiting for approval AP-DEC-0-1"
+  },
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "event queued: supplier_delay"
+  },
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "simulated supplier delay ingested: 1 beliefs/constraints changed, 2 invalidated"
+  },
+  {
+   "phase": "observe",
+   "actor": "deterministic",
+   "summary": "model reading of SIM-XFMR-FAB-1 refused or unavailable: model spend cap: mission or process budget exceeded before sending; rules extraction stands"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'ask' at 309,829 USD expected (modeled)"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "rule_override: chose replan (replan); Mandatory rule: replan DEC-0-1 comes before any economic choice."
+  },
+  {
+   "phase": "replan",
+   "actor": "deterministic",
+   "summary": "evidence changed under DEC-0-1: plan v0 discarded, re-deriving"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'ask' at 309,829 USD expected (modeled)"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "exact_expectimax: chose ask:Q-XFMR-WITNESS (investigate); Chose ask:Q-XFMR-WITNESS (investigate): expected loss + cost 309,829 USD; next best act_now at 311,344 USD (+1,515); value of information 1,515 USD; 1 candidate(s) inadmissible by mandatory rules."
+  },
+  {
+   "phase": "verify",
+   "actor": "deterministic",
+   "summary": "3 checks passed for ask:Q-XFMR-WITNESS"
+  },
+  {
+   "phase": "request_approval",
+   "actor": "deterministic",
+   "summary": "approval requested (AP-DEC-1-2): investigate Q-XFMR-WITNESS for 25,000 USD (modeled); plan 0176a7ad62de; expires day 2"
+  },
+  {
+   "phase": "request_approval",
+   "actor": "human",
+   "summary": "pm@owner.example approved AP-DEC-1-2 (plan 0176a7ad62de) via the api channel"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'ask' at 309,829 USD expected (modeled)"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "rule_override: chose execute:DEC-1-2 (execute); Mandatory rule: execute DEC-1-2 comes before any economic choice."
+  },
+  {
+   "phase": "execute",
+   "actor": "deterministic",
+   "summary": "SIMULATED execution of DEC-1-2: place_order L-XFMR-EXPRESS, send_message Q-XFMR-WITNESS (25,000 USD modeled)"
+  },
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "event queued: question_answered"
+  },
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "answer to Q-XFMR-WITNESS: outcome index 0 (Bayesian update)"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'act now' at 203,296 USD expected (modeled)"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "exact_expectimax: chose act_now (execute); Chose act_now (execute): expected loss + cost 203,296 USD; next best wait at 203,296 USD (+0); 1 candidate(s) inadmissible by mandatory rules."
+  },
+  {
+   "phase": "verify",
+   "actor": "deterministic",
+   "summary": "4 checks passed for act_now"
+  },
+  {
+   "phase": "request_approval",
+   "actor": "deterministic",
+   "summary": "approval requested (AP-DEC-1-3): execute L-SWGR-AIR+L-SD-FAST for 28,500 USD (modeled); plan 41d18d300125; expires day 9"
+  },
+  {
+   "phase": "request_approval",
+   "actor": "human",
+   "summary": "pm@owner.example approved AP-DEC-1-3 (plan 41d18d300125) via the api channel"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'act now' at 203,296 USD expected (modeled)"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "rule_override: chose execute:DEC-1-3 (execute); Mandatory rule: execute DEC-1-3 comes before any economic choice."
+  },
+  {
+   "phase": "execute",
+   "actor": "deterministic",
+   "summary": "SIMULATED execution of DEC-1-3: place_order L-SWGR-AIR, place_order L-SD-FAST (28,500 USD modeled)"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "expectimax (exact enumeration, 192 scenarios): best plan 'act now' at 174,796 USD expected (modeled)"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "rule_override: chose complete (complete); Mandatory rule: complete mission comes before any economic choice."
+  },
+  {
+   "phase": "monitor",
+   "actor": "deterministic",
+   "summary": "mission complete: every goal's completion condition holds on the results: decision DR-M-ec669dbcfd73-2-0-92a30ef5 (rule_override); certificate 0a71ee2e7e01; certificate 3279a2466393"
+  }
+ ]
+}

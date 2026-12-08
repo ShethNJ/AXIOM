@@ -1,0 +1,189 @@
+{
+ "case": "M2-compose-chase",
+ "covers": [
+  "objective interpretation",
+  "specialist composition (overdue -> drafts -> approval -> send)"
+ ],
+ "objective": "Please chase up every submittal that's overdue.",
+ "expected": "complete",
+ "mission_id": "M-2142d9a4e0cd",
+ "route": "cline:deepseek/deepseek-v4.1-flash",
+ "run_process_cap_usd": 0.082772,
+ "mission_model_budget_usd": 0.12,
+ "reported_status": "done",
+ "reported_state": "completed",
+ "reason": "every goal's completion condition holds",
+ "outcome_correct": true,
+ "live_llm_success": true,
+ "fallbacks": [],
+ "interpretation": {
+  "ok": true,
+  "mode": "live",
+  "error": "",
+  "dropped_terms": [],
+  "contract_status": "validated",
+  "contract_summary": "chase overdue items",
+  "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+  "terms": [
+   {
+    "kind": "scope",
+    "text": "",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "entities": [],
+     "halls": []
+    }
+   },
+   {
+    "kind": "deadline",
+    "text": "",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "day": 95,
+     "hard": true
+    }
+   },
+   {
+    "kind": "scope",
+    "text": "every submittal that's overdue",
+    "params": {
+     "entities": [
+      "SUB-BMS",
+      "SUB-BUSWAY",
+      "SUB-FA",
+      "SUB-GEN",
+      "SUB-LIGHT",
+      "SUB-SWGR-CS",
+      "SUB-SWGR-SD",
+      "SUB-TRAY",
+      "SUB-UPS",
+      "SUB-XFMR"
+     ],
+     "status": "overdue"
+    }
+   }
+  ],
+  "goals": [
+   "chase"
+  ],
+  "ambiguities": []
+ },
+ "semantic_reading": [],
+ "certificate_verification": [
+  {
+   "passed": true,
+   "checks": {
+    "integrity": [
+     {
+      "name": "hash",
+      "passed": true
+     },
+     {
+      "name": "issued_by_this_mission",
+      "passed": true
+     }
+    ],
+    "authorization": [
+     {
+      "name": "human_signed_approval",
+      "passed": true
+     }
+    ],
+    "math": []
+   }
+  }
+ ],
+ "extra": {},
+ "human_policy_log": [
+  "approved 1 request(s) via the verified human channel"
+ ],
+ "committed_levers": [],
+ "modeled_project_spend_usd": 0.0,
+ "outbox_messages": 9,
+ "infeasibility": {},
+ "model_calls": [
+  {
+   "purpose": "interpret_objective",
+   "served_model": "vmc/cw-deepseek-v41-flash-fallbacks",
+   "status": "received",
+   "input_tokens": 1157,
+   "cached_input_tokens": 0,
+   "output_tokens": 3083,
+   "reasoning_tokens": 2838,
+   "provider_reported_usd": 0.00215436,
+   "router_accounted_usd": 0.0080934,
+   "latency_ms": 11547
+  }
+ ],
+ "model_requests": [
+  {
+   "purpose": "interpret_objective",
+   "ok": true,
+   "mode": "live",
+   "error": "",
+   "latency_ms": 11658
+  }
+ ],
+ "tokens": {
+  "input": 1157,
+  "cached_input": 0,
+  "output": 3083,
+  "reasoning": 2838
+ },
+ "provider_reported_usd": 0.00215436,
+ "router_accounted_usd": 0.0080934,
+ "model_latency_ms": 11547,
+ "mission_wall_ms": 12762,
+ "trace": [
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims"
+  },
+  {
+   "phase": "interpret",
+   "actor": "llm",
+   "summary": "contract validated: chase overdue items (3 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "capability composition: G1 chase_overdue:conductor"
+  },
+  {
+   "phase": "execute",
+   "actor": "deterministic",
+   "summary": "G1 (chase): awaiting_approval - 9 chase message(s) drafted; sending is an external action and needs a human approval"
+  },
+  {
+   "phase": "verify",
+   "actor": "deterministic",
+   "summary": "3 checks passed for 9 chase draft(s)"
+  },
+  {
+   "phase": "request_approval",
+   "actor": "deterministic",
+   "summary": "approval requested (AP-DEC-0-1): send 9 chase message(s) (SIMULATED); plan b03187976a4b"
+  },
+  {
+   "phase": "request_approval",
+   "actor": "human",
+   "summary": "pm@owner.example approved AP-DEC-0-1 (plan b03187976a4b) via the api channel"
+  },
+  {
+   "phase": "execute",
+   "actor": "deterministic",
+   "summary": "SIMULATED execution of DEC-0-1: send_message SUB-SWGR-SD, send_message SUB-SWGR-CS, send_message SUB-XFMR, send_message SUB-BUSWAY, send_message SUB-TRAY, send_message SUB-LIGHT, send_message SUB-FA, send_message SUB-BMS, send_message SUB-GEN (0 USD modeled)"
+  },
+  {
+   "phase": "execute",
+   "actor": "deterministic",
+   "summary": "G1 (chase): completed [9 overdue submittal(s); every one has a delivered SIMULATED chase message in the outbox: SUB-SWGR-SD, SUB-SWGR-CS, SUB-XFMR, SUB-BUSWAY, SUB-TRAY, SUB-LIGHT, SUB-FA, SUB-BMS, SUB-GEN]"
+  },
+  {
+   "phase": "monitor",
+   "actor": "deterministic",
+   "summary": "mission complete: every goal's completion condition holds on the results: 9 overdue submittal(s); every one has a delivered SIMULATED chase message in the outbox: SUB-SWGR-SD, SUB-SWGR-CS, SUB-XFMR, SUB-BUSWAY, SUB-TRAY, SUB-LIGHT, SUB-FA, SUB-BMS, SUB-GEN"
+  }
+ ]
+}
