@@ -37,7 +37,7 @@ from typing import Any, Literal, Optional
 
 from fastapi import Body, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from cpath.project import ROOT
@@ -371,8 +371,10 @@ class VerifyOut(BaseModel):
 class MissionCreateIn(BaseModel):
     objective: str = Field(min_length=1)
     project_path: str = ""
-    model_budget_usd: float = Field(default=0.0, ge=0, allow_inf_nan=False)
-    interpreter_model: str = ""
+    # None = the server's configured defaults (cpath.v6.runtime_model): CPATH_MISSION_MODEL_BUDGET_USD and the
+    # runtime model route (Claude Opus 5.5, medium effort) when a provider key is configured; else deterministic.
+    model_budget_usd: Optional[float] = Field(default=None, ge=0, allow_inf_nan=False)
+    interpreter_model: Optional[str] = None
 
 
 class MissionRunIn(BaseModel):
@@ -396,6 +398,20 @@ class MissionVerifyIn(BaseModel):
 
 class MissionApproveIn(BaseModel):
     plan_hash_prefix: str = Field(pattern=r"^[0-9a-fA-F]{8,64}$")
+
+
+class MissionCancelIn(BaseModel):
+    reason: str = Field(default="", max_length=300)
+
+
+class SpecialistInvokeIn(BaseModel):
+    inputs: dict = Field(default_factory=dict)
+    mission_id: str = ""
+    project_path: str = ""
+
+
+class ScenarioModifyIn(BaseModel):
+    modifications: list[dict] = Field(min_length=1, max_length=50)
 
 
 # --------------------------------------------------------------------------- helpers
@@ -781,8 +797,11 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
     @app.post("/api/v6/missions", response_model=MissionView)
     def mission_create(body: MissionCreateIn) -> MissionView:
         project_path = _mission_call(mission_input.public_project, body.project_path)
-        return _mission_call(missions.create_mission, body.objective, project_path, body.model_budget_usd,
-                             body.interpreter_model)
+        from cpath.v6 import runtime_model
+
+        budget = runtime_model.default_budget() if body.model_budget_usd is None else body.model_budget_usd
+        model = runtime_model.mission_model() if body.interpreter_model is None else body.interpreter_model
+        return _mission_call(missions.create_mission, body.objective, project_path, budget, model)
 
     @app.get("/api/v6/missions", response_model=list[MissionView])
     def mission_list() -> list[MissionView]:
@@ -851,6 +870,224 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
         if not isinstance(fixed_values, dict):
             raise HTTPException(status_code=400, detail="fixed must be a JSON object")
         return _mission_call(missions.decision_sweep, param_x, param_y, fixed_values, n)
+
+    # ------------------------------------------------------------------ v6 lifecycle, events, workflows
+    @app.post("/api/v6/missions/{mission_id}/cancel", response_model=MissionView)
+    def mission_cancel(mission_id: str, request: Request, body: MissionCancelIn = Body(default_factory=lambda: MissionCancelIn()),
+                       x_csrf: Optional[str] = Header(default=None),
+                       x_human_token: Optional[str] = Header(default=None)) -> MissionView:
+        _, who = _human(request, x_csrf, x_human_token)
+        return _mission_call(missions.cancel, _mission_call(mission_input.plain_id, mission_id), who, body.reason)
+
+    @app.get("/api/v6/missions/{mission_id}/events")
+    def mission_events(mission_id: str, after: int = Query(default=0, ge=0)) -> dict:
+        mid = _mission_call(mission_input.plain_id, mission_id)
+        return {"mission_id": mid, "events": _mission_call(missions.events, mid, after)}
+
+    @app.get("/api/v6/missions/{mission_id}/events/stream")
+    async def mission_event_stream(mission_id: str, request: Request, after: int = Query(default=0, ge=0),
+                                   timeout_s: int = Query(default=300, ge=1, le=3600)):
+        """Server-sent events: one `event: step` per recorded trace step (no fabricated progress, no model
+        reasoning, no credentials), `: keepalive` comments, and `event: end` when the mission reaches a resting
+        state or the timeout passes. Resume with ?after=<last seq> (or the Last-Event-ID header)."""
+        import asyncio
+
+        mid = _mission_call(mission_input.plain_id, mission_id)
+        _mission_call(missions.get_view, mid)  # 404 before streaming
+        last = request.headers.get("last-event-id")
+        seq0 = int(last) if last and last.isdigit() else after
+
+        async def gen():
+            seq, waited, idle = seq0, 0.0, 0
+            resting = {"done", "failed", "infeasible", "cancelled"}
+            while waited < timeout_s:
+                if await request.is_disconnected():
+                    return
+                evs = await asyncio.to_thread(missions.events, mid, seq)
+                for ev in evs:
+                    seq = ev["seq"]
+                    yield f"id: {seq}\nevent: step\ndata: {json.dumps(ev, default=str)}\n\n"
+                status = (await asyncio.to_thread(missions.get_view, mid)).status
+                if status in resting and not evs:
+                    yield f"event: end\ndata: {json.dumps({'mission_id': mid, 'status': status})}\n\n"
+                    return
+                idle = 0 if evs else idle + 1
+                if idle and idle % 15 == 0:
+                    yield ": keepalive\n\n"
+                await asyncio.sleep(1.0)
+                waited += 1.0
+            yield f"event: end\ndata: {json.dumps({'mission_id': mid, 'reason': 'timeout'})}\n\n"
+
+        return StreamingResponse(gen(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @app.get("/api/v6/workflows")
+    def mission_workflows(objective: Optional[str] = None) -> dict:
+        return _mission_call(missions.workflow_contracts, objective)
+
+    @app.post("/api/v6/specialists/{name}/invoke")
+    def specialist_invoke(name: str, body: SpecialistInvokeIn) -> dict:
+        mid = _mission_call(mission_input.plain_id, body.mission_id) if body.mission_id else ""
+        try:
+            return _mission_call(missions.invoke_specialist, name, body.inputs, mid,
+                                 _mission_call(mission_input.public_project, body.project_path))
+        except KeyError as error:
+            raise HTTPException(status_code=404, detail=f"unknown specialist {name}") from error
+
+    @app.get("/api/v6/runtime")
+    def runtime_status() -> dict:
+        return missions.runtime_status()
+
+    # ------------------------------------------------------------------ v6 interactive mathematics
+    def _math(fn, session: Optional[str], *args, **kw):
+        from pydantic_core import to_jsonable_python
+
+        from cpath.v6 import scenario
+
+        try:
+            state = scenario.state(session)
+            with _COMPUTE:
+                return to_jsonable_python(fn(state, *args, **kw))
+        except KeyError as error:
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        except ValueError as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
+
+    def _ids(levers: str) -> list[str]:
+        return [x for x in (levers or "").split(",") if x]
+
+    @app.get("/api/v6/math/schedule")
+    def math_schedule(levers: str = "", session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.schedule, session, _ids(levers))
+
+    @app.get("/api/v6/math/graph")
+    def math_graph(milestone: Optional[str] = None, session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.graph, session, milestone)
+
+    @app.get("/api/v6/math/propagate")
+    def math_propagate(activity: str, delay_days: int = Query(ge=1, le=365), milestone: Optional[str] = None,
+                       session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.propagate, session, activity, delay_days, milestone)
+
+    @app.get("/api/v6/math/recovery")
+    def math_recovery(milestone: Optional[str] = None, required_day: Optional[int] = Query(default=None, ge=0, le=2000),
+                      budget_usd: Optional[float] = Query(default=None, ge=0, le=1e7),
+                      session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.recovery, session, milestone, required_day, budget_usd)
+
+    @app.get("/api/v6/math/frontier")
+    def math_frontier(milestone: Optional[str] = None, required_day: Optional[int] = Query(default=None, ge=0, le=2000),
+                      budget_usd: Optional[float] = Query(default=None, ge=0, le=1e7),
+                      n_search: int = Query(default=2000, ge=200, le=20000), session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.frontier, session, milestone, required_day, budget_usd, n_search)
+
+    @app.get("/api/v6/math/distribution")
+    def math_distribution(levers: str = "", milestone: Optional[str] = None,
+                          n_search: int = Query(default=2000, ge=200, le=20000), session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.distribution, session, _ids(levers), milestone, n_search)
+
+    @app.get("/api/v6/math/decision")
+    def math_decision(delay_cost_usd_per_day: float = Query(ge=0, le=1e6), day: Optional[int] = Query(default=None, ge=0, le=2000),
+                      milestone: Optional[str] = None, budget_usd: Optional[float] = Query(default=None, ge=0, le=1e7),
+                      session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.decision, session, delay_cost_usd_per_day, day, milestone, budget_usd)
+
+    @app.get("/api/v6/math/voi")
+    def math_voi(delay_cost_usd_per_day: float = Query(ge=0, le=1e6), day: Optional[int] = Query(default=None, ge=0, le=2000),
+                 milestone: Optional[str] = None, session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.voi_ranking, session, delay_cost_usd_per_day, day, milestone)
+
+    @app.get("/api/v6/math/verification")
+    def math_verification(budget_usd: Optional[float] = Query(default=None, ge=0, le=1e7),
+                          session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.verification, session, budget_usd)
+
+    @app.get("/api/v6/math/counterfactuals")
+    def math_counterfactuals(milestone: Optional[str] = None, levers: str = "", session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.counterfactuals, session, milestone, _ids(levers))
+
+    @app.get("/api/v6/math/infeasibility")
+    def math_infeasibility(milestone: Optional[str] = None, required_day: Optional[int] = Query(default=None, ge=0, le=2000),
+                           p: Optional[float] = Query(default=None, ge=0.5, le=0.999),
+                           budget_usd: Optional[float] = Query(default=None, ge=0, le=1e7),
+                           session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        return _math(math_api.infeasibility, session, milestone, required_day, p, budget_usd)
+
+    @app.get("/api/v6/math/sweep")
+    def math_sweep(parameter: str, values: str, milestone: Optional[str] = None,
+                   budget_usd: Optional[float] = Query(default=None, ge=0, le=1e7), session: Optional[str] = None) -> dict:
+        from cpath.v6 import math_api
+        try:
+            vals = [float(v) for v in values.split(",") if v]
+        except ValueError as error:
+            raise HTTPException(status_code=422, detail="values must be comma-separated numbers") from error
+        return _math(math_api.sweep, session, parameter, vals, milestone, budget_usd)
+
+    @app.get("/api/v6/math/solver_stats")
+    def math_solver_stats() -> dict:
+        from cpath.v6 import math_api
+        return math_api.solver_stats()
+
+    # ------------------------------------------------------------------ v6 flagship scenario (Project Alpha)
+    @app.get("/api/v6/scenario")
+    def scenario_describe() -> dict:
+        from cpath.v6 import scenario
+        return scenario.describe()
+
+    @app.post("/api/v6/scenario/sessions")
+    def scenario_create() -> dict:
+        from cpath.v6 import scenario
+        return scenario.create()
+
+    @app.get("/api/v6/scenario/sessions/{session_id}")
+    def scenario_view(session_id: str) -> dict:
+        from cpath.v6 import scenario
+        try:
+            return scenario.view(session_id)
+        except KeyError as error:
+            raise HTTPException(status_code=404, detail=str(error)) from error
+
+    @app.post("/api/v6/scenario/sessions/{session_id}/modify")
+    def scenario_modify(session_id: str, body: ScenarioModifyIn) -> dict:
+        from pydantic import ValidationError
+
+        from cpath.v6 import scenario
+        try:
+            return scenario.modify(session_id, body.modifications)
+        except KeyError as error:
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        except (ValueError, ValidationError) as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
+
+    @app.post("/api/v6/scenario/sessions/{session_id}/reset")
+    def scenario_reset(session_id: str) -> dict:
+        from cpath.v6 import scenario
+        try:
+            return scenario.reset(session_id)
+        except KeyError as error:
+            raise HTTPException(status_code=404, detail=str(error)) from error
+
+    # ------------------------------------------------------------------ v6 research and architecture
+    @app.get("/api/v6/research")
+    def v6_research() -> dict:
+        from cpath.v6 import research
+        return research.research()
+
+    @app.get("/api/v6/architecture")
+    def v6_architecture() -> dict:
+        from cpath.v6 import research
+        return research.architecture()
 
     # ------------------------------------------------------------------ records
     @app.get("/api/benchmarks", response_model=BenchmarksOut)
