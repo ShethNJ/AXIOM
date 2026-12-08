@@ -8,6 +8,9 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2.6", "mcp>=1.0", "numpy>=1.26", "scipy>=1.11", "ortools>=9.15"]
 
+[project.scripts]
+cpath = "cpath.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest", "hypothesis", "networkx", "matplotlib", "httpx"]
 web = ["fastapi", "uvicorn"]

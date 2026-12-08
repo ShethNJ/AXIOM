@@ -19,5 +19,7 @@ SYSTEMS = {
         System("v5", "Axiom v5 rules and production routes", uses_model=False),
         System("v6-no-voc", "Axiom v6 with CPATH_V6_VOC=0"),
         System("v6", "Axiom v6 complete"),
+        System("v6-d", "Axiom v6 complete, deterministic configuration (rules interpreter, model budget 0; "
+                       "protocol arm S6-d, entry point cpath.v6.c7agent:V6Agent)", uses_model=False),
     )
 }

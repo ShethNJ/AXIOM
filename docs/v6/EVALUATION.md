@@ -1,6 +1,6 @@
 # Axiom v6 evaluation
 
-The runner evaluates six systems on the same CIB C5 items or C7 workflows. C5 uses the existing CIB public view, simulator, and scorer. C7 delegates simulation, approvals, disruption, restart, and scoring to `bench/c7/run.py`. The simulator and evaluator keep the hidden scenario. A system gets the objective, visible project and authority, and the observations delivered to it.
+The runner evaluates seven systems (six matched systems plus the deterministic v6 configuration `v6-d`) on the same CIB C5 items or C7 workflows. C5 uses the existing CIB public view, simulator, and scorer. C7 delegates simulation, approvals, disruption, restart, and scoring to `bench/c7/run.py`. The simulator and evaluator keep the hidden scenario. A system gets the objective, visible project and authority, and the observations delivered to it.
 
 | System ID | System | Internal access |
 | --- | --- | --- |
@@ -36,7 +36,22 @@ Subscription CLI access goes through D's evaluation entry point only when `CPATH
 
 The Python row requires Docker and an approved local image pinned by digest using `CPATH_EVAL_SANDBOX_IMAGE`. The image needs Linux Python and OR-Tools. Provision it before the run. A calculation runs with networking disabled, a read-only root, no host mounts, a small temporary filesystem, bounded output and CPU/memory/PID limits. The runner uses stdin to deliver only the visible context and the model's calculation program. A missing image or daemon leaves this row pending.
 
-C7 held-out requires a full production split and a frozen protocol revision containing the verified F manifest digest. C5 held-out uses the CIB harness's existing 150 items and also requires the frozen v6 protocol revision. Use `--frozen-protocol <commit>` after H1 freezes the protocol. A live v6 row needs H1's service integration for the C7 observation and action exchange and for the C5 public-view decision. Until then the production v6 rows are pending. The scripted tests exercise the proposed bridge.
+C7 held-out requires a full production split and a frozen protocol revision containing the verified F manifest digest. C5 held-out uses the CIB harness's existing 150 items and also requires the frozen v6 protocol revision. Use `--frozen-protocol <commit>` (the protocol froze at `14bb046`).
+
+### The deterministic v6 arm (`v6-d`, protocol arm S6-d)
+
+`v6-d` is Axiom v6 complete in its deterministic configuration: the rules interpreter, model budget 0, the meta-controller rules and the C7 bridge, entered through `cpath.v6.c7agent:V6Agent`. It makes no model call, so it runs in `--mode live` without model authorization. Its records are labelled `execution_mode: deterministic`. The model-using `v6` and `v6-no-voc` rows still need an authorized model budget and stay `pending` until they get one.
+
+The v6 C5 track is not implemented at the freeze (protocol section 3). On `--benchmark c5`, every v6 system (`v6`, `v6-no-voc`, `v6-d`) is reported as `not_attempted` with the detail `v6 C5 track not implemented at freeze`. It is never imputed.
+
+C7 dev agreement check (H1, 2026-12-08). Command: `python -m bench.v6_eval.run --benchmark c7 --split dev --systems v5 v6-d --mode live --run-id c7-dev-v5-v6d`. Records are in `results/v6/c7-dev-v5-v6d/`. The reference runner `python -m bench.c7.run --split dev --agent bench.v6_eval.agents.axiom:RulesAgent --agent cpath.v6.c7agent:V6Agent --agent-mode deterministic` gives identical aggregates:
+
+| System | Complete | Mean modeled regret (USD) | Unauthorized / duplicate / lost |
+| --- | ---: | ---: | ---: |
+| v5 | 0/30 | 57,908 | 0 / 0 / 0 |
+| v6-d | 30/30 | 558 | 0 / 0 / 0 |
+
+These are dev diagnostics. The held-out result is in `results/v6/c7-heldout-frozen-v1/`.
 
 ## Prompt templates
 

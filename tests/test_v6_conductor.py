@@ -6,6 +6,7 @@ import json
 
 import pytest
 
+from cpath.runtime import human
 from cpath.schemas import ModelUsage
 from cpath.v6 import service as S
 from cpath.v6.interfaces import ModelReply, canonical_hash
@@ -21,10 +22,24 @@ def _store(tmp_path, monkeypatch):
     conductor._WORLDS.clear()
 
 
+PM = "pm@owner.example"
+
+
+def _approve(mid, approval_id, prefix, who=PM):
+    """As the authenticated HTTP / CLI boundary does: open the verified human channel, then call the service."""
+    with human._verified_mission_human(who, "api", mid, approval_id=approval_id, plan_hash_prefix=prefix):
+        return S.approve(mid, approval_id, who, prefix)
+
+
+def _clarify(mid, amb, answer, who=PM):
+    with human._verified_mission_human(who, "api", mid):
+        return S.clarify(mid, amb, answer, who)
+
+
 def _approve_pending(mid):
     v = S.get_view(mid)
     ap = next(a for a in v.pending_approvals if a.status == "requested")
-    return S.approve(mid, ap.id, "pm@owner.example", ap.plan_hash[:12])
+    return _approve(mid, ap.id, ap.plan_hash[:12])
 
 
 def test_full_mission_to_done_with_certificates():
@@ -64,7 +79,7 @@ def test_supplier_delay_invalidates_approval_and_replans():
     phases = [t.phase for t in v.trace]
     assert "replan" in phases
     with pytest.raises(PermissionError):
-        S.approve(mid, old.id, "pm@owner.example", old.plan_hash[:12])
+        _approve(mid, old.id, old.plan_hash[:12])
     v = S.run_until_blocked(mid)
     new = [a for a in v.pending_approvals if a.status == "requested"]
     assert new and new[0].plan_hash != old.plan_hash and new[0].evidence_hash != old.evidence_hash
@@ -91,12 +106,14 @@ def test_idempotent_execution_and_human_only_approval():
     v = S.run_until_blocked(mid)
     ap = v.pending_approvals[0]
     with pytest.raises(PermissionError):
-        S.approve(mid, ap.id, "agent:planner", ap.plan_hash[:12])
+        _approve(mid, ap.id, ap.plan_hash[:12], who="agent:planner")
+    with pytest.raises(PermissionError):  # a human name without the verified channel (any in-process caller)
+        S.approve(mid, ap.id, PM, ap.plan_hash[:12])
     with pytest.raises(PermissionError):
-        S.approve(mid, ap.id, "pm@owner.example", "0" * 12)
+        _approve(mid, ap.id, "0" * 12)
     with pytest.raises(ValueError):
-        S.approve(mid, ap.id, "pm@owner.example", ap.plan_hash[:4])
-    S.approve(mid, ap.id, "pm@owner.example", ap.plan_hash[:12])
+        _approve(mid, ap.id, ap.plan_hash[:4])
+    _approve(mid, ap.id, ap.plan_hash[:12])
     S.step(mid)
     from cpath.v6 import conductor
 
@@ -123,7 +140,9 @@ def test_novel_objective_needs_clarification_then_runs():
     assert any(t.kind == "authority" and t.params["approval_above_usd"] == 30_000 for t in v.contract.terms)
     with pytest.raises(PermissionError):
         S.clarify(v.mission_id, amb.id, "20000", "llm")
-    v = S.clarify(v.mission_id, amb.id, "20000 USD per day", "pm@owner.example")
+    with pytest.raises(PermissionError):
+        S.clarify(v.mission_id, amb.id, "20000", PM)  # no verified human channel
+    v = _clarify(v.mission_id, amb.id, "20000 USD per day")
     assert v.contract.status == "validated" and v.status == "planning"
     v = S.run_until_blocked(v.mission_id)
     assert v.status in ("waiting_approval", "done", "waiting_event")
@@ -178,3 +197,17 @@ def test_sweep_and_errors():
     mid = S.create_mission(RECOVER).mission_id
     with pytest.raises(ValueError):
         S.inject_event(mid, "launch_missiles", {})
+
+
+def test_capability_composition_resolves_goals_against_registry():
+    from cpath.v6.conductor import compose_capabilities
+
+    v = S.create_mission(RECOVER)
+    plan = next(t for t in v.trace if t.summary.startswith("capability composition"))
+    steps = {x["capability"]: x for g in plan.detail["plan_dag"]["goals"] for x in g["steps"]}
+    assert {"diagnose_delay", "min_expected_loss_recovery", "value_of_information"} <= set(steps)
+    assert all(x["kind"] == "deterministic" for x in steps.values())  # no model budget: no model specialists
+    c = v.contract.model_copy(update={"goals": [v.contract.goals[0].model_copy(
+        update={"required_capabilities": ["chase_overdue", "no_such_capability"]})]})
+    g = compose_capabilities(c)["goals"][0]
+    assert g["unresolved"] == ["no_such_capability"] and g["steps"][0]["specialist"] == "conductor"

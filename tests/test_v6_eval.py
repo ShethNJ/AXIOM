@@ -17,7 +17,7 @@ from cpath.schemas import ModelUsage
 from cpath.v6.interfaces import ModelReply, ModelRequest
 
 
-@pytest.mark.parametrize("system", SYSTEMS)
+@pytest.mark.parametrize("system", [s for s in SYSTEMS if s != "v6-d"])
 def test_all_systems_run_in_simulated_c7(system, tmp_path):
     row = run.run_row(fake.cases()[0], "c7-fake", "fake", system, "scripted", "scripted", Limits(), tmp_path)
     assert row.status == "scored", row.detail
@@ -188,3 +188,15 @@ def test_report_pairs_and_cost_denominators_exclude_missing_scores():
     assert result["primary"]["modeled_regret_left_minus_right"]["mean"] == -3
     assert result["systems"]["conductor"]["api_equivalent_usd"] == {"total": 0, "n": 1}
     assert "Failure" in report.markdown(result)
+
+
+def test_v6_deterministic_arm_needs_no_authorization_and_c5_is_not_attempted(tmp_path):
+    # v6-d (protocol arm S6-d) is the C7 bridge; it is scored on the real C7 dev split (H1 run c7-dev-v5-v6d:
+    # 30/30, identical to bench.c7.run), not on the c7-fake diagnostic, whose toy protocol it does not speak.
+    assert SYSTEMS["v6-d"].uses_model is False
+    case = fake.cases()[0]
+    assert run.base_record(case, "c5", "dev", "v6-d", "live", "")["execution_mode"] == "deterministic"
+    for system in ("v6-d", "v6"):
+        row = run.run_row(case, "c5", "dev", system, "live", "", Limits(), tmp_path / system)
+        assert row.status == "not_attempted" and "not implemented" in row.detail
+        assert row.actual_spend_usd in ((0.0,) if system == "v6-d" else (0.0, None)) and row.model_calls == 0

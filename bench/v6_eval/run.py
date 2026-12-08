@@ -113,7 +113,8 @@ def run_row(case: Case, benchmark: Benchmark, split: Split, system: str, mode: M
         raise Pending("unbudgeted legacy model call blocked")
 
     try:
-        if uses_model and mode == "live":
+        v6_c5 = benchmark == "c5" and system in {"v6", "v6-no-voc", "v6-d"}  # not implemented at freeze
+        if uses_model and mode == "live" and not v6_c5:
             if not live_authorized or authorized_budget() < Decimal(str(limits.model_usd)):
                 raise Pending("no authorization")
             _, budget.served_model = _live_route(model)
@@ -137,14 +138,22 @@ def run_row(case: Case, benchmark: Benchmark, split: Split, system: str, mode: M
             elif system == "conductor":
                 registry = fake.Registry() if mode == "scripted" else axiom.production_registry()
 
-            def factory(path: Path) -> axiom.RulesAgent | axiom.MissionAgent | ModelAgent:
+            def factory(path: Path):
                 if system == "v5":
                     return axiom.RulesAgent(path)
+                if system == "v6-d":
+                    from cpath.v6.c7agent import V6Agent
+
+                    return V6Agent(path)
                 if service is not None:
                     return axiom.MissionAgent(system, budget, path, service)
                 return ModelAgent(system, budget, executor=executor, registry=registry, workspace=path)
 
-            if benchmark == "c5":
+            if v6_c5:
+                # V6_RESEARCH_PROTOCOL.md section 3: the v6 C5 track is not implemented at the freeze
+                output = {"success": None, "metrics": {}, "status": "not_attempted",
+                          "detail": "v6 C5 track not implemented at freeze (protocol v1.0)"}
+            elif benchmark == "c5":
                 agent = factory(workspace)
                 output = c5.run_item(case.payload, None if isinstance(agent, axiom.RulesAgent) else agent.c5)
             elif benchmark == "c7-fake":
