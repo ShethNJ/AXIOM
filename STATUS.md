@@ -64,3 +64,24 @@ NOTE (H1, real clock 22:05 IST): log times above from 22:40 onward were written 
 15:20 H1 v6 A/B/C implemented by H1 on master: world model f733b6e (incremental invalidation == full recompute), meta-controller c03ddfe (exact joint expectimax via voi, one-day lookahead, VOC bound + CPATH_V6_VOC ablation, mandatory overrides), contracts/interpret/conductor 328443a (5-stage validation, persistent loop, human-only approvals bound to plan+evidence hashes, simulated idempotent execution, restart recovery), C7 bridge a3fe311.
 15:20 H1 Codex workers D-H (gpt-6.2-sol, high) all stopped at the ChatGPT usage limit (resets 19:20); sandbox could not write .git index.lock, so H1 snapshotted their work on w/v6-{d,e,g,h}. F merged f7245e0 (sealed inputs moved to C:/dev/c7-controller, check.py sealing rule). D, E, G merged via w/v6-int 5abf002 (CHECK GREEN after README regen). H (frontend) not merged yet.
 15:20 H1 V6_RESEARCH_PROTOCOL v1.0 FROZEN 14bb046. C7 held-out run once 136615b: v6 deterministic 60/60 (Wilson 94.0-100), 0 unauthorized/dup/lost, evidence 186/186, mean regret -38 USD; v5 0/60; probes 0/60; McNemar v6 vs v5 p=1.7e-18. LLM arms incl. primary contrast pending a user-authorized model budget. Full records controller-only.
+
+## 2026-12-08: v6 D/E/G/H finished by H1
+
+The Codex workers stopped at their usage limit, and H1 completed the remaining items. Details are in
+`orchestration/v6/handoffs/{D,E,G,H}.md`.
+
+- **D:** the registry resolves every contract capability, and the model path refuses without a provider.
+- **E:** the conductor enforces the verified human channel and signs and consumes bound approvals at dispatch.
+  There is a new end-to-end API test on the real conductor.
+- **G:** the deterministic v6 arm (`v6-d`) runs without model authorization, and v6 on C5 is reported as not
+  attempted. On C7 dev, v6-d completes 30/30 and v5 0/30, identical to `bench.c7.run`.
+- **H:** the frontend is merged to master. Judge Mode payloads were fixed, `/api/v6/verify_certificate` was
+  added, and Mission Control has a frozen C7 held-out panel.
+
+The gate passes: 5754 tests passed.
+
+**Open:**
+- The LLM arms and the primary contrast need a user-authorized model budget.
+- The v6 C5 track is not implemented.
+- The Research Lab figure numbers are not yet validated.
+- Playwright e2e has not been run.
