@@ -283,12 +283,6 @@ def _interpret(m: Mission, w: World, requester=None) -> None:
     m.needs_reinterpret = False
 
 
-# contract capability -> registry capability names tried when the registry has no direct entry (D may add these)
-CAPABILITY_ALIASES = {"min_expected_loss_recovery": ("min_expected_loss", "chance.min_expected_loss"),
-                      "value_of_information": ("question_value", "voi.evaluate_questions"),
-                      "chase_overdue": ()}  # chase sub-jobs need the authorized runtime: unresolved here
-
-
 def compose_capabilities(contract: GoalContract, model_budget_usd: float = 0.0) -> dict:
     """Capability composition: each goal's required capabilities resolved against the specialist registry (D) by
     capability name, preferring deterministic specialists and admitting model specialists only with a model budget.
@@ -303,9 +297,7 @@ def compose_capabilities(contract: GoalContract, model_budget_usd: float = 0.0) 
     for g in contract.goals:
         steps, missing = [], []
         for cap in g.required_capabilities:
-            found = list(reg.find(cap)) or [x for a in CAPABILITY_ALIASES.get(cap, ()) for x in reg.find(a)]
-            found = list({x.name: x for x in found}.values())
-            specs = [x for x in found if x.kind == "deterministic" or (x.kind == "llm" and model_budget_usd > 0)]
+            specs = [x for x in reg.find(cap) if x.kind == "deterministic" or (x.kind == "llm" and model_budget_usd > 0)]
             specs.sort(key=lambda x: (x.kind != "deterministic", x.consequential, x.name))
             if specs:
                 steps.append({"capability": cap, "specialist": specs[0].name, "kind": specs[0].kind,

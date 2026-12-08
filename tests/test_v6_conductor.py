@@ -190,4 +190,5 @@ def test_capability_composition_resolves_goals_against_registry():
     assert all(x["kind"] == "deterministic" for x in steps.values())  # no model budget: no model specialists
     c = v.contract.model_copy(update={"goals": [v.contract.goals[0].model_copy(
         update={"required_capabilities": ["chase_overdue", "no_such_capability"]})]})
-    assert compose_capabilities(c)["goals"][0]["unresolved"] == ["chase_overdue", "no_such_capability"]
+    g = compose_capabilities(c)["goals"][0]
+    assert g["unresolved"] == ["no_such_capability"] and g["steps"][0]["specialist"] == "conductor"

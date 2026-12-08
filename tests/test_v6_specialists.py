@@ -119,3 +119,20 @@ def test_stats_from_synthetic_call_log(tools):
     assert all(e.source == "measured" and e.n == 2 for e in stats.values())
     assert {k: v.value for k, v in stats.items()} == {"latency_p50_ms": 20, "latency_p90_ms": 30,
                                                      "cost_usd": .1, "success_rate": .5}
+
+
+def test_registry_resolves_every_contract_capability_and_model_path_fails_closed():
+    from cpath import llm
+    from cpath.v6 import interpret
+    from cpath.v6.contracts import INTENTS
+    from cpath.v6.interfaces import ModelRequest
+    from cpath.v6.specialists import Registry
+
+    reg = Registry()
+    caps = {c for row in INTENTS for c in row[2]}
+    assert caps and all(reg.find(c) for c in caps), sorted(c for c in caps if not reg.find(c))
+    assert interpret.default_requester() is llm.request
+    for budget in (0.0, 0.5):  # no provider configured in tests: refused, nothing accounted
+        r = llm.request(ModelRequest(purpose="interpret_objective", prompt="x", model="claude-opus-5-5",
+                                     budget_usd=budget))
+        assert not r.ok and r.usage.cost_usd == 0.0

@@ -210,10 +210,11 @@ class Binding:
 
 CAPABILITIES = {
     "diagnose": ["diagnose_delay", "diagnose_only"], "recover": ["min_cost_recovery", "min_cost"],
-    "risk": ["risk_analysis", "max_p_on_time", "min_expected_loss"], "ask": ["rank_risks", "question_value"],
+    "risk": ["risk_analysis", "max_p_on_time", "min_expected_loss", "min_expected_loss_recovery"],
+    "ask": ["rank_risks", "question_value", "value_of_information"],
     "verify": ["verification_budget"], "procurement": ["select_quote"], "logistics": ["coordinate_windows"],
     "compliance": ["check_compliance"], "monitor": ["monitor_triggers"], "evidence": ["extract_evidence", "extract_dates"],
-    "conductor": ["composite"],
+    "conductor": ["composite", "chase_overdue"],  # chase sub-jobs run only in the authorized runtime
 }
 
 
@@ -370,9 +371,9 @@ class Registry:
         self._add("chance.frontier", ChanceInput, FrontierOutput, _call_engine(lambda **kw: {"points": chance.frontier(**kw)}),
                   "Compute a modeled cost-reliability frontier.", ["reliability_frontier"])
         self._add("chance.min_expected_loss", LossInput, ChanceOutput, _call_engine(chance.min_expected_loss),
-                  "Minimize modeled spend and expected delay losses.", ["min_expected_loss"], consequential=True)
+                  "Minimize modeled spend and expected delay losses.", ["min_expected_loss", "min_expected_loss_recovery"], consequential=True)
         self._add("voi.evaluate_questions", VOIInput, VOIOutput, _call_engine(voi.rank_questions),
-                  "Evaluate questions and expiring options under a joint belief.", ["question_value"], needs=["questions"])
+                  "Evaluate questions and expiring options under a joint belief.", ["question_value", "value_of_information"], needs=["questions"])
         self._add("verify_alloc", AllocateInput, AllocateOutput, _call_engine(verify_alloc.allocate),
                   "Allocate a modeled verification budget.", ["verification_budget"], consequential=True)
         self._add("opt.solve", ScheduleInput, SchedSolution, _call_engine(opt.solve),
