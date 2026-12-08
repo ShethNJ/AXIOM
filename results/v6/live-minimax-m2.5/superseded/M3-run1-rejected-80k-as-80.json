@@ -1,0 +1,191 @@
+{
+ "case": "M3-infeasible-99",
+ "covers": [
+  "objective interpretation",
+  "mathematical optimization (infeasibility + minimal relaxation)"
+ ],
+ "objective": "Hall 2 energization by day 95 at 99% certainty; we can spend up to $80k.",
+ "expected": "infeasible",
+ "mission_id": "M-74b46f62063c",
+ "route": "cline:minimax/minimax-m2.5",
+ "run_process_cap_usd": 0.15,
+ "mission_model_budget_usd": 0.12,
+ "reported_status": "needs_human",
+ "reported_state": "blocked",
+ "reason": "the goal contract failed validation: contradictory budgets: [80.0, 80000.0]",
+ "outcome_correct": false,
+ "live_llm_success": false,
+ "fallbacks": [],
+ "interpretation": {
+  "ok": true,
+  "mode": "live",
+  "error": "",
+  "dropped_terms": [
+   {
+    "term": {
+     "id": "term-deadline",
+     "kind": "deadline",
+     "subject": "Hall 2 energization",
+     "params": {
+      "milestone": "Hall 2 energization",
+      "day": 95,
+      "hard": true
+     },
+     "text": "by day 95",
+     "source": "user",
+     "source_refs": [],
+     "confidence": 0.5,
+     "consequential": true
+    },
+    "why": [
+     "unknown milestone 'Hall 2 energization'"
+    ]
+   },
+   {
+    "term": {
+     "id": "term-reliability",
+     "kind": "reliability",
+     "subject": "Hall 2 energization",
+     "params": {
+      "milestone": "Hall 2 energization",
+      "p": 99
+     },
+     "text": "99% certainty",
+     "source": "user",
+     "source_refs": [],
+     "confidence": 0.5,
+     "consequential": true
+    },
+    "why": [
+     "unknown milestone 'Hall 2 energization'",
+     "reliability must be strictly between 0 and 1"
+    ]
+   }
+  ],
+  "contract_status": "rejected",
+  "contract_summary": "supported objective: max_p_on_time",
+  "interpreter": "rules+cline:minimax/minimax-m2.5",
+  "terms": [
+   {
+    "kind": "scope",
+    "text": "Hall 2 energization",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "entities": [],
+     "halls": []
+    }
+   },
+   {
+    "kind": "budget",
+    "text": "$80k",
+    "params": {
+     "usd": 80000.0
+    }
+   },
+   {
+    "kind": "deadline",
+    "text": "day 95",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "day": 95,
+     "hard": true
+    }
+   },
+   {
+    "kind": "scope",
+    "text": "Hall 2 energization",
+    "params": {
+     "entities": [
+      "ENERGIZE"
+     ],
+     "halls": []
+    }
+   },
+   {
+    "kind": "delay_cost",
+    "text": "",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "usd_per_day": 20000.0,
+     "claim_id": "EV:D-CONTRACT-01:v1:542-566:cost_per_day:ENERGIZE",
+     "conditional": true
+    }
+   },
+   {
+    "kind": "budget",
+    "text": "up to $80k",
+    "params": {
+     "usd": 80
+    }
+   }
+  ],
+  "goals": [
+   "max_p_on_time"
+  ],
+  "ambiguities": [
+   {
+    "id": "A-delay-cost",
+    "question": "The project documents state 20,000 USD per day only conditionally (\"If Hall 2 energization is late, the Contractor shall pay the Owner liquidated damages of $20,000 per calendar day of delay beyond the Hall 2 Required Date.\"). What does one day of delay cost (USD per day)?",
+    "resolution": null
+   },
+   {
+    "id": "L-amb-budget",
+    "question": "Is the budget exactly $80,000 (i.e., $80k) or could it be a different amount?",
+    "resolution": null
+   }
+  ]
+ },
+ "semantic_reading": [],
+ "certificate_verification": [],
+ "extra": {},
+ "human_policy_log": [],
+ "committed_levers": [],
+ "modeled_project_spend_usd": 0.0,
+ "outbox_messages": 0,
+ "infeasibility": {},
+ "model_calls": [
+  {
+   "purpose": "interpret_objective",
+   "served_model": "minimax/minimax-m2.5",
+   "status": "received",
+   "input_tokens": 1002,
+   "cached_input_tokens": 768,
+   "output_tokens": 4565,
+   "reasoning_tokens": 4191,
+   "provider_reported_usd": 0.00559428,
+   "router_accounted_usd": 0.0115572,
+   "latency_ms": 74259
+  }
+ ],
+ "model_requests": [
+  {
+   "purpose": "interpret_objective",
+   "ok": true,
+   "mode": "live",
+   "error": "",
+   "latency_ms": 74716
+  }
+ ],
+ "tokens": {
+  "input": 1002,
+  "cached_input": 768,
+  "output": 4565,
+  "reasoning": 4191
+ },
+ "provider_reported_usd": 0.00559428,
+ "router_accounted_usd": 0.0115572,
+ "model_latency_ms": 74259,
+ "mission_wall_ms": 75263,
+ "trace": [
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims"
+  },
+  {
+   "phase": "interpret",
+   "actor": "llm",
+   "summary": "contract rejected: supported objective: max_p_on_time (6 terms, 1 goals, 2 open questions; interpreter rules+cline:minimax/minimax-m2.5)"
+  }
+ ]
+}

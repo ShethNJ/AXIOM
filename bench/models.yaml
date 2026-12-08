@@ -13,9 +13,17 @@
       "plan": "frontier"
     },
     "tiers": {
-      "cheap": ["claude-haiku-5-5"],
-      "standard": ["claude-opus-5-5"],
-      "frontier": ["claude-opus-5-5"]
+      "cheap": [
+        "claude-haiku-5-5"
+      ],
+      "standard": [
+        "claude-opus-5-5",
+        "cline:anthropic/claude-opus-5.5"
+      ],
+      "frontier": [
+        "claude-opus-5-5",
+        "cline:anthropic/claude-opus-5.5"
+      ]
     },
     "models": {
       "claude-opus-5-5": {
@@ -24,7 +32,10 @@
         "price_out": 20.0,
         "price_cached_in": 0.2,
         "price_cache_write": 8.0,
-        "price_source": "Anthropic Claude API reference cached 2026-11-03, as recorded in results/RUNS_README.md section 6. Upper cache-write price for the two recorded TTLs."
+        "price_source": "Anthropic Claude API reference cached 2026-11-03, as recorded in results/RUNS_README.md section 6. Upper cache-write price for the two recorded TTLs.",
+        "effort": "medium",
+        "max_input_tokens": 60000,
+        "effort_note": "Opus 5.5: thinking always on; output_config.effort low|medium|high|xhigh|max, default medium (claude-api skill models.md, 2026-12-08)"
       },
       "claude-haiku-5-5": {
         "vendor": "anthropic",
@@ -66,6 +77,37 @@
         "price_cached_in": 0.2,
         "price_cache_write": 8.0,
         "price_source": "Anthropic Claude API reference cached 2026-11-03, as recorded in results/RUNS_README.md section 6. Evaluation only."
+      },
+      "cline:anthropic/claude-opus-5.5": {
+        "vendor": "cline",
+        "model": "anthropic/claude-opus-5.5",
+        "api": "chat",
+        "effort": "medium",
+        "price_in": 4.0,
+        "price_out": 20.0,
+        "price_cached_in": 0.2,
+        "price_cache_write": 8.0,
+        "max_input_tokens": 60000,
+        "price_source": "Conservative bound at Anthropic list prices; Cline reports the actual charge in usage.cost, recorded per attempt.",
+        "effort_note": "Cline Chat Completions documents no reasoning-effort field (docs.cline.bot/api/chat-completions, 2026-12-08): effort is not sent unless CPATH_CLINE_EFFORT_PARAM=reasoning; replies record effort_applied."
+      },
+      "cline:minimax/minimax-m2.5": {
+        "vendor": "cline",
+        "model": "minimax/minimax-m2.5",
+        "api": "chat",
+        "native_json": false,
+        "price_in": 0.3,
+        "price_out": 1.2,
+        "price_cached_in": 0.06,
+        "max_input_rate": 0.6,
+        "max_output_rate": 2.4,
+        "max_input_tokens": 60000,
+        "reasoning_headroom_tokens": 8192,
+        "min_timeout_s": 240,
+        "headroom_note": "MiniMax M2.5 reasons by default and its reasoning counts toward max_tokens: measured 3,917 reasoning + 392 answer tokens and 91.7 s for one objective interpretation (2026-12-08); with the interpreter's 2,048-token limit Cline returned HTTP 500 'empty response content'. The headroom is added to max_tokens on the wire and to the worst-case reservation; min_timeout_s raises the caller's timeout floor for this route only.",
+        "price_source": "Listed by GET api.cline.bot/api/v1/models on 2026-12-08 (no prices there; Cline's models page lists it for 'free experimentation'). Prices: OpenRouter endpoint listing for minimax/minimax-m2.5 on 2026-12-08 (0.30 / 1.20 / 0.06 cached per 1M; 65,536 context). Reservation bounds are 2x those prices; Cline's usage.cost is recorded per attempt as the actual charge.",
+        "use": "Initial live integration tests only. Not in any tier: the production default stays claude-opus-5-5 at medium effort. Select with CPATH_RUNTIME_PROVIDER=cline and CPATH_RUNTIME_MODEL=cline:minimax/minimax-m2.5.",
+        "effort_note": "No reasoning-effort field is sent (Cline documents none); MiniMax M2.5 reasons by default."
       }
     }
   },

@@ -98,6 +98,13 @@ class Route:
     config: dict
 
     def output_ceiling(self, tokens: int) -> int:
+        if self.vendor == "cline":
+            # Reasoning models behind Cline count reasoning in completion tokens; the route's reasoning headroom is
+            # added on the wire (HTTPProvider._cline) and therefore to the reservation and the billing ceiling.
+            headroom = self.config.get("reasoning_headroom_tokens", 0)
+            if type(headroom) is not int or not 0 <= headroom <= 10**6:
+                raise ValueError("reasoning_headroom_tokens must be a bounded integer")
+            return tokens + headroom
         if self.vendor != "google":
             return tokens
         thinking = self.config.get("thinking_budget", tokens)
@@ -118,7 +125,9 @@ class Route:
         if self.vendor in KEY_ENV:
             return HTTPProvider.configured(self.vendor, self.config.get("api", ""),
                                            self.config.get("native_json", self.vendor != "local"),
-                                           self.config.get("effort", ""), self.config.get("thinking_budget"))
+                                           self.config.get("effort", ""),
+                                           self.config.get("reasoning_headroom_tokens") if self.vendor == "cline"
+                                           else self.config.get("thinking_budget"))
         return None
 
 
@@ -303,13 +312,17 @@ def request(req: ModelRequest, cache_dir: Path, ledger_dir: Path, *, evaluation:
     spent = 0
     observed_cost = 0
     usage_known = True
+    served: dict = {"model": "", "effort_applied": None}
     base = {"kind": "model", "call_id": call_id, "purpose": req.purpose, "mission_id": execution.mission_id}
 
     def finish(error: str = "", text: str = "", parsed: dict | None = None, cached: ModelReply | None = None):
         elapsed = int((time.monotonic() - start) * 1000)
         if cached is None:
             usage.latency_ms = elapsed
-        reply = cached or ModelReply(ok=not error, error=error, mode=mode, text=text, parsed=parsed, usage=usage)
+        reply = cached or ModelReply(ok=not error, error=error, mode=mode, text=text, parsed=parsed, usage=usage,
+                                     provider=route.vendor if route else "", requested_model=req.model or usage.model,
+                                     served_model=served["model"], effort=str(route.config.get("effort", "")) if route
+                                     else "", effort_applied=served["effort_applied"])
         api_cost = observed_cost / accounting.NANOS if usage_known else None
         accounting.append(ledger_dir, {**base, "event": "request", "provider": route.vendor if route else None,
                           "model": reply.usage.model, "mode": reply.mode, "ok": reply.ok,
@@ -382,13 +395,17 @@ def request(req: ModelRequest, cache_dir: Path, ledger_dir: Path, *, evaluation:
             if not cli:
                 return finish("model spend cap: configure model prices and a maximum billable input token ceiling")
 
-    deadline = start + req.timeout_s
+    # A slow reasoning route may set a timeout floor (models.yaml min_timeout_s); the caller's timeout otherwise.
+    floor = route.config.get("min_timeout_s", 0)
+    timeout_s = max(req.timeout_s, float(floor)) if isinstance(floor, (int, float)) and 0 <= floor <= 3600         else req.timeout_s
+    deadline = start + timeout_s
     repair = ""
     retries = 0
     for index in range(4):
         if cancel.is_set() or time.monotonic() >= deadline:
             return finish("cancelled" if cancel.is_set() else "model request timed out")
-        attempt_req = req.model_copy(update={"model": route.model, "prompt": _prompt(req, repair)})
+        attempt_req = req.model_copy(update={"model": route.model, "prompt": _prompt(req, repair),
+                                             "timeout_s": timeout_s})
         charge = None
         attempt_start = time.monotonic()
         if not scripted and not cli:
@@ -419,11 +436,15 @@ def request(req: ModelRequest, cache_dir: Path, ledger_dir: Path, *, evaluation:
         if completed:
             usage.tokens_in += completed.input_tokens or 0
             usage.tokens_out += completed.output_tokens or 0
+            served["model"] = completed.served_model or served["model"]
+            served["effort_applied"] = completed.effort_applied
         detail = {field: getattr(completed, field) if completed else None for field in (
             "input_tokens", "output_tokens", "cached_input_tokens", "cache_write_tokens", "reasoning_tokens")}
         accounting.append(ledger_dir, {**base, **detail, "event": "attempt", "provider": route.vendor,
                           "model": route.model, "mode": mode, "attempt": index + 1, "reservation_id": charge,
                           "status": "transport_error" if error else "received", "evaluation_only": cli,
+                          "served_model": completed.served_model if completed else None,
+                          "provider_reported_usd": completed.reported_cost_usd if completed else None,
                           "api_equivalent_usd": None if cost is None else cost / accounting.NANOS,
                           "reserved_usd": worst / accounting.NANOS, "accounted_usd": billed / accounting.NANOS if charge else 0,
                           "latency_ms": int((time.monotonic() - attempt_start) * 1000)})

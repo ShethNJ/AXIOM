@@ -1,0 +1,244 @@
+{
+ "case": "M1-interpret-reliability",
+ "covers": [
+  "objective interpretation",
+  "mathematical optimization (chance-constrained recovery)",
+  "verification (certificate math + authorization)"
+ ],
+ "objective": "Hall 2 has to be energized by day 95. I need at least 90% confidence we make it, and the spend cap is $80,000.",
+ "expected": "complete",
+ "mission_id": "M-c09721c26a18",
+ "route": "cline:minimax/minimax-m2.5",
+ "run_process_cap_usd": 0.14122,
+ "mission_model_budget_usd": 0.12,
+ "reported_status": "done",
+ "reported_state": "completed",
+ "reason": "every goal's completion condition holds",
+ "outcome_correct": true,
+ "live_llm_success": true,
+ "fallbacks": [],
+ "interpretation": {
+  "ok": true,
+  "mode": "live",
+  "error": "",
+  "dropped_terms": [],
+  "contract_status": "validated",
+  "contract_summary": "reach a reliability target",
+  "interpreter": "rules+cline:minimax/minimax-m2.5",
+  "terms": [
+   {
+    "kind": "scope",
+    "text": "",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "entities": [],
+     "halls": []
+    }
+   },
+   {
+    "kind": "budget",
+    "text": "$80,000",
+    "params": {
+     "usd": 80000.0
+    }
+   },
+   {
+    "kind": "reliability",
+    "text": "90%",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "p": 0.9
+    }
+   },
+   {
+    "kind": "deadline",
+    "text": "day 95",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "day": 95,
+     "hard": true
+    }
+   },
+   {
+    "kind": "scope",
+    "text": "Hall 2",
+    "params": {
+     "entities": [
+      "ENERGIZE"
+     ],
+     "halls": []
+    }
+   },
+   {
+    "kind": "budget",
+    "text": "spend cap is $80,000",
+    "params": {
+     "usd": 80000
+    }
+   }
+  ],
+  "goals": [
+   "max_p_on_time"
+  ],
+  "ambiguities": []
+ },
+ "semantic_reading": [],
+ "certificate_verification": [
+  {
+   "passed": true,
+   "checks": {
+    "integrity": [
+     {
+      "name": "hash",
+      "passed": true
+     },
+     {
+      "name": "issued_by_this_mission",
+      "passed": true
+     }
+    ],
+    "authorization": [
+     {
+      "name": "human_signed_approval",
+      "passed": true
+     }
+    ],
+    "math": [
+     {
+      "name": "stn_projection",
+      "passed": true
+     },
+     {
+      "name": "chance_validation",
+      "passed": true
+     }
+    ]
+   }
+  }
+ ],
+ "extra": {},
+ "human_policy_log": [
+  "approved 1 request(s) via the verified human channel"
+ ],
+ "committed_levers": [
+  "L-SWGR-AIR",
+  "L-SWGR-CREW",
+  "L-SD-FAST",
+  "L-XFMR-EXPRESS"
+ ],
+ "modeled_project_spend_usd": 59500.0,
+ "outbox_messages": 0,
+ "infeasibility": {},
+ "model_calls": [
+  {
+   "purpose": "interpret_objective",
+   "served_model": "minimax/minimax-m2.5",
+   "status": "received",
+   "input_tokens": 1123,
+   "cached_input_tokens": 1120,
+   "output_tokens": 4149,
+   "reasoning_tokens": 3990,
+   "provider_reported_usd": 0.0050469,
+   "router_accounted_usd": 0.0106314,
+   "latency_ms": 55436
+  },
+  {
+   "purpose": "interpret_objective",
+   "served_model": "minimax/minimax-m2.5",
+   "status": "received",
+   "input_tokens": 1147,
+   "cached_input_tokens": 1104,
+   "output_tokens": 5134,
+   "reasoning_tokens": 4861,
+   "provider_reported_usd": 0.00623994,
+   "router_accounted_usd": 0.0130098,
+   "latency_ms": 79995
+  }
+ ],
+ "model_requests": [
+  {
+   "purpose": "interpret_objective",
+   "ok": true,
+   "mode": "live",
+   "error": "",
+   "latency_ms": 135831
+  }
+ ],
+ "tokens": {
+  "input": 2270,
+  "cached_input": 2224,
+  "output": 9283,
+  "reasoning": 8851
+ },
+ "provider_reported_usd": 0.01128684,
+ "router_accounted_usd": 0.0236412,
+ "model_latency_ms": 135431,
+ "mission_wall_ms": 141166,
+ "trace": [
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims"
+  },
+  {
+   "phase": "interpret",
+   "actor": "llm",
+   "summary": "contract validated: reach a reliability target (6 terms, 1 goals, 0 open questions; interpreter rules+cline:minimax/minimax-m2.5)"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "capability composition: G1 chance_constrained:chance.min_cost_for_reliability"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "chance constraint P(on time) >= 90%: plan L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS at 59,500 USD, validated lower bound 94.4%"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "rule_override: chose act_reliable (execute); Mandatory rule: execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS comes before any economic choice."
+  },
+  {
+   "phase": "verify",
+   "actor": "deterministic",
+   "summary": "6 checks passed for act_reliable"
+  },
+  {
+   "phase": "request_approval",
+   "actor": "deterministic",
+   "summary": "approval requested (AP-DEC-0-1): execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS for 59,500 USD (modeled); plan f3e0a205ba05; expires day 2"
+  },
+  {
+   "phase": "request_approval",
+   "actor": "human",
+   "summary": "pm@owner.example approved AP-DEC-0-1 (plan f3e0a205ba05) via the api channel"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "rule_override: chose execute:DEC-0-1 (execute); Mandatory rule: execute DEC-0-1 comes before any economic choice."
+  },
+  {
+   "phase": "execute",
+   "actor": "deterministic",
+   "summary": "SIMULATED execution of DEC-0-1: place_order L-SWGR-AIR, place_order L-SWGR-CREW, place_order L-SD-FAST, place_order L-XFMR-EXPRESS (59,500 USD modeled)"
+  },
+  {
+   "phase": "plan",
+   "actor": "deterministic",
+   "summary": "chance constraint P(on time) >= 90%: plan L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS at 59,500 USD, validated lower bound 94.4%"
+  },
+  {
+   "phase": "select",
+   "actor": "deterministic",
+   "summary": "rule_override: chose complete (complete); Mandatory rule: complete mission comes before any economic choice."
+  },
+  {
+   "phase": "monitor",
+   "actor": "deterministic",
+   "summary": "mission complete: every goal's completion condition holds on the results: decision DR-M-c09721c26a18-0-0-fffc3f12 (rule_override); chance constraint P(on time) >= 90% certified: levers L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS committed, validated lower bound 94.4%; certificate c5c3c68fc0f7"
+  }
+ ]
+}

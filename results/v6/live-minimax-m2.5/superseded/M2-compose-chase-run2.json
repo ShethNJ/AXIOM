@@ -1,0 +1,131 @@
+{
+ "case": "M2-compose-chase",
+ "covers": [
+  "objective interpretation",
+  "specialist composition (overdue -> drafts -> approval -> send)"
+ ],
+ "objective": "Please chase up every submittal that's overdue.",
+ "expected": "complete",
+ "mission_id": "M-0af21393963d",
+ "route": "cline:minimax/minimax-m2.5",
+ "run_process_cap_usd": 0.15,
+ "mission_model_budget_usd": 0.12,
+ "reported_status": "needs_clarification",
+ "reported_state": "awaiting_clarification",
+ "reason": "What are the due dates for the submittals (SUB-BMS, SUB-BUSWAY, SUB-FA, SUB-GEN, SUB-LIGHT, SUB-SWGR-CS, SUB-SWGR-SD, SUB-TRAY, SUB-UPS, SUB-XFMR) that determine which ones are overdue?",
+ "outcome_correct": false,
+ "live_llm_success": false,
+ "fallbacks": [],
+ "interpretation": {
+  "ok": true,
+  "mode": "live",
+  "error": "",
+  "dropped_terms": [],
+  "contract_status": "needs_clarification",
+  "contract_summary": "chase overdue items",
+  "interpreter": "rules+cline:minimax/minimax-m2.5",
+  "terms": [
+   {
+    "kind": "scope",
+    "text": "",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "entities": [],
+     "halls": []
+    }
+   },
+   {
+    "kind": "deadline",
+    "text": "",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "day": 95,
+     "hard": true
+    }
+   },
+   {
+    "kind": "scope",
+    "text": "submittal",
+    "params": {
+     "entities": [
+      "SUB-BMS",
+      "SUB-BUSWAY",
+      "SUB-FA",
+      "SUB-GEN",
+      "SUB-LIGHT",
+      "SUB-SWGR-CS",
+      "SUB-SWGR-SD",
+      "SUB-TRAY",
+      "SUB-UPS",
+      "SUB-XFMR"
+     ]
+    }
+   }
+  ],
+  "goals": [
+   "chase"
+  ],
+  "ambiguities": [
+   {
+    "id": "L-amb_deadlines",
+    "question": "What are the due dates for the submittals (SUB-BMS, SUB-BUSWAY, SUB-FA, SUB-GEN, SUB-LIGHT, SUB-SWGR-CS, SUB-SWGR-SD, SUB-TRAY, SUB-UPS, SUB-XFMR) that determine which ones are overdue?",
+    "resolution": null
+   }
+  ]
+ },
+ "semantic_reading": [],
+ "certificate_verification": [],
+ "extra": {},
+ "human_policy_log": [
+  "open clarification not covered by the fixed policy: L-amb_deadlines: What are the due dates for the submittals (SUB-BMS, SUB-BUSWAY, SUB-FA, SUB-GEN, SUB-LIGHT, SUB-SWGR-CS, SUB-SWGR-SD, SUB-TRAY, SUB-UPS, SUB-XFMR) that determine which ones are overdue?"
+ ],
+ "committed_levers": [],
+ "modeled_project_spend_usd": 0.0,
+ "outbox_messages": 0,
+ "infeasibility": {},
+ "model_calls": [
+  {
+   "purpose": "interpret_objective",
+   "served_model": "minimax/minimax-m2.5",
+   "status": "received",
+   "input_tokens": 1099,
+   "cached_input_tokens": 880,
+   "output_tokens": 1481,
+   "reasoning_tokens": 1190,
+   "provider_reported_usd": 0.0018957,
+   "router_accounted_usd": 0.0042138,
+   "latency_ms": 19998
+  }
+ ],
+ "model_requests": [
+  {
+   "purpose": "interpret_objective",
+   "ok": true,
+   "mode": "live",
+   "error": "",
+   "latency_ms": 20581
+  }
+ ],
+ "tokens": {
+  "input": 1099,
+  "cached_input": 880,
+  "output": 1481,
+  "reasoning": 1190
+ },
+ "provider_reported_usd": 0.0018957,
+ "router_accounted_usd": 0.0042138,
+ "model_latency_ms": 19998,
+ "mission_wall_ms": 21246,
+ "trace": [
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims"
+  },
+  {
+   "phase": "interpret",
+   "actor": "llm",
+   "summary": "contract needs_clarification: chase overdue items (3 terms, 1 goals, 1 open questions; interpreter rules+cline:minimax/minimax-m2.5)"
+  }
+ ]
+}

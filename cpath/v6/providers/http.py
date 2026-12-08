@@ -14,7 +14,19 @@ from cpath.v6.interfaces import ModelRequest
 from cpath.v6.providers import Completion, ProviderError
 
 KEY_ENV = {"anthropic": ("ANTHROPIC_API_KEY",), "openai": ("OPENAI_API_KEY",),
-           "google": ("GEMINI_API_KEY", "GOOGLE_API_KEY"), "local": ("CPATH_LOCAL_API_KEY",)}
+           "google": ("GEMINI_API_KEY", "GOOGLE_API_KEY"), "local": ("CPATH_LOCAL_API_KEY",),
+           "cline": ("CLINE_API_KEY",)}
+ANTHROPIC_URL = "https://api.anthropic.com"
+CLINE_URL = "https://api.cline.bot/api/v1"  # OpenAI-compatible Chat Completions (docs.cline.bot/api, 2026-12-08)
+
+
+def _https_base(env: str, default: str) -> str:
+    """A configured endpoint override: https only, no credentials, query or fragment in the URL."""
+    url = (os.environ.get(env) or default).rstrip("/")
+    parts = urlsplit(url)
+    if parts.scheme != "https" or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment:
+        raise ProviderError(f"{env} must be an https URL without credentials")
+    return url
 
 
 class _DirectOnly(HTTPRedirectHandler):
@@ -40,7 +52,17 @@ def _post(url: str, headers: dict, body: dict, timeout: float, cancel: Event) ->
                 chunks.append(chunk)
             raise ProviderError("cancelled", may_charge=True)
     except HTTPError as exc:
-        exc.close()
+        try:
+            detail = json.loads(exc.read(4096) or b"{}")
+        except (ValueError, OSError):
+            detail = {}
+        finally:
+            exc.close()
+        if isinstance(detail, dict) and detail.get("error") == "empty response content":
+            # Cline: the model produced no answer (e.g. reasoning used the whole output limit). Repeating the same
+            # request reproduces it, so it is not retried; tokens may have been generated, so it may charge.
+            raise ProviderError("provider returned empty content (output limit may be exhausted by reasoning)",
+                                may_charge=True) from None
         raise _status_error(exc.code) from None
     except (URLError, TimeoutError, ConnectionError):
         raise ProviderError("provider transport error", retryable=True, may_charge=True) from None
@@ -149,6 +171,8 @@ class HTTPProvider:
                 return self._anthropic(req, cancel)
             if self.vendor == "google":
                 return self._gemini(req, cancel)
+            if self.vendor == "cline":
+                return self._cline(req, cancel)
             return self._openai(req, cancel)
         except ProviderError:
             raise
@@ -171,16 +195,17 @@ class HTTPProvider:
             body["output_config"] = {"format": {"type": "json_schema", "schema": req.json_schema}}
         if self.effort:
             body.setdefault("output_config", {})["effort"] = self.effort
+        base = _https_base("ANTHROPIC_BASE_URL", ANTHROPIC_URL)
         try:
             from anthropic import Anthropic
         except ImportError:
-            stream = _events("https://api.anthropic.com/v1/messages", {"x-api-key": self.key,
+            stream = _events(f"{base}/v1/messages", {"x-api-key": self.key,
                              "anthropic-version": "2023-06-01"}, body, req.timeout_s, cancel)
             with closing(stream) as events:
                 r = _anthropic_message(events)
         else:
             with Anthropic(api_key=self.key, timeout=req.timeout_s, max_retries=0,
-                           base_url="https://api.anthropic.com") as client:
+                           base_url=base) as client:
                 with client.messages.stream(**body) as stream:
                     for _ in stream:
                         if cancel.is_set():
@@ -191,7 +216,52 @@ class HTTPProvider:
         text = "".join(b.get("text", "") for b in r["content"] if b.get("type") == "text")
         tin = u.get("input_tokens")
         return Completion(text, None if tin is None else tin + read + write, u.get("output_tokens"), read, write,
-                          ok=r.get("stop_reason") in {"end_turn", "stop_sequence"})
+                          ok=r.get("stop_reason") in {"end_turn", "stop_sequence"},
+                          served_model=str(r.get("model") or ""), effort_applied=bool(self.effort))
+
+    def _cline(self, req: ModelRequest, cancel: Event) -> Completion:
+        """Cline API: OpenAI-compatible Chat Completions with a Bearer key and `provider/model` ids. Its documented
+        request schema has no reasoning-effort field, so effort is NOT sent unless CPATH_CLINE_EFFORT_PARAM=reasoning
+        (OpenRouter-style `reasoning: {effort}`), and the reply records whether it was sent.
+
+        Requests are non-streaming: Cline's `stream` defaults to true, so `stream: false` is sent explicitly together
+        with `X-Response-Format: openai`, which returns the standard top-level OpenAI shape (docs.cline.bot/api/
+        chat-completions, checked 2026-12-08). A legacy `{success, data}` envelope is unwrapped; an error body is a
+        refusal, never an empty success."""
+        base = _https_base("CPATH_CLINE_BASE_URL", CLINE_URL)
+        # Reasoning headroom (route config reasoning_headroom_tokens, carried in thinking_budget): reasoning tokens
+        # count toward max_tokens, so without it a reasoning model can spend the whole limit before answering.
+        body: dict = {"model": req.model, "messages": [{"role": "user", "content": req.prompt}],
+                      "max_tokens": req.max_tokens + (self.thinking_budget or 0), "stream": False}
+        if req.temperature is not None:
+            body["temperature"] = req.temperature
+        sent_effort = bool(self.effort) and os.environ.get("CPATH_CLINE_EFFORT_PARAM") == "reasoning"
+        if sent_effort:
+            body["reasoning"] = {"effort": self.effort}
+        if self.native_json and req.json_schema is not None:
+            body["response_format"] = {"type": "json_schema",
+                                       "json_schema": {"name": "cpath_output", "schema": req.json_schema}}
+        if cancel.is_set():
+            raise ProviderError("cancelled")
+        r = _post(f"{base}/chat/completions", {"Authorization": f"Bearer {self.key}", "X-Title": "Axiom",
+                                               "X-Response-Format": "openai"}, body, req.timeout_s, cancel)
+        if isinstance(r, dict) and "choices" not in r and isinstance(r.get("data"), dict):
+            if r.get("success") is False:
+                raise ProviderError("provider reported failure", may_charge=True)
+            r = r["data"]  # legacy envelope (header ignored)
+        if not isinstance(r, dict) or not isinstance(r.get("choices"), list) or r.get("error"):
+            raise ProviderError("invalid provider response", may_charge=True)
+        u = r.get("usage") or {}
+        choice = (r.get("choices") or [{}])[0]
+        msg = choice.get("message") or {}
+        cost = u.get("cost")
+        return Completion(msg.get("content") or "", u.get("prompt_tokens"), u.get("completion_tokens"),
+                          (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0,
+                          reasoning_tokens=(u.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0,
+                          ok=choice.get("finish_reason") == "stop" and not msg.get("refusal"),
+                          served_model=str(r.get("model") or ""),
+                          reported_cost_usd=float(cost) if isinstance(cost, (int, float)) else None,
+                          effort_applied=sent_effort)
 
     def _openai(self, req: ModelRequest, cancel: Event) -> Completion:
         base = self.local_url or "https://api.openai.com/v1"

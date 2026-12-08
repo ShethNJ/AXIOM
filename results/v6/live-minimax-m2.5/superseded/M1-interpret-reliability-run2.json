@@ -1,0 +1,139 @@
+{
+ "case": "M1-interpret-reliability",
+ "covers": [
+  "objective interpretation",
+  "mathematical optimization (chance-constrained recovery)",
+  "verification (certificate math + authorization)"
+ ],
+ "objective": "Hall 2 has to be energized by day 95. I need at least 90% confidence we make it, and the spend cap is $80,000.",
+ "expected": "complete",
+ "mission_id": "M-a1e08b9a690d",
+ "route": "cline:minimax/minimax-m2.5",
+ "run_process_cap_usd": 0.15,
+ "mission_model_budget_usd": 0.12,
+ "reported_status": "needs_clarification",
+ "reported_state": "awaiting_clarification",
+ "reason": "Does the $80,000 spend cap apply to all costs associated with the Hall\u202f2 energization milestone (including equipment, labor, and subcontractors), or only to a specific subset of costs?",
+ "outcome_correct": false,
+ "live_llm_success": false,
+ "fallbacks": [],
+ "interpretation": {
+  "ok": true,
+  "mode": "live",
+  "error": "",
+  "dropped_terms": [],
+  "contract_status": "needs_clarification",
+  "contract_summary": "reach a reliability target",
+  "interpreter": "rules+cline:minimax/minimax-m2.5",
+  "terms": [
+   {
+    "kind": "scope",
+    "text": "",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "entities": [],
+     "halls": []
+    }
+   },
+   {
+    "kind": "budget",
+    "text": "$80,000",
+    "params": {
+     "usd": 80000.0
+    }
+   },
+   {
+    "kind": "reliability",
+    "text": "90%",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "p": 0.9
+    }
+   },
+   {
+    "kind": "deadline",
+    "text": "day 95",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "day": 95,
+     "hard": true
+    }
+   },
+   {
+    "kind": "scope",
+    "text": "Hall 2",
+    "params": {
+     "entities": [
+      "ENERGIZE"
+     ],
+     "halls": []
+    }
+   }
+  ],
+  "goals": [
+   "max_p_on_time"
+  ],
+  "ambiguities": [
+   {
+    "id": "L-ambig-1",
+    "question": "Does the $80,000 spend cap apply to all costs associated with the Hall\u202f2 energization milestone (including equipment, labor, and subcontractors), or only to a specific subset of costs?",
+    "resolution": null
+   }
+  ]
+ },
+ "semantic_reading": [],
+ "certificate_verification": [],
+ "extra": {},
+ "human_policy_log": [
+  "open clarification not covered by the fixed policy: L-ambig-1: Does the $80,000 spend cap apply to all costs associated with the Hall\u202f2 energization milestone (including equipment, labor, and subcontractors), or only to a specific subset of costs?"
+ ],
+ "committed_levers": [],
+ "modeled_project_spend_usd": 0.0,
+ "outbox_messages": 0,
+ "infeasibility": {},
+ "model_calls": [
+  {
+   "purpose": "interpret_objective",
+   "served_model": "minimax/minimax-m2.5",
+   "status": "received",
+   "input_tokens": 1123,
+   "cached_input_tokens": 208,
+   "output_tokens": 6546,
+   "reasoning_tokens": 6229,
+   "provider_reported_usd": 0.00814218,
+   "router_accounted_usd": 0.0163842,
+   "latency_ms": 89921
+  }
+ ],
+ "model_requests": [
+  {
+   "purpose": "interpret_objective",
+   "ok": true,
+   "mode": "live",
+   "error": "",
+   "latency_ms": 90392
+  }
+ ],
+ "tokens": {
+  "input": 1123,
+  "cached_input": 208,
+  "output": 6546,
+  "reasoning": 6229
+ },
+ "provider_reported_usd": 0.00814218,
+ "router_accounted_usd": 0.0163842,
+ "model_latency_ms": 89921,
+ "mission_wall_ms": 91030,
+ "trace": [
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims"
+  },
+  {
+   "phase": "interpret",
+   "actor": "llm",
+   "summary": "contract needs_clarification: reach a reliability target (5 terms, 1 goals, 1 open questions; interpreter rules+cline:minimax/minimax-m2.5)"
+  }
+ ]
+}

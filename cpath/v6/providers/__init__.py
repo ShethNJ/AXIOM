@@ -26,6 +26,9 @@ class Completion:
     cache_write_tokens: int = 0
     reasoning_tokens: int = 0
     ok: bool = True
+    served_model: str = ""  # model id the provider reported serving (may differ from the requested id)
+    reported_cost_usd: float | None = None  # provider-reported charge, when the API returns one (e.g. Cline)
+    effort_applied: bool | None = None  # whether a reasoning-effort setting was actually sent
 
 
 class Provider(Protocol):

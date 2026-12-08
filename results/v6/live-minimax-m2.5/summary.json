@@ -1,0 +1,511 @@
+{
+ "label": "live integration test (dev: the five objectives were also used to find and fix the defects listed in README.md; not a benchmark split)",
+ "date": "2026-12-08",
+ "provider": "Cline API (https://api.cline.bot/api/v1/chat/completions)",
+ "requested_model": "minimax/minimax-m2.5",
+ "route": "cline:minimax/minimax-m2.5",
+ "request_shape": {
+  "stream": false,
+  "X-Response-Format": "openai",
+  "reasoning_effort_sent": false
+ },
+ "authorized_cap_usd": 0.5,
+ "spend": {
+  "provider_reported_usd_total": 0.11013,
+  "router_accounted_upper_bound_usd": 0.40629,
+  "attempts_through_router": 27,
+  "direct_diagnostic_calls": 2,
+  "attempts_without_provider_cost": 3,
+  "note": "Provider-reported cost is Cline's usage.cost per reply. Three attempts returned no usage (two HTTP 500 'empty response content', one transport error); their actual charge is unknown and is bounded by the router's worst-case reservation, included in the upper bound."
+ },
+ "final_run": [
+  {
+   "case": "M1-interpret-reliability",
+   "covers": [
+    "objective interpretation",
+    "mathematical optimization (chance-constrained recovery)",
+    "verification (certificate math + authorization)"
+   ],
+   "objective": "Hall 2 has to be energized by day 95. I need at least 90% confidence we make it, and the spend cap is $80,000.",
+   "expected": "complete",
+   "reported_status": "done",
+   "reported_state": "completed",
+   "outcome_correct": true,
+   "live_llm_success": true,
+   "fallbacks": [],
+   "tokens": {
+    "input": 2270,
+    "cached_input": 2224,
+    "output": 9283,
+    "reasoning": 8851
+   },
+   "provider_reported_usd": 0.01128684,
+   "router_accounted_usd": 0.0236412,
+   "model_latency_ms": 135431,
+   "mission_wall_ms": 141166,
+   "served_models": [
+    "minimax/minimax-m2.5"
+   ],
+   "model_calls": 1,
+   "attempts": 2
+  },
+  {
+   "case": "M2-compose-chase",
+   "covers": [
+    "objective interpretation",
+    "specialist composition (overdue -> drafts -> approval -> send)"
+   ],
+   "objective": "Please chase up every submittal that's overdue.",
+   "expected": "complete",
+   "reported_status": "done",
+   "reported_state": "completed",
+   "outcome_correct": true,
+   "live_llm_success": true,
+   "fallbacks": [],
+   "tokens": {
+    "input": 1099,
+    "cached_input": 1088,
+    "output": 3806,
+    "reasoning": 3637
+   },
+   "provider_reported_usd": 0.00463578,
+   "router_accounted_usd": 0.0097938,
+   "model_latency_ms": 50112,
+   "mission_wall_ms": 54498,
+   "served_models": [
+    "minimax/minimax-m2.5"
+   ],
+   "model_calls": 1,
+   "attempts": 1
+  },
+  {
+   "case": "M3-infeasible-99",
+   "covers": [
+    "objective interpretation",
+    "mathematical optimization (infeasibility + minimal relaxation)"
+   ],
+   "objective": "Hall 2 energization by day 95 at 99% certainty; we can spend up to $80k.",
+   "expected": "infeasible",
+   "reported_status": "infeasible",
+   "reported_state": "infeasible",
+   "outcome_correct": true,
+   "live_llm_success": true,
+   "fallbacks": [],
+   "tokens": {
+    "input": 1113,
+    "cached_input": 880,
+    "output": 3204,
+    "reasoning": 2966
+   },
+   "provider_reported_usd": 0.0039675,
+   "router_accounted_usd": 0.0083574,
+   "model_latency_ms": 42324,
+   "mission_wall_ms": 49330,
+   "served_models": [
+    "minimax/minimax-m2.5"
+   ],
+   "model_calls": 1,
+   "attempts": 1
+  },
+  {
+   "case": "M4-document-replan",
+   "covers": [
+    "objective interpretation",
+    "document interpretation (model reading of a messy email)",
+    "replanning (supplier delay invalidates the approval)",
+    "verification"
+   ],
+   "objective": "Recover Hall 2 energization by day 95 at minimum expected cost; delay costs $50,000 per day; budget $80,000.",
+   "expected": "complete",
+   "reported_status": "done",
+   "reported_state": "completed",
+   "outcome_correct": true,
+   "live_llm_success": true,
+   "fallbacks": [],
+   "tokens": {
+    "input": 3981,
+    "cached_input": 3232,
+    "output": 8950,
+    "reasoning": 7505
+   },
+   "provider_reported_usd": 0.01115862,
+   "router_accounted_usd": 0.0238686,
+   "model_latency_ms": 133019,
+   "mission_wall_ms": 138685,
+   "served_models": [
+    "minimax/minimax-m2.5"
+   ],
+   "model_calls": 3,
+   "attempts": 4
+  },
+  {
+   "case": "M5-diagnose",
+   "covers": [
+    "objective interpretation",
+    "specialist composition (evidence + diagnosis in parallel)"
+   ],
+   "objective": "Which late submittals are threatening Hall 2 energization, and how bad is it?",
+   "expected": "complete",
+   "reported_status": "done",
+   "reported_state": "completed",
+   "outcome_correct": true,
+   "live_llm_success": true,
+   "fallbacks": [],
+   "tokens": {
+    "input": 1108,
+    "cached_input": 1104,
+    "output": 6582,
+    "reasoning": 6276
+   },
+   "provider_reported_usd": 0.00796584,
+   "router_accounted_usd": 0.0164616,
+   "model_latency_ms": 104098,
+   "mission_wall_ms": 108614,
+   "served_models": [
+    "minimax/minimax-m2.5"
+   ],
+   "model_calls": 1,
+   "attempts": 1
+  }
+ ],
+ "final_live_successes": 5,
+ "final_outcome_correct": 5,
+ "all_attempts": [
+  {
+   "purpose": "smoke",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 100,
+   "cached_input_tokens": 16,
+   "output_tokens": 285,
+   "reasoning_tokens": 276,
+   "provider_reported_usd": 0.00036816,
+   "accounted_usd": 0.000744,
+   "latency_ms": 5693
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "transport_error",
+   "served_model": null,
+   "input_tokens": null,
+   "cached_input_tokens": null,
+   "output_tokens": null,
+   "reasoning_tokens": null,
+   "provider_reported_usd": null,
+   "accounted_usd": 0.0409152,
+   "latency_ms": 42926
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "transport_error",
+   "served_model": null,
+   "input_tokens": null,
+   "cached_input_tokens": null,
+   "output_tokens": null,
+   "reasoning_tokens": null,
+   "provider_reported_usd": null,
+   "accounted_usd": 0.0409152,
+   "latency_ms": 32708
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1012,
+   "cached_input_tokens": 32,
+   "output_tokens": 3162,
+   "reasoning_tokens": 2885,
+   "provider_reported_usd": 0.00409032,
+   "accounted_usd": 0.008196,
+   "latency_ms": 61596
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 988,
+   "cached_input_tokens": 768,
+   "output_tokens": 3217,
+   "reasoning_tokens": 2940,
+   "provider_reported_usd": 0.00397248,
+   "accounted_usd": 0.0083136,
+   "latency_ms": 57130
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1002,
+   "cached_input_tokens": 768,
+   "output_tokens": 4565,
+   "reasoning_tokens": 4191,
+   "provider_reported_usd": 0.00559428,
+   "accounted_usd": 0.0115572,
+   "latency_ms": 74259
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 997,
+   "cached_input_tokens": 768,
+   "output_tokens": 6499,
+   "reasoning_tokens": 6275,
+   "provider_reported_usd": 0.00791358,
+   "accounted_usd": 0.0161958,
+   "latency_ms": 104330
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1123,
+   "cached_input_tokens": 208,
+   "output_tokens": 6546,
+   "reasoning_tokens": 6229,
+   "provider_reported_usd": 0.00814218,
+   "accounted_usd": 0.0163842,
+   "latency_ms": 89921
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1099,
+   "cached_input_tokens": 880,
+   "output_tokens": 1481,
+   "reasoning_tokens": 1190,
+   "provider_reported_usd": 0.0018957,
+   "accounted_usd": 0.0042138,
+   "latency_ms": 19998
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1113,
+   "cached_input_tokens": 208,
+   "output_tokens": 4734,
+   "reasoning_tokens": 4463,
+   "provider_reported_usd": 0.00596478,
+   "accounted_usd": 0.0120294,
+   "latency_ms": 60608
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1119,
+   "cached_input_tokens": 880,
+   "output_tokens": 3819,
+   "reasoning_tokens": 3480,
+   "provider_reported_usd": 0.0047073,
+   "accounted_usd": 0.009837,
+   "latency_ms": 60124
+  },
+  {
+   "purpose": "extract_claims",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 953,
+   "cached_input_tokens": 16,
+   "output_tokens": 2084,
+   "reasoning_tokens": 1071,
+   "provider_reported_usd": 0.00278286,
+   "accounted_usd": 0.0055734,
+   "latency_ms": 31887
+  },
+  {
+   "purpose": "extract_claims",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 766,
+   "cached_input_tokens": 16,
+   "output_tokens": 569,
+   "reasoning_tokens": 440,
+   "provider_reported_usd": 0.00090876,
+   "accounted_usd": 0.0018252,
+   "latency_ms": 8931
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1108,
+   "cached_input_tokens": 880,
+   "output_tokens": 5386,
+   "reasoning_tokens": 5191,
+   "provider_reported_usd": 0.0065844,
+   "accounted_usd": 0.0135912,
+   "latency_ms": 81935
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "transport_error",
+   "served_model": null,
+   "input_tokens": null,
+   "cached_input_tokens": null,
+   "output_tokens": null,
+   "reasoning_tokens": null,
+   "provider_reported_usd": null,
+   "accounted_usd": 0.060576,
+   "latency_ms": 49403
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1099,
+   "cached_input_tokens": 1088,
+   "output_tokens": 3806,
+   "reasoning_tokens": 3637,
+   "provider_reported_usd": 0.00463578,
+   "accounted_usd": 0.0097938,
+   "latency_ms": 50112
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1113,
+   "cached_input_tokens": 880,
+   "output_tokens": 3204,
+   "reasoning_tokens": 2966,
+   "provider_reported_usd": 0.0039675,
+   "accounted_usd": 0.0083574,
+   "latency_ms": 42324
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1119,
+   "cached_input_tokens": 880,
+   "output_tokens": 8489,
+   "reasoning_tokens": 8229,
+   "provider_reported_usd": 0.0103113,
+   "accounted_usd": 0.021045,
+   "latency_ms": 112831
+  },
+  {
+   "purpose": "extract_claims",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 953,
+   "cached_input_tokens": 944,
+   "output_tokens": 1407,
+   "reasoning_tokens": 623,
+   "provider_reported_usd": 0.00174774,
+   "accounted_usd": 0.0039486,
+   "latency_ms": 17829
+  },
+  {
+   "purpose": "extract_claims",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 766,
+   "cached_input_tokens": 752,
+   "output_tokens": 708,
+   "reasoning_tokens": 582,
+   "provider_reported_usd": 0.00089892,
+   "accounted_usd": 0.0021588,
+   "latency_ms": 10469
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1108,
+   "cached_input_tokens": 1104,
+   "output_tokens": 6582,
+   "reasoning_tokens": 6276,
+   "provider_reported_usd": 0.00796584,
+   "accounted_usd": 0.0164616,
+   "latency_ms": 104098
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1123,
+   "cached_input_tokens": 1120,
+   "output_tokens": 4149,
+   "reasoning_tokens": 3990,
+   "provider_reported_usd": 0.0050469,
+   "accounted_usd": 0.0106314,
+   "latency_ms": 55436
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1147,
+   "cached_input_tokens": 1104,
+   "output_tokens": 5134,
+   "reasoning_tokens": 4861,
+   "provider_reported_usd": 0.00623994,
+   "accounted_usd": 0.0130098,
+   "latency_ms": 79995
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1119,
+   "cached_input_tokens": 1104,
+   "output_tokens": 881,
+   "reasoning_tokens": 664,
+   "provider_reported_usd": 0.00112794,
+   "accounted_usd": 0.0027858,
+   "latency_ms": 15113
+  },
+  {
+   "purpose": "interpret_objective",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 1143,
+   "cached_input_tokens": 1104,
+   "output_tokens": 5937,
+   "reasoning_tokens": 5742,
+   "provider_reported_usd": 0.00720234,
+   "accounted_usd": 0.0149346,
+   "latency_ms": 85745
+  },
+  {
+   "purpose": "extract_claims",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 953,
+   "cached_input_tokens": 944,
+   "output_tokens": 1448,
+   "reasoning_tokens": 543,
+   "provider_reported_usd": 0.00179694,
+   "accounted_usd": 0.004047,
+   "latency_ms": 21378
+  },
+  {
+   "purpose": "extract_claims",
+   "status": "received",
+   "served_model": "minimax/minimax-m2.5",
+   "input_tokens": 766,
+   "cached_input_tokens": 80,
+   "output_tokens": 684,
+   "reasoning_tokens": 556,
+   "provider_reported_usd": 0.0010314,
+   "accounted_usd": 0.0021012,
+   "latency_ms": 10783
+  }
+ ],
+ "direct_diagnostic_calls": [
+  {
+   "what": "diag interpret direct",
+   "charged_usd": 0.0409152,
+   "provider_reported_usd": null
+  },
+  {
+   "what": "diag interpret direct",
+   "charged_usd": 0.00523248,
+   "provider_reported_usd": 0.00523248
+  }
+ ]
+}

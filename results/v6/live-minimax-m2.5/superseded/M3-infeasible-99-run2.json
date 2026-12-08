@@ -1,0 +1,162 @@
+{
+ "case": "M3-infeasible-99",
+ "covers": [
+  "objective interpretation",
+  "mathematical optimization (infeasibility + minimal relaxation)"
+ ],
+ "objective": "Hall 2 energization by day 95 at 99% certainty; we can spend up to $80k.",
+ "expected": "infeasible",
+ "mission_id": "M-d1edf694dd7c",
+ "route": "cline:minimax/minimax-m2.5",
+ "run_process_cap_usd": 0.15,
+ "mission_model_budget_usd": 0.12,
+ "reported_status": "needs_human",
+ "reported_state": "blocked",
+ "reason": "internal error: KeyError: 'Achieve ENERGIZE-H2 by day 95 with reliability \u22650.99 and cost \u2264 $80,000.'",
+ "outcome_correct": false,
+ "live_llm_success": false,
+ "fallbacks": [],
+ "interpretation": {
+  "ok": true,
+  "mode": "live",
+  "error": "",
+  "dropped_terms": [],
+  "contract_status": "validated",
+  "contract_summary": "supported objective: max_p_on_time",
+  "interpreter": "rules+cline:minimax/minimax-m2.5",
+  "terms": [
+   {
+    "kind": "scope",
+    "text": "Hall 2 energization",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "entities": [],
+     "halls": []
+    }
+   },
+   {
+    "kind": "budget",
+    "text": "$80k",
+    "params": {
+     "usd": 80000.0
+    }
+   },
+   {
+    "kind": "deadline",
+    "text": "day 95",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "day": 95,
+     "hard": true
+    }
+   },
+   {
+    "kind": "scope",
+    "text": "Hall 2 energization",
+    "params": {
+     "entities": [
+      "ENERGIZE"
+     ],
+     "halls": []
+    }
+   },
+   {
+    "kind": "reliability",
+    "text": "99% certainty",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "p": 0.99
+    }
+   },
+   {
+    "kind": "delay_cost",
+    "text": "",
+    "params": {
+     "milestone": "ENERGIZE-H2",
+     "usd_per_day": 50000.0
+    }
+   }
+  ],
+  "goals": [
+   "max_p_on_time",
+   "Achieve ENERGIZE-H2 by day 95 with reliability \u22650.99 and cost \u2264 $80,000."
+  ],
+  "ambiguities": [
+   {
+    "id": "A-delay-cost",
+    "question": "The project documents state 20,000 USD per day only conditionally (\"If Hall 2 energization is late, the Contractor shall pay the Owner liquidated damages of $20,000 per calendar day of delay beyond the Hall 2 Required Date.\"). What does one day of delay cost (USD per day)?",
+    "resolution": "50000"
+   }
+  ]
+ },
+ "semantic_reading": [],
+ "certificate_verification": [],
+ "extra": {},
+ "human_policy_log": [
+  "answered A-delay-cost (fixed policy)"
+ ],
+ "committed_levers": [],
+ "modeled_project_spend_usd": 0.0,
+ "outbox_messages": 0,
+ "infeasibility": {},
+ "model_calls": [
+  {
+   "purpose": "interpret_objective",
+   "served_model": "minimax/minimax-m2.5",
+   "status": "received",
+   "input_tokens": 1113,
+   "cached_input_tokens": 208,
+   "output_tokens": 4734,
+   "reasoning_tokens": 4463,
+   "provider_reported_usd": 0.00596478,
+   "router_accounted_usd": 0.0120294,
+   "latency_ms": 60608
+  }
+ ],
+ "model_requests": [
+  {
+   "purpose": "interpret_objective",
+   "ok": true,
+   "mode": "live",
+   "error": "",
+   "latency_ms": 61127
+  }
+ ],
+ "tokens": {
+  "input": 1113,
+  "cached_input": 208,
+  "output": 4734,
+  "reasoning": 4463
+ },
+ "provider_reported_usd": 0.00596478,
+ "router_accounted_usd": 0.0120294,
+ "model_latency_ms": 60608,
+ "mission_wall_ms": 64729,
+ "trace": [
+  {
+   "phase": "observe",
+   "actor": "environment",
+   "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims"
+  },
+  {
+   "phase": "interpret",
+   "actor": "llm",
+   "summary": "contract needs_clarification: supported objective: max_p_on_time (6 terms, 2 goals, 1 open questions; interpreter rules+cline:minimax/minimax-m2.5)"
+  },
+  {
+   "phase": "interpret",
+   "actor": "human",
+   "summary": "pm@owner.example answered A-delay-cost: 50000"
+  },
+  {
+   "phase": "interpret",
+   "actor": "deterministic",
+   "summary": "contract re-validated: validated"
+  },
+  {
+   "phase": "monitor",
+   "actor": "deterministic",
+   "summary": "step failed: KeyError: 'Achieve ENERGIZE-H2 by day 95 with reliability \u22650.99 and cost \u2264 $80,000.'"
+  }
+ ]
+}
