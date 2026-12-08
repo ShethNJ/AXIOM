@@ -21,6 +21,9 @@ from cpath.v6.interfaces import (Ambiguity, ContractTerm, Goal, GoalContract, Mo
 
 Requester = Callable[[ModelRequest], ModelReply]
 
+GOAL_OBJECTIVES = ("min_expected_loss", "min_cost", "max_p_on_time", "diagnose_only", "chase", "select_quote",
+                   "coordinate_windows", "monitor", "open")
+
 CONTRACT_JSON_SCHEMA = {
     "type": "object",
     "required": ["summary", "goals", "terms"],
@@ -64,16 +67,21 @@ def build_prompt(objective: str, state: ProjectState) -> str:
         "usd_per_day}, authority{approval_above_usd}, scope{milestone|entities}, preference{...}; goal objectives: "
         "min_expected_loss, min_cost, max_p_on_time, diagnose_only, chase, select_quote, coordinate_windows, monitor, "
         "open.\n"
+        "Units: `milestone` is a milestone `id` from PROJECT CONTEXT (not its name); `day` is an integer project day; "
+        "money is in whole US dollars ($80k is 80000); reliability `p` is a probability between 0 and 1 (90% is "
+        "0.9). Ask an ambiguity only for consequential information that neither the objective nor the project data "
+        "provides: facts the project data determines (due dates, which items are overdue, durations, recorded costs) "
+        "are computed by the system, not asked.\n"
         f"PROJECT CONTEXT: {json.dumps(ctx, sort_keys=True)}\n"
         f"OBJECTIVE: {json.dumps(objective)}\n")
 
 
 def default_requester() -> Optional[Requester]:
-    from cpath import llm
+    """The runtime model requester: the accounted router (routing, caps, ledger) with the configured reasoning
+    effort (CPATH_RUNTIME_EFFORT, default medium). See cpath.v6.runtime_model."""
+    from cpath.v6 import runtime_model
 
-    if hasattr(llm, "request"):
-        return llm.request  # worker D's router (routing, accounting, caps)
-    return None
+    return runtime_model.request
 
 
 def _to_contract(parsed: dict, objective: str, model: str, usage: list[ModelUsage]) -> GoalContract:
@@ -144,6 +152,11 @@ def llm_interpret(objective: str, state: ProjectState, model: str, budget_usd: f
                                                                    if i.term_id == t.id]}
                        for t in contract.terms if t.id in bad]
     contract = contract.model_copy(update={"terms": [t for t in contract.terms if t.id not in bad]})
+    # goals: only supported objectives (a model may put free text in `objective`); others are dropped and recorded
+    keep = [g for g in contract.goals if g.objective in GOAL_OBJECTIVES]
+    info["dropped_goals"] = [{"goal": g.model_dump(mode="json"), "why": f"unsupported objective {g.objective!r}"}
+                             for g in contract.goals if g.objective not in GOAL_OBJECTIVES]
+    contract = contract.model_copy(update={"goals": keep})
     info["ok"] = True
     return contract, info
 
@@ -163,4 +176,8 @@ def interpret(objective: str, state: ProjectState, world: Any = None, model: str
             ValidationIssue(stage="semantic", severity="warning",
                             message=f"LLM term dropped: {d['term'].get('kind')} {d['term'].get('text')!r} "
                                     f"({'; '.join(d['why'])})") for d in info["dropped"]]})
+    if info.get("dropped_goals"):
+        out = out.model_copy(update={"validation": out.validation + [
+            ValidationIssue(stage="semantic", severity="warning", message=f"LLM goal dropped: {d['why']}")
+            for d in info["dropped_goals"]]})
     return out, info

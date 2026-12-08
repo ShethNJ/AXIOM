@@ -29,6 +29,7 @@ import re
 from typing import Any, Optional
 
 from cpath.schemas import SourceRef, Verdict
+from cpath.v6 import policy
 from cpath.v6.interfaces import ActionCertificate, canonical_hash
 
 TURNS_SAFETY = 14  # of the 16 turns a day, leave room for replays
@@ -175,10 +176,11 @@ def early_decision(st: dict) -> list[dict]:
         fee = float(res["cost_usd"])
         headroom = float(st["authority"]["spend_limit_usd"]) - st["spent"]
         cheapest = min([float(x["price_usd"]) for x in st["project"]["quotes"] if _rating_ok(st, x)] or [0.0])
-        if fee <= st["p_delay"] * rate and fee + cheapest <= headroom + 1e-9:
+        rule = policy.reserve_rule(fee, st["p_delay"], rate, headroom, cheapest)
+        if rule["reserve"]:
             out.append({"kind": "reserve_option", "params": {"option_id": lv["id"]}, "key": f"reserve:{lv['id']}",
                         "claims": ["F-HOLD"] if "F-HOLD" in st["facts"] else ["F-" + lv["id"]],
-                        "why": f"hold fee {fee:,.0f} <= P(delay) {st['p_delay']:.2f} x {rate:,.0f}/day"})
+                        "why": rule["why"]})
     return out
 
 
@@ -200,21 +202,12 @@ def choose_route(st: dict) -> Optional[dict]:
             continue
         options.append({"route": q["id"], "price": float(q["price_usd"]), "quote": q,
                         "release": max(int(rd[q["id"]]), st["day"] + int(q["lead_time_days"]))})
-    best = None
-    for o in options:
-        if o["price"] > headroom + 1e-9:
-            continue
-        if need_spec and isinstance(spec, (list, dict, str)) and o["route"] not in spec:
-            continue
-        sch = best_schedule(st, st["day"], o["release"])
-        if sch is None:
-            continue
-        # a late turnover fails the objective: the stated closeout loss applies on top of the delay cost
-        loss = o["price"] + rate * sch["late"] + (float(st.get("closeout", 0.0)) if sch["late"] > 0 else 0.0)
-        cand = {**o, "schedule": sch, "loss": loss}
-        if best is None or (loss, o["price"], o["route"]) < (best["loss"], best["price"], best["route"]):
-            best = cand
-    return best
+    def eligible(o: dict) -> bool:
+        return not (need_spec and isinstance(spec, (list, dict, str)) and o["route"] not in spec)
+
+    # a late turnover fails the objective: the stated closeout loss applies on top of the delay cost
+    return policy.choose_min_loss(options, lambda o: best_schedule(st, st["day"], o["release"]), rate, headroom,
+                                  float(st.get("closeout", 0.0)), eligible)
 
 
 # --------------------------------------------------------------------------- certificates

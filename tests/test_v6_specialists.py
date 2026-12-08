@@ -96,7 +96,8 @@ def test_claim_specialist_labels_scripted_and_checks_exact_source(tools):
                        span={"doc_id": doc.doc_id, "start": 0, "end": len(doc.text), "quote": doc.text},
                        trust="verified")
     wrong = sample.model_copy(update={"span": sample.span.model_copy(update={"start": -1})})
-    replies = [Completion(json.dumps({"claims": [item.model_dump(mode="json")]})) for item in (sample, wrong)]
+    forged = sample.model_copy(update={"span": sample.span.model_copy(update={"quote": "Delivery is on day 2."})})
+    replies = [Completion(json.dumps({"claims": [item.model_dump(mode="json")]})) for item in (sample, wrong, forged)]
     llm.register_transport("scripted", ScriptedProvider(replies))
     inputs = {"document": doc, "model": "scripted"}
     assert "invoke_model" in tools.invoke("extract_claims", inputs, {"authority": Authority()}).error
@@ -106,6 +107,11 @@ def test_claim_specialist_labels_scripted_and_checks_exact_source(tools):
     assert reply.ok, reply.error
     assert reply.output["mode"] == "scripted" and reply.output["data"]["claims"][0]["trust"] == "untrusted"
     assert reply.sources == [sample.span] and reply.usage
+    # wrong offsets but a quote that occurs exactly once in the document: re-anchored to that occurrence
+    anchored = tools.invoke("extract_claims", inputs, ctx)
+    assert anchored.ok and anchored.sources == [sample.span]
+    assert anchored.output["span_check"] == {"proposed": 1, "exact": 0, "re_anchored": 1, "dropped": 0}
+    # a quote that is not document text: refused outright
     refused = tools.invoke("extract_claims", inputs, ctx)
     assert not refused.ok and "document span" in refused.error and not refused.output
 
@@ -131,8 +137,11 @@ def test_registry_resolves_every_contract_capability_and_model_path_fails_closed
     reg = Registry()
     caps = {c for row in INTENTS for c in row[2]}
     assert caps and all(reg.find(c) for c in caps), sorted(c for c in caps if not reg.find(c))
-    assert interpret.default_requester() is llm.request
-    for budget in (0.0, 0.5):  # no provider configured in tests: refused, nothing accounted
-        r = llm.request(ModelRequest(purpose="interpret_objective", prompt="x", model="claude-opus-5-5",
-                                     budget_usd=budget))
-        assert not r.ok and r.usage.cost_usd == 0.0
+    from cpath.v6 import runtime_model
+
+    # the runtime requester is the same accounted router, with the configured reasoning effort
+    assert interpret.default_requester() is runtime_model.request
+    for rq in (llm.request, runtime_model.request):
+        for budget in (0.0, 0.5):  # no provider configured in tests: refused, nothing accounted
+            r = rq(ModelRequest(purpose="interpret_objective", prompt="x", model="claude-opus-5-5", budget_usd=budget))
+            assert not r.ok and r.usage.cost_usd == 0.0

@@ -198,6 +198,11 @@ class ModelReply(BaseModel):
     mode: Literal["live", "cache", "replay", "scripted"]  # scripted = deterministic test double, never shown as live
     ok: bool = True
     error: str = ""
+    provider: str = ""  # anthropic | cline | openai | google | local | scripted | ...
+    requested_model: str = ""
+    served_model: str = ""  # as reported by the provider; "" when the API does not report it
+    effort: str = ""  # requested reasoning effort
+    effort_applied: Optional[bool] = None  # False: the provider interface could not carry the effort setting
 
 
 # =========================================================================== B. world model
@@ -360,7 +365,17 @@ class ActionCertificate(BaseModel):
 # =========================================================================== mission facade (A owns; E/H consume)
 
 MissionStatus = Literal["interpreting", "needs_clarification", "planning", "waiting_approval", "executing",
-                        "waiting_event", "monitoring", "done", "needs_human", "failed"]
+                        "waiting_event", "waiting_evidence", "monitoring", "done", "needs_human", "failed",
+                        "infeasible", "cancelled"]
+# The canonical lifecycle state shown to users (derived from MissionStatus and the per-goal results).
+MissionState = Literal["running", "awaiting_clarification", "awaiting_approval", "awaiting_external_evidence",
+                       "monitoring", "blocked", "infeasible", "failed", "completed", "cancelled"]
+STATE_OF_STATUS: dict[str, str] = {
+    "interpreting": "running", "planning": "running", "executing": "running",
+    "needs_clarification": "awaiting_clarification", "waiting_approval": "awaiting_approval",
+    "waiting_event": "awaiting_external_evidence", "waiting_evidence": "awaiting_external_evidence",
+    "monitoring": "monitoring", "needs_human": "blocked", "failed": "failed", "infeasible": "infeasible",
+    "done": "completed", "cancelled": "cancelled"}
 LoopPhase = Literal["observe", "interpret", "plan", "select", "verify", "request_approval", "execute", "monitor",
                     "replan"]
 
@@ -375,6 +390,7 @@ class TraceStep(BaseModel):
     decision_id: str = ""
     usage: list[ModelUsage] = []
     latency_ms: int = 0
+    ts: str = ""  # ISO-8601 wall-clock time the step was recorded (UTC)
 
 
 class MissionView(BaseModel):
@@ -393,6 +409,10 @@ class MissionView(BaseModel):
     certificates: list[ActionCertificate] = []
     spend: dict = {}  # {"model_usd": .., "model_budget_usd": .., "modeled_project_usd": ..}
     reason: str = ""
+    state: str = ""  # MissionState (canonical lifecycle state)
+    goals: list[dict] = []  # per-goal state, reason and evidence (completion is evaluated on results)
+    contract_enforcement: dict = {}  # contract terms and how each was enforced (reliability, budget, deadline, ...)
+    infeasibility: dict = {}  # when state == "infeasible": why, and the minimal relaxations that would restore it
 
 
 # =========================================================================== F/G. C7 environment protocol

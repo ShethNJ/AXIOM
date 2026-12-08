@@ -75,6 +75,21 @@ def numbers_in(text: str) -> set[float]:
     return out
 
 
+def stated_values(kind: str, text: str) -> set[float]:
+    """The values a term of `kind` may carry given its quoted `text`. Money terms take the money reading when the text
+    has one ("$80k" states 80000, not 80); reliability takes the percentage reading when the text has one ("99%"
+    states 0.99, not 99). Otherwise every reading of `numbers_in`."""
+    if kind in ("budget", "delay_cost", "authority"):
+        money = {round(float(m.group(1).replace(",", "")) * _mult(m.group(2)), 6) for m in _MONEY.finditer(text)}
+        if money:
+            return money
+    if kind == "reliability":
+        pct = {round(float(m.group(1)) / 100, 6) for m in _PCT.finditer(text)}
+        if pct:
+            return pct
+    return numbers_in(text)
+
+
 def _window(text: str, start: int, end: int, before: int = 60, after: int = 50) -> tuple[str, str]:
     return text[max(0, start - before):start].lower(), text[end:end + after].lower()
 
@@ -220,9 +235,13 @@ def rules_interpret(text: str, state: ProjectState, world: Any = None) -> GoalCo
                                      options=["recover the milestone at minimum expected loss",
                                               "diagnose what is late", "monitor and alert"], affects=["*"]))
     needs_econ = any(g.objective in ECONOMIC_ROUTES for g in goals)
+    # A chance-constrained objective (reliability term, no expected-loss goal) is "minimum cost subject to
+    # P(on time) >= p": it does not need a delay cost, so its absence is not a consequential ambiguity.
+    needs_delay = any(g.objective == "min_expected_loss" for g in goals) or (
+        needs_econ and not any(t.kind == "reliability" for t in terms))
     if needs_econ and not any(t.kind == "delay_cost" for t in terms):
         ev = _delay_cost_from_evidence(world, ms_id)
-        if ev is not None:
+        if ev is not None and (needs_delay or not ev.params.get("conditional")):
             terms.append(ev)
             if ev.params.get("conditional"):
                 ambiguities.append(Ambiguity(
@@ -230,12 +249,19 @@ def rules_interpret(text: str, state: ProjectState, world: Any = None) -> GoalCo
                     f"day only conditionally (\"{ev.source_refs[0].quote}\"). What does one day of delay cost "
                     "(USD per day)?", options=[f"{ev.params['usd_per_day']:.0f}", "50000", "100000"],
                     affects=[ev.id]))
-        else:
+        elif needs_delay:
             ambiguities.append(Ambiguity(id="A-delay-cost", question="What does one day of delay to the milestone "
                                                                       "cost (USD per day)?",
                                          options=["20000", "50000", "100000"], affects=["G1"]))
     completion = []
-    if needs_econ and ms_id:
+    rel = next((t for t in terms if t.kind == "reliability"), None)
+    if needs_econ and ms_id and rel is not None:
+        completion.append(CompletionCondition(
+            id="C1", description=f"a plan whose validated lower bound on P(on time) is at least "
+                                 f"{float(rel.params['p']):.0%} is approved and executed (or no action is needed)",
+            check="state_predicate", params={"predicate": "chance_constraint_certified", "milestone": ms_id,
+                                             "p": float(rel.params["p"])}))
+    elif needs_econ and ms_id:
         completion.append(CompletionCondition(id="C1", description="a recovery plan is approved and executed, and no "
                                                                    "further action has positive expected value",
                                               check="state_predicate", params={"predicate": "plan_settled",
@@ -308,9 +334,14 @@ def merge(rules: GoalContract, other: Optional[GoalContract]) -> GoalContract:
     for g in other.goals:
         if g.objective not in routes:
             goals.append(g.model_copy(update={"id": f"L-{g.id}"}))
+    # A question raised only by the model interpreter is advisory: recorded on the contract and shown to the human,
+    # but it does not block the mission. Blocking questions come from the rules interpreter and validation (missing
+    # values, unknown milestones) and from value disagreements above, so a model question never makes a mission
+    # proceed where the deterministic path would have stopped. (Live finding, 2026-12-08: a model asked for facts
+    # the project data already determines, e.g. submittal due dates, and stalled otherwise-complete missions.)
     for a in other.ambiguities:
         if a.id not in {x.id for x in amb}:
-            amb.append(a)
+            amb.append(a.model_copy(update={"consequential": False}))
     usage = list(rules.usage) + list(other.usage)
     return rules.model_copy(update={"terms": terms, "goals": goals, "ambiguities": amb, "usage": usage,
                                     "interpreter": f"rules+{other.interpreter}"})
@@ -367,10 +398,27 @@ def validate(contract: GoalContract, state: ProjectState, world: Any = None,
     ids = [t.id for t in c.terms] + [g.id for g in c.goals]
     if len(ids) != len(set(ids)):
         add("schema", "error", "duplicate term / goal ids")
+    # A malformed term (e.g. a model proposal without a numeric value) is an error and is excluded from every
+    # check below that computes with its values: validation never fails on untrusted input.
+    malformed: set[str] = set()
     for t in c.terms:
         for k, types in _PARAM_SCHEMA.get(t.kind, {}).items():
             if not isinstance(t.params.get(k), types) or isinstance(t.params.get(k), bool):
                 add("schema", "error", f"{t.kind} term needs numeric '{k}'", t.id)
+                malformed.add(t.id)
+        v0 = _term_value(t)
+        if v0 is not None and (isinstance(v0, bool) or not isinstance(v0, (int, float)) or v0 != v0
+                               or v0 in (float("inf"), float("-inf"))):
+            add("schema", "error", f"{t.kind} term has a non-numeric or non-finite value", t.id)
+            malformed.add(t.id)
+        ms0 = t.params.get("milestone")
+        if ms0 is not None and not isinstance(ms0, str):
+            add("schema", "error", "milestone must be a milestone id string", t.id)
+            malformed.add(t.id)
+        if "entities" in t.params and not (isinstance(t.params["entities"], list)
+                                           and all(isinstance(e, str) for e in t.params["entities"])):
+            add("schema", "error", "entities must be a list of entity keys", t.id)
+            malformed.add(t.id)
         if not 0.0 <= t.confidence <= 1.0:
             add("schema", "error", "confidence outside [0, 1]", t.id)
     gids = {g.id for g in c.goals}
@@ -385,8 +433,11 @@ def validate(contract: GoalContract, state: ProjectState, world: Any = None,
                 add("semantic", "error", "a user term must quote the words it was read from", t.id)
         if t.text and t.text not in c.objective_text:
             add("semantic", "error", f"term text {t.text!r} is not in the objective", t.id)
+        if t.id in malformed:
+            continue
         v = _term_value(t)
-        if t.source == "user" and t.text and v is not None and round(float(v), 6) not in numbers_in(t.text):
+        if t.source == "user" and t.text and v is not None and round(float(v), 6) not in stated_values(t.kind,
+                                                                                                        t.text):
             add("semantic", "error", f"value {v} is not stated in {t.text!r}", t.id)
         ms = t.params.get("milestone")
         if ms and ms not in {m.id for m in state.milestones}:
@@ -405,22 +456,23 @@ def validate(contract: GoalContract, state: ProjectState, world: Any = None,
                 if e not in known:
                     add("semantic", "error", f"unknown entity {e!r}", t.id)
     # 3. constraints
+    wf = [t for t in c.terms if t.id not in malformed]
     by_ms: dict[str, set] = {}
-    for t in c.terms:
+    for t in wf:
         if t.kind == "deadline":
             by_ms.setdefault(t.params.get("milestone") or "", set()).add(int(t.params["day"]))
     for ms, days in by_ms.items():
-        user_days = {int(t.params["day"]) for t in c.terms if t.kind == "deadline" and t.source != "project_default"
+        user_days = {int(t.params["day"]) for t in wf if t.kind == "deadline" and t.source != "project_default"
                      and (t.params.get("milestone") or "") == ms}
         if len(user_days) > 1:
             add("constraints", "error", f"contradictory deadlines for {ms}: {sorted(user_days)}")
-    budgets = [float(t.params["usd"]) for t in c.terms if t.kind == "budget"]
+    budgets = [float(t.params["usd"]) for t in wf if t.kind == "budget"]
     if len(set(budgets)) > 1:
         add("constraints", "error", f"contradictory budgets: {sorted(set(budgets))}")
     try:
         from cpath.engine import stn
 
-        for t in c.terms:
+        for t in wf:
             if t.kind == "deadline" and t.params.get("milestone"):
                 m = state.milestone(t.params["milestone"])
                 ef = stn.earliest_finish(state, m.activity)
@@ -431,7 +483,7 @@ def validate(contract: GoalContract, state: ProjectState, world: Any = None,
         add("constraints", "info", f"schedule check unavailable: {type(e).__name__}")
     # 4. evidence
     docs = {d.doc_id: d for d in state.documents}
-    for t in c.terms:
+    for t in wf:
         if t.source != "evidence":
             continue
         if not t.source_refs:

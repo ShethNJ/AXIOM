@@ -109,3 +109,43 @@ def verify_certificate(mission_id: str, certificate: dict) -> dict:
     from cpath.v6 import conductor
 
     return conductor.verify_certificate(mission_id, certificate)
+
+
+def cancel(mission_id: str, actor: str, reason: str = "") -> MissionView:
+    """Stop a mission and invalidate its pending approvals. Executed (simulated) effects stay on record."""
+    from cpath.v6 import conductor
+
+    return conductor.cancel(mission_id, actor, reason)
+
+
+def events(mission_id: str, after_seq: int = 0) -> list[dict]:
+    """Trace steps after `after_seq` as execution events (timestamp, mission, phase, actor, capability, status).
+    Only recorded steps are returned: no fabricated progress, no model reasoning, no credentials."""
+    from cpath.v6 import conductor
+
+    return conductor.events(mission_id, after_seq)
+
+
+def workflow_contracts(objective: Optional[str] = None) -> dict:
+    """Capability contracts of each executable goal workflow, with the registry's schemas and measured stats."""
+    from cpath.v6 import workflow
+    from cpath.v6.specialists import Registry
+
+    reg = Registry()
+    names = [objective] if objective else sorted(workflow.WORKFLOWS)
+    return {"workflows": {n: workflow.describe(n, reg) for n in names if n in workflow.WORKFLOWS}}
+
+
+def invoke_specialist(name: str, inputs: dict, mission_id: str = "", project_path: str = "") -> dict:
+    """Invoke one read-only specialist through the typed registry (schemas, permissions and preconditions enforced)
+    under the default autonomous authority (read / compute / draft / simulate only)."""
+    from cpath.v6 import conductor
+
+    return conductor.invoke_specialist(name, inputs, mission_id, project_path)
+
+
+def runtime_status() -> dict:
+    """Runtime model configuration and availability (never key values)."""
+    from cpath.v6 import runtime_model
+
+    return runtime_model.availability()

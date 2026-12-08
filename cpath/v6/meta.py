@@ -84,6 +84,23 @@ class MetaInput(BaseModel):
     p_misinterpretation: Estimate = Estimate(unit="probability", source="unknown")
     approval_latency_days: int = 1
     voc: Optional[bool] = None  # None = environment (CPATH_V6_VOC)
+    reliability_target: Optional[float] = None  # chance constraint P(on time) >= target from the contract
+    reliable_plan: Optional[dict] = None  # the validated plan (lever_ids, cost_usd, lower_bound, ...) meeting it
+
+
+RESULT_CLASSES = {
+    "exact_expectimax": "proven_optimal",  # exact enumeration of the joint belief: optimal for the stated model
+    "bounded_lookahead": "estimated",  # Monte Carlo expectimax: an estimate with sampling error
+    "myopic_voi": "heuristic",
+    "rule_override": "mandatory_rule",  # chosen by a safety / authorization rule, not by optimization
+    "deterministic_route": "deterministic_route",
+}
+
+
+def result_class(method: str) -> str:
+    """How strong the claim behind a decision is: proven_optimal (for the model), validated_feasible (chance
+    constraint certified on fresh samples), estimated (sampled), heuristic, or mandatory_rule."""
+    return RESULT_CLASSES.get(method, "heuristic")
 
 
 def _est(v: Optional[float], source: str, unit: str = "USD", n: int = 0, note: str = "", lo=None, hi=None) -> Estimate:
@@ -161,6 +178,34 @@ def _project_candidates(state: ProjectState, inp: MetaInput, econ: dict) -> tupl
     return out, info
 
 
+def _reliability_candidates(state: ProjectState, inp: MetaInput, info: dict) -> list[CandidateAction]:
+    """The chance-constrained plan as a candidate. Only it (or an approved execution of it) can satisfy the
+    constraint; other project actions are inadmissible under it (see `_admissibility`)."""
+    plan = inp.reliable_plan or {}
+    remaining = [i for i in plan.get("lever_ids", []) if i not in set(inp.committed)]
+    out: list[CandidateAction] = []
+    if not remaining:
+        return out
+    cost = _lever_cost(state, remaining, inp.day)
+    dpd = inp.delay_cost_usd_per_day.value
+    edl = plan.get("expected_days_late")
+    loss = _est(float(dpd) * float(edl), "measured", note="E[days late] on the validation samples x delay cost") if (
+        dpd is not None and edl is not None) else _est(0.0, "conservative", note="no delay cost in the contract: "
+                                                                                    "minimum cost subject to the "
+                                                                                    "chance constraint")
+    out.append(CandidateAction(
+        id="act_reliable", kind="execute", target="+".join(remaining),
+        params={"lever_ids": remaining, "option": "chance-constrained plan", "p_target": inp.reliability_target,
+                "lower_bound": plan.get("lower_bound"), "result_class": "validated_feasible"},
+        direct_cost_usd=_est(cost, "measured", note="lever prices today"), expected_loss_usd=loss,
+        requires_approval=True))
+    if inp.pending is not None and not any(c.id == "wait" for c in out):
+        out.append(CandidateAction(id="wait", kind="wait", target="human authorization",
+                                   params={"until_day": inp.day + 1}, expected_loss_usd=loss,
+                                   latency_days=_est(1, "measured", unit="days"), requires_approval=False))
+    return out
+
+
 def _meta_candidates(inp: MetaInput, info: dict) -> list[CandidateAction]:
     out: list[CandidateAction] = []
     if inp.invalidated_decisions:
@@ -192,6 +237,18 @@ def _meta_candidates(inp: MetaInput, info: dict) -> list[CandidateAction]:
             expected_loss_usd=_est(max(0.0, float(info.get("best_value_usd", 0.0)) - voc), "conservative",
                                    note="best plan loss minus the VOC bound"),
             requires_approval=False))
+    if "exact" in info:  # solver time: more scenarios / validation samples
+        exact = bool(info["exact"])
+        out.append(CandidateAction(
+            id="compute:refine", kind="compute", target="expectimax",
+            params={"purpose": "re-solve with more scenarios or validation samples"},
+            direct_cost_usd=_est(0.0, "measured", note="local CPU only"),
+            latency_days=_est(0, "measured", unit="days"),
+            value_of_computation_usd=_est(0.0, "measured", note="exact enumeration: the decision cannot change")
+            if exact else _est(None, "unknown", note="Monte Carlo: no measured sampling-error bound on the loss gap"),
+            expected_loss_usd=_est(float(info.get("best_value_usd", 0.0)), "measured" if exact else "conservative",
+                                   note="the best plan's loss after refining (unchanged when exact)"),
+            requires_approval=False))
     if inp.completion_met:
         out.append(CandidateAction(id="complete", kind="complete", target="mission",
                                    expected_loss_usd=_est(0.0, "measured", note="every completion condition holds")))
@@ -220,8 +277,21 @@ def _admissibility(c: CandidateAction, inp: MetaInput) -> None:
         use_voc = inp.voc if inp.voc is not None else voc_enabled()
         if use_voc and (voc or 0.0) < cost:
             reasons.append(f"value of computation bound {voc or 0:,.2f} USD < call cost {cost:,.2f} USD")
+    if c.kind == "compute":
+        v = c.value_of_computation_usd
+        if v is None or v.value is None:
+            reasons.append("value of computation unknown (no measured sampling-error bound): not chosen on economics")
+        elif v.value <= float(c.direct_cost_usd.value or 0.0):
+            reasons.append(f"value of computation {v.value:,.2f} USD does not exceed its cost")
     if c.kind == "complete" and (inp.pending is not None or inp.invalidated_decisions):
         reasons.append("a decision is still in flight")
+    if inp.reliability_target is not None and c.id != "act_reliable" and not c.id.startswith("execute:"):
+        p = inp.reliability_target
+        if c.kind in ("execute", "reserve", "investigate") or c.id == "do_nothing":
+            reasons.append(f"violates the chance constraint P(on time) >= {p:.0%}: only the validated plan "
+                           f"certifies it")
+        elif c.kind == "wait" and inp.pending is None:
+            reasons.append(f"waiting is not certified to keep P(on time) >= {p:.0%} (options and prices move)")
     if c.kind in ("execute", "reserve", "investigate") and c.requires_approval and inp.pending is not None:
         p = inp.pending
         same = c.params.get("lever_ids", None) == p.lever_ids or c.target == (p.question_id or "")
@@ -254,9 +324,15 @@ def decide(state: ProjectState, inp: MetaInput, econ: Optional[dict] = None) -> 
             info["engine_latency_ms"] = econ.get("latency_ms", 0)
         else:
             info["economics_unavailable"] = econ.get("reason", "")
-            cands.append(CandidateAction(id="escalate", kind="escalate", target="needs_human",
-                                         params={"reason": econ.get("reason", "")},
-                                         expected_loss_usd=_est(None, "unknown")))
+            if inp.reliable_plan is None:
+                cands.append(CandidateAction(id="escalate", kind="escalate", target="needs_human",
+                                             params={"reason": econ.get("reason", "")},
+                                             expected_loss_usd=_est(None, "unknown")))
+    if inp.reliable_plan is not None:
+        rc = _reliability_candidates(state, inp, info)
+        if any(c.id == "wait" for c in cands):
+            rc = [c for c in rc if c.id != "wait"]
+        cands += rc
     cands += _meta_candidates(inp, info)
     if inp.pending is not None and inp.pending.approval_usable:
         p = inp.pending
@@ -296,6 +372,7 @@ def decide(state: ProjectState, inp: MetaInput, econ: Optional[dict] = None) -> 
             chosen = next((c for c in cands if c.id == "wait"), chosen)
             assumptions.append("the best plan awaits human authorization; the controller waits")
     rationale = _rationale(chosen, cands, method)
+    info["value_table"] = value_table(cands, chosen.id)
     rec = DecisionRecord(id=f"DR-{inp.mission_id}-{inp.world_version}-{inp.day}-" +
                             canonical_hash([c.model_dump(mode="json") for c in cands])[:8],
                          mission_id=inp.mission_id, world_version=inp.world_version, contract_hash=inp.contract_hash,
@@ -303,6 +380,21 @@ def decide(state: ProjectState, inp: MetaInput, econ: Optional[dict] = None) -> 
                          horizon=2 if method in ("exact_expectimax", "bounded_lookahead") else 1,
                          rationale=rationale, assumptions=assumptions)
     return rec, info
+
+
+def value_table(cands: list[CandidateAction], chosen: str) -> list[dict]:
+    """One row per candidate action (act, ask, reserve, wait, escalate, clarify, verify, replan, invoke a model,
+    compute, authorize/execute, complete): its value of information / computation, cost, latency and why it is
+    (in)admissible. Numbers carry their source; unknown stays unknown."""
+    def v(e: Optional[Estimate]):
+        return None if e is None else {"value": e.value, "source": e.source, "note": e.note}
+
+    return [{"id": c.id, "kind": c.kind, "chosen": c.id == chosen, "admissible": c.admissible,
+             "reasons": c.inadmissible_reasons, "expected_loss_usd": v(c.expected_loss_usd),
+             "direct_cost_usd": v(c.direct_cost_usd), "latency_days": v(c.latency_days),
+             "voi_usd": v(c.value_of_information_usd), "voc_usd": v(c.value_of_computation_usd),
+             "score_usd": None if not c.expected_loss_usd or c.expected_loss_usd.value is None else round(_score(c), 2),
+             "result_class": c.params.get("result_class")} for c in cands]
 
 
 def _rationale(c: CandidateAction, cands: list[CandidateAction], method: str) -> str:

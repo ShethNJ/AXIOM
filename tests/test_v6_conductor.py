@@ -70,6 +70,50 @@ def test_full_mission_to_done_with_certificates():
     assert any(n["kind"] == "action" for n in g["nodes"]) and any(n["kind"] == "approval" for n in g["nodes"])
 
 
+@pytest.mark.parametrize(("objective", "state", "reason"), [
+    ("Choose the best switchgear quote within budget $80,000.", "awaiting_external_evidence", "no supplier quotations"),
+    ("Monitor Hall 2 energization.", "awaiting_clarification", "what should trigger"),
+])
+def test_analysis_requires_completed_specialist(objective, state, reason):
+    """Audit regression: an attempted specialist is not a completed goal. No quotation on file waits for evidence;
+    a monitor without a trigger asks what should trigger it. Neither is ever marked complete."""
+    mission = S.create_mission(objective)
+    result = S.run_until_blocked(mission.mission_id)
+    assert result.state == state and result.status != "done"
+    assert reason in result.reason
+    assert all(not step.summary.startswith("mission complete:") for step in result.trace)
+
+
+def test_analysis_exception_cannot_complete_mission(monkeypatch):
+    from cpath import registry
+
+    def fail(*_args):
+        raise RuntimeError("synthetic specialist failure")
+
+    registry.load_plugins()
+    monkeypatch.setattr(registry.ANALYZERS["diagnose"], "run", fail)
+    mission = S.create_mission("Diagnose what is delaying Hall 2 energization.")
+    result = S.step(mission.mission_id)
+    assert result.status == "failed" and result.state == "failed"
+    assert "specialist failed (RuntimeError)" in result.reason
+    step = next(s for s in result.trace if s.detail.get("goal") == "G1")
+    diag = next(x for x in step.detail["steps"] if x["id"] == "diagnose")
+    assert diag["attempts"] == 2 and diag["status"] == "failed"  # one bounded retry, then failed (not done)
+
+
+def test_diagnosis_exposes_engine_result_against_contract_deadline():
+    mission = S.create_mission("Diagnose the Hall 2 energization schedule by day 100.")
+    result = S.step(mission.mission_id)
+    assert result.status == "done"
+    analysis = next(step.detail["diagnosis"] for step in result.trace if "diagnosis" in step.detail)
+    milestone = analysis["milestones"][0]
+    assert milestone["required_day"] == 100
+    assert milestone["slip_days"] == milestone["earliest_day"] - milestone["required_day"]
+    assert analysis["schedule"] and milestone["binding_chain"]
+    deadline = next(edge for edge in milestone["certificate"]["constraints"] if edge["kind"] == "deadline")
+    assert not deadline["sources"]  # The date came from the objective, not the baseline project document.
+
+
 def test_supplier_delay_invalidates_approval_and_replans():
     mid = S.create_mission(RECOVER).mission_id
     v = S.run_until_blocked(mid)

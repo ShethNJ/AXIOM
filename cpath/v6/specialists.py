@@ -321,6 +321,7 @@ def _invoke_model(purpose: str, output: type[BaseModel]):
         if not reply.ok:
             raise Refused(reply.error)
         payload = output.model_validate(reply.parsed)
+        span_check = None
         if isinstance(payload, GoalContract):
             if payload.objective_text != inputs.objective:
                 raise Refused("model changed the objective text")
@@ -333,6 +334,26 @@ def _invoke_model(purpose: str, output: type[BaseModel]):
         elif isinstance(payload, ClaimsOutput):
             if any(claim.doc_id != inputs.document.doc_id for claim in payload.claims):
                 raise Refused("claim cites a different document")
+            # Model offsets are often wrong while the quoted words are right. A quote that occurs exactly once in the
+            # document is re-anchored to that occurrence (the quote is verbatim document text, nothing is guessed);
+            # a quote that is absent or ambiguous drops that claim. If no claim survives, the reading is refused.
+            text, kept, anchored, dropped = inputs.document.text, [], 0, 0
+            for claim in payload.claims:
+                q, sp = claim.span.quote, claim.span
+                if q and 0 <= sp.start < sp.end <= len(text) and text[sp.start:sp.end] == q:
+                    kept.append(claim)
+                elif q and text.count(q) == 1:
+                    i = text.index(q)
+                    claim.span = sp.model_copy(update={"start": i, "end": i + len(q)})
+                    kept.append(claim)
+                    anchored += 1
+                else:
+                    dropped += 1
+            if payload.claims and not kept:
+                raise Refused("source quote does not match a supplied document span")
+            payload = payload.model_copy(update={"claims": kept})
+            span_check = {"proposed": len(kept) + dropped, "exact": len(kept) - anchored, "re_anchored": anchored,
+                          "dropped": dropped}
             _sources(result, [claim.span for claim in payload.claims], [inputs.document])
             role = classify_sender(inputs.document.sender)
             roles = {"owner": "owner", "engineer of record": "engineer_of_record", "vendor": "vendor",
@@ -345,7 +366,7 @@ def _invoke_model(purpose: str, output: type[BaseModel]):
                 claim.superseded_by = None
         elif isinstance(payload, DraftOutput):
             _sources(result, payload.sources, inputs.documents)
-        return {"mode": reply.mode, "data": payload}
+        return {"mode": reply.mode, "data": payload, **({"span_check": span_check} if span_check else {})}
 
     return run
 
@@ -380,6 +401,15 @@ class Registry:
                   "Solve a typed scheduling problem and check the incumbent.", ["resource_scheduling"], consequential=True)
         self._add("evidence.extract", DocumentInput, ExtractionOutput, _extract,
                   "Extract rules-based facts with exact source spans.", ["extract_evidence", "extract_dates"], evidence=True)
+        from cpath.v6 import policy
+
+        self._add("policy.reserve_rule", policy.ReserveRuleIn, policy.ReserveRuleOut, _call_engine(policy.reserve_rule),
+                  "Reserve an expiring option when its hold fee <= P(delay) x delay cost per day (C7 policy).",
+                  ["reserve_rule", "option_reservation"])
+        self._add("policy.route_choice", policy.RouteChoiceIn, policy.RouteChoiceOut,
+                  _call_engine(policy.route_choice),
+                  "Exact minimum of price + delay cost x days late (+ closeout loss) over routes (C7 policy).",
+                  ["route_choice", "supplier_route"])
         for name, vin, vout in (("interpret_objective", ObjectiveInput, GoalContract),
                                 ("extract_claims", ClaimsInput, ClaimsOutput), ("semantic_check", SemanticInput, Verdict),
                                 ("draft_message", DraftInput, DraftOutput)):
