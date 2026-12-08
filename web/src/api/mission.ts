@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from "./client";
+import { apiGet, apiPost, humanSession } from "./client";
 import { isReplay } from "./config";
 import type { Document, ModelUsage, SourceRef, Verdict } from "./types";
 
@@ -198,8 +198,9 @@ export type SweepParam = "day" | "delay_cost_usd_per_day" | "p_misinterpretation
 const root = "/api/v6/missions";
 const missionPath = (id: string) => root + "/" + encodeURIComponent(id);
 
-function livePost<T>(path: string, body: unknown): Promise<T> {
+async function livePost<T>(path: string, body: unknown): Promise<T> {
   if (isReplay()) throw new Error("This operation requires a running mission backend.");
+  await humanSession.ensureDemo(); // public demo server: each visitor works in its own isolated session
   return apiPost<T>(path, body);
 }
 

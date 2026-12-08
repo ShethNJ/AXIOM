@@ -330,7 +330,8 @@ def test_replay_fixtures_carry_no_secret_and_match_the_manifest():
     assert index["meta"]["mode"] == "replay"
     files = {p.relative_to(REPLAY).as_posix() for p in REPLAY.rglob("*") if p.is_file()}
     listed = set(manifest["gets"].values()) | {p["file"] for p in manifest["posts"]}
-    assert listed <= files and files - listed == {"manifest.json", "INDEX.json"}
+    chat = {f for f in files if f.startswith("chat/")}  # the chat page's recorded runs (web/scripts/record-chat.py)
+    assert listed <= files and files - listed - chat == {"manifest.json", "INDEX.json"}
     for path in list(manifest["gets"]) + [p["path"] for p in manifest["posts"]]:
         assert "/session" not in path and not path.endswith("/approve")
     secrets_ = []

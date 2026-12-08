@@ -558,6 +558,8 @@ export interface Meta {
   human_login_available?: boolean;
   /** the one-time token has been used (GET /api/session says whether THIS browser holds the session) */
   login_token_consumed?: boolean;
+  /** public demonstration mode: visitors approve simulated actions on synthetic data without the token */
+  public_demo?: boolean;
 }
 
 /** GET /api/schedule: the diagnose result (Gantt data). The envelope's checks come along when present. */
@@ -728,6 +730,12 @@ export interface SessionResponse {
   csrf_token?: string | null;
   expires_at?: number | null;
   cookie?: string;
+  /** operator = the one-time server token; demo = a public demo visitor (own simulated missions only) */
+  kind?: "operator" | "demo" | null;
+  /** anonymous demo visitor id (not a credential) */
+  visitor?: string | null;
+  /** the server runs the public demonstration mode (POST /api/session/demo) */
+  public_demo?: boolean;
 }
 
 export interface BenchmarkRecord {

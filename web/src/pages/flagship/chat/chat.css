@@ -82,6 +82,10 @@
 .cx-gate { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px 10px; align-items: start; }
 .cx-gate > div, .cx-gate > p { grid-column: 2; }
 .cx-gate label { font-size: .85rem; }
+.cx-gate-demo > p { margin: 0; font-size: .85rem; }
+.cx-gate-demo > details { grid-column: 1 / -1; font-size: .8rem; color: var(--fx-muted, inherit); }
+.cx-gate-demo > details > summary { cursor: pointer; margin-bottom: 8px; }
+.cx-demo-note { margin: 0 0 8px; }
 .cx-options { display: flex; gap: 6px; flex-wrap: wrap; }
 .cx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 8px; border: 0; background: var(--fx-ink); color: var(--fx-bg); font-weight: 800; font-size: .85rem; }
 .cx-btn:hover:not(:disabled) { background: var(--fx-green); }

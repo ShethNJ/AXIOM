@@ -108,7 +108,22 @@ function HumanGate({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
   if (session.isLoading) return <p className="cx-muted"><Loader2 className="cx-spin" size={14} /> Checking your session…</p>;
-  if (session.data?.authenticated) return <>{children}</>;
+  if (session.data?.authenticated) return <>
+    {session.data.kind === "demo" && <p className="cx-muted cx-demo-note"><ShieldCheck size={14} /> Public demo: you are the reviewer for your own mission. The actions are simulated and the project is synthetic, so nothing is sent to anyone.</p>}
+    {children}
+  </>;
+  async function startDemo() {
+    setBusy(true);
+    setError(undefined);
+    try {
+      await humanSession.demo();
+      await qc.invalidateQueries({ queryKey: ["chat", "session"] });
+    } catch (err) {
+      setError(message(err));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function login(event: FormEvent) {
     event.preventDefault();
     const value = token.trim();
@@ -125,13 +140,21 @@ function HumanGate({ children }: { children: ReactNode }) {
       setBusy(false);
     }
   }
-  return <form className="cx-gate" onSubmit={login}>
+  const tokenForm = <form className="cx-gate" onSubmit={login}>
     <KeyRound size={16} />
     <label htmlFor="cx-token">Only a person can authorize this. Paste the one-time login token printed in the server terminal.</label>
     <div><input id="cx-token" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="Login token" />
       <button type="submit" className="cx-btn" disabled={busy || !token.trim()}>{busy ? <Loader2 className="cx-spin" size={14} /> : "Sign in"}</button></div>
     {error && <p className="cx-error" role="alert">{error}</p>}
   </form>;
+  if (!session.data?.public_demo) return tokenForm;
+  return <div className="cx-gate cx-gate-demo">
+    <UserCheck size={16} />
+    <p>Only a person can authorize this. On this public demo you can review it yourself: the actions are simulated, the project is synthetic, and your session is private to this browser.</p>
+    <div><button type="button" className="cx-btn cx-btn-go" disabled={busy} onClick={() => void startDemo()}>{busy ? <Loader2 className="cx-spin" size={14} /> : "Continue as demo reviewer"}</button></div>
+    {error && <p className="cx-error" role="alert">{error}</p>}
+    <details className="cx-operator"><summary>Operator sign-in (production approvals)</summary>{tokenForm}</details>
+  </div>;
 }
 
 function ApprovalCard({ view, events, driver, onApproved }: { view: MissionView; events: MissionEventRecord[]; driver: Driver; onApproved: (v: MissionView) => void }) {

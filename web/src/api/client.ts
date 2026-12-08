@@ -228,11 +228,37 @@ export const api = {
  * Human-session flow (rule 3). `login` sends the token the human typed (printed by `python -m cpath.cli serve`)
  * once; the server answers with an HttpOnly cookie. The token is not kept anywhere by the UI.
  */
+let pendingDemo: Promise<SessionResponse | null> | null = null;
+
 export const humanSession = {
   async login(token: string): Promise<void> {
     if (isReplay()) throw new Error("replay mode cannot open a human session or approve");
     const out = await apiPost<SessionResponse | undefined>("/api/session", { token });
     rememberCsrf(out?.csrf ?? out?.csrf_token ?? csrfFromCookie());
+  },
+  /**
+   * Public demonstration mode only: a fresh, isolated demo-visitor session (no token). It can create, run and
+   * approve its own missions on the synthetic project, with simulated execution, and nothing else.
+   */
+  async demo(): Promise<SessionResponse> {
+    if (isReplay()) throw new Error("replay mode cannot open a session");
+    const out = await apiPost<SessionResponse>("/api/session/demo", {});
+    rememberCsrf(out?.csrf ?? out?.csrf_token ?? null);
+    return out;
+  },
+  /**
+   * On a public demo server, make sure this tab holds a usable session before a mission request: reuse the
+   * current one, or open a demo-visitor session. A no-op elsewhere (the token login stays the only way in).
+   */
+  ensureDemo(): Promise<SessionResponse | null> {
+    if (isReplay()) return Promise.resolve(null);
+    pendingDemo ??= (async () => {
+      const s = await api.session();
+      if (!s.public_demo) return s;
+      if (s.authenticated && (s.kind === "operator" || csrfToken || csrfFromCookie())) return s;
+      return humanSession.demo();
+    })().finally(() => { pendingDemo = null; });
+    return pendingDemo;
   },
   async logout(): Promise<void> {
     rememberCsrf(null);

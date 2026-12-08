@@ -24,6 +24,13 @@ Legacy routes (/project, /analyzers, /envelopes/{a}, /recompute, /jobs/{store}..
 
 Neither the login token, the session id, nor var/human_token is ever returned by an endpoint; the MCP server
 has no approval path at all.
+
+Public demonstration mode (`AXIOM_PUBLIC_DEMO=1`, for a hosted demo such as Render): POST /api/session/demo issues
+an isolated *demo visitor* session without the terminal token. A demo visitor sees and acts on only the missions it
+created, always on the synthetic demo project with simulated execution and a clamped model budget; it still types
+the plan-hash prefix to approve, approvals still expire and are signed server-side, and demo sessions are refused on
+every production (v1 job) approval path, which keeps requiring the operator token. Mission creation and every
+state-changing request are rate limited per client and globally. See README "Public demo mode".
 """
 from __future__ import annotations
 
@@ -33,6 +40,7 @@ import functools
 import json
 import subprocess
 import threading
+import time
 from pathlib import Path
 from typing import Any, Literal, Optional
 
@@ -74,6 +82,7 @@ class MetaOut(BaseModel):
     api_version: str = "v1"
     human_login_available: bool = False  # this server issued a one-time human login token at start
     login_token_consumed: bool = False  # ...and it has been used (GET /api/session says if YOU are logged in)
+    public_demo: bool = False  # public demonstration mode: POST /api/session/demo, simulated actions only
 
 
 class ScheduleOut(_Open):
@@ -288,6 +297,9 @@ class SessionOut(BaseModel):
     csrf_token: Optional[str] = None  # same value (alias)
     expires_at: Optional[float] = None
     cookie: str = COOKIE
+    kind: Optional[Literal["operator", "demo"]] = None  # demo = public demo visitor (simulated missions only)
+    visitor: Optional[str] = None  # the demo visitor's anonymous id (not a credential)
+    public_demo: bool = False
 
 
 class ApproveIn(BaseModel):
@@ -460,6 +472,53 @@ def _mission_call(fn, *args, conflict: bool = False):
         raise HTTPException(status_code=409 if conflict else 400, detail=str(error)) from error
 
 
+def _env_flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _env_num(name: str, default: float) -> float:
+    try:
+        v = float(os.environ.get(name, default))
+    except ValueError:
+        return default
+    return v if v >= 0 and v == v and v != float("inf") else default
+
+
+class _RateLimiter:
+    """In-memory sliding-window counters (per process): allow(key, limit, window_s) -> bool."""
+
+    def __init__(self) -> None:
+        self._hits: dict[str, list[float]] = {}
+        self._lock = threading.Lock()
+
+    def allow(self, key: str, limit: int, window_s: float) -> bool:
+        now = time.time()
+        with self._lock:
+            if len(self._hits) > 20000:  # bound memory under many client addresses
+                self._hits = {k: v for k, v in self._hits.items() if v and v[-1] > now - 3600}
+            hits = [t for t in self._hits.get(key, []) if t > now - window_s]
+            if len(hits) >= limit:
+                self._hits[key] = hits
+                return False
+            hits.append(now)
+            self._hits[key] = hits
+            return True
+
+
+def _client_ip(request: Request) -> str:
+    """The address the hosting proxy saw: the LAST X-Forwarded-For hop (appended by the proxy, not the client)."""
+    fwd = request.headers.get("x-forwarded-for", "")
+    hops = [h.strip() for h in fwd.split(",") if h.strip()]
+    if hops:
+        return hops[-1]
+    return request.client.host if request.client else "unknown"
+
+
+def _is_https(request: Request) -> bool:
+    proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
+    return request.url.scheme == "https" or proto == "https"
+
+
 def _recorded_mission_mode(data):
     if isinstance(data, list):
         return [_recorded_mission_mode(item) for item in data]
@@ -573,9 +632,11 @@ def recompute(body: RecomputeBody) -> dict:
 
 
 def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[str] = None,
-               serve_ui: Optional[bool] = None, replay_dir: Optional[Path] = None) -> FastAPI:
+               serve_ui: Optional[bool] = None, replay_dir: Optional[Path] = None,
+               public_demo: Optional[bool] = None) -> FastAPI:
     """mode='replay' refuses every approval. login_token: the one-time human login token (only its hash is
-    kept). serve_ui: serve web/dist at / (default: when web/dist/index.html exists)."""
+    kept). serve_ui: serve web/dist at / (default: when web/dist/index.html exists). public_demo: token-less,
+    isolated, simulated-only visitor sessions (default: the AXIOM_PUBLIC_DEMO environment variable)."""
     app = FastAPI(title="CriticalPath local API", version="1.0.0",
                   description="Local only (127.0.0.1). Approvals are a human channel: session cookie + CSRF + "
                               "typed plan-hash prefix, or the CLI's X-Human-Token.",
@@ -583,6 +644,30 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
     app.state.mode = mode
     app.state.sessions = HumanSessions.with_token(login_token)
     sessions: HumanSessions = app.state.sessions
+    demo = _env_flag("AXIOM_PUBLIC_DEMO") if public_demo is None else bool(public_demo)
+    sessions.demo_enabled = demo
+    app.state.public_demo = demo
+    limits = _RateLimiter()
+    app.state.rate_limiter = limits
+    demo_owner: dict[str, str] = {}  # mission id -> demo visitor id (memory only: a restart ends every demo session)
+    owner_lock = threading.Lock()
+    demo_cfg = {
+        "mission_budget_usd": _env_num("AXIOM_DEMO_MISSION_BUDGET_USD", 0.08),
+        "missions_per_ip": int(_env_num("AXIOM_DEMO_MISSIONS_PER_IP", 6)),  # per 10 minutes
+        "missions_per_hour": int(_env_num("AXIOM_DEMO_MISSIONS_PER_HOUR", 60)),  # whole server
+        "sessions_per_ip": int(_env_num("AXIOM_DEMO_SESSIONS_PER_IP", 10)),  # per hour
+        "writes_per_ip": int(_env_num("AXIOM_DEMO_WRITES_PER_IP", 240)),  # POST/DELETE per 10 minutes
+    }
+    app.state.demo_config = demo_cfg
+
+    if demo:
+        @app.middleware("http")
+        async def demo_write_limit(request: Request, call_next):
+            if request.method in {"POST", "DELETE"} and request.url.path.startswith("/api/"):
+                if not limits.allow("w:" + _client_ip(request), demo_cfg["writes_per_ip"], 600):
+                    return JSONResponse({"detail": "rate limit: too many requests from this address, try again "
+                                                   "in a few minutes"}, status_code=429)
+            return await call_next(request)
 
     if mode == "replay":
         from cpath.runtime.replay import recorded_response
@@ -614,19 +699,71 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
                        allow_methods=["GET", "POST", "DELETE"],
                        allow_headers=["Content-Type", "X-CSRF", "X-Human-Token"])
 
-    def _human(request: Request, x_csrf: Optional[str], x_human_token: Optional[str]) -> tuple[human.MissionChannel, str]:
-        """-> (channel, default approver) for a human request, or 401/403."""
+    def _human(request: Request, x_csrf: Optional[str], x_human_token: Optional[str],
+               allow_demo: bool = False) -> tuple[human.MissionChannel, str]:
+        """-> (channel, default approver) for a human request, or 401/403. A public demo visitor session counts
+        only where allow_demo (its own simulated demo missions), never on a production approval path."""
         if x_human_token is not None:  # the CLI's channel
             if not human.check_token(x_human_token):
                 raise HTTPException(status_code=403, detail="wrong human token")
             return "api", "human (X-Human-Token)"
         state = sessions.check(request.cookies.get(COOKIE), x_csrf)
         if state == "no_session":
-            raise HTTPException(status_code=401, detail="no human session: log in with the token printed by "
-                                                        "`python -m cpath.cli serve`")
+            raise HTTPException(status_code=401, detail=(
+                "no session: start a demo session (Continue as demo reviewer)" if demo else
+                "no human session: log in with the token printed by `python -m cpath.cli serve`"))
         if state == "bad_csrf":
             raise HTTPException(status_code=403, detail="missing or wrong X-CSRF header")
+        ident = sessions.identity(request.cookies.get(COOKIE)) or {}
+        if ident.get("kind") == "demo":
+            if not allow_demo:
+                raise HTTPException(status_code=403, detail="a public demo session can approve only simulated "
+                                                            "actions on its own demo missions; production approvals "
+                                                            "need the operator login token")
+            return "web", f"public demo visitor {ident.get('visitor', '')}".strip()
         return "web", "human (web session)"
+
+    def _operator(request: Request) -> bool:
+        """Full authority: the operator's token session or a valid X-Human-Token (never a demo visitor)."""
+        tok = request.headers.get("x-human-token")
+        if tok is not None and human.check_token(tok):
+            return True
+        ident = sessions.identity(request.cookies.get(COOKIE))
+        return bool(ident) and ident["kind"] == "operator"
+
+    def _demo_visitor(request: Request) -> str:
+        ident = sessions.identity(request.cookies.get(COOKIE))
+        return ident["visitor"] if ident and ident["kind"] == "demo" else ""
+
+    def _scoped(request: Request, mission_id: str) -> str:
+        """Plain mission id, visible to this caller. In public demo mode a visitor reaches only its own missions
+        (anything else is 404, indistinguishable from a missing mission)."""
+        mid = _mission_call(mission_input.plain_id, mission_id)
+        if demo and not _operator(request):
+            visitor = _demo_visitor(request)
+            with owner_lock:
+                owned = bool(visitor) and demo_owner.get(mid) == visitor
+            if not owned:
+                raise HTTPException(status_code=404, detail="mission or project not found")
+        return mid
+
+    def _demo_write(request: Request, x_csrf: Optional[str]) -> None:
+        """Public demo mode: a state-changing mission request needs a session and its CSRF header."""
+        if not demo or _operator(request):
+            return
+        state = sessions.check(request.cookies.get(COOKIE), x_csrf)
+        if state == "no_session":
+            raise HTTPException(status_code=401, detail="no session: start a demo session (Continue as demo reviewer)")
+        if state == "bad_csrf":
+            raise HTTPException(status_code=403, detail="missing or wrong X-CSRF header")
+
+    def _demo_approvable(request: Request, mission_id: str) -> None:
+        """A demo visitor approves only simulated actions on the synthetic demo project."""
+        if not _demo_visitor(request) or _operator(request):
+            return
+        view = _mission_call(missions.get_view, mission_id)
+        if (view.spend or {}).get("execution", "simulated") != "simulated":
+            raise HTTPException(status_code=403, detail="a public demo session can approve only simulated actions")
 
     # ------------------------------------------------------------------ project / analyzers
     @app.get("/api/meta", response_model=MetaOut)
@@ -636,6 +773,7 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
         s = _call(service.load_state, project_path)
         return {"mode": app.state.mode, "commit": git_commit(), "schema_version": SCHEMA_VERSION,
                 "project_id": s.project_id, "project_name": s.name, "today": s.today, "day0_date": s.day0_date,
+                "public_demo": demo,
                 "human_login_available": sessions.issued,
                 "login_token_consumed": sessions.login_token_consumed}
 
@@ -731,23 +869,44 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
     # ------------------------------------------------------------------ human session + approval
     @app.get("/api/session", response_model=SessionOut)
     def session_status(request: Request) -> dict:
-        return {"authenticated": sessions.active(request.cookies.get(COOKIE))}
+        ident = sessions.identity(request.cookies.get(COOKIE))
+        return {"authenticated": ident is not None, "kind": ident["kind"] if ident else None,
+                "visitor": (ident["visitor"] or None) if ident else None, "public_demo": demo}
 
     @app.post("/api/session", response_model=SessionOut)
-    def session_login(body: SessionIn, response: Response) -> dict:
+    def session_login(body: SessionIn, request: Request, response: Response) -> dict:
         got = sessions.login(body.token)
         if got is None:
             raise HTTPException(status_code=401, detail="invalid or already used login token")
         sid, csrf, exp = got
-        response.set_cookie(COOKIE, sid, httponly=True, samesite="strict", secure=False, path="/",
-                            max_age=sessions.ttl_s)  # secure=False: plain http on 127.0.0.1 only
-        return {"authenticated": True, "csrf": csrf, "csrf_token": csrf, "expires_at": exp}
+        # Secure whenever the request arrived over https (directly or via the hosting proxy); plain http otherwise
+        response.set_cookie(COOKIE, sid, httponly=True, samesite="strict", secure=_is_https(request), path="/",
+                            max_age=sessions.ttl_s)
+        return {"authenticated": True, "csrf": csrf, "csrf_token": csrf, "expires_at": exp, "kind": "operator",
+                "public_demo": demo}
+
+    @app.post("/api/session/demo", response_model=SessionOut)
+    def session_demo(request: Request, response: Response) -> dict:
+        """Public demo only: a fresh isolated visitor session (no token). It can create, run and approve its own
+        missions on the synthetic project with simulated execution, and nothing else."""
+        if not demo:
+            raise HTTPException(status_code=404, detail="public demo mode is not enabled on this server")
+        if not limits.allow("s:" + _client_ip(request), demo_cfg["sessions_per_ip"], 3600):
+            raise HTTPException(status_code=429, detail="rate limit: too many demo sessions from this address")
+        got = sessions.demo_login()
+        if got is None:
+            raise HTTPException(status_code=503, detail="the demo is at capacity, try again later")
+        sid, csrf, exp, visitor = got
+        response.set_cookie(COOKIE, sid, httponly=True, samesite="strict", secure=_is_https(request), path="/",
+                            max_age=max(1, int(exp - time.time())))
+        return {"authenticated": True, "csrf": csrf, "csrf_token": csrf, "expires_at": exp, "kind": "demo",
+                "visitor": visitor, "public_demo": True}
 
     @app.delete("/api/session", response_model=SessionOut)
     def session_logout(request: Request, response: Response) -> dict:
         sessions.logout(request.cookies.get(COOKIE))
-        response.delete_cookie(COOKIE, path="/", httponly=True, samesite="strict", secure=False)
-        return {"authenticated": False}
+        response.delete_cookie(COOKIE, path="/", httponly=True, samesite="strict", secure=_is_https(request))
+        return {"authenticated": False, "public_demo": demo}
 
     @app.post("/api/jobs/{job_id}/approve", response_model=ApproveOut)
     def approve_v1(job_id: str, body: ApproveIn, request: Request,
@@ -796,42 +955,72 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
 
     # ------------------------------------------------------------------ v6 missions
     @app.post("/api/v6/missions", response_model=MissionView)
-    def mission_create(body: MissionCreateIn) -> MissionView:
-        project_path = _mission_call(mission_input.public_project, body.project_path)
+    def mission_create(body: MissionCreateIn, request: Request,
+                       x_csrf: Optional[str] = Header(default=None)) -> MissionView:
         from cpath.v6 import runtime_model
 
-        budget = runtime_model.default_budget() if body.model_budget_usd is None else body.model_budget_usd
-        model = runtime_model.mission_model() if body.interpreter_model is None else body.interpreter_model
-        return _mission_call(missions.create_mission, body.objective, project_path, budget, model)
+        visitor = ""
+        if demo and not _operator(request):
+            _demo_write(request, x_csrf)
+            visitor = _demo_visitor(request)
+            if not limits.allow("m:" + _client_ip(request), demo_cfg["missions_per_ip"], 600):
+                raise HTTPException(status_code=429, detail="rate limit: too many missions from this address, try "
+                                                            "again in a few minutes")
+            if not limits.allow("m:*", demo_cfg["missions_per_hour"], 3600):
+                raise HTTPException(status_code=429, detail="the demo has reached its hourly mission limit, try "
+                                                            "again later")
+            # the visitor chooses only the objective: synthetic project, server model, clamped inference budget
+            project_path = ""
+            budget = min(runtime_model.default_budget(), demo_cfg["mission_budget_usd"])
+            model = runtime_model.mission_model()
+        else:
+            project_path = _mission_call(mission_input.public_project, body.project_path)
+            budget = runtime_model.default_budget() if body.model_budget_usd is None else body.model_budget_usd
+            model = runtime_model.mission_model() if body.interpreter_model is None else body.interpreter_model
+        view = _mission_call(missions.create_mission, body.objective, project_path, budget, model)
+        if visitor:
+            with owner_lock:
+                demo_owner[view.mission_id] = visitor
+        return view
 
     @app.get("/api/v6/missions", response_model=list[MissionView])
-    def mission_list() -> list[MissionView]:
-        return _mission_call(missions.list_missions)
+    def mission_list(request: Request) -> list[MissionView]:
+        views = _mission_call(missions.list_missions)
+        if demo and not _operator(request):
+            visitor = _demo_visitor(request)
+            with owner_lock:
+                mine = {m for m, v in demo_owner.items() if visitor and v == visitor}
+            views = [v for v in views if v.mission_id in mine]
+        return views
 
     @app.get("/api/v6/missions/{mission_id}", response_model=MissionView)
-    def mission_status(mission_id: str) -> MissionView:
-        return _mission_call(missions.get_view, _mission_call(mission_input.plain_id, mission_id))
+    def mission_status(mission_id: str, request: Request) -> MissionView:
+        return _mission_call(missions.get_view, _scoped(request, mission_id))
 
     @app.post("/api/v6/missions/{mission_id}/step", response_model=MissionView)
-    def mission_step(mission_id: str) -> MissionView:
-        return _mission_call(missions.step, _mission_call(mission_input.plain_id, mission_id))
+    def mission_step(mission_id: str, request: Request, x_csrf: Optional[str] = Header(default=None)) -> MissionView:
+        _demo_write(request, x_csrf)
+        return _mission_call(missions.step, _scoped(request, mission_id))
 
     @app.post("/api/v6/missions/{mission_id}/run", response_model=MissionView)
-    def mission_run(mission_id: str, body: MissionRunIn = Body(default_factory=MissionRunIn)) -> MissionView:
-        return _mission_call(missions.run_until_blocked, _mission_call(mission_input.plain_id, mission_id),
-                             body.max_steps)
+    def mission_run(mission_id: str, request: Request, body: MissionRunIn = Body(default_factory=MissionRunIn),
+                    x_csrf: Optional[str] = Header(default=None)) -> MissionView:
+        _demo_write(request, x_csrf)
+        return _mission_call(missions.run_until_blocked, _scoped(request, mission_id), body.max_steps)
 
     @app.post("/api/v6/missions/{mission_id}/events", response_model=MissionView)
-    def mission_event(mission_id: str, body: MissionEventIn) -> MissionView:
-        return _mission_call(missions.inject_event, _mission_call(mission_input.plain_id, mission_id),
+    def mission_event(mission_id: str, body: MissionEventIn, request: Request,
+                      x_csrf: Optional[str] = Header(default=None)) -> MissionView:
+        _demo_write(request, x_csrf)
+        return _mission_call(missions.inject_event, _scoped(request, mission_id),
                              _mission_call(mission_input.event_kind, body.kind), body.payload)
 
     @app.post("/api/v6/missions/{mission_id}/clarify", response_model=MissionView)
     def mission_clarify(mission_id: str, body: MissionClarifyIn, request: Request,
                         x_csrf: Optional[str] = Header(default=None),
                         x_human_token: Optional[str] = Header(default=None)) -> MissionView:
-        channel, who = _human(request, x_csrf, x_human_token)
-        mission_id = _mission_call(mission_input.plain_id, mission_id)
+        channel, who = _human(request, x_csrf, x_human_token, allow_demo=True)
+        mission_id = _scoped(request, mission_id)
         with human._verified_mission_human(who, channel, mission_id):
             return _mission_call(missions.clarify, mission_id, body.ambiguity_id, body.answer, who)
 
@@ -839,19 +1028,20 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
     def mission_approve(mission_id: str, approval_id: str, body: MissionApproveIn, request: Request,
                         x_csrf: Optional[str] = Header(default=None),
                         x_human_token: Optional[str] = Header(default=None)) -> MissionView:
-        channel, who = _human(request, x_csrf, x_human_token)
-        mission_id = _mission_call(mission_input.plain_id, mission_id)
+        channel, who = _human(request, x_csrf, x_human_token, allow_demo=True)
+        mission_id = _scoped(request, mission_id)
+        _demo_approvable(request, mission_id)
         prefix = body.plan_hash_prefix.lower()
         with human._verified_mission_human(who, channel, mission_id, approval_id=approval_id, plan_hash_prefix=prefix):
             return _mission_call(missions.approve, mission_id, approval_id, who, prefix, conflict=True)
 
     @app.get("/api/v6/missions/{mission_id}/world")
-    def mission_world(mission_id: str) -> dict:
-        return _mission_call(missions.world_graph, _mission_call(mission_input.plain_id, mission_id))
+    def mission_world(mission_id: str, request: Request) -> dict:
+        return _mission_call(missions.world_graph, _scoped(request, mission_id))
 
     @app.get("/api/v6/missions/{mission_id}/decision")
-    def mission_decision(mission_id: str) -> Optional[dict]:
-        return _mission_call(missions.decision_view, _mission_call(mission_input.plain_id, mission_id))
+    def mission_decision(mission_id: str, request: Request) -> Optional[dict]:
+        return _mission_call(missions.decision_view, _scoped(request, mission_id))
 
     @app.get("/api/v6/specialists")
     def mission_specialists() -> dict:
@@ -861,9 +1051,8 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
         return _mission_call(list_specialists)
 
     @app.post("/api/v6/verify_certificate")
-    def mission_verify_certificate(body: MissionVerifyIn) -> dict:
-        return _mission_call(missions.verify_certificate, _mission_call(mission_input.plain_id, body.mission_id),
-                             body.certificate)
+    def mission_verify_certificate(body: MissionVerifyIn, request: Request) -> dict:
+        return _mission_call(missions.verify_certificate, _scoped(request, body.mission_id), body.certificate)
 
     @app.get("/api/v6/decision/sweep")
     def mission_sweep(param_x: str, param_y: str, fixed: str = "{}", n: int = Query(default=21, ge=2, le=101)) -> dict:
@@ -877,12 +1066,12 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
     def mission_cancel(mission_id: str, request: Request, body: MissionCancelIn = Body(default_factory=lambda: MissionCancelIn()),
                        x_csrf: Optional[str] = Header(default=None),
                        x_human_token: Optional[str] = Header(default=None)) -> MissionView:
-        _, who = _human(request, x_csrf, x_human_token)
-        return _mission_call(missions.cancel, _mission_call(mission_input.plain_id, mission_id), who, body.reason)
+        _, who = _human(request, x_csrf, x_human_token, allow_demo=True)
+        return _mission_call(missions.cancel, _scoped(request, mission_id), who, body.reason)
 
     @app.get("/api/v6/missions/{mission_id}/events")
-    def mission_events(mission_id: str, after: int = Query(default=0, ge=0)) -> dict:
-        mid = _mission_call(mission_input.plain_id, mission_id)
+    def mission_events(mission_id: str, request: Request, after: int = Query(default=0, ge=0)) -> dict:
+        mid = _scoped(request, mission_id)
         return {"mission_id": mid, "events": _mission_call(missions.events, mid, after)}
 
     @app.get("/api/v6/missions/{mission_id}/events/stream")
@@ -893,7 +1082,7 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
         state or the timeout passes. Resume with ?after=<last seq> (or the Last-Event-ID header)."""
         import asyncio
 
-        mid = _mission_call(mission_input.plain_id, mission_id)
+        mid = _scoped(request, mission_id)
         _mission_call(missions.get_view, mid)  # 404 before streaming
         last = request.headers.get("last-event-id")
         seq0 = int(last) if last and last.isdigit() else after
@@ -927,11 +1116,12 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
         return _mission_call(missions.workflow_contracts, objective)
 
     @app.post("/api/v6/specialists/{name}/invoke")
-    def specialist_invoke(name: str, body: SpecialistInvokeIn) -> dict:
-        mid = _mission_call(mission_input.plain_id, body.mission_id) if body.mission_id else ""
+    def specialist_invoke(name: str, body: SpecialistInvokeIn, request: Request) -> dict:
+        mid = _scoped(request, body.mission_id) if body.mission_id else ""
+        project = "" if demo and not _operator(request) else body.project_path
         try:
             return _mission_call(missions.invoke_specialist, name, body.inputs, mid,
-                                 _mission_call(mission_input.public_project, body.project_path))
+                                 _mission_call(mission_input.public_project, project))
         except KeyError as error:
             raise HTTPException(status_code=404, detail=f"unknown specialist {name}") from error
 

@@ -1,5 +1,13 @@
 # Axiom (CriticalPath): decision intelligence for construction projects
 
+## Live deployed website: [axiom-uo7h.onrender.com](https://axiom-uo7h.onrender.com/)
+
+**Try it now in your browser, with nothing to install and no API key needed.** Open
+[**Try it yourself**](https://axiom-uo7h.onrender.com/try), pick a suggested objective, and watch the pipeline run.
+When Axiom asks for approval, you are the reviewer: type the plan code and approve. Your session is private to your
+browser, the project is synthetic and every action is simulated (see [Public demo mode](#public-demo-mode-hosted-deployments-eg-render)).
+The free hosting tier sleeps when idle, so the first load can take up to a minute.
+
 Kaya AI Grand Challenge, Track 01. **All project data is synthetic (Project Alpha); every action is simulated.**
 
 A supplier is late. Axiom tells you whether the deadline actually moves, what the cheapest reliable fix costs,
@@ -52,13 +60,53 @@ python -m cpath.cli serve --port 8765
 With no backend at all, open `/try?replay=1` to watch the recorded runs. These are real API responses, labelled
 "Recorded run".
 
+## Public demo mode (hosted deployments, e.g. Render)
+
+On a hosted server, visitors cannot read the terminal where the one-time login token is printed. Set
+`AXIOM_PUBLIC_DEMO=1` (the `Dockerfile` sets it by default) and any visitor can approve **simulated** actions in the
+browser, under these rules:
+
+- **Isolation.** Each browser gets its own anonymous demo session (HttpOnly, SameSite=Strict cookie, `Secure` over
+  https; CSRF header on every write; expires after 2 hours). A visitor sees and acts on only the missions it created;
+  any other mission answers 404.
+- **Synthetic and simulated only.** A demo mission always uses the synthetic demo project and the server's runtime
+  model; project path, model and budget sent by the browser are ignored. Execution is simulated: nothing is sent to
+  anyone, and the demo session approves only simulated actions.
+- **The approval rules do not change.** The visitor still types the plan code (first characters of the current plan
+  hash). The server checks it, signs the approval with its own secret, binds it to that plan hash, and enforces
+  expiry. Certificates still verify independently. Agents, documents and events still cannot approve. Demo approvals
+  are recorded as `public demo visitor <id>`.
+- **Production approvals keep the token.** Demo sessions are refused on the production job approval and dispatch
+  routes (`/api/jobs/{id}/approve`, `/advance`). The operator's one-time token, printed in the server log, and the
+  CLI's `X-Human-Token` keep full authority. No endpoint ever returns a token, a session id or a key.
+- **Rate limits and spend caps.** Limits apply per client address (the proxy's `X-Forwarded-For` hop) and per
+  server. Each demo mission's model budget is capped, and the router enforces `CPATH_LLM_PROCESS_BUDGET_USD` for the
+  whole process. Once a budget is used up, missions fall back to the deterministic interpreter, and the UI labels
+  them that way.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `AXIOM_PUBLIC_DEMO` | off (`1` in the Dockerfile) | enable token-less demo visitor sessions |
+| `AXIOM_DEMO_MISSION_BUDGET_USD` | `0.08` | cap on each demo mission's model budget (the server default applies if lower) |
+| `AXIOM_DEMO_MISSIONS_PER_IP` | `6` | demo missions per client address per 10 minutes |
+| `AXIOM_DEMO_MISSIONS_PER_HOUR` | `60` | demo missions per hour for the whole server |
+| `AXIOM_DEMO_SESSIONS_PER_IP` | `10` | new demo sessions per client address per hour |
+| `AXIOM_DEMO_WRITES_PER_IP` | `240` | POST/DELETE requests per client address per 10 minutes |
+
+**Render setup.** Create a Web Service from this repository; Render builds the `Dockerfile` and redeploys on every
+push to `main`. Under *Environment*, set `CLINE_API_KEY` as a secret (never in the repo), then optionally
+`CPATH_RUNTIME_MODEL`, `CPATH_MISSION_MODEL_BUDGET_USD` and `CPATH_LLM_PROCESS_BUDGET_USD`. Values set there override the
+Dockerfile defaults. The process cap and the rate limits live in memory, so a restart or redeploy resets them. Set a
+spending limit on the Cline key itself as the hard ceiling. To turn the demo off, set `AXIOM_PUBLIC_DEMO=0`.
+
 ## Demo (3 minutes)
 
 1. **Home**: drag the supplier delay and watch whether the deadline moves. Play the recorded mission walkthrough.
 2. **Try it yourself** (chat): pick **"Hit a deadline with 90% confidence"**. You watch, step by step: the project
    loads, the model reads the objective, the specialists are composed, the **math engine** finds a $59,500 plan
    with a validated ≥ 94.4% chance of finishing on time, then the checks pass. Axiom stops for **your approval**:
-   paste the login token, type the 8-character plan code and approve. The result shows the cost–reliability
+   paste the login token (on the hosted public demo you are already a demo reviewer, so no token is needed), type
+   the 8-character plan code and approve. The result shows the cost–reliability
    frontier, the schedule moving from day 102 to day 87, and the chosen actions.
 3. Pick **"Chase every overdue submittal"**: 9 drafts, one approval, 9 messages in the simulated outbox.
 4. Type your own objective, e.g. *"Hall 2 energization by day 95 at 99% certainty; we can spend up to $80k."*
