@@ -117,3 +117,8 @@ Testing: vitest unit/component tests; Playwright journeys for each workspace in 
 (under `web/test-results/` or `web/e2e/screenshots/`, not committed if large).
 Acceptance: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` pass; Playwright journeys pass in replay
 mode; gate GREEN.
+
+Additional item from H1: `tests/test_web_guards.py::test_no_demo_number_literals_in_pages_or_components` currently
+fails on this branch ("day count 95" literal in `web/src/pages/workspace/common/Named.tsx` and
+`web/src/pages/workspace/Primitive.tsx`). You own those files: fix the cause (load the number from data instead of
+a literal), do not weaken the guard test.
