@@ -12,10 +12,12 @@ properties of the original transport and are not replayed (the replay transport 
 """
 from __future__ import annotations
 
+import json
 import shutil
 import tempfile
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
+from urllib.parse import parse_qsl, urlsplit
 
 from cpath.runtime import jobs
 from cpath.runtime.store import Store
@@ -23,6 +25,29 @@ from cpath.schemas import ProjectState
 
 BOUNDARY = ("job_created", "restart", "report")
 EQUIVALENT_OUTCOMES = {"delivered", "already_delivered", "reconciled"}
+
+
+def _recorded_route(url: str) -> tuple[str, list[tuple[str, str]]]:
+    parts = urlsplit(url)
+    return parts.path, sorted(parse_qsl(parts.query, keep_blank_values=True))
+
+
+def recorded_response(directory: Path, method: str, url: str, body: dict | None) -> tuple[int, Any] | None:
+    """Match an API request to the recorder's manifest using method, URL and JSON body."""
+    index = directory / "INDEX.json"
+    if not index.is_file():
+        return None
+    requested_route = _recorded_route(url)
+    requested_body = json.dumps(body, sort_keys=True)
+    for entry in json.loads(index.read_text(encoding="utf-8"))["entries"]:
+        if (entry["method"] != method or _recorded_route(entry["path"]) != requested_route
+                or json.dumps(entry["request"], sort_keys=True) != requested_body):
+            continue
+        fixture = (directory / entry["file"]).resolve()
+        if directory.resolve() not in fixture.parents or fixture.suffix != ".json":
+            raise ValueError("invalid recorded fixture path")
+        return entry["status"], json.loads(fixture.read_text(encoding="utf-8"))
+    return None
 
 
 def _steps(actions: list[dict]) -> list[dict]:

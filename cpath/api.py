@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import json
 import subprocess
 import threading
 from pathlib import Path
@@ -36,13 +37,16 @@ from typing import Any, Literal, Optional
 
 from fastapi import Body, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from cpath.project import ROOT
-from cpath.runtime import human, judge, records, service
+from cpath.runtime import human, judge, mission_input, records, service
 from cpath.runtime.session import COOKIE, HumanSessions
+from cpath.runtime.store import ConcurrentRunError
 from cpath.schemas import DelayCost, Deadline, Envelope, JobProgram, Probability, ProjectState
+from cpath.v6 import service as missions
+from cpath.v6.interfaces import MissionView
 
 HOST = "127.0.0.1"
 DEV_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]  # the Vite dev server only
@@ -364,6 +368,31 @@ class VerifyOut(BaseModel):
     commit: str
 
 
+class MissionCreateIn(BaseModel):
+    objective: str = Field(min_length=1)
+    project_path: str = ""
+    model_budget_usd: float = Field(default=0.0, ge=0, allow_inf_nan=False)
+    interpreter_model: str = ""
+
+
+class MissionRunIn(BaseModel):
+    max_steps: int = Field(default=50, ge=1, le=1000)
+
+
+class MissionEventIn(BaseModel):
+    kind: str
+    payload: dict = Field(default_factory=dict)
+
+
+class MissionClarifyIn(BaseModel):
+    ambiguity_id: str = Field(min_length=1)
+    answer: str = Field(min_length=1)
+
+
+class MissionApproveIn(BaseModel):
+    plan_hash_prefix: str = Field(pattern=r"^[0-9a-fA-F]{8,64}$")
+
+
 # --------------------------------------------------------------------------- helpers
 
 
@@ -392,6 +421,29 @@ def _call(fn, *a, **kw):
 def _compute(fn, *a, **kw):
     with _COMPUTE:
         return _call(fn, *a, **kw)
+
+
+def _mission_call(fn, *args, conflict: bool = False):
+    try:
+        return mission_input.call(fn, *args)
+    except mission_input.MissionUnavailable as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except ConcurrentRunError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail="mission or project not found") from error
+    except PermissionError as error:
+        raise HTTPException(status_code=403, detail="mission operation is not authorized") from error
+    except ValueError as error:
+        raise HTTPException(status_code=409 if conflict else 400, detail=str(error)) from error
+
+
+def _recorded_mission_mode(data):
+    if isinstance(data, list):
+        return [_recorded_mission_mode(item) for item in data]
+    if isinstance(data, dict) and {"mission_id", "status", "contract", "mode"} <= data.keys():
+        return {**data, "mode": "replay"}
+    return data
 
 
 def _baseline_card(project_path: str = "") -> dict[str, dict]:
@@ -499,7 +551,7 @@ def recompute(body: RecomputeBody) -> dict:
 
 
 def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[str] = None,
-               serve_ui: Optional[bool] = None) -> FastAPI:
+               serve_ui: Optional[bool] = None, replay_dir: Optional[Path] = None) -> FastAPI:
     """mode='replay' refuses every approval. login_token: the one-time human login token (only its hash is
     kept). serve_ui: serve web/dist at / (default: when web/dist/index.html exists)."""
     app = FastAPI(title="CriticalPath local API", version="1.0.0",
@@ -508,12 +560,39 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
                   openapi_url="/api/openapi.json", docs_url="/api/docs", redoc_url=None)
     app.state.mode = mode
     app.state.sessions = HumanSessions.with_token(login_token)
+    sessions: HumanSessions = app.state.sessions
+
+    if mode == "replay":
+        from cpath.runtime.replay import recorded_response
+
+        fixtures = replay_dir if replay_dir is not None else ROOT / "web" / "public" / "replay"
+
+        @app.middleware("http")
+        async def mission_replay(request: Request, call_next):
+            path = request.url.path
+            if not path.startswith("/api/v6/") or request.method not in {"GET", "POST"}:
+                return await call_next(request)
+            if request.method == "POST" and (path.rstrip("/").endswith("/clarify") or "/approvals/" in path):
+                return JSONResponse({"detail": "replay mode cannot authorize human decisions"}, status_code=403)
+            try:
+                raw = await request.body() if request.method == "POST" else b""
+                body = json.loads(raw) if raw else ({} if request.method == "POST" else None)
+            except ValueError:
+                return JSONResponse({"detail": "invalid replay request body"}, status_code=400)
+            try:
+                match = recorded_response(fixtures, request.method, str(request.url), body)
+            except (OSError, ValueError, KeyError, TypeError):
+                return JSONResponse({"detail": "recorded mission fixture is unavailable"}, status_code=503)
+            if match is None:
+                return JSONResponse({"detail": "no recorded response for this mission request"}, status_code=404)
+            status, data = match
+            return JSONResponse(_recorded_mission_mode(data), status_code=status)
+
     app.add_middleware(CORSMiddleware, allow_origins=DEV_ORIGINS, allow_credentials=True,
                        allow_methods=["GET", "POST", "DELETE"],
                        allow_headers=["Content-Type", "X-CSRF", "X-Human-Token"])
-    sessions: HumanSessions = app.state.sessions
 
-    def _human(request: Request, x_csrf: Optional[str], x_human_token: Optional[str]) -> tuple[str, str]:
+    def _human(request: Request, x_csrf: Optional[str], x_human_token: Optional[str]) -> tuple[human.MissionChannel, str]:
         """-> (channel, default approver) for a human request, or 401/403."""
         if x_human_token is not None:  # the CLI's channel
             if not human.check_token(x_human_token):
@@ -692,6 +771,76 @@ def create_app(mode: Literal["live", "replay"] = "live", login_token: Optional[s
             out["expected_plan_hash_prefix"] = p
             out["plan_matches_expected"] = bool(out["plan_hash_before"]) and len(p) >= 8                 and str(out["plan_hash_before"]).startswith(p)
         return out
+
+    # ------------------------------------------------------------------ v6 missions
+    @app.post("/api/v6/missions", response_model=MissionView)
+    def mission_create(body: MissionCreateIn) -> MissionView:
+        project_path = _mission_call(mission_input.public_project, body.project_path)
+        return _mission_call(missions.create_mission, body.objective, project_path, body.model_budget_usd,
+                             body.interpreter_model)
+
+    @app.get("/api/v6/missions", response_model=list[MissionView])
+    def mission_list() -> list[MissionView]:
+        return _mission_call(missions.list_missions)
+
+    @app.get("/api/v6/missions/{mission_id}", response_model=MissionView)
+    def mission_status(mission_id: str) -> MissionView:
+        return _mission_call(missions.get_view, _mission_call(mission_input.plain_id, mission_id))
+
+    @app.post("/api/v6/missions/{mission_id}/step", response_model=MissionView)
+    def mission_step(mission_id: str) -> MissionView:
+        return _mission_call(missions.step, _mission_call(mission_input.plain_id, mission_id))
+
+    @app.post("/api/v6/missions/{mission_id}/run", response_model=MissionView)
+    def mission_run(mission_id: str, body: MissionRunIn = Body(default_factory=MissionRunIn)) -> MissionView:
+        return _mission_call(missions.run_until_blocked, _mission_call(mission_input.plain_id, mission_id),
+                             body.max_steps)
+
+    @app.post("/api/v6/missions/{mission_id}/events", response_model=MissionView)
+    def mission_event(mission_id: str, body: MissionEventIn) -> MissionView:
+        return _mission_call(missions.inject_event, _mission_call(mission_input.plain_id, mission_id),
+                             _mission_call(mission_input.event_kind, body.kind), body.payload)
+
+    @app.post("/api/v6/missions/{mission_id}/clarify", response_model=MissionView)
+    def mission_clarify(mission_id: str, body: MissionClarifyIn, request: Request,
+                        x_csrf: Optional[str] = Header(default=None),
+                        x_human_token: Optional[str] = Header(default=None)) -> MissionView:
+        channel, who = _human(request, x_csrf, x_human_token)
+        mission_id = _mission_call(mission_input.plain_id, mission_id)
+        with human._verified_mission_human(who, channel, mission_id):
+            return _mission_call(missions.clarify, mission_id, body.ambiguity_id, body.answer, who)
+
+    @app.post("/api/v6/missions/{mission_id}/approvals/{approval_id}", response_model=MissionView)
+    def mission_approve(mission_id: str, approval_id: str, body: MissionApproveIn, request: Request,
+                        x_csrf: Optional[str] = Header(default=None),
+                        x_human_token: Optional[str] = Header(default=None)) -> MissionView:
+        channel, who = _human(request, x_csrf, x_human_token)
+        mission_id = _mission_call(mission_input.plain_id, mission_id)
+        prefix = body.plan_hash_prefix.lower()
+        with human._verified_mission_human(who, channel, mission_id, approval_id=approval_id, plan_hash_prefix=prefix):
+            return _mission_call(missions.approve, mission_id, approval_id, who, prefix, conflict=True)
+
+    @app.get("/api/v6/missions/{mission_id}/world")
+    def mission_world(mission_id: str) -> dict:
+        return _mission_call(missions.world_graph, _mission_call(mission_input.plain_id, mission_id))
+
+    @app.get("/api/v6/missions/{mission_id}/decision")
+    def mission_decision(mission_id: str) -> Optional[dict]:
+        return _mission_call(missions.decision_view, _mission_call(mission_input.plain_id, mission_id))
+
+    @app.get("/api/v6/specialists")
+    def mission_specialists() -> dict:
+        list_specialists = getattr(missions, "list_specialists", None)
+        if list_specialists is None:
+            raise HTTPException(status_code=503, detail="mission service does not yet expose specialist stats")
+        return _mission_call(list_specialists)
+
+    @app.get("/api/v6/decision/sweep")
+    def mission_sweep(param_x: str, param_y: str, fixed: str = "{}", n: int = Query(default=21, ge=2, le=101)) -> dict:
+        fixed_values = _mission_call(json.loads, fixed)
+        if not isinstance(fixed_values, dict):
+            raise HTTPException(status_code=400, detail="fixed must be a JSON object")
+        return _mission_call(missions.decision_sweep, param_x, param_y, fixed_values, n)
 
     # ------------------------------------------------------------------ records
     @app.get("/api/benchmarks", response_model=BenchmarksOut)

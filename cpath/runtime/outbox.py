@@ -9,19 +9,20 @@ Row states: intent -> dispatched -> acknowledged | obsolete.
 
 Crash window: if the process dies after the provider accepted a message but before the local ack commits,
 the row is still `dispatched`. On restart the dispatcher re-sends with the same idempotency key, the provider
-answers "duplicate", and the row is acknowledged. The result is an exactly-once *effect* in the SIMULATED
-mailbox (MailboxTransport, which refuses duplicate keys). Real email providers differ: not all accept an
-idempotency key, and SMTP itself has none, so a real deployment needs a provider that deduplicates on a key
-(or a status query) to keep this property.
+answers "duplicate", and the row is acknowledged. This is at-least-once transport with a deduplicating
+simulated receiver. A production adapter needs provider-side key retention and a reconciliation query to
+resolve an ambiguous acknowledgement safely.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterable, Optional
+from typing import Iterable, Iterator, Optional
 
-from cpath.runtime.store import _append_jsonl, read_jsonl
+from cpath.runtime.store import _append_jsonl, atomic_write_text, read_jsonl
 from cpath.schemas import OutboxMessage
 
 ACKED = ("acknowledged", "delivered")  # "delivered" = acknowledged in stores written before G3
@@ -50,7 +51,7 @@ class MailboxTransport:
         self.refused = 0
 
     def keys(self) -> set[str]:
-        return {m["key"] for m in read_jsonl(self.path)}
+        return {m["key"] for m in self.messages()}
 
     def has(self, key: str) -> bool:
         return key in self.keys()
@@ -60,16 +61,38 @@ class MailboxTransport:
         return self.has(key)
 
     def messages(self) -> list[dict]:
-        return read_jsonl(self.path)
+        with self._lock():
+            return read_jsonl(self.path)
+
+    @contextmanager
+    def _lock(self) -> Iterator[None]:
+        """Serialize receiver updates across processes while retaining the existing mailbox format."""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        con = sqlite3.connect(self.path.with_suffix(self.path.suffix + ".lock.sqlite"), isolation_level=None, timeout=30)
+        try:
+            con.execute("BEGIN IMMEDIATE")
+            yield
+        finally:
+            con.close()
 
     def deliver(self, msg: OutboxMessage) -> str:
         self.calls += 1
         if self.calls in self.fail_on_calls:
             raise TransportError(f"simulated mail server failure on call {self.calls}")
-        if self.has(msg.key):
-            self.refused += 1
-            return "already_delivered"
-        _append_jsonl(self.path, msg.model_dump())
+        try:
+            with self._lock():
+                messages = read_jsonl(self.path)
+                incoming = msg.model_dump(mode="json")
+                previous = next((item for item in messages if item["key"] == msg.key), None)
+                if previous is not None:
+                    if previous != incoming:
+                        raise TransportError("idempotency key was reused for a different message")
+                    self.refused += 1
+                    return "already_delivered"
+                messages.append(incoming)
+                atomic_write_text(self.path, "".join(canonical_json(item) + "\n" for item in messages))
+        except (OSError, sqlite3.Error) as error:
+            raise TransportError(f"simulated receiver unavailable ({type(error).__name__})") from error
         return "delivered"
 
 
@@ -115,7 +138,10 @@ class Outbox:
     def send(self, action_id: str) -> str:
         """Send with the provider-side idempotency key. "delivered" | "already_delivered" (provider: duplicate).
         Raises TransportError on a (simulated) failure; the row stays `dispatched` for a retry."""
-        return self.transport.deliver(OutboxMessage.model_validate(self.records[action_id]["msg"]))
+        outcome = self.transport.deliver(OutboxMessage.model_validate(self.records[action_id]["msg"]))
+        if outcome not in ("delivered", "already_delivered"):
+            raise TransportError("provider returned no recognized acknowledgement")
+        return outcome
 
     def mark_acknowledged(self, action_id: str, outcome: str) -> None:
         rec = self.records[action_id]
@@ -140,7 +166,11 @@ class Outbox:
         lookup = getattr(self.transport, "lookup", None)
         if lookup is None:
             return None
-        return bool(lookup(self.records[action_id]["msg"]["key"]))
+        try:
+            result = lookup(self.records[action_id]["msg"]["key"])
+        except (TransportError, OSError, sqlite3.Error):
+            return None
+        return result if isinstance(result, bool) else None
 
 
 def canonical_json(obj) -> str:

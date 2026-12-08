@@ -20,13 +20,84 @@ import os
 import secrets
 import subprocess
 import sys
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Iterator, Literal, Optional
 
 from cpath.project import ROOT
+from cpath.runtime.approvals import ApprovalBinding, BoundApproval
 
 TOKEN_ENV = "CPATH_HUMAN_TOKEN_FILE"  # override the token location (tests); never an MCP parameter
 CHANNELS = {"cli", "cli:simulated", "api", "web"}  # web = the UI with a human session (cpath.api)
+
+MissionChannel = Literal["api", "web", "cli"]
+
+
+@dataclass(frozen=True)
+class _MissionHuman:
+    who: str
+    channel: MissionChannel
+    mission_id: str
+    approval_id: str | None
+    plan_hash_prefix: str
+
+
+_mission_human: ContextVar[_MissionHuman | None] = ContextVar("mission_human", default=None)
+
+
+@contextmanager
+def _verified_mission_human(who: str, channel: MissionChannel, mission_id: str, *, approval_id: str | None = None,
+                            plan_hash_prefix: str = "") -> Iterator[None]:
+    """Used at the authenticated HTTP or interactive CLI boundary, within the service call."""
+    reset = _mission_human.set(_MissionHuman(who, channel, mission_id, approval_id, plan_hash_prefix))
+    try:
+        yield
+    finally:
+        _mission_human.reset(reset)
+
+
+def _require_mission_actor(who: str, mission_id: str) -> _MissionHuman:
+    actor = _mission_human.get()
+    if actor is None or actor.who != who or actor.mission_id != mission_id:
+        raise PermissionError("a verified human channel is required")
+    return actor
+
+
+def require_mission_human(who: str, mission_id: str, *, approval_id: str | None = None) -> MissionChannel:
+    actor = _require_mission_actor(who, mission_id)
+    if actor.approval_id != approval_id:
+        raise PermissionError("the verified human channel does not authorize this operation")
+    return actor.channel
+
+
+def _bound_signature(token: str, fields: dict) -> str:
+    message = json.dumps(fields, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hmac.new(token.encode("utf-8"), b"cpath:mission-approval:v1\x00" + message, hashlib.sha256).hexdigest()
+
+
+def sign_bound_approval(binding: ApprovalBinding, approval_id: str, who: str, day: int) -> BoundApproval:
+    """Sign the server-owned current binding, inside the authenticated service call."""
+    actor = _require_mission_actor(who, binding.mission_id)
+    if actor.approval_id != approval_id:
+        raise PermissionError("the human approval request does not confirm this approval ID")
+    if resolve_hash(actor.plan_hash_prefix, binding.plan_hash) is None:
+        raise ValueError("the confirmed prefix does not match the current plan hash")
+    if day > binding.expires_day:
+        raise ValueError("cannot grant an expired approval")
+    fields = {"id": approval_id, "binding": binding.model_dump(mode="json"), "approved_by": who,
+              "role": "human", "channel": actor.channel, "day": day}
+    return BoundApproval.model_validate({**fields, "signature": _bound_signature(ensure_token(), fields)})
+
+
+def verify_bound_signature(approval: BoundApproval) -> bool:
+    """Verify inside the credential boundary. Callers receive only a yes/no result."""
+    token = read_token()
+    if not token:
+        return False
+    fields = approval.model_dump(mode="json", exclude={"signature", "status", "reason"})
+    return hmac.compare_digest(_bound_signature(token, fields), approval.signature)
 
 
 def token_path() -> Path:

@@ -121,8 +121,8 @@ class SqliteStore:
 
     # ------------------------------------------------------------------ events
     def events(self) -> list[Event]:
-        rows = self._read("SELECT seq, day, kind, payload FROM events ORDER BY seq")
-        return [Event(seq=s, day=d, kind=k, payload=json.loads(p)) for s, d, k, p in rows]
+        rows = self._read("SELECT seq, day, kind, payload, external_id FROM events ORDER BY seq")
+        return [Event(seq=s, day=d, kind=k, payload=json.loads(p), external_id=e) for s, d, k, p, e in rows]
 
     def duplicate_events(self) -> dict[int, int]:
         """seq -> seq of the first event with the same external_id."""
@@ -133,28 +133,37 @@ class SqliteStore:
 
     def append_event(self, event: Event) -> bool:
         """Append if this seq is not already logged. Returns True if appended."""
-        ext = _store.event_external_id(event)
         with self._tx() as con:
             if con.execute("SELECT 1 FROM events WHERE seq=?", (event.seq,)).fetchone():
                 return False
-            dup = None
-            if ext is not None:
-                row = con.execute("SELECT seq FROM events WHERE external_id=? AND duplicate_of IS NULL",
-                                  (ext,)).fetchone()
-                dup = row[0] if row else None
-            con.execute("INSERT INTO events (seq, external_id, duplicate_of, day, kind, payload, recorded_at) "
-                        "VALUES (?,?,?,?,?,?,?)", (event.seq, ext, dup, event.day, event.kind,
-                                                   _j(event.payload or {}), _now()))
+            self._insert_event(con, event)
         return True
 
-    def new_event(self, day: int, kind: str, payload: dict) -> Event:
+    @staticmethod
+    def _insert_event(con: sqlite3.Connection, event: Event) -> None:
+        ext = _store.event_external_id(event)
+        dup = None
+        if ext is not None:
+            row = con.execute("SELECT seq FROM events WHERE external_id=? AND duplicate_of IS NULL",
+                              (ext,)).fetchone()
+            dup = row[0] if row else None
+        con.execute("INSERT INTO events (seq, external_id, duplicate_of, day, kind, payload, recorded_at) "
+                    "VALUES (?,?,?,?,?,?,?)", (event.seq, ext, dup, event.day, event.kind,
+                                               _j(event.payload or {}), _now()))
+
+    def new_event(self, day: int, kind: str, payload: dict, *, external_id: str | None = None,
+                  before_seq: int | None = None) -> Event:
         """Record a new input event with the next free seq (allocated inside the write transaction)."""
         with self._tx() as con:
-            seq = con.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM events").fetchone()[0]
-            ev = Event(seq=seq, day=day, kind=kind, payload=payload)
-            con.execute("INSERT INTO events (seq, external_id, duplicate_of, day, kind, payload, recorded_at) "
-                        "VALUES (?,?,?,?,?,?,?)", (seq, _store.event_external_id(ev), None, day, kind,
-                                                   _j(payload or {}), _now()))
+            if before_seq is None:
+                seq = con.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM events").fetchone()[0]
+            else:
+                seq = con.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM events WHERE seq < ?",
+                                  (before_seq,)).fetchone()[0]
+                if seq >= before_seq:
+                    raise ValueError("input event sequence space is exhausted")
+            ev = Event(seq=seq, day=day, kind=kind, payload=payload, external_id=external_id)
+            self._insert_event(con, ev)
         return ev
 
     # ------------------------------------------------------------------ actions
