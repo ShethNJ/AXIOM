@@ -27,6 +27,7 @@ has no approval path at all.
 """
 from __future__ import annotations
 
+import os
 import argparse
 import functools
 import json
@@ -48,7 +49,7 @@ from cpath.schemas import DelayCost, Deadline, Envelope, JobProgram, Probability
 from cpath.v6 import service as missions
 from cpath.v6.interfaces import MissionView
 
-HOST = "127.0.0.1"
+HOST = os.environ.get("AXIOM_HOST", "127.0.0.1")  # loopback unless a deployment opts in
 DEV_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]  # the Vite dev server only
 WEB_DIST = ROOT / "web" / "dist"
 _COMPUTE = threading.Lock()  # analyzers keep process-wide caches: one computation at a time
