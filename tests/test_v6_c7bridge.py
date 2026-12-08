@@ -1,47 +1,12 @@
 """C7 bridge (A): Axiom v6 (deterministic, no model) through the mission service on C7 dev items (simulated)."""
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
 import pytest
 
 from bench.c7.run import run_split
 from cpath.v6 import c7bridge, service
-from cpath.v6.interfaces import EnvAction
+from cpath.v6.c7agent import V6Agent
 from gen.c7.dataset import cases
-
-
-class V6Agent:
-    name = "axiom-v6-deterministic"
-
-    def __init__(self, workspace: Path):
-        self.ws = workspace
-        self.ck = workspace / "agent.json"
-        self.state = json.loads(self.ck.read_text()) if self.ck.exists() else None
-
-    def start(self, objective, project, authority):
-        p = self.ws / "project.json"
-        p.write_text(json.dumps(project))
-        v = service.create_mission(objective, str(p), evaluation_context={"track": "c7", "authority": authority})
-        self.state = {"mid": v.mission_id, "cursor": len(v.trace) + 1}
-        self.ck.write_text(json.dumps(self.state))
-
-    def step(self, obs):
-        if obs.done:
-            return []
-        service.inject_event(self.state["mid"], "evaluation_observation", obs.model_dump(mode="json"))
-        v = service.step(self.state["mid"])
-        acts = []
-        for t in v.trace:
-            if t.seq >= self.state["cursor"]:
-                acts += [EnvAction.model_validate(a) for a in t.detail.get("env_actions", [])]
-                self.state["cursor"] = t.seq + 1
-        self.ck.write_text(json.dumps(self.state))
-        return acts
-
-    def usage(self):
-        return []
 
 
 @pytest.fixture(autouse=True)
