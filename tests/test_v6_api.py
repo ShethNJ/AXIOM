@@ -32,7 +32,7 @@ def facade(monkeypatch):
             return result
         monkeypatch.setattr(service, name, run, raising=False)
 
-    for name in ("create_mission", "get_view", "step", "run_until_blocked", "inject_event"):
+    for name in ("create_mission", "get_view", "step", "run_until_blocked", "inject_event", "request_approval"):
         fake(name, view)
     fake("list_missions", [view])
     fake("world_graph", {"version": 0, "nodes": [], "edges": []})
@@ -140,7 +140,7 @@ def test_mcp_missions_request_but_cannot_grant_or_clarify(facade, monkeypatch):
     assert mcp_server.mission_inject_event(view.mission_id, "document_ingested", {})["result"]["mission_id"] == view.mission_id
     assert mcp_server.mission_create("check", "../private.json")["needs_human"]
     assert mcp_server.mission_status("..")["needs_human"]
-    assert [call[0] for call in calls] == ["get_view", "create_mission", "step", "get_view", "inject_event"]
+    assert [call[0] for call in calls] == ["get_view", "create_mission", "step", "request_approval", "inject_event"]
 
 
 def test_cli_mission_commands_and_interactive_confirmation(facade, monkeypatch, capsys):

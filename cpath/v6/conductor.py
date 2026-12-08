@@ -70,6 +70,7 @@ class Mission(BaseModel):
     inbox: list[dict] = []
     outbox: list[dict] = []
     certificates: list[ActionCertificate] = []
+    bound_approvals: dict[str, dict] = {}  # approval id -> runtime.approvals.BoundApproval (human-signed)
     invalidated: list[str] = []
     executed: list[str] = []
     model_budget_usd: float = 0.0
@@ -358,7 +359,7 @@ def inject_event(mission_id: str, kind: str, payload: dict) -> MissionView:
 
 
 def clarify(mission_id: str, ambiguity_id: str, answer: str, human: str) -> MissionView:
-    _check_human(human)
+    _check_human(human, mission_id)
     answer = (answer or "").strip()
     if not answer or len(answer) > 500:
         raise ValueError("answer must be 1-500 characters")
@@ -383,13 +384,29 @@ def clarify(mission_id: str, ambiguity_id: str, answer: str, human: str) -> Miss
         return _view(m, w)
 
 
-def _check_human(human: str) -> None:
+def _check_human(human: str, mission_id: str, approval_id: Optional[str] = None) -> str:
+    """Approvals and clarifications are accepted only inside a verified human channel opened by the authenticated
+    HTTP session / human token or the interactive CLI (cpath.runtime.human). No agent tool opens one. -> channel"""
     if not human or not isinstance(human, str) or _AGENT_IDS.match(human.strip()):
         raise PermissionError("approvals and clarifications come only from an authenticated human session")
+    from cpath.runtime import human as human_channel
+
+    return human_channel.require_mission_human(human, mission_id, approval_id=approval_id)
+
+
+def _binding(m: Mission, w: World, ap: Any) -> Any:
+    """The exact scope a human signs (runtime.approvals.ApprovalBinding): this mission, this decision's plan hash,
+    the evidence fingerprint under it, the contract, and the expiry. Plan identity is the plan hash."""
+    from cpath.runtime.approvals import ApprovalBinding
+
+    return ApprovalBinding(mission_id=m.id, action_id=ap.decision_id, action_payload_hash=ap.plan_hash,
+                           plan_version=0, plan_hash=ap.plan_hash, evidence_hash=w.evidence_hash(ap.decision_id),
+                           contract_hash=m.contract.content_hash(),
+                           expires_day=ap.expires_day if ap.expires_day is not None else 10 ** 6)
 
 
 def approve(mission_id: str, approval_id: str, human: str, plan_hash_prefix: str) -> MissionView:
-    _check_human(human)
+    channel = _check_human(human, mission_id, approval_id)
     if not plan_hash_prefix or len(plan_hash_prefix) < 8:
         raise ValueError("give at least 8 characters of the plan hash being approved")
     with _LOCK:
@@ -409,11 +426,15 @@ def approve(mission_id: str, approval_id: str, human: str, plan_hash_prefix: str
             ap.status = "expired"
             _save(m, w)
             raise PermissionError("approval request expired")
+        from cpath.runtime import human as human_channel
+
+        bound = human_channel.sign_bound_approval(_binding(m, w, ap), approval_id, human, m.day)
+        m.bound_approvals[approval_id] = bound.model_dump(mode="json")
         ap.status, ap.approved_by, ap.day = "granted", human, m.day
         if m.pending and m.pending.approval_id == approval_id:
             m.pending.approval_status, m.pending.approval_usable = "granted", True
-        _trace(m, "request_approval", "human", f"{human} approved {approval_id} (plan {ap.plan_hash[:12]})",
-               decision_id=ap.decision_id)
+        _trace(m, "request_approval", "human", f"{human} approved {approval_id} (plan {ap.plan_hash[:12]}) via "
+               f"the {channel} channel", {"channel": channel}, decision_id=ap.decision_id)
         m.status = "executing"
         _save(m, w)
         return _view(m, w)
@@ -765,6 +786,20 @@ def _execute(m: Mission, w: World, s: ProjectState, rec: DecisionRecord, c: Cand
         _trace(m, "execute", "deterministic", f"duplicate delivery suppressed (idempotency key {key})")
         m.pending, m.status = None, "monitoring"
         return
+    # independent authorization check at the dispatch boundary: a human-signed approval whose binding still matches
+    from cpath.runtime.approvals import BoundApproval, consume_bound_approval
+
+    raw = m.bound_approvals.get(ap.id)
+    try:
+        if raw is None:
+            raise ValueError("no human-signed approval record")
+        used = consume_bound_approval(BoundApproval.model_validate(raw), _binding(m, w, ap), m.day)
+    except ValueError as e:
+        _trace(m, "execute", "deterministic", f"execution refused: {e}", decision_id=rec.id)
+        m.invalidated = sorted(set(m.invalidated) | {p.decision_id})
+        m.pending, m.status = None, "planning"
+        return
+    m.bound_approvals[ap.id] = used.model_dump(mode="json")
     lv = {x.id: x for x in s.levers}
     dec = w.decisions[p.decision_id]
     cand = dec.params.get("candidate", {})
@@ -840,7 +875,9 @@ def _certificate(m: Mission, w: World, rec: DecisionRecord, p: meta.Pending, aid
         uncertainty={"method": plan_rec.method},
         justification={"method": plan_rec.method, "decision_record": plan_rec.id, "world_version": w.version,
                        "recompute": "cpath.v6.meta.decide(planning_state(mission), MetaInput)"},
-        authorization={"required": True, "role": ap.approved_by, "approval_id": ap.id, "plan_hash": ap.plan_hash},
+        authorization={"required": True, "role": ap.approved_by, "approval_id": ap.id, "plan_hash": ap.plan_hash,
+                       "channel": m.bound_approvals.get(ap.id, {}).get("channel", ""),
+                       "signature_verified": ap.id in m.bound_approvals},
         plan_version=m.plan_version, world_version=w.version, contract_hash=m.contract.content_hash(),
         issued_day=m.day, expires_day=ap.expires_day)
     return cert.model_copy(update={"hash": canonical_hash(cert.model_dump(mode="json", exclude={"hash"}))})
@@ -886,3 +923,18 @@ def _step_c7(m: Mission, w: World) -> None:
                    {"env_actions": actions})
         if m.c7.get("declared"):
             m.status = "monitoring"
+
+
+def list_specialists() -> dict:
+    from cpath.v6.specialists import Registry
+
+    reg = Registry()
+    return {"specialists": [{"spec": s.model_dump(mode="json"),
+                             "stats": {k: e.model_dump(mode="json") for k, e in reg.stats(s.name).items()}}
+                            for s in reg.specs()]}
+
+
+def request_approval(mission_id: str) -> MissionView:
+    """Idempotent: runs the loop until it blocks; an already-requested approval is shown, not re-requested. The
+    loop can only *request* approvals; granting needs the verified human channel (`approve`)."""
+    return run_until_blocked(mission_id)

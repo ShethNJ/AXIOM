@@ -87,3 +87,18 @@ def decision_sweep(param_x: str, param_y: str, fixed: Optional[dict] = None, n: 
     from cpath.v6 import meta
 
     return meta.sweep(param_x, param_y, fixed or {}, n)
+
+
+def list_specialists() -> dict:
+    """{"specialists": [{"spec": SpecialistSpec json, "stats": {name: Estimate json}}]} from worker D's registry;
+    stats are measured from the call ledger (empty estimates when nothing was measured)."""
+    from cpath.v6 import conductor
+
+    return conductor.list_specialists()
+
+
+def request_approval(mission_id: str) -> MissionView:
+    """Advance the mission until it is blocked (normally on a human approval request). Never grants anything."""
+    from cpath.v6 import conductor
+
+    return conductor.request_approval(mission_id)

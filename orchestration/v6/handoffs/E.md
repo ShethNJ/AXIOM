@@ -69,3 +69,27 @@ The existing supported CLI entry point is `python -m cpath.cli mission new|step|
 ```
 
 Regenerate the README tool table with `C:/dev/cp-venv/Scripts/python.exe tasks.py docs` after adding the conductor. The generated table will pick up `mission_create`, `mission_inject_event`, `mission_request_approval`, `mission_status` and `mission_step`. The README and `STATUS.md` are coordinator-owned for this integration.
+
+## Completed by H1 (2026-12-08, after the worker's usage-limit stop)
+
+- The real conductor enforces the human channel itself, not only the HTTP layer. `conductor.approve` and
+  `conductor.clarify` call `require_mission_human` and refuse any in-process caller that lacks the verified channel.
+  `approve` signs a `BoundApproval` with `sign_bound_approval` over an `ApprovalBinding`: mission, decision,
+  plan hash, the evidence fingerprint of the decision's dependencies, contract hash and expiry. The approval is
+  stored privately in the mission (`bound_approvals`). Before dispatch, `_execute` calls `consume_bound_approval`
+  and refuses if the signature, binding or expiry no longer holds. Certificates record `channel` and
+  `signature_verified`.
+- Not wired: the full `certs.check_certificate` / `authorize_dispatch` path, which needs a `CertificateSnapshot`
+  with per-alternative `LossInputs`. The conductor's certificates are self-hashed and the authorization check above
+  is independent, but the economic recheck from `certs.py` is not run at dispatch. Treat this as a limitation.
+- `service.list_specialists` (D's registry plus measured stats; `/api/v6/specialists` now returns 200) and
+  `service.request_approval` (runs the loop until it blocks and never grants) were added.
+- `pyproject.toml` gains `[project.scripts] cpath = "cpath.cli:main"`.
+- New test `tests/test_v6_api_e2e.py` drives the real conductor end to end through `/api/v6`:
+  - creates a mission and runs it;
+  - approves only via a web session with CSRF;
+  - answers the question and runs the mission to done;
+  - checks that certificate hashes and the human signatures verify, and that a forged approver fails;
+  - checks that a document event and `approval_given` cannot approve;
+  - checks that MCP has no approve or clarify tool, and that an in-process `service.approve` without the channel
+    raises `PermissionError`.
