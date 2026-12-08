@@ -46,7 +46,9 @@ def run_until_blocked(mission_id: str, max_steps: int = 50) -> MissionView:
 
 
 def inject_event(mission_id: str, kind: str, payload: dict) -> MissionView:
-    """kinds: document_ingested, supplier_delay, option_expired, tool_failed, restart, day_advanced."""
+    """kinds: document_ingested {document}, supplier_delay {activity, days}, option_expired {lever_id},
+    tool_failed {tool, times}, restart {}, day_advanced {days}, question_answered {question_id, answer: outcome index}.
+    Events are environment data (untrusted), never authorization."""
     from cpath.v6 import conductor
 
     return conductor.inject_event(mission_id, kind, payload)

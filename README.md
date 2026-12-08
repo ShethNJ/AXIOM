@@ -218,6 +218,11 @@ The block below is generated from the code by `python tasks.py docs`. `tests/tes
 | `job_log` | Every step the job took, every event it saw, every message it sent, and its saved state. |
 | `list_actions` | Every step a job took (its durable action log). |
 | `logistics` | Coordinate delivery and installation windows and shared equipment (e.g. |
+| `mission_create` | Create a mission from a construction objective. |
+| `mission_inject_event` | Submit a supported environment event. |
+| `mission_request_approval` | Show the conductor's pending requests so a human can act through the CLI or local UI. |
+| `mission_status` | Read a mission's durable status, trace, decision and pending human requests. |
+| `mission_step` | Advance a mission by one iteration, respecting the mission's authorization gate. |
 | `monitor` | Evaluate typed triggers (P(on time), float, expected days late, cost to target) on the current project state; when one fires, re-plan and report that approvals of the old plan are void. |
 | `plan_recovery` | Cheapest certified lever set that restores the required date (alias of the `recover` analyzer). |
 | `procurement` | Select the cheapest technically compliant quotation for a package that can be ordered today, fits the budget and keeps the milestones on time (optionally with a modelled reliability target). |

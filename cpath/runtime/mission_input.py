@@ -9,7 +9,8 @@ from cpath.project import ROOT
 from cpath.runtime.service import resolve_project
 
 _NAME = re.compile(r"[A-Za-z0-9_.-]{1,64}\Z")
-_EVENTS = {"document_ingested", "supplier_delay", "option_expired", "tool_failed", "restart", "day_advanced"}
+_EVENTS = {"document_ingested", "supplier_delay", "option_expired", "tool_failed", "restart", "day_advanced",
+           "question_answered"}
 _PRIVATE_DIRS = {"var", ".git", ".aws", ".agents", ".codex", "answers", "heldout", "held-out"}
 
 P = ParamSpec("P")
