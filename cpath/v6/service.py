@@ -1,0 +1,85 @@
+"""Mission service facade (H1). The ONLY entry point the API (E), MCP tools and frontend (H) use for v6 missions.
+
+Signatures are frozen (V6_INTERFACES.md); bodies are implemented by H1 in cpath/v6/conductor.py. Until a function
+is implemented it raises NotImplementedError, so callers can be built and tested against the signatures with a
+monkeypatched fake.
+
+Security boundary: `approve` and `clarify` take a `human` argument produced only by the API's human-session check
+(cpath.runtime.human); agents and MCP tools never call them.
+"""
+from __future__ import annotations
+
+from typing import Optional
+
+from cpath.v6.interfaces import MissionView
+
+
+def create_mission(objective: str, project_path: str = "", model_budget_usd: float = 0.0,
+                   interpreter_model: str = "") -> MissionView:
+    from cpath.v6 import conductor
+
+    return conductor.create_mission(objective, project_path, model_budget_usd, interpreter_model)
+
+
+def list_missions() -> list[MissionView]:
+    from cpath.v6 import conductor
+
+    return conductor.list_missions()
+
+
+def get_view(mission_id: str) -> MissionView:
+    from cpath.v6 import conductor
+
+    return conductor.get_view(mission_id)
+
+
+def step(mission_id: str) -> MissionView:
+    from cpath.v6 import conductor
+
+    return conductor.step(mission_id)
+
+
+def run_until_blocked(mission_id: str, max_steps: int = 50) -> MissionView:
+    from cpath.v6 import conductor
+
+    return conductor.run_until_blocked(mission_id, max_steps)
+
+
+def inject_event(mission_id: str, kind: str, payload: dict) -> MissionView:
+    """kinds: document_ingested, supplier_delay, option_expired, tool_failed, restart, day_advanced."""
+    from cpath.v6 import conductor
+
+    return conductor.inject_event(mission_id, kind, payload)
+
+
+def clarify(mission_id: str, ambiguity_id: str, answer: str, human: str) -> MissionView:
+    from cpath.v6 import conductor
+
+    return conductor.clarify(mission_id, ambiguity_id, answer, human)
+
+
+def approve(mission_id: str, approval_id: str, human: str, plan_hash_prefix: str) -> MissionView:
+    from cpath.v6 import conductor
+
+    return conductor.approve(mission_id, approval_id, human, plan_hash_prefix)
+
+
+def world_graph(mission_id: str) -> dict:
+    """{"version": int, "nodes": [{"id","kind","label","data"}], "edges": [{"from","to","kind"}]}"""
+    from cpath.v6 import conductor
+
+    return conductor.world_graph(mission_id)
+
+
+def decision_view(mission_id: str) -> Optional[dict]:
+    """The latest DecisionRecord as JSON, with each candidate's numbers and their Estimate sources."""
+    from cpath.v6 import conductor
+
+    return conductor.decision_view(mission_id)
+
+
+def decision_sweep(param_x: str, param_y: str, fixed: Optional[dict] = None, n: int = 21) -> dict:
+    """Meta-controller decision boundaries over two parameters (for the Decision Intelligence heatmaps)."""
+    from cpath.v6 import meta
+
+    return meta.sweep(param_x, param_y, fixed or {}, n)

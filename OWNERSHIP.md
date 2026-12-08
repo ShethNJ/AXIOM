@@ -57,3 +57,12 @@ tests/test_opt_contract.py, pyproject.toml (ortools>=9.15 added).
   or bench.public parsers' solvers), tests/test_sched_ref.py, tests/test_opt_adversarial.py
 - wOPT-E perf (C:/dev/wt/sched-perf, w/sched-perf): bench/sched_perf/**, results/sched_perf/**,
   research/sched_perf.md, research/sddl.md
+
+## v6 wave (H1, 2026-12-08) — see V6_ARCHITECTURE.md, prompts in orchestration/v6/prompts/
+Contract (H1 only): cpath/v6/interfaces.py, cpath/v6/service.py, V6_*.md, OWNERSHIP.md, STATUS.md.
+- H1 (Opus 5.5 High, workers A/B/C, implemented in the master session): cpath/v6/{contracts,interpret,conductor,world,claims,meta}.py, tests/test_v6_{contracts,conductor,world,meta}.py
+- v6-D models + registry (C:/dev/wt/v6-d, w/v6-d): cpath/llm.py (transferred from H1), cpath/v6/models.py, cpath/v6/providers/**, cpath/v6/specialists.py, bench/models.yaml, tests/test_v6_models.py, tests/test_v6_specialists.py, docs/v6/MODELS.md
+- v6-E runtime + certificates (C:/dev/wt/v6-e, w/v6-e): cpath/v6/certs.py, cpath/runtime/**, cpath/api.py, cpath/cli.py, cpath/mcp_server.py, tests/test_v6_certs.py, tests/test_v6_runtime*.py, tests/test_v6_api.py, docs/v6/RUNTIME.md
+- v6-F C7 benchmark (C:/dev/wt/v6-f, w/v6-f): gen/c7/**, bench/c7/**, data/c7/**, tests/test_c7*.py, docs/v6/C7.md, V6_RESEARCH_PROTOCOL.md §3–4 proposals (in its handoff)
+- v6-G evaluation (C:/dev/wt/v6-g, w/v6-g): bench/v6_eval/**, results/v6/**, tests/test_v6_eval.py, docs/v6/EVALUATION.md, V6_RESEARCH_PROTOCOL.md §2,5 proposals (in its handoff)
+- v6-H frontend (C:/dev/wt/v6-h, w/v6-h, based on w/research-lab): web/** except web/src/pages/research/** (Research Lab is being finished by wRL-INT; H1 hands it to v6-H after merge), docs/v6/FRONTEND.md
