@@ -31,7 +31,7 @@ function ResearchJourney() {
           <p className="fx-eyebrow">{selected.label}</p>
           <h3>{selected.title}</h3>
           <p>{selected.text}</p>
-          <Link to={`/research?topic=${selected.topic}#benchmark-explorer`} className="rx-inline-link">Inspect the experiment</Link>
+          <Link to={`/research/explore?topic=${selected.topic}#benchmark-explorer`} className="rx-inline-link">Inspect the experiment</Link>
         </article>
       </div>
     </section>
@@ -133,7 +133,7 @@ export default function ResearchPage() {
       <BenchmarkExplorer />
       <section className="rx-section rx-next fx-wrap" aria-labelledby="rx-next-heading">
         <div><p className="fx-eyebrow">From experiment to implementation</p><h2 id="rx-next-heading">Follow a decision through the system.</h2></div>
-        <Link className="fx-button" to="/under-the-hood">Explore the architecture</Link>
+        <Link className="fx-button" to="/how-it-works">How it works</Link>
       </section>
     </div>
   );

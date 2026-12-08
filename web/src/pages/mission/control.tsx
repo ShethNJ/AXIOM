@@ -138,7 +138,7 @@ function ProjectContext() {
   </Metrics>;
 }
 
-const blockedStatuses = new Set<MissionStatus>(["done", "failed", "needs_human", "needs_clarification", "waiting_approval", "waiting_event"]);
+const blockedStatuses = new Set<MissionStatus>(["done", "failed", "needs_human", "needs_clarification", "waiting_approval", "waiting_event", "waiting_evidence", "infeasible", "cancelled"]);
 
 type Lens = "Decision" | "Execution" | "Goal contract" | "Human review";
 

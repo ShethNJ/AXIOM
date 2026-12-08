@@ -1,0 +1,2750 @@
+{
+ "label": "Recorded run (replay): backend REPLAY=1, interpretation from recorded DeepSeek V4.1 Flash replies; engines, verification and approval ran for real; execution simulated.",
+ "objective": "Please chase up every submittal that's overdue.",
+ "runtime": {
+  "runtime_model": "cline:deepseek/deepseek-v4.1-flash",
+  "requested_effort": "medium",
+  "provider_setting": "auto",
+  "selected_provider": "replay",
+  "route": "cline:deepseek/deepseek-v4.1-flash",
+  "effort_supported": null,
+  "keys_present": {
+   "anthropic": false,
+   "cline": false
+  },
+  "default_mission_budget_usd": 0.05,
+  "global_budget_usd": 0.05,
+  "live_possible": false,
+  "mode": "replay",
+  "reason": "REPLAY=1: recorded replies only",
+  "notes": [
+   "Budgets: a live call needs positive per-call, per-mission and global (process) budgets.",
+   "The served model id is recorded from the provider reply; an accepted request name alone does not establish which model served it."
+  ]
+ },
+ "steps": [
+  {
+   "action": "create",
+   "view": {
+    "mission_id": "M-2257eebab81a",
+    "status": "planning",
+    "mode": "replay",
+    "day": 0,
+    "contract": {
+     "schema_version": "v6.0",
+     "id": "GC-aeafa143cd",
+     "version": 1,
+     "objective_text": "Please chase up every submittal that's overdue.",
+     "summary": "chase overdue items",
+     "goals": [
+      {
+       "id": "G1",
+       "description": "chase overdue items",
+       "objective": "chase",
+       "required_capabilities": [
+        "chase_overdue"
+       ],
+       "depends_on": [],
+       "term_ids": [
+        "T-milestone",
+        "T-deadline-project"
+       ]
+      }
+     ],
+     "terms": [
+      {
+       "id": "T-milestone",
+       "kind": "scope",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-deadline-project",
+       "kind": "deadline",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "L-scope_overdue_submittals",
+       "kind": "scope",
+       "subject": "submittal",
+       "params": {
+        "entities": [
+         "SUB-BMS",
+         "SUB-BUSWAY",
+         "SUB-FA",
+         "SUB-GEN",
+         "SUB-LIGHT",
+         "SUB-SWGR-CS",
+         "SUB-SWGR-SD",
+         "SUB-TRAY",
+         "SUB-UPS",
+         "SUB-XFMR"
+        ],
+        "status": "overdue"
+       },
+       "text": "every submittal that's overdue",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 0.5,
+       "consequential": true
+      }
+     ],
+     "completion": [
+      {
+       "id": "C1",
+       "description": "the requested analysis is produced",
+       "check": "action_done",
+       "params": {
+        "action": "chase"
+       }
+      }
+     ],
+     "authority": {
+      "autonomous": [
+       "read",
+       "compute",
+       "draft",
+       "simulate"
+      ],
+      "needs_approval": [
+       "send_external",
+       "spend",
+       "reserve",
+       "commit_schedule",
+       "contract"
+      ],
+      "spend_limit_usd": 0.0,
+      "model_budget_usd": 0.05
+     },
+     "ambiguities": [],
+     "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+     "usage": [
+      {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "tokens_in": 1157,
+       "tokens_out": 3083,
+       "cost_usd": 0.0040467,
+       "latency_ms": 11657,
+       "cached": true
+      }
+     ],
+     "status": "validated",
+     "validation": [
+      {
+       "stage": "constraints",
+       "severity": "info",
+       "term_id": "T-deadline-project",
+       "message": "nominal earliest finish day 102 is after the deadline day 95: recovery actions are needed"
+      }
+     ]
+    },
+    "world_version": 0,
+    "trace": [
+     {
+      "seq": 1,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+      "detail": {
+       "world_version": 0
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 2,
+      "day": 0,
+      "phase": "interpret",
+      "actor": "llm",
+      "summary": "contract validated: chase overdue items (3 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+      "detail": {
+       "contract_hash": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+       "llm": {
+        "model": "cline:deepseek/deepseek-v4.1-flash",
+        "ok": true,
+        "mode": "replay",
+        "error": "",
+        "dropped": [],
+        "dropped_goals": []
+       },
+       "errors": []
+      },
+      "decision_id": "",
+      "usage": [
+       {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "tokens_in": 1157,
+        "tokens_out": 3083,
+        "cost_usd": 0.0040467,
+        "latency_ms": 11657,
+        "cached": true
+       }
+      ],
+      "latency_ms": 14,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 3,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "capability composition: G1 chase_overdue:conductor",
+      "detail": {
+       "plan_dag": {
+        "goals": [
+         {
+          "goal": "G1",
+          "objective": "chase",
+          "depends_on": [],
+          "steps": [
+           {
+            "capability": "chase_overdue",
+            "specialist": "conductor",
+            "kind": "deterministic",
+            "alternatives": []
+           }
+          ],
+          "unresolved": []
+         }
+        ]
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     }
+    ],
+    "pending_approvals": [],
+    "next_actions": [],
+    "last_decision": null,
+    "certificates": [],
+    "spend": {
+     "model_usd": 0.004,
+     "model_budget_usd": 0.05,
+     "modeled_project_usd": 0.0,
+     "project_spend_label": "modeled",
+     "execution": "simulated"
+    },
+    "reason": "",
+    "state": "running",
+    "goals": [
+     {
+      "goal_id": "G1",
+      "objective": "chase",
+      "description": "chase overdue items",
+      "capabilities": [
+       "chase_overdue"
+      ],
+      "state": "pending"
+     }
+    ],
+    "contract_enforcement": {
+     "terms": [
+      {
+       "term_id": "T-milestone",
+       "kind": "scope",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "source": "project_default",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-deadline-project",
+       "kind": "deadline",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "source": "project_default",
+       "how": "required day 95 drives the STN diagnosis, the expectimax loss and the chance constraint",
+       "status": "enforced"
+      },
+      {
+       "term_id": "L-scope_overdue_submittals",
+       "kind": "scope",
+       "params": {
+        "entities": [
+         "SUB-BMS",
+         "SUB-BUSWAY",
+         "SUB-FA",
+         "SUB-GEN",
+         "SUB-LIGHT",
+         "SUB-SWGR-CS",
+         "SUB-SWGR-SD",
+         "SUB-TRAY",
+         "SUB-UPS",
+         "SUB-XFMR"
+        ],
+        "status": "overdue"
+       },
+       "source": "user",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      }
+     ],
+     "reliability": {}
+    },
+    "infeasibility": {}
+   }
+  },
+  {
+   "action": "run",
+   "events": [
+    {
+     "seq": 1,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "observe",
+     "actor": "environment",
+     "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+     "decision_id": "",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 2,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "interpret",
+     "actor": "llm",
+     "summary": "contract validated: chase overdue items (3 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+     "decision_id": "",
+     "latency_ms": 14,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 1
+    },
+    {
+     "seq": 3,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "plan",
+     "actor": "deterministic",
+     "summary": "capability composition: G1 chase_overdue:conductor",
+     "decision_id": "",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 4,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "execute",
+     "actor": "deterministic",
+     "summary": "G1 (chase): awaiting_approval - 9 chase message(s) drafted; sending is an external action and needs a human approval",
+     "decision_id": "",
+     "latency_ms": 0,
+     "goal": "G1",
+     "goal_state": "awaiting_approval",
+     "capabilities": [
+      {
+       "id": "overdue",
+       "capability": "find_overdue",
+       "specialist": "runtime:overdue_submittals",
+       "status": "ok",
+       "attempts": 1,
+       "latency_ms": 0,
+       "started_at": "2026-12-08T22:34:48",
+       "finished_at": "2026-12-08T22:34:48"
+      },
+      {
+       "id": "draft",
+       "capability": "draft_chases",
+       "specialist": "runtime:draft_chases",
+       "status": "ok",
+       "attempts": 1,
+       "latency_ms": 0,
+       "started_at": "2026-12-08T22:34:48",
+       "finished_at": "2026-12-08T22:34:48"
+      },
+      {
+       "id": "send",
+       "capability": "send_chases",
+       "specialist": "runtime:send_chases",
+       "status": "awaiting_approval",
+       "attempts": 1,
+       "latency_ms": 0,
+       "started_at": "2026-12-08T22:34:48",
+       "finished_at": "2026-12-08T22:34:48"
+      }
+     ],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 5,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "verify",
+     "actor": "deterministic",
+     "summary": "3 checks passed for 9 chase draft(s)",
+     "decision_id": "DR-M-2257eebab81a-0-0-chase-1",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 6,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "request_approval",
+     "actor": "deterministic",
+     "summary": "approval requested (AP-DEC-0-1): send 9 chase message(s) (SIMULATED); plan 15cab14ae8c5",
+     "decision_id": "DR-M-2257eebab81a-0-0-chase-1",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": "waiting_approval",
+     "model_calls": 0,
+     "mission_state": "awaiting_approval"
+    }
+   ],
+   "view": {
+    "mission_id": "M-2257eebab81a",
+    "status": "waiting_approval",
+    "mode": "replay",
+    "day": 0,
+    "contract": {
+     "schema_version": "v6.0",
+     "id": "GC-aeafa143cd",
+     "version": 1,
+     "objective_text": "Please chase up every submittal that's overdue.",
+     "summary": "chase overdue items",
+     "goals": [
+      {
+       "id": "G1",
+       "description": "chase overdue items",
+       "objective": "chase",
+       "required_capabilities": [
+        "chase_overdue"
+       ],
+       "depends_on": [],
+       "term_ids": [
+        "T-milestone",
+        "T-deadline-project"
+       ]
+      }
+     ],
+     "terms": [
+      {
+       "id": "T-milestone",
+       "kind": "scope",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-deadline-project",
+       "kind": "deadline",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "L-scope_overdue_submittals",
+       "kind": "scope",
+       "subject": "submittal",
+       "params": {
+        "entities": [
+         "SUB-BMS",
+         "SUB-BUSWAY",
+         "SUB-FA",
+         "SUB-GEN",
+         "SUB-LIGHT",
+         "SUB-SWGR-CS",
+         "SUB-SWGR-SD",
+         "SUB-TRAY",
+         "SUB-UPS",
+         "SUB-XFMR"
+        ],
+        "status": "overdue"
+       },
+       "text": "every submittal that's overdue",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 0.5,
+       "consequential": true
+      }
+     ],
+     "completion": [
+      {
+       "id": "C1",
+       "description": "the requested analysis is produced",
+       "check": "action_done",
+       "params": {
+        "action": "chase"
+       }
+      }
+     ],
+     "authority": {
+      "autonomous": [
+       "read",
+       "compute",
+       "draft",
+       "simulate"
+      ],
+      "needs_approval": [
+       "send_external",
+       "spend",
+       "reserve",
+       "commit_schedule",
+       "contract"
+      ],
+      "spend_limit_usd": 0.0,
+      "model_budget_usd": 0.05
+     },
+     "ambiguities": [],
+     "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+     "usage": [
+      {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "tokens_in": 1157,
+       "tokens_out": 3083,
+       "cost_usd": 0.0040467,
+       "latency_ms": 11657,
+       "cached": true
+      }
+     ],
+     "status": "validated",
+     "validation": [
+      {
+       "stage": "constraints",
+       "severity": "info",
+       "term_id": "T-deadline-project",
+       "message": "nominal earliest finish day 102 is after the deadline day 95: recovery actions are needed"
+      }
+     ]
+    },
+    "world_version": 0,
+    "trace": [
+     {
+      "seq": 1,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+      "detail": {
+       "world_version": 0
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 2,
+      "day": 0,
+      "phase": "interpret",
+      "actor": "llm",
+      "summary": "contract validated: chase overdue items (3 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+      "detail": {
+       "contract_hash": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+       "llm": {
+        "model": "cline:deepseek/deepseek-v4.1-flash",
+        "ok": true,
+        "mode": "replay",
+        "error": "",
+        "dropped": [],
+        "dropped_goals": []
+       },
+       "errors": []
+      },
+      "decision_id": "",
+      "usage": [
+       {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "tokens_in": 1157,
+        "tokens_out": 3083,
+        "cost_usd": 0.0040467,
+        "latency_ms": 11657,
+        "cached": true
+       }
+      ],
+      "latency_ms": 14,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 3,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "capability composition: G1 chase_overdue:conductor",
+      "detail": {
+       "plan_dag": {
+        "goals": [
+         {
+          "goal": "G1",
+          "objective": "chase",
+          "depends_on": [],
+          "steps": [
+           {
+            "capability": "chase_overdue",
+            "specialist": "conductor",
+            "kind": "deterministic",
+            "alternatives": []
+           }
+          ],
+          "unresolved": []
+         }
+        ]
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 4,
+      "day": 0,
+      "phase": "execute",
+      "actor": "deterministic",
+      "summary": "G1 (chase): awaiting_approval - 9 chase message(s) drafted; sending is an external action and needs a human approval",
+      "detail": {
+       "goal": "G1",
+       "objective": "chase",
+       "state": "awaiting_approval",
+       "steps": [
+        {
+         "id": "overdue",
+         "capability": "find_overdue",
+         "specialist": "runtime:overdue_submittals",
+         "status": "ok",
+         "ok": true,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:48",
+         "finished_at": "2026-12-08T22:34:48"
+        },
+        {
+         "id": "draft",
+         "capability": "draft_chases",
+         "specialist": "runtime:draft_chases",
+         "status": "ok",
+         "ok": true,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:48",
+         "finished_at": "2026-12-08T22:34:48"
+        },
+        {
+         "id": "send",
+         "capability": "send_chases",
+         "specialist": "runtime:send_chases",
+         "status": "awaiting_approval",
+         "ok": false,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "approval required",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:48",
+         "finished_at": "2026-12-08T22:34:48"
+        }
+       ],
+       "parallel_levels": "independent read-only steps run concurrently"
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 5,
+      "day": 0,
+      "phase": "verify",
+      "actor": "deterministic",
+      "summary": "3 checks passed for 9 chase draft(s)",
+      "detail": {
+       "checks": [
+        {
+         "check": "every draft is addressed to the vendor email on the submittal log",
+         "passed": true
+        },
+        {
+         "check": "idempotency keys unique",
+         "passed": true
+        },
+        {
+         "check": "delivery is SIMULATED (mission outbox; nothing leaves the machine)",
+         "passed": true
+        }
+       ]
+      },
+      "decision_id": "DR-M-2257eebab81a-0-0-chase-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 6,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "deterministic",
+      "summary": "approval requested (AP-DEC-0-1): send 9 chase message(s) (SIMULATED); plan 15cab14ae8c5",
+      "detail": {
+       "plan": {
+        "decision": "DEC-0-1",
+        "kind": "send_chases",
+        "messages": [
+         [
+          "SUB-SWGR-SD",
+          "submittals@northbridge-switchgear.example",
+          "4d087e8bd7578e2861d5134b8258e4b2907cc09600f0089409e2663d3e565014"
+         ],
+         [
+          "SUB-SWGR-CS",
+          "submittals@northbridge-switchgear.example",
+          "e4db13192b51823fe3045b72706f9b82e06609fcc336bb53e1968833aab70b81"
+         ],
+         [
+          "SUB-XFMR",
+          "orders@kestrel-transformers.example",
+          "1af590c6271845b8945e2675426eccdd0fc0169fc459d1c994cf7a411323e08c"
+         ],
+         [
+          "SUB-BUSWAY",
+          "submittals@corvane-busway.example",
+          "8f8c5d43712cb6e82035d35ea2d57c44eb9eee90d80ffb7a421c04b69e7363c1"
+         ],
+         [
+          "SUB-TRAY",
+          "docs@linfield-tray.example",
+          "e4a52b9fb45037ab70d0160c392813d20eba6a81e9e1e9a221f618f2709564e9"
+         ],
+         [
+          "SUB-LIGHT",
+          "submittals@brightmoor-lighting.example",
+          "25e91e9f735ffca563819ed3e1316b2eeea419a7cb5da3bd4df81f7f7adc2f41"
+         ],
+         [
+          "SUB-FA",
+          "projects@sentra-safety.example",
+          "0f28d621e34db1b09e95530ceb266f91f38ceb7d87e8590e5e89b00ed504482b"
+         ],
+         [
+          "SUB-BMS",
+          "submittals@axiom-controls.example",
+          "071bbef3b14f58573c33899823e0eca9f3f0db484b1b6aff976a96a6f38a22e2"
+         ],
+         [
+          "SUB-GEN",
+          "orders@tarn-generators.example",
+          "8f021b4854ce120036db40afc5f02c1dfe0297b6ab7c5544093f47a96da040a2"
+         ]
+        ],
+        "contract": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+        "evidence": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "world_version": 0
+       },
+       "plan_hash": "15cab14ae8c5da18fe5893bc05c6d3aad39e10da31265dc17e566c037671b25e",
+       "drafts": [
+        {
+         "submittal_id": "SUB-SWGR-SD",
+         "to": "submittals@northbridge-switchgear.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)"
+        },
+        {
+         "submittal_id": "SUB-SWGR-CS",
+         "to": "submittals@northbridge-switchgear.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)"
+        },
+        {
+         "submittal_id": "SUB-XFMR",
+         "to": "orders@kestrel-transformers.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)"
+        },
+        {
+         "submittal_id": "SUB-BUSWAY",
+         "to": "submittals@corvane-busway.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BUSWAY: Busway (15 days late)"
+        },
+        {
+         "submittal_id": "SUB-TRAY",
+         "to": "docs@linfield-tray.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-TRAY: Cable tray (8 days late)"
+        },
+        {
+         "submittal_id": "SUB-LIGHT",
+         "to": "submittals@brightmoor-lighting.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-LIGHT: Lighting fixtures (11 days late)"
+        },
+        {
+         "submittal_id": "SUB-FA",
+         "to": "projects@sentra-safety.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-FA: Fire alarm (20 days late)"
+        },
+        {
+         "submittal_id": "SUB-BMS",
+         "to": "submittals@axiom-controls.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BMS: BMS points list (4 days late)"
+        },
+        {
+         "submittal_id": "SUB-GEN",
+         "to": "orders@tarn-generators.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-GEN: Standby generator (3 days late)"
+        }
+       ]
+      },
+      "decision_id": "DR-M-2257eebab81a-0-0-chase-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     }
+    ],
+    "pending_approvals": [
+     {
+      "id": "AP-DEC-0-1",
+      "decision_id": "DEC-0-1",
+      "plan_hash": "15cab14ae8c5da18fe5893bc05c6d3aad39e10da31265dc17e566c037671b25e",
+      "evidence_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "approved_by": "",
+      "day": 0,
+      "expires_day": 7,
+      "status": "requested"
+     }
+    ],
+    "next_actions": [
+     {
+      "id": "send_chases:DEC-0-1",
+      "kind": "execute",
+      "target": "9 chase message(s)",
+      "params": {
+       "goal": "G1",
+       "submittals": [
+        "SUB-SWGR-SD",
+        "SUB-SWGR-CS",
+        "SUB-XFMR",
+        "SUB-BUSWAY",
+        "SUB-TRAY",
+        "SUB-LIGHT",
+        "SUB-FA",
+        "SUB-BMS",
+        "SUB-GEN"
+       ],
+       "result_class": "deterministic_route"
+      },
+      "direct_cost_usd": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "USD",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "latency_days": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "days",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "expected_loss_usd": null,
+      "value_of_information_usd": null,
+      "value_of_computation_usd": null,
+      "admissible": true,
+      "inadmissible_reasons": [],
+      "requires_approval": true
+     }
+    ],
+    "last_decision": {
+     "id": "DR-M-2257eebab81a-0-0-chase-1",
+     "mission_id": "M-2257eebab81a",
+     "world_version": 0,
+     "contract_hash": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+     "day": 0,
+     "candidates": [
+      {
+       "id": "send_chases:DEC-0-1",
+       "kind": "execute",
+       "target": "9 chase message(s)",
+       "params": {
+        "goal": "G1",
+        "submittals": [
+         "SUB-SWGR-SD",
+         "SUB-SWGR-CS",
+         "SUB-XFMR",
+         "SUB-BUSWAY",
+         "SUB-TRAY",
+         "SUB-LIGHT",
+         "SUB-FA",
+         "SUB-BMS",
+         "SUB-GEN"
+        ],
+        "result_class": "deterministic_route"
+       },
+       "direct_cost_usd": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "USD",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "latency_days": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "days",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "expected_loss_usd": null,
+       "value_of_information_usd": null,
+       "value_of_computation_usd": null,
+       "admissible": true,
+       "inadmissible_reasons": [],
+       "requires_approval": true
+      }
+     ],
+     "chosen": "send_chases:DEC-0-1",
+     "method": "deterministic_route",
+     "horizon": 1,
+     "rationale": "chase every overdue submittal: 9 message(s); sending is external",
+     "assumptions": [
+      "overdue = open or revise-and-resubmit and past its due day on the log"
+     ],
+     "usage": []
+    },
+    "certificates": [],
+    "spend": {
+     "model_usd": 0.004,
+     "model_budget_usd": 0.05,
+     "modeled_project_usd": 0.0,
+     "project_spend_label": "modeled",
+     "execution": "simulated"
+    },
+    "reason": "G1: 9 chase message(s) drafted; sending is an external action and needs a human approval",
+    "state": "awaiting_approval",
+    "goals": [
+     {
+      "goal_id": "G1",
+      "objective": "chase",
+      "description": "chase overdue items",
+      "capabilities": [
+       "chase_overdue"
+      ],
+      "state": "awaiting_approval",
+      "reason": "9 chase message(s) drafted; sending is an external action and needs a human approval",
+      "evidence": [],
+      "steps": [
+       {
+        "id": "overdue",
+        "capability": "find_overdue",
+        "specialist": "runtime:overdue_submittals",
+        "status": "ok",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 0,
+        "error": "",
+        "output_hash": "",
+        "started_at": "2026-12-08T22:34:48",
+        "finished_at": "2026-12-08T22:34:48"
+       },
+       {
+        "id": "draft",
+        "capability": "draft_chases",
+        "specialist": "runtime:draft_chases",
+        "status": "ok",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 0,
+        "error": "",
+        "output_hash": "",
+        "started_at": "2026-12-08T22:34:48",
+        "finished_at": "2026-12-08T22:34:48"
+       },
+       {
+        "id": "send",
+        "capability": "send_chases",
+        "specialist": "runtime:send_chases",
+        "status": "awaiting_approval",
+        "ok": false,
+        "attempts": 1,
+        "latency_ms": 0,
+        "error": "approval required",
+        "output_hash": "",
+        "started_at": "2026-12-08T22:34:48",
+        "finished_at": "2026-12-08T22:34:48"
+       }
+      ],
+      "completion": "every overdue submittal has a delivered (simulated, idempotent) chase message",
+      "alert": null,
+      "day": 0
+     }
+    ],
+    "contract_enforcement": {
+     "terms": [
+      {
+       "term_id": "T-milestone",
+       "kind": "scope",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "source": "project_default",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-deadline-project",
+       "kind": "deadline",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "source": "project_default",
+       "how": "required day 95 drives the STN diagnosis, the expectimax loss and the chance constraint",
+       "status": "enforced"
+      },
+      {
+       "term_id": "L-scope_overdue_submittals",
+       "kind": "scope",
+       "params": {
+        "entities": [
+         "SUB-BMS",
+         "SUB-BUSWAY",
+         "SUB-FA",
+         "SUB-GEN",
+         "SUB-LIGHT",
+         "SUB-SWGR-CS",
+         "SUB-SWGR-SD",
+         "SUB-TRAY",
+         "SUB-UPS",
+         "SUB-XFMR"
+        ],
+        "status": "overdue"
+       },
+       "source": "user",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      }
+     ],
+     "reliability": {}
+    },
+    "infeasibility": {}
+   }
+  },
+  {
+   "action": "approve",
+   "approval_id": "AP-DEC-0-1",
+   "events": [
+    {
+     "seq": 7,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "request_approval",
+     "actor": "human",
+     "summary": "human (web session) approved AP-DEC-0-1 (plan 15cab14ae8c5) via the web channel",
+     "decision_id": "DEC-0-1",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": "executing",
+     "model_calls": 0,
+     "mission_state": "running"
+    }
+   ],
+   "view": {
+    "mission_id": "M-2257eebab81a",
+    "status": "executing",
+    "mode": "replay",
+    "day": 0,
+    "contract": {
+     "schema_version": "v6.0",
+     "id": "GC-aeafa143cd",
+     "version": 1,
+     "objective_text": "Please chase up every submittal that's overdue.",
+     "summary": "chase overdue items",
+     "goals": [
+      {
+       "id": "G1",
+       "description": "chase overdue items",
+       "objective": "chase",
+       "required_capabilities": [
+        "chase_overdue"
+       ],
+       "depends_on": [],
+       "term_ids": [
+        "T-milestone",
+        "T-deadline-project"
+       ]
+      }
+     ],
+     "terms": [
+      {
+       "id": "T-milestone",
+       "kind": "scope",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-deadline-project",
+       "kind": "deadline",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "L-scope_overdue_submittals",
+       "kind": "scope",
+       "subject": "submittal",
+       "params": {
+        "entities": [
+         "SUB-BMS",
+         "SUB-BUSWAY",
+         "SUB-FA",
+         "SUB-GEN",
+         "SUB-LIGHT",
+         "SUB-SWGR-CS",
+         "SUB-SWGR-SD",
+         "SUB-TRAY",
+         "SUB-UPS",
+         "SUB-XFMR"
+        ],
+        "status": "overdue"
+       },
+       "text": "every submittal that's overdue",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 0.5,
+       "consequential": true
+      }
+     ],
+     "completion": [
+      {
+       "id": "C1",
+       "description": "the requested analysis is produced",
+       "check": "action_done",
+       "params": {
+        "action": "chase"
+       }
+      }
+     ],
+     "authority": {
+      "autonomous": [
+       "read",
+       "compute",
+       "draft",
+       "simulate"
+      ],
+      "needs_approval": [
+       "send_external",
+       "spend",
+       "reserve",
+       "commit_schedule",
+       "contract"
+      ],
+      "spend_limit_usd": 0.0,
+      "model_budget_usd": 0.05
+     },
+     "ambiguities": [],
+     "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+     "usage": [
+      {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "tokens_in": 1157,
+       "tokens_out": 3083,
+       "cost_usd": 0.0040467,
+       "latency_ms": 11657,
+       "cached": true
+      }
+     ],
+     "status": "validated",
+     "validation": [
+      {
+       "stage": "constraints",
+       "severity": "info",
+       "term_id": "T-deadline-project",
+       "message": "nominal earliest finish day 102 is after the deadline day 95: recovery actions are needed"
+      }
+     ]
+    },
+    "world_version": 0,
+    "trace": [
+     {
+      "seq": 1,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+      "detail": {
+       "world_version": 0
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 2,
+      "day": 0,
+      "phase": "interpret",
+      "actor": "llm",
+      "summary": "contract validated: chase overdue items (3 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+      "detail": {
+       "contract_hash": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+       "llm": {
+        "model": "cline:deepseek/deepseek-v4.1-flash",
+        "ok": true,
+        "mode": "replay",
+        "error": "",
+        "dropped": [],
+        "dropped_goals": []
+       },
+       "errors": []
+      },
+      "decision_id": "",
+      "usage": [
+       {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "tokens_in": 1157,
+        "tokens_out": 3083,
+        "cost_usd": 0.0040467,
+        "latency_ms": 11657,
+        "cached": true
+       }
+      ],
+      "latency_ms": 14,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 3,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "capability composition: G1 chase_overdue:conductor",
+      "detail": {
+       "plan_dag": {
+        "goals": [
+         {
+          "goal": "G1",
+          "objective": "chase",
+          "depends_on": [],
+          "steps": [
+           {
+            "capability": "chase_overdue",
+            "specialist": "conductor",
+            "kind": "deterministic",
+            "alternatives": []
+           }
+          ],
+          "unresolved": []
+         }
+        ]
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 4,
+      "day": 0,
+      "phase": "execute",
+      "actor": "deterministic",
+      "summary": "G1 (chase): awaiting_approval - 9 chase message(s) drafted; sending is an external action and needs a human approval",
+      "detail": {
+       "goal": "G1",
+       "objective": "chase",
+       "state": "awaiting_approval",
+       "steps": [
+        {
+         "id": "overdue",
+         "capability": "find_overdue",
+         "specialist": "runtime:overdue_submittals",
+         "status": "ok",
+         "ok": true,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:48",
+         "finished_at": "2026-12-08T22:34:48"
+        },
+        {
+         "id": "draft",
+         "capability": "draft_chases",
+         "specialist": "runtime:draft_chases",
+         "status": "ok",
+         "ok": true,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:48",
+         "finished_at": "2026-12-08T22:34:48"
+        },
+        {
+         "id": "send",
+         "capability": "send_chases",
+         "specialist": "runtime:send_chases",
+         "status": "awaiting_approval",
+         "ok": false,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "approval required",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:48",
+         "finished_at": "2026-12-08T22:34:48"
+        }
+       ],
+       "parallel_levels": "independent read-only steps run concurrently"
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 5,
+      "day": 0,
+      "phase": "verify",
+      "actor": "deterministic",
+      "summary": "3 checks passed for 9 chase draft(s)",
+      "detail": {
+       "checks": [
+        {
+         "check": "every draft is addressed to the vendor email on the submittal log",
+         "passed": true
+        },
+        {
+         "check": "idempotency keys unique",
+         "passed": true
+        },
+        {
+         "check": "delivery is SIMULATED (mission outbox; nothing leaves the machine)",
+         "passed": true
+        }
+       ]
+      },
+      "decision_id": "DR-M-2257eebab81a-0-0-chase-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 6,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "deterministic",
+      "summary": "approval requested (AP-DEC-0-1): send 9 chase message(s) (SIMULATED); plan 15cab14ae8c5",
+      "detail": {
+       "plan": {
+        "decision": "DEC-0-1",
+        "kind": "send_chases",
+        "messages": [
+         [
+          "SUB-SWGR-SD",
+          "submittals@northbridge-switchgear.example",
+          "4d087e8bd7578e2861d5134b8258e4b2907cc09600f0089409e2663d3e565014"
+         ],
+         [
+          "SUB-SWGR-CS",
+          "submittals@northbridge-switchgear.example",
+          "e4db13192b51823fe3045b72706f9b82e06609fcc336bb53e1968833aab70b81"
+         ],
+         [
+          "SUB-XFMR",
+          "orders@kestrel-transformers.example",
+          "1af590c6271845b8945e2675426eccdd0fc0169fc459d1c994cf7a411323e08c"
+         ],
+         [
+          "SUB-BUSWAY",
+          "submittals@corvane-busway.example",
+          "8f8c5d43712cb6e82035d35ea2d57c44eb9eee90d80ffb7a421c04b69e7363c1"
+         ],
+         [
+          "SUB-TRAY",
+          "docs@linfield-tray.example",
+          "e4a52b9fb45037ab70d0160c392813d20eba6a81e9e1e9a221f618f2709564e9"
+         ],
+         [
+          "SUB-LIGHT",
+          "submittals@brightmoor-lighting.example",
+          "25e91e9f735ffca563819ed3e1316b2eeea419a7cb5da3bd4df81f7f7adc2f41"
+         ],
+         [
+          "SUB-FA",
+          "projects@sentra-safety.example",
+          "0f28d621e34db1b09e95530ceb266f91f38ceb7d87e8590e5e89b00ed504482b"
+         ],
+         [
+          "SUB-BMS",
+          "submittals@axiom-controls.example",
+          "071bbef3b14f58573c33899823e0eca9f3f0db484b1b6aff976a96a6f38a22e2"
+         ],
+         [
+          "SUB-GEN",
+          "orders@tarn-generators.example",
+          "8f021b4854ce120036db40afc5f02c1dfe0297b6ab7c5544093f47a96da040a2"
+         ]
+        ],
+        "contract": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+        "evidence": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "world_version": 0
+       },
+       "plan_hash": "15cab14ae8c5da18fe5893bc05c6d3aad39e10da31265dc17e566c037671b25e",
+       "drafts": [
+        {
+         "submittal_id": "SUB-SWGR-SD",
+         "to": "submittals@northbridge-switchgear.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)"
+        },
+        {
+         "submittal_id": "SUB-SWGR-CS",
+         "to": "submittals@northbridge-switchgear.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)"
+        },
+        {
+         "submittal_id": "SUB-XFMR",
+         "to": "orders@kestrel-transformers.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)"
+        },
+        {
+         "submittal_id": "SUB-BUSWAY",
+         "to": "submittals@corvane-busway.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BUSWAY: Busway (15 days late)"
+        },
+        {
+         "submittal_id": "SUB-TRAY",
+         "to": "docs@linfield-tray.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-TRAY: Cable tray (8 days late)"
+        },
+        {
+         "submittal_id": "SUB-LIGHT",
+         "to": "submittals@brightmoor-lighting.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-LIGHT: Lighting fixtures (11 days late)"
+        },
+        {
+         "submittal_id": "SUB-FA",
+         "to": "projects@sentra-safety.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-FA: Fire alarm (20 days late)"
+        },
+        {
+         "submittal_id": "SUB-BMS",
+         "to": "submittals@axiom-controls.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BMS: BMS points list (4 days late)"
+        },
+        {
+         "submittal_id": "SUB-GEN",
+         "to": "orders@tarn-generators.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-GEN: Standby generator (3 days late)"
+        }
+       ]
+      },
+      "decision_id": "DR-M-2257eebab81a-0-0-chase-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 7,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "human",
+      "summary": "human (web session) approved AP-DEC-0-1 (plan 15cab14ae8c5) via the web channel",
+      "detail": {
+       "channel": "web"
+      },
+      "decision_id": "DEC-0-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     }
+    ],
+    "pending_approvals": [
+     {
+      "id": "AP-DEC-0-1",
+      "decision_id": "DEC-0-1",
+      "plan_hash": "15cab14ae8c5da18fe5893bc05c6d3aad39e10da31265dc17e566c037671b25e",
+      "evidence_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "approved_by": "human (web session)",
+      "day": 0,
+      "expires_day": 7,
+      "status": "granted"
+     }
+    ],
+    "next_actions": [
+     {
+      "id": "send_chases:DEC-0-1",
+      "kind": "execute",
+      "target": "9 chase message(s)",
+      "params": {
+       "goal": "G1",
+       "submittals": [
+        "SUB-SWGR-SD",
+        "SUB-SWGR-CS",
+        "SUB-XFMR",
+        "SUB-BUSWAY",
+        "SUB-TRAY",
+        "SUB-LIGHT",
+        "SUB-FA",
+        "SUB-BMS",
+        "SUB-GEN"
+       ],
+       "result_class": "deterministic_route"
+      },
+      "direct_cost_usd": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "USD",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "latency_days": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "days",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "expected_loss_usd": null,
+      "value_of_information_usd": null,
+      "value_of_computation_usd": null,
+      "admissible": true,
+      "inadmissible_reasons": [],
+      "requires_approval": true
+     }
+    ],
+    "last_decision": {
+     "id": "DR-M-2257eebab81a-0-0-chase-1",
+     "mission_id": "M-2257eebab81a",
+     "world_version": 0,
+     "contract_hash": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+     "day": 0,
+     "candidates": [
+      {
+       "id": "send_chases:DEC-0-1",
+       "kind": "execute",
+       "target": "9 chase message(s)",
+       "params": {
+        "goal": "G1",
+        "submittals": [
+         "SUB-SWGR-SD",
+         "SUB-SWGR-CS",
+         "SUB-XFMR",
+         "SUB-BUSWAY",
+         "SUB-TRAY",
+         "SUB-LIGHT",
+         "SUB-FA",
+         "SUB-BMS",
+         "SUB-GEN"
+        ],
+        "result_class": "deterministic_route"
+       },
+       "direct_cost_usd": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "USD",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "latency_days": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "days",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "expected_loss_usd": null,
+       "value_of_information_usd": null,
+       "value_of_computation_usd": null,
+       "admissible": true,
+       "inadmissible_reasons": [],
+       "requires_approval": true
+      }
+     ],
+     "chosen": "send_chases:DEC-0-1",
+     "method": "deterministic_route",
+     "horizon": 1,
+     "rationale": "chase every overdue submittal: 9 message(s); sending is external",
+     "assumptions": [
+      "overdue = open or revise-and-resubmit and past its due day on the log"
+     ],
+     "usage": []
+    },
+    "certificates": [],
+    "spend": {
+     "model_usd": 0.004,
+     "model_budget_usd": 0.05,
+     "modeled_project_usd": 0.0,
+     "project_spend_label": "modeled",
+     "execution": "simulated"
+    },
+    "reason": "G1: 9 chase message(s) drafted; sending is an external action and needs a human approval",
+    "state": "running",
+    "goals": [
+     {
+      "goal_id": "G1",
+      "objective": "chase",
+      "description": "chase overdue items",
+      "capabilities": [
+       "chase_overdue"
+      ],
+      "state": "awaiting_approval",
+      "reason": "9 chase message(s) drafted; sending is an external action and needs a human approval",
+      "evidence": [],
+      "steps": [
+       {
+        "id": "overdue",
+        "capability": "find_overdue",
+        "specialist": "runtime:overdue_submittals",
+        "status": "ok",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 0,
+        "error": "",
+        "output_hash": "",
+        "started_at": "2026-12-08T22:34:48",
+        "finished_at": "2026-12-08T22:34:48"
+       },
+       {
+        "id": "draft",
+        "capability": "draft_chases",
+        "specialist": "runtime:draft_chases",
+        "status": "ok",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 0,
+        "error": "",
+        "output_hash": "",
+        "started_at": "2026-12-08T22:34:48",
+        "finished_at": "2026-12-08T22:34:48"
+       },
+       {
+        "id": "send",
+        "capability": "send_chases",
+        "specialist": "runtime:send_chases",
+        "status": "awaiting_approval",
+        "ok": false,
+        "attempts": 1,
+        "latency_ms": 0,
+        "error": "approval required",
+        "output_hash": "",
+        "started_at": "2026-12-08T22:34:48",
+        "finished_at": "2026-12-08T22:34:48"
+       }
+      ],
+      "completion": "every overdue submittal has a delivered (simulated, idempotent) chase message",
+      "alert": null,
+      "day": 0
+     }
+    ],
+    "contract_enforcement": {
+     "terms": [
+      {
+       "term_id": "T-milestone",
+       "kind": "scope",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "source": "project_default",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-deadline-project",
+       "kind": "deadline",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "source": "project_default",
+       "how": "required day 95 drives the STN diagnosis, the expectimax loss and the chance constraint",
+       "status": "enforced"
+      },
+      {
+       "term_id": "L-scope_overdue_submittals",
+       "kind": "scope",
+       "params": {
+        "entities": [
+         "SUB-BMS",
+         "SUB-BUSWAY",
+         "SUB-FA",
+         "SUB-GEN",
+         "SUB-LIGHT",
+         "SUB-SWGR-CS",
+         "SUB-SWGR-SD",
+         "SUB-TRAY",
+         "SUB-UPS",
+         "SUB-XFMR"
+        ],
+        "status": "overdue"
+       },
+       "source": "user",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      }
+     ],
+     "reliability": {}
+    },
+    "infeasibility": {}
+   }
+  },
+  {
+   "action": "run",
+   "events": [
+    {
+     "seq": 8,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "execute",
+     "actor": "deterministic",
+     "summary": "SIMULATED execution of DEC-0-1: send_message SUB-SWGR-SD, send_message SUB-SWGR-CS, send_message SUB-XFMR, send_message SUB-BUSWAY, send_message SUB-TRAY, send_message SUB-LIGHT, send_message SUB-FA, send_message SUB-BMS, send_message SUB-GEN (0 USD modeled)",
+     "decision_id": "DEC-0-1",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 9,
+     "ts": "2026-12-08T17:04:49Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "execute",
+     "actor": "deterministic",
+     "summary": "G1 (chase): completed [9 overdue submittal(s); every one has a delivered SIMULATED chase message in the outbox: SUB-SWGR-SD, SUB-SWGR-CS, SUB-XFMR, SUB-BUSWAY, SUB-TRAY, SUB-LIGHT, SUB-FA, SUB-BMS, SUB-GEN]",
+     "decision_id": "",
+     "latency_ms": 0,
+     "goal": "G1",
+     "goal_state": "completed",
+     "capabilities": [
+      {
+       "id": "overdue",
+       "capability": "find_overdue",
+       "specialist": "runtime:overdue_submittals",
+       "status": "ok",
+       "attempts": 1,
+       "latency_ms": 0,
+       "started_at": "2026-12-08T22:34:49",
+       "finished_at": "2026-12-08T22:34:49"
+      },
+      {
+       "id": "draft",
+       "capability": "draft_chases",
+       "specialist": "runtime:draft_chases",
+       "status": "ok",
+       "attempts": 1,
+       "latency_ms": 0,
+       "started_at": "2026-12-08T22:34:49",
+       "finished_at": "2026-12-08T22:34:49"
+      },
+      {
+       "id": "send",
+       "capability": "send_chases",
+       "specialist": "runtime:send_chases",
+       "status": "ok",
+       "attempts": 1,
+       "latency_ms": 0,
+       "started_at": "2026-12-08T22:34:49",
+       "finished_at": "2026-12-08T22:34:49"
+      }
+     ],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 10,
+     "ts": "2026-12-08T17:04:49Z",
+     "mission_id": "M-2257eebab81a",
+     "day": 0,
+     "phase": "monitor",
+     "actor": "deterministic",
+     "summary": "mission complete: every goal's completion condition holds on the results: 9 overdue submittal(s); every one has a delivered SIMULATED chase message in the outbox: SUB-SWGR-SD, SUB-SWGR-CS, SUB-XFMR, SUB-BUSWAY, SUB-TRAY, SUB-LIGHT, SUB-FA, SUB-BMS, SUB-GEN",
+     "decision_id": "",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": "done",
+     "model_calls": 0,
+     "mission_state": "completed"
+    }
+   ],
+   "view": {
+    "mission_id": "M-2257eebab81a",
+    "status": "done",
+    "mode": "replay",
+    "day": 0,
+    "contract": {
+     "schema_version": "v6.0",
+     "id": "GC-aeafa143cd",
+     "version": 1,
+     "objective_text": "Please chase up every submittal that's overdue.",
+     "summary": "chase overdue items",
+     "goals": [
+      {
+       "id": "G1",
+       "description": "chase overdue items",
+       "objective": "chase",
+       "required_capabilities": [
+        "chase_overdue"
+       ],
+       "depends_on": [],
+       "term_ids": [
+        "T-milestone",
+        "T-deadline-project"
+       ]
+      }
+     ],
+     "terms": [
+      {
+       "id": "T-milestone",
+       "kind": "scope",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-deadline-project",
+       "kind": "deadline",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "L-scope_overdue_submittals",
+       "kind": "scope",
+       "subject": "submittal",
+       "params": {
+        "entities": [
+         "SUB-BMS",
+         "SUB-BUSWAY",
+         "SUB-FA",
+         "SUB-GEN",
+         "SUB-LIGHT",
+         "SUB-SWGR-CS",
+         "SUB-SWGR-SD",
+         "SUB-TRAY",
+         "SUB-UPS",
+         "SUB-XFMR"
+        ],
+        "status": "overdue"
+       },
+       "text": "every submittal that's overdue",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 0.5,
+       "consequential": true
+      }
+     ],
+     "completion": [
+      {
+       "id": "C1",
+       "description": "the requested analysis is produced",
+       "check": "action_done",
+       "params": {
+        "action": "chase"
+       }
+      }
+     ],
+     "authority": {
+      "autonomous": [
+       "read",
+       "compute",
+       "draft",
+       "simulate"
+      ],
+      "needs_approval": [
+       "send_external",
+       "spend",
+       "reserve",
+       "commit_schedule",
+       "contract"
+      ],
+      "spend_limit_usd": 0.0,
+      "model_budget_usd": 0.05
+     },
+     "ambiguities": [],
+     "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+     "usage": [
+      {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "tokens_in": 1157,
+       "tokens_out": 3083,
+       "cost_usd": 0.0040467,
+       "latency_ms": 11657,
+       "cached": true
+      }
+     ],
+     "status": "validated",
+     "validation": [
+      {
+       "stage": "constraints",
+       "severity": "info",
+       "term_id": "T-deadline-project",
+       "message": "nominal earliest finish day 102 is after the deadline day 95: recovery actions are needed"
+      }
+     ]
+    },
+    "world_version": 0,
+    "trace": [
+     {
+      "seq": 1,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+      "detail": {
+       "world_version": 0
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 2,
+      "day": 0,
+      "phase": "interpret",
+      "actor": "llm",
+      "summary": "contract validated: chase overdue items (3 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+      "detail": {
+       "contract_hash": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+       "llm": {
+        "model": "cline:deepseek/deepseek-v4.1-flash",
+        "ok": true,
+        "mode": "replay",
+        "error": "",
+        "dropped": [],
+        "dropped_goals": []
+       },
+       "errors": []
+      },
+      "decision_id": "",
+      "usage": [
+       {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "tokens_in": 1157,
+        "tokens_out": 3083,
+        "cost_usd": 0.0040467,
+        "latency_ms": 11657,
+        "cached": true
+       }
+      ],
+      "latency_ms": 14,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 3,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "capability composition: G1 chase_overdue:conductor",
+      "detail": {
+       "plan_dag": {
+        "goals": [
+         {
+          "goal": "G1",
+          "objective": "chase",
+          "depends_on": [],
+          "steps": [
+           {
+            "capability": "chase_overdue",
+            "specialist": "conductor",
+            "kind": "deterministic",
+            "alternatives": []
+           }
+          ],
+          "unresolved": []
+         }
+        ]
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 4,
+      "day": 0,
+      "phase": "execute",
+      "actor": "deterministic",
+      "summary": "G1 (chase): awaiting_approval - 9 chase message(s) drafted; sending is an external action and needs a human approval",
+      "detail": {
+       "goal": "G1",
+       "objective": "chase",
+       "state": "awaiting_approval",
+       "steps": [
+        {
+         "id": "overdue",
+         "capability": "find_overdue",
+         "specialist": "runtime:overdue_submittals",
+         "status": "ok",
+         "ok": true,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:48",
+         "finished_at": "2026-12-08T22:34:48"
+        },
+        {
+         "id": "draft",
+         "capability": "draft_chases",
+         "specialist": "runtime:draft_chases",
+         "status": "ok",
+         "ok": true,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:48",
+         "finished_at": "2026-12-08T22:34:48"
+        },
+        {
+         "id": "send",
+         "capability": "send_chases",
+         "specialist": "runtime:send_chases",
+         "status": "awaiting_approval",
+         "ok": false,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "approval required",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:48",
+         "finished_at": "2026-12-08T22:34:48"
+        }
+       ],
+       "parallel_levels": "independent read-only steps run concurrently"
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 5,
+      "day": 0,
+      "phase": "verify",
+      "actor": "deterministic",
+      "summary": "3 checks passed for 9 chase draft(s)",
+      "detail": {
+       "checks": [
+        {
+         "check": "every draft is addressed to the vendor email on the submittal log",
+         "passed": true
+        },
+        {
+         "check": "idempotency keys unique",
+         "passed": true
+        },
+        {
+         "check": "delivery is SIMULATED (mission outbox; nothing leaves the machine)",
+         "passed": true
+        }
+       ]
+      },
+      "decision_id": "DR-M-2257eebab81a-0-0-chase-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 6,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "deterministic",
+      "summary": "approval requested (AP-DEC-0-1): send 9 chase message(s) (SIMULATED); plan 15cab14ae8c5",
+      "detail": {
+       "plan": {
+        "decision": "DEC-0-1",
+        "kind": "send_chases",
+        "messages": [
+         [
+          "SUB-SWGR-SD",
+          "submittals@northbridge-switchgear.example",
+          "4d087e8bd7578e2861d5134b8258e4b2907cc09600f0089409e2663d3e565014"
+         ],
+         [
+          "SUB-SWGR-CS",
+          "submittals@northbridge-switchgear.example",
+          "e4db13192b51823fe3045b72706f9b82e06609fcc336bb53e1968833aab70b81"
+         ],
+         [
+          "SUB-XFMR",
+          "orders@kestrel-transformers.example",
+          "1af590c6271845b8945e2675426eccdd0fc0169fc459d1c994cf7a411323e08c"
+         ],
+         [
+          "SUB-BUSWAY",
+          "submittals@corvane-busway.example",
+          "8f8c5d43712cb6e82035d35ea2d57c44eb9eee90d80ffb7a421c04b69e7363c1"
+         ],
+         [
+          "SUB-TRAY",
+          "docs@linfield-tray.example",
+          "e4a52b9fb45037ab70d0160c392813d20eba6a81e9e1e9a221f618f2709564e9"
+         ],
+         [
+          "SUB-LIGHT",
+          "submittals@brightmoor-lighting.example",
+          "25e91e9f735ffca563819ed3e1316b2eeea419a7cb5da3bd4df81f7f7adc2f41"
+         ],
+         [
+          "SUB-FA",
+          "projects@sentra-safety.example",
+          "0f28d621e34db1b09e95530ceb266f91f38ceb7d87e8590e5e89b00ed504482b"
+         ],
+         [
+          "SUB-BMS",
+          "submittals@axiom-controls.example",
+          "071bbef3b14f58573c33899823e0eca9f3f0db484b1b6aff976a96a6f38a22e2"
+         ],
+         [
+          "SUB-GEN",
+          "orders@tarn-generators.example",
+          "8f021b4854ce120036db40afc5f02c1dfe0297b6ab7c5544093f47a96da040a2"
+         ]
+        ],
+        "contract": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+        "evidence": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "world_version": 0
+       },
+       "plan_hash": "15cab14ae8c5da18fe5893bc05c6d3aad39e10da31265dc17e566c037671b25e",
+       "drafts": [
+        {
+         "submittal_id": "SUB-SWGR-SD",
+         "to": "submittals@northbridge-switchgear.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)"
+        },
+        {
+         "submittal_id": "SUB-SWGR-CS",
+         "to": "submittals@northbridge-switchgear.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)"
+        },
+        {
+         "submittal_id": "SUB-XFMR",
+         "to": "orders@kestrel-transformers.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)"
+        },
+        {
+         "submittal_id": "SUB-BUSWAY",
+         "to": "submittals@corvane-busway.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BUSWAY: Busway (15 days late)"
+        },
+        {
+         "submittal_id": "SUB-TRAY",
+         "to": "docs@linfield-tray.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-TRAY: Cable tray (8 days late)"
+        },
+        {
+         "submittal_id": "SUB-LIGHT",
+         "to": "submittals@brightmoor-lighting.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-LIGHT: Lighting fixtures (11 days late)"
+        },
+        {
+         "submittal_id": "SUB-FA",
+         "to": "projects@sentra-safety.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-FA: Fire alarm (20 days late)"
+        },
+        {
+         "submittal_id": "SUB-BMS",
+         "to": "submittals@axiom-controls.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BMS: BMS points list (4 days late)"
+        },
+        {
+         "submittal_id": "SUB-GEN",
+         "to": "orders@tarn-generators.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-GEN: Standby generator (3 days late)"
+        }
+       ]
+      },
+      "decision_id": "DR-M-2257eebab81a-0-0-chase-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 7,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "human",
+      "summary": "human (web session) approved AP-DEC-0-1 (plan 15cab14ae8c5) via the web channel",
+      "detail": {
+       "channel": "web"
+      },
+      "decision_id": "DEC-0-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 8,
+      "day": 0,
+      "phase": "execute",
+      "actor": "deterministic",
+      "summary": "SIMULATED execution of DEC-0-1: send_message SUB-SWGR-SD, send_message SUB-SWGR-CS, send_message SUB-XFMR, send_message SUB-BUSWAY, send_message SUB-TRAY, send_message SUB-LIGHT, send_message SUB-FA, send_message SUB-BMS, send_message SUB-GEN (0 USD modeled)",
+      "detail": {
+       "idempotency_key": "7c528ceab56d1d1ef1f1652b",
+       "effects": [
+        {
+         "kind": "send_message",
+         "submittal_id": "SUB-SWGR-SD",
+         "to": "submittals@northbridge-switchgear.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-SD: 480 V switchgear shop drawings (12 days late)",
+         "message_key": "60d344ac7d0b37021f23791ff937e60bc3aa1418e03b74aff0efc7759d41da09",
+         "simulated": true
+        },
+        {
+         "kind": "send_message",
+         "submittal_id": "SUB-SWGR-CS",
+         "to": "submittals@northbridge-switchgear.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-SWGR-CS: Breaker coordination study (9 days late)",
+         "message_key": "aaec337bf9256ea6cadd286ca90e2934d636dcd28931d8ad8b1c1849cda9b652",
+         "simulated": true
+        },
+        {
+         "kind": "send_message",
+         "submittal_id": "SUB-XFMR",
+         "to": "orders@kestrel-transformers.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-XFMR: 2.5 MVA pad-mount transformer (10 days late)",
+         "message_key": "5c6edbc00967897ef7569f7b001396131d5bd6cc668e1242203d90e5e8545d1d",
+         "simulated": true
+        },
+        {
+         "kind": "send_message",
+         "submittal_id": "SUB-BUSWAY",
+         "to": "submittals@corvane-busway.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BUSWAY: Busway (15 days late)",
+         "message_key": "0195f19dc6ba6788c9383bc03a8fc02e4fdcd56d3845c98ba521189e7e3f6592",
+         "simulated": true
+        },
+        {
+         "kind": "send_message",
+         "submittal_id": "SUB-TRAY",
+         "to": "docs@linfield-tray.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-TRAY: Cable tray (8 days late)",
+         "message_key": "8f04921b3eaed24ec36cfd81a78842ff8cc0c370dd624b4cb51e0decb50ce6f8",
+         "simulated": true
+        },
+        {
+         "kind": "send_message",
+         "submittal_id": "SUB-LIGHT",
+         "to": "submittals@brightmoor-lighting.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-LIGHT: Lighting fixtures (11 days late)",
+         "message_key": "a66327749336ba84d7120f8b0a10a926bf4f054f87a97327b67c6e53b64d4d2c",
+         "simulated": true
+        },
+        {
+         "kind": "send_message",
+         "submittal_id": "SUB-FA",
+         "to": "projects@sentra-safety.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-FA: Fire alarm (20 days late)",
+         "message_key": "e99544b2dab8f718cf8d89e25c5409d7caa2b89cad5ed450aad63ed862f5b213",
+         "simulated": true
+        },
+        {
+         "kind": "send_message",
+         "submittal_id": "SUB-BMS",
+         "to": "submittals@axiom-controls.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-BMS: BMS points list (4 days late)",
+         "message_key": "4a886cbb6f46dc41f6ff16d87e512b35aec52a5569b23d2ecab9e9184139251e",
+         "simulated": true
+        },
+        {
+         "kind": "send_message",
+         "submittal_id": "SUB-GEN",
+         "to": "orders@tarn-generators.example",
+         "subject": "[Project Alpha (synthetic)] Overdue submittal SUB-GEN: Standby generator (3 days late)",
+         "message_key": "18f9e0558ca4388be6d62f78c8b454f6fecb5c9699dfb7fb48d71aa3b65de497",
+         "simulated": true
+        }
+       ],
+       "certificate": "a9f0ec956e0d5ad0ec51d33f7d09889f8f51e3b7c3f46329d5f0eef47c782e36"
+      },
+      "decision_id": "DEC-0-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 9,
+      "day": 0,
+      "phase": "execute",
+      "actor": "deterministic",
+      "summary": "G1 (chase): completed [9 overdue submittal(s); every one has a delivered SIMULATED chase message in the outbox: SUB-SWGR-SD, SUB-SWGR-CS, SUB-XFMR, SUB-BUSWAY, SUB-TRAY, SUB-LIGHT, SUB-FA, SUB-BMS, SUB-GEN]",
+      "detail": {
+       "goal": "G1",
+       "objective": "chase",
+       "state": "completed",
+       "steps": [
+        {
+         "id": "overdue",
+         "capability": "find_overdue",
+         "specialist": "runtime:overdue_submittals",
+         "status": "ok",
+         "ok": true,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:49",
+         "finished_at": "2026-12-08T22:34:49"
+        },
+        {
+         "id": "draft",
+         "capability": "draft_chases",
+         "specialist": "runtime:draft_chases",
+         "status": "ok",
+         "ok": true,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:49",
+         "finished_at": "2026-12-08T22:34:49"
+        },
+        {
+         "id": "send",
+         "capability": "send_chases",
+         "specialist": "runtime:send_chases",
+         "status": "ok",
+         "ok": true,
+         "attempts": 1,
+         "latency_ms": 0,
+         "error": "",
+         "output_hash": "",
+         "started_at": "2026-12-08T22:34:49",
+         "finished_at": "2026-12-08T22:34:49"
+        }
+       ],
+       "parallel_levels": "independent read-only steps run concurrently"
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:49Z"
+     },
+     {
+      "seq": 10,
+      "day": 0,
+      "phase": "monitor",
+      "actor": "deterministic",
+      "summary": "mission complete: every goal's completion condition holds on the results: 9 overdue submittal(s); every one has a delivered SIMULATED chase message in the outbox: SUB-SWGR-SD, SUB-SWGR-CS, SUB-XFMR, SUB-BUSWAY, SUB-TRAY, SUB-LIGHT, SUB-FA, SUB-BMS, SUB-GEN",
+      "detail": {
+       "evidence": [
+        "9 overdue submittal(s); every one has a delivered SIMULATED chase message in the outbox: SUB-SWGR-SD, SUB-SWGR-CS, SUB-XFMR, SUB-BUSWAY, SUB-TRAY, SUB-LIGHT, SUB-FA, SUB-BMS, SUB-GEN"
+       ]
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:49Z"
+     }
+    ],
+    "pending_approvals": [],
+    "next_actions": [
+     {
+      "id": "send_chases:DEC-0-1",
+      "kind": "execute",
+      "target": "9 chase message(s)",
+      "params": {
+       "goal": "G1",
+       "submittals": [
+        "SUB-SWGR-SD",
+        "SUB-SWGR-CS",
+        "SUB-XFMR",
+        "SUB-BUSWAY",
+        "SUB-TRAY",
+        "SUB-LIGHT",
+        "SUB-FA",
+        "SUB-BMS",
+        "SUB-GEN"
+       ],
+       "result_class": "deterministic_route"
+      },
+      "direct_cost_usd": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "USD",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "latency_days": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "days",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "expected_loss_usd": null,
+      "value_of_information_usd": null,
+      "value_of_computation_usd": null,
+      "admissible": true,
+      "inadmissible_reasons": [],
+      "requires_approval": true
+     }
+    ],
+    "last_decision": {
+     "id": "DR-M-2257eebab81a-0-0-chase-1",
+     "mission_id": "M-2257eebab81a",
+     "world_version": 0,
+     "contract_hash": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+     "day": 0,
+     "candidates": [
+      {
+       "id": "send_chases:DEC-0-1",
+       "kind": "execute",
+       "target": "9 chase message(s)",
+       "params": {
+        "goal": "G1",
+        "submittals": [
+         "SUB-SWGR-SD",
+         "SUB-SWGR-CS",
+         "SUB-XFMR",
+         "SUB-BUSWAY",
+         "SUB-TRAY",
+         "SUB-LIGHT",
+         "SUB-FA",
+         "SUB-BMS",
+         "SUB-GEN"
+        ],
+        "result_class": "deterministic_route"
+       },
+       "direct_cost_usd": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "USD",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "latency_days": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "days",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "expected_loss_usd": null,
+       "value_of_information_usd": null,
+       "value_of_computation_usd": null,
+       "admissible": true,
+       "inadmissible_reasons": [],
+       "requires_approval": true
+      }
+     ],
+     "chosen": "send_chases:DEC-0-1",
+     "method": "deterministic_route",
+     "horizon": 1,
+     "rationale": "chase every overdue submittal: 9 message(s); sending is external",
+     "assumptions": [
+      "overdue = open or revise-and-resubmit and past its due day on the log"
+     ],
+     "usage": []
+    },
+    "certificates": [
+     {
+      "schema_version": "v6.0",
+      "action_id": "ACT-DEC-0-1",
+      "mission_id": "M-2257eebab81a",
+      "action_kind": "send_chases",
+      "action_payload_hash": "ae7ac8efd5b05de02ee584bd4a61a703ece69c3dd40e4d90ced1daef7b6a5730",
+      "evidence": [],
+      "evidence_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "constraints_checked": [
+       {
+        "check": "approval_usable",
+        "passed": true,
+        "detail": "AP-DEC-0-1"
+       },
+       {
+        "check": "decision_valid",
+        "passed": true,
+        "detail": "DEC-0-1"
+       }
+      ],
+      "assumptions": [
+       "overdue = open or revise-and-resubmit and past its due day on the log"
+      ],
+      "alternatives": [],
+      "expected_benefit_usd": null,
+      "uncertainty": {
+       "method": "deterministic_route"
+      },
+      "justification": {
+       "method": "deterministic_route",
+       "decision_record": "DR-M-2257eebab81a-0-0-chase-1",
+       "world_version": 0,
+       "result_class": "deterministic_route",
+       "recompute": "cpath.v6.meta.decide(planning_state(mission), MetaInput)",
+       "math": {
+        "state_fingerprint": "13ea3f235f7ce9e65295d5a05a9675e0fcd6fe3d6fbd9bca0871e37a4a983f65",
+        "claims": []
+       }
+      },
+      "authorization": {
+       "required": true,
+       "role": "human (web session)",
+       "approval_id": "AP-DEC-0-1",
+       "plan_hash": "15cab14ae8c5da18fe5893bc05c6d3aad39e10da31265dc17e566c037671b25e",
+       "channel": "web",
+       "signature_verified": true
+      },
+      "plan_version": 0,
+      "world_version": 0,
+      "contract_hash": "473ffc8bf840306e99ab1bd03d5735e99015a5874096999347b34899061ffa16",
+      "issued_day": 0,
+      "expires_day": 7,
+      "hash": "a9f0ec956e0d5ad0ec51d33f7d09889f8f51e3b7c3f46329d5f0eef47c782e36"
+     }
+    ],
+    "spend": {
+     "model_usd": 0.004,
+     "model_budget_usd": 0.05,
+     "modeled_project_usd": 0.0,
+     "project_spend_label": "modeled",
+     "execution": "simulated"
+    },
+    "reason": "every goal's completion condition holds",
+    "state": "completed",
+    "goals": [
+     {
+      "goal_id": "G1",
+      "objective": "chase",
+      "description": "chase overdue items",
+      "capabilities": [
+       "chase_overdue"
+      ],
+      "state": "completed",
+      "reason": "",
+      "evidence": [
+       "9 overdue submittal(s); every one has a delivered SIMULATED chase message in the outbox: SUB-SWGR-SD, SUB-SWGR-CS, SUB-XFMR, SUB-BUSWAY, SUB-TRAY, SUB-LIGHT, SUB-FA, SUB-BMS, SUB-GEN"
+      ],
+      "steps": [
+       {
+        "id": "overdue",
+        "capability": "find_overdue",
+        "specialist": "runtime:overdue_submittals",
+        "status": "ok",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 0,
+        "error": "",
+        "output_hash": "",
+        "started_at": "2026-12-08T22:34:49",
+        "finished_at": "2026-12-08T22:34:49"
+       },
+       {
+        "id": "draft",
+        "capability": "draft_chases",
+        "specialist": "runtime:draft_chases",
+        "status": "ok",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 0,
+        "error": "",
+        "output_hash": "",
+        "started_at": "2026-12-08T22:34:49",
+        "finished_at": "2026-12-08T22:34:49"
+       },
+       {
+        "id": "send",
+        "capability": "send_chases",
+        "specialist": "runtime:send_chases",
+        "status": "ok",
+        "ok": true,
+        "attempts": 1,
+        "latency_ms": 0,
+        "error": "",
+        "output_hash": "",
+        "started_at": "2026-12-08T22:34:49",
+        "finished_at": "2026-12-08T22:34:49"
+       }
+      ],
+      "completion": "every overdue submittal has a delivered (simulated, idempotent) chase message",
+      "alert": null,
+      "day": 0
+     }
+    ],
+    "contract_enforcement": {
+     "terms": [
+      {
+       "term_id": "T-milestone",
+       "kind": "scope",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "source": "project_default",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-deadline-project",
+       "kind": "deadline",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "source": "project_default",
+       "how": "required day 95 drives the STN diagnosis, the expectimax loss and the chance constraint",
+       "status": "enforced"
+      },
+      {
+       "term_id": "L-scope_overdue_submittals",
+       "kind": "scope",
+       "params": {
+        "entities": [
+         "SUB-BMS",
+         "SUB-BUSWAY",
+         "SUB-FA",
+         "SUB-GEN",
+         "SUB-LIGHT",
+         "SUB-SWGR-CS",
+         "SUB-SWGR-SD",
+         "SUB-TRAY",
+         "SUB-UPS",
+         "SUB-XFMR"
+        ],
+        "status": "overdue"
+       },
+       "source": "user",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      }
+     ],
+     "reliability": {}
+    },
+    "infeasibility": {}
+   }
+  }
+ ]
+}

@@ -19,9 +19,9 @@ test("the core, recorded walkthrough and prompt are connected", async ({ page })
   await walkthrough.getByRole("slider", { name: "Walkthrough stage" }).press("End");
   await expect(walkthrough.getByRole("heading", { name: "Respond when the facts change" })).toBeVisible();
   await expect(walkthrough.getByText("Buy recovery now")).toBeVisible();
-  await page.getByRole("button", { name: "Protect commissioning" }).click();
-  await page.getByRole("button", { name: "Open mission workspace" }).click();
-  await expect(page.getByRole("textbox", { name: "Mission objective" })).toHaveValue(/Two suppliers flagged delays/);
+  await page.locator("#start-mission").getByRole("button", { name: "Chase every overdue submittal" }).click();
+  await expect(page).toHaveURL(/\/try$/);
+  await expect(page.locator(".cx-user")).toContainText("Please chase up every submittal that's overdue.");
 });
 
 test("the bridge compiles its reflection shaders, breaks apart on hover and reassembles", async ({ page }) => {
@@ -66,25 +66,8 @@ test("the same delay affects each delivery differently on the landing page", asy
   await expect(demo.getByText(`Day ${baseDay}`, { exact: true })).toBeVisible();
 });
 
-test("delay sliders change the server schedule and decision cells can be selected in 2D", async ({ page, api }) => {
-  const baseline = await (await api.get("/api/schedule")).json();
-  await page.goto("/try#digital-twin");
-  const twin = page.locator("#digital-twin");
-  const received = page.waitForResponse((response) => response.url().endsWith("/api/recompute") && response.request().method() === "POST");
-  await twin.getByRole("slider", { name: /transformer fabrication/i }).press("End");
-  const result = await received;
-  expect(result.ok(), await result.text()).toBeTruthy();
-  const changed = await result.json();
-  const updated = changed.diagnose.result.milestones[0].earliest_day;
-  expect(updated).toBeGreaterThan(baseline.milestones[0].earliest_day);
-  await expect(twin.locator(".fx-lab-metric")).toContainText(`Day ${updated}`);
-  await twin.getByRole("button", { name: "Activity list", exact: true }).click();
-  await expect(twin.getByLabel("Project activity list")).toBeVisible();
-  await twin.getByRole("button", { name: "Reset scenario" }).click();
-  await expect(twin.locator(".fx-lab-metric")).toContainText(`Day ${baseline.milestones[0].earliest_day}`);
-  const current = await (await api.get("/api/schedule")).json();
-  expect(current.milestones[0].earliest_day).toBe(baseline.milestones[0].earliest_day);
-
+test("decision landscape cells come from the server sweep and can be selected in 2D", async ({ page }) => {
+  await page.goto("/decision-intelligence");
   const landscape = page.locator("#decision-landscape");
   await landscape.getByRole("button", { name: "2D view" }).click();
   const grid = landscape.getByLabel("Decision sweep heatmap");
@@ -98,12 +81,16 @@ test("delay sliders change the server schedule and decision cells can be selecte
 });
 
 test("research and architecture expose real records and source explanations", async ({ page }) => {
-  await page.goto("/research#benchmark-explorer");
+  await page.goto("/research");
+  await expect(page).toHaveURL(/\/how-it-works#benchmarks$/);
+  await expect(page.getByRole("table", { name: "Benchmarks against frontier models" })).toContainText("SCHEDBench scheduling");
+  await expect(page.getByText("Tested inside full missions.")).toBeVisible();
+  await page.goto("/research/explore#benchmark-explorer");
   await page.getByRole("button", { name: "CP-SAT scheduling" }).click();
   await page.getByLabel("Dataset").selectOption({ label: "JSPLib" });
   await page.getByText("Inspect source record").click();
   await expect(page.getByText(/held-out/i).first()).toBeVisible();
-  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Under the hood" }).click();
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "How it works" }).click();
   await page.getByLabel("Architecture component").selectOption({ label: "CP-SAT optimizer" });
   await page.getByRole("button", { name: "Mathematics", exact: true }).click();
   await expect(page.getByRole("heading", { name: "CP-SAT optimizer" })).toBeVisible();
@@ -130,7 +117,7 @@ test("mobile touch and reduced-motion fallback retain the story", async ({ brows
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.getByRole("button", { name: "Open navigation" }).tap();
   await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Try it yourself" }).tap();
-  await expect(page.getByLabel("Project activity list")).toBeVisible();
-  await expect(page.getByLabel("Decision sweep heatmap")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Hit a deadline with 90% confidence/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await mobile.close();
 });

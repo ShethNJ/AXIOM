@@ -16,7 +16,7 @@ export default function ResearchHighlights() {
   ];
   return (
     <div className="rx-highlights" aria-label="Selected benchmark results">
-      {results.map((result) => <Link className="rx-highlight" key={result.topic} to={`/research?topic=${result.topic}#benchmark-explorer`}>
+      {results.map((result) => <Link className="rx-highlight" key={result.topic} to={`/research/explore?topic=${result.topic}#benchmark-explorer`}>
         <strong>{result.value}</strong><span>{result.label}</span><small>{result.detail}</small>
       </Link>)}
     </div>

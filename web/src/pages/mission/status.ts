@@ -9,6 +9,7 @@ export const statusLabels: Record<MissionStatus, string> = {
   interpreting: "Interpreting", needs_clarification: "Awaiting clarification", planning: "Planning",
   waiting_approval: "Awaiting approval", executing: "Ready to execute", waiting_event: "Awaiting evidence",
   monitoring: "Monitoring", done: "Complete", needs_human: "Needs review", failed: "Failed",
+  waiting_evidence: "Awaiting evidence", infeasible: "Infeasible as stated", cancelled: "Cancelled",
 };
 
 export function checkedStatus(mission: MissionView): MissionStatus {

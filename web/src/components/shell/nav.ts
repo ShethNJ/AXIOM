@@ -23,9 +23,8 @@ export interface NavItem {
 
 export const PRIMARY_NAV: NavItem[] = [
   { to: "/", label: "Home", icon: Newspaper, description: "Explore Axiom decision intelligence" },
-  { to: "/try", label: "Try it yourself", icon: SlidersHorizontal, description: "Project Alpha walkthrough, digital twin and decision landscape" },
-  { to: "/research", label: "Research", icon: FlaskConical, description: "Research findings and evaluation methods" },
-  { to: "/under-the-hood", label: "Under the hood", icon: BrainCircuit, description: "Explore the architecture, engines and integrations" },
+  { to: "/try", label: "Try it yourself", icon: SlidersHorizontal, description: "Give Axiom an objective and watch the agents, the maths and the result" },
+  { to: "/how-it-works", label: "How it works", icon: BrainCircuit, description: "Architecture, benchmarks against frontier models, and limitations" },
 ];
 
 export const MISSION_NAV: NavItem[] = [
@@ -45,5 +44,6 @@ export const NAV: NavItem[] = [
   { to: "/judge", label: "Judge Mode", icon: SlidersHorizontal, description: "Change the inputs, watch the decision move" },
   { to: "/evidence", label: "Evidence Explorer", icon: FileSearch, description: "Documents, claims, ambiguity, certificates" },
   { to: "/research/lab", label: "Research Lab", icon: FlaskConical, description: "Benchmarks, ablations, limitations" },
+  { to: "/research/explore", label: "Benchmark explorer", icon: FlaskConical, description: "Interactive benchmark figures and methods" },
   { to: "/activity", label: "Activity & Approvals", icon: Activity, description: "Jobs, events, approvals, outbox" },
 ];

@@ -7,7 +7,7 @@ export const phases = ["observe", "interpret", "plan", "select", "verify", "requ
 export type Phase = (typeof phases)[number];
 export type Actor = "llm" | "deterministic" | "human" | "environment";
 export type MissionMode = "live" | "cache" | "replay" | "deterministic";
-export type MissionStatus = "interpreting" | "needs_clarification" | "planning" | "waiting_approval" | "executing" | "waiting_event" | "monitoring" | "done" | "needs_human" | "failed";
+export type MissionStatus = "interpreting" | "needs_clarification" | "planning" | "waiting_approval" | "executing" | "waiting_event" | "waiting_evidence" | "monitoring" | "done" | "needs_human" | "failed" | "infeasible" | "cancelled";
 export const stages = ["schema", "semantic", "constraints", "evidence", "permissions"] as const;
 export interface GoalContract {
   schema_version: string;
@@ -109,8 +109,42 @@ export interface MissionView {
   next_actions: Candidate[];
   last_decision: DecisionRecord | null;
   certificates: ActionCertificate[];
-  spend: Partial<Record<"model_usd" | "model_budget_usd" | "modeled_project_usd", number>>;
+  spend: Partial<Record<"model_usd" | "model_budget_usd" | "modeled_project_usd", number>> & { project_spend_label?: string; execution?: string };
   reason: string;
+  /** Canonical lifecycle state (running, awaiting_approval, completed, infeasible, ...). */
+  state?: string;
+  goals?: { goal_id: string; objective: string; description: string; state: string; reason: string; evidence: string[] }[];
+  contract_enforcement?: Data;
+  infeasibility?: Data;
+}
+/** One recorded trace step as an execution event (GET /events, SSE /events/stream). */
+export interface MissionEventRecord {
+  seq: number;
+  ts?: string;
+  mission_id: string;
+  day: number;
+  phase: Phase;
+  actor: Actor;
+  summary: string;
+  decision_id: string;
+  latency_ms: number;
+  goal?: string | null;
+  capabilities?: { id: string; capability: string; specialist: string; status: string; latency_ms: number }[];
+  mission_status?: MissionStatus | null;
+  mission_state?: string;
+  model_calls: number;
+}
+/** GET /api/v6/runtime: which model would serve a mission now (never key values). */
+export interface RuntimeStatus {
+  runtime_model: string;
+  requested_effort: string;
+  selected_provider: string | null;
+  route: string | null;
+  live_possible: boolean;
+  mode: "live" | "replay" | "deterministic";
+  reason: string;
+  default_mission_budget_usd: number;
+  global_budget_usd: number;
 }
 export const nodeKinds = ["document", "claim", "belief", "constraint", "decision", "approval", "action"] as const;
 type NodeData = {
@@ -174,6 +208,13 @@ export const missions = {
   list: (s?: AbortSignal) => apiGet<MissionView[]>(root, s),
   view: (id: string, s?: AbortSignal) => apiGet<MissionView>(missionPath(id), s),
   create: (objective: string) => livePost<MissionView>(root, { objective, project_path: "", model_budget_usd: 0 }),
+  /** Uses the server's configured runtime model and per-mission budget (keys and budgets stay server-side). */
+  createWithServerModel: (objective: string) => livePost<MissionView>(root, { objective, project_path: "" }),
+  runtime: (s?: AbortSignal) => apiGet<RuntimeStatus>("/api/v6/runtime", s),
+  events: (id: string, after = 0, s?: AbortSignal) =>
+    apiGet<{ mission_id: string; events: MissionEventRecord[] }>(missionPath(id) + "/events?after=" + after, s),
+  streamUrl: (id: string, after = 0) => missionPath(id) + "/events/stream?after=" + after,
+  cancel: (id: string, reason = "") => livePost<MissionView>(missionPath(id) + "/cancel", { reason }),
   step: (id: string) => livePost<MissionView>(missionPath(id) + "/step", {}),
   run: (id: string) => livePost<MissionView>(missionPath(id) + "/run", {}),
   event: (id: string, event: MissionEvent) => livePost<MissionView>(missionPath(id) + "/events", event),

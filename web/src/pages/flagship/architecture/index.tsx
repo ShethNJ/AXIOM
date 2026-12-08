@@ -43,7 +43,7 @@ function graphPath(from: NodeId, to: NodeId) {
   return `M ${sx} ${sy} C ${cx} ${sy}, ${cx} ${ty}, ${tx} ${ty}`;
 }
 
-function SystemGraph({ selected, select }: { selected: NodeId; select: (node: NodeId) => void }) {
+export function SystemGraph({ selected, select }: { selected: NodeId; select: (node: NodeId) => void }) {
   const [zoom, setZoom] = useState(100);
   const [dragging, setDragging] = useState(false);
   const viewport = useRef<HTMLDivElement>(null);
@@ -115,7 +115,7 @@ function SystemGraph({ selected, select }: { selected: NodeId; select: (node: No
   );
 }
 
-function ModuleInspector({ selected, select }: { selected: NodeId; select: (id: NodeId) => void }) {
+export function ModuleInspector({ selected, select }: { selected: NodeId; select: (id: NodeId) => void }) {
   const [level, setLevel] = useState<Level>("Conceptual");
   const module = nodes.find(([id]) => id === selected)![1];
   const detail = { Conceptual: module.concept, Engineering: module.engineering, Mathematics: module.mathematics }[level];

@@ -55,7 +55,7 @@ export function AppShell() {
         <div className="fx-header-tools">
           <CommandPalette />
           <ThemeToggle />
-          <Link to={missionUrl} className="fx-header-launch">Launch mission</Link>
+          <Link to="/try" className="fx-header-launch">Try a mission</Link>
           <button type="button" className="fx-menu" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setMenuPath(open ? undefined : pathname)}>{open ? <X size={19} /> : <Menu size={19} />}</button>
         </div>
       </div>
@@ -69,7 +69,7 @@ export function AppShell() {
     <footer className="fx-footer"><div className="fx-wrap fx-footer-inner">
       <Brand />
       <small>Decision intelligence for complex projects.</small>
-      <nav aria-label="Footer"><Link to="/try">Try it yourself</Link><Link to="/research">Research</Link><Link to="/under-the-hood">Under the hood</Link></nav>
+      <nav aria-label="Footer"><Link to="/try">Try it yourself</Link><Link to="/how-it-works">How it works</Link><Link to={missionUrl}>Mission workspace</Link></nav>
     </div></footer>
   </div>;
 }

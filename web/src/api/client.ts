@@ -11,7 +11,8 @@
  * recorded bodies so the UI can offer them. Replay mode never approves anything.
  *
  * Human session: the one-time login token is sent once to POST /api/session and is never stored by the UI;
- * the session itself is an HttpOnly cookie. The CSRF value is held in memory only.
+ * the session itself is an HttpOnly cookie. The CSRF value is kept in memory and in this tab's sessionStorage (so a
+ * reload does not strand a signed-in human: the value is useless without the HttpOnly cookie).
  */
 import { API_BASE, REPLAY_BASE, isReplay } from "./config";
 import type {
@@ -164,12 +165,28 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
   return (await readJson(res, path)) as T;
 }
 
-let csrfToken: string | null = null; // memory only
+const CSRF_KEY = "cp-csrf"; // tab-scoped; pairs with the HttpOnly session cookie
+let csrfToken: string | null = null;
 
 function csrfFromCookie(): string | null {
   if (typeof document === "undefined") return null;
   const m = document.cookie.match(/(?:^|;\s*)cp_csrf=([^;]+)/);
-  return m ? decodeURIComponent(m[1]) : null;
+  if (m) return decodeURIComponent(m[1]);
+  try {
+    return sessionStorage.getItem(CSRF_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function rememberCsrf(value: string | null): void {
+  csrfToken = value;
+  try {
+    if (value) sessionStorage.setItem(CSRF_KEY, value);
+    else sessionStorage.removeItem(CSRF_KEY);
+  } catch {
+    /* storage unavailable: memory only */
+  }
 }
 
 export async function apiPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
@@ -215,10 +232,10 @@ export const humanSession = {
   async login(token: string): Promise<void> {
     if (isReplay()) throw new Error("replay mode cannot open a human session or approve");
     const out = await apiPost<SessionResponse | undefined>("/api/session", { token });
-    csrfToken = out?.csrf ?? out?.csrf_token ?? csrfFromCookie();
+    rememberCsrf(out?.csrf ?? out?.csrf_token ?? csrfFromCookie());
   },
   async logout(): Promise<void> {
-    csrfToken = null;
+    rememberCsrf(null);
     if (isReplay()) return;
     const res = await fetch(`${API_BASE}/session`, { method: "DELETE", credentials: "same-origin" });
     await readJson(res, "/api/session");

@@ -44,7 +44,7 @@ function freePort(): Promise<number> {
 
 const redact = (text: string, secrets: string[]) => secrets.reduce((t, s) => (s ? t.split(s).join("<redacted>") : t), text);
 
-async function startBackend(): Promise<{ backend: Backend; stop: () => void }> {
+export async function startBackend(): Promise<{ backend: Backend; stop: () => void }> {
   const port = await freePort();
   const tmp = mkdtempSync(path.join(os.tmpdir(), "cpath-e2e-"));
   const cliHumanToken = randomBytes(32).toString("hex");

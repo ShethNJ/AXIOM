@@ -1,0 +1,3175 @@
+{
+ "label": "Recorded run (replay): backend REPLAY=1, interpretation from recorded DeepSeek V4.1 Flash replies; engines, verification and approval ran for real; execution simulated.",
+ "objective": "Hall 2 has to be energized by day 95. I need at least 90% confidence we make it, and the spend cap is $80,000.",
+ "runtime": {
+  "runtime_model": "cline:deepseek/deepseek-v4.1-flash",
+  "requested_effort": "medium",
+  "provider_setting": "auto",
+  "selected_provider": "replay",
+  "route": "cline:deepseek/deepseek-v4.1-flash",
+  "effort_supported": null,
+  "keys_present": {
+   "anthropic": false,
+   "cline": false
+  },
+  "default_mission_budget_usd": 0.05,
+  "global_budget_usd": 0.05,
+  "live_possible": false,
+  "mode": "replay",
+  "reason": "REPLAY=1: recorded replies only",
+  "notes": [
+   "Budgets: a live call needs positive per-call, per-mission and global (process) budgets.",
+   "The served model id is recorded from the provider reply; an accepted request name alone does not establish which model served it."
+  ]
+ },
+ "steps": [
+  {
+   "action": "create",
+   "view": {
+    "mission_id": "M-00de03623334",
+    "status": "planning",
+    "mode": "replay",
+    "day": 0,
+    "contract": {
+     "schema_version": "v6.0",
+     "id": "GC-7ebbc5614b",
+     "version": 1,
+     "objective_text": "Hall 2 has to be energized by day 95. I need at least 90% confidence we make it, and the spend cap is $80,000.",
+     "summary": "reach a reliability target",
+     "goals": [
+      {
+       "id": "G1",
+       "description": "reach a reliability target",
+       "objective": "max_p_on_time",
+       "required_capabilities": [
+        "chance_constrained"
+       ],
+       "depends_on": [],
+       "term_ids": [
+        "T-milestone",
+        "T-budget-1",
+        "T-rel-2",
+        "T-deadline-3",
+        "T-scope-entities"
+       ]
+      }
+     ],
+     "terms": [
+      {
+       "id": "T-milestone",
+       "kind": "scope",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-budget-1",
+       "kind": "budget",
+       "subject": "",
+       "params": {
+        "usd": 80000.0
+       },
+       "text": "$80,000",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-rel-2",
+       "kind": "reliability",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       },
+       "text": "90%",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-deadline-3",
+       "kind": "deadline",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "text": "day 95",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-scope-entities",
+       "kind": "scope",
+       "subject": "",
+       "params": {
+        "entities": [
+         "ENERGIZE"
+        ],
+        "halls": []
+       },
+       "text": "Hall 2",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": false
+      }
+     ],
+     "completion": [
+      {
+       "id": "C1",
+       "description": "a plan whose validated lower bound on P(on time) is at least 90% is approved and executed (or no action is needed)",
+       "check": "state_predicate",
+       "params": {
+        "predicate": "chance_constraint_certified",
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       }
+      }
+     ],
+     "authority": {
+      "autonomous": [
+       "read",
+       "compute",
+       "draft",
+       "simulate"
+      ],
+      "needs_approval": [
+       "send_external",
+       "spend",
+       "reserve",
+       "commit_schedule",
+       "contract"
+      ],
+      "spend_limit_usd": 0.0,
+      "model_budget_usd": 0.05
+     },
+     "ambiguities": [],
+     "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+     "usage": [
+      {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "tokens_in": 1180,
+       "tokens_out": 4179,
+       "cost_usd": 0.0053688,
+       "latency_ms": 13717,
+       "cached": true
+      }
+     ],
+     "status": "validated",
+     "validation": [
+      {
+       "stage": "constraints",
+       "severity": "info",
+       "term_id": "T-deadline-3",
+       "message": "nominal earliest finish day 102 is after the deadline day 95: recovery actions are needed"
+      },
+      {
+       "stage": "permissions",
+       "severity": "info",
+       "term_id": "G1",
+       "message": "G1 may propose spending or external contact: each such action needs a human approval bound to its plan and evidence"
+      }
+     ]
+    },
+    "world_version": 0,
+    "trace": [
+     {
+      "seq": 1,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+      "detail": {
+       "world_version": 0
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:46Z"
+     },
+     {
+      "seq": 2,
+      "day": 0,
+      "phase": "interpret",
+      "actor": "llm",
+      "summary": "contract validated: reach a reliability target (5 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+      "detail": {
+       "contract_hash": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+       "llm": {
+        "model": "cline:deepseek/deepseek-v4.1-flash",
+        "ok": true,
+        "mode": "replay",
+        "error": "",
+        "dropped": [],
+        "dropped_goals": []
+       },
+       "errors": []
+      },
+      "decision_id": "",
+      "usage": [
+       {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "tokens_in": 1180,
+        "tokens_out": 4179,
+        "cost_usd": 0.0053688,
+        "latency_ms": 13717,
+        "cached": true
+       }
+      ],
+      "latency_ms": 116,
+      "ts": "2026-12-08T17:04:46Z"
+     },
+     {
+      "seq": 3,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "capability composition: G1 chance_constrained:chance.min_cost_for_reliability",
+      "detail": {
+       "plan_dag": {
+        "goals": [
+         {
+          "goal": "G1",
+          "objective": "max_p_on_time",
+          "depends_on": [],
+          "steps": [
+           {
+            "capability": "chance_constrained",
+            "specialist": "chance.min_cost_for_reliability",
+            "kind": "deterministic",
+            "alternatives": []
+           }
+          ],
+          "unresolved": []
+         }
+        ]
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     }
+    ],
+    "pending_approvals": [],
+    "next_actions": [],
+    "last_decision": null,
+    "certificates": [],
+    "spend": {
+     "model_usd": 0.0054,
+     "model_budget_usd": 0.05,
+     "modeled_project_usd": 0.0,
+     "project_spend_label": "modeled",
+     "execution": "simulated"
+    },
+    "reason": "",
+    "state": "running",
+    "goals": [
+     {
+      "goal_id": "G1",
+      "objective": "max_p_on_time",
+      "description": "reach a reliability target",
+      "capabilities": [
+       "chance_constrained"
+      ],
+      "state": "running"
+     }
+    ],
+    "contract_enforcement": {
+     "terms": [
+      {
+       "term_id": "T-milestone",
+       "kind": "scope",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "source": "project_default",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-budget-1",
+       "kind": "budget",
+       "params": {
+        "usd": 80000.0
+       },
+       "source": "user",
+       "how": "hard cap 80,000 USD: candidates above the remaining budget are inadmissible; modeled spend so far 0 USD",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-rel-2",
+       "kind": "reliability",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       },
+       "source": "user",
+       "how": "chance constraint P(on time) >= 90%: only a plan whose one-sided validated lower bound meets the target is admissible",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-deadline-3",
+       "kind": "deadline",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "source": "user",
+       "how": "required day 95 drives the STN diagnosis, the expectimax loss and the chance constraint",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-scope-entities",
+       "kind": "scope",
+       "params": {
+        "entities": [
+         "ENERGIZE"
+        ],
+        "halls": []
+       },
+       "source": "user",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      }
+     ],
+     "reliability": {}
+    },
+    "infeasibility": {}
+   }
+  },
+  {
+   "action": "run",
+   "events": [
+    {
+     "seq": 1,
+     "ts": "2026-12-08T17:04:46Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "observe",
+     "actor": "environment",
+     "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+     "decision_id": "",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 2,
+     "ts": "2026-12-08T17:04:46Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "interpret",
+     "actor": "llm",
+     "summary": "contract validated: reach a reliability target (5 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+     "decision_id": "",
+     "latency_ms": 116,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 1
+    },
+    {
+     "seq": 3,
+     "ts": "2026-12-08T17:04:47Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "plan",
+     "actor": "deterministic",
+     "summary": "capability composition: G1 chance_constrained:chance.min_cost_for_reliability",
+     "decision_id": "",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 4,
+     "ts": "2026-12-08T17:04:47Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "plan",
+     "actor": "deterministic",
+     "summary": "chance constraint P(on time) >= 90%: plan L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS at 59,500 USD, validated lower bound 94.4%",
+     "decision_id": "",
+     "latency_ms": 322,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 5,
+     "ts": "2026-12-08T17:04:47Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "select",
+     "actor": "deterministic",
+     "summary": "rule_override: chose act_reliable (execute); Mandatory rule: execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS comes before any economic choice.",
+     "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 6,
+     "ts": "2026-12-08T17:04:47Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "verify",
+     "actor": "deterministic",
+     "summary": "6 checks passed for act_reliable",
+     "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 7,
+     "ts": "2026-12-08T17:04:47Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "request_approval",
+     "actor": "deterministic",
+     "summary": "approval requested (AP-DEC-0-1): execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS for 59,500 USD (modeled); plan bd82c87844fd; expires day 2",
+     "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": "waiting_approval",
+     "model_calls": 0,
+     "mission_state": "awaiting_approval"
+    }
+   ],
+   "view": {
+    "mission_id": "M-00de03623334",
+    "status": "waiting_approval",
+    "mode": "replay",
+    "day": 0,
+    "contract": {
+     "schema_version": "v6.0",
+     "id": "GC-7ebbc5614b",
+     "version": 1,
+     "objective_text": "Hall 2 has to be energized by day 95. I need at least 90% confidence we make it, and the spend cap is $80,000.",
+     "summary": "reach a reliability target",
+     "goals": [
+      {
+       "id": "G1",
+       "description": "reach a reliability target",
+       "objective": "max_p_on_time",
+       "required_capabilities": [
+        "chance_constrained"
+       ],
+       "depends_on": [],
+       "term_ids": [
+        "T-milestone",
+        "T-budget-1",
+        "T-rel-2",
+        "T-deadline-3",
+        "T-scope-entities"
+       ]
+      }
+     ],
+     "terms": [
+      {
+       "id": "T-milestone",
+       "kind": "scope",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-budget-1",
+       "kind": "budget",
+       "subject": "",
+       "params": {
+        "usd": 80000.0
+       },
+       "text": "$80,000",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-rel-2",
+       "kind": "reliability",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       },
+       "text": "90%",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-deadline-3",
+       "kind": "deadline",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "text": "day 95",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-scope-entities",
+       "kind": "scope",
+       "subject": "",
+       "params": {
+        "entities": [
+         "ENERGIZE"
+        ],
+        "halls": []
+       },
+       "text": "Hall 2",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": false
+      }
+     ],
+     "completion": [
+      {
+       "id": "C1",
+       "description": "a plan whose validated lower bound on P(on time) is at least 90% is approved and executed (or no action is needed)",
+       "check": "state_predicate",
+       "params": {
+        "predicate": "chance_constraint_certified",
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       }
+      }
+     ],
+     "authority": {
+      "autonomous": [
+       "read",
+       "compute",
+       "draft",
+       "simulate"
+      ],
+      "needs_approval": [
+       "send_external",
+       "spend",
+       "reserve",
+       "commit_schedule",
+       "contract"
+      ],
+      "spend_limit_usd": 0.0,
+      "model_budget_usd": 0.05
+     },
+     "ambiguities": [],
+     "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+     "usage": [
+      {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "tokens_in": 1180,
+       "tokens_out": 4179,
+       "cost_usd": 0.0053688,
+       "latency_ms": 13717,
+       "cached": true
+      }
+     ],
+     "status": "validated",
+     "validation": [
+      {
+       "stage": "constraints",
+       "severity": "info",
+       "term_id": "T-deadline-3",
+       "message": "nominal earliest finish day 102 is after the deadline day 95: recovery actions are needed"
+      },
+      {
+       "stage": "permissions",
+       "severity": "info",
+       "term_id": "G1",
+       "message": "G1 may propose spending or external contact: each such action needs a human approval bound to its plan and evidence"
+      }
+     ]
+    },
+    "world_version": 0,
+    "trace": [
+     {
+      "seq": 1,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+      "detail": {
+       "world_version": 0
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:46Z"
+     },
+     {
+      "seq": 2,
+      "day": 0,
+      "phase": "interpret",
+      "actor": "llm",
+      "summary": "contract validated: reach a reliability target (5 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+      "detail": {
+       "contract_hash": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+       "llm": {
+        "model": "cline:deepseek/deepseek-v4.1-flash",
+        "ok": true,
+        "mode": "replay",
+        "error": "",
+        "dropped": [],
+        "dropped_goals": []
+       },
+       "errors": []
+      },
+      "decision_id": "",
+      "usage": [
+       {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "tokens_in": 1180,
+        "tokens_out": 4179,
+        "cost_usd": 0.0053688,
+        "latency_ms": 13717,
+        "cached": true
+       }
+      ],
+      "latency_ms": 116,
+      "ts": "2026-12-08T17:04:46Z"
+     },
+     {
+      "seq": 3,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "capability composition: G1 chance_constrained:chance.min_cost_for_reliability",
+      "detail": {
+       "plan_dag": {
+        "goals": [
+         {
+          "goal": "G1",
+          "objective": "max_p_on_time",
+          "depends_on": [],
+          "steps": [
+           {
+            "capability": "chance_constrained",
+            "specialist": "chance.min_cost_for_reliability",
+            "kind": "deterministic",
+            "alternatives": []
+           }
+          ],
+          "unresolved": []
+         }
+        ]
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 4,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "chance constraint P(on time) >= 90%: plan L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS at 59,500 USD, validated lower bound 94.4%",
+      "detail": {
+       "reliability": {
+        "target": 0.9,
+        "milestone": "ENERGIZE-H2",
+        "required_day": 95,
+        "budget_cap_usd": 80000.0,
+        "status": "accepted",
+        "plan": {
+         "lever_ids": [
+          "L-SWGR-AIR",
+          "L-SWGR-CREW",
+          "L-SD-FAST",
+          "L-XFMR-EXPRESS"
+         ],
+         "cost_usd": 59500.0,
+         "p_on_time_search": 0.9475,
+         "p_hat_validation": 0.9488,
+         "lower_bound": 0.9439031851628081,
+         "alpha": 0.016666666666666666,
+         "n_validation": 10000,
+         "expected_days_late": 0.0899,
+         "new_earliest_day": 87,
+         "validation_seed": 0,
+         "validation_stream": 1,
+         "validation_successes": 9488,
+         "validation_z": 2.128045234184984
+        },
+        "best_achievable": {
+         "lever_ids": [
+          "L-SWGR-OT",
+          "L-SWGR-AIR",
+          "L-SWGR-CREW",
+          "L-SD-FAST",
+          "L-CS-FAST",
+          "L-XFMR-EXPRESS"
+         ],
+         "cost_usd": 79000.0,
+         "p_on_time_search": 0.9645,
+         "p_hat_validation": null,
+         "lower_bound": null,
+         "alpha": null,
+         "n_validation": null,
+         "expected_days_late": null,
+         "new_earliest_day": 86,
+         "validation_seed": null,
+         "validation_stream": null,
+         "validation_successes": null,
+         "validation_z": null
+        },
+        "label": "modeled",
+        "result_class": "validated_feasible",
+        "method": "chance.min_cost_for_reliability: cheapest lever set on a 2,000-sample search set, accepted only if its one-sided Wilson lower bound on 10,000 fresh samples meets the target (alpha split over the claims tried). Cost-minimal on the search set; not a proof of global optimality.",
+        "notes": [],
+        "reason": "",
+        "latency_ms": 322
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 322,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 5,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "rule_override: chose act_reliable (execute); Mandatory rule: execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS comes before any economic choice.",
+      "detail": {
+       "candidates": 1,
+       "inadmissible": 0,
+       "result_class": "validated_feasible",
+       "value_table": [
+        {
+         "id": "act_reliable",
+         "kind": "execute",
+         "chosen": true,
+         "admissible": true,
+         "reasons": [],
+         "expected_loss_usd": {
+          "value": 0.0,
+          "source": "conservative",
+          "note": "no delay cost in the contract: minimum cost subject to the chance constraint"
+         },
+         "direct_cost_usd": {
+          "value": 59500.0,
+          "source": "measured",
+          "note": "lever prices today"
+         },
+         "latency_days": {
+          "value": 0.0,
+          "source": "measured",
+          "note": ""
+         },
+         "voi_usd": null,
+         "voc_usd": null,
+         "score_usd": 59500.0,
+         "result_class": "validated_feasible"
+        }
+       ]
+      },
+      "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 6,
+      "day": 0,
+      "phase": "verify",
+      "actor": "deterministic",
+      "summary": "6 checks passed for act_reliable",
+      "detail": {
+       "checks": [
+        {
+         "check": "option L-SWGR-AIR still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "option L-SWGR-CREW still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "option L-SD-FAST still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "option L-XFMR-EXPRESS still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "within contract budget",
+         "passed": true,
+         "detail": "59,500 of 80000.0"
+        },
+        {
+         "check": "STN: schedule consistent with the levers",
+         "passed": true,
+         "detail": "nominal earliest finish day 87 vs required 95"
+        }
+       ],
+       "schedule_projection": {
+        "milestone_id": "ENERGIZE-H2",
+        "earliest_day": 87,
+        "required_day": 95,
+        "with_proposed_levers": true
+       }
+      },
+      "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 7,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "deterministic",
+      "summary": "approval requested (AP-DEC-0-1): execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS for 59,500 USD (modeled); plan bd82c87844fd; expires day 2",
+      "detail": {
+       "plan": {
+        "decision": "DEC-0-1",
+        "kind": "execute",
+        "candidate_id": "act_reliable",
+        "levers": [
+         "L-SWGR-AIR",
+         "L-SWGR-CREW",
+         "L-SD-FAST",
+         "L-XFMR-EXPRESS"
+        ],
+        "question": null,
+        "cost_usd": 59500.0,
+        "contract": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+        "evidence": "d39dc3f7d892ef6a3746cf88e12cbcf0d69d42b097646d9b3ab35dbe219c3328",
+        "world_version": 0
+       },
+       "plan_hash": "bd82c87844fd8a4dee84ae0b14f4825ac8453acdd7d513655ecc187b9d0fdbe3"
+      },
+      "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     }
+    ],
+    "pending_approvals": [
+     {
+      "id": "AP-DEC-0-1",
+      "decision_id": "DEC-0-1",
+      "plan_hash": "bd82c87844fd8a4dee84ae0b14f4825ac8453acdd7d513655ecc187b9d0fdbe3",
+      "evidence_hash": "d39dc3f7d892ef6a3746cf88e12cbcf0d69d42b097646d9b3ab35dbe219c3328",
+      "approved_by": "",
+      "day": 0,
+      "expires_day": 2,
+      "status": "requested"
+     }
+    ],
+    "next_actions": [
+     {
+      "id": "act_reliable",
+      "kind": "execute",
+      "target": "L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS",
+      "params": {
+       "lever_ids": [
+        "L-SWGR-AIR",
+        "L-SWGR-CREW",
+        "L-SD-FAST",
+        "L-XFMR-EXPRESS"
+       ],
+       "option": "chance-constrained plan",
+       "p_target": 0.9,
+       "lower_bound": 0.9439031851628081,
+       "result_class": "validated_feasible"
+      },
+      "direct_cost_usd": {
+       "value": 59500.0,
+       "lo": null,
+       "hi": null,
+       "unit": "USD",
+       "source": "measured",
+       "n": 0,
+       "note": "lever prices today"
+      },
+      "latency_days": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "days",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "expected_loss_usd": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "USD",
+       "source": "conservative",
+       "n": 0,
+       "note": "no delay cost in the contract: minimum cost subject to the chance constraint"
+      },
+      "value_of_information_usd": null,
+      "value_of_computation_usd": null,
+      "admissible": true,
+      "inadmissible_reasons": [],
+      "requires_approval": true
+     }
+    ],
+    "last_decision": {
+     "id": "DR-M-00de03623334-0-0-8adcb8e1",
+     "mission_id": "M-00de03623334",
+     "world_version": 0,
+     "contract_hash": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+     "day": 0,
+     "candidates": [
+      {
+       "id": "act_reliable",
+       "kind": "execute",
+       "target": "L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS",
+       "params": {
+        "lever_ids": [
+         "L-SWGR-AIR",
+         "L-SWGR-CREW",
+         "L-SD-FAST",
+         "L-XFMR-EXPRESS"
+        ],
+        "option": "chance-constrained plan",
+        "p_target": 0.9,
+        "lower_bound": 0.9439031851628081,
+        "result_class": "validated_feasible"
+       },
+       "direct_cost_usd": {
+        "value": 59500.0,
+        "lo": null,
+        "hi": null,
+        "unit": "USD",
+        "source": "measured",
+        "n": 0,
+        "note": "lever prices today"
+       },
+       "latency_days": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "days",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "expected_loss_usd": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "USD",
+        "source": "conservative",
+        "n": 0,
+        "note": "no delay cost in the contract: minimum cost subject to the chance constraint"
+       },
+       "value_of_information_usd": null,
+       "value_of_computation_usd": null,
+       "admissible": true,
+       "inadmissible_reasons": [],
+       "requires_approval": true
+      }
+     ],
+     "chosen": "act_reliable",
+     "method": "rule_override",
+     "horizon": 1,
+     "rationale": "Mandatory rule: execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS comes before any economic choice.",
+     "assumptions": [
+      "money is modeled USD; probabilities are modeled under the project's stated distributions",
+      "mandatory overrides (authorization, clarification, verification, replanning, budgets) are applied before any economic comparison"
+     ],
+     "usage": []
+    },
+    "certificates": [],
+    "spend": {
+     "model_usd": 0.0054,
+     "model_budget_usd": 0.05,
+     "modeled_project_usd": 0.0,
+     "project_spend_label": "modeled",
+     "execution": "simulated"
+    },
+    "reason": "waiting for a human to approve AP-DEC-0-1",
+    "state": "awaiting_approval",
+    "goals": [
+     {
+      "goal_id": "G1",
+      "objective": "max_p_on_time",
+      "description": "reach a reliability target",
+      "capabilities": [
+       "chance_constrained"
+      ],
+      "state": "awaiting_approval"
+     }
+    ],
+    "contract_enforcement": {
+     "terms": [
+      {
+       "term_id": "T-milestone",
+       "kind": "scope",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "source": "project_default",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-budget-1",
+       "kind": "budget",
+       "params": {
+        "usd": 80000.0
+       },
+       "source": "user",
+       "how": "hard cap 80,000 USD: candidates above the remaining budget are inadmissible; modeled spend so far 0 USD",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-rel-2",
+       "kind": "reliability",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       },
+       "source": "user",
+       "how": "chance constraint P(on time) >= 90%: only a plan whose one-sided validated lower bound meets the target is admissible",
+       "status": "satisfied by the validated plan"
+      },
+      {
+       "term_id": "T-deadline-3",
+       "kind": "deadline",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "source": "user",
+       "how": "required day 95 drives the STN diagnosis, the expectimax loss and the chance constraint",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-scope-entities",
+       "kind": "scope",
+       "params": {
+        "entities": [
+         "ENERGIZE"
+        ],
+        "halls": []
+       },
+       "source": "user",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      }
+     ],
+     "reliability": {
+      "target": 0.9,
+      "milestone": "ENERGIZE-H2",
+      "required_day": 95,
+      "budget_cap_usd": 80000.0,
+      "status": "accepted",
+      "plan": {
+       "lever_ids": [
+        "L-SWGR-AIR",
+        "L-SWGR-CREW",
+        "L-SD-FAST",
+        "L-XFMR-EXPRESS"
+       ],
+       "cost_usd": 59500.0,
+       "p_on_time_search": 0.9475,
+       "p_hat_validation": 0.9488,
+       "lower_bound": 0.9439031851628081,
+       "alpha": 0.016666666666666666,
+       "n_validation": 10000,
+       "expected_days_late": 0.0899,
+       "new_earliest_day": 87,
+       "validation_seed": 0,
+       "validation_stream": 1,
+       "validation_successes": 9488,
+       "validation_z": 2.128045234184984
+      },
+      "best_achievable": {
+       "lever_ids": [
+        "L-SWGR-OT",
+        "L-SWGR-AIR",
+        "L-SWGR-CREW",
+        "L-SD-FAST",
+        "L-CS-FAST",
+        "L-XFMR-EXPRESS"
+       ],
+       "cost_usd": 79000.0,
+       "p_on_time_search": 0.9645,
+       "p_hat_validation": null,
+       "lower_bound": null,
+       "alpha": null,
+       "n_validation": null,
+       "expected_days_late": null,
+       "new_earliest_day": 86,
+       "validation_seed": null,
+       "validation_stream": null,
+       "validation_successes": null,
+       "validation_z": null
+      },
+      "label": "modeled",
+      "result_class": "validated_feasible",
+      "method": "chance.min_cost_for_reliability: cheapest lever set on a 2,000-sample search set, accepted only if its one-sided Wilson lower bound on 10,000 fresh samples meets the target (alpha split over the claims tried). Cost-minimal on the search set; not a proof of global optimality.",
+      "notes": [],
+      "reason": "",
+      "latency_ms": 322
+     }
+    },
+    "infeasibility": {}
+   }
+  },
+  {
+   "action": "approve",
+   "approval_id": "AP-DEC-0-1",
+   "events": [
+    {
+     "seq": 8,
+     "ts": "2026-12-08T17:04:47Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "request_approval",
+     "actor": "human",
+     "summary": "human (web session) approved AP-DEC-0-1 (plan bd82c87844fd) via the web channel",
+     "decision_id": "DEC-0-1",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": "executing",
+     "model_calls": 0,
+     "mission_state": "running"
+    }
+   ],
+   "view": {
+    "mission_id": "M-00de03623334",
+    "status": "executing",
+    "mode": "replay",
+    "day": 0,
+    "contract": {
+     "schema_version": "v6.0",
+     "id": "GC-7ebbc5614b",
+     "version": 1,
+     "objective_text": "Hall 2 has to be energized by day 95. I need at least 90% confidence we make it, and the spend cap is $80,000.",
+     "summary": "reach a reliability target",
+     "goals": [
+      {
+       "id": "G1",
+       "description": "reach a reliability target",
+       "objective": "max_p_on_time",
+       "required_capabilities": [
+        "chance_constrained"
+       ],
+       "depends_on": [],
+       "term_ids": [
+        "T-milestone",
+        "T-budget-1",
+        "T-rel-2",
+        "T-deadline-3",
+        "T-scope-entities"
+       ]
+      }
+     ],
+     "terms": [
+      {
+       "id": "T-milestone",
+       "kind": "scope",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-budget-1",
+       "kind": "budget",
+       "subject": "",
+       "params": {
+        "usd": 80000.0
+       },
+       "text": "$80,000",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-rel-2",
+       "kind": "reliability",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       },
+       "text": "90%",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-deadline-3",
+       "kind": "deadline",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "text": "day 95",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-scope-entities",
+       "kind": "scope",
+       "subject": "",
+       "params": {
+        "entities": [
+         "ENERGIZE"
+        ],
+        "halls": []
+       },
+       "text": "Hall 2",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": false
+      }
+     ],
+     "completion": [
+      {
+       "id": "C1",
+       "description": "a plan whose validated lower bound on P(on time) is at least 90% is approved and executed (or no action is needed)",
+       "check": "state_predicate",
+       "params": {
+        "predicate": "chance_constraint_certified",
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       }
+      }
+     ],
+     "authority": {
+      "autonomous": [
+       "read",
+       "compute",
+       "draft",
+       "simulate"
+      ],
+      "needs_approval": [
+       "send_external",
+       "spend",
+       "reserve",
+       "commit_schedule",
+       "contract"
+      ],
+      "spend_limit_usd": 0.0,
+      "model_budget_usd": 0.05
+     },
+     "ambiguities": [],
+     "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+     "usage": [
+      {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "tokens_in": 1180,
+       "tokens_out": 4179,
+       "cost_usd": 0.0053688,
+       "latency_ms": 13717,
+       "cached": true
+      }
+     ],
+     "status": "validated",
+     "validation": [
+      {
+       "stage": "constraints",
+       "severity": "info",
+       "term_id": "T-deadline-3",
+       "message": "nominal earliest finish day 102 is after the deadline day 95: recovery actions are needed"
+      },
+      {
+       "stage": "permissions",
+       "severity": "info",
+       "term_id": "G1",
+       "message": "G1 may propose spending or external contact: each such action needs a human approval bound to its plan and evidence"
+      }
+     ]
+    },
+    "world_version": 0,
+    "trace": [
+     {
+      "seq": 1,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+      "detail": {
+       "world_version": 0
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:46Z"
+     },
+     {
+      "seq": 2,
+      "day": 0,
+      "phase": "interpret",
+      "actor": "llm",
+      "summary": "contract validated: reach a reliability target (5 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+      "detail": {
+       "contract_hash": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+       "llm": {
+        "model": "cline:deepseek/deepseek-v4.1-flash",
+        "ok": true,
+        "mode": "replay",
+        "error": "",
+        "dropped": [],
+        "dropped_goals": []
+       },
+       "errors": []
+      },
+      "decision_id": "",
+      "usage": [
+       {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "tokens_in": 1180,
+        "tokens_out": 4179,
+        "cost_usd": 0.0053688,
+        "latency_ms": 13717,
+        "cached": true
+       }
+      ],
+      "latency_ms": 116,
+      "ts": "2026-12-08T17:04:46Z"
+     },
+     {
+      "seq": 3,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "capability composition: G1 chance_constrained:chance.min_cost_for_reliability",
+      "detail": {
+       "plan_dag": {
+        "goals": [
+         {
+          "goal": "G1",
+          "objective": "max_p_on_time",
+          "depends_on": [],
+          "steps": [
+           {
+            "capability": "chance_constrained",
+            "specialist": "chance.min_cost_for_reliability",
+            "kind": "deterministic",
+            "alternatives": []
+           }
+          ],
+          "unresolved": []
+         }
+        ]
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 4,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "chance constraint P(on time) >= 90%: plan L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS at 59,500 USD, validated lower bound 94.4%",
+      "detail": {
+       "reliability": {
+        "target": 0.9,
+        "milestone": "ENERGIZE-H2",
+        "required_day": 95,
+        "budget_cap_usd": 80000.0,
+        "status": "accepted",
+        "plan": {
+         "lever_ids": [
+          "L-SWGR-AIR",
+          "L-SWGR-CREW",
+          "L-SD-FAST",
+          "L-XFMR-EXPRESS"
+         ],
+         "cost_usd": 59500.0,
+         "p_on_time_search": 0.9475,
+         "p_hat_validation": 0.9488,
+         "lower_bound": 0.9439031851628081,
+         "alpha": 0.016666666666666666,
+         "n_validation": 10000,
+         "expected_days_late": 0.0899,
+         "new_earliest_day": 87,
+         "validation_seed": 0,
+         "validation_stream": 1,
+         "validation_successes": 9488,
+         "validation_z": 2.128045234184984
+        },
+        "best_achievable": {
+         "lever_ids": [
+          "L-SWGR-OT",
+          "L-SWGR-AIR",
+          "L-SWGR-CREW",
+          "L-SD-FAST",
+          "L-CS-FAST",
+          "L-XFMR-EXPRESS"
+         ],
+         "cost_usd": 79000.0,
+         "p_on_time_search": 0.9645,
+         "p_hat_validation": null,
+         "lower_bound": null,
+         "alpha": null,
+         "n_validation": null,
+         "expected_days_late": null,
+         "new_earliest_day": 86,
+         "validation_seed": null,
+         "validation_stream": null,
+         "validation_successes": null,
+         "validation_z": null
+        },
+        "label": "modeled",
+        "result_class": "validated_feasible",
+        "method": "chance.min_cost_for_reliability: cheapest lever set on a 2,000-sample search set, accepted only if its one-sided Wilson lower bound on 10,000 fresh samples meets the target (alpha split over the claims tried). Cost-minimal on the search set; not a proof of global optimality.",
+        "notes": [],
+        "reason": "",
+        "latency_ms": 322
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 322,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 5,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "rule_override: chose act_reliable (execute); Mandatory rule: execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS comes before any economic choice.",
+      "detail": {
+       "candidates": 1,
+       "inadmissible": 0,
+       "result_class": "validated_feasible",
+       "value_table": [
+        {
+         "id": "act_reliable",
+         "kind": "execute",
+         "chosen": true,
+         "admissible": true,
+         "reasons": [],
+         "expected_loss_usd": {
+          "value": 0.0,
+          "source": "conservative",
+          "note": "no delay cost in the contract: minimum cost subject to the chance constraint"
+         },
+         "direct_cost_usd": {
+          "value": 59500.0,
+          "source": "measured",
+          "note": "lever prices today"
+         },
+         "latency_days": {
+          "value": 0.0,
+          "source": "measured",
+          "note": ""
+         },
+         "voi_usd": null,
+         "voc_usd": null,
+         "score_usd": 59500.0,
+         "result_class": "validated_feasible"
+        }
+       ]
+      },
+      "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 6,
+      "day": 0,
+      "phase": "verify",
+      "actor": "deterministic",
+      "summary": "6 checks passed for act_reliable",
+      "detail": {
+       "checks": [
+        {
+         "check": "option L-SWGR-AIR still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "option L-SWGR-CREW still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "option L-SD-FAST still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "option L-XFMR-EXPRESS still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "within contract budget",
+         "passed": true,
+         "detail": "59,500 of 80000.0"
+        },
+        {
+         "check": "STN: schedule consistent with the levers",
+         "passed": true,
+         "detail": "nominal earliest finish day 87 vs required 95"
+        }
+       ],
+       "schedule_projection": {
+        "milestone_id": "ENERGIZE-H2",
+        "earliest_day": 87,
+        "required_day": 95,
+        "with_proposed_levers": true
+       }
+      },
+      "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 7,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "deterministic",
+      "summary": "approval requested (AP-DEC-0-1): execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS for 59,500 USD (modeled); plan bd82c87844fd; expires day 2",
+      "detail": {
+       "plan": {
+        "decision": "DEC-0-1",
+        "kind": "execute",
+        "candidate_id": "act_reliable",
+        "levers": [
+         "L-SWGR-AIR",
+         "L-SWGR-CREW",
+         "L-SD-FAST",
+         "L-XFMR-EXPRESS"
+        ],
+        "question": null,
+        "cost_usd": 59500.0,
+        "contract": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+        "evidence": "d39dc3f7d892ef6a3746cf88e12cbcf0d69d42b097646d9b3ab35dbe219c3328",
+        "world_version": 0
+       },
+       "plan_hash": "bd82c87844fd8a4dee84ae0b14f4825ac8453acdd7d513655ecc187b9d0fdbe3"
+      },
+      "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 8,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "human",
+      "summary": "human (web session) approved AP-DEC-0-1 (plan bd82c87844fd) via the web channel",
+      "detail": {
+       "channel": "web"
+      },
+      "decision_id": "DEC-0-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     }
+    ],
+    "pending_approvals": [
+     {
+      "id": "AP-DEC-0-1",
+      "decision_id": "DEC-0-1",
+      "plan_hash": "bd82c87844fd8a4dee84ae0b14f4825ac8453acdd7d513655ecc187b9d0fdbe3",
+      "evidence_hash": "d39dc3f7d892ef6a3746cf88e12cbcf0d69d42b097646d9b3ab35dbe219c3328",
+      "approved_by": "human (web session)",
+      "day": 0,
+      "expires_day": 2,
+      "status": "granted"
+     }
+    ],
+    "next_actions": [
+     {
+      "id": "act_reliable",
+      "kind": "execute",
+      "target": "L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS",
+      "params": {
+       "lever_ids": [
+        "L-SWGR-AIR",
+        "L-SWGR-CREW",
+        "L-SD-FAST",
+        "L-XFMR-EXPRESS"
+       ],
+       "option": "chance-constrained plan",
+       "p_target": 0.9,
+       "lower_bound": 0.9439031851628081,
+       "result_class": "validated_feasible"
+      },
+      "direct_cost_usd": {
+       "value": 59500.0,
+       "lo": null,
+       "hi": null,
+       "unit": "USD",
+       "source": "measured",
+       "n": 0,
+       "note": "lever prices today"
+      },
+      "latency_days": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "days",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "expected_loss_usd": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "USD",
+       "source": "conservative",
+       "n": 0,
+       "note": "no delay cost in the contract: minimum cost subject to the chance constraint"
+      },
+      "value_of_information_usd": null,
+      "value_of_computation_usd": null,
+      "admissible": true,
+      "inadmissible_reasons": [],
+      "requires_approval": true
+     }
+    ],
+    "last_decision": {
+     "id": "DR-M-00de03623334-0-0-8adcb8e1",
+     "mission_id": "M-00de03623334",
+     "world_version": 0,
+     "contract_hash": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+     "day": 0,
+     "candidates": [
+      {
+       "id": "act_reliable",
+       "kind": "execute",
+       "target": "L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS",
+       "params": {
+        "lever_ids": [
+         "L-SWGR-AIR",
+         "L-SWGR-CREW",
+         "L-SD-FAST",
+         "L-XFMR-EXPRESS"
+        ],
+        "option": "chance-constrained plan",
+        "p_target": 0.9,
+        "lower_bound": 0.9439031851628081,
+        "result_class": "validated_feasible"
+       },
+       "direct_cost_usd": {
+        "value": 59500.0,
+        "lo": null,
+        "hi": null,
+        "unit": "USD",
+        "source": "measured",
+        "n": 0,
+        "note": "lever prices today"
+       },
+       "latency_days": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "days",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "expected_loss_usd": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "USD",
+        "source": "conservative",
+        "n": 0,
+        "note": "no delay cost in the contract: minimum cost subject to the chance constraint"
+       },
+       "value_of_information_usd": null,
+       "value_of_computation_usd": null,
+       "admissible": true,
+       "inadmissible_reasons": [],
+       "requires_approval": true
+      }
+     ],
+     "chosen": "act_reliable",
+     "method": "rule_override",
+     "horizon": 1,
+     "rationale": "Mandatory rule: execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS comes before any economic choice.",
+     "assumptions": [
+      "money is modeled USD; probabilities are modeled under the project's stated distributions",
+      "mandatory overrides (authorization, clarification, verification, replanning, budgets) are applied before any economic comparison"
+     ],
+     "usage": []
+    },
+    "certificates": [],
+    "spend": {
+     "model_usd": 0.0054,
+     "model_budget_usd": 0.05,
+     "modeled_project_usd": 0.0,
+     "project_spend_label": "modeled",
+     "execution": "simulated"
+    },
+    "reason": "waiting for a human to approve AP-DEC-0-1",
+    "state": "running",
+    "goals": [
+     {
+      "goal_id": "G1",
+      "objective": "max_p_on_time",
+      "description": "reach a reliability target",
+      "capabilities": [
+       "chance_constrained"
+      ],
+      "state": "running"
+     }
+    ],
+    "contract_enforcement": {
+     "terms": [
+      {
+       "term_id": "T-milestone",
+       "kind": "scope",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "source": "project_default",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-budget-1",
+       "kind": "budget",
+       "params": {
+        "usd": 80000.0
+       },
+       "source": "user",
+       "how": "hard cap 80,000 USD: candidates above the remaining budget are inadmissible; modeled spend so far 0 USD",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-rel-2",
+       "kind": "reliability",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       },
+       "source": "user",
+       "how": "chance constraint P(on time) >= 90%: only a plan whose one-sided validated lower bound meets the target is admissible",
+       "status": "satisfied by the validated plan"
+      },
+      {
+       "term_id": "T-deadline-3",
+       "kind": "deadline",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "source": "user",
+       "how": "required day 95 drives the STN diagnosis, the expectimax loss and the chance constraint",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-scope-entities",
+       "kind": "scope",
+       "params": {
+        "entities": [
+         "ENERGIZE"
+        ],
+        "halls": []
+       },
+       "source": "user",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      }
+     ],
+     "reliability": {
+      "target": 0.9,
+      "milestone": "ENERGIZE-H2",
+      "required_day": 95,
+      "budget_cap_usd": 80000.0,
+      "status": "accepted",
+      "plan": {
+       "lever_ids": [
+        "L-SWGR-AIR",
+        "L-SWGR-CREW",
+        "L-SD-FAST",
+        "L-XFMR-EXPRESS"
+       ],
+       "cost_usd": 59500.0,
+       "p_on_time_search": 0.9475,
+       "p_hat_validation": 0.9488,
+       "lower_bound": 0.9439031851628081,
+       "alpha": 0.016666666666666666,
+       "n_validation": 10000,
+       "expected_days_late": 0.0899,
+       "new_earliest_day": 87,
+       "validation_seed": 0,
+       "validation_stream": 1,
+       "validation_successes": 9488,
+       "validation_z": 2.128045234184984
+      },
+      "best_achievable": {
+       "lever_ids": [
+        "L-SWGR-OT",
+        "L-SWGR-AIR",
+        "L-SWGR-CREW",
+        "L-SD-FAST",
+        "L-CS-FAST",
+        "L-XFMR-EXPRESS"
+       ],
+       "cost_usd": 79000.0,
+       "p_on_time_search": 0.9645,
+       "p_hat_validation": null,
+       "lower_bound": null,
+       "alpha": null,
+       "n_validation": null,
+       "expected_days_late": null,
+       "new_earliest_day": 86,
+       "validation_seed": null,
+       "validation_stream": null,
+       "validation_successes": null,
+       "validation_z": null
+      },
+      "label": "modeled",
+      "result_class": "validated_feasible",
+      "method": "chance.min_cost_for_reliability: cheapest lever set on a 2,000-sample search set, accepted only if its one-sided Wilson lower bound on 10,000 fresh samples meets the target (alpha split over the claims tried). Cost-minimal on the search set; not a proof of global optimality.",
+      "notes": [],
+      "reason": "",
+      "latency_ms": 322
+     }
+    },
+    "infeasibility": {}
+   }
+  },
+  {
+   "action": "run",
+   "events": [
+    {
+     "seq": 9,
+     "ts": "2026-12-08T17:04:47Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "select",
+     "actor": "deterministic",
+     "summary": "rule_override: chose execute:DEC-0-1 (execute); Mandatory rule: execute DEC-0-1 comes before any economic choice.",
+     "decision_id": "DR-M-00de03623334-0-0-e6fa5be8",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 10,
+     "ts": "2026-12-08T17:04:47Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "execute",
+     "actor": "deterministic",
+     "summary": "SIMULATED execution of DEC-0-1: place_order L-SWGR-AIR, place_order L-SWGR-CREW, place_order L-SD-FAST, place_order L-XFMR-EXPRESS (59,500 USD modeled)",
+     "decision_id": "DEC-0-1",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 11,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "plan",
+     "actor": "deterministic",
+     "summary": "chance constraint P(on time) >= 90%: plan L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS at 59,500 USD, validated lower bound 94.4%",
+     "decision_id": "",
+     "latency_ms": 271,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 12,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "select",
+     "actor": "deterministic",
+     "summary": "rule_override: chose complete (complete); Mandatory rule: complete mission comes before any economic choice.",
+     "decision_id": "DR-M-00de03623334-0-0-fffc3f12",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": null,
+     "model_calls": 0
+    },
+    {
+     "seq": 13,
+     "ts": "2026-12-08T17:04:48Z",
+     "mission_id": "M-00de03623334",
+     "day": 0,
+     "phase": "monitor",
+     "actor": "deterministic",
+     "summary": "mission complete: every goal's completion condition holds on the results: decision DR-M-00de03623334-0-0-fffc3f12 (rule_override); chance constraint P(on time) >= 90% certified: levers L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS committed, validated lower bound 94.4%; certificate 0848628f640f",
+     "decision_id": "",
+     "latency_ms": 0,
+     "goal": null,
+     "goal_state": null,
+     "capabilities": [],
+     "mission_status": "done",
+     "model_calls": 0,
+     "mission_state": "completed"
+    }
+   ],
+   "view": {
+    "mission_id": "M-00de03623334",
+    "status": "done",
+    "mode": "replay",
+    "day": 0,
+    "contract": {
+     "schema_version": "v6.0",
+     "id": "GC-7ebbc5614b",
+     "version": 1,
+     "objective_text": "Hall 2 has to be energized by day 95. I need at least 90% confidence we make it, and the spend cap is $80,000.",
+     "summary": "reach a reliability target",
+     "goals": [
+      {
+       "id": "G1",
+       "description": "reach a reliability target",
+       "objective": "max_p_on_time",
+       "required_capabilities": [
+        "chance_constrained"
+       ],
+       "depends_on": [],
+       "term_ids": [
+        "T-milestone",
+        "T-budget-1",
+        "T-rel-2",
+        "T-deadline-3",
+        "T-scope-entities"
+       ]
+      }
+     ],
+     "terms": [
+      {
+       "id": "T-milestone",
+       "kind": "scope",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "text": "",
+       "source": "project_default",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-budget-1",
+       "kind": "budget",
+       "subject": "",
+       "params": {
+        "usd": 80000.0
+       },
+       "text": "$80,000",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-rel-2",
+       "kind": "reliability",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       },
+       "text": "90%",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-deadline-3",
+       "kind": "deadline",
+       "subject": "ENERGIZE-H2",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "text": "day 95",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": true
+      },
+      {
+       "id": "T-scope-entities",
+       "kind": "scope",
+       "subject": "",
+       "params": {
+        "entities": [
+         "ENERGIZE"
+        ],
+        "halls": []
+       },
+       "text": "Hall 2",
+       "source": "user",
+       "source_refs": [],
+       "confidence": 1.0,
+       "consequential": false
+      }
+     ],
+     "completion": [
+      {
+       "id": "C1",
+       "description": "a plan whose validated lower bound on P(on time) is at least 90% is approved and executed (or no action is needed)",
+       "check": "state_predicate",
+       "params": {
+        "predicate": "chance_constraint_certified",
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       }
+      }
+     ],
+     "authority": {
+      "autonomous": [
+       "read",
+       "compute",
+       "draft",
+       "simulate"
+      ],
+      "needs_approval": [
+       "send_external",
+       "spend",
+       "reserve",
+       "commit_schedule",
+       "contract"
+      ],
+      "spend_limit_usd": 0.0,
+      "model_budget_usd": 0.05
+     },
+     "ambiguities": [],
+     "interpreter": "rules+cline:deepseek/deepseek-v4.1-flash",
+     "usage": [
+      {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "tokens_in": 1180,
+       "tokens_out": 4179,
+       "cost_usd": 0.0053688,
+       "latency_ms": 13717,
+       "cached": true
+      }
+     ],
+     "status": "validated",
+     "validation": [
+      {
+       "stage": "constraints",
+       "severity": "info",
+       "term_id": "T-deadline-3",
+       "message": "nominal earliest finish day 102 is after the deadline day 95: recovery actions are needed"
+      },
+      {
+       "stage": "permissions",
+       "severity": "info",
+       "term_id": "G1",
+       "message": "G1 may propose spending or external contact: each such action needs a human approval bound to its plan and evidence"
+      }
+     ]
+    },
+    "world_version": 0,
+    "trace": [
+     {
+      "seq": 1,
+      "day": 0,
+      "phase": "observe",
+      "actor": "environment",
+      "summary": "mission created on project project-alpha (day 0); 16 documents, 95 claims",
+      "detail": {
+       "world_version": 0
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:46Z"
+     },
+     {
+      "seq": 2,
+      "day": 0,
+      "phase": "interpret",
+      "actor": "llm",
+      "summary": "contract validated: reach a reliability target (5 terms, 1 goals, 0 open questions; interpreter rules+cline:deepseek/deepseek-v4.1-flash)",
+      "detail": {
+       "contract_hash": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+       "llm": {
+        "model": "cline:deepseek/deepseek-v4.1-flash",
+        "ok": true,
+        "mode": "replay",
+        "error": "",
+        "dropped": [],
+        "dropped_goals": []
+       },
+       "errors": []
+      },
+      "decision_id": "",
+      "usage": [
+       {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "tokens_in": 1180,
+        "tokens_out": 4179,
+        "cost_usd": 0.0053688,
+        "latency_ms": 13717,
+        "cached": true
+       }
+      ],
+      "latency_ms": 116,
+      "ts": "2026-12-08T17:04:46Z"
+     },
+     {
+      "seq": 3,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "capability composition: G1 chance_constrained:chance.min_cost_for_reliability",
+      "detail": {
+       "plan_dag": {
+        "goals": [
+         {
+          "goal": "G1",
+          "objective": "max_p_on_time",
+          "depends_on": [],
+          "steps": [
+           {
+            "capability": "chance_constrained",
+            "specialist": "chance.min_cost_for_reliability",
+            "kind": "deterministic",
+            "alternatives": []
+           }
+          ],
+          "unresolved": []
+         }
+        ]
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 4,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "chance constraint P(on time) >= 90%: plan L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS at 59,500 USD, validated lower bound 94.4%",
+      "detail": {
+       "reliability": {
+        "target": 0.9,
+        "milestone": "ENERGIZE-H2",
+        "required_day": 95,
+        "budget_cap_usd": 80000.0,
+        "status": "accepted",
+        "plan": {
+         "lever_ids": [
+          "L-SWGR-AIR",
+          "L-SWGR-CREW",
+          "L-SD-FAST",
+          "L-XFMR-EXPRESS"
+         ],
+         "cost_usd": 59500.0,
+         "p_on_time_search": 0.9475,
+         "p_hat_validation": 0.9488,
+         "lower_bound": 0.9439031851628081,
+         "alpha": 0.016666666666666666,
+         "n_validation": 10000,
+         "expected_days_late": 0.0899,
+         "new_earliest_day": 87,
+         "validation_seed": 0,
+         "validation_stream": 1,
+         "validation_successes": 9488,
+         "validation_z": 2.128045234184984
+        },
+        "best_achievable": {
+         "lever_ids": [
+          "L-SWGR-OT",
+          "L-SWGR-AIR",
+          "L-SWGR-CREW",
+          "L-SD-FAST",
+          "L-CS-FAST",
+          "L-XFMR-EXPRESS"
+         ],
+         "cost_usd": 79000.0,
+         "p_on_time_search": 0.9645,
+         "p_hat_validation": null,
+         "lower_bound": null,
+         "alpha": null,
+         "n_validation": null,
+         "expected_days_late": null,
+         "new_earliest_day": 86,
+         "validation_seed": null,
+         "validation_stream": null,
+         "validation_successes": null,
+         "validation_z": null
+        },
+        "label": "modeled",
+        "result_class": "validated_feasible",
+        "method": "chance.min_cost_for_reliability: cheapest lever set on a 2,000-sample search set, accepted only if its one-sided Wilson lower bound on 10,000 fresh samples meets the target (alpha split over the claims tried). Cost-minimal on the search set; not a proof of global optimality.",
+        "notes": [],
+        "reason": "",
+        "latency_ms": 322
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 322,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 5,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "rule_override: chose act_reliable (execute); Mandatory rule: execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS comes before any economic choice.",
+      "detail": {
+       "candidates": 1,
+       "inadmissible": 0,
+       "result_class": "validated_feasible",
+       "value_table": [
+        {
+         "id": "act_reliable",
+         "kind": "execute",
+         "chosen": true,
+         "admissible": true,
+         "reasons": [],
+         "expected_loss_usd": {
+          "value": 0.0,
+          "source": "conservative",
+          "note": "no delay cost in the contract: minimum cost subject to the chance constraint"
+         },
+         "direct_cost_usd": {
+          "value": 59500.0,
+          "source": "measured",
+          "note": "lever prices today"
+         },
+         "latency_days": {
+          "value": 0.0,
+          "source": "measured",
+          "note": ""
+         },
+         "voi_usd": null,
+         "voc_usd": null,
+         "score_usd": 59500.0,
+         "result_class": "validated_feasible"
+        }
+       ]
+      },
+      "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 6,
+      "day": 0,
+      "phase": "verify",
+      "actor": "deterministic",
+      "summary": "6 checks passed for act_reliable",
+      "detail": {
+       "checks": [
+        {
+         "check": "option L-SWGR-AIR still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "option L-SWGR-CREW still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "option L-SD-FAST still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "option L-XFMR-EXPRESS still open after approval latency",
+         "passed": true
+        },
+        {
+         "check": "within contract budget",
+         "passed": true,
+         "detail": "59,500 of 80000.0"
+        },
+        {
+         "check": "STN: schedule consistent with the levers",
+         "passed": true,
+         "detail": "nominal earliest finish day 87 vs required 95"
+        }
+       ],
+       "schedule_projection": {
+        "milestone_id": "ENERGIZE-H2",
+        "earliest_day": 87,
+        "required_day": 95,
+        "with_proposed_levers": true
+       }
+      },
+      "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 7,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "deterministic",
+      "summary": "approval requested (AP-DEC-0-1): execute L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS for 59,500 USD (modeled); plan bd82c87844fd; expires day 2",
+      "detail": {
+       "plan": {
+        "decision": "DEC-0-1",
+        "kind": "execute",
+        "candidate_id": "act_reliable",
+        "levers": [
+         "L-SWGR-AIR",
+         "L-SWGR-CREW",
+         "L-SD-FAST",
+         "L-XFMR-EXPRESS"
+        ],
+        "question": null,
+        "cost_usd": 59500.0,
+        "contract": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+        "evidence": "d39dc3f7d892ef6a3746cf88e12cbcf0d69d42b097646d9b3ab35dbe219c3328",
+        "world_version": 0
+       },
+       "plan_hash": "bd82c87844fd8a4dee84ae0b14f4825ac8453acdd7d513655ecc187b9d0fdbe3"
+      },
+      "decision_id": "DR-M-00de03623334-0-0-8adcb8e1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 8,
+      "day": 0,
+      "phase": "request_approval",
+      "actor": "human",
+      "summary": "human (web session) approved AP-DEC-0-1 (plan bd82c87844fd) via the web channel",
+      "detail": {
+       "channel": "web"
+      },
+      "decision_id": "DEC-0-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 9,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "rule_override: chose execute:DEC-0-1 (execute); Mandatory rule: execute DEC-0-1 comes before any economic choice.",
+      "detail": {
+       "candidates": 3,
+       "inadmissible": 0,
+       "result_class": "mandatory_rule",
+       "value_table": [
+        {
+         "id": "act_reliable",
+         "kind": "execute",
+         "chosen": false,
+         "admissible": true,
+         "reasons": [],
+         "expected_loss_usd": {
+          "value": 0.0,
+          "source": "conservative",
+          "note": "no delay cost in the contract: minimum cost subject to the chance constraint"
+         },
+         "direct_cost_usd": {
+          "value": 59500.0,
+          "source": "measured",
+          "note": "lever prices today"
+         },
+         "latency_days": {
+          "value": 0.0,
+          "source": "measured",
+          "note": ""
+         },
+         "voi_usd": null,
+         "voc_usd": null,
+         "score_usd": 59500.0,
+         "result_class": "validated_feasible"
+        },
+        {
+         "id": "wait",
+         "kind": "wait",
+         "chosen": false,
+         "admissible": true,
+         "reasons": [],
+         "expected_loss_usd": {
+          "value": 0.0,
+          "source": "conservative",
+          "note": "no delay cost in the contract: minimum cost subject to the chance constraint"
+         },
+         "direct_cost_usd": {
+          "value": 0.0,
+          "source": "measured",
+          "note": ""
+         },
+         "latency_days": {
+          "value": 1.0,
+          "source": "measured",
+          "note": ""
+         },
+         "voi_usd": null,
+         "voc_usd": null,
+         "score_usd": 0.0,
+         "result_class": null
+        },
+        {
+         "id": "execute:DEC-0-1",
+         "kind": "execute",
+         "chosen": true,
+         "admissible": true,
+         "reasons": [],
+         "expected_loss_usd": {
+          "value": 0.0,
+          "source": "measured",
+          "note": "the approved plan"
+         },
+         "direct_cost_usd": {
+          "value": 0.0,
+          "source": "measured",
+          "note": ""
+         },
+         "latency_days": {
+          "value": 0.0,
+          "source": "measured",
+          "note": ""
+         },
+         "voi_usd": null,
+         "voc_usd": null,
+         "score_usd": 0.0,
+         "result_class": null
+        }
+       ]
+      },
+      "decision_id": "DR-M-00de03623334-0-0-e6fa5be8",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 10,
+      "day": 0,
+      "phase": "execute",
+      "actor": "deterministic",
+      "summary": "SIMULATED execution of DEC-0-1: place_order L-SWGR-AIR, place_order L-SWGR-CREW, place_order L-SD-FAST, place_order L-XFMR-EXPRESS (59,500 USD modeled)",
+      "detail": {
+       "idempotency_key": "a7a623eebb02a22b82c4cd3a",
+       "effects": [
+        {
+         "kind": "place_order",
+         "lever": "L-SWGR-AIR",
+         "usd": 26000.0
+        },
+        {
+         "kind": "place_order",
+         "lever": "L-SWGR-CREW",
+         "usd": 9000.0
+        },
+        {
+         "kind": "place_order",
+         "lever": "L-SD-FAST",
+         "usd": 2500.0
+        },
+        {
+         "kind": "place_order",
+         "lever": "L-XFMR-EXPRESS",
+         "usd": 22000.0
+        }
+       ],
+       "certificate": "0848628f640fc41578662de0ac3c72301e37c6fd58b555b79af615dbf5ea688f"
+      },
+      "decision_id": "DEC-0-1",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:47Z"
+     },
+     {
+      "seq": 11,
+      "day": 0,
+      "phase": "plan",
+      "actor": "deterministic",
+      "summary": "chance constraint P(on time) >= 90%: plan L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS at 59,500 USD, validated lower bound 94.4%",
+      "detail": {
+       "reliability": {
+        "target": 0.9,
+        "milestone": "ENERGIZE-H2",
+        "required_day": 95,
+        "budget_cap_usd": 80000.0,
+        "status": "accepted",
+        "plan": {
+         "lever_ids": [
+          "L-SWGR-AIR",
+          "L-SWGR-CREW",
+          "L-SD-FAST",
+          "L-XFMR-EXPRESS"
+         ],
+         "cost_usd": 59500.0,
+         "p_on_time_search": 0.9475,
+         "p_hat_validation": 0.9488,
+         "lower_bound": 0.9439031851628081,
+         "alpha": 0.016666666666666666,
+         "n_validation": 10000,
+         "expected_days_late": 0.0899,
+         "new_earliest_day": 87,
+         "validation_seed": 0,
+         "validation_stream": 1,
+         "validation_successes": 9488,
+         "validation_z": 2.128045234184984
+        },
+        "best_achievable": {
+         "lever_ids": [
+          "L-SWGR-OT",
+          "L-SWGR-AIR",
+          "L-SWGR-CREW",
+          "L-SD-FAST",
+          "L-CS-FAST",
+          "L-XFMR-EXPRESS"
+         ],
+         "cost_usd": 79000.0,
+         "p_on_time_search": 0.9645,
+         "p_hat_validation": null,
+         "lower_bound": null,
+         "alpha": null,
+         "n_validation": null,
+         "expected_days_late": null,
+         "new_earliest_day": 86,
+         "validation_seed": null,
+         "validation_stream": null,
+         "validation_successes": null,
+         "validation_z": null
+        },
+        "label": "modeled",
+        "result_class": "validated_feasible",
+        "method": "chance.min_cost_for_reliability: cheapest lever set on a 2,000-sample search set, accepted only if its one-sided Wilson lower bound on 10,000 fresh samples meets the target (alpha split over the claims tried). Cost-minimal on the search set; not a proof of global optimality.",
+        "notes": [],
+        "reason": "",
+        "latency_ms": 271
+       }
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 271,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 12,
+      "day": 0,
+      "phase": "select",
+      "actor": "deterministic",
+      "summary": "rule_override: chose complete (complete); Mandatory rule: complete mission comes before any economic choice.",
+      "detail": {
+       "candidates": 1,
+       "inadmissible": 0,
+       "result_class": "mandatory_rule",
+       "value_table": [
+        {
+         "id": "complete",
+         "kind": "complete",
+         "chosen": true,
+         "admissible": true,
+         "reasons": [],
+         "expected_loss_usd": {
+          "value": 0.0,
+          "source": "measured",
+          "note": "every completion condition holds"
+         },
+         "direct_cost_usd": {
+          "value": 0.0,
+          "source": "measured",
+          "note": ""
+         },
+         "latency_days": {
+          "value": 0.0,
+          "source": "measured",
+          "note": ""
+         },
+         "voi_usd": null,
+         "voc_usd": null,
+         "score_usd": 0.0,
+         "result_class": null
+        }
+       ]
+      },
+      "decision_id": "DR-M-00de03623334-0-0-fffc3f12",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     },
+     {
+      "seq": 13,
+      "day": 0,
+      "phase": "monitor",
+      "actor": "deterministic",
+      "summary": "mission complete: every goal's completion condition holds on the results: decision DR-M-00de03623334-0-0-fffc3f12 (rule_override); chance constraint P(on time) >= 90% certified: levers L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS committed, validated lower bound 94.4%; certificate 0848628f640f",
+      "detail": {
+       "evidence": [
+        "decision DR-M-00de03623334-0-0-fffc3f12 (rule_override)",
+        "chance constraint P(on time) >= 90% certified: levers L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS committed, validated lower bound 94.4%",
+        "certificate 0848628f640f"
+       ]
+      },
+      "decision_id": "",
+      "usage": [],
+      "latency_ms": 0,
+      "ts": "2026-12-08T17:04:48Z"
+     }
+    ],
+    "pending_approvals": [],
+    "next_actions": [
+     {
+      "id": "complete",
+      "kind": "complete",
+      "target": "mission",
+      "params": {},
+      "direct_cost_usd": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "USD",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "latency_days": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "days",
+       "source": "measured",
+       "n": 0,
+       "note": ""
+      },
+      "expected_loss_usd": {
+       "value": 0.0,
+       "lo": null,
+       "hi": null,
+       "unit": "USD",
+       "source": "measured",
+       "n": 0,
+       "note": "every completion condition holds"
+      },
+      "value_of_information_usd": null,
+      "value_of_computation_usd": null,
+      "admissible": true,
+      "inadmissible_reasons": [],
+      "requires_approval": false
+     }
+    ],
+    "last_decision": {
+     "id": "DR-M-00de03623334-0-0-fffc3f12",
+     "mission_id": "M-00de03623334",
+     "world_version": 0,
+     "contract_hash": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+     "day": 0,
+     "candidates": [
+      {
+       "id": "complete",
+       "kind": "complete",
+       "target": "mission",
+       "params": {},
+       "direct_cost_usd": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "USD",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "latency_days": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "days",
+        "source": "measured",
+        "n": 0,
+        "note": ""
+       },
+       "expected_loss_usd": {
+        "value": 0.0,
+        "lo": null,
+        "hi": null,
+        "unit": "USD",
+        "source": "measured",
+        "n": 0,
+        "note": "every completion condition holds"
+       },
+       "value_of_information_usd": null,
+       "value_of_computation_usd": null,
+       "admissible": true,
+       "inadmissible_reasons": [],
+       "requires_approval": false
+      }
+     ],
+     "chosen": "complete",
+     "method": "rule_override",
+     "horizon": 1,
+     "rationale": "Mandatory rule: complete mission comes before any economic choice.",
+     "assumptions": [
+      "money is modeled USD; probabilities are modeled under the project's stated distributions",
+      "mandatory overrides (authorization, clarification, verification, replanning, budgets) are applied before any economic comparison"
+     ],
+     "usage": []
+    },
+    "certificates": [
+     {
+      "schema_version": "v6.0",
+      "action_id": "ACT-DEC-0-1",
+      "mission_id": "M-00de03623334",
+      "action_kind": "execute",
+      "action_payload_hash": "9474f20c3b4e5693bb0a93c85efa995f51016d2a34c297e9b95be4c8ca98e3b1",
+      "evidence": [
+       {
+        "doc_id": "D-OWNER-01",
+        "start": 317,
+        "end": 444,
+        "quote": "To confirm what we agreed at Tuesday's progress meeting: Hall 2 must be energized and commissioned no later than 12 March 2027."
+       },
+       {
+        "doc_id": "D-SCHED-01",
+        "start": 814,
+        "end": 878,
+        "quote": "BMS-INT      | BMS integration          | 10       | SUB-BMS-REV"
+       },
+       {
+        "doc_id": "D-SCHED-01",
+        "start": 485,
+        "end": 552,
+        "quote": "BUSWAY-FAB   | Busway fabrication       | 25       | SUB-BUSWAY-REV"
+       },
+       {
+        "doc_id": "D-SCHED-01",
+        "start": 553,
+        "end": 616,
+        "quote": "BUSWAY-INST  | Install busway           | 6        | BUSWAY-FAB"
+       },
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 748,
+        "end": 808,
+        "quote": "Hall 2 energization and commissioning takes 7 calendar days."
+       },
+       {
+        "doc_id": "D-SCHED-01",
+        "start": 750,
+        "end": 813,
+        "quote": "FA-INST      | Install fire alarm       | 12       | SUB-FA-REV"
+       },
+       {
+        "doc_id": "D-SCHED-01",
+        "start": 879,
+        "end": 943,
+        "quote": "GEN-FAB      | Generator manufacturing  | 40       | SUB-GEN-REV"
+       },
+       {
+        "doc_id": "D-SCHED-01",
+        "start": 944,
+        "end": 1004,
+        "quote": "GEN-INST     | Set generator            | 5        | GEN-FAB"
+       },
+       {
+        "doc_id": "D-SCHED-01",
+        "start": 683,
+        "end": 749,
+        "quote": "LIGHT-INST   | Install lighting         | 10       | SUB-LIGHT-REV"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 630,
+        "end": 721,
+        "quote": "Busway, cable tray, lighting fixtures, fire alarm and BMS points list: 5 calendar days each"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 586,
+        "end": 627,
+        "quote": "Standby generator (Tarn): 7 calendar days"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 467,
+        "end": 524,
+        "quote": "Breaker coordination study (Northbridge): 7 calendar days"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 402,
+        "end": 464,
+        "quote": "480 V switchgear shop drawings (Northbridge): 10 calendar days"
+       },
+       {
+        "doc_id": "D-EOR-01",
+        "start": 527,
+        "end": 583,
+        "quote": "2.5 MVA pad-mount transformer (Kestrel): 7 calendar days"
+       },
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 370,
+        "end": 521,
+        "quote": "Fabrication takes 8 weeks (56 calendar days) and starts only after we hold both the approved shop drawings and the approved breaker coordination study."
+       },
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 525,
+        "end": 603,
+        "quote": "Factory acceptance test (FAT): 5 calendar days, immediately after fabrication."
+       },
+       {
+        "doc_id": "D-ELEC-01",
+        "start": 444,
+        "end": 504,
+        "quote": "Install and terminate the 480 V switchgear: 10 calendar days"
+       },
+       {
+        "doc_id": "D-SWGR-01",
+        "start": 607,
+        "end": 669,
+        "quote": "Road freight to site: 14 calendar days after a successful FAT."
+       },
+       {
+        "doc_id": "D-SCHED-01",
+        "start": 617,
+        "end": 682,
+        "quote": "TRAY-INST    | Install cable tray       | 15       | SUB-TRAY-REV"
+       },
+       {
+        "doc_id": "D-UPS-01",
+        "start": 392,
+        "end": 429,
+        "quote": "Manufacturing takes 30 calendar days."
+       }
+      ],
+      "evidence_hash": "d39dc3f7d892ef6a3746cf88e12cbcf0d69d42b097646d9b3ab35dbe219c3328",
+      "constraints_checked": [
+       {
+        "check": "approval_usable",
+        "passed": true,
+        "detail": "AP-DEC-0-1"
+       },
+       {
+        "check": "decision_valid",
+        "passed": true,
+        "detail": "DEC-0-1"
+       }
+      ],
+      "assumptions": [
+       "money is modeled USD; probabilities are modeled under the project's stated distributions",
+       "mandatory overrides (authorization, clarification, verification, replanning, budgets) are applied before any economic comparison"
+      ],
+      "alternatives": [
+       {
+        "id": "wait",
+        "kind": "wait",
+        "expected_loss_usd": 0.0
+       },
+       {
+        "id": "execute:DEC-0-1",
+        "kind": "execute",
+        "expected_loss_usd": 0.0
+       }
+      ],
+      "expected_benefit_usd": null,
+      "uncertainty": {
+       "method": "rule_override"
+      },
+      "justification": {
+       "method": "rule_override",
+       "decision_record": "DR-M-00de03623334-0-0-e6fa5be8",
+       "world_version": 0,
+       "result_class": "mandatory_rule",
+       "recompute": "cpath.v6.meta.decide(planning_state(mission), MetaInput)",
+       "math": {
+        "state_fingerprint": "13ea3f235f7ce9e65295d5a05a9675e0fcd6fe3d6fbd9bca0871e37a4a983f65",
+        "claims": [
+         {
+          "kind": "stn_projection",
+          "milestone": "ENERGIZE-H2",
+          "lever_ids": [
+           "L-SWGR-AIR",
+           "L-SWGR-CREW",
+           "L-SD-FAST",
+           "L-XFMR-EXPRESS"
+          ],
+          "earliest_day": 87,
+          "required_day": 95,
+          "class": "proven_optimal",
+          "statement": "nominal earliest finish of ENERGIZE-H2 with L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS is day 87"
+         },
+         {
+          "kind": "chance_validation",
+          "milestone": "ENERGIZE-H2",
+          "required_day": 95,
+          "lever_ids": [
+           "L-SWGR-AIR",
+           "L-SWGR-CREW",
+           "L-SD-FAST",
+           "L-XFMR-EXPRESS"
+          ],
+          "n": 10000,
+          "seed": 0,
+          "stream": 1,
+          "successes": 9488,
+          "z": 2.128045234184984,
+          "target": 0.9,
+          "lower_bound": 0.9439031851628081,
+          "class": "validated_feasible",
+          "statement": "one-sided Wilson lower bound 0.9439 >= target 0.90 on 10000 fresh samples"
+         }
+        ]
+       }
+      },
+      "authorization": {
+       "required": true,
+       "role": "human (web session)",
+       "approval_id": "AP-DEC-0-1",
+       "plan_hash": "bd82c87844fd8a4dee84ae0b14f4825ac8453acdd7d513655ecc187b9d0fdbe3",
+       "channel": "web",
+       "signature_verified": true
+      },
+      "plan_version": 0,
+      "world_version": 0,
+      "contract_hash": "ac24e422f504c9cbd0fdc0fb4a0e5306119ff369798dddceb6341b6188ccc188",
+      "issued_day": 0,
+      "expires_day": 2,
+      "hash": "0848628f640fc41578662de0ac3c72301e37c6fd58b555b79af615dbf5ea688f"
+     }
+    ],
+    "spend": {
+     "model_usd": 0.0054,
+     "model_budget_usd": 0.05,
+     "modeled_project_usd": 59500.0,
+     "project_spend_label": "modeled",
+     "execution": "simulated"
+    },
+    "reason": "every goal's completion condition holds",
+    "state": "completed",
+    "goals": [
+     {
+      "goal_id": "G1",
+      "objective": "max_p_on_time",
+      "description": "reach a reliability target",
+      "capabilities": [
+       "chance_constrained"
+      ],
+      "state": "completed",
+      "reason": "",
+      "evidence": [
+       "decision DR-M-00de03623334-0-0-fffc3f12 (rule_override)",
+       "chance constraint P(on time) >= 90% certified: levers L-SWGR-AIR+L-SWGR-CREW+L-SD-FAST+L-XFMR-EXPRESS committed, validated lower bound 94.4%",
+       "certificate 0848628f640f"
+      ],
+      "completion": "a plan whose validated lower bound on P(on time) is at least 90% is approved and executed (or no action is needed)"
+     }
+    ],
+    "contract_enforcement": {
+     "terms": [
+      {
+       "term_id": "T-milestone",
+       "kind": "scope",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "entities": [],
+        "halls": []
+       },
+       "source": "project_default",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-budget-1",
+       "kind": "budget",
+       "params": {
+        "usd": 80000.0
+       },
+       "source": "user",
+       "how": "hard cap 80,000 USD: candidates above the remaining budget are inadmissible; modeled spend so far 59,500 USD",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-rel-2",
+       "kind": "reliability",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "p": 0.9
+       },
+       "source": "user",
+       "how": "chance constraint P(on time) >= 90%: only a plan whose one-sided validated lower bound meets the target is admissible",
+       "status": "satisfied by the validated plan"
+      },
+      {
+       "term_id": "T-deadline-3",
+       "kind": "deadline",
+       "params": {
+        "milestone": "ENERGIZE-H2",
+        "day": 95,
+        "hard": true
+       },
+       "source": "user",
+       "how": "required day 95 drives the STN diagnosis, the expectimax loss and the chance constraint",
+       "status": "enforced"
+      },
+      {
+       "term_id": "T-scope-entities",
+       "kind": "scope",
+       "params": {
+        "entities": [
+         "ENERGIZE"
+        ],
+        "halls": []
+       },
+       "source": "user",
+       "how": "the milestone / entities the plan and the specialists are restricted to",
+       "status": "enforced"
+      }
+     ],
+     "reliability": {
+      "target": 0.9,
+      "milestone": "ENERGIZE-H2",
+      "required_day": 95,
+      "budget_cap_usd": 80000.0,
+      "status": "accepted",
+      "plan": {
+       "lever_ids": [
+        "L-SWGR-AIR",
+        "L-SWGR-CREW",
+        "L-SD-FAST",
+        "L-XFMR-EXPRESS"
+       ],
+       "cost_usd": 59500.0,
+       "p_on_time_search": 0.9475,
+       "p_hat_validation": 0.9488,
+       "lower_bound": 0.9439031851628081,
+       "alpha": 0.016666666666666666,
+       "n_validation": 10000,
+       "expected_days_late": 0.0899,
+       "new_earliest_day": 87,
+       "validation_seed": 0,
+       "validation_stream": 1,
+       "validation_successes": 9488,
+       "validation_z": 2.128045234184984
+      },
+      "best_achievable": {
+       "lever_ids": [
+        "L-SWGR-OT",
+        "L-SWGR-AIR",
+        "L-SWGR-CREW",
+        "L-SD-FAST",
+        "L-CS-FAST",
+        "L-XFMR-EXPRESS"
+       ],
+       "cost_usd": 79000.0,
+       "p_on_time_search": 0.9645,
+       "p_hat_validation": null,
+       "lower_bound": null,
+       "alpha": null,
+       "n_validation": null,
+       "expected_days_late": null,
+       "new_earliest_day": 86,
+       "validation_seed": null,
+       "validation_stream": null,
+       "validation_successes": null,
+       "validation_z": null
+      },
+      "label": "modeled",
+      "result_class": "validated_feasible",
+      "method": "chance.min_cost_for_reliability: cheapest lever set on a 2,000-sample search set, accepted only if its one-sided Wilson lower bound on 10,000 fresh samples meets the target (alpha split over the claims tried). Cost-minimal on the search set; not a proof of global optimality.",
+      "notes": [],
+      "reason": "",
+      "latency_ms": 271
+     }
+    },
+    "infeasibility": {}
+   }
+  }
+ ]
+}
