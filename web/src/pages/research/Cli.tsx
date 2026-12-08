@@ -9,6 +9,7 @@ import { CLI_KNOWN, POSTHOC_KEY, cliRows, mdSections, mdTables, plannedWithoutRo
 import { EXPLAIN } from "./explain";
 import { Term } from "@/components/Term";
 import { Explain } from "./Term";
+import { SplitBadge } from "./lab/badges";
 
 function Pct({ v, source }: { v: number | undefined; source: string }) {
   return (
@@ -32,8 +33,14 @@ function SuiteTable({ suite, rows }: { suite: string; rows: CliRow[] }) {
   const anyPosthoc = rows.some((r) => r.posthoc);
   return (
     <section className="flex flex-col gap-3" aria-label={`Suite ${suite}`}>
-      <h3 className="text-sm font-semibold">
-        Suite <code className="font-mono">{suite}</code>
+      <h3 className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+        <span>
+          Suite <code className="font-mono">{suite}</code>
+        </span>
+        {/* PLAN.md: model rows answer a held-out sample (results/cli_runs/sample.json) unless the record states its split. */}
+        {[...new Set(rows.map((r) => (typeof r.raw.split === "string" ? r.raw.split : "held-out sample")))].map((s) => (
+          <SplitBadge key={s} split={s} />
+        ))}
       </h3>
       <DataTable label={`Model rows for ${suite}`}>
         <thead>

@@ -1,0 +1,8 @@
+{
+  "_note": "TEST FIXTURE ONLY: shape of results/research_lab/validation.json. Not a validation result.",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "figures": {
+    "F01": { "status": "pass", "rows_checked": 6, "rows_failed": 0 },
+    "F08": { "status": "fail", "rows_checked": 8, "rows_failed": 1, "detail": "fixture mismatch" }
+  }
+}

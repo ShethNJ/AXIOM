@@ -10,6 +10,7 @@ import { EXPLAIN } from "./explain";
 import { REPORT_KNOWN, byTrack, isAblation, isPolicy, isScored, type ReportRow } from "./parse";
 import { Term } from "@/components/Term";
 import { Explain } from "./Term";
+import { SplitBadge } from "./lab/badges";
 
 const selectCls = "h-9 rounded-md border border-border-strong bg-surface px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring";
 
@@ -93,7 +94,10 @@ export function TracksTab({ rows }: { rows: ReportRow[] }) {
   const scored = list.filter((r) => isScored(r) && r.accuracy !== undefined);
   return (
     <div className="flex flex-col gap-4">
-      <TrackSelect keys={keys} value={key} onChange={setSel} label="Track" />
+      <div className="flex flex-wrap items-center gap-2">
+        <TrackSelect keys={keys} value={key} onChange={setSel} label="Track" />
+        {list[0] && <SplitBadge split={list[0].split} />}
+      </div>
       {scored.length === 0 && (
         <EmptyState
           title={`${key}: no scored row`}
@@ -203,16 +207,19 @@ export function RegretTab({ rows }: { rows: ReportRow[] }) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-xs text-fg-muted">
-        <Term id="regret">Regret</Term> per policy, with the cluster-bootstrap interval as recorded. Policies, baselines and ablations are
+        <Term id="regret">Regret</Term> per policy in modeled dollars (synthetic worlds, not money), with the cluster-bootstrap interval as recorded. Policies, baselines and ablations are
         named by their model_id.
       </p>
-      <TrackSelect keys={keys} value={key} onChange={setSel} label="Track" />
+      <div className="flex flex-wrap items-center gap-2">
+        <TrackSelect keys={keys} value={key} onChange={setSel} label="Track" />
+        {list[0] && <SplitBadge split={list[0].split} />}
+      </div>
       <DataTable label={`${key} regret`}>
         <thead>
           <tr>
             <th scope="col">model_id</th>
             <th scope="col">group</th>
-            <th scope="col">regret mean</th>
+            <th scope="col">regret mean (modeled $)</th>
             <th scope="col">95% interval</th>
             <th scope="col">accuracy</th>
             <th scope="col">regret_diff_vs_reference</th>
@@ -243,7 +250,7 @@ export function RegretTab({ rows }: { rows: ReportRow[] }) {
         </tbody>
       </DataTable>
       <CiChart
-        title={`${key}: mean regret (USD) with its recorded 95% interval`}
+        title={`${key}: mean regret (modeled $) with its recorded 95% interval`}
         unit="usd"
         domain={[0, "auto"]}
         ciLabel="95%"
@@ -285,7 +292,7 @@ export function AblationsTab({ rows }: { rows: ReportRow[] }) {
           <th scope="col">
             <Explain explain={EXPLAIN.mcnemar}>McNemar</Explain>
           </th>
-          <th scope="col">regret mean</th>
+          <th scope="col">regret mean (modeled $)</th>
         </tr>
       </thead>
       <tbody>
@@ -347,7 +354,7 @@ export function CostTab({ rows, publicCosts }: { rows: ReportRow[]; publicCosts:
           <thead>
             <tr>
               <th scope="col">file</th>
-              <th scope="col">inference_cost_usd</th>
+              <th scope="col">inference_cost_usd (as recorded; engine pipelines, local CPU)</th>
             </tr>
           </thead>
           <tbody>
@@ -373,9 +380,9 @@ export function CostTab({ rows, publicCosts }: { rows: ReportRow[]; publicCosts:
         <DataTable label="Cost and latency per row">
           <thead>
             <tr>
-              <th scope="col">track</th>
+              <th scope="col">track (suite · split)</th>
               <th scope="col">model_id</th>
-              <th scope="col">cost_usd_total</th>
+              <th scope="col">cost_usd_total (as recorded; not money spent)</th>
               <th scope="col">latency mean</th>
               <th scope="col">p50</th>
               <th scope="col">p90</th>

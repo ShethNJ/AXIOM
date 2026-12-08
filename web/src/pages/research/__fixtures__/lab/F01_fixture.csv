@@ -1,0 +1,7 @@
+figure_id,panel,series,x,metric,value,ci_lo,ci_hi,n,unit,split,ci_method,source_ids
+F01,fixture panel,criticalpath-v5,C1,accuracy,0.5,0.25,0.75,10,proportion,heldout,wilson95,results/runs/fixture-run/records.jsonl
+F01,fixture panel,fixture-baseline,C1,accuracy,0.3,0.1,0.6,10,proportion,heldout,wilson95,results/runs/fixture-run/records.jsonl
+F01,fixture panel,oracle,C1,accuracy,0.9,0.6,0.98,10,proportion,heldout,wilson95,results/runs/fixture-run/records.jsonl
+F01,fixture panel,fixture-model gpt-fixture,C1,accuracy,0.4,0.2,0.65,10,proportion,heldout,wilson95,results/cli_runs/fixture.json
+F01,fixture panel,criticalpath-v5,C1,accuracy,0.6,0.3,0.85,8,proportion,dev,wilson95,results/runs/fixture-dev/records.jsonl
+F01,fixture panel,"fixture pending, quoted",C1,accuracy,,,,10,proportion,heldout,,pending: no credentials

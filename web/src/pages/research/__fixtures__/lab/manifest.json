@@ -1,0 +1,47 @@
+{
+  "_note": "TEST FIXTURE ONLY (web/src/pages/research/__fixtures__/lab). Shape of results/research_lab/manifest.json after npm run sync:research. Every value is a made-up test input, not a result; this file is never served.",
+  "schema": "research-lab-web/1",
+  "source_dir": "fixture",
+  "figures": [
+    {
+      "id": "F01",
+      "title": "FIXTURE coverage figure (test input, not a result)",
+      "files": ["results/research_lab/figures/F01_fixture.png", "results/research_lab/figures/F01_fixture.svg", "results/research_lab/figures/F01_fixture.pdf"],
+      "data_csv": "results/research_lab/data/F01_fixture.csv",
+      "script": "bench/research_lab/figures/fixture.py",
+      "sources": [{ "path": "results/runs/fixture-run/records.jsonl", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" }],
+      "split_labels": ["heldout", "dev"],
+      "notes": "fixture note",
+      "git_commit": "fixture0000",
+      "generated_at": "2026-01-01T00:00:00Z",
+      "web": { "png": "figures/F01_fixture.png", "svg": "figures/F01_fixture.svg", "pdf": "figures/F01_fixture.pdf", "csv": "data/F01_fixture.csv" }
+    },
+    {
+      "id": "F08",
+      "title": "FIXTURE outcome stacks (test input, not a result)",
+      "files": ["results/research_lab/figures/F08_fixture.svg"],
+      "data_csv": "results/research_lab/data/F08_fixture.csv",
+      "sources": [],
+      "split_labels": ["diagnostic (items exposed during development)"],
+      "web": { "svg": "figures/F08_fixture.svg", "csv": "data/F08_fixture.csv" }
+    },
+    {
+      "id": "F13",
+      "title": "FIXTURE cost figure without files (test input)",
+      "files": [],
+      "data_csv": "results/research_lab/data/F13_missing.csv",
+      "sources": [],
+      "split_labels": ["held-out"],
+      "web": { "csv": "data/F13_missing.csv" }
+    },
+    {
+      "id": "F12",
+      "title": "FIXTURE figure whose CSV breaks the contract (test input)",
+      "files": ["results/research_lab/figures/F12_fixture.svg"],
+      "data_csv": "results/research_lab/data/F12_bad.csv",
+      "sources": [],
+      "split_labels": ["dev"],
+      "web": { "svg": "figures/F12_fixture.svg", "csv": "data/F12_bad.csv" }
+    }
+  ]
+}

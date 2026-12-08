@@ -76,28 +76,27 @@ describe("Research Lab", () => {
     mockFetch(routes());
     const user = userEvent.setup();
     open();
-    await user.click(await screen.findByRole("tab", { name: "CIB tracks" }));
+    const coverage = within(await screen.findByRole("region", { name: "Capability coverage" }));
     const rows = reportRows(benchmarks.runs_report.summary.content);
     const pendingRow = rows.find((r) => r.status !== "scored")!;
-    const statuses = (await screen.findAllByTestId("row-status")).map((e) => e.textContent);
+    const statuses = (await coverage.findAllByTestId("row-status")).map((e) => e.textContent);
     expect(statuses).toContain(pendingRow.status);
     const allPending = [...new Set(rows.map((r) => `${r.suite} · ${r.split}`))].find((k) =>
       rows.filter((r) => `${r.suite} · ${r.split}` === k).every((r) => r.status !== "scored"),
     )!;
-    await user.selectOptions(screen.getByLabelText("Track"), allPending);
-    expect(await screen.findByText(`${allPending}: no scored row`)).toBeInTheDocument();
+    await user.selectOptions(coverage.getByLabelText("Track"), allPending);
+    expect(await coverage.findByText(`${allPending}: no scored row`)).toBeInTheDocument();
   });
 
-  it("regret, ablations and cost tabs list the recorded rows", async () => {
+  it("regret, ablations and cost records list the recorded rows, regret labelled modeled $", async () => {
     mockFetch(routes());
     const user = userEvent.setup();
     open();
     const rows = reportRows(benchmarks.runs_report.summary.content);
-    await user.click(await screen.findByRole("tab", { name: "Regret & policies" }));
     expect((await screen.findAllByTestId("regret-row")).length).toBeGreaterThan(0);
+    expect(screen.getByRole("columnheader", { name: "regret mean (modeled $)" })).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: "Ablations" }));
     expect(await screen.findAllByTestId("ablation-row")).toHaveLength(rows.filter((r) => r.model_id.startsWith("ablation-")).length);
-    await user.click(screen.getByRole("tab", { name: "Cost & latency" }));
     expect((await screen.findAllByTestId("cost-row")).length).toBe(
       rows.filter((r) => r.cost_usd_total !== undefined || r.latency_ms_mean !== undefined).length,
     );
@@ -111,11 +110,10 @@ describe("Research Lab", () => {
     const am = await screen.findAllByTestId("amendment");
     expect(am.length).toBeGreaterThan(0);
     expect(am.some((a) => /Amendment/.test(a.textContent ?? ""))).toBe(true);
-    await user.click(screen.getByRole("tab", { name: "Limitations" }));
     expect(await screen.findByText(limitations.limitations.file)).toBeInTheDocument();
   });
 
-  it("nothing recorded: every tab says so instead of showing numbers", async () => {
+  it("nothing recorded: every record view says so instead of showing numbers", async () => {
     const empty = { public: [], cli_runs: { summaries: [], plan: null }, runs: [], runs_report: null, note: benchmarks.note };
     mockFetch(
       routes({
@@ -133,17 +131,41 @@ describe("Research Lab", () => {
     expect(await screen.findByText("No public benchmark results")).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: "Model rows" }));
     expect(await screen.findByText("No model rows recorded")).toBeInTheDocument();
-    await user.click(screen.getByRole("tab", { name: "CIB tracks" }));
     expect(await screen.findByText("No CIB track report")).toBeInTheDocument();
-    await user.click(screen.getByRole("tab", { name: "Regret & policies" }));
     expect(await screen.findByText("No regret recorded")).toBeInTheDocument();
-    await user.click(screen.getByRole("tab", { name: "Limitations" }));
     expect(await screen.findByText("LIMITATIONS.md is missing")).toBeInTheDocument();
+  });
+
+  it("page structure: claims, reading guide, every section in order, model rows carry a split badge", async () => {
+    mockFetch(routes());
+    const user = userEvent.setup();
+    open();
+    expect(await screen.findAllByTestId("claim")).toHaveLength(5);
+    const toc = screen.getByRole("navigation", { name: "Research Lab sections" });
+    expect(within(toc).getAllByRole("link").map((a) => a.textContent)).toEqual([
+      "Capability coverage",
+      "Economic decisions",
+      "Verification budgets",
+      "Calibration",
+      "Persistent memory",
+      "Scheduling optimisation",
+      "Public benchmarks",
+      "Cost",
+      "Interactive models",
+      "Limitations and negative results",
+      "Reproducibility",
+    ]);
+    for (const a of within(toc).getAllByRole("link")) expect(document.querySelector(a.getAttribute("href")!)).not.toBeNull();
+    await user.click(await screen.findByRole("tab", { name: "Model rows" }));
+    const suite = (await screen.findAllByRole("region", { name: /^Suite / }))[0];
+    expect(within(suite).getAllByTestId("split-badge")[0]).toHaveAttribute("data-split", "held-out");
   });
 
   it("an API failure stays visible", async () => {
     mockFetch(routes({ "/api/benchmarks": { status: 500, body: { detail: "boom" } } }));
     open();
-    expect(await screen.findByRole("alert")).toHaveTextContent("HTTP 500");
+    const alerts = await screen.findAllByRole("alert");
+    expect(alerts.length).toBeGreaterThan(0);
+    for (const a of alerts) expect(a).toHaveTextContent("HTTP 500");
   });
 });
