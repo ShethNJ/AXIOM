@@ -37,9 +37,11 @@ def _anthropic_events(model="claude-opus-5-5-20261120"):
 
 def test_resolution_defaults_and_no_key_fallback(monkeypatch):
     a = runtime_model.availability()
-    assert a["runtime_model"] == "claude-opus-5-5" and a["requested_effort"] == "medium"
+    assert a["runtime_model"] == "cline:deepseek/deepseek-v4.1-flash" and a["requested_effort"] == "medium"
     assert a["mode"] == "deterministic" and "no API key" in a["reason"] and runtime_model.mission_model() == ""
     monkeypatch.setenv("ANTHROPIC_API_KEY", FAKE)
+    assert runtime_model.resolve()["vendor"] == ""  # the default is a Cline route: an Anthropic key alone is not used
+    monkeypatch.setenv("CPATH_RUNTIME_MODEL", "claude-opus-5-5")  # the higher-capability option
     r = runtime_model.resolve()
     assert r["vendor"] == "anthropic" and r["route"] == "claude-opus-5-5" and r["effort_supported"]
     monkeypatch.setenv("CPATH_RUNTIME_PROVIDER", "cline")
@@ -133,8 +135,8 @@ def test_minimax_route_is_opt_in_with_reasoning_headroom_and_timeout_floor(monke
     monkeypatch.setenv("CLINE_API_KEY", FAKE)
     monkeypatch.setenv("CPATH_LLM_PROCESS_BUDGET_USD", "1.00")
     monkeypatch.setenv("CPATH_RUNTIME_PROVIDER", "cline")
-    # the production default is unchanged: Opus 5.5 (via Cline when only a Cline key exists)
-    assert runtime_model.mission_model() == runtime_model.CLINE_MODEL
+    # the default runtime route is DeepSeek V4.1 Flash via Cline; MiniMax is opt-in
+    assert runtime_model.mission_model() == runtime_model.DEFAULT_MODEL == "cline:deepseek/deepseek-v4.1-flash"
     monkeypatch.setenv("CPATH_RUNTIME_MODEL", "cline:minimax/minimax-m2.5")
     route = runtime_model.mission_model()
     assert route == "cline:minimax/minimax-m2.5"
@@ -170,6 +172,7 @@ def test_endpoint_overrides_must_be_plain_https(monkeypatch, url):
 def test_router_refuses_without_budget_and_records_served_model_with_budget(monkeypatch):
     monkeypatch.setenv("CLINE_API_KEY", FAKE)
     monkeypatch.setenv("CPATH_RUNTIME_PROVIDER", "cline")
+    monkeypatch.setenv("CPATH_RUNTIME_MODEL", "claude-opus-5-5")  # Opus 5.5 through Cline
     calls = []
 
     def fake_post(url, headers, body, timeout, cancel):

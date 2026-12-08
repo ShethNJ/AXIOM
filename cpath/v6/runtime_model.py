@@ -1,12 +1,15 @@
 """Axiom's runtime language model: configuration, availability and the mission requester.
 
-The product's default runtime model is **Claude Opus 5.5 at medium reasoning effort** (`claude-opus-5-5`,
-`output_config.effort = "medium"`). It is configured independently from any development model, entirely
-server-side through environment variables (never sent to the frontend):
+The product's default runtime model is **DeepSeek V4.1 Flash through the Cline API**
+(`cline:deepseek/deepseek-v4.1-flash`). Two other routes are configured and selectable:
+**MiniMax M2.5 through Cline** (`cline:minimax/minimax-m2.5`, the route of the first live integration test) and
+**Claude Opus 5.5 at medium effort** (`claude-opus-5-5`, Anthropic first, else Cline), the higher-capability option.
+The runtime model is configured independently from any development model, entirely server-side through environment
+variables (never sent to the frontend):
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `CPATH_RUNTIME_MODEL` | `claude-opus-5-5` | model name (a key of `bench/models.yaml` router.models, or `vendor:model`) |
+| `CPATH_RUNTIME_MODEL` | `cline:deepseek/deepseek-v4.1-flash` | a key of `bench/models.yaml` router.models (`cline:...` routes use Cline only) |
 | `CPATH_RUNTIME_PROVIDER` | `auto` | `auto` (first provider with a key), `anthropic`, `cline`, or `offline` |
 | `CPATH_RUNTIME_EFFORT` | `medium` | reasoning effort sent where the provider interface supports it |
 | `CPATH_MISSION_MODEL_BUDGET_USD` | `0` | default per-mission inference budget when a request does not give one |
@@ -26,9 +29,11 @@ from typing import Optional
 
 from cpath.v6.interfaces import ModelReply, ModelRequest
 
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "cline:deepseek/deepseek-v4.1-flash"
+OPUS_MODEL = "claude-opus-5-5"
+MINIMAX_MODEL = "cline:minimax/minimax-m2.5"
 DEFAULT_EFFORT = "medium"
-CLINE_MODEL = "cline:anthropic/claude-opus-5.5"
+CLINE_MODEL = "cline:anthropic/claude-opus-5.5"  # Opus 5.5 through Cline when only a Cline key exists
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 
@@ -66,11 +71,12 @@ def resolve() -> dict:
     if c["provider"] == "offline":
         return {"route": "", "vendor": "", "effort_supported": None, "reason": "runtime model disabled (offline)"}
     candidates = []
-    if c["provider"] in ("auto", "anthropic"):
+    via_cline = c["model"].startswith("cline:")
+    if c["provider"] in ("auto", "anthropic") and not via_cline:
         candidates.append(("anthropic", c["model"], True))
     if c["provider"] in ("auto", "cline"):
-        cline_model = CLINE_MODEL if c["model"] == DEFAULT_MODEL else (
-            c["model"] if c["model"].startswith("cline:") else f"cline:anthropic/{c['model']}")
+        cline_model = c["model"] if via_cline else (CLINE_MODEL if c["model"] == OPUS_MODEL
+                                                    else f"cline:anthropic/{c['model']}")
         candidates.append(("cline", cline_model, os.environ.get("CPATH_CLINE_EFFORT_PARAM") == "reasoning"))
     for vendor, route, effort_ok in candidates:
         if _has_key(vendor):

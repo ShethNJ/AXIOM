@@ -108,6 +108,23 @@
         "price_source": "Listed by GET api.cline.bot/api/v1/models on 2026-12-08 (no prices there; Cline's models page lists it for 'free experimentation'). Prices: OpenRouter endpoint listing for minimax/minimax-m2.5 on 2026-12-08 (0.30 / 1.20 / 0.06 cached per 1M; 65,536 context). Reservation bounds are 2x those prices; Cline's usage.cost is recorded per attempt as the actual charge.",
         "use": "Initial live integration tests only. Not in any tier: the production default stays claude-opus-5-5 at medium effort. Select with CPATH_RUNTIME_PROVIDER=cline and CPATH_RUNTIME_MODEL=cline:minimax/minimax-m2.5.",
         "effort_note": "No reasoning-effort field is sent (Cline documents none); MiniMax M2.5 reasons by default."
+      },
+      "cline:deepseek/deepseek-v4.1-flash": {
+        "vendor": "cline",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "api": "chat",
+        "native_json": false,
+        "price_in": 0.3,
+        "price_out": 1.2,
+        "price_cached_in": 0.03,
+        "max_input_rate": 0.6,
+        "max_output_rate": 2.4,
+        "max_input_tokens": 20000,
+        "reasoning_headroom_tokens": 8192,
+        "min_timeout_s": 240,
+        "price_source": "Listed by GET api.cline.bot/api/v1/models on 2026-12-08. Prices: OpenRouter endpoint listing for deepseek/deepseek-v4.1-flash on 2026-12-08 (most endpoints 0.30 / 1.20 per 1M; range 0.05-0.58 input, 0.20-2.40 output). Reservation bounds 0.60 / 2.40 cover every listed endpoint; Cline's usage.cost is recorded per attempt as the actual charge.",
+        "use": "Default runtime model (runtime_model.DEFAULT_MODEL). Interpretation prompts are about 1,100 tokens, so the billable input ceiling is 20,000.",
+        "effort_note": "No reasoning-effort field is sent (Cline documents none)."
       }
     }
   },

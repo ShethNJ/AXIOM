@@ -26,7 +26,7 @@ def client(tmp_path, monkeypatch):
 
 def test_runtime_status_reports_default_model_without_secrets(client, monkeypatch):
     r = client.get("/api/v6/runtime").json()
-    assert r["runtime_model"] == "claude-opus-5-5" and r["requested_effort"] == "medium"
+    assert r["runtime_model"] == "cline:deepseek/deepseek-v4.1-flash" and r["requested_effort"] == "medium"
     assert r["mode"] == "deterministic" and r["keys_present"] == {"anthropic": False, "cline": False}
     monkeypatch.setenv("CLINE_API_KEY", "sk-test-not-a-real-key")
     monkeypatch.setenv("CPATH_RUNTIME_PROVIDER", "cline")
@@ -144,5 +144,5 @@ def test_research_and_architecture(client):
     assert {a["id"] for a in r["arms"] if a["status"].startswith("pending")} == {1, 2, 3, 5}
     a = client.get("/api/v6/architecture").json()
     assert "replan" in a["loop"] and "awaiting_approval" in a["mission_states"]
-    assert a["runtime_model"]["runtime_model"] == "claude-opus-5-5"
+    assert a["runtime_model"]["runtime_model"] == "cline:deepseek/deepseek-v4.1-flash"
     assert any(s["name"] == "chance.min_cost_for_reliability" for s in a["specialists"])
