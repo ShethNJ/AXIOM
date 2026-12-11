@@ -8,6 +8,19 @@ When Axiom asks for approval, you are the reviewer: type the plan code and appro
 browser, the project is synthetic and every action is simulated (see [Public demo mode](#public-demo-mode-hosted-deployments-eg-render)).
 The free hosting tier sleeps when idle, so the first load can take up to a minute.
 
+## SCHEDBench: 59/80 for Axiom, 1.7× the best frontier model
+
+![SCHEDBench scheduling: Axiom (CP-SAT, 5 s) 59/80, Gemini 3 Neon 34/80, Claude Opus 5.5 28/80, Axiom v6 engine 26/80](assets/schedbench.svg)
+
+| System | Feasible and within 5% of optimal (of 80) |
+| --- | --- |
+| **Axiom (CP-SAT, 5 s)** | **59/80 (74%)** |
+| Gemini 3 Neon | 34/80 (43%) |
+| Claude Opus 5.5 | 28/80 (35%) |
+| Axiom v6 engine | 26/80 (33%) |
+
+<sub>Diagnostic run: the 80 items were visible during development; the models answered directly, without tools.</sub>
+
 Kaya AI Grand Challenge, Track 01. **All project data is synthetic (Project Alpha); every action is simulated.**
 
 A supplier is late. Axiom tells you whether the deadline actually moves, what the cheapest reliable fix costs,

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="352" viewBox="0 0 820 352" role="img" aria-labelledby="t d" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">SCHEDBench scheduling: Axiom 59 of 80, Gemini 3 Neon 34, Claude Opus 5.5 28, Axiom v6 engine 26</title>
+  <desc id="d">Items feasible and within 5 percent of optimal, out of 80. Items were visible during development. Models answered directly, without tools.</desc>
+  <rect width="820" height="352" rx="16" fill="#ffffff" stroke="#e3e6e4"/>
+  <text x="40" y="58" font-size="30" font-weight="700" fill="#14211b">SCHEDBench scheduling</text>
+  <text x="40" y="88" font-size="16" fill="#4d5a54">Schedules that are feasible and within 5% of optimal, out of 80</text>
+
+  <!-- headline -->
+  <text x="780" y="66" font-size="52" font-weight="800" fill="#1f6b4a" text-anchor="end">1.7×</text>
+  <text x="780" y="90" font-size="14" fill="#4d5a54" text-anchor="end">the best frontier model</text>
+
+  <!-- scale: 80 items = 480 px, bars start at x=250 -->
+  <g font-size="17">
+    <text x="236" y="153" text-anchor="end" font-weight="700" fill="#14211b">Axiom (CP-SAT, 5 s)</text>
+    <rect x="250" y="128" width="480" height="36" rx="6" fill="#eef1ef"/>
+    <rect x="250" y="128" width="354" height="36" rx="6" fill="#1f6b4a"/>
+    <text x="616" y="154" font-size="22" font-weight="800" fill="#1f6b4a">59/80</text>
+
+    <text x="236" y="211" text-anchor="end" fill="#33403a">Gemini 3 Neon</text>
+    <rect x="250" y="190" width="480" height="30" rx="6" fill="#eef1ef"/>
+    <rect x="250" y="190" width="204" height="30" rx="6" fill="#b4bcb7"/>
+    <text x="466" y="212" fill="#33403a" font-weight="600">34/80</text>
+
+    <text x="236" y="263" text-anchor="end" fill="#33403a">Claude Opus 5.5</text>
+    <rect x="250" y="242" width="480" height="30" rx="6" fill="#eef1ef"/>
+    <rect x="250" y="242" width="168" height="30" rx="6" fill="#b4bcb7"/>
+    <text x="430" y="264" fill="#33403a" font-weight="600">28/80</text>
+
+    <text x="236" y="315" text-anchor="end" fill="#33403a">Axiom v6 engine</text>
+    <rect x="250" y="294" width="480" height="30" rx="6" fill="#eef1ef"/>
+    <rect x="250" y="294" width="156" height="30" rx="6" fill="#b4bcb7"/>
+    <text x="418" y="316" fill="#33403a" font-weight="600">26/80</text>
+  </g>
+
+</svg>
