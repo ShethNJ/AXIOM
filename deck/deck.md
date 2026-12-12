@@ -135,6 +135,6 @@ MCP server ── diagnose · recover · verify_certificate · run_job  (JSON en
 - [names, affiliations]
 - [names, affiliations]
 
-Division: [division] · Track: [track] · Repo: [link] · Video: [link]
+Division: Students · Track: 1.3 · Repo: [link] · Video: [link]
 
 *Project Alpha is sample data we prepared ourselves; see `DATA.md`.*
